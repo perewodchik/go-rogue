@@ -3,7 +3,7 @@
 
 Ступени по кю показывают цель, а не измеренный результат. Знакомые уроки пропускаются проверкой, поэтому начинать с нуля не нужно.
 
-Урок-ссылка уже написан: в нём есть текст и диаграммы. Таких 50. Остальные пока описаны строкой в таблице.
+Урок-ссылка уже написан: в нём есть текст и диаграммы. Таких 73. Остальные пока описаны строкой в таблице.
 
 **Практика:** З — задачи, Ф — мгновенная оценка, Д — доигрывание, В — выбор хода, С — подсчёт, И — дерево ходов, Р — разбор, П — партия.
 
@@ -29,14 +29,14 @@
 
 | № | Урок | Что умеешь после него | Практика | Источники |
 |---|---|---|---|---|
-| 0.01 | Доска, ходы и дыхания | Находишь дыхания камня и группы | З | LTP, WB, [SL](https://senseis.xmp.net/?RulesOfGoIntroductory), [SL](https://senseis.xmp.net/?Liberties) |
-| 0.02 | Захват | Снимаешь камни в один ход | З | LTP, [SL](https://senseis.xmp.net/?Capturing) |
-| 0.03 | Запрет самоубийства и его исключение | Знаешь, когда ход внутрь чужой группы разрешён | З | LTP, WB |
+| 0.01 | [Доска, ходы и дыхания](08-lessons.md#001-доска-ходы-и-дыхания) | Находишь дыхания камня и группы | З | LTP, WB, [SL](https://senseis.xmp.net/?RulesOfGoIntroductory), [SL](https://senseis.xmp.net/?Liberties), [SL](https://senseis.xmp.net/?LibertyIntroductory) |
+| 0.02 | [Захват](08-lessons.md#002-захват) | Снимаешь камни в один ход | З | LTP, [SL](https://senseis.xmp.net/?Capturing), [SL](https://senseis.xmp.net/?RulesOfGoIntroductory) |
+| 0.03 | [Запрет самоубийства и его исключение](08-lessons.md#003-запрет-самоубийства-и-его-исключение) | Знаешь, когда ход внутрь чужой группы разрешён | З | LTP, WB, [SL](https://senseis.xmp.net/?DeadIntroductory), [SL](https://senseis.xmp.net/?RulesOfGoIntroductory) |
 | 0.04 | [Ко](08-lessons.md#004-ко) | Понимаешь, почему нельзя сразу взять обратно | З, П | LTP, WB, [SL](https://senseis.xmp.net/?Ko) |
-| 0.05 | Территория и площадь | Отличаешь границу от незакрытой дыры | С | [SL](https://senseis.xmp.net/?Territory), [SL](https://senseis.xmp.net/?StoneCountingTeachingMethod) |
-| 0.06 | Когда пасовать | Видишь, что выгодных ходов не осталось | С, Д | [SL](https://senseis.xmp.net/?Passing) |
-| 0.07 | Мёртвые камни в конце партии | Знаешь, что не нужно доставлять ходы, чтобы их снять | С | [SL](https://senseis.xmp.net/?KillingVersusCapturing) |
-| 0.08 | Два способа подсчёта и коми | Считаешь партию по площади и по территории | С | WB |
+| 0.05 | [Территория и площадь](08-lessons.md#005-территория-и-площадь) | Отличаешь границу от незакрытой дыры | С | [SL](https://senseis.xmp.net/?Territory), [SL](https://senseis.xmp.net/?StoneCountingTeachingMethod), [SL](https://senseis.xmp.net/?RulesOfGoIntroductory) |
+| 0.06 | [Когда пасовать](08-lessons.md#006-когда-пасовать) | Видишь, что выгодных ходов не осталось | С, Д | [SL](https://senseis.xmp.net/?Passing), [SL](https://senseis.xmp.net/?ExampleGame) |
+| 0.07 | [Мёртвые камни в конце партии](08-lessons.md#007-мёртвые-камни-в-конце-партии) | Знаешь, что не нужно доставлять ходы, чтобы их снять | С | [SL](https://senseis.xmp.net/?KillingVersusCapturing), [SL](https://senseis.xmp.net/?JapaneseCountingExample) |
+| 0.08 | [Два способа подсчёта и коми](08-lessons.md#008-два-способа-подсчёта-и-коми) | Считаешь партию по площади и по территории | С | WB, [SL](https://senseis.xmp.net/?ExampleGame) |
 
 ### Первые приёмы
 
@@ -44,26 +44,26 @@
 |---|---|---|---|---|
 | 0.09 | [Атари и выход из него](08-lessons.md#009-атари-и-выход-из-него) | Замечаешь группу с одним дыханием | З | LTP, [SL](https://senseis.xmp.net/?Atari) |
 | 0.10 | [Двойное атари](08-lessons.md#010-двойное-атари) | Находишь ход, который грозит двум группам | З | GGG, [SL](https://senseis.xmp.net/?DoubleAtari) |
-| 0.11 | Соединение и разрез | Видишь точку разреза у себя и у соперника | З | LTP, [SL](https://senseis.xmp.net/?ShapesAndConnections) |
+| 0.11 | [Соединение и разрез](08-lessons.md#011-соединение-и-разрез) | Видишь точку разреза у себя и у соперника | З | LTP, [SL](https://senseis.xmp.net/?ShapesAndConnections), [SL](https://senseis.xmp.net/?CuttingPoint), [SL](https://senseis.xmp.net/?Cut) |
 | 0.12 | [Прижать к краю](08-lessons.md#012-прижать-к-краю) | Гонишь камень туда, где дыханий меньше | З | GGG, [SL](https://senseis.xmp.net/?PreventingEscapeOnTheFirstLine) |
 | 0.13 | [Зачем нужны два глаза](08-lessons.md#013-зачем-нужны-два-глаза) | Отличаешь группу с двумя глазами от группы с одним | З, Ф | [SL](https://senseis.xmp.net/?Eye), [SL](https://senseis.xmp.net/?TwoEyes), [SL](https://senseis.xmp.net/?IntroductionToLifeAndDeath) |
-| 0.14 | Как читать диаграммы и записи | Разбираешь пример из книги без помощи | И | [SL](https://senseis.xmp.net/?HowToReadDiagrams) |
+| 0.14 | [Как читать диаграммы и записи](08-lessons.md#014-как-читать-диаграммы-и-записи) | Разбираешь пример из книги без помощи | И | [SL](https://senseis.xmp.net/?HowToReadDiagrams) |
 
 ### Первые партии на 9×9
 
 | № | Урок | Что умеешь после него | Практика | Источники |
 |---|---|---|---|---|
 | 0.15 | [Начать с центра](08-lessons.md#015-начать-с-центра) | Делаешь первый ход, от которого удобно играть в любую сторону | П | K9, [SL](https://senseis.xmp.net/?9x9TengenOpenings) |
-| 0.16 | Одна граница на двоих | Видишь, где твоя половина и где она ещё открыта | С, Д | KG |
-| 0.17 | Починить перед пасом | Закрываешь слабые места, пока это ещё можно | З, Д | GGG, [SL](https://senseis.xmp.net/?TheArtOf9x9Go%2F9x9proverbs) |
-| 0.18 | Лестница форы | Начинаешь с пяти камней форы и снимаешь по одному после побед | П | KG |
+| 0.16 | [Одна граница на двоих](08-lessons.md#016-одна-граница-на-двоих) | Видишь, где твоя половина и где она ещё открыта | С, Д | KG, [SL](https://senseis.xmp.net/?ExampleGame) |
+| 0.17 | [Починить перед пасом](08-lessons.md#017-починить-перед-пасом) | Закрываешь слабые места, пока это ещё можно | З, Д | GGG, [SL](https://senseis.xmp.net/?TheArtOf9x9Go%2F9x9proverbs), [SL](https://senseis.xmp.net/?ExampleGame) |
+| 0.18 | [Лестница форы](08-lessons.md#018-лестница-форы) | Начинаешь с пяти камней форы и снимаешь по одному после побед | П | KG, [SL](https://senseis.xmp.net/?HandicapStonePlacementOnSmallerBoards) |
 
 ### Как играть и учиться
 
 | № | Урок | Что умеешь после него | Практика | Источники |
 |---|---|---|---|---|
-| 0.19 | Четыре вопроса перед ходом | Проверяешь опасность, прежде чем ставить камень | П | [SL](https://senseis.xmp.net/?FourQuestionsForEveryone) |
-| 0.20 | Этикет и как держать камень | Спокойно садишься играть с человеком | П | [SL](https://senseis.xmp.net/?Etiquette), [SL](https://senseis.xmp.net/?HowToHoldAndPlayAGoStone), [SL](https://senseis.xmp.net/?PlayingTheFirstMoveInTheUpperRightCorner) |
+| 0.19 | [Четыре вопроса перед ходом](08-lessons.md#019-четыре-вопроса-перед-ходом) | Проверяешь опасность, прежде чем ставить камень | П | [SL](https://senseis.xmp.net/?FourQuestionsForEveryone), [SL](https://senseis.xmp.net/?ExampleGame) |
+| 0.20 | [Этикет и как держать камень](08-lessons.md#020-этикет-и-как-держать-камень) | Спокойно садишься играть с человеком | П | [SL](https://senseis.xmp.net/?Etiquette), [SL](https://senseis.xmp.net/?HowToHoldAndPlayAGoStone), [SL](https://senseis.xmp.net/?PlayingTheFirstMoveInTheUpperRightCorner), [SL](https://senseis.xmp.net/?GoodHabits) |
 
 ## 1. Ближний бой
 
@@ -80,7 +80,7 @@
 | 1.03 | [Сеть](08-lessons.md#103-сеть) | Ловишь камень, не давая атари | З | GGG, [SL](https://senseis.xmp.net/?Nets), [SL](https://senseis.xmp.net/?Net) |
 | 1.04 | [Обратный захват](08-lessons.md#104-обратный-захват) | Жертвуешь камень и забираешь больше | З | GGG, [SL](https://senseis.xmp.net/?SnapbackWorkshop), [SL](https://senseis.xmp.net/?Snapback) |
 | 1.05 | [Нельзя соединиться](08-lessons.md#105-нельзя-соединиться) | Ловишь группу, которой не хватает дыханий на защиту | З | GGG, [SL](https://senseis.xmp.net/?Oiotoshi) |
-| 1.06 | Лестница, сеть или прямое атари | Выбираешь верный способ захвата сам, без названия темы | З | GGG |
+| 1.06 | [Лестница, сеть или прямое атари](08-lessons.md#106-лестница-сеть-или-прямое-атари) | Выбираешь верный способ захвата сам, без названия темы | З | GGG, [SL](https://senseis.xmp.net/?NetVersusLadder) |
 | 1.07 | [Захватить или убить](08-lessons.md#107-захватить-или-убить) | Не тратишь ход на камни, которые уже не уйдут | В | [SL](https://senseis.xmp.net/?KillingVersusCapturing), [SL](https://senseis.xmp.net/?PreventingEscapeOnTheFirstLine) |
 
 ### Соединение и первые формы
@@ -90,19 +90,19 @@
 | 1.08 | [Прочное и висячее соединение](08-lessons.md#108-прочное-и-висячее-соединение) | Выбираешь соединение по тому, нужны ли глаза | В | SU, [SL](https://senseis.xmp.net/?ProtectingTheCutExample1), [SL](https://senseis.xmp.net/?HangingConnection) |
 | 1.09 | [Тигриная пасть и бамбук](08-lessons.md#109-тигриная-пасть-и-бамбук) | Соединяешься с пользой, а не прямо в точку разреза | В | SU, [SL](https://senseis.xmp.net/?Shape), [SL](https://senseis.xmp.net/?TigersMouth), [SL](https://senseis.xmp.net/?BambooJoint) |
 | 1.10 | [Пустой треугольник](08-lessons.md#110-пустой-треугольник) | Замечаешь лишний камень и чинишь форму | Ф, В | SU, [SL](https://senseis.xmp.net/?TheEmptyTriangleIsBad) |
-| 1.11 | Прыжок, косой ход, ход конём | Знаешь, где каждое из соединений можно разрезать | З | SU, [SL](https://senseis.xmp.net/?HaengMaTutorialForBeginners) |
-| 1.12 | Рефлексы ближнего боя | Отвечаешь на касание, ханэ и удар в голову | Ф, В | [SL](https://senseis.xmp.net/?BasicInstinct), [SL](https://senseis.xmp.net/?BillSpight%2FBasicClosePatterns) |
+| 1.11 | [Прыжок, косой ход, ход конём](08-lessons.md#111-прыжок-косой-ход-ход-конём) | Знаешь, где каждое из соединений можно разрезать | З | SU, [SL](https://senseis.xmp.net/?HaengMaTutorialForBeginners), [SL](https://senseis.xmp.net/?Connection), [SL](https://senseis.xmp.net/?CuttingTheOnePointJump), [SL](https://senseis.xmp.net/?CuttingTheKeima) |
+| 1.12 | [Рефлексы ближнего боя](08-lessons.md#112-рефлексы-ближнего-боя) | Отвечаешь на касание, ханэ и удар в голову | Ф, В | [SL](https://senseis.xmp.net/?BasicInstinct), [SL](https://senseis.xmp.net/?BillSpight%2FBasicClosePatterns) |
 
 ### Глаза
 
 | № | Урок | Что умеешь после него | Практика | Источники |
 |---|---|---|---|---|
 | 1.13 | [Настоящий и ложный глаз](08-lessons.md#113-настоящий-и-ложный-глаз) | Определяешь глаз по диагоналям | Ф, З | GGG, WB, [SL](https://senseis.xmp.net/?TwoEyes), [SL](https://senseis.xmp.net/?FalseEye) |
-| 1.14 | Глаз на краю, в углу и в центре | Знаешь, сколько камней стоит каждый глаз | Ф | GGG, [SL](https://senseis.xmp.net/?BeginnerExercises) |
+| 1.14 | [Глаз на краю, в углу и в центре](08-lessons.md#114-глаз-на-краю-в-углу-и-в-центре) | Знаешь, сколько камней стоит каждый глаз | Ф | GGG, [SL](https://senseis.xmp.net/?BeginnerExercises), [SL](https://senseis.xmp.net/?SmallestGroupWithTwoEyes) |
 | 1.15 | [Три пункта: прямая и изогнутая тройка](08-lessons.md#115-три-пункта-прямая-и-изогнутая-тройка) | Находишь центр тройки с обеих сторон | Ф, З | CALC, [SL](https://senseis.xmp.net/?BasicLiveShapes), [SL](https://senseis.xmp.net/?VitalPoint), [SL](https://senseis.xmp.net/?Nakade) |
 | 1.16 | [Четыре пункта: пять фигур](08-lessons.md#116-четыре-пункта-пять-фигур) | Сразу говоришь: жива, мертва или решает ход | Ф | CALC, [SL](https://senseis.xmp.net/?BasicLiveShapes), [SL](https://senseis.xmp.net/?StraightFour), [SL](https://senseis.xmp.net/?PyramidFour) |
-| 1.17 | Убить: сначала сузить, потом поставить внутрь | Начинаешь атаку на глаза снаружи | З | GGG, [SL](https://senseis.xmp.net/?LifeAndDeath) |
-| 1.18 | Выжить: расширить или занять жизненный пункт | Сравниваешь оба способа перед ходом | З | GGG, [SL](https://senseis.xmp.net/?ProblemsMakingEyePotential) |
+| 1.17 | [Убить: сначала сузить, потом поставить внутрь](08-lessons.md#117-убить-сначала-сузить-потом-поставить-внутрь) | Начинаешь атаку на глаза снаружи | З | GGG, [SL](https://senseis.xmp.net/?LifeAndDeath), [SL](https://senseis.xmp.net/?ThereIsDeathInTheHane), [SL](https://senseis.xmp.net/?KillingShapes) |
+| 1.18 | [Выжить: расширить или занять жизненный пункт](08-lessons.md#118-выжить-расширить-или-занять-жизненный-пункт) | Сравниваешь оба способа перед ходом | З | GGG, [SL](https://senseis.xmp.net/?ProblemsMakingEyePotential), [SL](https://senseis.xmp.net/?AliveIntroductory), [SL](https://senseis.xmp.net/?KillingShapes) |
 
 ### 9×9: первые столкновения
 
@@ -112,15 +112,15 @@
 | 1.20 | [Сначала напасть, потом чинить](08-lessons.md#120-сначала-напасть-потом-чинить) | Находишь ход, который и нападает, и защищает | В, Д | KG, [SL](https://senseis.xmp.net/?TheArtOf9x9Go%2Fgame1) |
 | 1.21 | [Запереть в маленькой зоне](08-lessons.md#121-запереть-в-маленькой-зоне) | Даёшь жить, но не выпускаешь в центр | В, Д | KG, [SL](https://senseis.xmp.net/?TheArtOf9x9Go%2Fgame4) |
 | 1.22 | [Разделить на две слабые группы](08-lessons.md#122-разделить-на-две-слабые-группы) | Режешь так, чтобы спасать пришлось обе | В, Д | KG, [SL](https://senseis.xmp.net/?TheArtOf9x9Go%2Fgame1) |
-| 1.23 | Короткая лестница | На 9×9 видишь конец лестницы до первого хода | З, Д | GGG |
+| 1.23 | [Короткая лестница](08-lessons.md#123-короткая-лестница) | На 9×9 видишь конец лестницы до первого хода | З, Д | GGG, [SL](https://senseis.xmp.net/?Ladder) |
 
 ### Привычки
 
 | № | Урок | Что умеешь после него | Практика | Источники |
 |---|---|---|---|---|
 | 1.24 | [Не давать атари без цели](08-lessons.md#124-не-давать-атари-без-цели) | Оставляешь атари, пока оно не нужно | В | [SL](https://senseis.xmp.net/?BeginnersMistakes), [SL](https://senseis.xmp.net/?BadHabits), [SL](https://senseis.xmp.net/?Crosscut) |
-| 1.25 | Полезные привычки | Смотришь на всю доску после каждого хода соперника | П | [SL](https://senseis.xmp.net/?GoodHabits) |
-| 1.26 | Как пережить серию поражений | Разбираешь одну ошибку из партии и идёшь дальше | Р | [SL](https://senseis.xmp.net/?BeginnerFrustrations), [SL](https://senseis.xmp.net/?LoseYourFirst50GamesAsQuicklyAsPossible) |
+| 1.25 | [Полезные привычки](08-lessons.md#125-полезные-привычки) | Смотришь на всю доску после каждого хода соперника | П | [SL](https://senseis.xmp.net/?GoodHabits) |
+| 1.26 | [Как пережить серию поражений](08-lessons.md#126-как-пережить-серию-поражений) | Разбираешь одну ошибку из партии и идёшь дальше | Р | [SL](https://senseis.xmp.net/?BeginnerFrustrations), [SL](https://senseis.xmp.net/?LoseYourFirst50GamesAsQuicklyAsPossible) |
 
 ## 2. Жизнь группы
 

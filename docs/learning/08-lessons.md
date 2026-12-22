@@ -1,11 +1,140 @@
 <!-- Файл собран: node curriculum/build-lessons.mjs -->
-# Готовые уроки: 50
+# Готовые уроки: 73
 
 Диаграммы взяты из статей Sensei's Library без изменения позиций, тексты написаны заново на русском. Авторы — участники Sensei's Library, ссылки стоят под каждым уроком. Копия сайта от 21 июля 2026, обработка от 21 декабря 2026. Этот файл распространяется под [Open Content License](../../curriculum/senseis/LICENSE).
 
 `X` чёрные, `O` белые, цифры — порядок ходов. Черта показывает край доски.
 
 # Первые партии, 30–25 кю
+
+## 0.01 Доска, ходы и дыхания
+
+Камни ставят на пересечения линий и больше не двигают. Пустые соседние пункты по линиям называются дыханиями. Соседние камни одного цвета дышат вместе. По диагонали камни не соседи.
+
+У камня в углу два дыхания, у края три, в центре четыре. Нечётные ходы чёрных.
+
+```text
++----------- 
+|1 . . . 2 .
+|. . . . . .
+|. . . . . .
+|. . 3 . . .
+|. . . . . .
+```
+
+Два камня вместе: шесть дыханий.
+
+```text
+ . . . .
+ . X X .
+ . . . .
+```
+
+У цепочки из четырёх камней девять дыханий. Верхний камень соединён с ней по линии.
+
+```text
++----------- 
+|. . . . . .
+|. . . . . .
+|. . . . . .
+|. . . . X .
+|. . X X X .
+|. . . . . .
+```
+
+*Статьи: [LibertyIntroductory](https://senseis.xmp.net/?LibertyIntroductory).*
+
+## 0.02 Захват
+
+Займите последнее дыхание, и камень соперника снимается с доски. Цепочку снимают только целиком. Когда у камня осталось одно дыхание, это атари: захват возможен следующим ходом.
+
+Чёрные занимают последнее дыхание. Нечётные ходы чёрных.
+
+```text
++---------+
+|. . . . .|
+|. . 1 . .|
+|. X O X .|
+|. . X . .|
+|. . . . .|
++---------+
+```
+
+Камень снят, пункт снова пуст.
+
+```text
++---------+
+|. . . . .|
+|. . X . .|
+|. X . X .|
+|. . X . .|
+|. . . . .|
++---------+
+```
+
+Три белых камня снимаются одним ходом. Нечётные ходы чёрных.
+
+```text
++---------+
+|O O X . .|
+|O X . . .|
+|1 . . . .|
+|. . . . .|
+|. . . . .|
++---------+
+```
+
+**Осторожно.** Один ход может снять сразу две группы, если последнее дыхание у них общее. Нечётные ходы чёрных.
+
+```text
++---------+
+|. X O O O|
+|. . 1 O X|
+|. X O X .|
+|. O X X .|
+|. . . . .|
++---------+
+```
+
+*Статьи: [RulesOfGoIntroductory](https://senseis.xmp.net/?RulesOfGoIntroductory).*
+
+## 0.03 Запрет самоубийства и его исключение
+
+Нельзя поставить камень так, чтобы у него не осталось дыханий. Исключение одно: ход разрешён, если он снимает чужие камни. Сначала уберите пленников, потом считайте дыхания.
+
+Угол — глаз белых. Пока слева от них есть свободный пункт, чёрным в угол нельзя.
+
+```text
+ ---------+
+ . X . O .|
+ . X . O O|
+ . . X X X|
+ . . . . .|
+```
+
+Внешний пункт занят. Теперь ход в угол снимает всю белую группу. Нечётные ходы чёрных.
+
+```text
+ ---------+
+ . X X O 1|
+ . X X O O|
+ . . X X X|
+ . . . . .|
+```
+
+**Осторожно.** Кажется, что у белого камня нет дыханий. Но он снимает два чёрных, и дыхание появляется. Нечётные ходы белых.
+
+```text
++---------+
+|. . . X .|
+|X O O X O|
+|1 X X O .|
+|X O O . .|
+|. . . . .|
++---------+
+```
+
+*Статьи: [DeadIntroductory](https://senseis.xmp.net/?DeadIntroductory), [RulesOfGoIntroductory](https://senseis.xmp.net/?RulesOfGoIntroductory).*
 
 ## 0.04 Ко
 
@@ -32,6 +161,133 @@
 ```
 
 *Статьи: [Ko](https://senseis.xmp.net/?Ko).*
+
+## 0.05 Территория и площадь
+
+Территория — пустые пункты, которые окружила живая группа и где соперник уже не выживет. Площадь — эти же пункты вместе с вашими камнями. Один незакрытый проход, и территории пока нет.
+
+У чёрных 21 пункт территории. Край доски помогает окружать.
+
+```text
+ . . . . . . . . . .|
+ . X X X X X X X X X|
+ . X . . . . . . X .|
+ . X . . . . . . X .|
+ . X . . . . . . X .|
+ -------------------+
+```
+
+По площади у чёрных 13 пунктов, у белых 12.
+
+```text
++---------+
+|. . . . .|
+|X . X X X|
+|O X X X O|
+|O O O O O|
+|. . . . .|
++---------+
+```
+
+*Статьи: [Territory](https://senseis.xmp.net/?Territory), [RulesOfGoIntroductory](https://senseis.xmp.net/?RulesOfGoIntroductory).*
+
+## 0.06 Когда пасовать
+
+Пас — тоже ход. Пасуйте, когда границы закрыты, чинить нечего и захватывать нечего. Два паса подряд заканчивают партию. Если сомневаетесь, сначала проверьте каждую границу.
+
+Белые режут ходом 1, но чёрные спокойно ловят эти камни. Нечётные ходы белых.
+
+```text
++-----------------+
+|X . . . O O X . .|
+|X O . O O X X . .|
+|X O . O X X X . .|
+|O O O O O X . . .|
+|X X O X X X . . .|
+|. X X O O X X 2 4|
+|X X O . O O X 1 3|
+|. X O O . O O X .|
+|. X O . . . O X .|
++-----------------+
+```
+
+Ход белых. Полезных пунктов больше нет, пора пасовать.
+
+```text
++-----------------+
+|X . . . O O X . .|
+|X O . O O X X . .|
+|X O . O X X X . .|
+|O O O O O X . . .|
+|X X O X X X . . .|
+|. X X O O X X X X|
+|X X O . O O X O O|
+|. X O O . O O X .|
+|. X O . . . O X .|
++-----------------+
+```
+
+*Статьи: [ExampleGame](https://senseis.xmp.net/?ExampleGame).*
+
+## 0.07 Мёртвые камни в конце партии
+
+Камень мёртв, если не может ни убежать, ни построить два глаза. После двух пасов такие камни просто снимают. Доставлять к ним свои не нужно. Если вы не согласны, играйте дальше и проверьте.
+
+Партия закончена. Слева вверху мертвы три чёрных камня, справа внизу два белых.
+
+```text
++-----------------+
+|X . . . O O X . .|
+|X O . O O X X . .|
+|X O . O X X X . .|
+|O O O O O X . . .|
+|X X O X X X . . .|
+|. X X O O X X X X|
+|X X O . O O X O O|
+|. X O O . O O X .|
+|. X O . . . O X .|
++-----------------+
+```
+
+Мёртвые камни сняты.
+
+```text
++-----------------+
+|. . . . O O X . .|
+|. O . O O X X . .|
+|. O . O X X X . .|
+|O O O O O X . . .|
+|X X O X X X . . .|
+|. X X O O X X X X|
+|X X O . O O X . .|
+|. X O O . O O X .|
+|. X O . . . O X .|
++-----------------+
+```
+
+*Статьи: [JapaneseCountingExample](https://senseis.xmp.net/?JapaneseCountingExample).*
+
+## 0.08 Два способа подсчёта и коми
+
+По территории считают пустые пункты и пленников. По площади считают пустые пункты и камни на доске. Победитель обычно один и тот же, разница бывает в одно очко. Коми — очки белым за то, что чёрные ходят первыми.
+
+По территории: чёрные 19 + 4 пленника = 23, белые 13 + 4 = 17. По площади: чёрные 44, белые 37.
+
+```text
++-----------------+
+|. . . . O O X . .|
+|. O . O O X X . .|
+|. O . O X X X . .|
+|O O O O O X . . .|
+|X X O X X X . . .|
+|. X X O O X X X X|
+|X X O . O O X . .|
+|. X O O . O O X .|
+|. X O . . . O X .|
++-----------------+
+```
+
+*Статьи: [ExampleGame](https://senseis.xmp.net/?ExampleGame).*
 
 ## 0.09 Атари и выход из него
 
@@ -92,9 +348,52 @@
  . . . . . . . . .
 ```
 
-**Задачи:** [Beginner Exercise 21](https://senseis.xmp.net/?BeginnerExercise21), [Beginner Exercise 116](https://senseis.xmp.net/?BeginnerExercise116), [Beginner Exercise 137](https://senseis.xmp.net/?BeginnerExercise137), [Beginner Exercise 186](https://senseis.xmp.net/?BeginnerExercise186), [Beginner Exercise 224](https://senseis.xmp.net/?BeginnerExercise224), [Kyu Exercise 6](https://senseis.xmp.net/?KyuExercise6), [Kyu Exercise 100](https://senseis.xmp.net/?KyuExercise100), [Kyu Exercise 116](https://senseis.xmp.net/?KyuExercise116), [Gokyo Shumyo, Section 1, Problem 57](https://senseis.xmp.net/?GokyoShumyoSection1Problem57), [Gokyo Shumyo, Section 6, Problem 18](https://senseis.xmp.net/?GokyoShumyoSection6Problem18).
+**Задачи:** [Beginner Exercise 21](https://senseis.xmp.net/?BeginnerExercise21), [Beginner Exercise 116](https://senseis.xmp.net/?BeginnerExercise116), [Beginner Exercise 137](https://senseis.xmp.net/?BeginnerExercise137), [Beginner Exercise 186](https://senseis.xmp.net/?BeginnerExercise186), [Beginner Exercise 224](https://senseis.xmp.net/?BeginnerExercise224).
 
 *Статьи: [DoubleAtari](https://senseis.xmp.net/?DoubleAtari).*
+
+## 0.11 Соединение и разрез
+
+Соединённые камни спасаются вместе, разрезанные защищаются порознь. Перед ходом найдите пункт, где соперник может встать между вашими камнями. Если он и вправду опасен, займите его.
+
+У чёрных один пункт разреза, на углу стены.
+
+```text
+ . . . . . . .
+ . X X X X . .
+ . O O O O X .
+ . . . . O X .
+ . . . . O X .
+ . . . . O X .
+ . . . . O X .
+ . . . . . . .
+```
+
+Слева чёрные ещё могут соединиться, справа белые уже разрезали. Нечётные ходы белых.
+
+```text
++-------------------------------------+
+|. . . . . . . . . . . . . . . . . . .|
+|. . . . . . . . . . . . . . . . . . .|
+|. . . O O X . . . . . . . O O X . . .|
+|. . O . X . . . . . . . O . X 1 . . .|
+|. . . . . . . . . . . . . . . . . . .|
+```
+
+**Осторожно.** Здесь чинить не нужно: белый камень в разрезе сразу попадёт в атари.
+
+```text
+ . . . . . . . .
+ . X X X X . X .
+ . O O O O X . .
+ . . . . O X . .
+ . . . . O X . .
+ . . . . O X . .
+ . . . . O X . .
+ . . . . . . . .
+```
+
+*Статьи: [CuttingPoint](https://senseis.xmp.net/?CuttingPoint), [Cut](https://senseis.xmp.net/?Cut).*
 
 ## 0.12 Прижать к краю
 
@@ -144,6 +443,49 @@
 
 *Статьи: [TwoEyes](https://senseis.xmp.net/?TwoEyes).*
 
+## 0.14 Как читать диаграммы и записи
+
+Цифры показывают порядок ходов. Камни без цифр уже стояли. Если нарисован только кусок доски, черта означает настоящий край. Буквами отмечают пункты, о которых говорит текст.
+
+Четыре хода на пустой доске. Нечётные ходы чёрных.
+
+```text
++---------+
+|. . . . .|
+|. . 3 2 .|
+|. 1 . . .|
+|. . 4 . .|
+|. . . . .|
++---------+
+```
+
+Позиция и два хода после неё. Нечётные ходы чёрных.
+
+```text
++---------+
+|. . . . .|
+|. . 1 . .|
+|. X O 2 .|
+|. O X . .|
+|. . . . .|
++---------+
+```
+
+Угол доски: сверху и слева край, справа и снизу доска продолжается. Нечётные ходы белых.
+
+```text
++------------------- 
+|. . . . . . . . . .
+|. . . 3 . . . . . .
+|. . 4 . . 1 . . 5 .
+|. . . X . . . . . .
+|. . . . . . . . . .
+|. . 2 . . . . . . .
+|. . . . . . . . . .
+```
+
+*Статьи: [HowToReadDiagrams](https://senseis.xmp.net/?HowToReadDiagrams).*
+
 ## 0.15 Начать с центра
 
 На 9×9 центр близко ко всем углам. Первый камень там помогает любому бою и подходит новичку. Белые часто отвечают в b, через один пункт. Дальше чёрные занимают другую сторону, а не гонятся за этим камнем.
@@ -181,6 +523,181 @@
 ```
 
 *Статьи: [9x9TengenOpenings](https://senseis.xmp.net/?9x9TengenOpenings).*
+
+## 0.16 Одна граница на двоих
+
+Границу строят оба. Толкайте её туда, где соперник ещё не закрылся, и закрывайте свои проходы. В конце между вашими камнями и чужими не должно остаться дыр.
+
+Начало: чёрные берут правую сторону, белые левую. Нечётные ходы чёрных.
+
+```text
++-----------------+
+|. . . . . . . . .|
+|. . . . . . . . .|
+|. . . . . . 1 . .|
+|. . 4 . . . . . .|
+|. . . . . . . . .|
+|. . . . . . 3 . .|
+|. . . . . . . . .|
+|. . 2 . . . . . .|
+|. . . . . . . . .|
++-----------------+
+```
+
+Та же партия позже. Белые закрывают левый край ходом 1, потом стороны делят верх. Нечётные ходы белых.
+
+```text
++-----------------+
+|. . . . 3 7 8 . .|
+|. . . 9 O 2 X . .|
+|. . . 5 4 6 X . .|
+|1 O O O O X . . .|
+|X X O X X X . . .|
+|. X X O O . X . .|
+|X X O X . O X . .|
+|. X O O . . O X .|
+|. X O . . . O . .|
++-----------------+
+```
+
+*Статьи: [ExampleGame](https://senseis.xmp.net/?ExampleGame).*
+
+## 0.17 Починить перед пасом
+
+Перед пасом обойдите взглядом свои цепочки. Есть ли атари? Есть ли разрез, после которого что-то теряется? Почините это сейчас. Лишний ход внутри может стоить очко, пропущенный разрез стоит группы.
+
+Чёрные ходом 1 ставят атари, белые отвечают захватом 2. Ход 3 грозит разрезом, белые чинят его ходом 4. Нечётные ходы чёрных.
+
+```text
++-----------------+
+|9 . . . O O X . .|
+|5 6 . O O X X . .|
+|7 8 . O X X X . .|
+|O O O O O X . . .|
+|X X O X X X . . .|
+|. X X O O 1 X . .|
+|X X O X 2 O X . .|
+|. X O O . 4 O X .|
+|. X O . . . O 3 .|
++-----------------+
+```
+
+*Статьи: [ExampleGame](https://senseis.xmp.net/?ExampleGame).*
+
+## 0.18 Лестница форы
+
+Фора нужна, чтобы у обоих был шанс. Начните с пяти камней. Выиграли три партии подряд — снимите один. Проиграли три подряд — верните. Первыми после форы ходят белые.
+
+Пять камней.
+
+```text
++-----------------+
+|. . . . . . . . .|
+|. . . . . . . . .|
+|. . X . . . X . .|
+|. . . . . . . . .|
+|. . . . X . . . .|
+|. . . . . . . . .|
+|. . X . . . X . .|
+|. . . . . . . . .|
+|. . . . . . . . .|
++-----------------+
+```
+
+Четыре.
+
+```text
++-----------------+
+|. . . . . . . . .|
+|. . . . . . . . .|
+|. . X . . . X . .|
+|. . . . . . . . .|
+|. . . . . . . . .|
+|. . . . . . . . .|
+|. . X . . . X . .|
+|. . . . . . . . .|
+|. . . . . . . . .|
++-----------------+
+```
+
+Три.
+
+```text
++-----------------+
+|. . . . . . . . .|
+|. . . . . . . . .|
+|. . . . . . X . .|
+|. . . . . . . . .|
+|. . . . . . . . .|
+|. . . . . . . . .|
+|. . X . . . X . .|
+|. . . . . . . . .|
+|. . . . . . . . .|
++-----------------+
+```
+
+Два.
+
+```text
++-----------------+
+|. . . . . . . . .|
+|. . . . . . . . .|
+|. . . . . . X . .|
+|. . . . . . . . .|
+|. . . . . . . . .|
+|. . . . . . . . .|
+|. . X . . . . . .|
+|. . . . . . . . .|
+|. . . . . . . . .|
++-----------------+
+```
+
+*Статьи: [HandicapStonePlacementOnSmallerBoards](https://senseis.xmp.net/?HandicapStonePlacementOnSmallerBoards).*
+
+## 0.19 Четыре вопроса перед ходом
+
+Кто сейчас в атари? Что изменил последний ход соперника? Где меня могут разрезать? Где самое большое открытое место? Отвечайте по порядку. Если на первый вопрос ответ «я», остальные подождут.
+
+После хода 5 белые заметили атари и добавили камень 6. Нечётные ходы чёрных.
+
+```text
++-----------------+
+|. . . . . . . . .|
+|. . . . . . . . .|
+|. . . . . . X . .|
+|. . O . . . . . .|
+|. 3 4 . . . . . .|
+|6 2 1 . . . X . .|
+|7 5 . . . . . . .|
+|. . O . . . . . .|
+|. . . . . . . . .|
++-----------------+
+```
+
+**Осторожно.** Одного камня не хватило: чёрные ходом 2 сняли два белых. Нечётные ходы белых.
+
+```text
++-----------------+
+|. . . . . . . . .|
+|. . . . . . . . .|
+|. . . . . . X . .|
+|. 1 O . . . . . .|
+|2 X O . . . . . .|
+|O O X . . . X . .|
+|X X . . . . . . .|
+|. . O . . . . . .|
+|. . . . . . . . .|
++-----------------+
+```
+
+*Статьи: [ExampleGame](https://senseis.xmp.net/?ExampleGame), [FourQuestionsForEveryone](https://senseis.xmp.net/?FourQuestionsForEveryone).*
+
+## 0.20 Этикет и как держать камень
+
+Поздоровайтесь перед партией и поблагодарите после. Не держите руку в чаше, пока думаете. Пленных кладите на виду. Камень берут между указательным и средним пальцем. Первый ход чёрные по обычаю делают в правом верхнем углу.
+
+
+*Статьи: [HowToHoldAndPlayAGoStone](https://senseis.xmp.net/?HowToHoldAndPlayAGoStone), [PlayingTheFirstMoveInTheUpperRightCorner](https://senseis.xmp.net/?PlayingTheFirstMoveInTheUpperRightCorner), [GoodHabits](https://senseis.xmp.net/?GoodHabits).*
 
 # Ближний бой, 25–18 кю
 
@@ -320,7 +837,7 @@
 |. . . . . . . .
 ```
 
-**Задачи:** [Beginner Exercise 11](https://senseis.xmp.net/?BeginnerExercise11), [Beginner Exercise 217](https://senseis.xmp.net/?BeginnerExercise217), [Beginner Exercise 297](https://senseis.xmp.net/?BeginnerExercise297), [Kyu Exercise 75](https://senseis.xmp.net/?KyuExercise75), [Gokyo Shumyo, Section 1, Problem 48](https://senseis.xmp.net/?GokyoShumyoSection1Problem48), [Gokyo Shumyo, Section 1, Problem 95](https://senseis.xmp.net/?GokyoShumyoSection1Problem95).
+**Задачи:** [Beginner Exercise 11](https://senseis.xmp.net/?BeginnerExercise11), [Beginner Exercise 217](https://senseis.xmp.net/?BeginnerExercise217), [Beginner Exercise 297](https://senseis.xmp.net/?BeginnerExercise297).
 
 *Статьи: [Net](https://senseis.xmp.net/?Net).*
 
@@ -414,6 +931,56 @@
 **Задачи:** [Ladder Exercise 2](https://senseis.xmp.net/?LadderExercise2), [Beginner Exercise 19](https://senseis.xmp.net/?BeginnerExercise19), [Beginner Exercise 21](https://senseis.xmp.net/?BeginnerExercise21), [Beginner Exercise 65](https://senseis.xmp.net/?BeginnerExercise65), [Beginner Exercise 81](https://senseis.xmp.net/?BeginnerExercise81), [Beginner Exercise 87](https://senseis.xmp.net/?BeginnerExercise87), [Beginner Exercise 90](https://senseis.xmp.net/?BeginnerExercise90), [Beginner Exercise 100](https://senseis.xmp.net/?BeginnerExercise100), [Beginner Exercise 151](https://senseis.xmp.net/?BeginnerExercise151), [Beginner Exercise 152](https://senseis.xmp.net/?BeginnerExercise152).
 
 *Статьи: [Oiotoshi](https://senseis.xmp.net/?Oiotoshi).*
+
+## 1.06 Лестница, сеть или прямое атари
+
+Проверяйте по очереди. Можно снять сразу? Ставьте атари. Убежит? Ищите сеть: она не зависит от дальних камней. Сеть не держит? Прочитайте лестницу до самого края.
+
+Белые разрезали ходом 1. Этот камень можно поймать тремя способами. Нечётные ходы белых.
+
+```text
++------------- 
+|. . . . . . .
+|. . O O X . .
+|. . O X . X .
+|. . O X . . .
+|. O X 1 . . .
+|. O X . . . .
+|. . X . . . .
+|. . . . . . .
+```
+
+Сеть: белые бегут, но выхода нет. Нечётные ходы белых.
+
+```text
++------------- 
+|. . . . . . .
+|. . O O X . .
+|. . O X 6 X .
+|. . O X 5 . .
+|. O X 1 2 9 .
+|. O X 3 7 8 .
+|. . X A 4 . .
+|. . . . . . .
+```
+
+Лестница тоже ловит, но даёт белым поставить встречный камень далеко отсюда. Нечётные ходы белых.
+
+```text
++------------- 
+|. . . . . . .
+|. . O O X . .
+|. . O X . X .
+|. . O X . . .
+|. O X 1 2 . .
+|. O X 3 . . .
+|. . X 4 . . .
+|. . . . . . .
+```
+
+**Задачи:** [Beginner Exercise 11](https://senseis.xmp.net/?BeginnerExercise11), [Beginner Exercise 217](https://senseis.xmp.net/?BeginnerExercise217), [Beginner Exercise 297](https://senseis.xmp.net/?BeginnerExercise297).
+
+*Статьи: [NetVersusLadder](https://senseis.xmp.net/?NetVersusLadder).*
 
 ## 1.07 Захватить или убить
 
@@ -542,6 +1109,97 @@
 
 *Статьи: [TheEmptyTriangleIsBad](https://senseis.xmp.net/?TheEmptyTriangleIsBad).*
 
+## 1.11 Прыжок, косой ход, ход конём
+
+Чем дальше шаг, тем быстрее вы идёте и тем легче вас разрезать. Косой ход держится: у него два способа соединиться. Прыжок режут редко. У хода конём разрез настоящий, проверяйте его первым.
+
+Косой ход: белые займут a, чёрные ответят b.
+
+```text
+ . . . .
+ . X b .
+ . a X .
+ . . . .
+```
+
+Белые режут прыжок без поддержки, и чёрные справляются. Нечётные ходы белых.
+
+```text
+ . . . . . .
+ . . . 3 . .
+ . 6 X 1 X .
+ . . 5 2 4 .
+ . . a . . .
+ . . . . . .
+```
+
+Чёрные разрезают ход конём. Без поддержки рядом это часто укрепляет белых. Нечётные ходы чёрных.
+
+```text
+ . . . . .
+ . O 2 3 .
+ . . 1 O .
+ . . 4 . .
+ . . . . .
+```
+
+**Осторожно.** Когда рядом стоят два камня режущего, тот же разрез очень опасен. Нечётные ходы чёрных.
+
+```text
+ . . . . .
+ . . . X .
+ . O 2 3 .
+ . . 1 O .
+ . . X . .
+ . . . . .
+```
+
+*Статьи: [Connection](https://senseis.xmp.net/?Connection), [CuttingTheOnePointJump](https://senseis.xmp.net/?CuttingTheOnePointJump), [CuttingTheKeima](https://senseis.xmp.net/?CuttingTheKeima).*
+
+## 1.12 Рефлексы ближнего боя
+
+Есть ответы, которые стоит проверить первыми. Атари — вытянуться. Касание — ханэ. Заглянули в разрез — соединиться. Толкнули между камней — закрыть дорогу. Это кандидаты, а не приказы: сначала посмотрите, нет ли хода лучше.
+
+Атари: вытянуться. Нечётные ходы белых.
+
+```text
+ . . . . .
+ . X O . .
+ . O X 1 .
+ . . 2 . .
+ . . . . .
+```
+
+Касание: ханэ. Нечётные ходы белых.
+
+```text
+ . . . .
+ . 2 a .
+ . 1 X .
+ . . . .
+```
+
+Заглянули в разрез: соединиться. Нечётные ходы белых.
+
+```text
+ . . . . .
+ . X 2 X .
+ . . 1 . .
+ . . . . .
+```
+
+Толкнули: закрыть. Нечётные ходы белых.
+
+```text
+ . . . . .
+ . . 2 . .
+ . X 1 X .
+ . . O . .
+ . . . . .
+```
+
+*Статьи: [BasicInstinct](https://senseis.xmp.net/?BasicInstinct).*
+
 ## 1.13 Настоящий и ложный глаз
 
 Глаз ложный, если камни вокруг него можно поставить в атари и заставить закрыть пункт. В центре соперник портит глаз двумя диагоналями, у края и в углу хватает одной.
@@ -584,6 +1242,45 @@ a — ложный глаз: белые закроют b и c, и придётс
 **Задачи:** [Beginner Exercise 4](https://senseis.xmp.net/?BeginnerExercise4), [Beginner Exercise 7](https://senseis.xmp.net/?BeginnerExercise7), [Beginner Exercise 11](https://senseis.xmp.net/?BeginnerExercise11), [Beginner Exercise 12](https://senseis.xmp.net/?BeginnerExercise12), [Beginner Exercise 25](https://senseis.xmp.net/?BeginnerExercise25), [Beginner Exercise 28](https://senseis.xmp.net/?BeginnerExercise28), [Beginner Exercise 34](https://senseis.xmp.net/?BeginnerExercise34), [Beginner Exercise 36](https://senseis.xmp.net/?BeginnerExercise36), [Beginner Exercise 37](https://senseis.xmp.net/?BeginnerExercise37), [Beginner Exercise 38](https://senseis.xmp.net/?BeginnerExercise38).
 
 *Статьи: [FalseEye](https://senseis.xmp.net/?FalseEye).*
+
+## 1.14 Глаз на краю, в углу и в центре
+
+Край доски работает за вас. Самая маленькая группа с двумя глазами стоит в углу 6 камней, на стороне 8, в центре 10. Когда группе нужны глаза, ведите её к краю.
+
+Угол: 6 камней.
+
+```text
++----------- 
+|. X . X O .
+|X X X X O .
+|O O O O O .
+|. . . . . .
+```
+
+Сторона: 8 камней.
+
+```text
+ . . . . . . . . .
+ . O O O O O O O .
+ . O X X X X X O .
+ . O X . X . X O .
+ ----------------- 
+```
+
+Центр: 10 камней.
+
+```text
+ . . . . . . . .
+ . . . O O O O .
+ . O O O X X O .
+ . O X X . X O .
+ . O X . X X O .
+ . O X X O O O .
+ . O O O O . . .
+ . . . . . . . .
+```
+
+*Статьи: [SmallestGroupWithTwoEyes](https://senseis.xmp.net/?SmallestGroupWithTwoEyes).*
 
 ## 1.15 Три пункта: прямая и изогнутая тройка
 
@@ -646,6 +1343,71 @@ a — ложный глаз: белые закроют b и c, и придётс
 ```
 
 *Статьи: [StraightFour](https://senseis.xmp.net/?StraightFour), [PyramidFour](https://senseis.xmp.net/?PyramidFour).*
+
+## 1.17 Убить: сначала сузить, потом поставить внутрь
+
+Чем больше места внутри, тем легче сделать два глаза. Поэтому начните снаружи: ханэ отнимает пространство. Когда осталась мёртвая форма, займите её жизненный пункт.
+
+Ханэ 1 сужает место, ход 3 занимает жизненный пункт. Нечётные ходы белых.
+
+```text
++----------- 
+|. 2 1 a b .
+|3 . X O O .
+|. . X O . .
+|X X X O . .
+|. O O . O .
+|. O . . . .
+|. . . . . .
+```
+
+Прямая тройка: белый камень уже стоит в середине, второго глаза не будет.
+
+```text
++------------- 
+|. . . . . . .
+|. X X X X X .
+|. X . O . X .
+|. X X X X X .
+|. . . . . . .
+```
+
+**Задачи:** [Beginner Exercise 17](https://senseis.xmp.net/?BeginnerExercise17), [Beginner Exercise 21](https://senseis.xmp.net/?BeginnerExercise21), [Beginner Exercise 22](https://senseis.xmp.net/?BeginnerExercise22), [Beginner Exercise 29](https://senseis.xmp.net/?BeginnerExercise29), [Beginner Exercise 45](https://senseis.xmp.net/?BeginnerExercise45), [Beginner Exercise 51](https://senseis.xmp.net/?BeginnerExercise51), [Beginner Exercise 52](https://senseis.xmp.net/?BeginnerExercise52), [Beginner Exercise 56](https://senseis.xmp.net/?BeginnerExercise56), [Beginner Exercise 57](https://senseis.xmp.net/?BeginnerExercise57), [Beginner Exercise 78](https://senseis.xmp.net/?BeginnerExercise78).
+
+*Статьи: [ThereIsDeathInTheHane](https://senseis.xmp.net/?ThereIsDeathInTheHane), [KillingShapes](https://senseis.xmp.net/?KillingShapes).*
+
+## 1.18 Выжить: расширить или занять жизненный пункт
+
+Сначала посчитайте место. Четыре пункта в ряд уже живут: на ход с одной стороны ответьте с другой. Если места всего три, занимайте середину. Если можно стать шире, сравните оба хода до конца.
+
+Четыре в ряд: на 1 чёрные отвечают 2. Нечётные ходы белых.
+
+```text
++------------- 
+|. 1 2 . X O .
+|X X X X X O .
+|O X . . O . .
+|O O O O . O .
+|. . . . . . .
+```
+
+Три в ряд: чёрные живут, если первыми займут a.
+
+```text
++----------------- 
+|. . . . . . . . .
+|. . . . . . . . .
+|. O O O O O O O .
+|. O X X X X X O .
+|. O X . a . X O .
+|. O X X X X X O .
+|. O O O O O O O .
+|. . . . . . . . .
+```
+
+**Задачи:** [Beginner Exercise 11](https://senseis.xmp.net/?BeginnerExercise11), [Beginner Exercise 56](https://senseis.xmp.net/?BeginnerExercise56), [Beginner Exercise 76](https://senseis.xmp.net/?BeginnerExercise76), [Beginner Exercise 85](https://senseis.xmp.net/?BeginnerExercise85), [Beginner Exercise 135](https://senseis.xmp.net/?BeginnerExercise135), [Beginner Exercise 139](https://senseis.xmp.net/?BeginnerExercise139), [Beginner Exercise 140](https://senseis.xmp.net/?BeginnerExercise140), [Beginner Exercise 176](https://senseis.xmp.net/?BeginnerExercise176), [Beginner Exercise 177](https://senseis.xmp.net/?BeginnerExercise177), [Beginner Exercise 208](https://senseis.xmp.net/?BeginnerExercise208).
+
+*Статьи: [AliveIntroductory](https://senseis.xmp.net/?AliveIntroductory), [KillingShapes](https://senseis.xmp.net/?KillingShapes).*
 
 ## 1.19 Касание на 9×9
 
@@ -826,6 +1588,51 @@ a — ложный глаз: белые закроют b и c, и придётс
 
 *Статьи: [TheArtOf9x9Go/game1](https://senseis.xmp.net/?TheArtOf9x9Go/game1).*
 
+## 1.23 Короткая лестница
+
+На 9×9 лестница кончается через несколько ходов. Проведите её глазами до края. Если на дороге стоит чужой камень, она сломается, а у вас останется много разрезов.
+
+Чёрные начинают лестницу. Дочитайте её до угла сами. Нечётные ходы чёрных.
+
+```text
++--------------- 
+|. . . . . . . .
+|. . . . . . . .
+|. . . 1 . . . .
+|. . . O X . . .
+|. . X X O O O .
+|. . . O . . . .
+|. . . O . O . .
+|. . . . . . . .
+```
+
+Вдоль края зигзага нет, но это тоже лестница: белые ползут, чёрные идут над ними. Нечётные ходы чёрных.
+
+```text
++----------------- 
+|. A 8 6 4 2 O X .
+|. . 9 7 5 3 1 . .
+|. . . . . . . . .
+```
+
+**Осторожно.** Камни на пути меняют ответ. Здесь чёрным приходится свернуть с обычного зигзага. Нечётные ходы белых.
+
+```text
++------------------- 
+|. . . . . . . . . .
+|. . . . . . O . . .
+|. . . . O 8 A . . .
+|. . . 2 4 7 9 . . .
+|. . X 1 3 5 X X X .
+|. X O O X 6 . . . .
+|. . X X . . . . . .
+|. . . . . . . . . .
+```
+
+**Задачи:** [Ladder exercise 1](https://senseis.xmp.net/?Ladderexercise1), [Beginner Exercise 190](https://senseis.xmp.net/?BeginnerExercise190).
+
+*Статьи: [Ladder](https://senseis.xmp.net/?Ladder).*
+
 ## 1.24 Не давать атари без цели
 
 Атари заставляет соперника вытянуться и стать сильнее. Ещё оно закрывает ваши же будущие ходы. Перед атари ответьте: что я получу после его ответа?
@@ -840,6 +1647,20 @@ a — ложный глаз: белые закроют b и c, и придётс
 ```
 
 *Статьи: [Crosscut](https://senseis.xmp.net/?Crosscut).*
+
+## 1.25 Полезные привычки
+
+После каждого хода соперника осмотрите всю доску, а не только место боя. Думайте и в его время. Раз в двадцать ходов прикиньте счёт. Не говорите «атари» вслух: взрослому сопернику это мешает.
+
+
+*Статьи: [GoodHabits](https://senseis.xmp.net/?GoodHabits).*
+
+## 1.26 Как пережить серию поражений
+
+Проиграть несколько раз подряд — обычное дело на любом уровне. Возьмите одну партию и найдите один ход, после которого стало плохо. Сыграйте с этого места ещё раз. Остальные ошибки оставьте на завтра.
+
+
+*Статьи: [BeginnerFrustrations](https://senseis.xmp.net/?BeginnerFrustrations).*
 
 # Жизнь группы, 18–14 кю
 
@@ -913,7 +1734,7 @@ a — ложный глаз: белые закроют b и c, и придётс
  . . . . . . . . . . .
 ```
 
-**Задачи:** [Beginner Exercise 11](https://senseis.xmp.net/?BeginnerExercise11), [Beginner Exercise 13](https://senseis.xmp.net/?BeginnerExercise13), [Beginner Exercise 28](https://senseis.xmp.net/?BeginnerExercise28), [Beginner Exercise 61](https://senseis.xmp.net/?BeginnerExercise61), [Gokyo Shumyo, Section 1, Problem 32](https://senseis.xmp.net/?GokyoShumyoSection1Problem32), [Gokyo Shumyo, Section 1, Problem 42](https://senseis.xmp.net/?GokyoShumyoSection1Problem42).
+**Задачи:** [Beginner Exercise 11](https://senseis.xmp.net/?BeginnerExercise11), [Beginner Exercise 13](https://senseis.xmp.net/?BeginnerExercise13), [Beginner Exercise 28](https://senseis.xmp.net/?BeginnerExercise28), [Beginner Exercise 61](https://senseis.xmp.net/?BeginnerExercise61).
 
 *Статьи: [SixDieButEightLive](https://senseis.xmp.net/?SixDieButEightLive).*
 
@@ -986,7 +1807,7 @@ a — ложный глаз: белые закроют b и c, и придётс
 |. . . . . . . .
 ```
 
-**Задачи:** [Kyu Exercise 89](https://senseis.xmp.net/?KyuExercise89), [Kyu Exercise 90](https://senseis.xmp.net/?KyuExercise90), [Tsumego From Games 7](https://senseis.xmp.net/?TsumegoFromGames7), [Tsumego From Games 93](https://senseis.xmp.net/?TsumegoFromGames93), [TsumegoFromGames101](https://senseis.xmp.net/?TsumegoFromGames101), [Gokyo Shumyo, Section 1, Problem 6](https://senseis.xmp.net/?GokyoShumyoSection1Problem6), [Gokyo Shumyo, Section 1, Problem 38](https://senseis.xmp.net/?GokyoShumyoSection1Problem38), [Gokyo Shumyo, Section 1, Problem 71](https://senseis.xmp.net/?GokyoShumyoSection1Problem71), [Gokyo Shumyo, Section 1, Problem 79](https://senseis.xmp.net/?GokyoShumyoSection1Problem79), [Gokyo Shumyo, Section 1, Problem 80](https://senseis.xmp.net/?GokyoShumyoSection1Problem80).
+**Задачи:** [Kyu Exercise 89](https://senseis.xmp.net/?KyuExercise89), [Kyu Exercise 90](https://senseis.xmp.net/?KyuExercise90).
 
 *Статьи: [LGroup](https://senseis.xmp.net/?LGroup).*
 
@@ -1051,7 +1872,7 @@ a — ложный глаз: белые закроют b и c, и придётс
 |. . . . . . . .
 ```
 
-**Задачи:** [Kyu Exercise 49](https://senseis.xmp.net/?KyuExercise49), [TsumegoFromGames101](https://senseis.xmp.net/?TsumegoFromGames101), [Gokyo Shumyo, Section 2, Problem 1](https://senseis.xmp.net/?GokyoShumyoSection2Problem1), [Gokyo Shumyo, Section 2, Problem 5](https://senseis.xmp.net/?GokyoShumyoSection2Problem5), [Xuanxuan Qijing Problem 246](https://senseis.xmp.net/?XuanxuanQijingProblem246).
+**Задачи:** [Kyu Exercise 49](https://senseis.xmp.net/?KyuExercise49).
 
 *Статьи: [L1Group](https://senseis.xmp.net/?L1Group).*
 
@@ -1111,7 +1932,7 @@ a — ложный глаз: белые закроют b и c, и придётс
 |. . . . . . .
 ```
 
-**Задачи:** [Beginner Exercise 5](https://senseis.xmp.net/?BeginnerExercise5), [Kyu Exercise 2](https://senseis.xmp.net/?KyuExercise2), [Kyu Exercise 24](https://senseis.xmp.net/?KyuExercise24), [Tsumego From Games 52](https://senseis.xmp.net/?TsumegoFromGames52), [TsumegoFromGames101](https://senseis.xmp.net/?TsumegoFromGames101), [Endgame Problem 3](https://senseis.xmp.net/?EndgameProblem3), [Gokyo Seimyo Volume 3 Problem 88](https://senseis.xmp.net/?GokyoSeimyoVolume3Problem88), [Gokyo Shumyo, Section 1, Problem 1](https://senseis.xmp.net/?GokyoShumyoSection1Problem1), [Gokyo Shumyo, Section 1, Problem 3](https://senseis.xmp.net/?GokyoShumyoSection1Problem3), [Gokyo Shumyo, Section 1, Problem 6](https://senseis.xmp.net/?GokyoShumyoSection1Problem6).
+**Задачи:** [Beginner Exercise 5](https://senseis.xmp.net/?BeginnerExercise5), [Kyu Exercise 2](https://senseis.xmp.net/?KyuExercise2), [Kyu Exercise 24](https://senseis.xmp.net/?KyuExercise24).
 
 *Статьи: [BentFourInTheCorner](https://senseis.xmp.net/?BentFourInTheCorner), [BentFourInTheCornerIsDead](https://senseis.xmp.net/?BentFourInTheCornerIsDead).*
 
@@ -1713,7 +2534,7 @@ L с двумя добавками жива, но на ханэ нужно от�
 |. . . . . . .
 ```
 
-**Задачи:** [Kyu Exercise 44](https://senseis.xmp.net/?KyuExercise44), [Gokyo Shumyo, Section 1, Problem 79](https://senseis.xmp.net/?GokyoShumyoSection1Problem79), [Gokyo Shumyo, Section 2, Problem 9](https://senseis.xmp.net/?GokyoShumyoSection2Problem9), [Gokyo Shumyo, Section 3, Problem 7](https://senseis.xmp.net/?GokyoShumyoSection3Problem7), [Gokyo Shumyo, Section 3, Problem 32](https://senseis.xmp.net/?GokyoShumyoSection3Problem32), [Shikatsu Myoki Tsumego Series 18](https://senseis.xmp.net/?ShikatsuMyokiTsumegoSeries18), [Leather Scroll Problem 80](https://senseis.xmp.net/?LeatherScrollProblem80), [Xuanxuan Qijing Problem 70](https://senseis.xmp.net/?XuanxuanQijingProblem70).
+**Задачи:** [Kyu Exercise 44](https://senseis.xmp.net/?KyuExercise44).
 
 *Статьи: [JGroup](https://senseis.xmp.net/?JGroup).*
 
@@ -1791,7 +2612,7 @@ L с двумя добавками жива, но на ханэ нужно от�
 |. . . . . . . .
 ```
 
-**Задачи:** [Beginner Exercise 277](https://senseis.xmp.net/?BeginnerExercise277), [Kyu Exercise 85](https://senseis.xmp.net/?KyuExercise85), [Gokyo Shumyo, Section 3, Problem 81](https://senseis.xmp.net/?GokyoShumyoSection3Problem81).
+**Задачи:** [Beginner Exercise 277](https://senseis.xmp.net/?BeginnerExercise277), [Kyu Exercise 85](https://senseis.xmp.net/?KyuExercise85).
 
 *Статьи: [TripodGroup](https://senseis.xmp.net/?TripodGroup).*
 
@@ -1905,8 +2726,6 @@ a для чёрных, b для белых.
 |. . . O O . . . .
 |. . . . . . . . .
 ```
-
-**Задачи:** [Gokyo Shumyo, Section 5, Problem 27](https://senseis.xmp.net/?GokyoShumyoSection5Problem27), [Gokyo Shumyo, Section 5, Problem 31](https://senseis.xmp.net/?GokyoShumyoSection5Problem31), [Gokyo Shumyo, Section 5, Problem 32](https://senseis.xmp.net/?GokyoShumyoSection5Problem32).
 
 *Статьи: [CranesNestTesuji](https://senseis.xmp.net/?CranesNestTesuji).*
 

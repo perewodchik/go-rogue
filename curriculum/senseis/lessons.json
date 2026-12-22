@@ -1,5 +1,348 @@
 [
  {
+  "id": "0.01",
+  "title": "Доска, ходы и дыхания",
+  "skill": "Находишь дыхания камня и группы",
+  "idea": "Камни ставят на пересечения линий и больше не двигают. Пустые соседние пункты по линиям называются дыханиями. Соседние камни одного цвета дышат вместе. По диагонали камни не соседи.",
+  "diagrams": [
+   {
+    "text": "У камня в углу два дыхания, у края три, в центре четыре",
+    "page": "LibertyIntroductory",
+    "original": "Liberties of single stones",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 19,
+     "title": "Liberties of single stones",
+     "url": "http://senseis.xmp.net/?LibertyIntroductory",
+     "black": [],
+     "white": [],
+     "labels": [],
+     "marks": [
+      "ba",
+      "da",
+      "fa",
+      "ab",
+      "eb",
+      "cc",
+      "bd",
+      "dd",
+      "ce"
+     ],
+     "moves": [
+      [
+       "B",
+       "aa"
+      ],
+      [
+       "W",
+       "ea"
+      ],
+      [
+       "B",
+       "cd"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Два камня вместе: шесть дыханий",
+    "page": "LibertyIntroductory",
+    "original": "In the same chain",
+    "first": "",
+    "sgf": {
+     "size": 19,
+     "title": "In the same chain",
+     "url": "http://senseis.xmp.net/?LibertyIntroductory",
+     "black": [
+      "ij",
+      "jj"
+     ],
+     "white": [],
+     "labels": [],
+     "marks": [
+      "ii",
+      "ji",
+      "hj",
+      "ij",
+      "jj",
+      "kj",
+      "ik",
+      "jk"
+     ],
+     "moves": []
+    }
+   },
+   {
+    "text": "У цепочки из четырёх камней девять дыханий. Верхний камень соединён с ней по линии",
+    "page": "LibertyIntroductory",
+    "original": "Nine liberties",
+    "first": "",
+    "sgf": {
+     "size": 19,
+     "title": "Nine liberties",
+     "url": "http://senseis.xmp.net/?LibertyIntroductory",
+     "black": [
+      "ed",
+      "ce",
+      "de",
+      "ee"
+     ],
+     "white": [],
+     "labels": [],
+     "marks": [
+      "ec",
+      "cd",
+      "dd",
+      "ed",
+      "fd",
+      "be",
+      "fe",
+      "cf",
+      "df",
+      "ef",
+      "fc"
+     ],
+     "moves": []
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "LibertyIntroductory"
+  ]
+ },
+ {
+  "id": "0.02",
+  "title": "Захват",
+  "skill": "Снимаешь камни в один ход",
+  "idea": "Займите последнее дыхание, и камень соперника снимается с доски. Цепочку снимают только целиком. Когда у камня осталось одно дыхание, это атари: захват возможен следующим ходом.",
+  "diagrams": [
+   {
+    "text": "Чёрные занимают последнее дыхание",
+    "page": "RulesOfGoIntroductory",
+    "original": "Black captures",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 5,
+     "title": "Black captures",
+     "url": "http://senseis.xmp.net/?RulesOfGoIntroductory",
+     "black": [
+      "bc",
+      "dc",
+      "cd"
+     ],
+     "white": [
+      "cc"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "cb"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Камень снят, пункт снова пуст",
+    "page": "RulesOfGoIntroductory",
+    "original": "After the move",
+    "first": "",
+    "sgf": {
+     "size": 5,
+     "title": "After the play",
+     "url": "http://senseis.xmp.net/?RulesOfGoIntroductory",
+     "black": [
+      "cb",
+      "bc",
+      "dc",
+      "cd"
+     ],
+     "white": [],
+     "labels": [],
+     "marks": [],
+     "moves": []
+    }
+   },
+   {
+    "text": "Три белых камня снимаются одним ходом",
+    "page": "RulesOfGoIntroductory",
+    "original": "Black captures three stones",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 5,
+     "title": "Black captures three stones",
+     "url": "http://senseis.xmp.net/?RulesOfGoIntroductory",
+     "black": [
+      "ca",
+      "bb"
+     ],
+     "white": [
+      "aa",
+      "ba",
+      "ab"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "ac"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": {
+   "text": "Один ход может снять сразу две группы, если последнее дыхание у них общее.",
+   "page": "RulesOfGoIntroductory",
+   "original": "Black captures 5 stones",
+   "first": "Нечётные ходы чёрных.",
+   "sgf": {
+    "size": 5,
+    "title": "Black captures 5 stones",
+    "url": "http://senseis.xmp.net/?RulesOfGoIntroductory",
+    "black": [
+     "ba",
+     "eb",
+     "bc",
+     "dc",
+     "cd",
+     "dd"
+    ],
+    "white": [
+     "ca",
+     "da",
+     "ea",
+     "db",
+     "cc",
+     "bd"
+    ],
+    "labels": [],
+    "marks": [],
+    "moves": [
+     [
+      "B",
+      "cb"
+     ]
+    ]
+   }
+  },
+  "problems": [],
+  "pages": [
+   "RulesOfGoIntroductory"
+  ]
+ },
+ {
+  "id": "0.03",
+  "title": "Запрет самоубийства и его исключение",
+  "skill": "Знаешь, когда ход внутрь чужой группы разрешён",
+  "idea": "Нельзя поставить камень так, чтобы у него не осталось дыханий. Исключение одно: ход разрешён, если он снимает чужие камни. Сначала уберите пленников, потом считайте дыхания.",
+  "diagrams": [
+   {
+    "text": "Угол — глаз белых. Пока слева от них есть свободный пункт, чёрным в угол нельзя",
+    "page": "DeadIntroductory",
+    "original": "Dead?",
+    "first": "",
+    "sgf": {
+     "size": 9,
+     "title": "Dead?",
+     "url": "http://senseis.xmp.net/?DeadIntroductory",
+     "black": [
+      "fa",
+      "fb",
+      "gc",
+      "hc",
+      "ic"
+     ],
+     "white": [
+      "ha",
+      "hb",
+      "ib"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": []
+    }
+   },
+   {
+    "text": "Внешний пункт занят. Теперь ход в угол снимает всю белую группу",
+    "page": "DeadIntroductory",
+    "original": "Dead",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 9,
+     "title": "Dead",
+     "url": "http://senseis.xmp.net/?DeadIntroductory",
+     "black": [
+      "fa",
+      "ga",
+      "fb",
+      "gb",
+      "gc",
+      "hc",
+      "ic"
+     ],
+     "white": [
+      "ha",
+      "hb",
+      "ib"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "ia"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": {
+   "text": "Кажется, что у белого камня нет дыханий. Но он снимает два чёрных, и дыхание появляется.",
+   "page": "RulesOfGoIntroductory",
+   "original": "White captures",
+   "first": "Нечётные ходы белых.",
+   "sgf": {
+    "size": 5,
+    "title": "White captures",
+    "url": "http://senseis.xmp.net/?RulesOfGoIntroductory",
+    "black": [
+     "da",
+     "ab",
+     "db",
+     "bc",
+     "cc",
+     "ad"
+    ],
+    "white": [
+     "bb",
+     "cb",
+     "eb",
+     "dc",
+     "bd",
+     "cd"
+    ],
+    "labels": [],
+    "marks": [],
+    "moves": [
+     [
+      "W",
+      "ac"
+     ]
+    ]
+   }
+  },
+  "problems": [],
+  "pages": [
+   "DeadIntroductory",
+   "RulesOfGoIntroductory"
+  ]
+ },
+ {
   "id": "0.04",
   "title": "Ко",
   "skill": "Понимаешь, почему нельзя сразу взять обратно",
@@ -89,6 +432,531 @@
   "problems": [],
   "pages": [
    "Ko"
+  ]
+ },
+ {
+  "id": "0.05",
+  "title": "Территория и площадь",
+  "skill": "Отличаешь границу от незакрытой дыры",
+  "idea": "Территория — пустые пункты, которые окружила живая группа и где соперник уже не выживет. Площадь — эти же пункты вместе с вашими камнями. Один незакрытый проход, и территории пока нет.",
+  "diagrams": [
+   {
+    "text": "У чёрных 21 пункт территории. Край доски помогает окружать",
+    "page": "Territory",
+    "original": "Artificial example",
+    "first": "",
+    "sgf": {
+     "size": 19,
+     "title": "Artificial example",
+     "url": "http://senseis.xmp.net/?Territory",
+     "black": [
+      "kp",
+      "lp",
+      "mp",
+      "np",
+      "op",
+      "pp",
+      "qp",
+      "rp",
+      "sp",
+      "kq",
+      "rq",
+      "kr",
+      "rr",
+      "ks",
+      "rs"
+     ],
+     "white": [],
+     "labels": [],
+     "marks": [],
+     "moves": []
+    }
+   },
+   {
+    "text": "По площади у чёрных 13 пунктов, у белых 12",
+    "page": "RulesOfGoIntroductory",
+    "original": "Final position",
+    "first": "",
+    "sgf": {
+     "size": 5,
+     "title": "Final position",
+     "url": "http://senseis.xmp.net/?RulesOfGoIntroductory",
+     "black": [
+      "ab",
+      "cb",
+      "db",
+      "eb",
+      "bc",
+      "cc",
+      "dc"
+     ],
+     "white": [
+      "ac",
+      "ec",
+      "ad",
+      "bd",
+      "cd",
+      "dd",
+      "ed"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": []
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "Territory",
+   "RulesOfGoIntroductory"
+  ]
+ },
+ {
+  "id": "0.06",
+  "title": "Когда пасовать",
+  "skill": "Видишь, что выгодных ходов не осталось",
+  "idea": "Пас — тоже ход. Пасуйте, когда границы закрыты, чинить нечего и захватывать нечего. Два паса подряд заканчивают партию. Если сомневаетесь, сначала проверьте каждую границу.",
+  "diagrams": [
+   {
+    "text": "Белые режут ходом 1, но чёрные спокойно ловят эти камни",
+    "page": "ExampleGame",
+    "original": "White's attempt",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 9,
+     "title": "White's attempt",
+     "url": "http://senseis.xmp.net/?ExampleGame",
+     "black": [
+      "aa",
+      "ga",
+      "ab",
+      "fb",
+      "gb",
+      "ac",
+      "ec",
+      "fc",
+      "gc",
+      "fd",
+      "ae",
+      "be",
+      "de",
+      "ee",
+      "fe",
+      "bf",
+      "cf",
+      "ff",
+      "gf",
+      "ag",
+      "bg",
+      "gg",
+      "bh",
+      "hh",
+      "bi",
+      "hi"
+     ],
+     "white": [
+      "ea",
+      "fa",
+      "bb",
+      "db",
+      "eb",
+      "bc",
+      "dc",
+      "ad",
+      "bd",
+      "cd",
+      "dd",
+      "ed",
+      "ce",
+      "df",
+      "ef",
+      "cg",
+      "eg",
+      "fg",
+      "ch",
+      "dh",
+      "fh",
+      "gh",
+      "ci",
+      "gi"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "hg"
+      ],
+      [
+       "B",
+       "hf"
+      ],
+      [
+       "W",
+       "ig"
+      ],
+      [
+       "B",
+       "if"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Ход белых. Полезных пунктов больше нет, пора пасовать",
+    "page": "ExampleGame",
+    "original": "White to move. But where?",
+    "first": "",
+    "sgf": {
+     "size": 9,
+     "title": "White to move. But where?",
+     "url": "http://senseis.xmp.net/?ExampleGame",
+     "black": [
+      "aa",
+      "ga",
+      "ab",
+      "fb",
+      "gb",
+      "ac",
+      "ec",
+      "fc",
+      "gc",
+      "fd",
+      "ae",
+      "be",
+      "de",
+      "ee",
+      "fe",
+      "bf",
+      "cf",
+      "ff",
+      "gf",
+      "hf",
+      "if",
+      "ag",
+      "bg",
+      "gg",
+      "bh",
+      "hh",
+      "bi",
+      "hi"
+     ],
+     "white": [
+      "ea",
+      "fa",
+      "bb",
+      "db",
+      "eb",
+      "bc",
+      "dc",
+      "ad",
+      "bd",
+      "cd",
+      "dd",
+      "ed",
+      "ce",
+      "df",
+      "ef",
+      "cg",
+      "eg",
+      "fg",
+      "hg",
+      "ig",
+      "ch",
+      "dh",
+      "fh",
+      "gh",
+      "ci",
+      "gi"
+     ],
+     "labels": [],
+     "marks": [
+      "aa",
+      "ab",
+      "ac",
+      "hg",
+      "ig"
+     ],
+     "moves": []
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "ExampleGame"
+  ]
+ },
+ {
+  "id": "0.07",
+  "title": "Мёртвые камни в конце партии",
+  "skill": "Знаешь, что не нужно доставлять ходы, чтобы их снять",
+  "idea": "Камень мёртв, если не может ни убежать, ни построить два глаза. После двух пасов такие камни просто снимают. Доставлять к ним свои не нужно. Если вы не согласны, играйте дальше и проверьте.",
+  "diagrams": [
+   {
+    "text": "Партия закончена. Слева вверху мертвы три чёрных камня, справа внизу два белых",
+    "page": "JapaneseCountingExample",
+    "original": "End of the game",
+    "first": "",
+    "sgf": {
+     "size": 9,
+     "title": "End of the Game",
+     "url": "http://senseis.xmp.net/?JapaneseCountingExample",
+     "black": [
+      "aa",
+      "ga",
+      "ab",
+      "fb",
+      "gb",
+      "ac",
+      "ec",
+      "fc",
+      "gc",
+      "fd",
+      "ae",
+      "be",
+      "de",
+      "ee",
+      "fe",
+      "bf",
+      "cf",
+      "ff",
+      "gf",
+      "hf",
+      "if",
+      "ag",
+      "bg",
+      "gg",
+      "bh",
+      "hh",
+      "bi",
+      "hi"
+     ],
+     "white": [
+      "ea",
+      "fa",
+      "bb",
+      "db",
+      "eb",
+      "bc",
+      "dc",
+      "ad",
+      "bd",
+      "cd",
+      "dd",
+      "ed",
+      "ce",
+      "df",
+      "ef",
+      "cg",
+      "eg",
+      "fg",
+      "hg",
+      "ig",
+      "ch",
+      "dh",
+      "fh",
+      "gh",
+      "ci",
+      "gi"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": []
+    }
+   },
+   {
+    "text": "Мёртвые камни сняты",
+    "page": "JapaneseCountingExample",
+    "original": "Dead stones removed",
+    "first": "",
+    "sgf": {
+     "size": 9,
+     "title": "Dead stones removed",
+     "url": "http://senseis.xmp.net/?StoneCountingMethodExample",
+     "black": [
+      "ga",
+      "fb",
+      "gb",
+      "ec",
+      "fc",
+      "gc",
+      "fd",
+      "ae",
+      "be",
+      "de",
+      "ee",
+      "fe",
+      "bf",
+      "cf",
+      "ff",
+      "gf",
+      "hf",
+      "if",
+      "ag",
+      "bg",
+      "gg",
+      "bh",
+      "hh",
+      "bi",
+      "hi"
+     ],
+     "white": [
+      "ea",
+      "fa",
+      "bb",
+      "db",
+      "eb",
+      "bc",
+      "dc",
+      "ad",
+      "bd",
+      "cd",
+      "dd",
+      "ed",
+      "ce",
+      "df",
+      "ef",
+      "cg",
+      "eg",
+      "fg",
+      "ch",
+      "dh",
+      "fh",
+      "gh",
+      "ci",
+      "gi"
+     ],
+     "labels": [],
+     "marks": [
+      "aa",
+      "ab",
+      "ac",
+      "hg",
+      "ig"
+     ],
+     "moves": []
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "JapaneseCountingExample"
+  ]
+ },
+ {
+  "id": "0.08",
+  "title": "Два способа подсчёта и коми",
+  "skill": "Считаешь партию по площади и по территории",
+  "idea": "По территории считают пустые пункты и пленников. По площади считают пустые пункты и камни на доске. Победитель обычно один и тот же, разница бывает в одно очко. Коми — очки белым за то, что чёрные ходят первыми.",
+  "diagrams": [
+   {
+    "text": "По территории: чёрные 19 + 4 пленника = 23, белые 13 + 4 = 17. По площади: чёрные 44, белые 37",
+    "page": "ExampleGame",
+    "original": "Counting",
+    "first": "",
+    "sgf": {
+     "size": 9,
+     "title": "Counting",
+     "url": "http://senseis.xmp.net/?ExampleGame",
+     "black": [
+      "ga",
+      "fb",
+      "gb",
+      "ec",
+      "fc",
+      "gc",
+      "fd",
+      "ae",
+      "be",
+      "de",
+      "ee",
+      "fe",
+      "bf",
+      "cf",
+      "ff",
+      "gf",
+      "hf",
+      "if",
+      "ag",
+      "bg",
+      "gg",
+      "bh",
+      "hh",
+      "bi",
+      "hi"
+     ],
+     "white": [
+      "ea",
+      "fa",
+      "bb",
+      "db",
+      "eb",
+      "bc",
+      "dc",
+      "ad",
+      "bd",
+      "cd",
+      "dd",
+      "ed",
+      "ce",
+      "df",
+      "ef",
+      "cg",
+      "eg",
+      "fg",
+      "ch",
+      "dh",
+      "fh",
+      "gh",
+      "ci",
+      "gi"
+     ],
+     "labels": [],
+     "marks": [
+      "ha",
+      "ia",
+      "hb",
+      "ib",
+      "hc",
+      "ic",
+      "gd",
+      "hd",
+      "id",
+      "ge",
+      "he",
+      "ie",
+      "af",
+      "hg",
+      "ig",
+      "ah",
+      "ih",
+      "ai",
+      "ii",
+      "aa",
+      "ba",
+      "ca",
+      "da",
+      "ab",
+      "cb",
+      "ac",
+      "cc",
+      "dg",
+      "eh",
+      "di",
+      "ei",
+      "fi"
+     ],
+     "moves": []
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "ExampleGame"
   ]
  },
  {
@@ -264,15 +1132,133 @@
    "beginnerexercise116",
    "beginnerexercise137",
    "beginnerexercise186",
-   "beginnerexercise224",
-   "kyuexercise6",
-   "kyuexercise100",
-   "kyuexercise116",
-   "gokyoshumyosection1problem57",
-   "gokyoshumyosection6problem18"
+   "beginnerexercise224"
   ],
   "pages": [
    "DoubleAtari"
+  ]
+ },
+ {
+  "id": "0.11",
+  "title": "Соединение и разрез",
+  "skill": "Видишь точку разреза у себя и у соперника",
+  "idea": "Соединённые камни спасаются вместе, разрезанные защищаются порознь. Перед ходом найдите пункт, где соперник может встать между вашими камнями. Если он и вправду опасен, займите его.",
+  "diagrams": [
+   {
+    "text": "У чёрных один пункт разреза, на углу стены",
+    "page": "CuttingPoint",
+    "original": "Cutting point",
+    "first": "",
+    "sgf": {
+     "size": 19,
+     "title": "Cutting point",
+     "url": "http://senseis.xmp.net/?CuttingPoint",
+     "black": [
+      "hg",
+      "ig",
+      "jg",
+      "kg",
+      "lh",
+      "li",
+      "lj",
+      "lk",
+      "ll"
+     ],
+     "white": [
+      "hh",
+      "ih",
+      "jh",
+      "kh",
+      "ki",
+      "kj",
+      "kk",
+      "kl"
+     ],
+     "labels": [],
+     "marks": [
+      "lg"
+     ],
+     "moves": []
+    }
+   },
+   {
+    "text": "Слева чёрные ещё могут соединиться, справа белые уже разрезали",
+    "page": "Cut",
+    "original": "Cut",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 19,
+     "title": "Cut",
+     "url": "http://senseis.xmp.net/?Cut",
+     "black": [
+      "fc",
+      "pc",
+      "ed",
+      "od"
+     ],
+     "white": [
+      "dc",
+      "ec",
+      "nc",
+      "oc",
+      "cd",
+      "md"
+     ],
+     "labels": [],
+     "marks": [
+      "fd"
+     ],
+     "moves": [
+      [
+       "W",
+       "pd"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": {
+   "text": "Здесь чинить не нужно: белый камень в разрезе сразу попадёт в атари.",
+   "page": "CuttingPoint",
+   "original": "Not a real cutting point",
+   "first": "",
+   "sgf": {
+    "size": 19,
+    "title": "Not a real cutting point",
+    "url": "http://senseis.xmp.net/?CuttingPoint",
+    "black": [
+     "hh",
+     "ih",
+     "jh",
+     "kh",
+     "mh",
+     "li",
+     "lj",
+     "lk",
+     "ll",
+     "lm"
+    ],
+    "white": [
+     "hi",
+     "ii",
+     "ji",
+     "ki",
+     "kj",
+     "kk",
+     "kl",
+     "km"
+    ],
+    "labels": [],
+    "marks": [
+     "lh"
+    ],
+    "moves": []
+   }
+  },
+  "problems": [],
+  "pages": [
+   "CuttingPoint",
+   "Cut"
   ]
  },
  {
@@ -415,6 +1401,122 @@
   ]
  },
  {
+  "id": "0.14",
+  "title": "Как читать диаграммы и записи",
+  "skill": "Разбираешь пример из книги без помощи",
+  "idea": "Цифры показывают порядок ходов. Камни без цифр уже стояли. Если нарисован только кусок доски, черта означает настоящий край. Буквами отмечают пункты, о которых говорит текст.",
+  "diagrams": [
+   {
+    "text": "Четыре хода на пустой доске",
+    "page": "HowToReadDiagrams",
+    "original": "Moves 1 to 4",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 5,
+     "title": "Moves 1 to 4",
+     "url": "http://senseis.xmp.net/?HowToReadDiagrams",
+     "black": [],
+     "white": [],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "bc"
+      ],
+      [
+       "W",
+       "db"
+      ],
+      [
+       "B",
+       "cb"
+      ],
+      [
+       "W",
+       "cd"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Позиция и два хода после неё",
+    "page": "HowToReadDiagrams",
+    "original": "The moves",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 5,
+     "title": "The moves",
+     "url": "http://senseis.xmp.net/?HowToReadDiagrams",
+     "black": [
+      "bc",
+      "cd"
+     ],
+     "white": [
+      "cc",
+      "bd"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "cb"
+      ],
+      [
+       "W",
+       "dc"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Угол доски: сверху и слева край, справа и снизу доска продолжается",
+    "page": "HowToReadDiagrams",
+    "original": "Corner",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 19,
+     "title": "Corner",
+     "url": "http://senseis.xmp.net/?HowToReadDiagrams",
+     "black": [
+      "dd"
+     ],
+     "white": [],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "fc"
+      ],
+      [
+       "B",
+       "cf"
+      ],
+      [
+       "W",
+       "db"
+      ],
+      [
+       "B",
+       "cc"
+      ],
+      [
+       "W",
+       "ic"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "HowToReadDiagrams"
+  ]
+ },
+ {
   "id": "0.15",
   "title": "Начать с центра",
   "skill": "Делаешь первый ход, от которого удобно играть в любую сторону",
@@ -507,6 +1609,466 @@
   "problems": [],
   "pages": [
    "9x9TengenOpenings"
+  ]
+ },
+ {
+  "id": "0.16",
+  "title": "Одна граница на двоих",
+  "skill": "Видишь, где твоя половина и где она ещё открыта",
+  "idea": "Границу строят оба. Толкайте её туда, где соперник ещё не закрылся, и закрывайте свои проходы. В конце между вашими камнями и чужими не должно остаться дыр.",
+  "diagrams": [
+   {
+    "text": "Начало: чёрные берут правую сторону, белые левую",
+    "page": "ExampleGame",
+    "original": "Opening",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 9,
+     "title": "Opening",
+     "url": "http://senseis.xmp.net/?ExampleGame",
+     "black": [],
+     "white": [],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "gc"
+      ],
+      [
+       "W",
+       "ch"
+      ],
+      [
+       "B",
+       "gf"
+      ],
+      [
+       "W",
+       "cd"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Та же партия позже. Белые закрывают левый край ходом 1, потом стороны делят верх",
+    "page": "ExampleGame",
+    "original": "Playing at the boundaries",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 9,
+     "title": "Playing at the boundaries",
+     "url": "http://senseis.xmp.net/?ExampleGame",
+     "black": [
+      "gb",
+      "gc",
+      "fd",
+      "ae",
+      "be",
+      "de",
+      "ee",
+      "fe",
+      "bf",
+      "cf",
+      "gf",
+      "ag",
+      "bg",
+      "dg",
+      "gg",
+      "bh",
+      "hh",
+      "bi"
+     ],
+     "white": [
+      "eb",
+      "bd",
+      "cd",
+      "dd",
+      "ed",
+      "ce",
+      "df",
+      "ef",
+      "cg",
+      "fg",
+      "ch",
+      "dh",
+      "gh",
+      "ci",
+      "gi"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "ad"
+      ],
+      [
+       "B",
+       "fb"
+      ],
+      [
+       "W",
+       "ea"
+      ],
+      [
+       "B",
+       "ec"
+      ],
+      [
+       "W",
+       "dc"
+      ],
+      [
+       "B",
+       "fc"
+      ],
+      [
+       "W",
+       "fa"
+      ],
+      [
+       "B",
+       "ga"
+      ],
+      [
+       "W",
+       "db"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "ExampleGame"
+  ]
+ },
+ {
+  "id": "0.17",
+  "title": "Починить перед пасом",
+  "skill": "Закрываешь слабые места, пока это ещё можно",
+  "idea": "Перед пасом обойдите взглядом свои цепочки. Есть ли атари? Есть ли разрез, после которого что-то теряется? Почините это сейчас. Лишний ход внутри может стоить очко, пропущенный разрез стоит группы.",
+  "diagrams": [
+   {
+    "text": "Чёрные ходом 1 ставят атари, белые отвечают захватом 2. Ход 3 грозит разрезом, белые чинят его ходом 4",
+    "page": "ExampleGame",
+    "original": "What's next?",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 9,
+     "title": "What's next?",
+     "url": "http://senseis.xmp.net/?ExampleGame",
+     "black": [
+      "ga",
+      "fb",
+      "gb",
+      "ec",
+      "fc",
+      "gc",
+      "fd",
+      "ae",
+      "be",
+      "de",
+      "ee",
+      "fe",
+      "bf",
+      "cf",
+      "gf",
+      "ag",
+      "bg",
+      "dg",
+      "gg",
+      "bh",
+      "hh",
+      "bi"
+     ],
+     "white": [
+      "ea",
+      "fa",
+      "db",
+      "eb",
+      "dc",
+      "ad",
+      "bd",
+      "cd",
+      "dd",
+      "ed",
+      "ce",
+      "df",
+      "ef",
+      "cg",
+      "fg",
+      "ch",
+      "dh",
+      "gh",
+      "ci",
+      "gi"
+     ],
+     "labels": [],
+     "marks": [
+      "dg"
+     ],
+     "moves": [
+      [
+       "B",
+       "ff"
+      ],
+      [
+       "W",
+       "eg"
+      ],
+      [
+       "B",
+       "hi"
+      ],
+      [
+       "W",
+       "fh"
+      ],
+      [
+       "B",
+       "ab"
+      ],
+      [
+       "W",
+       "bb"
+      ],
+      [
+       "B",
+       "ac"
+      ],
+      [
+       "W",
+       "bc"
+      ],
+      [
+       "B",
+       "aa"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "ExampleGame"
+  ]
+ },
+ {
+  "id": "0.18",
+  "title": "Лестница форы",
+  "skill": "Начинаешь с пяти камней форы и снимаешь по одному после побед",
+  "idea": "Фора нужна, чтобы у обоих был шанс. Начните с пяти камней. Выиграли три партии подряд — снимите один. Проиграли три подряд — верните. Первыми после форы ходят белые.",
+  "diagrams": [
+   {
+    "text": "Пять камней",
+    "page": "HandicapStonePlacementOnSmallerBoards",
+    "original": "Five handicap stones",
+    "first": "",
+    "sgf": {
+     "size": 9,
+     "title": "Five handicap stones",
+     "url": "http://senseis.xmp.net/?HandicapStonePlacementOnSmallerBoards",
+     "black": [
+      "cc",
+      "gc",
+      "ee",
+      "cg",
+      "gg"
+     ],
+     "white": [],
+     "labels": [],
+     "marks": [],
+     "moves": []
+    }
+   },
+   {
+    "text": "Четыре",
+    "page": "HandicapStonePlacementOnSmallerBoards",
+    "original": "Four handicap stones",
+    "first": "",
+    "sgf": {
+     "size": 9,
+     "title": "Four handicap stones",
+     "url": "http://senseis.xmp.net/?HandicapStonePlacementOnSmallerBoards",
+     "black": [
+      "cc",
+      "gc",
+      "cg",
+      "gg"
+     ],
+     "white": [],
+     "labels": [],
+     "marks": [],
+     "moves": []
+    }
+   },
+   {
+    "text": "Три",
+    "page": "HandicapStonePlacementOnSmallerBoards",
+    "original": "Three handicap stones",
+    "first": "",
+    "sgf": {
+     "size": 9,
+     "title": "Three handicap stones",
+     "url": "http://senseis.xmp.net/?HandicapStonePlacementOnSmallerBoards",
+     "black": [
+      "gc",
+      "cg",
+      "gg"
+     ],
+     "white": [],
+     "labels": [],
+     "marks": [],
+     "moves": []
+    }
+   },
+   {
+    "text": "Два",
+    "page": "HandicapStonePlacementOnSmallerBoards",
+    "original": "Two handicap stones",
+    "first": "",
+    "sgf": {
+     "size": 9,
+     "title": "Two handicap stones",
+     "url": "http://senseis.xmp.net/?HandicapStonePlacementOnSmallerBoards",
+     "black": [
+      "gc",
+      "cg"
+     ],
+     "white": [],
+     "labels": [],
+     "marks": [],
+     "moves": []
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "HandicapStonePlacementOnSmallerBoards"
+  ]
+ },
+ {
+  "id": "0.19",
+  "title": "Четыре вопроса перед ходом",
+  "skill": "Проверяешь опасность, прежде чем ставить камень",
+  "idea": "Кто сейчас в атари? Что изменил последний ход соперника? Где меня могут разрезать? Где самое большое открытое место? Отвечайте по порядку. Если на первый вопрос ответ «я», остальные подождут.",
+  "diagrams": [
+   {
+    "text": "После хода 5 белые заметили атари и добавили камень 6",
+    "page": "ExampleGame",
+    "original": "First contact",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 9,
+     "title": "First contact",
+     "url": "http://senseis.xmp.net/?ExampleGame",
+     "black": [
+      "gc",
+      "gf"
+     ],
+     "white": [
+      "cd",
+      "ch"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "cf"
+      ],
+      [
+       "W",
+       "bf"
+      ],
+      [
+       "B",
+       "be"
+      ],
+      [
+       "W",
+       "ce"
+      ],
+      [
+       "B",
+       "bg"
+      ],
+      [
+       "W",
+       "af"
+      ],
+      [
+       "B",
+       "ag"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": {
+   "text": "Одного камня не хватило: чёрные ходом 2 сняли два белых.",
+   "page": "ExampleGame",
+   "original": "Captured!",
+   "first": "Нечётные ходы белых.",
+   "sgf": {
+    "size": 9,
+    "title": "Captured!",
+    "url": "http://senseis.xmp.net/?ExampleGame",
+    "black": [
+     "gc",
+     "be",
+     "cf",
+     "gf",
+     "ag",
+     "bg"
+    ],
+    "white": [
+     "cd",
+     "ce",
+     "af",
+     "bf",
+     "ch"
+    ],
+    "labels": [],
+    "marks": [
+     "af",
+     "bf"
+    ],
+    "moves": [
+     [
+      "W",
+      "bd"
+     ],
+     [
+      "B",
+      "ae"
+     ]
+    ]
+   }
+  },
+  "problems": [],
+  "pages": [
+   "ExampleGame",
+   "FourQuestionsForEveryone"
+  ]
+ },
+ {
+  "id": "0.20",
+  "title": "Этикет и как держать камень",
+  "skill": "Спокойно садишься играть с человеком",
+  "idea": "Поздоровайтесь перед партией и поблагодарите после. Не держите руку в чаше, пока думаете. Пленных кладите на виду. Камень берут между указательным и средним пальцем. Первый ход чёрные по обычаю делают в правом верхнем углу.",
+  "diagrams": [],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "HowToHoldAndPlayAGoStone",
+   "PlayingTheFirstMoveInTheUpperRightCorner",
+   "GoodHabits"
   ]
  },
  {
@@ -1000,10 +2562,7 @@
   "problems": [
    "beginnerexercise11",
    "beginnerexercise217",
-   "beginnerexercise297",
-   "kyuexercise75",
-   "gokyoshumyosection1problem48",
-   "gokyoshumyosection1problem95"
+   "beginnerexercise297"
   ],
   "pages": [
    "Net"
@@ -1347,6 +2906,179 @@
   ]
  },
  {
+  "id": "1.06",
+  "title": "Лестница, сеть или прямое атари",
+  "skill": "Выбираешь верный способ захвата сам, без названия темы",
+  "idea": "Проверяйте по очереди. Можно снять сразу? Ставьте атари. Убежит? Ищите сеть: она не зависит от дальних камней. Сеть не держит? Прочитайте лестницу до самого края.",
+  "diagrams": [
+   {
+    "text": "Белые разрезали ходом 1. Этот камень можно поймать тремя способами",
+    "page": "NetVersusLadder",
+    "original": "White cuts",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 19,
+     "title": "a net",
+     "url": "http://senseis.xmp.net/?NetVersusLadder",
+     "black": [
+      "eb",
+      "dc",
+      "fc",
+      "dd",
+      "ce",
+      "cf",
+      "cg"
+     ],
+     "white": [
+      "cb",
+      "db",
+      "cc",
+      "cd",
+      "be",
+      "bf"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "de"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Сеть: белые бегут, но выхода нет",
+    "page": "NetVersusLadder",
+    "original": "Net 1",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 19,
+     "title": "Net 1",
+     "url": "https://senseis.xmp.net/?NetVersusLadder",
+     "black": [
+      "eb",
+      "dc",
+      "fc",
+      "dd",
+      "ce",
+      "cf",
+      "cg"
+     ],
+     "white": [
+      "cb",
+      "db",
+      "cc",
+      "cd",
+      "be",
+      "bf"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "de"
+      ],
+      [
+       "B",
+       "ee"
+      ],
+      [
+       "W",
+       "df"
+      ],
+      [
+       "B",
+       "eg"
+      ],
+      [
+       "W",
+       "ed"
+      ],
+      [
+       "B",
+       "ec"
+      ],
+      [
+       "W",
+       "ef"
+      ],
+      [
+       "B",
+       "ff"
+      ],
+      [
+       "W",
+       "fe"
+      ],
+      [
+       "B",
+       "dg"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Лестница тоже ловит, но даёт белым поставить встречный камень далеко отсюда",
+    "page": "NetVersusLadder",
+    "original": "Ladder",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 19,
+     "title": "Ladder continuation",
+     "url": "http://senseis.xmp.net/?NetVersusLadder",
+     "black": [
+      "eb",
+      "dc",
+      "fc",
+      "dd",
+      "ce",
+      "cf",
+      "cg"
+     ],
+     "white": [
+      "cb",
+      "db",
+      "cc",
+      "cd",
+      "be",
+      "bf"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "de"
+      ],
+      [
+       "B",
+       "ee"
+      ],
+      [
+       "W",
+       "df"
+      ],
+      [
+       "B",
+       "dg"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [
+   "beginnerexercise11",
+   "beginnerexercise217",
+   "beginnerexercise297"
+  ],
+  "pages": [
+   "NetVersusLadder"
+  ]
+ },
+ {
   "id": "1.07",
   "title": "Захватить или убить",
   "skill": "Не тратишь ход на камни, которые уже не уйдут",
@@ -1686,6 +3418,293 @@
   ]
  },
  {
+  "id": "1.11",
+  "title": "Прыжок, косой ход, ход конём",
+  "skill": "Знаешь, где каждое из соединений можно разрезать",
+  "idea": "Чем дальше шаг, тем быстрее вы идёте и тем легче вас разрезать. Косой ход держится: у него два способа соединиться. Прыжок режут редко. У хода конём разрез настоящий, проверяйте его первым.",
+  "diagrams": [
+   {
+    "text": "Косой ход: белые займут a, чёрные ответят b",
+    "page": "Connection",
+    "original": "Example 2: Diagonal connection",
+    "first": "",
+    "sgf": {
+     "size": 19,
+     "title": "Example 2: Diagonal connection",
+     "url": "http://senseis.xmp.net/?Connection",
+     "black": [
+      "ii",
+      "jj"
+     ],
+     "white": [],
+     "labels": [
+      "ji:b",
+      "ij:a"
+     ],
+     "marks": [],
+     "moves": []
+    }
+   },
+   {
+    "text": "Белые режут прыжок без поддержки, и чёрные справляются",
+    "page": "CuttingTheOnePointJump",
+    "original": "Cutting a one-point jump",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 19,
+     "title": "Cutting a [one-point jump\\",
+     "url": "http://senseis.xmp.net/?CuttingTheOnePointJump",
+     "black": [
+      "ij",
+      "kj"
+     ],
+     "white": [],
+     "labels": [
+      "il:a"
+     ],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "jj"
+      ],
+      [
+       "B",
+       "jk"
+      ],
+      [
+       "W",
+       "ji"
+      ],
+      [
+       "B",
+       "kk"
+      ],
+      [
+       "W",
+       "ik"
+      ],
+      [
+       "B",
+       "hj"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Чёрные разрезают ход конём. Без поддержки рядом это часто укрепляет белых",
+    "page": "CuttingTheKeima",
+    "original": "Cutting a keima",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 19,
+     "title": "Cutting a keima",
+     "url": "http://senseis.xmp.net/?CuttingTheKeima",
+     "black": [],
+     "white": [
+      "ii",
+      "kj"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "jj"
+      ],
+      [
+       "W",
+       "ji"
+      ],
+      [
+       "B",
+       "ki"
+      ],
+      [
+       "W",
+       "jk"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": {
+   "text": "Когда рядом стоят два камня режущего, тот же разрез очень опасен.",
+   "page": "CuttingTheKeima",
+   "original": "Very severe",
+   "first": "Нечётные ходы чёрных.",
+   "sgf": {
+    "size": 19,
+    "title": "Very severe",
+    "url": "http://senseis.xmp.net/?CutTheKeima",
+    "black": [
+     "kh",
+     "jk"
+    ],
+    "white": [
+     "ii",
+     "kj"
+    ],
+    "labels": [],
+    "marks": [
+     "kh",
+     "jk"
+    ],
+    "moves": [
+     [
+      "B",
+      "jj"
+     ],
+     [
+      "W",
+      "ji"
+     ],
+     [
+      "B",
+      "ki"
+     ]
+    ]
+   }
+  },
+  "problems": [],
+  "pages": [
+   "Connection",
+   "CuttingTheOnePointJump",
+   "CuttingTheKeima"
+  ]
+ },
+ {
+  "id": "1.12",
+  "title": "Рефлексы ближнего боя",
+  "skill": "Отвечаешь на касание, ханэ и удар в голову",
+  "idea": "Есть ответы, которые стоит проверить первыми. Атари — вытянуться. Касание — ханэ. Заглянули в разрез — соединиться. Толкнули между камней — закрыть дорогу. Это кандидаты, а не приказы: сначала посмотрите, нет ли хода лучше.",
+  "diagrams": [
+   {
+    "text": "Атари: вытянуться",
+    "page": "BasicInstinct",
+    "original": "Atari → extension",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 19,
+     "title": "Atari -> extension",
+     "url": "http://senseis.xmp.net/?TeachingToAFiveYearsOld",
+     "black": [
+      "ii",
+      "jj"
+     ],
+     "white": [
+      "ji",
+      "ij"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "kj"
+      ],
+      [
+       "B",
+       "jk"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Касание: ханэ",
+    "page": "BasicInstinct",
+    "original": "Tsuke → hane",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 19,
+     "title": "Tsuke -> hane",
+     "url": "http://senseis.xmp.net/?BasicInstinct",
+     "black": [
+      "jj"
+     ],
+     "white": [],
+     "labels": [
+      "ji:a"
+     ],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "ij"
+      ],
+      [
+       "B",
+       "ii"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Заглянули в разрез: соединиться",
+    "page": "BasicInstinct",
+    "original": "Peep → connect",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 19,
+     "title": "[Peep\\",
+     "url": "http://senseis.xmp.net/?BasicInstinct",
+     "black": [
+      "ii",
+      "ki"
+     ],
+     "white": [],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "jj"
+      ],
+      [
+       "B",
+       "ji"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Толкнули: закрыть",
+    "page": "BasicInstinct",
+    "original": "Thrust → block",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 19,
+     "title": "The threat of cut",
+     "url": "http://senseis.xmp.net/?BlockTheThrust",
+     "black": [
+      "ij",
+      "kj"
+     ],
+     "white": [
+      "jk"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "jj"
+      ],
+      [
+       "B",
+       "ji"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "BasicInstinct"
+  ]
+ },
+ {
   "id": "1.13",
   "title": "Настоящий и ложный глаз",
   "skill": "Определяешь глаз по диагоналям",
@@ -1814,6 +3833,135 @@
   ],
   "pages": [
    "FalseEye"
+  ]
+ },
+ {
+  "id": "1.14",
+  "title": "Глаз на краю, в углу и в центре",
+  "skill": "Знаешь, сколько камней стоит каждый глаз",
+  "idea": "Край доски работает за вас. Самая маленькая группа с двумя глазами стоит в углу 6 камней, на стороне 8, в центре 10. Когда группе нужны глаза, ведите её к краю.",
+  "diagrams": [
+   {
+    "text": "Угол: 6 камней",
+    "page": "SmallestGroupWithTwoEyes",
+    "original": "First corner group",
+    "first": "",
+    "sgf": {
+     "size": 19,
+     "title": "First corner group",
+     "url": "http://senseis.xmp.net/?SmallestGroupWithTwoEyes",
+     "black": [
+      "ba",
+      "da",
+      "ab",
+      "bb",
+      "cb",
+      "db"
+     ],
+     "white": [
+      "ea",
+      "eb",
+      "ac",
+      "bc",
+      "cc",
+      "dc",
+      "ec"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": []
+    }
+   },
+   {
+    "text": "Сторона: 8 камней",
+    "page": "SmallestGroupWithTwoEyes",
+    "original": "First side group",
+    "first": "",
+    "sgf": {
+     "size": 19,
+     "title": "First side group",
+     "url": "http://senseis.xmp.net/?SmallestGroupWithTwoEyes",
+     "black": [
+      "hr",
+      "ir",
+      "jr",
+      "kr",
+      "lr",
+      "hs",
+      "js",
+      "ls"
+     ],
+     "white": [
+      "gq",
+      "hq",
+      "iq",
+      "jq",
+      "kq",
+      "lq",
+      "mq",
+      "gr",
+      "mr",
+      "gs",
+      "ms"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": []
+    }
+   },
+   {
+    "text": "Центр: 10 камней",
+    "page": "SmallestGroupWithTwoEyes",
+    "original": "First center group",
+    "first": "",
+    "sgf": {
+     "size": 19,
+     "title": "First center group",
+     "url": "http://senseis.xmp.net/?SmallestGroupWithTwoEyes",
+     "black": [
+      "jh",
+      "kh",
+      "hi",
+      "ii",
+      "ki",
+      "hj",
+      "jj",
+      "kj",
+      "hk",
+      "ik"
+     ],
+     "white": [
+      "ig",
+      "jg",
+      "kg",
+      "lg",
+      "gh",
+      "hh",
+      "ih",
+      "lh",
+      "gi",
+      "li",
+      "gj",
+      "lj",
+      "gk",
+      "jk",
+      "kk",
+      "lk",
+      "gl",
+      "hl",
+      "il",
+      "jl"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": []
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "SmallestGroupWithTwoEyes"
   ]
  },
  {
@@ -2027,6 +4175,229 @@
   "pages": [
    "StraightFour",
    "PyramidFour"
+  ]
+ },
+ {
+  "id": "1.17",
+  "title": "Убить: сначала сузить, потом поставить внутрь",
+  "skill": "Начинаешь атаку на глаза снаружи",
+  "idea": "Чем больше места внутри, тем легче сделать два глаза. Поэтому начните снаружи: ханэ отнимает пространство. Когда осталась мёртвая форма, займите её жизненный пункт.",
+  "diagrams": [
+   {
+    "text": "Ханэ 1 сужает место, ход 3 занимает жизненный пункт",
+    "page": "ThereIsDeathInTheHane",
+    "original": "Example 1",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 19,
+     "title": "Example 1",
+     "url": "http://senseis.xmp.net/?ThereIsDeathInTheHane",
+     "black": [
+      "cb",
+      "cc",
+      "ad",
+      "bd",
+      "cd"
+     ],
+     "white": [
+      "db",
+      "eb",
+      "dc",
+      "dd",
+      "be",
+      "ce",
+      "ee",
+      "bf"
+     ],
+     "labels": [
+      "da:a",
+      "ea:b"
+     ],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "ca"
+      ],
+      [
+       "B",
+       "ba"
+      ],
+      [
+       "W",
+       "ab"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Прямая тройка: белый камень уже стоит в середине, второго глаза не будет",
+    "page": "KillingShapes",
+    "original": "Straight Three",
+    "first": "",
+    "sgf": {
+     "size": null,
+     "title": "Straight Three",
+     "url": "http://senseis.xmp.net/?Nakade",
+     "black": [
+      "bb",
+      "cb",
+      "db",
+      "eb",
+      "fb",
+      "bc",
+      "fc",
+      "bd",
+      "cd",
+      "dd",
+      "ed",
+      "fd"
+     ],
+     "white": [
+      "dc"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": []
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [
+   "beginnerexercise17",
+   "beginnerexercise21",
+   "beginnerexercise22",
+   "beginnerexercise29",
+   "beginnerexercise45",
+   "beginnerexercise51",
+   "beginnerexercise52",
+   "beginnerexercise56",
+   "beginnerexercise57",
+   "beginnerexercise78"
+  ],
+  "pages": [
+   "ThereIsDeathInTheHane",
+   "KillingShapes"
+  ]
+ },
+ {
+  "id": "1.18",
+  "title": "Выжить: расширить или занять жизненный пункт",
+  "skill": "Сравниваешь оба способа перед ходом",
+  "idea": "Сначала посчитайте место. Четыре пункта в ряд уже живут: на ход с одной стороны ответьте с другой. Если места всего три, занимайте середину. Если можно стать шире, сравните оба хода до конца.",
+  "diagrams": [
+   {
+    "text": "Четыре в ряд: на 1 чёрные отвечают 2",
+    "page": "AliveIntroductory",
+    "original": "Defense",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 19,
+     "title": "Defense",
+     "url": "http://senseis.xmp.net/?AliveIntroductory",
+     "black": [
+      "ea",
+      "ab",
+      "bb",
+      "cb",
+      "db",
+      "eb",
+      "bc"
+     ],
+     "white": [
+      "fa",
+      "fb",
+      "ac",
+      "ec",
+      "ad",
+      "bd",
+      "cd",
+      "dd",
+      "fd"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "ba"
+      ],
+      [
+       "B",
+       "ca"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Три в ряд: чёрные живут, если первыми займут a",
+    "page": "KillingShapes",
+    "original": "Surrounded outside, too",
+    "first": "",
+    "sgf": {
+     "size": 19,
+     "title": "Surrounded outside, too",
+     "url": "http://senseis.xmp.net/?KillingShapes",
+     "black": [
+      "cd",
+      "dd",
+      "ed",
+      "fd",
+      "gd",
+      "ce",
+      "ge",
+      "cf",
+      "df",
+      "ef",
+      "ff",
+      "gf"
+     ],
+     "white": [
+      "bc",
+      "cc",
+      "dc",
+      "ec",
+      "fc",
+      "gc",
+      "hc",
+      "bd",
+      "hd",
+      "be",
+      "he",
+      "bf",
+      "hf",
+      "bg",
+      "cg",
+      "dg",
+      "eg",
+      "fg",
+      "gg",
+      "hg"
+     ],
+     "labels": [
+      "ee:a"
+     ],
+     "marks": [],
+     "moves": []
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [
+   "beginnerexercise11",
+   "beginnerexercise56",
+   "beginnerexercise76",
+   "beginnerexercise85",
+   "beginnerexercise135",
+   "beginnerexercise139",
+   "beginnerexercise140",
+   "beginnerexercise176",
+   "beginnerexercise177",
+   "beginnerexercise208"
+  ],
+  "pages": [
+   "AliveIntroductory",
+   "KillingShapes"
   ]
  },
  {
@@ -2478,6 +4849,194 @@
   ]
  },
  {
+  "id": "1.23",
+  "title": "Короткая лестница",
+  "skill": "На 9×9 видишь конец лестницы до первого хода",
+  "idea": "На 9×9 лестница кончается через несколько ходов. Проведите её глазами до края. Если на дороге стоит чужой камень, она сломается, а у вас останется много разрезов.",
+  "diagrams": [
+   {
+    "text": "Чёрные начинают лестницу. Дочитайте её до угла сами",
+    "page": "Ladder",
+    "original": "Ladder",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 19,
+     "title": "Ladder",
+     "url": "http://senseis.xmp.net/?Ladder",
+     "black": [
+      "ed",
+      "ce",
+      "de"
+     ],
+     "white": [
+      "dd",
+      "ee",
+      "fe",
+      "ge",
+      "df",
+      "dg",
+      "fg"
+     ],
+     "labels": [],
+     "marks": [
+      "dd"
+     ],
+     "moves": [
+      [
+       "B",
+       "dc"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Вдоль края зигзага нет, но это тоже лестница: белые ползут, чёрные идут над ними",
+    "page": "Ladder",
+    "original": "Straight ladder",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 19,
+     "title": "Straight ladder",
+     "url": "http://senseis.xmp.net/?Ladder",
+     "black": [
+      "ha"
+     ],
+     "white": [
+      "ga"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "gb"
+      ],
+      [
+       "W",
+       "fa"
+      ],
+      [
+       "B",
+       "fb"
+      ],
+      [
+       "W",
+       "ea"
+      ],
+      [
+       "B",
+       "eb"
+      ],
+      [
+       "W",
+       "da"
+      ],
+      [
+       "B",
+       "db"
+      ],
+      [
+       "W",
+       "ca"
+      ],
+      [
+       "B",
+       "cb"
+      ],
+      [
+       "W",
+       "ba"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": {
+   "text": "Камни на пути меняют ответ. Здесь чёрным приходится свернуть с обычного зигзага.",
+   "page": "Ladder",
+   "original": "More complicated ladder",
+   "first": "Нечётные ходы белых.",
+   "sgf": {
+    "size": 19,
+    "title": "More complicated ladder",
+    "url": "http://senseis.xmp.net/?Ladder",
+    "black": [
+     "ce",
+     "ge",
+     "he",
+     "ie",
+     "bf",
+     "ef",
+     "cg",
+     "dg"
+    ],
+    "white": [
+     "gb",
+     "ec",
+     "cf",
+     "df"
+    ],
+    "labels": [],
+    "marks": [
+     "gb",
+     "ec",
+     "ge",
+     "he",
+     "ie"
+    ],
+    "moves": [
+     [
+      "W",
+      "de"
+     ],
+     [
+      "B",
+      "dd"
+     ],
+     [
+      "W",
+      "ee"
+     ],
+     [
+      "B",
+      "ed"
+     ],
+     [
+      "W",
+      "fe"
+     ],
+     [
+      "B",
+      "ff"
+     ],
+     [
+      "W",
+      "fd"
+     ],
+     [
+      "B",
+      "fc"
+     ],
+     [
+      "W",
+      "gd"
+     ],
+     [
+      "B",
+      "gc"
+     ]
+    ]
+   }
+  },
+  "problems": [
+   "ladderexercise1",
+   "beginnerexercise190"
+  ],
+  "pages": [
+   "Ladder"
+  ]
+ },
+ {
   "id": "1.24",
   "title": "Не давать атари без цели",
   "skill": "Оставляешь атари, пока оно не нужно",
@@ -2514,6 +5073,30 @@
   "problems": [],
   "pages": [
    "Crosscut"
+  ]
+ },
+ {
+  "id": "1.25",
+  "title": "Полезные привычки",
+  "skill": "Смотришь на всю доску после каждого хода соперника",
+  "idea": "После каждого хода соперника осмотрите всю доску, а не только место боя. Думайте и в его время. Раз в двадцать ходов прикиньте счёт. Не говорите «атари» вслух: взрослому сопернику это мешает.",
+  "diagrams": [],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "GoodHabits"
+  ]
+ },
+ {
+  "id": "1.26",
+  "title": "Как пережить серию поражений",
+  "skill": "Разбираешь одну ошибку из партии и идёшь дальше",
+  "idea": "Проиграть несколько раз подряд — обычное дело на любом уровне. Возьмите одну партию и найдите один ход, после которого стало плохо. Сыграйте с этого места ещё раз. Остальные ошибки оставьте на завтра.",
+  "diagrams": [],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "BeginnerFrustrations"
   ]
  },
  {
@@ -2803,9 +5386,7 @@
    "beginnerexercise11",
    "beginnerexercise13",
    "beginnerexercise28",
-   "beginnerexercise61",
-   "gokyoshumyosection1problem32",
-   "gokyoshumyosection1problem42"
+   "beginnerexercise61"
   ],
   "pages": [
    "SixDieButEightLive"
@@ -3042,15 +5623,7 @@
   },
   "problems": [
    "kyuexercise89",
-   "kyuexercise90",
-   "tsumegofromgames7",
-   "tsumegofromgames93",
-   "tsumegofromgames101",
-   "gokyoshumyosection1problem6",
-   "gokyoshumyosection1problem38",
-   "gokyoshumyosection1problem71",
-   "gokyoshumyosection1problem79",
-   "gokyoshumyosection1problem80"
+   "kyuexercise90"
   ],
   "pages": [
    "LGroup"
@@ -3246,11 +5819,7 @@
    }
   },
   "problems": [
-   "kyuexercise49",
-   "tsumegofromgames101",
-   "gokyoshumyosection2problem1",
-   "gokyoshumyosection2problem5",
-   "xuanxuanqijingproblem246"
+   "kyuexercise49"
   ],
   "pages": [
    "L1Group"
@@ -3428,14 +5997,7 @@
   "problems": [
    "beginnerexercise5",
    "kyuexercise2",
-   "kyuexercise24",
-   "tsumegofromgames52",
-   "tsumegofromgames101",
-   "endgameproblem3",
-   "gokyoseimyovolume3problem88",
-   "gokyoshumyosection1problem1",
-   "gokyoshumyosection1problem3",
-   "gokyoshumyosection1problem6"
+   "kyuexercise24"
   ],
   "pages": [
    "BentFourInTheCorner",
@@ -5377,14 +7939,7 @@
    }
   },
   "problems": [
-   "kyuexercise44",
-   "gokyoshumyosection1problem79",
-   "gokyoshumyosection2problem9",
-   "gokyoshumyosection3problem7",
-   "gokyoshumyosection3problem32",
-   "shikatsumyokitsumegoseries18",
-   "leatherscrollproblem80",
-   "xuanxuanqijingproblem70"
+   "kyuexercise44"
   ],
   "pages": [
    "JGroup"
@@ -5605,8 +8160,7 @@
   },
   "problems": [
    "beginnerexercise277",
-   "kyuexercise85",
-   "gokyoshumyosection3problem81"
+   "kyuexercise85"
   ],
   "pages": [
    "TripodGroup"
@@ -5984,11 +8538,7 @@
     ]
    }
   },
-  "problems": [
-   "gokyoshumyosection5problem27",
-   "gokyoshumyosection5problem31",
-   "gokyoshumyosection5problem32"
-  ],
+  "problems": [],
   "pages": [
    "CranesNestTesuji"
   ]

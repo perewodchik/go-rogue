@@ -32,9 +32,12 @@ const out = new Map(), json = []
 for (const l of texts) {
   const i = index.get(l.t); if (!i) throw new Error(`нет урока ${l.t}`)
   const ds = l.d.map(diagram), trap = l.trap && diagram(l.trap)
-  const pool = problems.filter((p) => (l.tag ? p.tags.includes(l.tag) : l.fam ? p.id.startsWith(l.fam) : false)).sort((a, b) => a.stage - b.stage).slice(0, 10)
+  const pool = problems.filter((p) => (l.tag ? p.tags.includes(l.tag) : l.fam ? p.id.startsWith(l.fam) : false)).filter((p) => p.stage <= Math.max(2, i.stage.id + 1)).sort((a, b) => a.stage - b.stage).slice(0, 10)
   used += pool.length
-  const pages = [...new Set([...ds, ...(trap ? [trap] : [])].map((d) => d.page))]
+  for (const x of l.src ?? []) if (!sl.has(x)) throw new Error(`нет статьи ${x}: ${l.t}`)
+  if (l.idea.split(/\s+/).length > 60) throw new Error(`длинный урок: ${l.t}`)
+  const pages = [...new Set([...[...ds, ...(trap ? [trap] : [])].map((d) => d.page), ...(l.src ?? [])])]
+  if (!pages.length) throw new Error(`урок без источника: ${l.t}`)
   const md = `## ${i.id} ${l.t}\n\n${l.idea}\n\n${ds.map(show).join('\n')}${trap ? `\n**Осторожно.** ${show(trap)}` : ''}${pool.length ? `\n**Задачи:** ${pool.map((p) => `[${p.title}](${p.source})`).join(', ')}.\n` : ''}\n*Статьи: ${pages.map((p) => `[${p}](${url(p)})`).join(', ')}.*\n`
   if (!out.has(i.stage)) out.set(i.stage, [])
   out.get(i.stage).push([i.id, md])
