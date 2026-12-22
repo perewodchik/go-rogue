@@ -470,7 +470,7 @@ Go board: flat ochre block with subtle printed wood grain, crisp indigo lines, s
 
 CONTENT
 Study section. The first block is the largest: "12 задач на повторение" with the main button "Повторить".
-Below it, the heading "Сборники" and a vertical list of three books, each shown as a physical book cover at the left with the title and progress at the right: "Go Game Guru, лёгкие" with "48 из 140", "Гокё Сюмё" with "0 из 520", and "Сюаньсюань цицзин" with a small lock icon and "Награда в Порту". Then a single row "Уроки" with an arrow.
+Below it, the heading "Сборники" and a vertical list of three books, each shown as a physical book cover at the left with the title and progress at the right: "Go Game Guru, лёгкие" with "48 из 140", "Гокё Сюмё" with "0 из 520", and "Сюаньсюань цицзин" with a small lock icon and "Награда в Порту". Then two plain rows with arrows: "Уроки" and "Книга".
 Bottom navigation, 64 px high, four items with a simple icon above each label: "Путь", "Учёба", "Партия", "Герой". The second item is active.
 
 RULES
@@ -669,6 +669,51 @@ CONTENT
 Study programme as a list to read, not a tree of glowing nodes. Back arrow and the title "Жизнь группы", under it "18–14 кю".
 Five plain rows for topics, each with a name at the left and four small round go stones at the right that show mastery, filled from left to right: "Каталог фигур" with three filled, "Приёмы" with two filled, "Гонка дыханий" with one filled, "Начало на 9×9" with none, "Большая доска" with none. The second row is open and shows three lessons beneath it: "Ханэ, которое убивает" with a check mark, "Вброс и ложный глаз" as the current one with the main button "Учить", and "Нехватка дыханий" in a normal, unlocked style.
 At the bottom, one row "Экзамен" with an arrow.
+
+RULES
+Render only the text given in double quotes, each phrase once, in the language and spelling given. Every element listed above appears once, and nothing else is added. Text is at least 13 px and buttons are at least 48 px high on a 390 px wide phone. Plain areas stay plain. The setting is told through everyday objects, without decorative calligraphy, dragons, cherry blossom, torii gates, glow, sparkles or glass effects.
+```
+
+## 25. Книга
+
+Формат 9:16. Без референсов.
+
+```text
+Create one 9:16 image: a finished phone game screen, flat and front-facing, filling the whole frame.
+
+STYLE
+Early twentieth-century Japanese landscape woodblock print. Flat areas of water-based pigment, fine carved key lines in dark indigo, smooth hand-wiped tonal gradation only in sky and water, faint horizontal wood grain and slightly soft paper texture across every colour. Compositions are quiet, with one light source and large calm areas. People are drawn with the same carved line, simplified folds and restrained, individual faces.
+Palette: night indigo #1F3350, rain blue #55748C, lantern orange #DE8B3C, pine green #35564A, snow grey #DDE1DF, ink #17202B.
+Interface: panels are flat printed colour blocks in indigo or snow grey with square corners and a single thin key line. The main button is a solid lantern-orange block with ink text. Typeface: a calm low-contrast serif with Cyrillic for headings and a plain sans-serif for everything else.
+Go board: flat ochre block with subtle printed wood grain, crisp indigo lines, stones as clean flat discs with a carved outline.
+
+CONTENT
+A collected book, open flat on a wooden table and seen from directly above, filling the screen below a slim top row with a back arrow and the title "Книга". The left leaf is the contents of one chapter: the heading "Старый рынок" and four page titles in a plain list, "Партия покрасневших ушей", "Цветок из четырёх камней", "Черепаший панцирь", "Пословицы".
+The pages are visibly different sheets sewn into one binding: different paper tones, one with a torn edge, one folded in four. On the right leaf there is an empty place where a sheet is missing: only the stitching holes and a pencil note "Спросите Фуми". A cloth bookmark lies along the spine. No counters, no progress bar, no locks.
+
+RULES
+Render only the text given in double quotes, each phrase once, in the language and spelling given. Every element listed above appears once, and nothing else is added. Text is at least 13 px and buttons are at least 48 px high on a 390 px wide phone. Plain areas stay plain. The setting is told through everyday objects, without decorative calligraphy, dragons, cherry blossom, torii gates, glow, sparkles or glass effects.
+```
+
+## 26. Страница книги
+
+Формат 9:16. Приложить: [board-19x19-match.png](../boards/board-19x19-match.png).
+
+```text
+Create one 9:16 image: a finished phone game screen, flat and front-facing, filling the whole frame.
+
+STYLE
+Early twentieth-century Japanese landscape woodblock print. Flat areas of water-based pigment, fine carved key lines in dark indigo, smooth hand-wiped tonal gradation only in sky and water, faint horizontal wood grain and slightly soft paper texture across every colour. Compositions are quiet, with one light source and large calm areas. People are drawn with the same carved line, simplified folds and restrained, individual faces.
+Palette: night indigo #1F3350, rain blue #55748C, lantern orange #DE8B3C, pine green #35564A, snow grey #DDE1DF, ink #17202B.
+Interface: panels are flat printed colour blocks in indigo or snow grey with square corners and a single thin key line. The main button is a solid lantern-orange block with ink text. Typeface: a calm low-contrast serif with Cyrillic for headings and a plain sans-serif for everything else.
+Go board: flat ochre block with subtle printed wood grain, crisp indigo lines, stones as clean flat discs with a carved outline.
+
+CONTENT
+One page of the collected book, made for reading. A single sheet of paper fills the screen. At the top: a close icon at the left. The heading "Партия покрасневших ушей", below it one short paragraph in comfortable 17 px type: "Ученики не сомневались в победе учителя. Врач, который смотрел рядом, думал иначе.".
+The attached board fills the sheet width with 8 px side margins, and the last stone keeps its small ring. Directly under the board, two plain arrow icons step the game back and forward. Below them, one more line of text: "Чему помогает этот камень?". The lower part of the sheet stays empty paper.
+
+REFERENCES
+The attached board image is the exact position. Keep every line, every stone, its colour and its intersection unchanged. Redraw only the materials in the style above.
 
 RULES
 Render only the text given in double quotes, each phrase once, in the language and spelling given. Every element listed above appears once, and nothing else is added. Text is at least 13 px and buttons are at least 48 px high on a 390 px wide phone. Plain areas stay plain. The setting is told through everyday objects, without decorative calligraphy, dragons, cherry blossom, torii gates, glow, sparkles or glass effects.
