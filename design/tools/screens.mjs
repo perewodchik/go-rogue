@@ -145,4 +145,21 @@ Group one, rows with switches: "Подтверждать ход" on, "Коорд
 Group two, rows with a value at the right: "Тема" with "Тёмная", "Язык" with "Русский".
 Group three, rows with an arrow: "Движок для разбора" with the value "49 МБ", "Сохранить прогресс в файл", "Источники и лицензии".`,
   },
+  {
+    id: '22', title: 'Дерево дебюта', ratio: phone, refs: ['board-joseki-33'],
+    body: `Opening explorer. At the top: a back arrow and "Вторжение 3-3". The attached corner fills the full width edge to edge. The right and bottom borders of the board are real, while the lines run off the image at the top and left. On the point marked A draw a solid ring instead of the letter, and on the point marked B draw a plain cross instead of the letter: the ring is the main move, the cross is a mistake.
+Below the board, one thin horizontal path of small stones shows the moves so far: black, white, black, then an open fork with two short branches ending in a ring and a cross. Under it, one line of text: "Чёрные закрыли сторону. Что белым?". At the bottom, two controls with icon and label: "Назад" and "По памяти".`,
+  },
+  {
+    id: '23', title: 'Позиционная задача', ratio: phone, refs: ['board-19x19-choice'],
+    body: `Whole-board question with several possible answers, before the player has answered. At the top: a close icon at the left and "2 из 5" at the right. Above the board, one line: "Ход чёрных. Какой план сильнее?".
+The attached board fills the full width with 8 px side margins. Its four letters A, B, C and D mark the candidate moves: keep them on their points. Nothing hints which one is best.
+Below the board, four large equal buttons in one row carry the same four letters, none selected. Under them, a text button "Показать счёт". The rest of the screen is plain.`,
+  },
+  {
+    id: '24', title: 'Программа', ratio: phone, refs: [],
+    body: `Study programme as a list to read, not a tree of glowing nodes. Back arrow and the title "Жизнь группы", under it "18–14 кю".
+Five plain rows for topics, each with a name at the left and four small round go stones at the right that show mastery, filled from left to right: "Каталог фигур" with three filled, "Приёмы" with two filled, "Гонка дыханий" with one filled, "Начало на 9×9" with none, "Большая доска" with none. The second row is open and shows three lessons beneath it: "Ханэ, которое убивает" with a check mark, "Вброс и ложный глаз" as the current one with the main button "Учить", and "Нехватка дыханий" in a normal, unlocked style.
+At the bottom, one row "Экзамен" with an arrow.`,
+  },
 ]

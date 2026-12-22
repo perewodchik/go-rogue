@@ -7,6 +7,9 @@ const root = new URL('../boards/', import.meta.url)
 const require = createRequire(process.env.RESVG_FROM ?? import.meta.url)
 const { Resvg } = require('@resvg/resvg-js')
 
+// A — ход партии (127-й, «покрасневшие уши»), остальные пункты для сравнения.
+const SHUSAKU = [[9, 8, 'A'], [10, 12, 'B'], [6, 3, 'C'], [2, 9, 'D']]
+
 const jobs = [
   { out: 'board-9x9-match', sgf: 'go-seigen-9x9-1968.sgf', moves: 24 },
   { out: 'board-9x9-final', sgf: 'go-ai-9x9-final.sgf', moves: Infinity, territory: true },
@@ -14,6 +17,8 @@ const jobs = [
   // Угол доски: x и y от 10 до 18, правый и нижний края настоящие.
   { out: 'board-puzzle-corner', sgf: 'ggg-easy-01.sgf', moves: 0, from: 10 },
   { out: 'board-lesson-liberties', sgf: 'lesson-liberties.sgf', moves: 0 },
+  { out: 'board-joseki-33', sgf: 'joseki-33.sgf', moves: 3, from: 10 },
+  { out: 'board-19x19-choice', sgf: 'shusaku-gennan-1846.sgf', moves: 126, labels: SHUSAKU },
 ]
 
 const xy = (s) => [s.charCodeAt(0) - 97, s.charCodeAt(1) - 97]
@@ -25,7 +30,8 @@ function parse(text) {
     for (const p of m[2].matchAll(/\[([a-s]{2})\]/g)) setup[m[1]].push(xy(p[1]))
   const moves = [...text.matchAll(/;\s*([BW])\[([a-s]{0,2})\]/g)].map((m) => [m[1], m[2] ? xy(m[2]) : null])
   const marks = [...(/CR((?:\[[a-s]{2}\])+)/.exec(text)?.[1] ?? '').matchAll(/\[([a-s]{2})\]/g)].map((m) => xy(m[1]))
-  return { size, setup, moves, marks }
+  const labels = [...(/LB((?:\[[a-s]{2}:\w\])+)/.exec(text)?.[1] ?? '').matchAll(/\[([a-s]{2}):(\w)\]/g)].map((m) => [...xy(m[1]), m[2]])
+  return { size, setup, moves, marks, labels }
 }
 
 function play({ size, setup, moves }, count) {
@@ -82,7 +88,7 @@ function territory(g) {
   return owned
 }
 
-function svg({ size, marks }, g, last, from = 0, owned = []) {
+function svg({ size, marks, labels }, g, last, from = 0, owned = []) {
   const n = size - from, W = 1200, cell = W / (n + 0.5), at = (i) => (i - from + 0.75) * cell
   const start = from ? 0 : at(0), end = at(size - 1)
   const lines = [], stones = []
@@ -94,12 +100,17 @@ function svg({ size, marks }, g, last, from = 0, owned = []) {
     stones.push(`<circle cx="${at(x)}" cy="${at(y)}" r="${cell * 0.47}" fill="${g[y][x] === 'B' ? '#1b1b1d' : '#f7f6f2'}" stroke="#1b1b1d" stroke-width="2"/>`)
   const mark = last ? `<circle cx="${at(last[0])}" cy="${at(last[1])}" r="${cell * 0.2}" fill="none" stroke="${g[last[1]][last[0]] === 'B' ? '#f7f6f2' : '#1b1b1d'}" stroke-width="5"/>` : ''
   const rings = marks.map(([x, y]) => `<circle cx="${at(x)}" cy="${at(y)}" r="${cell * 0.18}" fill="#d9ae6c" stroke="#a8321f" stroke-width="8"/>`).join('')
+  const letters = labels.map(([x, y, t]) => {
+    if (g[y][x]) throw new Error(`буква ${t} на камне`)
+    return `<circle cx="${at(x)}" cy="${at(y)}" r="${cell * 0.4}" fill="#d9ae6c"/><text x="${at(x)}" y="${at(y) + cell * 0.24}" font-family="Arial" font-weight="bold" font-size="${cell * 0.68}" text-anchor="middle" fill="#1b1b1d">${t}</text>`
+  }).join('')
   const squares = owned.map(([x, y, c]) => `<rect x="${at(x) - cell * 0.13}" y="${at(y) - cell * 0.13}" width="${cell * 0.26}" height="${cell * 0.26}" fill="${c === 'B' ? '#1b1b1d' : '#f7f6f2'}" stroke="#1b1b1d" stroke-width="2"/>`).join('')
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${W}"><rect width="100%" height="100%" fill="#d9ae6c"/><g stroke="#3a2a17" stroke-width="2.5" stroke-linecap="square">${lines.join('')}</g><g fill="#3a2a17">${dots.join('')}</g>${stones.join('')}${mark}${rings}${squares}</svg>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${W}"><rect width="100%" height="100%" fill="#d9ae6c"/><g stroke="#3a2a17" stroke-width="2.5" stroke-linecap="square">${lines.join('')}</g><g fill="#3a2a17">${dots.join('')}</g>${stones.join('')}${mark}${rings}${squares}${letters}</svg>`
 }
 
-for (const { out, sgf, moves, from, territory: showTerritory } of jobs) {
+for (const { out, sgf, moves, from, labels, territory: showTerritory } of jobs) {
   const game = parse(readFileSync(new URL(`sgf/${sgf}`, root), 'utf8'))
+  if (labels) game.labels = labels
   const { g, last } = play(game, moves)
   const owned = showTerritory ? territory(g) : []
   writeFileSync(new URL(`${out}.png`, root), new Resvg(svg(game, g, showTerritory ? null : last, from, owned)).render().asPng())

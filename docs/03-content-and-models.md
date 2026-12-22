@@ -27,6 +27,8 @@
 
 ## Уроки
 
+Полный список для программы, включая дебют и позиции, лежит в [источниках для обучения](learning/06-sources.md).
+
 | Источник | Что есть | Лицензия | Решение |
 |---|---|---|---|
 | [Shape Up!](https://cdn.online-go.com/shape_up_v1.2.pdf) | Книга о формах, Чарльз Мэтьюз и Ким Сонджун | CC BY-SA 4.0 | **Основа уроков о формах.** Можно и в коммерческой игре, производные под той же лицензией |
@@ -35,7 +37,7 @@
 | [81 Little Lions](https://forums.online-go.com/t/81-little-lions-an-introduction-to-the-9x9-board-for-advanced-beginners-by-immanuel-devillers-revised-edition-2019/19848) | Книга именно о 9×9 | CC BY-NC-ND 4.0 | Только ссылка: переделывать в уроки нельзя |
 | [OGS Learning Hub](https://github.com/online-go/online-go.com/tree/main/src/views/LearningHub) | Уроки с доской: дыхания, атари, глаза, ко, лестница | AGPL-3.0 | Смотреть на порядок тем, код не копировать |
 | [Партии мастеров](https://homepages.cwi.nl/~aeb/go/games/index.html) | Сюсаку, Го Сэйгэн, партии 9×9 | Составитель объявил общественным достоянием | Брать для разборов |
-| Sensei's Library | Энциклопедия | Страницу лицензии открыть не удалось (403) | Не брать, пока не проверим |
+| Sensei's Library | Энциклопедия | Open Content License 1.0, но сайт закрыт для ИИ-агентов | [Брать из официальной копии](learning/06-sources.md#senseis-library) |
 | Британская ассоциация го | Введение, журнал | Копирование запрещено | Не брать |
 
 Списки свободных книг взяты с [форума OGS](https://forums.online-go.com/t/go-books-content-in-the-creative-commons/24517). Перед импортом сверить лицензию в самой книге.

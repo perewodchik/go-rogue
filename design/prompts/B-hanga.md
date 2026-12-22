@@ -602,3 +602,74 @@ Group three, rows with an arrow: "Движок для разбора" with the v
 RULES
 Render only the text given in double quotes, each phrase once, in the language and spelling given. Every element listed above appears once, and nothing else is added. Text is at least 13 px and buttons are at least 48 px high on a 390 px wide phone. Plain areas stay plain. The setting is told through everyday objects, without decorative calligraphy, dragons, cherry blossom, torii gates, glow, sparkles or glass effects.
 ```
+
+## 22. Дерево дебюта
+
+Формат 9:16. Приложить: [board-joseki-33.png](../boards/board-joseki-33.png).
+
+```text
+Create one 9:16 image: a finished phone game screen, flat and front-facing, filling the whole frame.
+
+STYLE
+Early twentieth-century Japanese landscape woodblock print. Flat areas of water-based pigment, fine carved key lines in dark indigo, smooth hand-wiped tonal gradation only in sky and water, faint horizontal wood grain and slightly soft paper texture across every colour. Compositions are quiet, with one light source and large calm areas. People are drawn with the same carved line, simplified folds and restrained, individual faces.
+Palette: night indigo #1F3350, rain blue #55748C, lantern orange #DE8B3C, pine green #35564A, snow grey #DDE1DF, ink #17202B.
+Interface: panels are flat printed colour blocks in indigo or snow grey with square corners and a single thin key line. The main button is a solid lantern-orange block with ink text. Typeface: a calm low-contrast serif with Cyrillic for headings and a plain sans-serif for everything else.
+Go board: flat ochre block with subtle printed wood grain, crisp indigo lines, stones as clean flat discs with a carved outline.
+
+CONTENT
+Opening explorer. At the top: a back arrow and "Вторжение 3-3". The attached corner fills the full width edge to edge. The right and bottom borders of the board are real, while the lines run off the image at the top and left. On the point marked A draw a solid ring instead of the letter, and on the point marked B draw a plain cross instead of the letter: the ring is the main move, the cross is a mistake.
+Below the board, one thin horizontal path of small stones shows the moves so far: black, white, black, then an open fork with two short branches ending in a ring and a cross. Under it, one line of text: "Чёрные закрыли сторону. Что белым?". At the bottom, two controls with icon and label: "Назад" and "По памяти".
+
+REFERENCES
+The attached board image is the exact position. Keep every line, every stone, its colour and its intersection unchanged. Redraw only the materials in the style above.
+
+RULES
+Render only the text given in double quotes, each phrase once, in the language and spelling given. Every element listed above appears once, and nothing else is added. Text is at least 13 px and buttons are at least 48 px high on a 390 px wide phone. Plain areas stay plain. The setting is told through everyday objects, without decorative calligraphy, dragons, cherry blossom, torii gates, glow, sparkles or glass effects.
+```
+
+## 23. Позиционная задача
+
+Формат 9:16. Приложить: [board-19x19-choice.png](../boards/board-19x19-choice.png).
+
+```text
+Create one 9:16 image: a finished phone game screen, flat and front-facing, filling the whole frame.
+
+STYLE
+Early twentieth-century Japanese landscape woodblock print. Flat areas of water-based pigment, fine carved key lines in dark indigo, smooth hand-wiped tonal gradation only in sky and water, faint horizontal wood grain and slightly soft paper texture across every colour. Compositions are quiet, with one light source and large calm areas. People are drawn with the same carved line, simplified folds and restrained, individual faces.
+Palette: night indigo #1F3350, rain blue #55748C, lantern orange #DE8B3C, pine green #35564A, snow grey #DDE1DF, ink #17202B.
+Interface: panels are flat printed colour blocks in indigo or snow grey with square corners and a single thin key line. The main button is a solid lantern-orange block with ink text. Typeface: a calm low-contrast serif with Cyrillic for headings and a plain sans-serif for everything else.
+Go board: flat ochre block with subtle printed wood grain, crisp indigo lines, stones as clean flat discs with a carved outline.
+
+CONTENT
+Whole-board question with several possible answers, before the player has answered. At the top: a close icon at the left and "2 из 5" at the right. Above the board, one line: "Ход чёрных. Какой план сильнее?".
+The attached board fills the full width with 8 px side margins. Its four letters A, B, C and D mark the candidate moves: keep them on their points. Nothing hints which one is best.
+Below the board, four large equal buttons in one row carry the same four letters, none selected. Under them, a text button "Показать счёт". The rest of the screen is plain.
+
+REFERENCES
+The attached board image is the exact position. Keep every line, every stone, its colour and its intersection unchanged. Redraw only the materials in the style above.
+
+RULES
+Render only the text given in double quotes, each phrase once, in the language and spelling given. Every element listed above appears once, and nothing else is added. Text is at least 13 px and buttons are at least 48 px high on a 390 px wide phone. Plain areas stay plain. The setting is told through everyday objects, without decorative calligraphy, dragons, cherry blossom, torii gates, glow, sparkles or glass effects.
+```
+
+## 24. Программа
+
+Формат 9:16. Без референсов.
+
+```text
+Create one 9:16 image: a finished phone game screen, flat and front-facing, filling the whole frame.
+
+STYLE
+Early twentieth-century Japanese landscape woodblock print. Flat areas of water-based pigment, fine carved key lines in dark indigo, smooth hand-wiped tonal gradation only in sky and water, faint horizontal wood grain and slightly soft paper texture across every colour. Compositions are quiet, with one light source and large calm areas. People are drawn with the same carved line, simplified folds and restrained, individual faces.
+Palette: night indigo #1F3350, rain blue #55748C, lantern orange #DE8B3C, pine green #35564A, snow grey #DDE1DF, ink #17202B.
+Interface: panels are flat printed colour blocks in indigo or snow grey with square corners and a single thin key line. The main button is a solid lantern-orange block with ink text. Typeface: a calm low-contrast serif with Cyrillic for headings and a plain sans-serif for everything else.
+Go board: flat ochre block with subtle printed wood grain, crisp indigo lines, stones as clean flat discs with a carved outline.
+
+CONTENT
+Study programme as a list to read, not a tree of glowing nodes. Back arrow and the title "Жизнь группы", under it "18–14 кю".
+Five plain rows for topics, each with a name at the left and four small round go stones at the right that show mastery, filled from left to right: "Каталог фигур" with three filled, "Приёмы" with two filled, "Гонка дыханий" with one filled, "Начало на 9×9" with none, "Большая доска" with none. The second row is open and shows three lessons beneath it: "Ханэ, которое убивает" with a check mark, "Вброс и ложный глаз" as the current one with the main button "Учить", and "Нехватка дыханий" in a normal, unlocked style.
+At the bottom, one row "Экзамен" with an arrow.
+
+RULES
+Render only the text given in double quotes, each phrase once, in the language and spelling given. Every element listed above appears once, and nothing else is added. Text is at least 13 px and buttons are at least 48 px high on a 390 px wide phone. Plain areas stay plain. The setting is told through everyday objects, without decorative calligraphy, dragons, cherry blossom, torii gates, glow, sparkles or glass effects.
+```

@@ -6,6 +6,7 @@
 
 ## Документы
 
+- **[Обучение](docs/learning/README.md)**: программа до 2 кю, фигуры, 9×9, дебют 19×19, позиционная игра, источники
 - [Требования](docs/01-requirements.md): цикл игры, районы, соперники, предметы, онлайн, первая версия
 - [Экраны и интерфейс](docs/02-screens.md): что нужно на каждом экране, размеры, правила против нейрослопа
 - [Задачи, уроки, модели](docs/03-content-and-models.md): источники, лицензии, калибровка соперников
@@ -17,7 +18,7 @@
 3. Выберите стиль. Смотрите на читаемость доски, лица и то, приятно ли провести здесь час.
 4. Откройте файл выбранного стиля. Сделайте листы персонажей R1 и R2, затем остальные экраны. К каждому прикладывайте одну удачную картинку из пробы и добавляйте строку: `Match the visual style of the attached approved screen.`
 
-| Стиль | Все 21 экран |
+| Стиль | Все 24 экрана |
 |---|---|
 | A. Вечернее аниме | [A-anime.md](design/prompts/A-anime.md) |
 | B. Ночная гравюра | [B-hanga.md](design/prompts/B-hanga.md) |
@@ -40,3 +41,9 @@
 - `board-9x9-final`: партия из [go-ai](https://github.com/perewodchik/go-ai)
 - `board-puzzle-corner`: задача [Go Game Guru](https://github.com/gogameguru/go-problems), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). SGF без изменений, картинка угла распространяется под той же лицензией
 - `board-lesson-liberties`: учебная схема
+- `board-joseki-33`: вторжение 3-3 под хоси, метки ходов сверены со [словарём OGS](https://online-go.com/joseki)
+- `board-19x19-choice`: та же партия Сюсаку перед 127-м ходом, буквы поставлены для примера
+
+## Как менять программу
+
+Уроки лежат в [lessons.mjs](curriculum/lessons.mjs), фигуры в [life-status.mjs](tools/life-status.mjs). После правки: `node curriculum/build.mjs` и `node curriculum/shapes.mjs`.
