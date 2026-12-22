@@ -165,11 +165,16 @@ At the bottom, one row "Экзамен" with an arrow.`,
   {
     id: '25', title: 'Книга', ratio: phone, refs: [],
     body: `A collected book, open flat on a wooden table and seen from directly above, filling the screen below a slim top row with a back arrow and the title "Книга". The left leaf is the contents of one chapter: the heading "Старый рынок" and four page titles in a plain list, "Партия покрасневших ушей", "Цветок из четырёх камней", "Черепаший панцирь", "Пословицы".
-The pages are visibly different sheets sewn into one binding: different paper tones, one with a torn edge, one folded in four. On the right leaf there is an empty place where a sheet is missing: only the stitching holes and a pencil note "Спросите Фуми". A cloth bookmark lies along the spine. No counters, no progress bar, no locks.`,
+The pages are visibly different sheets sewn into one binding: different paper tones, one with a torn edge, one folded in four. On the right leaf there is an empty place where a sheet is missing: only the stitching holes and a pencil note "У Фуми ещё 2". A cloth bookmark lies along the spine. No counters, no progress bar, no locks.`,
   },
   {
     id: '26', title: 'Страница книги', ratio: phone, refs: ['board-19x19-match'],
     body: `One page of the collected book, made for reading. A single sheet of paper fills the screen. At the top: a close icon at the left. The heading "Партия покрасневших ушей", below it one short paragraph in comfortable 17 px type: "Ученики не сомневались в победе учителя. Врач, который смотрел рядом, думал иначе.".
 The attached board fills the sheet width with 8 px side margins, and the last stone keeps its small ring. Directly under the board, two plain arrow icons step the game back and forward. Below them, one more line of text: "Чему помогает этот камень?". The lower part of the sheet stays empty paper.`,
+  },
+  {
+    id: '27', title: 'Записка соперника', ratio: phone, refs: [],
+    body: `The moment after a game. Fumi, seen from the player's seat across the go board in her fabric shop, reaches over the finished board and holds out a folded sheet of old paper towards the viewer. Her hand and the sheet are the closest and sharpest things in the picture. The stones on the board are out of focus.
+On the outside of the sheet, in handwriting: "Цветок из четырёх камней". In the lower quarter, on a plain dark area: the line "Вы сегодня отдали мне такой узел. Посмотрите, что он держит.", then the main button "Прочитать" and a text button "Потом". No reward icons, no counters.`,
   },
 ]

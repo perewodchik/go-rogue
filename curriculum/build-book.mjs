@@ -31,6 +31,8 @@ const book = chapters.flatMap((text, stage) => text.trim().split('\n').map((line
   if (inLessons.has(page)) fail(`статья уже стала уроком: ${page}`)
   return { title, about, tool, where, after, page, stage }
 }))
+const cast = new Set('Мика Горо Тома Фуми Рёко Энсё Чжэн Кэй Аои Виктор Сидзука Нао'.split(' ').concat('Со Юн'))
+for (const p of book) if (!cast.has(p.where)) fail(`нет персонажа ${p.where}: ${p.title}`)
 const byTitle = new Map(book.map((p) => [p.title, p]))
 if (byTitle.size !== book.length || new Set(book.map((p) => p.page)).size !== book.length) fail('повтор страницы')
 for (const [name, list] of Object.entries(threads)) list.reduce((a, t) => { const s = byTitle.get(t)?.stage ?? fail(`нет страницы ${t}`); if (s < a) fail(`нить «${name}» идёт назад: ${t}`); return s }, 0)
@@ -41,7 +43,8 @@ const written = pages.map((p) => {
   const parts = p.parts.map((x) => (typeof x === 'string' ? x : diagram(x.d)))
   const words = parts.map((x) => (typeof x === 'string' ? x : x.text)).join(' ').split(/\s+/).length
   if (words > 150) fail(`длинная страница, ${words} слов: ${p.t}`)
-  return { ...b, parts, words }
+  if (!p.note) fail(`нет слов соперника: ${p.t}`)
+  return { ...b, note: p.note, parts, words }
 })
 const ready = new Set(written.map((p) => p.title))
 const name = (p) => (ready.has(p.title) ? `[${p.title}](10-book-pages.md#${slug(p.title)})` : p.title)
@@ -58,7 +61,7 @@ ${Object.entries(threads).map(([k, l]) => `- **${k}:** ${l.map((t) => `${t} (г�
 Готовый текст пока есть у ${written.length}, их названия стоят ссылками. У остальных выбраны тема, место и статья.
 `
 for (const s of stages) {
-  md += `\n### Глава ${s.id + 1}. ${s.place}, ${s.rank}\n\n| Страница | О чём | Инструмент | Где найти | После урока | Статья |\n|---|---|---|---|---|---|\n`
+  md += `\n### Глава ${s.id + 1}. ${s.place}, ${s.rank}\n\n| Страница | О чём | Инструмент | Кто отдаёт | После урока | Статья |\n|---|---|---|---|---|---|\n`
   md += book.filter((p) => p.stage === s.id).map((p) => `| ${name(p)} | ${p.about} | ${tools[p.tool]} | ${p.where} | ${p.after === '-' ? '' : p.after} | [${p.page}](${url(p.page)}) |`).join('\n') + '\n'
 }
 writeFileSync(new URL('09-book.md', out), md)
@@ -70,6 +73,6 @@ writeFileSync(new URL('10-book-pages.md', out), `<!-- Файл собран: nod
 
 \`X\` чёрные, \`O\` белые, цифры — порядок ходов.
 
-${written.map((p) => `## ${p.title}\n\nГлава ${p.stage + 1}, ${tools[p.tool]}.\n\n${p.parts.map((x) => (typeof x === 'string' ? x + '\n' : show(x))).join('\n')}\n*Статья: [${p.page}](${url(p.page)}).*\n`).join('\n')}`)
-writeFileSync(new URL('senseis/book.json', import.meta.url), JSON.stringify(book.map((p) => ({ ...p, parts: written.find((w) => w.title === p.title)?.parts.map((x) => { if (typeof x === 'string') return x; const { art, ...d } = x; return d }) ?? null })), null, 1) + '\n')
+${written.map((p) => `## ${p.title}\n\nГлава ${p.stage + 1}, ${tools[p.tool]}. Отдаёт ${p.where}: «${p.note}»\n\n${p.parts.map((x) => (typeof x === 'string' ? x + '\n' : show(x))).join('\n')}\n*Статья: [${p.page}](${url(p.page)}).*\n`).join('\n')}`)
+writeFileSync(new URL('senseis/book.json', import.meta.url), JSON.stringify(book.map((p) => ({ ...p, note: written.find((w) => w.title === p.title)?.note ?? null, parts: written.find((w) => w.title === p.title)?.parts.map((x) => { if (typeof x === 'string') return x; const { art, ...d } = x; return d }) ?? null })), null, 1) + '\n')
 console.log(`страниц ${book.length} по главам ${stages.map((s) => book.filter((p) => p.stage === s.id).length).join(' ')}, готово ${written.length} (слов ${written.map((p) => p.words).join(' ')}), диаграмм ${used.length}`)

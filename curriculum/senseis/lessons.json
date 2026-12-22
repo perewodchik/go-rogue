@@ -415,6 +415,101 @@
   ]
  },
  {
+  "id": "0.15",
+  "title": "Начать с центра",
+  "skill": "Делаешь первый ход, от которого удобно играть в любую сторону",
+  "idea": "На 9×9 центр близко ко всем углам. Первый камень там помогает любому бою и подходит новичку. Белые часто отвечают в b, через один пункт. Дальше чёрные занимают другую сторону, а не гонятся за этим камнем.",
+  "diagrams": [
+   {
+    "text": "Чёрные в центре, буквами отмечены ответы белых",
+    "page": "9x9TengenOpenings",
+    "original": "Tengen opening",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 9,
+     "title": "Tengen opening",
+     "url": "https://senseis.xmp.net/?9x9TengenOpenings",
+     "black": [],
+     "white": [],
+     "labels": [
+      "ec:b",
+      "ed:a",
+      "de:a",
+      "fe:a",
+      "ef:a"
+     ],
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "ee"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": {
+   "text": "Камень в центре сам территорию не делает. Белые прилипли наверху, и сразу начался бой.",
+   "page": "9x9TengenOpenings",
+   "original": "White to play",
+   "first": "Нечётные ходы белых.",
+   "sgf": {
+    "size": 9,
+    "title": "White to play",
+    "url": "http://senseis.xmp.net/?9x9TengenOpenings",
+    "black": [
+     "ec",
+     "ee",
+     "eh"
+    ],
+    "white": [
+     "eb",
+     "eg"
+    ],
+    "labels": [],
+    "marks": [],
+    "moves": [
+     [
+      "W",
+      "dc"
+     ],
+     [
+      "B",
+      "fb"
+     ],
+     [
+      "W",
+      "fc"
+     ],
+     [
+      "B",
+      "ed"
+     ],
+     [
+      "W",
+      "gb"
+     ],
+     [
+      "B",
+      "db"
+     ],
+     [
+      "W",
+      "fa"
+     ],
+     [
+      "B",
+      "cc"
+     ]
+    ]
+   }
+  },
+  "problems": [],
+  "pages": [
+   "9x9TengenOpenings"
+  ]
+ },
+ {
   "id": "1.01",
   "title": "Лестница",
   "skill": "Прочитываешь лестницу до края",
@@ -1936,6 +2031,454 @@
  },
  {
   "id": "1.19",
+  "title": "Касание на 9×9",
+  "skill": "Отвечаешь ханэ или вытягиванием и знаешь, почему",
+  "idea": "На маленькой доске камни касаются друг друга уже к шестому ходу. Не отвечайте в другом месте. Ханэ огибает камень и ослабляет его. Перед ним проверьте, где вас могут разрезать.",
+  "diagrams": [
+   {
+    "text": "Обе стороны заняли свои места",
+    "page": "TheArtOf9x9Go/game1",
+    "original": "Balance strategy",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 9,
+     "title": "Balance strategy",
+     "url": "http://senseis.xmp.net/?TheArtOf9x9Go/game1",
+     "black": [
+      "gd"
+     ],
+     "white": [
+      "cg"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "fg"
+      ],
+      [
+       "W",
+       "dd"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Чёрные коснулись, белые отвечают ханэ",
+    "page": "TheArtOf9x9Go/game1",
+    "original": "How to hane",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 9,
+     "title": "How to hane",
+     "url": "http://senseis.xmp.net/?TheArtOf9x9Go/game1",
+     "black": [
+      "gd",
+      "fg"
+     ],
+     "white": [
+      "dd",
+      "cg"
+     ],
+     "labels": [],
+     "marks": [
+      "fg"
+     ],
+     "moves": [
+      [
+       "B",
+       "cf"
+      ],
+      [
+       "W",
+       "df"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": {
+   "text": "Другой ответ: отойти на шаг наискосок. Он гибкий, но прямого соединения пока нет.",
+   "page": "9x9Strategy",
+   "original": "Responding to a contact move",
+   "first": "Нечётные ходы чёрных.",
+   "sgf": {
+    "size": 9,
+    "title": "Responding to a contact move",
+    "url": "https://senseis.xmp.net/?9x9Strategy",
+    "black": [],
+    "white": [
+     "fg"
+    ],
+    "labels": [
+     "ef:c",
+     "dg:b",
+     "dh:a"
+    ],
+    "marks": [],
+    "moves": [
+     [
+      "B",
+      "eg"
+     ],
+     [
+      "W",
+      "eh"
+     ]
+    ]
+   }
+  },
+  "problems": [],
+  "pages": [
+   "TheArtOf9x9Go/game1",
+   "9x9Strategy"
+  ]
+ },
+ {
+  "id": "1.20",
+  "title": "Сначала напасть, потом чинить",
+  "skill": "Находишь ход, который и нападает, и защищает",
+  "idea": "Лучший ход на 9×9 делает два дела. Найдите самый слабый чужой камень и нападите так, чтобы закрыть и свою слабость. Просто защищаться дорого: свободных ходов мало.",
+  "diagrams": [
+   {
+    "text": "Белые нападают и чинят форму",
+    "page": "TheArtOf9x9Go/game1",
+    "original": "Attack the weakest stone & solid playing",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 9,
+     "title": "Attack the weakest stone & solid playing",
+     "url": "http://senseis.xmp.net/?TheArtOf9x9Go/game1",
+     "black": [
+      "gd",
+      "ce",
+      "cf",
+      "fg"
+     ],
+     "white": [
+      "dd",
+      "de",
+      "df",
+      "cg"
+     ],
+     "labels": [],
+     "marks": [
+      "fg"
+     ],
+     "moves": [
+      [
+       "B",
+       "cd"
+      ],
+      [
+       "W",
+       "eg"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Ход в a терпит, поэтому белые снова нападают",
+    "page": "TheArtOf9x9Go/game1",
+    "original": "Strong A&D",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 9,
+     "title": "Strong A&D",
+     "url": "http://senseis.xmp.net/?TheArtOf9x9Go/game1",
+     "black": [
+      "cd",
+      "gd",
+      "ce",
+      "cf",
+      "fg"
+     ],
+     "white": [
+      "dd",
+      "de",
+      "df",
+      "cg",
+      "eg"
+     ],
+     "labels": [
+      "ec:a"
+     ],
+     "marks": [
+      "fg"
+     ],
+     "moves": [
+      [
+       "B",
+       "dc"
+      ],
+      [
+       "W",
+       "ff"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "TheArtOf9x9Go/game1"
+  ]
+ },
+ {
+  "id": "1.21",
+  "title": "Запереть в маленькой зоне",
+  "skill": "Даёшь жить, но не выпускаешь в центр",
+  "idea": "Убивать не обязательно. Закройте дорогу в центр и дайте сопернику жить в тесноте. Вы получите внешнюю стену, а он несколько очков.",
+  "diagrams": [
+   {
+    "text": "Чёрные не дают соединиться со стеной",
+    "page": "TheArtOf9x9Go/game4",
+    "original": "Art of Blocking",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 9,
+     "title": "Art of Blocking",
+     "url": "http://senseis.xmp.net/?Game004",
+     "black": [
+      "db",
+      "ec",
+      "dd",
+      "de",
+      "fe"
+     ],
+     "white": [
+      "dc",
+      "cd",
+      "ce",
+      "cf"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "cc"
+      ],
+      [
+       "B",
+       "df"
+      ],
+      [
+       "W",
+       "gg"
+      ],
+      [
+       "B",
+       "fg"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "И закрывают выход вверх",
+    "page": "TheArtOf9x9Go/game4",
+    "original": "Sealing",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 9,
+     "title": "Seal the enemy",
+     "url": "http://senseis.xmp.net/?Game004",
+     "black": [
+      "db",
+      "ec",
+      "dd",
+      "de",
+      "fe"
+     ],
+     "white": [
+      "dc",
+      "cd",
+      "ce",
+      "cf"
+     ],
+     "labels": [
+      "hd:b",
+      "ff:a"
+     ],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "cc"
+      ],
+      [
+       "B",
+       "df"
+      ],
+      [
+       "W",
+       "gg"
+      ],
+      [
+       "B",
+       "fg"
+      ],
+      [
+       "W",
+       "gf"
+      ],
+      [
+       "B",
+       "ge"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Спокойный ход: пусть живёт внутри",
+    "page": "TheArtOf9x9Go/game4",
+    "original": "Kindness",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 9,
+     "title": "Kindness",
+     "url": "http://senseis.xmp.net/?Game004",
+     "black": [
+      "db",
+      "ec",
+      "dd",
+      "de",
+      "fe",
+      "ge",
+      "df",
+      "fg"
+     ],
+     "white": [
+      "cc",
+      "dc",
+      "cd",
+      "ce",
+      "cf",
+      "gf",
+      "gg"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "fh"
+      ],
+      [
+       "B",
+       "eg"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "TheArtOf9x9Go/game4"
+  ]
+ },
+ {
+  "id": "1.22",
+  "title": "Разделить на две слабые группы",
+  "skill": "Режешь так, чтобы спасать пришлось обе",
+  "idea": "Одну группу соперник спасёт. Две сразу спасти трудно: каждый ваш ход помогает против обеих. Не добивайте первую, пока вторая тоже слаба.",
+  "diagrams": [
+   {
+    "text": "Белые не дают верху и низу соединиться",
+    "page": "TheArtOf9x9Go/game1",
+    "original": "Touching & blocking",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 9,
+     "title": "Touching & blocking",
+     "url": "http://senseis.xmp.net/?TheArtOf9x9Go/game1",
+     "black": [
+      "dc",
+      "cd",
+      "gd",
+      "ce",
+      "cf",
+      "fg"
+     ],
+     "white": [
+      "dd",
+      "de",
+      "df",
+      "ff",
+      "cg",
+      "eg"
+     ],
+     "labels": [],
+     "marks": [
+      "gd"
+     ],
+     "moves": [
+      [
+       "B",
+       "gg"
+      ],
+      [
+       "W",
+       "gf"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Доска разрезана на две части",
+    "page": "TheArtOf9x9Go/game1",
+    "original": "D&A",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 9,
+     "title": "D&A",
+     "url": "http://senseis.xmp.net/?TheArtOf9x9Go/game1",
+     "black": [
+      "dc",
+      "cd",
+      "gd",
+      "ce",
+      "cf",
+      "fg",
+      "gg"
+     ],
+     "white": [
+      "dd",
+      "de",
+      "df",
+      "ff",
+      "gf",
+      "cg",
+      "eg"
+     ],
+     "labels": [],
+     "marks": [
+      "gd"
+     ],
+     "moves": [
+      [
+       "B",
+       "hf"
+      ],
+      [
+       "W",
+       "he"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "TheArtOf9x9Go/game1"
+  ]
+ },
+ {
+  "id": "1.24",
   "title": "Не давать атари без цели",
   "skill": "Оставляешь атари, пока оно не нужно",
   "idea": "Атари заставляет соперника вытянуться и стать сильнее. Ещё оно закрывает ваши же будущие ходы. Перед атари ответьте: что я получу после его ответа?",
@@ -3867,45 +4410,334 @@
   ]
  },
  {
-  "id": "2.25",
-  "title": "Углы, стороны, центр",
-  "skill": "Объясняешь порядок через цену территории в камнях",
-  "idea": "Восемь камней дают в углу 16 очков, у стороны 8, в центре 4. Для глаз угол тоже дешевле. Поэтому партию обычно начинают с углов.",
+  "id": "2.23",
+  "title": "Симметричный ответ",
+  "skill": "За белых сохраняешь равновесие, пока коми работает на тебя",
+  "idea": "Белым не нужно выигрывать на доске: у них есть коми. Поэтому первый ответ часто делит доску пополам. Так сыграл и Го Сэйгэн в матче 1968 года.",
   "diagrams": [
    {
-    "text": "Угол",
-    "page": "CornersThenSidesThenCenter",
-    "original": "Corner territory & eyes",
-    "first": "",
+    "text": "Чёрные и белые встали на одной высоте",
+    "page": "TheArtOf9x9Go/LM1",
+    "original": "Double Takamoku",
+    "first": "Нечётные ходы белых.",
     "sgf": {
-     "size": 19,
-     "title": "Corner territory & eyes",
-     "url": "http://senseis.xmp.net/?CornersThenSidesThenCenter",
+     "size": 9,
+     "title": "Double Takamoku",
+     "url": "https://senseis.xmp.net/?TheArtOf9x9Go/LM1",
      "black": [
-      "ea",
-      "pa",
-      "qa",
-      "eb",
-      "pb",
-      "ec",
-      "pc",
-      "ed",
-      "pd",
-      "qd",
-      "rd",
-      "sd",
-      "ae",
-      "be",
-      "ce",
       "de"
      ],
+     "white": [],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "fe"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Другой способ уравнять стороны",
+    "page": "TheArtOf9x9Go/game1",
+    "original": "Balance strategy",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 9,
+     "title": "Balance strategy",
+     "url": "http://senseis.xmp.net/?TheArtOf9x9Go/game1",
+     "black": [
+      "gd"
+     ],
      "white": [
-      "ra",
-      "qb",
-      "sb",
-      "qc",
-      "rc",
-      "sc"
+      "cg"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "fg"
+      ],
+      [
+       "W",
+       "dd"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "TheArtOf9x9Go/LM1",
+   "TheArtOf9x9Go/game1"
+  ]
+ },
+ {
+  "id": "2.27",
+  "title": "Вторжение с двумя выходами",
+  "skill": "Входишь туда, где можно жить и слева, и справа",
+  "idea": "Если сторона открыта, встаньте в середину. Нападут слева, живите справа, и наоборот. Соперник не закроет оба пути одним ходом.",
+  "diagrams": [
+   {
+    "text": "Открытая сторона. Камень можно сдвинуть в a или b",
+    "page": "9x9Strategy",
+    "original": "Black's miai strategy",
+    "first": "",
+    "sgf": {
+     "size": 9,
+     "title": "Black's miai strategy",
+     "url": "http://senseis.xmp.net/?9x9Strategy",
+     "black": [
+      "ec"
+     ],
+     "white": [],
+     "labels": [
+      "eb:a",
+      "ed:b"
+     ],
+     "marks": [],
+     "moves": []
+    }
+   },
+   {
+    "text": "Ход 8 оставляет a и b",
+    "page": "9x9Strategy",
+    "original": "White's miai invasion",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 9,
+     "title": "White's miai invasion",
+     "url": "https://senseis.xmp.net/?9x9Strategy",
+     "black": [],
+     "white": [],
+     "labels": [
+      "gc:a",
+      "cd:c",
+      "gf:b"
+     ],
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "fd"
+      ],
+      [
+       "W",
+       "cg"
+      ],
+      [
+       "B",
+       "dg"
+      ],
+      [
+       "W",
+       "cf"
+      ],
+      [
+       "B",
+       "df"
+      ],
+      [
+       "W",
+       "ce"
+      ],
+      [
+       "B",
+       "de"
+      ],
+      [
+       "W",
+       "hd"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": {
+   "text": "У одной стороны здесь слишком много отдельных групп. Каждая новая должна жить сама.",
+   "page": "9x9Strategy",
+   "original": "Four groups cant win either",
+   "first": "",
+   "sgf": {
+    "size": 9,
+    "title": "Four groups can't win either",
+    "url": "http://senseis.xmp.net/?9x9Strategy",
+    "black": [
+     "ca",
+     "eb",
+     "ec",
+     "fc",
+     "dd",
+     "ed",
+     "be",
+     "ce",
+     "ee",
+     "fe",
+     "ge",
+     "he",
+     "cf",
+     "ef",
+     "bg",
+     "eg",
+     "eh",
+     "di"
+    ],
+    "white": [
+     "cb",
+     "fb",
+     "hb",
+     "cc",
+     "dc",
+     "gc",
+     "cd",
+     "hd",
+     "de",
+     "df",
+     "cg",
+     "dg",
+     "gg",
+     "hg",
+     "dh",
+     "fh",
+     "hi"
+    ],
+    "labels": [],
+    "marks": [],
+    "moves": []
+   }
+  },
+  "problems": [],
+  "pages": [
+   "9x9Strategy"
+  ]
+ },
+ {
+  "id": "2.28",
+  "title": "Проба снизу",
+  "skill": "Оставляешь под стеной камень, который не жалко",
+  "idea": "Чёрные стоят высоко, под ними пусто. Белые кладут туда камень и уходят. Спасать его не нужно. Если чёрные тратят ходы на поимку, белые забирают верх.",
+  "diagrams": [
+   {
+    "text": "Обычное начало: чёрные закрывают низ",
+    "page": "9x9Strategy",
+    "original": "Popular opening",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 9,
+     "title": "Popular opening",
+     "url": "http://senseis.xmp.net/?9x9Strategy",
+     "black": [],
+     "white": [],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "ee"
+      ],
+      [
+       "W",
+       "ec"
+      ],
+      [
+       "B",
+       "eg"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Белые всё равно прилипают снизу",
+    "page": "9x9Strategy",
+    "original": "White's probe",
+    "first": "Нечётные ходы белых.",
+    "sgf": {
+     "size": 9,
+     "title": "White's probe",
+     "url": "http://senseis.xmp.net/?9x9Strategy",
+     "black": [
+      "ee",
+      "eg"
+     ],
+     "white": [
+      "ec"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": [
+      [
+       "W",
+       "eh"
+      ]
+     ]
+    }
+   },
+   {
+    "text": "Камень оставлен, белые играют наверху",
+    "page": "9x9Strategy",
+    "original": "White's light play",
+    "first": "Нечётные ходы чёрных.",
+    "sgf": {
+     "size": 9,
+     "title": "White's light play",
+     "url": "https://senseis.xmp.net/?9x9Strategy",
+     "black": [
+      "ee",
+      "eg"
+     ],
+     "white": [
+      "ec",
+      "eh"
+     ],
+     "labels": [
+      "dd:c",
+      "dg:a",
+      "dh:b"
+     ],
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "fh"
+      ],
+      [
+       "W",
+       "cd"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "9x9Strategy"
+  ]
+ },
+ {
+  "id": "2.29",
+  "title": "Отдать камень и получить сторону",
+  "skill": "Меняешь пробный камень в углу на внешнюю силу",
+  "idea": "Угол закрыт, честно жить там трудно. Белые прилипают, режут и получают ходы снаружи. Чёрные сохраняют угол, белые забирают другую половину.",
+  "diagrams": [
+   {
+    "text": "Проба под угловое усиление",
+    "page": "9x9Strategy",
+    "original": "White probe",
+    "first": "",
+    "sgf": {
+     "size": 9,
+     "title": "White probe",
+     "url": "http://senseis.xmp.net/?9x9Strategy",
+     "black": [
+      "he",
+      "gg"
+     ],
+     "white": [
+      "gh"
      ],
      "labels": [],
      "marks": [],
@@ -3913,110 +4745,206 @@
     }
    },
    {
-    "text": "Сторона",
-    "page": "CornersThenSidesThenCenter",
-    "original": "Side territory & eyes",
-    "first": "",
+    "text": "Чёрные защитили угол, белые вышли наружу",
+    "page": "9x9Strategy",
+    "original": "White sabaki",
+    "first": "Нечётные ходы чёрных.",
     "sgf": {
-     "size": 19,
-     "title": "Side territory & eyes",
-     "url": "http://senseis.xmp.net/?CornersThenSidesThenCenter",
+     "size": 9,
+     "title": "White sabaki",
+     "url": "http://senseis.xmp.net/?9x9Strategy",
      "black": [
-      "la",
-      "qa",
-      "lb",
-      "qb",
-      "mc",
-      "nc",
-      "oc",
-      "pc",
-      "qg",
-      "rg",
-      "sg",
-      "qh",
-      "pi",
-      "qi",
-      "pj",
-      "pk",
-      "pl",
-      "ql",
-      "rl",
-      "sl"
+      "he",
+      "gg"
      ],
      "white": [
-      "rh",
-      "sh",
-      "ri",
-      "qj",
-      "sj",
-      "qk",
-      "rk",
-      "sk"
+      "gh"
      ],
      "labels": [],
-     "marks": [
-      "rh",
-      "sh"
+     "marks": [],
+     "moves": [
+      [
+       "B",
+       "fh"
+      ],
+      [
+       "W",
+       "fg"
+      ],
+      [
+       "B",
+       "hh"
+      ],
+      [
+       "W",
+       "gf"
+      ],
+      [
+       "B",
+       "hg"
+      ],
+      [
+       "W",
+       "eh"
+      ],
+      [
+       "B",
+       "gi"
+      ],
+      [
+       "W",
+       "df"
+      ]
+     ]
+    }
+   }
+  ],
+  "trap": {
+   "text": "Чёрные могли ответить иначе и построить внешнюю силу сами. Читайте оба ответа.",
+   "page": "9x9Strategy",
+   "original": "Black influence",
+   "first": "Нечётные ходы чёрных.",
+   "sgf": {
+    "size": 9,
+    "title": "Black influence",
+    "url": "https://senseis.xmp.net/?9x9Strategy",
+    "black": [
+     "ge",
+     "fg"
+    ],
+    "white": [
+     "fh"
+    ],
+    "labels": [
+     "eh:a"
+    ],
+    "marks": [],
+    "moves": [
+     [
+      "B",
+      "eg"
      ],
+     [
+      "W",
+      "gg"
+     ],
+     [
+      "B",
+      "gf"
+     ],
+     [
+      "W",
+      "hg"
+     ]
+    ]
+   }
+  },
+  "problems": [],
+  "pages": [
+   "9x9Strategy"
+  ]
+ },
+ {
+  "id": "2.30",
+  "title": "Слишком много групп",
+  "skill": "Считаешь группы и не создаёшь лишнюю",
+  "idea": "Каждой живой группе нужны два глаза, а это камни и место. На 9×9 их хватает на одну или две. Прежде чем начать третью, посчитайте, какую вы готовы отдать.",
+  "diagrams": [
+   {
+    "text": "Три группы",
+    "page": "9x9Strategy",
+    "original": "Three groups cant win",
+    "first": "",
+    "sgf": {
+     "size": 9,
+     "title": "Three groups can't win",
+     "url": "http://senseis.xmp.net/?9x9Strategy",
+     "black": [
+      "db",
+      "ec",
+      "fc",
+      "cd",
+      "ed",
+      "be",
+      "ee",
+      "fe",
+      "cf",
+      "df",
+      "eg",
+      "fg",
+      "fh",
+      "fi"
+     ],
+     "white": [
+      "bc",
+      "cc",
+      "gc",
+      "fd",
+      "gd",
+      "ge",
+      "bf",
+      "bg",
+      "cg",
+      "dg",
+      "gg",
+      "eh",
+      "di"
+     ],
+     "labels": [],
+     "marks": [],
      "moves": []
     }
    },
    {
-    "text": "Центр",
-    "page": "CornersThenSidesThenCenter",
-    "original": "Center territory & eyes",
+    "text": "Четыре группы",
+    "page": "9x9Strategy",
+    "original": "Four groups cant win either",
     "first": "",
     "sgf": {
-     "size": 19,
-     "title": "Center territory & eyes",
-     "url": "http://senseis.xmp.net/?CornersThenSidesThenCenter",
+     "size": 9,
+     "title": "Four groups can't win either",
+     "url": "http://senseis.xmp.net/?9x9Strategy",
      "black": [
-      "ic",
-      "jc",
-      "hd",
-      "kd",
+      "ca",
+      "eb",
+      "ec",
+      "fc",
+      "dd",
+      "ed",
+      "be",
+      "ce",
+      "ee",
+      "fe",
+      "ge",
       "he",
-      "ke",
-      "if",
-      "jf",
-      "hi",
-      "ii",
-      "ji",
-      "ki",
-      "li",
-      "hj",
-      "lj",
-      "hk",
-      "lk",
-      "gl",
-      "kl",
-      "gm",
-      "km",
-      "gn",
-      "hn",
-      "in",
-      "jn",
-      "kn"
+      "cf",
+      "ef",
+      "bg",
+      "eg",
+      "eh",
+      "di"
      ],
      "white": [
-      "ij",
-      "jj",
-      "kj",
-      "ik",
-      "kk",
-      "hl",
-      "jl",
-      "hm",
-      "im",
-      "jm"
+      "cb",
+      "fb",
+      "hb",
+      "cc",
+      "dc",
+      "gc",
+      "cd",
+      "hd",
+      "de",
+      "df",
+      "cg",
+      "dg",
+      "gg",
+      "hg",
+      "dh",
+      "fh",
+      "hi"
      ],
      "labels": [],
-     "marks": [
-      "ij",
-      "jj",
-      "kj",
-      "kk"
-     ],
+     "marks": [],
      "moves": []
     }
    }
@@ -4024,7 +4952,7 @@
   "trap": null,
   "problems": [],
   "pages": [
-   "CornersThenSidesThenCenter"
+   "9x9Strategy"
   ]
  },
  {
@@ -5214,6 +6142,167 @@
   "problems": [],
   "pages": [
    "Crosscut"
+  ]
+ },
+ {
+  "id": "3.27",
+  "title": "Углы, стороны, центр",
+  "skill": "Объясняешь порядок через цену территории в камнях",
+  "idea": "Восемь камней дают в углу 16 очков, у стороны 8, в центре 4. Для глаз угол тоже дешевле. Поэтому партию обычно начинают с углов.",
+  "diagrams": [
+   {
+    "text": "Угол",
+    "page": "CornersThenSidesThenCenter",
+    "original": "Corner territory & eyes",
+    "first": "",
+    "sgf": {
+     "size": 19,
+     "title": "Corner territory & eyes",
+     "url": "http://senseis.xmp.net/?CornersThenSidesThenCenter",
+     "black": [
+      "ea",
+      "pa",
+      "qa",
+      "eb",
+      "pb",
+      "ec",
+      "pc",
+      "ed",
+      "pd",
+      "qd",
+      "rd",
+      "sd",
+      "ae",
+      "be",
+      "ce",
+      "de"
+     ],
+     "white": [
+      "ra",
+      "qb",
+      "sb",
+      "qc",
+      "rc",
+      "sc"
+     ],
+     "labels": [],
+     "marks": [],
+     "moves": []
+    }
+   },
+   {
+    "text": "Сторона",
+    "page": "CornersThenSidesThenCenter",
+    "original": "Side territory & eyes",
+    "first": "",
+    "sgf": {
+     "size": 19,
+     "title": "Side territory & eyes",
+     "url": "http://senseis.xmp.net/?CornersThenSidesThenCenter",
+     "black": [
+      "la",
+      "qa",
+      "lb",
+      "qb",
+      "mc",
+      "nc",
+      "oc",
+      "pc",
+      "qg",
+      "rg",
+      "sg",
+      "qh",
+      "pi",
+      "qi",
+      "pj",
+      "pk",
+      "pl",
+      "ql",
+      "rl",
+      "sl"
+     ],
+     "white": [
+      "rh",
+      "sh",
+      "ri",
+      "qj",
+      "sj",
+      "qk",
+      "rk",
+      "sk"
+     ],
+     "labels": [],
+     "marks": [
+      "rh",
+      "sh"
+     ],
+     "moves": []
+    }
+   },
+   {
+    "text": "Центр",
+    "page": "CornersThenSidesThenCenter",
+    "original": "Center territory & eyes",
+    "first": "",
+    "sgf": {
+     "size": 19,
+     "title": "Center territory & eyes",
+     "url": "http://senseis.xmp.net/?CornersThenSidesThenCenter",
+     "black": [
+      "ic",
+      "jc",
+      "hd",
+      "kd",
+      "he",
+      "ke",
+      "if",
+      "jf",
+      "hi",
+      "ii",
+      "ji",
+      "ki",
+      "li",
+      "hj",
+      "lj",
+      "hk",
+      "lk",
+      "gl",
+      "kl",
+      "gm",
+      "km",
+      "gn",
+      "hn",
+      "in",
+      "jn",
+      "kn"
+     ],
+     "white": [
+      "ij",
+      "jj",
+      "kj",
+      "ik",
+      "kk",
+      "hl",
+      "jl",
+      "hm",
+      "im",
+      "jm"
+     ],
+     "labels": [],
+     "marks": [
+      "ij",
+      "jj",
+      "kj",
+      "kk"
+     ],
+     "moves": []
+    }
+   }
+  ],
+  "trap": null,
+  "problems": [],
+  "pages": [
+   "CornersThenSidesThenCenter"
   ]
  },
  {

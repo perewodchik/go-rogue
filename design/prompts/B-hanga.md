@@ -689,7 +689,7 @@ Go board: flat ochre block with subtle printed wood grain, crisp indigo lines, s
 
 CONTENT
 A collected book, open flat on a wooden table and seen from directly above, filling the screen below a slim top row with a back arrow and the title "Книга". The left leaf is the contents of one chapter: the heading "Старый рынок" and four page titles in a plain list, "Партия покрасневших ушей", "Цветок из четырёх камней", "Черепаший панцирь", "Пословицы".
-The pages are visibly different sheets sewn into one binding: different paper tones, one with a torn edge, one folded in four. On the right leaf there is an empty place where a sheet is missing: only the stitching holes and a pencil note "Спросите Фуми". A cloth bookmark lies along the spine. No counters, no progress bar, no locks.
+The pages are visibly different sheets sewn into one binding: different paper tones, one with a torn edge, one folded in four. On the right leaf there is an empty place where a sheet is missing: only the stitching holes and a pencil note "У Фуми ещё 2". A cloth bookmark lies along the spine. No counters, no progress bar, no locks.
 
 RULES
 Render only the text given in double quotes, each phrase once, in the language and spelling given. Every element listed above appears once, and nothing else is added. Text is at least 13 px and buttons are at least 48 px high on a 390 px wide phone. Plain areas stay plain. The setting is told through everyday objects, without decorative calligraphy, dragons, cherry blossom, torii gates, glow, sparkles or glass effects.
@@ -714,6 +714,33 @@ The attached board fills the sheet width with 8 px side margins, and the last st
 
 REFERENCES
 The attached board image is the exact position. Keep every line, every stone, its colour and its intersection unchanged. Redraw only the materials in the style above.
+
+RULES
+Render only the text given in double quotes, each phrase once, in the language and spelling given. Every element listed above appears once, and nothing else is added. Text is at least 13 px and buttons are at least 48 px high on a 390 px wide phone. Plain areas stay plain. The setting is told through everyday objects, without decorative calligraphy, dragons, cherry blossom, torii gates, glow, sparkles or glass effects.
+```
+
+## 27. Записка соперника
+
+Формат 9:16. Приложить: лист R2.
+
+```text
+Create one 9:16 image: a finished phone game screen, flat and front-facing, filling the whole frame.
+
+STYLE
+Early twentieth-century Japanese landscape woodblock print. Flat areas of water-based pigment, fine carved key lines in dark indigo, smooth hand-wiped tonal gradation only in sky and water, faint horizontal wood grain and slightly soft paper texture across every colour. Compositions are quiet, with one light source and large calm areas. People are drawn with the same carved line, simplified folds and restrained, individual faces.
+Palette: night indigo #1F3350, rain blue #55748C, lantern orange #DE8B3C, pine green #35564A, snow grey #DDE1DF, ink #17202B.
+Interface: panels are flat printed colour blocks in indigo or snow grey with square corners and a single thin key line. The main button is a solid lantern-orange block with ink text. Typeface: a calm low-contrast serif with Cyrillic for headings and a plain sans-serif for everything else.
+Go board: flat ochre block with subtle printed wood grain, crisp indigo lines, stones as clean flat discs with a carved outline.
+
+CONTENT
+The moment after a game. Fumi, seen from the player's seat across the go board in her fabric shop, reaches over the finished board and holds out a folded sheet of old paper towards the viewer. Her hand and the sheet are the closest and sharpest things in the picture. The stones on the board are out of focus.
+On the outside of the sheet, in handwriting: "Цветок из четырёх камней". In the lower quarter, on a plain dark area: the line "Вы сегодня отдали мне такой узел. Посмотрите, что он держит.", then the main button "Прочитать" and a text button "Потом". No reward icons, no counters.
+
+CHARACTERS
+Fumi: a 55-year-old fabric-shop owner, straight posture, reading glasses on a cord, measuring tape around the neck, plain dark dress.
+
+REFERENCES
+Use the attached character sheet for faces, hair, clothing and proportions.
 
 RULES
 Render only the text given in double quotes, each phrase once, in the language and spelling given. Every element listed above appears once, and nothing else is added. Text is at least 13 px and buttons are at least 48 px high on a 390 px wide phone. Plain areas stay plain. The setting is told through everyday objects, without decorative calligraphy, dragons, cherry blossom, torii gates, glow, sparkles or glass effects.

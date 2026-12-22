@@ -21,7 +21,9 @@ export function diagrams(sl) {
 export const show = (d) => `${d.text}.${d.first ? ` ${d.first}` : ''}\n\n\`\`\`text\n${d.art}\n\`\`\`\n`.replace(/([.?!])\./, '$1')
 
 // Ходы диаграммы должны идти в пустые пункты и оставлять камню дыхание.
-function legal(d, where) {
+function legal(d, where) { after(d, where) }
+// Позиция после всех ходов диаграммы
+export function after(d, where = '') {
   const W = d.size, b = new Map([...d.black.map((p) => [p, 'B']), ...d.white.map((p) => [p, 'W'])])
   const near = (p) => [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([x, y]) => [p.charCodeAt(0) - 97 + x, p.charCodeAt(1) - 97 + y]).filter(([x, y]) => x >= 0 && y >= 0 && x < W && y < W).map(([x, y]) => String.fromCharCode(97 + x, 97 + y))
   const group = (p) => { const s = new Set([p]); let lib = 0; for (const q of s) for (const r of near(q)) { if (!b.has(r)) lib++; else if (b.get(r) === b.get(p)) s.add(r) } return { s, lib } }
@@ -31,4 +33,5 @@ function legal(d, where) {
     for (const q of near(p)) if (b.has(q) && b.get(q) !== c) { const g = group(q); if (!g.lib) g.s.forEach((x) => b.delete(x)) }
     if (!group(p).lib) throw new Error(`ход без дыханий ${p}: ${where}`)
   }
+  return b
 }

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>go-rogue: макет экранов</title>
+<style>
+:root{--sky:#2f5560;--far:#284954;--wall:#3b4650;--wall2:#33404a;--road:#4a5862;--wet:#5d727c;--lit:#e9a44c;--accent:#b4483a;--cloth:#7c8f86;--skin:#e0b48e;--hair:#d9b36a;--jacket:#4f7f83;
+--panel:#26323a;--text:#efe8da;--mute:#a9b3b3;--line:#40505a;--btn:#e9a44c;--btnt:#20282d;--r:8px;--paper:#e9dfc8;--ink:#2b2620;
+--wood:#d6a566;--grid:#4a3216;--b:#1c1e21;--w:#f5f2ea;--good:#7fc09a;--bad:#e58a78;--ol:transparent;--head:'Segoe UI','Trebuchet MS',sans-serif}
+[data-style=B]{--sky:#1f3350;--far:#2a4260;--wall:#35564a;--wall2:#2b4640;--road:#55748c;--wet:#7893a5;--lit:#de8b3c;--accent:#de8b3c;--cloth:#dde1df;--jacket:#55748c;--hair:#c9a46a;--skin:#dcc3a4;
+--panel:#17202b;--text:#dde1df;--mute:#93a5b1;--line:#34475c;--btn:#de8b3c;--btnt:#17202b;--r:0px;--paper:#e2dfd2;--ink:#17202b;--wood:#c9a15c;--grid:#1f3350;--ol:#17202b;--head:Georgia,'Times New Roman',serif}
+[data-style=E]{--sky:#f6f6f3;--far:#c9c9c6;--wall:#fff;--wall2:#e4e4e1;--road:#dededb;--wet:#c9c9c6;--lit:#fff;--accent:#111;--cloth:#c9c9c6;--jacket:#fff;--hair:#fff;--skin:#fff;
+--panel:#fff;--text:#111;--mute:#5c5c5c;--line:#111;--btn:#d93a25;--btnt:#fff;--r:0px;--paper:#fff;--ink:#111;--wood:#fff;--grid:#111;--b:#111;--w:#fff;--good:#11643a;--bad:#b3261a;--ol:#111;--head:'Arial Narrow','Roboto Condensed',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#17191b;color:#e6e4df;font:16px/1.45 'Segoe UI',system-ui,sans-serif}
+.desk{display:flex;gap:48px;justify-content:center;align-items:flex-start;padding:24px;min-height:100vh}
+.side{width:230px;padding-top:12px}
+.side h1{font-size:20px;margin:0 0 20px}
+.side h2{font-size:14px;font-weight:600;color:#a5a39c;margin:24px 0 8px}
+.side button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:8px 12px;border-radius:6px;cursor:pointer}
+.side button:hover{background:#24272a}.side button[aria-current=true]{background:#33383c}
+.side p{font-size:14px;color:#a5a39c;margin:24px 0 0}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--btn,#e9a44c);outline-offset:2px}
+.phone{width:390px;height:844px;max-height:calc(100vh - 48px);min-height:640px;flex:none;background:var(--panel);color:var(--text);position:relative;overflow:hidden;border-radius:28px;display:flex;flex-direction:column}
+.phone h2,.phone h3{font-family:var(--head);margin:0;line-height:1.2}
+.scr{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.btn{min-height:48px;border:0;border-radius:var(--r);background:var(--btn);color:var(--btnt);font-family:inherit;font-size:17px;font-weight:600;padding:0 20px;cursor:pointer}
+.txt{min-height:48px;border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:0 16px}
+.nav{display:grid;grid-template-columns:repeat(4,1fr);height:64px;flex:none;background:var(--panel);border-top:1px solid var(--line)}
+.nav button{border:0;background:none;color:var(--mute);font-family:inherit;font-size:14px;line-height:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.nav button[aria-current=true]{color:var(--text);font-weight:600}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.top{display:flex;align-items:center;min-height:56px;padding:0 8px;gap:4px;flex:none}
+.top h2{font-size:20px}
+.ic{width:48px;height:48px;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;flex:none}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.pad{padding:16px}
+.txt:disabled,.ic:disabled{opacity:.35;cursor:default}
+.board{display:block;width:calc(100% - 16px);margin:0 8px;touch-action:manipulation}
+.pt{cursor:pointer}.pt:hover circle{fill:var(--grid);opacity:.25}
+.row{display:flex;align-items:center;gap:12px;padding:8px 16px}
+.row .sp{flex:1}
+.face{width:56px;height:56px;border-radius:var(--r);background:var(--sky);flex:none}
+.say{background:var(--paper);color:var(--ink);padding:6px 12px;border-radius:var(--r)}
+.mini{width:20px;height:20px;border-radius:50%;display:inline-block;vertical-align:-4px;border:1.5px solid var(--grid)}
+.mini.b{background:var(--b);border-color:var(--mute)}.mini.w{background:var(--w)}
+.turn{box-shadow:0 0 0 3px var(--panel),0 0 0 5px var(--btn)}
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);margin-top:auto;padding:8px 8px 16px}
+.lines{list-style:none;margin:0;padding:0}
+.lines button{width:100%;min-height:56px;display:flex;align-items:center;justify-content:space-between;background:none;border:0;border-bottom:1px solid var(--line);color:inherit;font:inherit;text-align:left;padding:8px 16px;cursor:pointer}
+.sheet{background:var(--paper);color:var(--ink);flex:1;display:flex;flex-direction:column;overflow:auto}
+.sheet p{margin:0;padding:8px 20px;font-size:17px}.sheet h2{padding:0 20px 4px;font-size:26px}
+.leaf li{list-style:none}.leaf button{background:none;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 25%,transparent);font-family:inherit;font-size:17px;line-height:1.3;color:inherit;text-align:left;width:100%;min-height:52px;padding:8px 20px;cursor:pointer}
+.gap{margin:16px 20px;padding:18px 16px;border:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);font-style:italic}
+.stop{position:absolute;transform:translate(-50%,-50%)}
+.here{position:absolute;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;width:178px;display:grid;gap:10px;font-weight:600}
+.name{position:absolute;left:16px;top:16px;background:var(--panel);padding:8px 12px;border-radius:var(--r);font:600 18px/1.2 var(--head)}
+@media(max-width:760px){.desk{flex-direction:column;align-items:center;gap:16px;padding:12px}.side{width:100%;max-width:390px;padding:0}.side h1{display:none}.side h2{margin:8px 0 2px}.side nav{display:flex;overflow-x:auto}.side button{width:auto;white-space:nowrap}.side p{margin:8px 0}.phone{width:100%;max-width:390px;max-height:none;border-radius:16px}}
+</style>
+</head>
+<body>
+<div class="desk">
+  <div class="side">
+    <h1>Макет экранов</h1>
+    <h2>Экран</h2><nav id="screens"></nav>
+    <h2>Цвета стиля</h2><nav id="styles"></nav>
+    <p>Доски и позиции настоящие. Люди и улица нарисованы условно, их заменят картинки выбранного стиля. В партии отвечает простая заглушка.</p>
+    <p>Урок, задача и страница книги сделаны по статьям <a style="color:inherit" href="https://senseis.xmp.net/">Sensei's Library</a>, <a style="color:inherit" href="../../curriculum/senseis/NOTICE.md">лицензия и изменения</a>.</p>
+  </div>
+  <main class="phone" id="phone" aria-live="polite"></main>
+</div>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)]
+const xy=s=>[s.charCodeAt(0)-97,s.charCodeAt(1)-97],K=(x,y)=>x+','+y
+// ---- правила
+class Pos{
+  constructor(n){this.n=n;this.b={};this.cap={B:0,W:0};this.last=null;this.ko=null}
+  near(x,y){return[[x+1,y],[x-1,y],[x,y+1],[x,y-1]].filter(([a,b])=>a>=0&&b>=0&&a<this.n&&b<this.n)}
+  group(x,y){const c=this.b[K(x,y)],s=new Map([[K(x,y),[x,y]]]),l=new Map();for(const [a,b] of s.values())for(const [p,q] of this.near(a,b)){const v=this.b[K(p,q)];if(!v)l.set(K(p,q),[p,q]);else if(v===c)s.set(K(p,q),[p,q])}return{s:[...s.values()],l:[...l.values()]}}
+  clone(){const p=new Pos(this.n);p.b={...this.b};p.cap={...this.cap};p.last=this.last;p.ko=this.ko;return p}
+  play(c,x,y){if(this.b[K(x,y)]||this.ko===K(x,y))return null;const p=this.clone(),e=c==='B'?'W':'B';p.b[K(x,y)]=c;let got=[];for(const [a,b] of p.near(x,y))if(p.b[K(a,b)]===e){const g=p.group(a,b);if(!g.l.length){g.s.forEach(([u,v])=>delete p.b[K(u,v)]);got.push(...g.s)}}
+    const own=p.group(x,y);if(!own.l.length)return null;p.cap[c]+=got.length;p.ko=got.length===1&&own.s.length===1&&own.l.length===1?K(...got[0]):null;p.last=[x,y];p.got=got.length;return p}
+}
+const setup=(n,B,W)=>{const p=new Pos(n);B.forEach(s=>p.b[K(...xy(s))]='B');W.forEach(s=>p.b[K(...xy(s))]='W');return p}
+// ---- доска
+function board(p,o={}){
+  const [x0,y0,x1,y1]=o.view??[0,0,p.n-1,p.n-1],w=x1-x0+1,h=y1-y0+1,e=[x0?0:.62,y0?0:.62,x1<p.n-1?0:.62,y1<p.n-1?0:.62]
+  const vb=[x0-(x0?.5:.62),y0-(y0?.5:.62),w-1+(x0?.5:.62)+(x1<p.n-1?.5:.62),h-1+(y0?.5:.62)+(y1<p.n-1?.5:.62)]
+  let g=''
+  for(let x=x0;x<=x1;x++)g+=`M${x} ${y0?vb[1]:0}V${y1<p.n-1?vb[1]+vb[3]:p.n-1}`
+  for(let y=y0;y<=y1;y++)g+=`M${x0?vb[0]:0} ${y}H${x1<p.n-1?vb[0]+vb[2]:p.n-1}`
+  const st={9:[[2,2],[6,2],[4,4],[2,6],[6,6]],19:[3,9,15].flatMap(a=>[3,9,15].map(b=>[a,b]))}[p.n]??[]
+  let s=`<svg class="board" viewBox="${vb.join(' ')}" role="group" aria-label="Доска ${p.n} на ${p.n}"><rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="var(--wood)"/><path d="${g}" stroke="var(--grid)" stroke-width=".035" fill="none"/>`
+  for(const [x,y] of st)if(x>=x0&&x<=x1&&y>=y0&&y<=y1)s+=`<circle cx="${x}" cy="${y}" r=".09" fill="var(--grid)"/>`
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const c=p.b[K(x,y)];if(c)s+=`<circle cx="${x}" cy="${y}" r=".47" fill="var(--${c==='B'?'b':'w'})" stroke="var(--b)" stroke-width=".035"/>`
+    else if(o.tap)s+=`<g class="pt" data-p="${x},${y}"><rect x="${x-.5}" y="${y-.5}" width="1" height="1" fill="transparent"/><circle cx="${x}" cy="${y}" r=".4" fill="transparent"/></g>`}
+  if(p.last&&p.b[K(...p.last)])s+=`<circle cx="${p.last[0]}" cy="${p.last[1]}" r=".2" fill="none" stroke="var(--${p.b[K(...p.last)]==='B'?'w':'b'})" stroke-width=".07"/>`
+  return s+'</svg>'
+}
+const onTap=f=>$$('.pt').forEach(e=>e.onclick=()=>f(...e.dataset.p.split(',').map(Number)))
+// ---- рисунки
+const I={path:'<path d="M6 21c0-6 12-5 12-10S6 8 6 3"/>',study:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/>',game:'<path d="M4 8h16M4 16h16M8 4v16M16 4v16"/>',hero:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-6 15-6 16 0"/>',back:'<path d="M15 5l-7 7 7 7"/>',fwd:'<path d="M9 5l7 7-7 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>'}
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`
+const toma=(body='')=>`<g stroke="var(--ol)" stroke-width="1.6" stroke-linejoin="round"><path d="M18 100c2-24 14-32 32-32s30 8 32 32z" fill="var(--jacket)"/><path d="M42 58h16v14c-4 6-12 6-16 0z" fill="var(--skin)"/><path d="M31 36c0-26 38-26 38 0 0 16-8 28-19 28S31 52 31 36z" fill="var(--skin)"/><path d="M28 40c-4-32 44-36 44-4l-5 4-3-9-7 7-2-8-10 8-3-6-7 5-2 8z" fill="var(--hair)"/></g><g stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"><path d="M40 43h5M55 43h5M46 55c3 2 6 1 8-1"/></g><path d="M50 72v28" stroke="var(--panel)" stroke-width="1.5"/>${body}`
+function street(){
+  const shop=(x,y,w,h,lit,aw)=>`<g stroke="var(--ol)" stroke-width="1.6"><path d="M${x-6} ${y}l12-20h${w-12}l12 20z" fill="var(--far)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--wall${lit?'':'2'})"/><rect x="${x+10}" y="${y+h*.42}" width="${w*.42}" height="${h*.58}" fill="${lit?'var(--lit)':'var(--far)'}"/><rect x="${x+w*.62}" y="${y+h*.45}" width="${w*.26}" height="${h*.28}" fill="${lit?'var(--lit)':'var(--far)'}"/><path d="M${x-4} ${y+h*.3}h${w+8}l-6 14h${-w+4}z" fill="var(--${aw})"/></g><path d="M${x+10+w*.21} ${y+h*.42}v${h*.58}M${x+w*.75} ${y+h*.45}v${h*.28}" stroke="var(--wall2)" stroke-width="2"/>`
+  return `<svg viewBox="0 0 390 780" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><rect width="390" height="780" fill="var(--sky)"/>
+  <path d="M0 150c60-60 110-40 160-70s120-30 230 40v110H0z" fill="var(--far)"/>
+  <path d="M0 170H390V780H0z" fill="var(--wall2)"/>
+  <path id="road" d="M170 780C340 690 350 610 210 540S40 420 170 340 330 220 205 150" fill="none" stroke="var(--road)" stroke-width="86" stroke-linecap="round"/>
+  <path d="M190 745q40-14 70-34M250 590q-20-16-44-26M95 430q8-28 34-46M250 262q-6-18-22-32" stroke="var(--wet)" stroke-width="7" fill="none" stroke-linecap="round"/>
+  ${shop(150,52,112,84,1,'accent')}${shop(20,196,120,84,0,'cloth')}${shop(286,150,96,80,1,'cloth')}${shop(238,330,136,92,1,'accent')}${shop(8,520,124,90,1,'cloth')}${shop(286,470,96,70,0,'accent')}${shop(20,664,112,84,0,'accent')}
+  <path d="M0 96C120 130 260 120 390 70M0 112C140 150 280 130 390 92" stroke="var(--ink)" stroke-width="1.5" fill="none" opacity=".6"/>
+  <g transform="translate(338 640)" stroke="var(--ink)" stroke-width="2.5" fill="none"><circle cx="0" cy="0" r="11"/><circle cx="32" cy="0" r="11"/><path d="M0 0l9-16h15l8 16M9-16l7 16h-16M24-16l-2-6h7"/></g></svg>`
+}
+// ---- экраны
+let cur='path',game,ear=127,note=null
+const go=s=>{cur=s;draw()}
+const nav=a=>`<div class="nav">${[['path','Путь','path'],['study','Учёба','study'],['match','Партия','game'],['hero','Герой','hero']].map(([s,t,i])=>`<button data-go="${s}" aria-current="${a===s}">${ic(i)}${t}</button>`).join('')}</div>`
+const S={
+path:{t:'Путь',h:()=>`<div class="scr">${street()}<div class="name">Старый рынок</div><div id="stops"></div></div>${nav('path')}`,
+ f(){const r=$('#road'),svg=r.ownerSVGElement,box=$('.scr').getBoundingClientRect(),L=r.getTotalLength(),m=svg.getScreenCTM(),N=8;let h=''
+  for(let i=0;i<N;i++){const p=r.getPointAtLength(L*(.1+.8*i/(N-1))).matrixTransform(m),x=p.x-box.left,y=p.y-box.top,done=i<4,now=i===4
+   h+=`<span class="stop mini ${done||now?'b':'w'} ${now?'turn':''}" style="left:${x}px;top:${y}px;width:${now?34:26}px;height:${now?34:26}px"></span>`
+   if(now)h+=`<div class="here" style="left:${Math.min(x+30,box.width-190)}px;top:${y-20}px">Касание на 9×9<button class="btn" data-go="lesson">Начать</button></div>`}
+  $('#stops').innerHTML=h}},
+lesson:{t:'Урок',h:()=>`<div class="top"><button class="ic" data-go="path" aria-label="Закрыть">${ic('x')}</button></div><div id="bd"></div><div class="pad"><h2>Касание на 9×9</h2><p id="msg" style="font-size:17px">Чёрные прилипли к вашему камню. Обогните их.</p></div><div class="pad" id="act" style="margin-top:auto"></div>`,
+ f(){const p=setup(9,['gd','fg','cf'],['dd','cg']);p.last=[2,5];const show=q=>{$('#bd').innerHTML=board(q,{tap:!q.done});onTap((x,y)=>{const n=p.play('W',x,y);if(!n)return
+   if(x===3&&y===5){n.done=1;show(n);$('#msg').textContent='Это ханэ. У чёрного камня стало меньше дыханий, а ваши камни держат центр.';$('#act').innerHTML='<button class="btn" style="width:100%" data-go="match">Сыграть с этой позиции</button>';wire()}
+   else{show(p);$('#msg').textContent='Отсюда камень чёрных не теснится. Ищите пункт рядом с ним, со стороны центра.'}})};show(p)}},
+match:{t:'Партия',h:()=>`<div class="top"><span style="flex:1"></span><button class="ic" data-go="path" aria-label="Выйти">${ic('x')}</button></div><div class="row"><svg class="face" viewBox="0 0 100 100" aria-hidden="true">${toma()}</svg><div><b>Тома</b><br>21 кю</div><span class="say" id="say" hidden></span><span class="sp"></span><span><i class="mini w"></i> <b id="cb"></b></span></div><div id="bd"></div><div class="row"><i class="mini w turn" style="margin:6px" title="Ваш ход"></i><span class="sp"></span><span><i class="mini b"></i> <b id="cw"></b></span></div><div class="ctl"><button class="txt" id="hint">Подсказка</button><button class="txt" id="undo">Назад</button><button class="txt" id="pass">Пас</button></div>`,
+ f(){if(!game){const p=setup(9,['gd','fg','cf'],['dd','cg','df']);game=[reply(p)]}
+  const show=(say)=>{const p=game.at(-1);$('#bd').innerHTML=board(p,{tap:1});$('#cb').textContent=p.cap.B;$('#cw').textContent=p.cap.W;$('#say').hidden=!say;$('#say').textContent=say??'';$('#undo').disabled=game.length<2
+   onTap((x,y)=>{const n=p.play('W',x,y);if(!n){$('#say').hidden=false;$('#say').textContent='Сюда нельзя.';return}const r=reply(n);game.push(r);show(n.got?'Эй, это мой был!':r.got?'Забираю.':null)})}
+  $('#undo').onclick=()=>{if(game.length>1){game.pop();show()}}
+  $('#hint').onclick=()=>{const p=game.at(-1),m=pick(p,'W');if(!m)return;const s=$('.board');s.insertAdjacentHTML('beforeend',`<circle cx="${m[0]}" cy="${m[1]}" r=".3" fill="none" stroke="var(--btn)" stroke-width=".12"/>`)}
+  $('#pass').onclick=()=>{game=null;go('note')};show()}},
+note:{t:'Записка соперника',h:()=>`<div class="scr"><svg viewBox="0 0 390 560" preserveAspectRatio="xMidYMid slice" style="flex:1;min-height:0;width:100%" aria-hidden="true"><rect width="390" height="560" fill="var(--sky)"/><rect x="0" y="60" width="120" height="250" fill="var(--wall)" stroke="var(--ol)" stroke-width="2"/><rect x="18" y="110" width="84" height="110" fill="var(--lit)" stroke="var(--ol)" stroke-width="2"/><path d="M60 110v110M18 165h84" stroke="var(--wall2)" stroke-width="4"/><rect x="290" y="30" width="100" height="280" fill="var(--wall2)" stroke="var(--ol)" stroke-width="2"/><path d="M280 120h120v26H292z" fill="var(--accent)"/><g transform="translate(75 60) scale(2.4)">${toma()}</g><path d="M0 300h390v260H0z" fill="var(--wall2)"/><path d="M40 330h310l40 150H0z" fill="var(--wood)" stroke="var(--ol)" stroke-width="2"/><g stroke="var(--grid)" stroke-width="1.5">${[0,1,2,3,4,5,6].map(i=>`<path d="M${60+i*45} 336L${22+i*57.5} 474"/>`).join('')}${[0,1,2,3,4].map(i=>`<path d="M${46-i*9} ${345+i*30}H${344+i*9}"/>`).join('')}</g><g stroke="var(--b)"><ellipse cx="96" cy="375" rx="17" ry="9" fill="var(--b)"/><ellipse cx="292" cy="375" rx="17" ry="9" fill="var(--w)"/><ellipse cx="80" cy="435" rx="19" ry="10" fill="var(--w)"/><ellipse cx="318" cy="435" rx="19" ry="10" fill="var(--b)"/></g><path d="M118 265c10 50 30 70 60 88l20-22c-26-16-34-40-38-74z" fill="var(--jacket)" stroke="var(--ol)" stroke-width="2"/><ellipse cx="190" cy="346" rx="19" ry="14" fill="var(--skin)" stroke="var(--ol)" stroke-width="2"/><g transform="rotate(-5 210 400)"><path d="M112 345h196v112H112z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/><path d="M210 345v112" stroke="var(--ink)" opacity=".2"/><text x="210" y="394" text-anchor="middle" font-size="19" font-style="italic" font-family="Georgia,serif" fill="var(--ink)">Партия</text><text x="210" y="422" text-anchor="middle" font-size="19" font-style="italic" font-family="Georgia,serif" fill="var(--ink)">покрасневших ушей</text></g></svg><div class="pad" style="display:grid;gap:8px"><b>Тома</b><p style="margin:0 0 8px;font-size:18px">Держи. Читал на светофоре, чуть не опоздал.</p><button class="btn" data-go="page">Прочитать</button><button class="txt" data-go="path">Потом</button></div></div>`},
+page:{t:'Страница книги',h:()=>`<div class="sheet"><div class="top"><button class="ic" data-go="book" aria-label="Закрыть">${ic('x')}</button></div><h2>Партия покрасневших ушей</h2><p>Ученики не сомневались в победе учителя. Врач, который смотрел рядом, думал иначе: он заметил, что у мастера покраснели уши.</p><div id="bd" style="margin-top:8px"></div><div style="display:flex;justify-content:center;align-items:center"><button class="ic" id="pv" aria-label="Ход назад">${ic('back')}</button><span id="mv" style="min-width:80px;text-align:center"></span><button class="ic" id="nx" aria-label="Ход вперёд">${ic('fwd')}</button></div><p>Чему помогает этот камень?</p></div>`,
+ f(){const show=()=>{let p=new Pos(19);for(let i=0;i<ear;i++)p=p.play(i%2?'W':'B',...xy(EAR.slice(i*2,i*2+2)))??p;$('#bd').innerHTML=board(p);$('#mv').textContent=ear+'-й ход';$('#pv').disabled=ear<2;$('#nx').disabled=ear>126};$('#pv').onclick=()=>{ear--;show()};$('#nx').onclick=()=>{ear++;show()};show()}},
+book:{t:'Книга',h:()=>`<div class="sheet"><div class="top"><button class="ic" data-go="study" aria-label="Назад">${ic('back')}</button><h3 style="font-size:18px">Книга</h3></div><h2>Старый рынок</h2><ul class="leaf" style="margin:8px 0;padding:0"><li><button data-go="page">Партия покрасневших ушей</button></li></ul><div class="gap">У Томы ещё 4</div><div class="gap">У Фуми 5</div><div class="gap">У Нао 1</div></div>`},
+problem:{t:'Задача',h:()=>`<div class="top"><button class="ic" data-go="study" aria-label="Закрыть">${ic('x')}</button><span class="sp" style="flex:1"></span><span style="padding-right:12px">3 из 8</span></div><div class="pad" style="font-size:18px">Чёрные убивают без ко</div><div id="bd"></div><p class="pad" id="msg" style="margin:0;font-size:17px;min-height:80px"></p><div class="pad" style="color:var(--mute);font-size:14px">Sensei's Library, Beginner Exercise 2</div><div class="ctl" style="grid-template-columns:1fr"><button class="txt" id="again">Сначала</button></div>`,
+ f(){const P=setup(19,['ea','eb','ec','ad','bd','cd','dd','ed'],['da','db','ac','bc','cc','dc']),v={view:[0,0,7,6],tap:1};const start=()=>{$('#msg').textContent='';$('#bd').innerHTML=board(P,v);onTap((x,y)=>{let p=P.play('B',x,y);if(!p)return;let m
+   if(x===1&&y===1)m='<b style="color:var(--good)">✓ Верно.</b> Белым не хватает места на два глаза.'
+   else if(x===1&&y===0){for(const [c,s] of [['W','bb'],['B','ca'],['W','aa']])p=p.play(c,...xy(s))??p;m='<b style="color:var(--bad)">✕ Получилось ко.</b> Белые заняли главный пункт первыми.'}
+   else m='<b style="color:var(--bad)">✕ Нет.</b> Найдите пункт, который нужен обоим.'
+   $('#bd').innerHTML=board(p,{view:v.view});$('#msg').innerHTML=m})};$('#again').onclick=start;start()}},
+study:{t:'Учёба',h:()=>`<div class="scr"><div class="pad" style="padding-top:32px"><h2 style="font-size:26px;margin-bottom:16px">12 задач на повторение</h2><button class="btn" style="width:100%" data-go="problem">Повторить</button></div><ul class="lines" style="margin-top:16px"><li><button data-go="lesson">Уроки<span>Касание на 9×9</span></button></li><li><button data-go="book">Книга<span>›</span></button></li></ul></div>${nav('study')}`},
+hero:{t:'Герой',h:()=>`<div class="scr"><div class="pad" style="padding-top:32px"><h2 style="font-size:20px">Рэн</h2><div style="font:700 44px/1.2 var(--head)">22 кю</div><svg viewBox="0 0 358 120" style="width:100%;margin-top:16px" role="img" aria-label="Сила выросла с 28 до 22 кю"><path d="M4 100L50 96 90 80 130 86 175 62 215 66 262 40 305 44 352 20" fill="none" stroke="var(--btn)" stroke-width="3" stroke-linejoin="round"/><g fill="var(--mute)" font-size="13"><text x="4" y="118">28 кю</text><text x="352" y="118" text-anchor="end">сейчас</text></g></svg></div><div class="pad" style="display:grid;gap:14px">${[['Захват',78],['Жизнь и смерть',46],['Форма',38],['Углы',12],['Стратегия',24],['Эндшпиль',30]].map(([t,v])=>`<div style="display:grid;grid-template-columns:140px 1fr;align-items:center">${t}<span style="height:8px;background:var(--line)"><i style="display:block;height:8px;width:${v}%;background:var(--text)"></i></span></div>`).join('')}</div></div>${nav('hero')}`},
+}
+// Заглушка соперника: снять, спасти, поставить атари, иначе подойти к последнему камню
+function pick(p,c){const e=c==='B'?'W':'B';let best=null,top=-1e9;for(let y=0;y<9;y++)for(let x=0;x<9;x++){const n=p.play(c,x,y);if(!n)continue;const g=n.group(x,y);let s=n.got*12-(g.l.length<2?20:0)+Math.min(g.l.length,5)
+  if(p.near(x,y).every(([a,b])=>p.b[K(a,b)]===c))s-=30
+  for(const [a,b] of p.near(x,y)){const v=p.b[K(a,b)];if(v===c&&p.group(a,b).l.length===1&&g.l.length>1)s+=10*p.group(a,b).s.length;if(v===e&&n.b[K(a,b)]===e&&n.group(a,b).l.length===1)s+=5}
+  if(p.last)s-=Math.abs(p.last[0]-x)+Math.abs(p.last[1]-y);const d=Math.min(x,y,8-x,8-y);s+=[-6,-1,2,2,2][d];if(s>top){top=s;best=[x,y]}}return top>-15?best:null}
+function reply(p){const m=pick(p,'B');return m?p.play('B',...m):p}
+const EAR='qddcpqoccpcfepqopenppoppopqpoqoopnqqnqonpmomplmpmqolpklqlrkrlpkqqrrrrsmrnrprpsqsnomoqrrmrlqslomnqrqmorqlqjrjrirklnmmqirqjnlsnsgqgockkcicpcnjkeogohpbqbngmimjndphqgpghqhririqhpjrfclcldmclbmbmdqfpfqhrgrhshrfsgpjpioiojniqkokqekbjbkajcobjaladbccfecngrisfqioji'
+function wire(){$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}
+function draw(){const s=S[cur];$('#phone').innerHTML=s.h();s.f?.();wire();$$('#screens button').forEach(b=>b.setAttribute('aria-current',b.dataset.s===cur))}
+$('#screens').innerHTML=Object.entries(S).map(([k,s])=>`<button data-s="${k}">${s.t}</button>`).join('');$$('#screens button').forEach(b=>b.onclick=()=>go(b.dataset.s))
+const st=[['A','Вечернее аниме'],['B','Ночная гравюра'],['E','Манга']]
+$('#styles').innerHTML=st.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('')
+const style=k=>{$('#phone').dataset.style=k;$$('#styles button').forEach(b=>b.setAttribute('aria-current',b.dataset.k===k))}
+$$('#styles button').forEach(b=>b.onclick=()=>style(b.dataset.k))
+addEventListener('resize',()=>cur==='path'&&draw());style('A');draw()
+</script>
+</body>
+</html>

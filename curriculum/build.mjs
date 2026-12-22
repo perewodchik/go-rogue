@@ -16,7 +16,7 @@ for (const st of stages) {
   for (const [module, text] of st.modules) for (const line of text.trim().split('\n')) {
     const f = line.split('|').map((s) => s.trim())
     if (f.length !== 4 || f.some((x) => !x)) fail(`строка: ${line}`)
-    const src = [...new Set([...f[3].split(' '), ...(ready.get(f[0])?.pages ?? []).map((p) => `sl:${p}`)])], pr = f[2].split(' ')
+    const src = [...new Set([...f[3].split(' '), ...(ready.get(f[0])?.pages ?? []).map((p) => `sl:${encodeURIComponent(p)}`)])], pr = f[2].split(' ')
     for (const s of src) if (!s.startsWith('sl:') && !sources[s]) fail(`нет источника ${s}: ${f[0]}`)
     for (const p of pr) if (!practice[p]) fail(`нет практики ${p}: ${f[0]}`)
     lessons.push({ id: `${st.id}.${String(++n).padStart(2, '0')}`, stage: st.id, module, title: f[0], skill: f[1], pr, src })
