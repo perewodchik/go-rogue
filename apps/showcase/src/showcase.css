@@ -32,3 +32,14 @@
 .showcase section > h2 {
   margin-bottom: var(--s-12);
 }
+
+.showcase iframe {
+  height: 80vh;
+  border: 0;
+  border-radius: var(--r-20);
+  background: var(--ground);
+}
+
+.nested {
+  padding: var(--s-16);
+}

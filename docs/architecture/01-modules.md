@@ -57,26 +57,28 @@ createInlineEngine({ random? }): Engine   // проверки, сервер, с�
 
 ### `packages/board`
 
-Рисунок доски, камней и сцены. Рисует на холсте, React не нужен. Рядом тонкая обёртка `<BoardStage>` для экранов.
+Рисунок доски, камней и сцены. Рисует на холсте, React нужен только тонким обёрткам `<BoardCanvas>` и `<MiniBoard>`.
 
 ```ts
-interface Scene {                       // договор прототипа, без изменений
+class BoardView { setView(v); setStones(b, w); place(p, c, opts); remove(ps, to); marks(list); … }
+interface Scene {                       // то же и ещё чаши: экран партии знает только это
   setView(v); setStones(b, w); place(p, c, opts): Promise<void>; remove(ps): Promise<void>
-  marks(list); territory(t); ghost(p, c); pick(x, y): Point | null; project(p): Spot
-  resize(); destroy(); bowls?(info)
+  marks(list); territory(t); ghost(p, c); pick(x, y): Point | null; spotOf(p): Spot
+  bowls(info); setLook(settings); redraw(); destroy()
 }
-interface SceneDef { id; name; note?; load(): Promise<{ mount(host, ctx): Scene }> }
-registries: { boards, stones, scenes }   // добавить вид = одна запись
+interface SceneDef { id; name; note; image?; sample?; mount(host, context): Scene }
+boardLooks, stoneLooks, scenes          // добавить вид = одна запись
 ```
 
 | Папка | Что внутри |
 |---|---|
-| `view/` | Доска на холсте: сетка, камни, метки, территория, размер и обрезка |
-| `matter/` | Дерево, лак, раковина и сланец, чаши. Считаются по точкам |
+| `looks/` | Описания досок и камней: только цвета и числа |
+| `matter/` | Дерево, лак, раковина и сланец, тени, чаши. Считаются по точкам |
+| `view/` | Доска на холсте: сетка, камни, полёт, метки, территория, кадр |
 | `scenes/` | Восемь сцен и общая плоская основа со светом и чашами |
-| `mini/` | Маленькая доска картинкой: для истории, книги, списков |
+| `react/` | Обёртки для экранов и маленькая доска картинкой |
 
-Сцена загружается, когда её выбрали. Трёхмерный пруд со своей библиотекой не утяжелит остальных.
+Настройки игрока, звук и рисунки приходят снаружи: `setLook`, `onKnock`, `image`. Место доски на сцене задаёт экран переменной `--board-inset`. Тяжёлая сцена, например трёхмерная, может загрузить свою библиотеку внутри `mount`.
 
 *Зависит от:* `go`. *Откуда:* `core/board.js`, `core/matter.js`, `core/scene.js`, `scenes/tables.js`, `themes/boards.js`, `themes/stones.js`.
 

@@ -10,6 +10,7 @@ export async function bundle(entry: string, name: string): Promise<Bundle> {
   const result = await build({
     configFile: false,
     logLevel: 'error',
+    define: { 'process.env.NODE_ENV': '"production"' },
     build: { write: false, minify: false, lib: { entry, name, formats: ['iife'], fileName: 'bundle' } },
   })
   const [first] = result as Rolldown.RolldownOutput[]

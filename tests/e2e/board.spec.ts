@@ -133,5 +133,19 @@ test('доска рисует то же, что прототип', async ({ brow
     expect.soft(after[0] === before[0], `${scenario.name}: дерево и линии`).toBe(true)
     expect.soft(after[1] === before[1], `${scenario.name}: камни и метки`).toBe(true)
   }
+  const samples = (page: Page, code: string) => page.evaluate((code) => window.eval(code) as string[], code)
+  const looks = `{ boards: Tropa.boards.all(), stones: Tropa.stones.all() }`
+  expect(
+    await samples(
+      pages[1]!,
+      'board.boardLooks.map(board.boardSample).concat(board.stoneLooks.map(board.stonesSample))',
+    ),
+    'образцы',
+  ).toEqual(
+    await samples(
+      pages[0]!,
+      `(({ boards, stones }) => boards.map(Tropa.matter.boardThumb).concat(stones.map(Tropa.matter.stonesThumb)))(${looks})`,
+    ),
+  )
   server.close()
 })

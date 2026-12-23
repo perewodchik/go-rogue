@@ -12,7 +12,7 @@ test.use({ trace: 'off' })
 const FACE = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="4" r="2.4"/></svg>',
 )}`
-/** Страница и вид в витрине, разметка прототипа. */
+/** Страница и вид в витрине, разметка прототипа. Со знаком = разметку делает его код. */
 const PAIRS: [page: string, view: string, markup: string][] = [
   [
     'Кнопки и поля',
@@ -81,6 +81,12 @@ const PAIRS: [page: string, view: string, markup: string][] = [
     ].join(''),
   ],
   ['Метки и карточки', 'Карточка', '<section class="me-card">Лист бумаги на фоне района</section>'],
+  [
+    'Доски и сцены',
+    'Маленькая доска',
+    `=Tropa.mini({ n: 9, b: ['cc', 'dc', 'ec', 'gg', 'ab'], w: ['cd', 'dd', 'fc', 'hh', 'ii'] })
+    + Tropa.mini({ n: 19, b: ['cp', 'dq'], w: ['dp', 'cq', 'eq'] }, { size: 76 })`,
+  ],
   ['Реплики и пояснения', 'Реплика', '<p class="bubble">Прошу. Чёрные ваши.</p>'],
   ['Реплики и пояснения', 'Молчит', '<p class="bubble idle">Мика думает</p>'],
   ['Реплики и пояснения', 'Подсказка', '<p class="bubble tip">Посмотрите на левый верхний угол.</p>'],
@@ -118,7 +124,7 @@ async function shoot(page: Page, markup: string | null, view?: string) {
       host.style.cssText =
         'position:fixed;z-index:999;inset:0 auto auto 0;width:min(560px,100vw);padding:24px;background:var(--paper);box-shadow:0 0 0 9px var(--paper)'
       const section = document.querySelector(`section[aria-label="${view}"]`)
-      if (markup !== null) host.innerHTML = markup
+      if (markup !== null) host.innerHTML = markup[0] === '=' ? window.eval(markup.slice(1)) : markup
       else host.append(...[...section!.childNodes].filter((node) => node.nodeName !== 'H2'))
       document.body.append(host)
     },

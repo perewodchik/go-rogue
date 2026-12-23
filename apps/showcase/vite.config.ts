@@ -3,6 +3,7 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   root: import.meta.dirname,
+  publicDir: '../web/public',
   base: './',
   plugins: [react()],
   server: { port: 5190 },

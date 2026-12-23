@@ -1,0 +1,19 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.board {
+  width: 300px;
+  height: 310px;
+}
+
+.stage {
+  --board-inset: 20px 160px 20px 40px;
+
+  position: relative;
+  overflow: hidden;
+  width: 560px;
+  height: 330px;
+}

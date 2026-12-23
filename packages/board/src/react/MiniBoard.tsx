@@ -42,8 +42,7 @@ function drawing(position: Cropped) {
   const bottom = view.y1 < last ? 100 : at(view.y1 - view.y0)
   const lines = Array.from(
     { length: count },
-    (_, i) =>
-      `M${text(at(i))} ${text(top)}V${text(bottom)}M${text(left)} ${text(at(i))}H${text(right)}`,
+    (_, i) => `M${text(at(i))} ${text(top)}V${text(bottom)}M${text(left)} ${text(at(i))}H${text(right)}`,
   ).join('')
   const stone = (look: string) => (point: Point) => {
     const [x, y] = coordsOf(point)

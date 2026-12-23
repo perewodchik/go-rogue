@@ -1,3 +1,21 @@
 .mini path {
   fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  opacity: 0.55;
+}
+
+.mini .black {
+  fill: #20243a;
+}
+
+.mini .white {
+  fill: #fff;
+  stroke: #20243a;
+  stroke-width: 1.6;
+}
+
+[data-tone='dark'] .mini .black {
+  stroke: var(--soft);
+  stroke-width: 1.5;
 }

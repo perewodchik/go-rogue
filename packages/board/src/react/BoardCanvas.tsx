@@ -3,7 +3,7 @@ import { type BoardOptions, BoardView } from '../view/BoardView.ts'
 
 export interface BoardCanvasProps extends BoardOptions {
   /** Доска, на которой можно ставить камни. Нет, пока место не появилось на странице. */
-  ref?: Ref<BoardView | null>
+  ref?: Ref<BoardView>
   className?: string
 }
 
@@ -17,8 +17,8 @@ export function BoardCanvas({ ref, className, ...options }: BoardCanvasProps) {
     setView(board)
     return () => board.destroy()
   }, [])
-  useImperativeHandle(ref, () => view, [view])
+  useImperativeHandle(ref, () => view!, [view])
   const { board, stones, coords } = options
   useEffect(() => view?.setLook({ board, stones, coords }), [view, board, stones, coords])
-  return <div ref={place} className={className} style={{ position: 'absolute' }} />
+  return <div ref={place} className={className} style={{ position: 'relative' }} />
 }
