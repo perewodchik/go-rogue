@@ -1,14 +1,19 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Board } from '@tropa/go'
+import { createInlineEngine, STYLES, type Engine } from '@tropa/engine'
 
 const root = document.getElementById('root')!
 
-/** Проба шага 0.5: где отвечает движок, в отдельном потоке или на месте. */
+/** Проба шага 1.4: движок отвечает из потока, а в сборке файлом на месте. */
 async function probeEngine() {
-  const worker = __AS_FILE__ ? null : (await import('@tropa/engine/browser')).startWorker()
-  if (!worker) return (root.dataset.engine = 'inline')
-  worker.onmessage = (event) => (root.dataset.engine = `worker ${event.data}`)
-  worker.postMessage(21)
+  const engine: Engine = __AS_FILE__
+    ? createInlineEngine()
+    : (await import('@tropa/engine/browser')).createWorkerEngine()
+  const board = new Board(9)
+  const request = { board, color: 'B', komi: 0.5, style: STYLES.mika, ms: 1400 } as const
+  const { point } = await engine.move(request)
+  root.dataset.engine = `${__AS_FILE__ ? 'inline' : 'worker'} ${point?.length}`
 }
 void probeEngine()
 

@@ -27,7 +27,7 @@ test('готовая сборка со своим сервером, движок
     await page.goto('http://localhost:8151/')
     await expect(page.getByText('Тропа го')).toBeVisible()
     await expect(page.locator('meta[name=tropa-server]')).toHaveCount(1)
-    await expect(page.locator('#root')).toHaveAttribute('data-engine', 'worker 42')
+    await expect(page.locator('#root')).toHaveAttribute('data-engine', 'worker 2')
     expect(errors).toEqual([])
   } finally {
     server.kill()
@@ -39,7 +39,7 @@ test('В-6 страница открывается как файл, движок
   await page.goto(pathToFileURL(resolve('apps/web/dist/file/index.html')).href)
   await expect(page.getByText('Тропа го')).toBeVisible()
   await expect(page.locator('meta[name=tropa-server]')).toHaveCount(0)
-  await expect(page.locator('#root')).toHaveAttribute('data-engine', 'inline')
+  await expect(page.locator('#root')).toHaveAttribute('data-engine', 'inline 2')
   expect(errors).toEqual([])
 })
 
@@ -48,7 +48,7 @@ test('npm run dev: страница и сервер вместе', async ({ page
   try {
     await expect(async () => {
       await page.goto('http://localhost:5182/')
-      await expect(page.locator('#root')).toHaveAttribute('data-engine', 'worker 42', { timeout: 3000 })
+      await expect(page.locator('#root')).toHaveAttribute('data-engine', 'worker 2', { timeout: 3000 })
     }).toPass({ timeout: 30_000 })
     const info = await page.evaluate(() => fetch('/api/info').then((answer) => answer.json()))
     expect(info.app).toBe('tropa')
