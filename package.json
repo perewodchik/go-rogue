@@ -16,7 +16,7 @@
     "start": "node apps/server/src/main.ts",
     "ui": "vite --config apps/showcase/vite.config.ts",
     "ui:build": "vite build --config apps/showcase/vite.config.ts",
-    "check": "node tests/tools/run-all.mjs check:types check:types-node check:layers check:lint check:css check:format",
+    "check": "node tests/tools/run-all.mjs check:types check:types-node check:layers check:lint check:css check:format i18n",
     "check:types": "tsc -p tsconfig.web.json",
     "check:types-node": "tsc -p tsconfig.node.json",
     "check:layers": "depcruise --config .dependency-cruiser.cjs apps packages",
@@ -25,6 +25,7 @@
     "check:format": "prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",
+    "i18n": "node packages/i18n/check/main.ts",
     "e2e": "playwright test"
   },
   "devDependencies": {

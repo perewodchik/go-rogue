@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Board } from '@tropa/go'
+import { i18n, isLang, useI18n } from '@tropa/i18n'
 import { createInlineEngine, STYLES, type Engine } from '@tropa/engine'
 
 const root = document.getElementById('root')!
@@ -17,8 +18,15 @@ async function probeEngine() {
 }
 void probeEngine()
 
+function Title() {
+  const { t, lang } = useI18n()
+  return <main lang={lang}>{t('Тропа го')}</main>
+}
+const asked = new URLSearchParams(location.search).get('lang')
+if (isLang(asked)) void i18n.setLang(asked)
+
 createRoot(root).render(
   <StrictMode>
-    <main>Тропа го</main>
+    <Title />
   </StrictMode>,
 )

@@ -28,6 +28,8 @@ test('готовая сборка со своим сервером, движок
     await expect(page.getByText('Тропа го')).toBeVisible()
     await expect(page.locator('meta[name=tropa-server]')).toHaveCount(1)
     await expect(page.locator('#root')).toHaveAttribute('data-engine', 'worker 2')
+    await page.goto('http://localhost:8151/?lang=zh')
+    await expect(page.locator('main[lang=zh]')).toBeVisible()
     expect(errors).toEqual([])
   } finally {
     server.kill()
@@ -40,6 +42,8 @@ test('В-6 страница открывается как файл, движок
   await expect(page.getByText('Тропа го')).toBeVisible()
   await expect(page.locator('meta[name=tropa-server]')).toHaveCount(0)
   await expect(page.locator('#root')).toHaveAttribute('data-engine', 'inline 2')
+  await page.goto(pathToFileURL(resolve('apps/web/dist/file/index.html')).href + '?lang=en')
+  await expect(page.getByText('Go Trail')).toBeVisible()
   expect(errors).toEqual([])
 })
 

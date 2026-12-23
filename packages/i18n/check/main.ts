@@ -1,0 +1,29 @@
+// npm run i18n [-- --list]: непереведённое, лишнее, сломанные подстановки, неверное число форм.
+import { loadDictionary } from '../src/dictionaries.ts'
+import { flaw } from './rules.ts'
+import { collectSources } from './sources.ts'
+
+const full = process.argv.includes('--list')
+const sources = collectSources()
+let failed = false
+
+function report(title: string, lines: string[]) {
+  console.log(`${title}: ${lines.length}`)
+  if (full) for (const line of lines) console.log(`  ${line}`)
+}
+
+for (const lang of ['en', 'zh'] as const) {
+  const dictionary = await loadDictionary(lang)
+  const missing = [...sources].filter((key) => !Object.hasOwn(dictionary, key))
+  const extra = Object.keys(dictionary).filter((key) => !sources.has(key))
+  const flaws = Object.entries(dictionary).flatMap(([key, translation]) => {
+    const why = flaw(lang, key, translation)
+    return why ? [`${why}: ${key} → ${translation}`] : []
+  })
+  console.log(`${lang}: строк ${sources.size}, переводов ${Object.keys(dictionary).length}`)
+  report('  не переведено', missing)
+  report('  лишних', extra)
+  report('  ошибок', flaws)
+  failed ||= missing.length + flaws.length > 0
+}
+if (failed) process.exitCode = 1
