@@ -1,0 +1,73 @@
+// Что человек прошёл, с кем играл, что прочитал и где ошибся.
+import { type ExerciseRef, type Note, notes, route, type SkipLevel } from '@tropa/content'
+import { changeSaved, getSaved, replaceSaved } from './saved/store.ts'
+import type { Bookmark, DuelRecord, OpenGame, Saved } from './saved/types.ts'
+import { blank, sample } from './saved/v1.ts'
+import { SKIP_TO } from './skills/evidence.ts'
+import { sameRef } from './skills/exercises.ts'
+
+const mark = (record: Record<string, 1>, ids: string[]): Record<string, 1> => ({
+  ...record,
+  ...Object.fromEntries(ids.map((id): [string, 1] => [id, 1])),
+})
+
+/** Шаг тропы, задачи урока (drill-0.09) или позиция (pos-3). */
+export const finishStep = (...ids: string[]): void => changeSaved(({ done }) => ({ done: mark(done, ids) }))
+
+/** Кто уже играет, начинает не с первого шага: открываем тропу до его уровня. */
+export function skipTo(level: SkipLevel): void {
+  const end = route.findIndex((step) => step.id === SKIP_TO[level])
+  const ids = route.slice(0, end).map((step) => step.id)
+  changeSaved(({ done }) => ({ done: mark(done, ids), skip: level }))
+}
+
+/** Ошибка вернётся на повторение, пока её не решат с первого раза. */
+export const addMistake = (ref: ExerciseRef): void =>
+  changeSaved(({ fix }) => (fix.some((known) => sameRef(known, ref)) ? {} : { fix: [...fix, ref] }))
+export const dropMistake = (ref: ExerciseRef): void =>
+  changeSaved(({ fix }) => ({ fix: fix.filter((known) => !sameRef(known, ref)) }))
+
+export const giveNote = (note: Note): void =>
+  changeSaved((state) => ({ notes: [...state.notes, note.title] }))
+export const giveAllNotes = (): void =>
+  changeSaved(() => ({ notes: notes.filter((note) => note.parts).map((note) => note.title) }))
+
+export const markRead = (page: string): void =>
+  changeSaved(({ read }) => (read[page] ? {} : { read: mark(read, [page]) }))
+export const setBookmark = (place: Bookmark): void =>
+  changeSaved(({ book }) => ({ book: { last: '', note: '', page: '', num: true, ...book, ...place } }))
+
+export const duelRecord = (state: Saved, id: string): DuelRecord => state.beat[id] ?? { w: 0, l: 0 }
+/** Записывает счёт. Запись появляется уже в начале партии: по ней видно, с кем человек знаком. */
+export const setDuelRecord = (id: string, record: DuelRecord): void =>
+  changeSaved(({ beat }) => ({ beat: { ...beat, [id]: record } }))
+
+const MOST_OPEN = 6
+/** Партия, которую можно продолжить. Без ходов продолжать нечего. */
+export function openGame(state: Saved, id: string): OpenGame | null {
+  const game = state.open[id]
+  return game?.log?.length ? game : null
+}
+export const openGames = (state: Saved): OpenGame[] =>
+  Object.values(state.open).filter((game) => game.log?.length)
+
+/** null: партия закончена. Самые старые незаконченные забываем. */
+export function saveOpenGame(id: string, game: OpenGame | null): void {
+  changeSaved(({ open }) => {
+    const { [id]: _, ...others } = open
+    if (!game?.log.length) return { open: others }
+    const recent = Object.entries(others).slice(-(MOST_OPEN - 1))
+    return { open: { ...Object.fromEntries(recent), [id]: game } }
+  })
+}
+
+/** Начать с нуля или с образца. Другие устройства узнают об этом по zero и не вернут старое. */
+export function startOver(mode: 'blank' | 'sample', { keepHero = false } = {}): void {
+  const { set, hero } = getSaved()
+  const fresh = mode === 'sample' ? sample() : blank()
+  replaceSaved({ ...fresh, set, zero: Date.now(), ...(keepHero && { hero }) })
+}
+/** На сервере новичок начинает с первого шага: образец прогресса только для показа без сервера. */
+export function dropDemo(): void {
+  if (getSaved().demo) replaceSaved({ ...blank(), set: getSaved().set }, { fromServer: true })
+}

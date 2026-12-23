@@ -1,0 +1,131 @@
+// Прогресс игрока в формате tropa.v1. Имена полей короткие, потому что так он уже лежит у людей
+// в браузерах и на сервере. Менять их нельзя.
+import type { ExerciseRef, SkipLevel } from '@tropa/content'
+import type { Color, Point } from '@tropa/go'
+import type { GameRecord, HistoryKind, Words } from '@tropa/protocol'
+
+export interface Hero {
+  name: string
+  face: string
+}
+/** Счёт с соперником на одном шаге тропы. */
+export interface DuelRecord {
+  /** Победы. */
+  w: number
+  /** Поражения. */
+  l: number
+  /** Фора, которую соперник даст в следующей партии. */
+  h?: number
+  /** Сколько побед или поражений подряд. */
+  s?: number
+}
+export interface SavedGame {
+  id: string
+  kind: HistoryKind
+  at?: number
+  /** Персонаж. У партий с людьми вместо него who. */
+  foe?: string
+  who?: string
+  won: boolean | null
+  sum: Words
+  n: number
+  me?: Color | null
+  rec?: GameRecord
+  ogs?: number
+  url?: string
+  [more: string]: unknown
+}
+export interface OpenMove {
+  c: Color
+  p: Point | null
+  /** Шанс игрока после хода, если соперник его посчитал. */
+  w?: number | null
+}
+/** Партия с персонажем, которую оставили на середине. */
+export interface OpenGame {
+  /** С чем она начиналась. */
+  D: { id: string; foe: string; [terms: string]: unknown }
+  /** Фора. */
+  ho: number
+  log: OpenMove[]
+  /** Сколько помощи осталось. */
+  help?: Record<string, number> | null
+}
+export interface Settings {
+  /** Район, по цветам которого красить приложение, или auto. */
+  theme: string
+  scene: string
+  board: string
+  stones: string
+  coords: boolean
+  sound: boolean
+  light: boolean
+}
+/** Где человек остановился в книге. */
+export interface Bookmark {
+  last?: string
+  note?: string
+  page?: string
+  num?: boolean
+}
+
+export type Yes = 1
+/** Чем подтверждается навык одной темы. Время в миллисекундах. */
+export interface Evidence {
+  /** Когда пройден урок. */
+  seen?: Record<string, number>
+  /** Когда вопрос решён с первого раза. */
+  ok?: Record<string, number>
+  /** Когда выиграна позиция. */
+  pos?: Record<string, number>
+  /** Ответы в смеси: до четырёх верных и до четырёх неверных. */
+  mix?: [at: number, good: 0 | 1][]
+  /** Случаи из партий, последние десять. */
+  game?: { id: string; at: number; ok: 0 | 1 }[]
+  /** Когда был последний ответ. */
+  last?: number
+  /** Который по счёту срок повторения. */
+  k?: number
+  /** Лучшая ступень: её не отнимаем. */
+  top?: number
+}
+/** Недорешанная смесь. */
+export interface OpenMix {
+  /** Что осталось решить. */
+  items: ExerciseRef[]
+  /** Уже решённое: тема и получилось ли с первого раза. */
+  res: [topic: string | undefined, good: 0 | 1][]
+  /** Ступени тем до начала. */
+  was: Record<string, number>
+}
+export interface SkillMeta {
+  v: number
+  /** Партии, в которых уже искали случаи: «номер:ходов». */
+  read: string[]
+  mix?: OpenMix | null
+}
+
+export interface Saved {
+  hero: Hero
+  done: Record<string, Yes>
+  beat: Record<string, DuelRecord>
+  /** Русские названия записок. */
+  notes: string[]
+  read: Record<string, Yes>
+  /** Ошибки, которые вернутся на повторение. */
+  fix: ExerciseRef[]
+  games: SavedGame[]
+  /** Доказательства по темам, а под ключом $ служебное: см. evidence.ts. */
+  skill: Record<string, Evidence | SkillMeta>
+  open: Record<string, OpenGame>
+  set: Settings
+  book?: Bookmark
+  skip?: SkipLevel
+  since?: number
+  /** Когда начали с нуля. */
+  zero?: number
+  /** Это образец прогресса для показа без сервера. */
+  demo?: Yes
+  /** Что записало более новое приложение: храним, не разбираясь. */
+  [unknown: string]: unknown
+}

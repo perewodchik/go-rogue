@@ -1,0 +1,20 @@
+import type { ExerciseRef } from '@tropa/content'
+import { changeSaved, getSaved } from '../saved/store.ts'
+import type { OpenMix, Saved } from '../saved/types.ts'
+import { evidenceOf, metaOf, type NewEvidence, recordEvidence } from './evidence.ts'
+import { keyOf } from './exercises.ts'
+
+export const record = (news: NewEvidence): void =>
+  changeSaved((state) => recordEvidence(state, news, Date.now()))
+
+/** Решён ли вопрос с первого раза. */
+export const isSolved = (state: Saved, topic: string, ref: ExerciseRef): boolean =>
+  !!evidenceOf(state, topic).ok?.[keyOf(ref)]
+
+/** Смесь, которую не дорешали. */
+export function openMix(state: Saved = getSaved()): OpenMix | null {
+  const { mix } = metaOf(state)
+  return mix?.items?.length ? mix : null
+}
+export const saveMix = (mix: OpenMix | null): void =>
+  changeSaved((state) => ({ skill: { ...state.skill, $: { ...metaOf(state), mix } } }))

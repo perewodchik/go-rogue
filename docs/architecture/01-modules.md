@@ -157,12 +157,14 @@ type ErrorCode = 'auth' | 'taken' | 'conflict' | 'slow' | …
 
 Что приложение знает об игроке. Без разметки, проверяется без браузера.
 
+Запись одна (`saved/store.ts`), потому что формат `tropa.v1` один и сливать его с сервером надо целиком. Файлы ниже это её хозяева: каждый меняет только свои поля. Экраны читают через `useSaved((state) => …)`, а меняют через функции.
+
 | Хранилище | За что отвечает | Что умеет |
 |---|---|---|
-| `progress` | Пройденные шаги, счёт с соперниками, записки, прочитанное, ошибки, незаконченные партии, закладка | `finishStep`, `skipTo`, `addMistake`, `saveOpenGame`, `giveNote`, `reset` |
-| `skills` | 23 темы и ступени | `of(topic)`, `next()`, `mix(n)`, `tasks(topic)`, `record(evidence)` |
-| `archive` | История партий | `add(record)`, `list(filter)`, `find(id)` |
-| `settings` | Сцена, доска, камни, тема, координаты, свет, звук | `set(key, value)` |
+| `progress` | Пройденные шаги, счёт с соперниками, записки, прочитанное, ошибки, незаконченные партии, закладка | `finishStep`, `skipTo`, `addMistake`, `dropMistake`, `saveOpenGame`, `giveNote`, `markRead`, `setDuelRecord`, `startOver` |
+| `skills` | 23 темы и ступени. `spotting/` ищет приёмы в сыгранных партиях | `skillOf(state, topic, now)`, `nextAdvice`, `chooseMix`, `chooseTasks`, `record(evidence)`, `watchGames` |
+| `archive` | История партий | `addGame(record)`, `findGame(state, id)`, `onGameAdded` |
+| `settings` | Сцена, доска, камни, тема, координаты, свет, звук | `setSetting(key, value)`, `knock`, `chime` |
 | `account` | Кто вошёл, вход, выход, перенос прогресса гостя | `login`, `register`, `logout`, `claimGuest` |
 | `sync` | Отправка прогресса и слияние версий | работает сам, слушает остальных |
 | `trail` | Вычисления по пути: текущий шаг, состояние шага, район, уровень | чистые функции от `progress` |
@@ -172,8 +174,8 @@ type ErrorCode = 'auth' | 'taken' | 'conflict' | 'slow' | …
 | Событие прототипа | Теперь |
 |---|---|
 | `state`, `set:*`, `theme`, `lang`, `user` | Подписка на `progress`, `settings`, `i18n`, `account` |
-| `lesson`, `answer`, `pos` | `skills.record(…)` |
-| `game` | `archive.add(…)`, от него узнают `skills` и `sync` |
+| `lesson`, `answer`, `pos` | `record(…)` |
+| `game` | `addGame(…)`, от него узнают `skills` и `sync` |
 | `scene` | Внутреннее дело `table` |
 
 *Зависит от:* `content`, `engine`, `platform`, `protocol`. *Откуда:* `core/state.js`, `core/skills.js`, `core/api.js`, функции прогресса из `data/world.js`.
