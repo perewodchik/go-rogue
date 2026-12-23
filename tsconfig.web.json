@@ -5,6 +5,6 @@
     "jsx": "react-jsx",
     "types": ["vite/client"]
   },
-  "include": ["apps/web/src", "packages/*/src"],
+  "include": ["apps/web/src", "apps/showcase/src", "packages/*/src"],
   "exclude": ["**/*.test.ts", "**/*.test.tsx"]
 }

@@ -1,0 +1,17 @@
+.showcase {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 32px;
+  padding: 24px;
+  font-family: system-ui, sans-serif;
+}
+
+.showcase nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.showcase a[aria-current] {
+  font-weight: 700;
+}

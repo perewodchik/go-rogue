@@ -57,3 +57,16 @@ test('npm run dev: страница и сервер вместе', async ({ page
     dev.kill()
   }
 })
+
+test('npm run ui: витрина открывается и показывает истории', async ({ page }) => {
+  const vite = ['node_modules/vite/bin/vite.js', '--config', 'apps/showcase/vite.config.ts', '--port', '5192']
+  const ui = await start(8153, vite)
+  try {
+    await expect(async () => {
+      await page.goto('http://localhost:5192/#О витрине')
+      await expect(page.getByRole('heading', { name: 'Устройство' })).toBeVisible({ timeout: 3000 })
+    }).toPass({ timeout: 30_000 })
+  } finally {
+    ui.kill()
+  }
+})

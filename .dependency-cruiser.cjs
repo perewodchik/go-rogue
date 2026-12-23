@@ -69,6 +69,12 @@ module.exports = {
       },
       'Снаружи виден только index.ts',
     ),
+    forbid(
+      'showcase',
+      { path: '^(apps/web|packages)/' },
+      { path: '^apps/showcase/' },
+      'Приложение не знает о витрине',
+    ),
   ],
   options: {
     doNotFollow: { path: 'node_modules' },
