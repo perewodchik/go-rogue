@@ -46,7 +46,7 @@ interface Engine {
   ownership(board): Promise<Float32Array>      // чей пункт в конце, нужно навыкам
 }
 createWorkerEngine(): Engine      // в браузере, отдельный поток
-createInlineEngine(random?): Engine   // проверки, сервер, страница открыта как файл
+createInlineEngine({ random? }): Engine   // проверки, сервер, страница открыта как файл
 ```
 
 Сейчас движок думает в том же потоке, где рисуется экран, и каждые 7 мс уступает место. В отдельном потоке уступать не нужно. Поэтому за те же 1,4 с он успеет чуть больше, и соперники могут стать немного сильнее. Чтобы сохранить нынешнюю игру, предел по числу вариантов (`n` в характере) остаётся прежним.
@@ -91,10 +91,13 @@ registries: { boards, stones, scenes }   // добавить вид = одна �
 Всё, что написано автором: уроки, задачи, книга, учебник, темы навыков, районы, шаги тропы, персонажи, реплики, сюжет.
 
 ```ts
-lessons: Lesson[]; problems: Record<LessonId, Problem[]>; positions: PlayPosition[]
-notes: Note[]; manual(): Promise<Manual>
-topics: Topic[]; districts: District[]; people: Record<PersonId, Person>; stories: Record<StepId, Story>
+lessons: Lesson[]; problems: Record<LessonId, Problem[]>; positions: PlayPosition[]; program: Stage[]
+lessonSteps(lesson): LessonStep[]; problemSteps(lesson)   // показать, решить, выбрать, снять мёртвых
+notes: Note[]; loadManual(): Promise<Manual>; pageTitles   // учебник загружается, когда его открыли
+districts; route; people; heroes; stories; rivalLines; topics; topicGroups
 ```
+
+`src/data/*.json` пишут руками: районы, люди, сюжет, реплики, темы. `src/data/built/*.json` собирает `npm run content` из `curriculum/` и `build/source`, руками их не правят.
 
 Данные в JSON, типы рядом. Сборка из `curriculum/` проверяет каждую позицию доской из `go`: ход возможен, камень стоит на пустом месте, задача решается. Сейчас это делают два отдельных скрипта.
 

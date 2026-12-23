@@ -1,0 +1,228 @@
+{
+  "groups": [
+    { "id": "catch", "title": "Захват" },
+    { "id": "shape", "title": "Форма" },
+    { "id": "life", "title": "Жизнь и смерть" },
+    { "id": "fight", "title": "Бой" },
+    { "id": "board", "title": "Вся доска" },
+    { "id": "end", "title": "Конец партии" }
+  ],
+  "topics": [
+    {
+      "id": "atari",
+      "group": "catch",
+      "title": "Атари",
+      "lessons": ["0.01", "0.02", "0.09", "0.10"],
+      "problems": ["0.02", "0.09", "0.10"],
+      "positions": [],
+      "page": "atari",
+      "inGames": true
+    },
+    {
+      "id": "edge",
+      "group": "catch",
+      "title": "Прижать к краю",
+      "lessons": ["0.12"],
+      "problems": ["0.12"],
+      "positions": [],
+      "page": "side"
+    },
+    {
+      "id": "ladder",
+      "group": "catch",
+      "title": "Лестница",
+      "lessons": ["1.01", "1.02", "1.23"],
+      "problems": ["1.01", "1.23"],
+      "positions": [],
+      "page": "ladder"
+    },
+    {
+      "id": "net",
+      "group": "catch",
+      "title": "Сеть",
+      "lessons": ["1.03", "1.06"],
+      "problems": ["1.03", "1.06"],
+      "positions": [],
+      "page": "net"
+    },
+    {
+      "id": "snap",
+      "group": "catch",
+      "title": "Обратный захват",
+      "lessons": ["1.04", "1.05"],
+      "problems": ["1.04", "1.05"],
+      "positions": [],
+      "page": "snap",
+      "inGames": true
+    },
+    {
+      "id": "link",
+      "group": "shape",
+      "title": "Соединить и разрезать",
+      "lessons": ["0.11", "1.08"],
+      "problems": ["0.11"],
+      "positions": [],
+      "page": "link",
+      "inGames": true
+    },
+    {
+      "id": "forms",
+      "group": "shape",
+      "title": "Хорошие формы",
+      "lessons": ["1.09", "1.10", "1.11"],
+      "problems": [],
+      "positions": [],
+      "page": "good"
+    },
+    {
+      "id": "reflex",
+      "group": "shape",
+      "title": "Рефлексы ближнего боя",
+      "lessons": ["1.12"],
+      "problems": [],
+      "positions": [],
+      "page": "head"
+    },
+    {
+      "id": "eyes",
+      "group": "life",
+      "title": "Два глаза",
+      "lessons": ["0.13", "1.13", "1.14"],
+      "problems": ["0.13", "1.13", "1.14"],
+      "positions": [],
+      "page": "eyes",
+      "inGames": true
+    },
+    {
+      "id": "nakade",
+      "group": "life",
+      "title": "Фигуры глаз",
+      "lessons": ["1.15", "1.16"],
+      "problems": ["1.16"],
+      "positions": [],
+      "page": "four"
+    },
+    {
+      "id": "kill",
+      "group": "life",
+      "title": "Убить или выжить",
+      "lessons": ["1.07", "1.17", "1.18"],
+      "problems": ["1.17", "1.18"],
+      "positions": [],
+      "page": "status"
+    },
+    {
+      "id": "corner",
+      "group": "life",
+      "title": "Группы в углу",
+      "lessons": [],
+      "later": ["temple", "port"],
+      "problems": [],
+      "positions": [],
+      "page": "ell"
+    },
+    {
+      "id": "contact",
+      "group": "fight",
+      "title": "Касание",
+      "lessons": ["1.19", "1.20"],
+      "problems": [],
+      "positions": [1],
+      "page": "contact"
+    },
+    {
+      "id": "split",
+      "group": "fight",
+      "title": "Слабые группы",
+      "lessons": ["1.21", "1.22", "1.24"],
+      "problems": [],
+      "positions": [2, 3, 4],
+      "page": "strong"
+    },
+    {
+      "id": "ko",
+      "group": "fight",
+      "title": "Ко",
+      "lessons": ["0.03", "0.04"],
+      "problems": [],
+      "positions": [],
+      "page": "ko"
+    },
+    {
+      "id": "race",
+      "group": "fight",
+      "title": "Гонка дыханий",
+      "lessons": [],
+      "later": ["temple"],
+      "problems": [],
+      "positions": [],
+      "page": "race"
+    },
+    {
+      "id": "open9",
+      "group": "board",
+      "title": "Начало на 9×9",
+      "lessons": ["0.15", "0.18"],
+      "problems": [],
+      "positions": [0, 5, 6],
+      "page": "nine"
+    },
+    {
+      "id": "think",
+      "group": "board",
+      "title": "Выбор хода",
+      "lessons": ["0.19", "1.25", "1.26"],
+      "problems": [],
+      "positions": [],
+      "page": "r-before"
+    },
+    {
+      "id": "invade",
+      "group": "board",
+      "title": "Вторжение",
+      "lessons": [],
+      "later": ["temple"],
+      "problems": [],
+      "positions": [7, 8, 9],
+      "page": "invade"
+    },
+    {
+      "id": "big",
+      "group": "board",
+      "title": "Большая доска",
+      "lessons": [],
+      "later": ["port"],
+      "problems": [],
+      "positions": [],
+      "page": "where"
+    },
+    {
+      "id": "border",
+      "group": "end",
+      "title": "Граница",
+      "lessons": ["0.16"],
+      "problems": [],
+      "positions": [],
+      "page": "border"
+    },
+    {
+      "id": "score",
+      "group": "end",
+      "title": "Счёт",
+      "lessons": ["0.05", "0.07", "0.08"],
+      "problems": [],
+      "positions": [],
+      "page": "score"
+    },
+    {
+      "id": "finish",
+      "group": "end",
+      "title": "Вовремя закончить",
+      "lessons": ["0.06", "0.17"],
+      "problems": ["0.17"],
+      "positions": [],
+      "page": "repair",
+      "inGames": true
+    }
+  ]
+}

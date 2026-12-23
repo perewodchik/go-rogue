@@ -39,7 +39,7 @@ function wrap(items: string[], indent: string): string {
   return `[\n${lines.map((line) => `${indent}  ${line}`).join('\n')}\n${indent}]`
 }
 
-const DATA = new URL('../src/data/', import.meta.url)
+const DATA = new URL('../src/data/built/', import.meta.url)
 export function saveData(name: string, value: unknown): void {
   writeFileSync(new URL(`${name}.json`, DATA), `${toJson(value)}\n`)
 }

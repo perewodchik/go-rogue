@@ -1,9 +1,9 @@
 import type { Color, Move } from '@tropa/go'
-import counts from './data/problem-counts.json' with { type: 'json' }
-import lessonData from './data/lessons.json' with { type: 'json' }
-import positionData from './data/positions.json' with { type: 'json' }
-import problemData from './data/problems.json' with { type: 'json' }
-import programData from './data/program.json' with { type: 'json' }
+import counts from './data/built/problem-counts.json' with { type: 'json' }
+import lessonData from './data/built/lessons.json' with { type: 'json' }
+import positionData from './data/built/positions.json' with { type: 'json' }
+import problemData from './data/built/problems.json' with { type: 'json' }
+import programData from './data/built/program.json' with { type: 'json' }
 import type { Lesson, MoveText, PlayPosition, Problem, Stage } from './types.ts'
 
 // Данные проверены при сборке, поэтому здесь им верим.
