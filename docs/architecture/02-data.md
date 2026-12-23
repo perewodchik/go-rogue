@@ -1,0 +1,175 @@
+# Данные
+
+## Главное правило
+
+**Форматы не меняются.** Прогресс в браузере, база сервера, адреса и ответы остаются прежними. Человек, который занимался в прототипе, открывает новое приложение и продолжает с того же места.
+
+Внутри приложения данные удобные и с типами, снаружи прежние. Между ними стоит один переводчик:
+
+```mermaid
+flowchart LR
+  screens["Экраны"] <--> model["model: удобные типы"]
+  model <--> v1["model/persistence/v1.ts"]
+  v1 <--> local[("tropa.v1 в браузере")]
+  v1 <--> api["PUT /api/state"]
+```
+
+Когда вы решите поменять формат (находки 3 и 4), появится `v2.ts` рядом, а экраны не изменятся.
+
+## Прогресс игрока
+
+Запись `tropa.v1`. Поле `skill.$` хранит служебное, в том числе недорешанную смесь.
+
+```ts
+interface SavedState {
+  hero: { name: string; face: FaceId }
+  done: Record<string, 1>            // шаги тропы, 'drill-<урок>', 'pos-<номер>'
+  beat: Record<string, { w: number; l: number; h?: number; s?: number }>   // победы, поражения, фора, серия
+  notes: string[]                    // русские названия записок
+  read: Record<string, 1>
+  fix: ({ lesson: string; i: number } | { lesson: string; step: number })[]
+  games: SavedGame[]                 // не больше 60
+  skill: Record<TopicId, Evidence> & { $?: SkillMeta }
+  open: Record<string, OpenGame>     // не больше 6
+  set: { theme; scene; board; stones: string; coords; sound; light: boolean }
+  book?: { last?; note?; page?; num? }
+  skip?: 'rules' | 'tea' | 'market'  // с чего начал
+  since?: number; zero?: number; demo?: 1
+}
+```
+
+Незнакомые поля не выбрасываем: их мог записать более новый клиент.
+
+### Кому что принадлежит
+
+| Поля | Хранилище | Кто пишет |
+|---|---|---|
+| `done`, `beat`, `notes`, `read`, `fix`, `open`, `book`, `skip` | `progress` | Занятия, через его функции |
+| `skill` | `skills` | Только `skills.record` |
+| `games` | `archive` | Только `archive.add` |
+| `set` | `settings` | Мастерская и «Вид» |
+| `hero`, `since`, `zero` | `account` | Профиль, «Начать с нуля» |
+
+Одно поле меняет одно хранилище. Сейчас `T.state` правят напрямую девять файлов.
+
+## Что ещё лежит в браузере
+
+| Ключ | Что |
+|---|---|
+| `tropa.v1` | Прогресс |
+| `tropa.lang` | Язык |
+| `tropa.sync` | Кто вошёл, номер версии, есть ли неотправленное |
+| `tropa.guest` | Прогресс гостя, который был здесь до входа |
+| `tropa.left.<логин>` | Неотправленный прогресс, если вход закончился с другого устройства |
+| `tropa.ogs`, `tropa.pkce` | Вход в OGS |
+| IndexedDB `tropa-feedback` | Черновик замечания, неотправленные, последние 60 снимков |
+
+Все имена остаются. Доступ к ним есть только у `platform/storage.ts` и модуля, которому ключ принадлежит.
+
+## Адреса
+
+| Адрес | Экран |
+|---|---|
+| пусто, `#trail`, `#trail/<район>` | Тропа |
+| `#book` | Полка |
+| `#book/notes`, `#book/notes/<n>`, `#book/notes/c<глава>` | Записки |
+| `#book/manual`, `#book/manual/<страница>` | Учебник |
+| `#drills` | Задачи |
+| `#play`, `#play/friend`, `#play/live` | Играть |
+| `#studio` | Мастерская |
+| `#me`, `#me/games`, `#me/games/<вид>`, `#me/skills`, `#me/login` | Аккаунт |
+| `#g/<партия>` | Стол поверх вкладки «Играть»: партия по ссылке или запись |
+
+```ts
+type Route =
+  | { screen: 'trail'; district?: DistrictId }
+  | { screen: 'book'; at: BookPlace }
+  | { screen: 'play'; section?: 'friend' | 'live' }
+  | { screen: 'account'; tab?: 'games' | 'skills' | 'login'; kind?: GameKind }
+  | { screen: 'drills' } | { screen: 'studio' } | { screen: 'game'; id: GameId }
+
+parseRoute(hash: string): Route      // неизвестное превращается в тропу
+formatRoute(route: Route): string
+```
+
+Уроки, партии с персонажами и сюжет своего адреса не имеют, как и сейчас. Это занятия поверх экрана.
+
+## Обмен с сервером
+
+Полное описание адресов в [docs/04-server.md](../04-server.md). Типы оттуда переезжают в `packages/protocol`.
+
+### Как прогресс попадает на сервер
+
+```mermaid
+sequenceDiagram
+  participant M as model
+  participant S as sync
+  participant A as сервер
+  M->>S: прогресс изменился
+  S->>S: ждёт 1,5 с
+  S->>A: PUT /api/state с номером версии
+  alt номер совпал
+    A-->>S: новый номер
+  else на другом устройстве новее
+    A-->>S: 409 и их версия
+    S->>M: слить две версии
+    S->>A: PUT /api/state ещё раз
+  end
+```
+
+### Как сливаются две версии
+
+| Данные | Правило |
+|---|---|
+| Пройденное, прочитанное, записки, ошибки | Объединить |
+| Счёт с соперниками | Большее из двух |
+| История партий | Объединить по номеру, оставить 60 новых |
+| Незаконченные партии | Та, где больше ходов |
+| Навыки | Объединить доказательства. Срок повторения берём у более позднего ответа |
+| Имя, портрет, настройки | Из более новой версии. Своё имя побеждает, если его меняли здесь |
+| «Начать с нуля» | Побеждает целиком: старое не возвращается |
+
+Это чистая функция `mergeStates(a, b, whoIsNewer)`. Её проверяем на образцах, снятых с прототипа.
+
+### Партия по ссылке
+
+Сервер после каждого события присылает партию целиком. Догонять после обрыва нечего: пришла новая, показали её. У каждой посылки растущий номер, опоздавшая старая не затрёт новую.
+
+### Ошибки
+
+Сервер присылает код, слова выбирает браузер на языке игрока. Список кодов один, в `protocol`. TypeScript не даст забыть перевод для нового кода.
+
+## Контент
+
+Главные типы. Диаграмма у уроков, книги и задач одна и та же:
+
+```ts
+interface Diagram {
+  t?: string                          // подпись
+  n: number                           // размер, 0 значит кусок большой доски
+  b: Point[]; w: Point[]              // камни
+  v: string[]                         // ходы: 'Bcb'
+  l: string[]                         // буквы: 'dc:a'
+  m: Point[]                          // метки
+  land?: number                       // показать территорию
+}
+interface Lesson { id; t; skill; idea; d: Diagram[]; trap: Diagram | null; src: string[] }
+interface Problem { id; n; b; w; v; alt: string[]; task: string; src: string }
+interface Note { t; about; who; note: string | null; stage: number; page: string; parts?: string[] }
+interface ManualPage { id; part; t; lead; topic?: TopicId; steps: ManualStep[]; miss?; try; see: string[]; from?: string }
+interface Topic { id; g: TopicGroup; t; lessons; drills; pos; page: string; game?: true }
+interface District { id; name; stage; chapter; people; teacher; scene; art; steps?: TrailStep[] }
+```
+
+Сейчас в данных: 73 урока, из них 46 стоят на тропе; 57 шагов; 68 записок, текст написан у 23; 59 страниц учебника в 7 частях; 10 позиций; 23 темы; 13 персонажей.
+
+Сборка останавливается с понятным сообщением, если:
+
+- ход в диаграмме невозможен или камень стоит на занятом пункте;
+- шаг тропы ссылается на урок, задачу или страницу, которой нет;
+- тема навыка указывает на несуществующий урок;
+- у фразы нет перевода (предупреждение, не ошибка).
+
+## База сервера
+
+Таблицы `users`, `sessions`, `guests`, `games`, `history` и файлы замечаний остаются. Схема переезжает в `store/schema.ts`, рядом появляется номер версии (`PRAGMA user_version`), чтобы будущие изменения применялись по порядку. Перед первым запуском нового сервера на старой базе он делает её копию рядом.

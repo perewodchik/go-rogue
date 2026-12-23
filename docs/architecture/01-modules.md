@@ -1,0 +1,309 @@
+# Модули
+
+У каждого модуля четыре вещи: за что отвечает, что даёт другим, от чего зависит, откуда переносится. Подписи функций ниже это договор, а не готовый код: мелочи уточнятся при переносе.
+
+- [Пакеты](#пакеты): `go`, `engine`, `board`, `ui`, `content`, `i18n`, `protocol`
+- [Приложение](#приложение): `platform`, `model`, `table`, `app`
+- [Экраны](#экраны)
+- [Сервер](#сервер)
+
+## Пакеты
+
+### `packages/go`
+
+Правила го. Не знает ни про экран, ни про соперника.
+
+```ts
+type Color = 'B' | 'W'
+type Point = string                    // 'aa'…'ss', как в SGF
+interface Position { size: number; black: Point[]; white: Point[] }
+interface Move { color: Color; point: Point | null }   // null это пас
+
+class Board { play(move): PlayResult; group(p); liberties(p, max); area(); copy() }
+type PlayResult = { ok: true; captured: Point[] } | { ok: false; why: 'ko' | 'suicide' | 'taken' }
+
+replay(setup, moves): Board            // доска после любого числа ходов
+score(board, dead, komi): Score        // площадь, камни, коми, всего
+handicapPoints(size, count): Point[]
+sgf.parse(text): GameRecord            // и обратно sgf.write
+```
+
+Внутри доска остаётся массивом чисел: движку нужна скорость. Наружу выходят буквы и цвета, поэтому перевод `1 → 'B'`, который сейчас повторён в шести файлах, живёт в одном месте. `score` заменяет четыре одинаковых подсчёта: в партии с персонажем, с другом, на OGS и на сервере.
+
+*Зависит от:* ничего. *Откуда:* `core/go.js` (доска, фора), `core/sgf.js`, `server/lib/rules.mjs` (подсчёт).
+
+### `packages/engine`
+
+Соперник и оценка позиции.
+
+```ts
+interface Engine {
+  move(req: { board; color; komi; style: Style; ms: number }, signal): Promise<EngineMove>
+  settle(board, toMove): Promise<Settled>      // мёртвые камни и счёт
+  calm(board): Promise<boolean>                // можно ли уже считать
+  ownership(board): Promise<Float32Array>      // чей пункт в конце, нужно навыкам
+}
+createWorkerEngine(): Engine      // в браузере, отдельный поток
+createInlineEngine(random?): Engine   // проверки, сервер, страница открыта как файл
+```
+
+Сейчас движок думает в том же потоке, где рисуется экран, и каждые 7 мс уступает место. В отдельном потоке уступать не нужно. Поэтому за те же 1,4 с он успеет чуть больше, и соперники могут стать немного сильнее. Чтобы сохранить нынешнюю игру, предел по числу вариантов (`n` в характере) остаётся прежним.
+
+`random` передаётся снаружи: с одинаковым началом движок делает одинаковые ходы, и новый код можно сверить со старым ход в ход.
+
+*Зависит от:* `go`. *Откуда:* `core/go.js` (вторая половина), `T.engine` из `ui/match.js`.
+
+### `packages/board`
+
+Рисунок доски, камней и сцены. Рисует на холсте, React не нужен. Рядом тонкая обёртка `<BoardStage>` для экранов.
+
+```ts
+interface Scene {                       // договор прототипа, без изменений
+  setView(v); setStones(b, w); place(p, c, opts): Promise<void>; remove(ps): Promise<void>
+  marks(list); territory(t); ghost(p, c); pick(x, y): Point | null; project(p): Spot
+  resize(); destroy(); bowls?(info)
+}
+interface SceneDef { id; name; note?; load(): Promise<{ mount(host, ctx): Scene }> }
+registries: { boards, stones, scenes }   // добавить вид = одна запись
+```
+
+| Папка | Что внутри |
+|---|---|
+| `view/` | Доска на холсте: сетка, камни, метки, территория, размер и обрезка |
+| `matter/` | Дерево, лак, раковина и сланец, чаши. Считаются по точкам |
+| `scenes/` | Восемь сцен и общая плоская основа со светом и чашами |
+| `mini/` | Маленькая доска картинкой: для истории, книги, списков |
+
+Сцена загружается, когда её выбрали. Трёхмерный пруд со своей библиотекой не утяжелит остальных.
+
+*Зависит от:* `go`. *Откуда:* `core/board.js`, `core/matter.js`, `core/scene.js`, `scenes/tables.js`, `themes/boards.js`, `themes/stones.js`.
+
+### `packages/ui`
+
+Дизайн-система: переменные, темы, компоненты. Описана в [03-design-system.md](03-design-system.md). Не знает про го и про прогресс: компоненту передают готовые тексты.
+
+*Зависит от:* React. *Откуда:* `css/base.css`, общие куски остальных стилей, `themes/districts.js`, значки из всех экранов.
+
+### `packages/content`
+
+Всё, что написано автором: уроки, задачи, книга, учебник, темы навыков, районы, шаги тропы, персонажи, реплики, сюжет.
+
+```ts
+lessons: Lesson[]; problems: Record<LessonId, Problem[]>; positions: PlayPosition[]
+notes: Note[]; manual(): Promise<Manual>
+topics: Topic[]; districts: District[]; people: Record<PersonId, Person>; stories: Record<StepId, Story>
+```
+
+Данные в JSON, типы рядом. Сборка из `curriculum/` проверяет каждую позицию доской из `go`: ход возможен, камень стоит на пустом месте, задача решается. Сейчас это делают два отдельных скрипта.
+
+*Зависит от:* `go`. *Откуда:* `data/content.js`, `data/manual.js`, `data/topics.js`, `data/world.js` (кроме функций прогресса), `tools/build-data.mjs`, `curriculum/build-textbook.mjs`.
+
+### `packages/i18n`
+
+```ts
+const { t, lang } = useI18n()
+t('Ход {k}', { k: 12 })
+t('{n} урок|{n} урока|{n} уроков', { n: 3 })
+
+type Message = string | { t: string; v?: Record<string, unknown> }   // фраза, которую переведут позже
+```
+
+`Message` нужен там, где фразу сохраняют: итог партии в истории записан один раз, а читают его на любом языке. Способ тот же, что сейчас: ключ это русская строка (почему стоит подумать о другом, см. находку 5). Словари английского и китайского загружаются, когда выбран язык.
+
+Проверка `npm run i18n` находит непереведённое, лишнее, сломанные подстановки и неверное число форм.
+
+*Зависит от:* ничего. *Откуда:* `core/i18n.js`, `i18n/`, `tools/i18n.mjs`.
+
+### `packages/protocol`
+
+Типы запросов, ответов и ошибок. Браузер и сервер берут их отсюда, поэтому разойтись не могут.
+
+```ts
+interface Api {
+  'GET /api/me': { res: { me: User | null; guest: Guest | null; state?; rev? } }
+  'POST /api/games': { req: NewGame; res: { game: GameView; you: Color | null } }
+  …
+}
+type ErrorCode = 'auth' | 'taken' | 'conflict' | 'slow' | …
+```
+
+*Зависит от:* `go` (только типы). *Откуда:* `docs/04-server.md`, `server/server.mjs`, `core/api.js`.
+
+## Приложение
+
+### `platform`
+
+Единственное место, где приложение трогает браузер напрямую.
+
+| Файл | Что даёт |
+|---|---|
+| `storage.ts` | Чтение и запись с запасным вариантом, если хранилище запрещено |
+| `http.ts` | Запросы по типам из `protocol`, живой поток событий, повтор связи |
+| `sound.ts` | Стук камня и четыре ноты |
+| `clipboard.ts`, `share.ts`, `download.ts` | Скопировать, поделиться, сохранить файл |
+| `page-shot/` | Снимок страницы для замечания |
+| `motion.ts` | Просит ли система меньше движения |
+
+*Откуда:* звук из `core/state.js`, связь из `core/api.js`, `core/shot.js`, помощники из `ui/friend.js`.
+
+### `model`
+
+Что приложение знает об игроке. Без разметки, проверяется без браузера.
+
+| Хранилище | За что отвечает | Что умеет |
+|---|---|---|
+| `progress` | Пройденные шаги, счёт с соперниками, записки, прочитанное, ошибки, незаконченные партии, закладка | `finishStep`, `skipTo`, `addMistake`, `saveOpenGame`, `giveNote`, `reset` |
+| `skills` | 23 темы и ступени | `of(topic)`, `next()`, `mix(n)`, `tasks(topic)`, `record(evidence)` |
+| `archive` | История партий | `add(record)`, `list(filter)`, `find(id)` |
+| `settings` | Сцена, доска, камни, тема, координаты, свет, звук | `set(key, value)` |
+| `account` | Кто вошёл, вход, выход, перенос прогресса гостя | `login`, `register`, `logout`, `claimGuest` |
+| `sync` | Отправка прогресса и слияние версий | работает сам, слушает остальных |
+| `trail` | Вычисления по пути: текущий шаг, состояние шага, район, уровень | чистые функции от `progress` |
+
+Событий с именами-строками больше нет. Кому нужно, тот подписан на хранилище. Что было раньше и чем стало:
+
+| Событие прототипа | Теперь |
+|---|---|
+| `state`, `set:*`, `theme`, `lang`, `user` | Подписка на `progress`, `settings`, `i18n`, `account` |
+| `lesson`, `answer`, `pos` | `skills.record(…)` |
+| `game` | `archive.add(…)`, от него узнают `skills` и `sync` |
+| `scene` | Внутреннее дело `table` |
+
+*Зависит от:* `content`, `engine`, `platform`, `protocol`. *Откуда:* `core/state.js`, `core/skills.js`, `core/api.js`, функции прогресса из `data/world.js`.
+
+### `table`
+
+Стол: общая часть урока, задачи, партии, записи и мастерской.
+
+```ts
+class TableController {                 // без React: ждёт анимаций и ходов
+  show(position, last?); put(p, c): Promise<number>; lift(ps); marks(list)
+  territory(t); setView(v); askMove(color, signal): Promise<Point | null>
+}
+```
+
+| Компонент | Что рисует |
+|---|---|
+| `TableScreen` | Окно со сценой, выход, «Вид», лист |
+| `SceneHost` | Выбранная сцена и её смена посреди партии |
+| `Sheet` | Лист: заголовок, текст, шаги, варианты, кнопки. На узком экране снизу |
+| `PlayerCard`, `ClockView` | Игрок, снятые камни, часы |
+| `CountPanel`, `Tally` | Отметка мёртвых и таблица очков |
+| `ResultPanel` | Чем закончилось |
+| `ReplayBar` | Ход назад и вперёд, ползунок |
+| `LookTray` | «Вид»: сцена, доска, камни, удобство |
+
+Доской можно управлять с клавиатуры, диктор читает пункт под меткой.
+
+*Зависит от:* `board`, `ui`, `model/settings`. *Откуда:* `ui/table.js`, повторы из `match.js`, `friend.js`, `live.js`.
+
+### Партия
+
+Главное упрощение. Сейчас это три больших файла с одинаковыми частями, станет один договор и четыре реализации.
+
+```ts
+interface GameSession {
+  readonly snapshot: GameSnapshot
+  subscribe(fn): Unsubscribe
+  send(action: GameAction): void
+  dispose(): void
+}
+
+interface GameSnapshot {
+  phase: 'loading' | 'waiting' | 'play' | 'count' | 'end'
+  setup: Setup; moves: Move[]; turn: Color | null; you: Color | null
+  players: Record<Color, Player>        // имя, портрет, на месте ли, сила
+  clock: Clock | null
+  dead: Point[]; agreed: Record<Color, boolean>
+  undo: { by: Color } | null
+  result: Result | null
+  link: 'ok' | 'lost'
+  can: Record<'play' | 'pass' | 'resign' | 'cancel' | 'undo' | 'help' | 'talk' | 'again', boolean>
+}
+
+type GameAction =
+  | { type: 'play'; point: Point } | { type: 'pass' } | { type: 'resign' } | { type: 'cancel' }
+  | { type: 'undo.ask' } | { type: 'undo.answer'; yes: boolean }
+  | { type: 'dead.toggle'; point: Point } | { type: 'count.accept' } | { type: 'count.resume' }
+```
+
+| Сессия | Откуда ходы | Часы | Кто считает | Своё, чего нет у других |
+|---|---|---|---|---|
+| `BotSession` | `engine` | нет | движок, спор один раз | Помощь, реплики, авто-фора, разбор |
+| `FriendSession` | наш сервер | сервер | оба игрока | Приглашение, переписка, «Ещё раз» |
+| `OgsSession` | OGS | OGS | оба игрока | Боты, рейтинг, просмотр чужих партий |
+| `ReplaySession` | запись | нет | уже посчитано | Перемотка, «сыграть отсюда» |
+
+Своё каждая сессия отдаёт отдельным полем, например `bot.help` или `friend.talk`. Экран рисует его в отведённом месте листа, общая часть о нём не знает.
+
+```mermaid
+stateDiagram-v2
+  state "end" as fin
+  [*] --> loading
+  loading --> waiting: нет второго игрока
+  loading --> play
+  waiting --> play: соперник сел
+  waiting --> fin: отменили
+  play --> count: два паса
+  count --> play: играем дальше
+  count --> fin: счёт принят
+  play --> fin: сдача, время, первый камень
+  fin --> [*]
+```
+
+## Экраны
+
+Каждый живёт в `features/<имя>/` и устроен одинаково: сессия, экран, части, стили.
+
+| Папка | Экран | Главное внутри | Откуда |
+|---|---|---|---|
+| `trail` | Тропа | `layout/` раскладка дороги, чистые функции от шагов и ширины; `landscape/` холмы, река, сценки; `gates/` ворота и полёт; `StepCard`, `NextStep`, `Journey` | `ui/trail.js`, `ui/land.js`, `ui/gate.js`, `data/scenery.js`, `ui/story.js` частично |
+| `story` | Сюжет | `story-session` реплики и ответы, `StoryScreen` | `ui/story.js` |
+| `lesson` | Урок и задачи за столом | `steps` сборка шагов, `lesson-session`, `drill-session` для темы, ошибок и смеси, `Summary` | `ui/lesson.js` |
+| `drills` | Вкладка «Задачи» | `choose-main` какая карточка главная, `TopicGrid`, `Collections` | `ui/drills.js` |
+| `play` | Вкладка «Играть» | Соперники, условия, три раздела. Содержимое разделов дают `friend` и `ogs` через `app` | `ui/play.js` |
+| `match` | Партия с персонажем | `BotSession`, `help`, `lines` реплики, `handicap-rule`, `review` поиск важных ходов | `ui/match.js` |
+| `friend` | Партия по ссылке | `FriendSession`, `InviteForm`, `MyGames`, `Chat`, `GuestCard` | `ui/friend.js` |
+| `ogs` | OGS | `ogs-client` вход и связь, `OgsSession`, `Lobby`, `LiveNow` | `core/ogs.js`, `ui/live.js` |
+| `records` | Запись партии | `ReplaySession`, открыть файл, открыть по номеру | `ui/live.js`, `ui/me.js` |
+| `book` | Книга | `Shelf`, `notes/`, `manual/`, `DiagramPlayer` проигрыватель ходов | `ui/book.js` |
+| `skills` | Навыки | `NextTopic`, `TopicList`, `TopicCard` | `ui/skills.js` |
+| `account` | Аккаунт | `Profile`, `AuthForm`, `History`, `Signatures`, `Settings`, `LanguagePicker` | `ui/me.js` |
+| `studio` | Мастерская | `Showcase`, `Racks` | `ui/studio.js` |
+| `feedback` | Замечание | `FeedbackButton`, `FeedbackForm`, `ShotMarkup`, `outbox` очередь отправки | `ui/feedback.js` |
+
+Двум экранам нужно показать кусок третьего: на обзоре аккаунта видны навыки, на вкладке «Играть» раздел с другом. Импортировать друг друга им нельзя, поэтому `app` передаёт готовый кусок: `<AccountScreen skills={<SkillsBrief />} />`.
+
+### `app`
+
+| Файл | Что делает |
+|---|---|
+| `main.tsx` | Запуск: язык, тема, прогресс, связь с сервером, первый экран |
+| `routes.ts` | Адрес в экран и обратно, список в [02-data.md](02-data.md#адреса) |
+| `activities.ts` | Какое занятие какой экран открывает |
+| `navigation.ts` | `go`, `openActivity`, `close`, возврат туда, откуда пришли |
+| `Shell.tsx`, `NavBar.tsx` | Полотна на перекладине, плашка аккаунта, место под страницу |
+| `shortcuts.ts` | Escape, F2, рамка фокуса |
+
+Когда занятие закончено, оно возвращает итог: `{ outcome: 'done', step: '0.04' }`. Что показать дальше, решает `app`: камень на тропе, полёт к следующему шагу или прежний экран. Сейчас для этого служат общие `T.from`, `T.justDone`, `T.linkBack` и `T.afterLogin`.
+
+*Откуда:* `ui/shell.js`, `index.html`.
+
+## Сервер
+
+Код уже поделён разумно, поэтому переносится почти как есть: типы, короткие строки, общие правила из `packages/go`.
+
+| Файл | Что делает |
+|---|---|
+| `main.ts` | Ключи запуска: порт, `--lan`, `--open`, `--proxy`, `--data` |
+| `http/` | Адреса, тело запроса, проверка источника, ограничение частоты, раздача файлов |
+| `accounts/` | Регистрация, вход, сессии, гости, пароль |
+| `games/rules.ts` | Ход, пас, часы, счёт, возврат. Без сети и базы |
+| `games/rooms.ts` | Кто за доской, живой поток, таймеры |
+| `games/history.ts` | История и записи |
+| `feedback/` | Замечания по файлам, `INDEX.md` |
+| `store/` | База, схема, переходы между версиями |
+
+Зависимостей по-прежнему нет, поэтому серверу нужен только Node. База та же, прежний файл открывается без переделки.
+
+*Зависит от:* `protocol`, `engine` (подсказка мёртвых камней), `go`. *Откуда:* `server/`.
