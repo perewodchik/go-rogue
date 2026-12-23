@@ -32,6 +32,12 @@ export async function keepFonts(context: BrowserContext): Promise<void> {
   })
 }
 
+/** Закрывает OGS: съёмка и сценарии не ходят на чужой сервер, а живые партии там всё время разные. */
+export async function closeOgs(context: BrowserContext): Promise<void> {
+  await context.route(/online-go\.com/, (route) => route.abort())
+  await context.routeWebSocket(/online-go\.com/, (socket) => socket.close())
+}
+
 export interface Setup {
   state?: object | null
   lang?: string
