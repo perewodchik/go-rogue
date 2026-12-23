@@ -1,0 +1,77 @@
+.tally {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.tally :is(th, td) {
+  padding: var(--s-7) 0 var(--s-7) var(--s-8);
+  font-weight: 700;
+  text-align: right;
+}
+
+.tally thead th {
+  padding-top: 0;
+  color: var(--soft);
+  font-size: var(--t-caption);
+}
+
+.tally tbody th {
+  padding-left: 0;
+  font-weight: 800;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tally tbody tr {
+  border-top: 2px solid var(--line);
+}
+
+.tally .stone {
+  --stone: 20px;
+
+  display: inline-block;
+  margin-right: var(--s-8);
+  vertical-align: -4px;
+}
+
+.tally td:last-child {
+  font: 800 var(--t-20) / 1.2 var(--font-display);
+}
+
+@media (max-width: 1100px) {
+  .tally :is(th, td) {
+    padding-left: var(--s-6);
+  }
+
+  .tally .stone {
+    --stone: 18px;
+
+    margin-right: var(--s-6);
+  }
+}
+
+@media (max-width: 760px), (max-height: 560px) {
+  .tally :is(th, td) {
+    padding-block: var(--s-4);
+  }
+
+  .tally thead th {
+    padding-top: 0;
+  }
+
+  .tally tbody {
+    font-size: var(--t-ui);
+  }
+
+  .tally td:last-child {
+    font-size: var(--t-18);
+  }
+}
+
+@media (max-width: 760px) and (max-height: 740px) {
+  .tally :is(th, td) {
+    padding-block: var(--s-3);
+  }
+}

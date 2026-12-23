@@ -1,0 +1,153 @@
+// Об условиях партии: с кем, на какой доске, до чего играют.
+import { type District, districts, type PersonId, positions } from '@tropa/content'
+import type { Color } from '@tropa/go'
+import { currentDistrict, findStep, getSaved, type OpenGame, openGame } from '../../model/index.ts'
+import type { Activity, FreeTerms, StartPosition } from '../../nav/index.ts'
+
+/** Условия в том виде, в котором они лежат в прогрессе. Менять имена нельзя. */
+interface StoredTerms {
+  id: string
+  foe: PersonId
+  scene: string
+  theme: District['id']
+  n?: number
+  komi?: number
+  first?: boolean
+  boss?: boolean
+  free?: boolean
+  pos?: StartPosition
+  t?: string
+  color?: Color
+  handicap?: number
+}
+
+export interface Terms {
+  /** Шаг тропы, pos-3 или free. */
+  id: string
+  rival: PersonId
+  size: number
+  /** Коми без форы. */
+  komi: number
+  color: Color
+  /** Фора, о которой договорились в свободной партии. На тропе её назначает авто-фора. */
+  handicap: number
+  /** Играют до первого снятого камня. */
+  first: boolean
+  /** Хозяин доски: нужны две победы, помощи нет. */
+  boss: boolean
+  free: boolean
+  start: StartPosition | null
+  district: Pick<District, 'id' | 'scene'>
+  stored: StoredTerms
+}
+
+export const DEFAULT_KOMI = 6.5
+
+function readTerms(stored: StoredTerms): Terms {
+  const { id, foe, pos, scene, theme } = stored
+  return {
+    id,
+    rival: foe,
+    size: stored.n || 9,
+    komi: stored.komi ?? DEFAULT_KOMI,
+    color: pos?.side ?? stored.color ?? 'B',
+    handicap: stored.handicap || 0,
+    first: !!stored.first,
+    boss: !!stored.boss,
+    free: !!stored.free,
+    start: pos ?? null,
+    district: { id: theme, scene },
+    stored,
+  }
+}
+
+function duelTerms(id: string): Terms | null {
+  const step = findStep(id)
+  if (step?.kind !== 'duel') return null
+  const { rival, title, komi, first, boss, district } = step
+  return readTerms({
+    id,
+    foe: rival,
+    scene: district.scene,
+    theme: district.id,
+    t: title,
+    ...(komi !== undefined && { komi }),
+    ...(first && { first }),
+    ...(boss && { boss }),
+  })
+}
+
+function positionTerms(index: number): Terms | null {
+  const position = positions[index]
+  if (!position) return null
+  const own = districts.find((district) => district.stage === position.stage)
+  const { id: theme, scene } = own ?? currentDistrict(getSaved())
+  return readTerms({
+    id: `pos-${index}`,
+    foe: position.stage ? 'toma' : 'mika',
+    komi: DEFAULT_KOMI,
+    scene,
+    theme,
+    pos: position,
+    t: position.title,
+  })
+}
+
+function freeTerms({ rival, size, start, district, color, handicap, komi }: FreeTerms): Terms {
+  const home = districts.find(({ id }) => id === district) ?? currentDistrict(getSaved())
+  return readTerms({
+    id: 'free',
+    foe: rival,
+    n: size,
+    komi: komi ?? (handicap ? 0.5 : DEFAULT_KOMI),
+    scene: home.scene,
+    theme: home.id,
+    free: true,
+    ...(start && { pos: start }),
+    ...(color && { color }),
+    ...(handicap !== undefined && { handicap }),
+  })
+}
+
+export interface Seat {
+  terms: Terms
+  /** Партия, которую оставили на середине. */
+  saved: OpenGame | null
+}
+/** Кто садится за доску и с какого места. null: играть не с кем. */
+export function seatOf(activity: Activity): Seat | null {
+  const continued = (terms: Terms | null): Seat | null =>
+    terms && { terms, saved: openGame(getSaved(), terms.id) }
+  switch (activity.kind) {
+    case 'step':
+      return continued(duelTerms(activity.step))
+    case 'position':
+      return continued(positionTerms(activity.index))
+    case 'free':
+      return { terms: freeTerms(activity.terms), saved: null }
+    case 'resume': {
+      const saved = openGame(getSaved(), activity.game)
+      if (!saved) return null
+      return (
+        continued(duelTerms(activity.game)) ?? { terms: readTerms(saved.D as unknown as StoredTerms), saved }
+      )
+    }
+    default:
+      return null
+  }
+}
+
+/** Ещё одна партия на тех же условиях. */
+export function rematch({ id, rival, size, stored, start, district }: Terms): Activity {
+  const { komi, color, handicap } = stored
+  if (stored.free) {
+    const terms: FreeTerms = { rival, size, komi, color, handicap, start: start ?? undefined }
+    return { kind: 'free', terms: { ...terms, district: district.id } }
+  }
+  return start ? { kind: 'position', index: positionIndex(id)! } : { kind: 'step', step: id }
+}
+/** Номер позиции из учебника: pos-3. */
+export function positionIndex(id: string): number | null {
+  const found = /^pos-(\d+)$/.exec(id)
+  return found && Number(found[1])
+}

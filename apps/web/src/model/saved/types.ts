@@ -40,6 +40,8 @@ export interface OpenMove {
   p: Point | null
   /** Шанс игрока после хода, если соперник его посчитал. */
   w?: number | null
+  /** Насколько шанс упал из-за этого хода. */
+  drop?: number
 }
 /** Партия с персонажем, которую оставили на середине. */
 export interface OpenGame {

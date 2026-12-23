@@ -108,7 +108,7 @@ test('Т-16 новая ширина перекладывает дорогу', as
   const wide = (await now.boundingBox())!
   await page.setViewportSize({ width: 390, height: 800 })
   await expect(main(page).getByRole('button', { name: 'Начать урок' })).toBeHidden()
-  await expect.poll(async () => (await now.boundingBox())!.width).toBeLessThan(wide.width)
+  await expect.poll(async () => (await now.boundingBox())?.width ?? 1e9).toBeLessThan(wide.width)
   const box = (await now.boundingBox())!
   expect(box.x).toBeGreaterThan(0)
   expect(box.x + box.width).toBeLessThan(390)

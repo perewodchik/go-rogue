@@ -1,0 +1,232 @@
+{
+ "phrases": [
+  "Здесь больше всего свободного места.",
+  "Этот ход расширяет ваше место.",
+  "Если сюда пойдёт соперник, ваши камни попадут в атари.",
+  "Этот ход прижимает чужие камни и закрывает границу.",
+  "Этот ход разрезает чужие камни.",
+  "Этот ход ставит чужие камни в атари.",
+  "Этот ход соединяет ваши камни.",
+  "Этот ход спасает камни из атари.",
+  "Этот ход снимает {n} камень.|Этот ход снимает {n} камня.|Этот ход снимает {n} камней.",
+  "Если сюда пойдёт соперник, он снимет ваши камни."
+ ],
+ "samples": [
+  {
+   "moves": "Bid Wfh Bfg Wee Beh Wei Bda Wfd Bed Wcf Bce",
+   "B": "aa0 ba1 ca1 ea1 fa1 ga0 ha0 ia0 ab0 bb0 cb1 db1 eb1 fb1 gb0 hb0 ib1 ac0 bc0 cc1 dc1 ec2 fc3 gc1 hc1 ic1 ad0 bd1 cd1 dd2 gd3 hd1 ae1 be1 de3 fe4 ge1 he1 ie1 af1 bf3 df3 ef3 ff1 gf1 hf0 if1 ag0 bg1 cg3 dg1 eg2 gg1 hg1 ig0 ah0 bh0 ch1 dh2 gh5 hh1 ih0 ai0 bi0 ci1 di5 fi5 gi1 hi0 ii0",
+   "W": "aa0 ba1 ca3 ea3 fa1 ga0 ha0 ia0 ab0 bb0 cb1 db3 eb1 fb1 gb0 hb0 ib1 ac0 bc0 cc1 dc1 ec5 fc1 gc1 hc1 ic3 ad0 bd1 cd3 dd5 gd1 hd3 ae1 be3 de3 fe6 ge1 he1 ie3 af1 bf1 df1 ef1 ff3 gf1 hf0 if1 ag0 bg1 cg1 dg1 eg5 gg3 hg1 ig0 ah0 bh0 ch1 dh5 gh2 hh1 ih0 ai0 bi0 ci1 di2 fi2 gi1 hi0 ii0",
+   "urgent": [
+    null,
+    null
+   ]
+  },
+  {
+   "moves": "Bid Wfh Bfg Wee Beh Wei Bda Wfd Bed Wcf Bce Whi Beb Wgc Bgb Whb Bdf Wcg Bgf Waf Bac Wif Bec Wgi Beg Wef Bff Wca Bbd Wih",
+   "B": "aa1 ba5 ea2 fa1 ga2 ha3 ia1 ab1 bb1 cb5 db2 fb2 ib3 bc6 cc1 dc1 fc4 hc4 ic1 ad6 cd6 dd1 gd4 hd1 ae3 be6 de5 fe5 ge1 he1 ie3 bf4 hf3 ag3 bg3 dg2 gg1 hg1 ig4 ah1 bh1 ch3 dh1 gh5 hh4 ai0 bi0 ci1 di5",
+   "W": "aa1 ba2 ea5 fa1 ga5 ha1 ia1 ab3 bb1 cb2 db5 fb5 ib1 bc4 cc1 dc3 fc6 hc6 ic3 ad4 cd4 dd3 gd6 hd3 ae1 be4 de5 fe2 ge3 he1 ie3 bf6 hf3 ag1 bg1 dg5 gg3 hg1 ig6 ah1 bh1 ch1 dh3 gh2 hh6 ai0 bi0 ci1 di2 fi6 ii6",
+   "urgent": [
+    null,
+    null
+   ]
+  },
+  {
+   "moves": "Bid Wfh Bfg Wee Beh Wei Bda Wfd Bed Wcf Bce Whi Beb Wgc Bgb Whb Bdf Wcg Bgf Waf Bac Wif Bec Wgi Beg Wef Bff Wca Bbd Wih Bbb W0 Big Whg Bhf Waa Bdd Wfb Bfa Wga Bci Whd Bgd Wcd Bha Wch Bdh Wba B0 Wbe Bhh Wie Bhe Wia Bic Wfc Bdc",
+   "B": "ea7 ab5 cb5 db2 ib5 bc2 cc8:1 hc8:1 ad2 ae5 de7 fe5 ge7 bf5 ag3 bg3 dg2 gg5 ig8:2 ah1 bh3 gh5 ai1 bi2 di5",
+   "W": "ea8:1 ha6 ab2 cb2 db5 gb6 ib5 bc5 cc7 hc7 ad5 ae2 de8:1 fe2 ge8:1 bf2 ag1 bg1 dg5 gg2 ig7 ah1 bh1 gh8:1 ai1 bi5 di5 fi6 ii6",
+   "urgent": [
+    "cc",
+    "ea"
+   ]
+  },
+  {
+   "moves": "Bbb Wbc Bfc Wec Bdc Wbg Bab Wgb Bfb Weg Bdh",
+   "B": "aa1 ba1 ca1 da1 ea1 fa1 ga3 ha1 ia0 cb1 db1 eb5 hb3 ib1 ac3 cc3 gc3 hc1 ic0 ad1 bd3 cd1 dd1 ed5 fd1 gd1 hd0 id0 ae0 be1 ce0 de1 ee1 fe1 ge0 he0 ie0 af1 bf3 cf1 df1 ef3 ff1 gf0 hf0 if0 ag3 cg3 dg3 fg3 gg1 hg0 ig0 ah1 bh3 ch1 eh3 fh1 gh0 hh0 ih0 ai0 bi1 ci1 di1 ei1 fi0 gi0 hi0 ii0",
+   "W": "aa3 ba3 ca1 da1 ea1 fa3 ga1 ha1 ia0 cb3 db3 eb2 hb1 ib1 ac3 cc3 gc3 hc1 ic0 ad1 bd1 cd1 dd3 ed2 fd3 gd1 hd0 id0 ae0 be1 ce0 de1 ee1 fe1 ge0 he0 ie0 af1 bf1 cf1 df1 ef1 ff1 gf0 hf0 if0 ag1 cg1 dg3 fg1 gg1 hg0 ig0 ah1 bh1 ch3 eh3 fh1 gh0 hh0 ih0 ai0 bi1 ci1 di3 ei1 fi0 gi0 hi0 ii0",
+   "urgent": [
+    null,
+    null
+   ]
+  },
+  {
+   "moves": "Bbb Wbc Bfc Wec Bdc Wbg Bab Wgb Bfb Weg Bdh Wdb Bcb Wcc Bfi Wah Bfa Wei Beh Wfh Bdd Whi Bhc Wid Bih Wig Bfg Wgg Bbi Whg Bda",
+   "B": "aa1 ba1 ca2 ea2 ga3 ha1 ia0 eb8:1 hb3 ib1 ac3 gc6 ic3 ad1 bd3 cd3 ed5 fd1 gd1 hd3 ae0 be1 ce1 de1 ee1 fe1 ge1 he1 ie3 af1 bf3 cf1 df1 ef5 ff7 gf3 hf3 if3 ag4 cg3 dg5 bh4 ch1 gh8:1 hh2 ai3 ci1 di8:1 gi9 ii2",
+   "W": "aa3 ba3 ca5 ea5 ga3 ha1 ia0 eb7 hb3 ib1 ac3 gc4 ic3 ad1 bd1 cd3 ed2 fd3 gd1 hd3 ae0 be1 ce1 de3 ee1 fe1 ge1 he1 ie1 af1 bf1 cf1 df1 ef2 ff8:1 gf1 hf1 if1 ag6 cg1 dg2 bh6 ch3 gh7 hh5 ai3 ci3 di9 gi8:1 ii5",
+   "urgent": [
+    "eb",
+    "ff"
+   ]
+  },
+  {
+   "moves": "Bbb Wbc Bfc Wec Bdc Wbg Bab Wgb Bfb Weg Bdh Wdb Bcb Wcc Bfi Wah Bfa Wei Beh Wfh Bdd Whi Bhc Wid Bih Wig Bfg Wgg Bbi Whg Bda Wca Bif Wie Bhe Wcd Bee Wgc Bad Wae Bea Wha Bga Wgd Bcg Wch Bef Wii Bbd Wia Bfe Wff Bag Wfg Bdi Web Bic Wgf",
+   "B": "aa1 ba8:1 hb5 ib5 ac5 ed8:3 fd7 hd8:2 be5 ce5 de2 ge6 af5 bf5 cf2 df1 hf7 dg2 bh5 gh3 hh5 ai5 ci5 ei6 gi5",
+   "W": "aa3 ba9 hb2 ib2 ac5 ed5 fd8:6 hd7 be5 ce2 de5 ge6 af8:1 bf2 cf5 df3 hf8:1 dg5 bh2 gh1 hh8:1 ai2 ci2 gi5",
+   "urgent": [
+    "ba",
+    "fd"
+   ]
+  },
+  {
+   "moves": "Bde Wii Bba Wca Bif Wig Bhd Wid Bch Wci",
+   "B": "aa2 da5 ea1 fa0 ga0 ha0 ia0 ab1 bb2 cb5 db1 eb0 fb0 gb0 hb1 ib1 ac0 bc1 cc1 dc1 ec0 fc0 gc1 hc1 ic5 ad0 bd0 cd1 dd1 ed1 fd1 gd1 ae0 be1 ce1 ee1 fe1 ge1 he1 ie5 af0 bf0 cf1 df1 ef1 ff0 gf1 hf2 ag0 bg1 cg1 dg1 eg0 fg0 gg1 hg5 ah1 bh1 dh1 eh1 fh0 gh0 hh1 ih5 ai1 bi5 di5 ei1 fi0 gi1 hi5",
+   "W": "aa5 da2 ea1 fa0 ga0 ha0 ia0 ab1 bb5 cb2 db1 eb0 fb0 gb0 hb1 ib1 ac0 bc1 cc1 dc1 ec0 fc0 gc1 hc3 ic2 ad0 bd0 cd1 dd3 ed1 fd1 gd3 ae0 be1 ce3 ee3 fe1 ge1 he3 ie5 af0 bf0 cf1 df3 ef1 ff0 gf1 hf5 ag0 bg1 cg3 dg1 eg0 fg0 gg1 hg2 ah1 bh3 dh3 eh1 fh0 gh0 hh1 ih2 ai1 bi2 di2 ei1 fi0 gi1 hi2",
+   "urgent": [
+    null,
+    null
+   ]
+  },
+  {
+   "moves": "Bde Wii Bba Wca Bif Wig Bhd Wid Bch Wci Bfd Wgd Bbg Wgc Bhg Wcd Bce Wcb Bcf Wbf Bac Wab Bbd Wgi Beb Wga Bgb Wge",
+   "B": "aa5 da3 ea1 fa5 ha5 ia1 bb5 db3 fb2 hb2 ib1 bc2 cc5 dc1 ec1 fc3 hc2 ic5 ad2 dd5 ed1 ae1 be5 ee1 fe3 he2 ie5 af5 df1 ef1 ff1 gf3 hf2 ag1 cg6 dg1 eg0 fg1 gg1 ah1 bh6 dh1 eh1 fh1 gh3 hh1 ih8:1 ai1 bi5 di5 ei1 fi3 hi5",
+   "W": "aa5 da1 ea3 fa2 ha2 ia1 bb5 db3 fb5 hb5 ib1 bc5 cc2 dc1 ec3 fc3 hc5 ic2 ad5 dd2 ed3 ae1 be2 ee3 fe3 he5 ie5 af2 df3 ef1 ff1 gf1 hf5 ag3 cg4 dg1 eg0 fg1 gg3 ah1 bh4 dh3 eh1 fh1 gh1 hh3 ih7 ai1 bi2 di2 ei1 fi1 hi2",
+   "urgent": [
+    "ih",
+    "ih"
+   ]
+  },
+  {
+   "moves": "Bde Wii Bba Wca Bif Wig Bhd Wid Bch Wci Bfd Wgd Bbg Wgc Bhg Wcd Bce Wcb Bcf Wbf Bac Wab Bbd Wgi Beb Wga Bgb Wge Bhe Wef Beg Wfg Bhb Wdc Bcc Wad Bdi Wbe Bgf Wia Bha W0 Bib Wdb Bai Wbi Bag Wah Bdh Whi Bhh Wih",
+   "B": "aa5 da3 ea1 fa8:1 ia1 bb5 fb6 bc9 ec3 fc3 hc6 ic5 dd8:1 ed1 ae8:1 ee3 fe3 ie5 af5 df3 ff4 hf6 cg6 dg2 gg6 bh5 eh2 fh3 gh5 ei1 fi5",
+   "W": "aa5 da1 ea3 fa7 bb5 fb4 bc8:3 ec3 fc3 hc4 ic2 dd7 ed3 ae9 ee3 fe3 ie5 af2 df3 ff6 cg4 dg5 gg4 bh2 eh5 fh1 gh2 ai6 ei3 fi2",
+   "urgent": [
+    "fa",
+    "bc"
+   ]
+  },
+  {
+   "moves": "Beh Wei Bcg Wci Bhe Whf Bbf Wib Bia Wdb",
+   "B": "aa0 ba0 ca1 da3 ea1 fa0 ga1 ha7 ab0 bb1 cb3 eb3 fb1 gb1 hb5 ac0 bc0 cc1 dc3 ec1 fc0 gc0 hc1 ic5 ad0 bd1 cd0 dd1 ed0 fd0 gd1 hd1 id1 ae1 be1 ce1 de0 ee0 fe1 ge1 ie1 af1 cf6 df1 ef1 ff1 gf3 if3 ag1 bg6 dg1 eg1 fg1 gg1 hg3 ig1 ah0 bh1 ch3 dh1 fh1 gh1 hh1 ih0 ai1 bi3 di5 fi5 gi1 hi0 ii0",
+   "W": "aa0 ba0 ca1 da1 ea1 fa0 ga1 ha8:1 ab0 bb1 cb1 eb1 fb1 gb1 hb2 ac0 bc0 cc1 dc1 ec1 fc0 gc0 hc1 ic2 ad0 bd1 cd0 dd1 ed0 fd0 gd1 hd3 id1 ae1 be3 ce1 de0 ee0 fe1 ge3 ie3 af3 cf4 df1 ef1 ff1 gf1 if1 ag1 bg4 dg3 eg3 fg1 gg1 hg1 ig1 ah0 bh1 ch3 dh3 fh3 gh1 hh1 ih0 ai1 bi1 di2 fi2 gi1 hi0 ii0",
+   "urgent": [
+    "ha",
+    "ha"
+   ]
+  },
+  {
+   "moves": "Beh Wei Bcg Wci Bhe Whf Bbf Wib Bia Wdb Bhd Wid Bge Wgf Bdh Wch Bgh Wbh Big Wih Bgg Weg Bdf Wdg Bca Wde Bah Wag",
+   "B": "aa1 ba1 da3 ea1 fa0 ga1 ha7 ab0 bb1 cb3 eb3 fb1 gb1 hb5 ac0 bc0 cc1 dc3 ec1 fc0 gc1 hc1 ic5 ad0 bd1 cd1 dd3 ed1 fd1 gd1 ae1 be1 ce3 ee3 fe1 ie5 af5 cf2 ef5 ff3 if2 bg5 fg5 hg2 fh2 hh5 ai9 bi3 di5 fi5 gi1 hi1 ii5",
+   "W": "aa1 ba3 da3 ea1 fa0 ga1 ha8:1 ab0 bb1 cb3 eb1 fb1 gb1 hb2 ac0 bc0 cc1 dc1 ec1 fc0 gc1 hc3 ic2 ad0 bd1 cd1 dd1 ed1 fd1 gd3 ae1 be3 ce1 ee1 fe3 ie2 af2 cf5 ef5 ff1 if5 bg5 fg2 hg5 fh5 hh2 ai8:1 bi1 di5 fi2 gi3 hi1 ii2",
+   "urgent": [
+    "ha",
+    "ha"
+   ]
+  },
+  {
+   "moves": "Beh Wei Bcg Wci Bhe Whf Bbf Wib Bia Wdb Bhd Wid Bge Wgf Bdh Wch Bgh Wbh Big Wih Bgg Weg Bdf Wdg Bca Wde Bah Wag Bii Wad Bae Waf Baa Wcf Bfd Wab Bgc Wdc Bcc Wfg Bef Wff Bfi Wic Bhc Wcd Bce Wgi Bfa Wea Bif Wbe Bfh Whh",
+   "B": "ba7 da5 ga2 ha7 bb5 cb2 eb5 fb2 gb1 hb5 ac5 bc2 ec3 fc6 bd5 dd5 ed1 gd6 ee5 fe5 ie5 cf7 bg5 hg5 ai9 bi3 di8:1 hi8:1",
+   "W": "ba8:1 da2 ga5 ha8:1 bb2 cb5 eb2 fb5 gb3 hb2 ac2 bc5 ec1 fc4 bd2 dd2 ed3 ae6 ee5 fe2 ie5 cf8:1 bg5 hg5 ai8:1 bi1 di7 hi8:1",
+   "urgent": [
+    "di",
+    "ba"
+   ]
+  },
+  {
+   "moves": "Bad Wai Bda Wea Bcb W0 Bbi Wci Bfc Whb Bha Wia",
+   "B": "aa0 ba1 ca2 fa5 ga7 ab1 bb1 db2 eb5 fb1 gb3 ib8:1 ac1 bc1 cc1 dc1 ec1 gc1 hc3 ic1 bd1 cd1 dd0 ed1 fd1 gd1 hd1 id0 ae1 be1 ce0 de0 ee0 fe1 ge0 he0 ie0 af1 bf0 cf0 df0 ef0 ff0 gf0 hf0 if0 ag1 bg1 cg1 dg0 eg0 fg0 gg0 hg0 ig0 ah8:1 bh7 ch5 dh1 eh0 fh0 gh0 hh0 ih0 di5 ei1 fi0 gi0 hi0 ii0",
+   "W": "aa0 ba1 ca5 fa2 ga8:1 ab1 bb3 db5 eb2 fb3 gb1 ib7 ac3 bc1 cc3 dc1 ec3 gc3 hc1 ic1 bd3 cd1 dd0 ed1 fd3 gd1 hd1 id0 ae3 be1 ce0 de0 ee0 fe1 ge0 he0 ie0 af1 bf0 cf0 df0 ef0 ff0 gf0 hf0 if0 ag1 bg1 cg1 dg0 eg0 fg0 gg0 hg0 ig0 ah7 bh8:1 ch2 dh1 eh0 fh0 gh0 hh0 ih0 di2 ei1 fi0 gi0 hi0 ii0",
+   "urgent": [
+    "ib",
+    "ga"
+   ]
+  },
+  {
+   "moves": "Bad Wai Bda Wea Bcb W0 Bbi Wci Bfc Whb Bha Wia Bch Wcf Beg Whd Bhg Wdi Bab Wga Bec Whe Bhf Wdb Beb Wie B0 Wif Bba Wbg Big Wid",
+   "B": "aa6 ca7 fa8:1 bb6 fb1 gb4 ib5 ac6 bc1 cc1 dc8:1 gc1 hc4 ic3 bd1 cd1 dd1 ed1 fd1 gd3 ae1 be1 ce3 de1 ee1 fe1 ge3 af1 bf4 df3 ef1 ff1 gf1 ag3 cg4 dg1 fg1 gg1 ah8:1 bh7 dh5 eh1 fh1 gh1 hh1 ih1 ei5 fi1 gi0 hi1 ii1",
+   "W": "ca8:1 fa7 ha6 bb4 fb3 gb6 ib2 ac4 bc1 cc3 dc7 gc3 hc6 ic1 bd3 cd1 dd1 ed3 fd3 gd1 ae3 be1 ce1 de1 ee1 fe1 ge1 af1 bf6 df1 ef3 ff1 gf3 ag1 cg6 dg3 fg3 gg3 ah7 bh8:1 dh2 eh3 fh1 gh1 hh3 ih3 ei2 fi1 gi0 hi1 ii1",
+   "urgent": [
+    "fa",
+    "ca"
+   ]
+  },
+  {
+   "moves": "Bad Wai Bda Wea Bcb W0 Bbi Wci Bfc Whb Bha Wia Bch Wcf Beg Whd Bhg Wdi Bab Wga Bec Whe Bhf Wdb Beb Wie B0 Wif Bba Wbg Big Wid Bic Wfb Bbf Whi Bgi Wge Bgh Whh Bee Wfe Bae Whc Bbd Wcd Bag Wah Beh Wei Bdf Wib Bfi Wcg Bed Wfd Bbh Wha Bgd Wbe",
+   "B": "aa6 ca7 fa8:1 bb6 gb5 ac6 bc1 cc3 dc8:1 gc7 dd3 ce8:1 de6 af7 ef6 ff3 gf3 dg5 fg1 gg2 ah2 dh8:3 fh2 ih5 ai1 ii5",
+   "W": "ca8:1 fa7 bb4 gb2 ac4 bc3 cc3 dc7 gc8:1 ic1 dd3 ce7 de4 af8:1 ef4 ff1 gf3 dg2 fg3 gg5 ah5 dh9 fh5 ih2 ai3 ii2",
+   "urgent": [
+    "fa",
+    "ca"
+   ]
+  },
+  {
+   "moves": "Bgd Whi Bhh Wfi Bee Wcg Bcf Wdf Bec Wed Baf Wbf",
+   "B": "aa0 ba0 ca0 da0 ea1 fa0 ga0 ha0 ia0 ab0 bb0 cb0 db1 eb1 fb1 gb1 hb0 ib0 ac0 bc0 cc1 dc1 fc1 gc1 hc1 ic0 ad1 bd1 cd1 dd5 fd5 hd1 id1 ae2 be5 ce7 de3 fe1 ge1 he1 ie0 ef3 ff1 gf1 hf1 if0 ag2 bg5 dg4 eg1 fg1 gg1 hg1 ig1 ah1 bh1 ch3 dh1 eh1 fh3 gh1 ih1 ai0 bi0 ci1 di1 ei3 gi5 ii5",
+   "W": "aa0 ba0 ca0 da0 ea1 fa0 ga0 ha0 ia0 ab0 bb0 cb0 db1 eb3 fb1 gb1 hb0 ib0 ac0 bc0 cc1 dc3 fc3 gc3 hc1 ic0 ad1 bd1 cd1 dd2 fd2 hd3 id1 ae5 be2 ce8:1 de3 fe3 ge3 he1 ie0 ef3 ff1 gf1 hf1 if0 ag5 bg2 dg6 eg1 fg1 gg1 hg3 ig1 ah1 bh1 ch1 dh1 eh1 fh1 gh3 ih3 ai0 bi0 ci1 di1 ei1 gi2 ii2",
+   "urgent": [
+    "ce",
+    "ce"
+   ]
+  },
+  {
+   "moves": "Bgd Whi Bhh Wfi Bee Wcg Bcf Wdf Bec Wed Baf Wbf Bdc Wdd Bbd Wca Bda Wab Bbc W0 Bie Wdi Bba Wfc Bcd Wff Bfg Weg Bic Whd Bia Wae",
+   "B": "aa2 ea2 fa1 ga1 ha2 bb2 cb8:1 db2 eb1 fb3 gb1 hb1 ib2 ac3 cc6 gc3 hc3 ad5 fd5 id6 be5 ce7 de5 fe3 ge1 he3 ef4 gf3 hf1 if1 ag7 bg5 dg4 gg2 hg1 ig1 ah1 bh1 ch3 dh3 eh3 fh2 gh1 ih1 ai0 bi1 ci3 ei4 gi5 ii5",
+   "W": "aa5 ea5 fa1 ga1 ha5 bb5 cb7 db5 eb3 fb1 gb1 hb1 ib5 ac3 cc4 gc3 hc3 ad2 fd2 id4 be2 ce8:1 de2 fe3 ge3 he3 ef6 gf1 hf1 if3 ag8:1 bg2 dg6 gg5 hg3 ig1 ah1 bh1 ch1 dh1 eh1 fh5 gh3 ih3 ai0 bi1 ci1 ei6 gi2 ii2",
+   "urgent": [
+    "cb",
+    "ag"
+   ]
+  },
+  {
+   "moves": "Bgd Whi Bhh Wfi Bee Wcg Bcf Wdf Bec Wed Baf Wbf Bdc Wdd Bbd Wca Bda Wab Bbc W0 Bie Wdi Bba Wfc Bcd Wff Bfg Weg Bic Whd Bia Wae Bai Wbi Bih Wig Bhb Wag Bib Wah Bbh Wch Bfa Wga Bgb Wbb Bge Wgf Bhf Whe Bfd Waa Bde Wdg Bad Wac Bbe Wgi Bfh Wgh Bdh",
+   "B": "ea2 ha8:1 cb5 db2 eb1 fb5 cc6 gc5 hc5 dd6 ed6 id5 ce7 fe6 af8:1 ef4 if5 gg2 hg5 eh7 ei5 ii2",
+   "W": "ba6 ea5 cb2 db5 eb3 fb5 cc4 gc2 hc2 dd4 ed4 id5 ce8:1 fe4 af7 ef6 if5 bg8:1 gg5 hg5 eh8:1 ai6 ci6 ei2 ii5",
+   "urgent": [
+    "ha",
+    "ce"
+   ]
+  },
+  {
+   "moves": "Bhh Wei Bci Wdi Bee Wgb Big Whg Bec Wge Bef Weg",
+   "B": "aa0 ba0 ca0 da0 ea1 fa1 ga3 ha1 ia0 ab0 bb0 cb0 db1 eb1 fb3 hb3 ib1 ac0 bc0 cc1 dc1 fc1 gc3 hc1 ic0 ad0 bd0 cd0 dd1 ed6 fd1 gd3 hd1 id0 ae0 be0 ce1 de1 fe3 he3 ie1 af0 bf0 cf1 df1 ff1 gf3 hf5 if2 ag0 bg0 cg1 dg3 fg3 gg5 ah0 bh1 ch2 dh3 eh4 fh1 gh1 ih2 ai1 bi2 fi3 gi1 hi1 ii1",
+   "W": "aa0 ba0 ca0 da0 ea1 fa1 ga1 ha1 ia0 ab0 bb0 cb0 db1 eb3 fb1 hb1 ib1 ac0 bc0 cc1 dc3 fc3 gc1 hc1 ic0 ad0 bd0 cd0 dd1 ed4 fd1 gd1 hd1 id0 ae0 be0 ce1 de3 fe3 he1 ie1 af0 bf0 cf1 df3 ff3 gf1 hf2 if5 ag0 bg0 cg1 dg1 fg1 gg2 ah0 bh1 ch5 dh1 eh6 fh1 gh3 ih5 ai1 bi5 fi1 gi1 hi3 ii1",
+   "urgent": [
+    null,
+    null
+   ]
+  },
+  {
+   "moves": "Bhh Wei Bci Wdi Bee Wgb Big Whg Bec Wge Bef Weg Bga Wfa Bfb Wih Bgg Wac Bab Wbb Bbc Whf Bgf Whi Bbe Wce Bch Whb Beh Wfh Bbh Whc",
+   "B": "aa9 ba5 ca1 da1 ea8:1 ha9 ia1 cb5 db1 eb2 ib3 cc2 dc1 fc2 gc3 ic3 ad8:1 bd2 cd3 dd1 ed6 fd1 gd3 hd3 id1 ae1 de3 fe3 he5 ie1 af1 bf1 cf3 df1 ff6 if5 ag1 bg1 cg1 dg5 fg5 ah1 dh7 gh7 ai1 bi1 fi5 gi5 ii8:1",
+   "W": "aa8:1 ba2 ca1 da1 ea7 ha8:1 ia1 cb2 db1 eb5 ib1 cc5 dc3 fc5 gc1 ic1 ad7 bd5 cd1 dd1 ed4 fd1 gd1 hd1 id1 ae3 de3 fe3 he2 ie1 af1 bf3 cf1 df3 ff4 if8:1 ag1 bg3 cg3 dg2 fg2 ah3 dh8:1 gh8:1 ai1 bi3 fi2 gi2 ii9",
+   "urgent": [
+    "ea",
+    "ha"
+   ]
+  },
+  {
+   "moves": "Bhh Wei Bci Wdi Bee Wgb Big Whg Bec Wge Bef Weg Bga Wfa Bfb Wih Bgg Wac Bab Wbb Bbc Whf Bgf Whi Bbe Wce Bch Whb Beh Wfh Bbh Whc Bgh Wdd Bba Wdg Bfg Whe Baf Wic Bif Wdh B0 Wdf Bcf Wgd Bbg Wag Bah Web Bgi Wfi Bia Wad Bae Wdc Bcc Wcd Bib Wff",
+   "B": "aa9 ca2 da1 ea8:1 cb8:1 db5 fc7 gc4 bd8:2 ed2 fd3 hd4 id3 de4 fe4 ie9 bf6 gf4 ag6 cg2 fg4 gg3 gh3 hh5 ai1 bi1 gi4",
+   "W": "aa8:1 ca5 da1 ea7 ha8:3 cb7 db2 fc8:1 gc6 bd7 ed5 fd1 hd6 id1 de6 fe6 ie8:2 gf6 cg5 fg6 gg1 eh1 gh1 hh2 ai3 bi3 gi6 ii6",
+   "urgent": [
+    "ea",
+    "ha"
+   ]
+  },
+  {
+   "moves": "Bcd Wgi Bgh Wfa Bfe Wff Bhe Wdf Bab Wgf Bgg",
+   "B": "aa1 ba1 ca0 da1 ea3 ga3 ha1 ia0 bb1 cb1 db0 eb1 fb3 gb1 hb0 ib0 ac1 bc1 cc1 dc1 ec0 fc1 gc0 hc1 ic0 ad1 bd1 dd1 ed1 fd1 gd1 hd1 id1 ae0 be1 ce1 de3 ee1 ge6 ie1 af0 bf1 cf3 ef4 hf3 if1 ag0 bg0 cg1 dg3 eg1 fg3 hg1 ig1 ah0 bh0 ch0 dh1 eh1 fh1 hh1 ih1 ai0 bi0 ci0 di0 ei1 fi5 hi5 ii1",
+   "W": "aa3 ba1 ca0 da1 ea1 ga1 ha1 ia0 bb3 cb1 db0 eb1 fb1 gb1 hb0 ib0 ac3 bc1 cc3 dc1 ec0 fc1 gc0 hc1 ic0 ad1 bd3 dd3 ed1 fd3 gd1 hd3 id1 ae0 be1 ce3 de1 ee3 ge4 ie3 af0 bf1 cf1 ef6 hf3 if1 ag0 bg0 cg1 dg1 eg1 fg3 hg3 ig1 ah0 bh0 ch0 dh1 eh1 fh3 hh3 ih1 ai0 bi0 ci0 di0 ei1 fi2 hi2 ii1",
+   "urgent": [
+    null,
+    null
+   ]
+  },
+  {
+   "moves": "Bcd Wgi Bgh Wfa Bfe Wff Bhe Wdf Bab Wgf Bgg Wba Bii Wch B0 Wbi Bie Wid Bhd Wge Bbc Waf Bbh Wdh Beh Wfd Bcc Wce Bde Wif",
+   "B": "aa3 ca3 da1 ea3 ga3 ha1 ia0 bb6 cb1 db1 eb1 fb3 gb1 hb1 ib1 ac6 dc1 ec1 fc3 gc1 hc1 ic8:1 ad1 bd1 dd2 ed3 gd4 ae3 be5 ee7 bf3 cf5 ef4 hf5 ag3 bg2 cg3 dg4 eg1 fg3 hg1 ig5 ah2 fh6 hh1 ih2 ai5 ci5 di3 ei1 fi5 hi5",
+   "W": "aa3 ca1 da1 ea1 ga1 ha1 ia0 bb4 cb3 db1 eb1 fb1 gb1 hb1 ib1 ac4 dc3 ec1 fc1 gc1 hc3 ic7 ad1 bd3 dd5 ed1 gd6 ae1 be2 ee8:1 bf1 cf2 ef6 hf2 ag1 bg5 cg1 dg6 eg3 fg3 hg3 ig2 ah5 fh4 hh3 ih5 ai2 ci2 di1 ei3 fi2 hi5",
+   "urgent": [
+    "ic",
+    "ee"
+   ]
+  },
+  {
+   "moves": "Bcd Wgi Bgh Wfa Bfe Wff Bhe Wdf Bab Wgf Bgg Wba Bii Wch B0 Wbi Bie Wid Bhd Wge Bbc Waf Bbh Wdh Beh Wfd Bcc Wce Bde Wif Bee Wdg Beg Wfg Bha Whb Bib Wic Bai Wda Bef Whf Bhc Wae Bbe Wih Bgb Wig Bhb Wbg Bei Wci Bah W0 Bga Wad Bgc",
+   "B": "aa3 ca4 ea5 ia1 bb6 cb1 db3 eb1 fb5 ac6 dc1 ec1 fc3 ic1 bd2 dd6 ed3 gd4 id1 bf2 cf8:1 cg4 hg3 fh6 hh3 di3 fi5 hi5",
+   "W": "aa3 ca6 ea2 bb4 cb3 db1 eb1 fb2 ac4 dc3 ec1 fc3 ic3 bd5 dd4 ed3 gd6 id3 bf5 cf7 ag8:3 cg6 hg3 fh4 hh3 di3 fi2 hi8:1",
+   "urgent": [
+    "cf",
+    "ag"
+   ]
+  }
+ ]
+}

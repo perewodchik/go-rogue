@@ -1,7 +1,7 @@
 // Одно занятие за столом: доска, лист и то, что на нём происходит по порядку.
 // Человек ушёл: всё, что ждало хода, кнопки или паузы, прерывается, и сценарий занятия дальше не идёт.
 import type { PersonId } from '@tropa/content'
-import type { Color } from '@tropa/go'
+import type { Color, Point } from '@tropa/go'
 import type { ReactNode } from 'react'
 import { createStore } from 'zustand'
 import { chime, knock } from '../model/index.ts'
@@ -74,6 +74,18 @@ export class Desk {
     return this.wait((done) => {
       this.answer = done
     })
+  }
+  /** Пишет на листе и ждёт кнопку или пункт на доске. */
+  async askOrPoint(content: SheetContent): Promise<Choice | { point: Point }> {
+    const pressed = new AbortController()
+    const tapped = this.table.askMove(null, pressed.signal).then((point) => ({ point }))
+    // Нажали кнопку: доску больше не ждём, и это не ошибка.
+    tapped.catch(() => {})
+    try {
+      return await Promise.race([this.ask(content), tapped])
+    } finally {
+      pressed.abort()
+    }
   }
   readonly choose = (choice: Choice): void => this.answer?.(choice)
 

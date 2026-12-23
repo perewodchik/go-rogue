@@ -47,7 +47,8 @@ const stoneOf = (page: HTMLElement, place: string) =>
 function openGate(page: HTMLElement, gate: HTMLElement, boss: string): () => void {
   page.scrollTop = scrollFor(page, stoneOf(page, boss)!)
   if (prefersCalm()) return () => {}
-  gate.dataset['gate'] = 'shut'
+  // Фонари уже горят, занавески ещё опущены.
+  gate.dataset['gate'] = 'opening'
   const stop = glide(page, page.scrollHeight - page.clientHeight, { delay: 1100, time: 1300 })
   const timer = setTimeout(() => {
     gate.dataset['gate'] = 'open'

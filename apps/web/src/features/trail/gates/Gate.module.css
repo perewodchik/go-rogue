@@ -7,14 +7,14 @@
   --lamp: var(--lamp-off);
   --lamp2: var(--lamp-off-shade);
 }
-.gate[data-gate='open'] {
+.gate:is([data-gate='open'], [data-gate='opening']) {
   --lamp: var(--lamp-on);
   --lamp2: var(--lamp-on-shade);
 }
 .lamps {
   transition: opacity var(--time-300);
 }
-.gate[data-gate='open'] .lamps {
+.gate:is([data-gate='open'], [data-gate='opening']) .lamps {
   filter: drop-shadow(0 0 12px var(--lamp-glow));
 }
 .flap {
@@ -22,7 +22,7 @@
   transform-origin: 50% 0;
   transition: transform var(--time-420) cubic-bezier(0.3, 0.9, 0.3, 1) calc(var(--i) * var(--time-35));
 }
-.gate[data-gate='shut'] .flap {
+.gate:is([data-gate='shut'], [data-gate='opening']) .flap {
   transform: scaleY(2.95);
 }
 .gate[data-gate='shut'][data-lift] .flap {

@@ -1,7 +1,7 @@
 // Куда можно попасть: экраны со своим адресом и занятия поверх них.
 import type { DistrictId, ExerciseRef, PersonId } from '@tropa/content'
-import type { Color } from '@tropa/go'
-import type { HistoryKind } from '@tropa/protocol'
+import type { Color, Point } from '@tropa/go'
+import type { HistoryKind, Words } from '@tropa/protocol'
 
 export type BookPlace =
   | { shelf: 'all' }
@@ -17,11 +17,25 @@ export type Route =
   | { screen: 'account'; tab?: 'games' | 'skills' | 'login'; kind?: HistoryKind }
 export type ScreenName = Route['screen']
 
+/** Место, с которого доигрывают: позиция из учебника, ход из разбора или из записи. */
+export interface StartPosition {
+  /** За кого играет человек. */
+  side: Color
+  /** Чей первый ход. */
+  turn: Color
+  black: Point[]
+  white: Point[]
+  goal: Words
+}
 export interface FreeTerms {
   rival: PersonId
   size: number
-  color: Color
-  handicap: number
+  color?: Color
+  handicap?: number
+  komi?: number
+  start?: StartPosition
+  /** Чей стол и цвета. Без него район, где человек сейчас. */
+  district?: DistrictId
 }
 export type Activity =
   /** Шаг тропы: урок, партия или сцена. */
