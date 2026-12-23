@@ -132,9 +132,8 @@ async function lessons(page: Page) {
     const C = window.TropaContent
     return C.lessons.map((lesson: any) => ({
       id: lesson.id,
-      kinds: T.lessonSteps(lesson).map((step: any) => step.kind),
-      asked: T.lessonSteps(lesson).filter((step: any) => step.kind !== 'show'),
-      crops: lesson.d.map((diagram: any) => T.crop(diagram)),
+      steps: T.lessonSteps(lesson),
+      views: T.lessonSteps(lesson).map((step: any) => T.crop(step.d)),
     }))
   })
   saveGolden('lesson-steps', result)

@@ -1,0 +1,69 @@
+// Оболочка: адреса, вкладки, сюжет, пропуск сцены.
+import { expect, test } from '../support/fixtures.ts'
+import { readGolden } from '../support/golden.ts'
+import { STATES } from '../support/states.ts'
+
+interface RouteSample {
+  hash: string
+  after: string
+  heading: string
+}
+const state = STATES[5]!.state
+
+for (const { hash, after, heading } of readGolden<RouteSample[]>('routes'))
+  test(`О-4 О-5 адрес «${hash}» открывает «${heading}»`, async ({ open }) => {
+    const page = await open({ state, hash })
+    await expect(page.getByRole('main').locator('h1, h2').first()).toHaveText(heading)
+    await expect.poll(() => new URL(page.url()).hash).toBe(after)
+  })
+
+test('О-1 О-4 вкладки меняют адрес, «Назад» и «Вперёд» работают', async ({ open }) => {
+  const page = await open({ state })
+  const tabs = page.getByRole('navigation')
+  for (const [name, hash] of [
+    ['Книга', '#book'],
+    ['Задачи', '#drills'],
+    ['Партия', '#play'],
+    ['Мастерская', '#studio'],
+    ['Тропа', '#trail'],
+  ] as const) {
+    await tabs.getByRole('button', { name }).click()
+    await expect(page).toHaveURL(new RegExp(`${hash}$`))
+  }
+  await page.goBack() // шаг «Мастерская» затёрт: тропа занимает его место в истории, см. находку 31
+  await expect(page).toHaveURL(/#play$/)
+  await page.goBack()
+  await expect(page).toHaveURL(/#drills$/)
+  await page.goForward()
+  await expect(page).toHaveURL(/#play$/)
+})
+
+test('С-2 С-3 первая сцена спрашивает уровень и отмечает шаги', async ({ open }) => {
+  const page = await open({ state: STATES[0]!.state })
+  await page
+    .getByRole('button', { name: /Следующий шаг/ })
+    .first()
+    .click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Подойти' }).click()
+  const more = page.getByRole('button', { name: /^(Дальше|В путь)$/ })
+  const already = page.getByRole('button', { name: /уже играю/i })
+  while (!(await already.isVisible())) await more.click()
+  await already.click()
+  await expect(async () => {
+    if (await more.isVisible()) await more.click()
+    await expect(more).toBeHidden({ timeout: 300 })
+  }).toPass()
+  const answers = page.locator('button:visible')
+  expect(await answers.count()).toBeGreaterThan(3)
+})
+
+test('С-4 сцену можно пропустить, шаг засчитан', async ({ open }) => {
+  const page = await open({ state: STATES[0]!.state })
+  await page
+    .getByRole('button', { name: /Следующий шаг/ })
+    .first()
+    .click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Подойти' }).click()
+  await page.getByRole('button', { name: 'Пропустить' }).click()
+  await expect(page.getByRole('button', { name: /Доска, ходы и дыхания\. Следующий шаг/ })).toBeVisible()
+})

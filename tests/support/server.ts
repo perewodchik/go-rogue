@@ -1,0 +1,41 @@
+// Свой сервер с пустой базой в .work: настоящая база прототипа не участвует.
+import { spawn, type ChildProcess } from 'node:child_process'
+import { mkdirSync, rmSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { target, type Target } from './app.ts'
+
+export interface OwnServer {
+  url: string
+  data: string
+  stop(): Promise<void>
+}
+
+const MAIN = { old: 'design/concepts/tropa/server/server.mjs', new: 'apps/server/src/main.ts' }
+
+export async function startServer(
+  port: number,
+  { which = target, keep = false }: { which?: Target; keep?: boolean } = {},
+): Promise<OwnServer> {
+  const data = resolve(`.work/data/e2e-${port}`)
+  if (!keep) rmSync(data, { recursive: true, force: true })
+  mkdirSync(data, { recursive: true })
+  const child = spawn(process.execPath, [MAIN[which], String(port), '--data', data])
+  await new Promise<void>((ready, fail) => {
+    let said = ''
+    const hear = (chunk: Buffer) => {
+      said += String(chunk)
+      if (/localhost:/.test(said)) ready()
+    }
+    child.stdout.on('data', hear)
+    child.stderr.on('data', hear)
+    child.on('exit', (code) => fail(new Error(`Сервер не запустился (${code}): ${said}`)))
+  })
+  return { url: `http://localhost:${port}/`, data, stop: () => stop(child) }
+}
+
+const stop = (child: ChildProcess) =>
+  new Promise<void>((done) => {
+    if (child.exitCode !== null) return done()
+    child.on('exit', () => done())
+    child.kill()
+  })

@@ -15,7 +15,7 @@ export default defineConfig({
   outputDir: '.work/test-results',
   fullyParallel: true,
   workers: 4,
-  timeout: 60_000,
+  timeout: 30_000,
   reporter: [['list']],
   use: { channel, locale: 'ru-RU', trace: 'retain-on-failure' },
 })
