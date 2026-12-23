@@ -6,6 +6,9 @@ import { keepFonts, prepare, servePrototype } from '../support/browser.ts'
 import { serveFolder } from '../support/files.ts'
 import { asSource, difference } from '../support/pictures.ts'
 
+// Запись хода проверки втрое замедляет съёмку, а картинки сохраняются и так.
+test.use({ trace: 'off' })
+
 const FACE = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="4" r="2.4"/></svg>',
 )}`

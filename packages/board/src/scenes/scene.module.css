@@ -1,0 +1,83 @@
+/*
+ * Где стоит доска, решает экран: --board-inset, --board-width, --board-height,
+ * --board-outline для рамки фокуса.
+ */
+.scene {
+  position: absolute;
+  inset: 0;
+  outline: 0;
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  background: var(--ground2) 50% / cover no-repeat;
+  transition: left 0.4s;
+}
+
+/* Чаши стоят слева, поэтому рисунок стола сдвигается вместе с доской. */
+.withBowls .background {
+  left: -270px;
+}
+
+.effect {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bowls {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.board {
+  position: absolute;
+  inset: var(--board-inset, 0);
+  width: var(--board-width, auto);
+  height: var(--board-height, auto);
+  border-radius: 16px;
+  outline: var(--board-outline, none);
+  outline-offset: 6px;
+}
+
+.light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.leaves {
+  inset: -6%;
+  background-size: 100% 100%;
+  opacity: 0.14;
+  transform-origin: 70% 0;
+  animation: sway 11s ease-in-out infinite alternate;
+}
+
+/* Находка 32: в прототипе размер перебит чужим правилом, лампа видна точкой в углу. Без трёх первых строк она светит. */
+.lamp {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 62% 78% at 40% 44%, #fffbf2 0, #fbe9cd 44%, #c3aacf 76%, #8e7abc 100%);
+}
+
+.dusk {
+  background: linear-gradient(115deg, #ffe9cf, #fff6ec 45%, #d9d6ee);
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-1.2deg) translate(-0.6%, 0);
+  }
+
+  to {
+    transform: rotate(1.4deg) translate(0.8%, 0.6%);
+  }
+}

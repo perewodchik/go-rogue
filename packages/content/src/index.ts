@@ -1,3 +1,4 @@
+export { artFile } from './art.ts'
 export { loadManual, notes, pageTitles } from './book.ts'
 export type * from './book-types.ts'
 export { findLesson, lessons, positions, problemCounts, problems, program, toMove } from './lessons.ts'

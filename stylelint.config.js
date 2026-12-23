@@ -31,5 +31,10 @@ export default {
       files: ['packages/ui/src/tokens/*.css'],
       rules: { 'color-no-hex': null },
     },
+    {
+      // Доска и сцены это рисунок со своими цветами. Дизайн-систему пакет не знает.
+      files: ['packages/board/**/*.css'],
+      rules: { 'color-no-hex': null, 'declaration-property-value-disallowed-list': null },
+    },
   ],
 }

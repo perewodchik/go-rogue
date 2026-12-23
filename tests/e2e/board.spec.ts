@@ -5,6 +5,9 @@ import { resolve } from 'node:path'
 import { keepFonts, NOW, servePrototype } from '../support/browser.ts'
 import { bundle } from '../support/bundle.ts'
 
+// Запись хода проверки втрое замедляет съёмку, а картинки сохраняются и так.
+test.use({ trace: 'off' })
+
 /** Что сделать с доской и сколько миллисекунд подождать. */
 type Act = [method: string, ...args: unknown[]]
 interface Scenario {
@@ -119,11 +122,11 @@ test('доска рисует то же, что прототип', async ({ brow
   const pages = [await context.newPage(), await context.newPage()]
   for (const page of pages) {
     await page.clock.install({ time: NOW })
-    await page.goto(server.url)
+    await page.goto(`${server.url}#studio`)
     await page.evaluate(() => document.fonts.ready)
     await page.clock.pauseAt(NOW + 10_000)
   }
-  await pages[1]!.addScriptTag({ content: code })
+  await pages[1]!.addScriptTag({ content: code.script })
   for (const scenario of SCENARIOS) {
     const [before, after] = [await run(pages[0]!, scenario, true), await run(pages[1]!, scenario, false)]
     expect.soft(before.length).toBe(2)
