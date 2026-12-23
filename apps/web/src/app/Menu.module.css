@@ -1,0 +1,318 @@
+.menu {
+  --side: 42px;
+
+  position: fixed;
+  z-index: var(--z-nav);
+  inset: 0 0 auto;
+  height: 0;
+  color: var(--cloth-ink);
+  transition: transform var(--time-slide) cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.away {
+  transform: translateY(-150px);
+}
+
+/* Текст страницы под вывеской гаснет. Над рисунком района и в полёте вывеска висит без подложки. */
+.veil {
+  position: fixed;
+  z-index: var(--z-veil);
+  inset: 0 14px auto 0;
+  height: calc(var(--top) + 14px);
+  background: linear-gradient(var(--ground) 66%, transparent);
+  pointer-events: none;
+  transition: opacity var(--time-250);
+}
+
+:global(body[data-art]) .veil {
+  opacity: 0;
+}
+
+.gone {
+  display: none;
+}
+
+.brand,
+.plate {
+  position: absolute;
+  top: 24px;
+  display: flex;
+  align-items: center;
+  gap: var(--s-11);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+  transition: background-color var(--time-hover);
+}
+
+.brand:hover,
+.plate:hover {
+  background: color-mix(in srgb, var(--paper), var(--ground) 34%);
+}
+
+.brand {
+  left: var(--side);
+  padding: var(--s-11) var(--s-20) var(--s-12) var(--s-14);
+  border-radius: var(--r-16);
+  font: 800 var(--t-21) / 1 var(--font-display);
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+
+.brand svg {
+  flex: none;
+  width: 40px;
+  height: 32px;
+}
+
+/* Верёвки, на которых висят название и плашка. */
+.brand::before,
+.plate::before {
+  content: '';
+  position: absolute;
+  right: 26px;
+  bottom: 100%;
+  left: 26px;
+  height: 24px;
+  background: linear-gradient(90deg, var(--rope) 3px, transparent 0 calc(100% - 3px), var(--rope) 0);
+}
+
+.plate {
+  --portrait: 48px;
+
+  right: var(--side);
+  padding: var(--s-5) var(--s-20) var(--s-6) var(--s-6);
+  border-radius: var(--r-34);
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.plate:focus-visible {
+  border-radius: var(--r-34);
+}
+
+.plate span {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plate small {
+  display: block;
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-weight: 700;
+}
+
+.plate[aria-current],
+.plate[aria-current]:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 var(--lift-4) 0 var(--accent-2);
+}
+
+.plate[aria-current] small {
+  color: inherit;
+}
+
+.tabs {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-10);
+  padding: 0 var(--s-20);
+  transform: translateX(-50%);
+}
+
+/* Перекладина, она позади ткани. */
+.tabs::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 0;
+  left: 0;
+  height: 14px;
+  border-radius: var(--r-7);
+  background:
+    linear-gradient(90deg, var(--wood-dark) 7px, transparent 0 calc(100% - 7px), var(--wood-dark) 0),
+    linear-gradient(var(--wood) 0 7px, var(--wood-dark) 0);
+  box-shadow: 0 var(--lift-3) 0 var(--edge);
+}
+
+.tabs::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  bottom: calc(100% - 4px);
+  left: 10px;
+  height: 19px;
+  background: linear-gradient(90deg, var(--rope) 4px, transparent 0 calc(100% - 4px), var(--rope) 0);
+}
+
+.tabs button {
+  --flag: var(--cloth);
+
+  position: relative;
+  z-index: var(--z-content);
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--s-1);
+  width: 106px;
+  height: 84px;
+  padding: var(--s-24) var(--s-4) 0;
+  border-radius: var(--r-6) var(--r-6) var(--r-10) var(--r-10);
+  background: var(--flag);
+  font: 800 var(--t-small) / 1.25 var(--font-text);
+  white-space: nowrap;
+  box-shadow: 0 var(--lift-4) 0 color-mix(in srgb, var(--flag), black 24%);
+  transition:
+    height var(--time-240) cubic-bezier(0.2, 0.8, 0.3, 1),
+    background-color var(--time-160),
+    box-shadow var(--time-160);
+}
+
+/* Складка: ткань огибает перекладину сверху. */
+.tabs button::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 21px;
+  border-radius: var(--r-6) var(--r-6) 0 0;
+  background: linear-gradient(
+    rgb(255 255 255 / 30%) 0 4px,
+    rgb(255 255 255 / 13%) 0 18px,
+    rgb(0 0 0 / 20%) 0
+  );
+}
+
+.tabs svg {
+  width: 32px;
+  height: 32px;
+}
+
+.tabs button:hover {
+  --flag: color-mix(in srgb, var(--cloth), white 13%);
+}
+
+.tabs button[aria-current],
+.tabs button[aria-current]:hover {
+  --flag: var(--accent);
+
+  height: 94px;
+  color: var(--accent-ink);
+}
+
+.tabs :focus-visible {
+  outline-color: white;
+  outline-offset: -7px;
+}
+
+@media (max-width: 1239px) {
+  .menu {
+    --side: 24px;
+  }
+
+  .brand {
+    padding: var(--s-11) var(--s-13) var(--s-12);
+  }
+
+  .brand b,
+  .plate span {
+    display: none;
+  }
+
+  .plate {
+    padding: var(--s-5) var(--s-6) var(--s-6);
+  }
+
+  .brand::before,
+  .plate::before {
+    right: 18px;
+    left: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .tabs {
+    gap: var(--s-7);
+    padding: 0 var(--s-16);
+  }
+
+  .tabs button {
+    width: 94px;
+    font-size: var(--t-caption);
+  }
+}
+
+/* Телефон: полотна лежат внизу, под большим пальцем. */
+@media (max-width: 760px) {
+  .veil,
+  .brand,
+  .tabs::before,
+  .tabs::after,
+  .tabs button::before,
+  .plate::before,
+  .tabs .wide {
+    display: none;
+  }
+
+  .menu {
+    display: flex;
+    align-items: stretch;
+    inset: auto 0 0;
+    height: var(--foot);
+    padding: var(--s-5) var(--s-6);
+    background: linear-gradient(var(--cloth2) 5px, transparent 0), var(--cloth);
+  }
+
+  .away {
+    transform: translateY(110%);
+  }
+
+  .tabs {
+    position: static;
+    flex: 1;
+    gap: var(--s-2);
+    padding: 0;
+    transform: none;
+  }
+
+  .tabs button,
+  .tabs button:hover,
+  .tabs button[aria-current] {
+    flex: 1;
+    width: auto;
+    height: auto;
+    padding: var(--s-7) 0 0;
+    border-radius: var(--r-12);
+    font-size: var(--t-12);
+    box-shadow: none;
+  }
+
+  .tabs button:hover {
+    --flag: var(--cloth);
+  }
+
+  .tabs button[aria-current]:hover {
+    --flag: var(--accent);
+  }
+
+  .tabs svg {
+    width: 29px;
+    height: 29px;
+  }
+
+  .plate,
+  .plate[aria-current] {
+    position: static;
+    align-self: center;
+    margin: 0 0 0 var(--s-6);
+    padding: var(--s-3);
+    box-shadow: none;
+  }
+}

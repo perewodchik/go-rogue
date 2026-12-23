@@ -1,0 +1,74 @@
+// Меню: перекладина на двух верёвках, поверх неё переброшены полотна. Двигается только длина открытого.
+import { useI18n } from '@tropa/i18n'
+import { cx, Icon, type IconName, Portrait } from '@tropa/ui'
+import { faceOf, kyuOf, useSaved } from '../model/index.ts'
+import { go, type Route, usePlace } from '../nav/index.ts'
+import { Logo } from './Logo.tsx'
+import styles from './Menu.module.css'
+
+const TABS: { route: Route; icon: IconName; name: string }[] = [
+  { route: { screen: 'trail' }, icon: 'trail', name: 'Тропа' },
+  { route: { screen: 'book', place: { shelf: 'all' } }, icon: 'book', name: 'Книга' },
+  { route: { screen: 'drills' }, icon: 'drills', name: 'Задачи' },
+  { route: { screen: 'play' }, icon: 'match', name: 'Партия' },
+  { route: { screen: 'studio' }, icon: 'studio', name: 'Мастерская' },
+]
+
+/** hidden: человек за столом, меню уехало за край. */
+export function Menu({ hidden }: { hidden: boolean }) {
+  const { t } = useI18n()
+  const screen = usePlace((place) => place.route.screen)
+  const isHere = (name: Route['screen']) => (name === screen ? 'page' : undefined)
+  return (
+    <>
+      <div className={cx(styles['veil'], hidden && styles['gone'])} />
+      <header className={cx(styles['menu'], hidden && styles['away'])} inert={hidden}>
+        <button
+          type="button"
+          className={styles['brand']}
+          aria-label={t('Тропа го')}
+          onClick={() => go({ screen: 'trail' })}
+        >
+          <Logo />
+          <b>{t('Тропа го')}</b>
+        </button>
+        <nav className={styles['tabs']} aria-label={t('Разделы')}>
+          {TABS.map(({ route, icon, name }) => (
+            <button
+              key={icon}
+              type="button"
+              className={cx(route.screen === 'studio' && styles['wide'])}
+              aria-current={isHere(route.screen)}
+              onClick={() => go(route)}
+            >
+              <Icon name={icon} />
+              <span>{t(name)}</span>
+            </button>
+          ))}
+        </nav>
+        <AccountPlate current={isHere('account')} />
+      </header>
+    </>
+  )
+}
+
+function AccountPlate({ current }: { current: 'page' | undefined }) {
+  const { t } = useI18n()
+  const hero = useSaved((state) => state.hero)
+  const kyu = useSaved(kyuOf)
+  return (
+    <button
+      type="button"
+      className={styles['plate']}
+      aria-label={t('Аккаунт')}
+      aria-current={current}
+      onClick={() => go({ screen: 'account' })}
+    >
+      <Portrait {...faceOf(hero.face)} />
+      <span>
+        {t(hero.name)}
+        <small>{t('около {k} кю', { k: kyu })}</small>
+      </span>
+    </button>
+  )
+}

@@ -1,12 +1,12 @@
 // Прогресс игрока в формате tropa.v1. Имена полей короткие, потому что так он уже лежит у людей
 // в браузерах и на сервере. Менять их нельзя.
-import type { ExerciseRef, SkipLevel } from '@tropa/content'
+import type { ExerciseRef, HeroId, SkipLevel } from '@tropa/content'
 import type { Color, Point } from '@tropa/go'
 import type { GameRecord, HistoryKind, Words } from '@tropa/protocol'
 
 export interface Hero {
   name: string
-  face: string
+  face: HeroId
 }
 /** Счёт с соперником на одном шаге тропы. */
 export interface DuelRecord {

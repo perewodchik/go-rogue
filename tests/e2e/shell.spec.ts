@@ -67,3 +67,13 @@ test('С-4 сцену можно пропустить, шаг засчитан',
   await page.getByRole('button', { name: 'Пропустить' }).click()
   await expect(page.getByRole('button', { name: /Доска, ходы и дыхания\. Следующий шаг/ })).toBeVisible()
 })
+
+test('О-7 рамка фокуса видна при движении клавишами и не видна при щелчке', async ({ open }) => {
+  const page = await open({ state, hash: 'drills' })
+  const outline = () => page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)
+  await page.keyboard.press('Tab')
+  expect(await outline()).toBe('solid')
+  await page.getByRole('navigation').getByRole('button', { name: 'Задачи' }).click()
+  await page.keyboard.up('Shift')
+  expect(await outline()).toBe('none')
+})
