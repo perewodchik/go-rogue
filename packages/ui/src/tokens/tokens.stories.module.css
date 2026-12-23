@@ -1,0 +1,40 @@
+.colors {
+  border-spacing: 4px;
+  font-size: var(--t-caption);
+}
+
+.colors td {
+  width: 56px;
+  height: 44px;
+  border-radius: var(--r-6);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-16);
+}
+
+.chip {
+  padding: var(--s-12) var(--s-20);
+  border-radius: var(--r-12);
+}
+
+.bar {
+  height: 20px;
+  background: var(--accent);
+}
+
+.corner {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 72px;
+  background: var(--paper);
+}
+
+.place {
+  color: var(--soft);
+  font-size: var(--t-caption);
+}

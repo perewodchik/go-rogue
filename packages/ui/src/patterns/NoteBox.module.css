@@ -1,0 +1,33 @@
+.note {
+  padding: var(--s-12) var(--s-16);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  font-size: var(--t-body);
+  font-weight: 700;
+}
+
+.ok {
+  background: color-mix(in srgb, var(--ok), var(--paper) 80%);
+}
+
+.bad {
+  background: color-mix(in srgb, var(--bad), var(--paper) 84%);
+}
+
+.small {
+  padding: var(--s-11) var(--s-16);
+  font-size: var(--t-ui);
+  line-height: 1.4;
+}
+
+.small.bad {
+  background: color-mix(in srgb, var(--bad), var(--paper) var(--note-pale, 86%));
+}
+
+@media (max-width: 760px), (max-height: 560px) {
+  .note:not(.small) {
+    padding: var(--s-9) var(--s-13);
+    font-size: var(--t-ui);
+    line-height: 1.35;
+  }
+}

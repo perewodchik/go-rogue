@@ -1,0 +1,81 @@
+/* Цвета района приходят из темы (themes/). Здесь только их вид, чтобы они менялись плавно. */
+@property --sky {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --ground {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --ground2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cloth {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --cloth2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --accent-2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+:root {
+  --ok: #17805a;
+  --bad: #d8344f;
+  --edge: rgb(20 16 50 / 13%);
+  --step-done: #2b3048;
+
+  /* Камни в строке текста: одинаковые во всех районах. */
+  --stone-black: radial-gradient(circle at 36% 32%, #6b7180, #1b1e28 70%);
+  --stone-white: radial-gradient(circle at 36% 32%, #fff, #e2dccf 80%);
+  --stone-pale: radial-gradient(circle at 36% 32%, #fff, #d9cbe8 80%);
+  --stone-rim: #c9c0af;
+  --stone-rim-night: #8d7db4;
+
+  transition:
+    --sky var(--time-theme),
+    --ground var(--time-theme),
+    --ground2 var(--time-theme),
+    --cloth var(--time-theme),
+    --cloth2 var(--time-theme),
+    --accent var(--time-theme),
+    --accent-2 var(--time-theme);
+}
+
+/* Акцент свой у каждого района, поэтому считаем его там, где стоит тема. */
+[data-tone] {
+  --stone-accent: radial-gradient(
+    circle at 36% 32%,
+    color-mix(in srgb, var(--accent), white 40%),
+    var(--accent) 70%
+  );
+}
+
+[data-tone='dark'] {
+  --ok: #5ed3a2;
+  --bad: #ff9aa8;
+  --edge: #241845;
+  --step-done: var(--cloth);
+}

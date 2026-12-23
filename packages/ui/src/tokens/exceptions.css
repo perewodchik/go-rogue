@@ -1,0 +1,80 @@
+/*
+ * Всё, что в прототипе не легло на шкалу. В пометке названы его стили, где величина встречается.
+ * Дописывать сюда нельзя, только убирать: см. находки 22–26 в docs/architecture/FINDINGS.md.
+ */
+:root {
+  /* Размеры текста */
+  --t-12: 12px; /* base, play */
+  --t-13: 13px; /* trail */
+  --t-18: 18px; /* base, book, feedback, friend, me, play, table, trail */
+  --t-20: 20px; /* book, drills, friend, play, table */
+  --t-21: 21px; /* base, me, table */
+  --t-23: 23px; /* drills */
+  --t-24: 24px; /* book, drills, play, trail */
+  --t-25: 25px; /* base, me, skills, table */
+  --t-27: 27px; /* book, friend, me, play, skills, trail */
+  --t-28: 28px; /* drills, friend, me, play */
+  --t-30: 30px; /* book */
+  --t-31: 31px; /* drills, me */
+  --t-34: 34px; /* book, table, trail */
+  --t-36: 36px; /* drills, me */
+  --t-40: 40px; /* play */
+  --t-60: 60px; /* trail */
+
+  /* Отступы */
+  --s-1: 1px; /* base, book, friend, skills, table, trail */
+  --s-2: 2px; /* base, book, drills, feedback, me, play, studio, table, trail */
+  --s-3: 3px; /* base, book, drills, feedback, friend, me, play, skills, table, trail */
+  --s-5: 5px; /* base, book, feedback, friend, me, play, table, trail */
+  --s-7: 7px; /* base, book, drills, friend, me, play, skills, table, trail */
+  --s-9: 9px; /* drills, friend, play, table */
+  --s-11: 11px; /* base, book, feedback, friend, me, play, table */
+  --s-13: 13px; /* base, book, feedback, friend, play, table */
+  --s-18: 18px; /* base, book, drills, feedback, friend, me, pages, play, skills, studio, table, trail */
+  --s-21: 21px; /* feedback */
+  --s-22: 22px; /* book, drills, feedback, friend, me, play, skills, table, trail */
+  --s-26: 26px; /* base, book, drills, feedback, friend, me, play, skills, studio, trail */
+  --s-30: 30px; /* book, drills, friend, me, play, skills, table, trail */
+  --s-34: 34px; /* book, drills, friend, me, play, studio */
+  --s-36: 36px; /* book, friend, me, play, skills */
+  --s-38: 38px; /* friend, me */
+  --s-40: 40px; /* book, drills, me, play, trail */
+
+  /* Скругления */
+  --r-1: 1px; /* trail */
+  --r-2: 2px; /* play, skills */
+  --r-4: 4px; /* book, feedback, friend, table, trail */
+  --r-5: 5px; /* trail */
+  --r-7: 7px; /* base */
+  --r-8: 8px; /* feedback, trail */
+  --r-9: 9px; /* trail */
+  --r-10: 10px; /* base, book, table, trail */
+  --r-14: 14px; /* book, friend, me, trail */
+  --r-26: 26px; /* book, trail */
+  --r-34: 34px; /* base */
+
+  /* Толщина */
+  --lift-1: 1px; /* base, feedback */
+  --lift-6: 6px; /* book, trail */
+  --lift-8: 8px; /* trail */
+
+  /* Длительности */
+  --time-35: 35ms; /* trail */
+  --time-100: 100ms; /* book */
+  --time-120: 120ms; /* book, table, trail */
+  --time-160: 160ms; /* base */
+  --time-180: 180ms; /* feedback */
+  --time-200: 200ms; /* book, table, trail */
+  --time-240: 240ms; /* base */
+  --time-250: 250ms; /* base, book */
+  --time-300: 300ms; /* table, trail */
+  --time-350: 350ms; /* skills */
+  --time-420: 420ms; /* trail */
+  --time-450: 450ms; /* skills */
+  --time-500: 500ms; /* table */
+  --time-800: 800ms; /* friend */
+  --time-1200: 1200ms; /* trail */
+  --time-1600: 1600ms; /* friend */
+  --time-2400: 2400ms; /* trail */
+  --time-11000: 11000ms; /* table */
+}

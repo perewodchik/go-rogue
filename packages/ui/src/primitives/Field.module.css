@@ -1,0 +1,70 @@
+/* Можно подстроить: --input-height, --input-font, --input-paper. */
+.input {
+  width: 100%;
+  min-height: var(--input-height, 48px);
+  padding: var(--s-8) var(--s-16);
+  border: 3px solid var(--line);
+  border-radius: var(--r-16);
+  background: var(--input-paper, none);
+  color: inherit;
+  font: 700 var(--input-font, var(--t-body)) / 1.2 var(--font-text);
+}
+
+.input:focus {
+  border-color: var(--accent);
+  outline: 0;
+}
+
+.input::placeholder {
+  color: var(--soft);
+  font-weight: 600;
+  opacity: 1;
+}
+
+.field {
+  --input-height: 50px;
+  --input-font: var(--t-18);
+
+  display: grid;
+  gap: var(--s-6);
+}
+
+.field label {
+  font-weight: 800;
+}
+
+.field p {
+  color: var(--soft);
+}
+
+.bad .input {
+  border-color: var(--bad);
+}
+
+.bad p {
+  color: var(--bad);
+  font-weight: 800;
+}
+
+.password {
+  position: relative;
+}
+
+.password .input {
+  padding-right: 116px;
+}
+
+.password button {
+  position: absolute;
+  inset: 6px 6px 6px auto;
+  padding: 0 var(--s-12);
+  border-radius: var(--r-12);
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+
+.password button:hover {
+  background: var(--paper2);
+  color: var(--ink);
+}

@@ -1,0 +1,31 @@
+.stepper {
+  display: grid;
+  grid-template-columns: 52px 1fr 52px;
+  align-items: center;
+  padding: var(--s-4);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  font-weight: 800;
+  text-align: center;
+}
+
+.stepper button {
+  min-height: 40px;
+  border-radius: var(--r-12);
+  background: var(--paper);
+  font: 800 var(--t-title-s) / 1 var(--font-text);
+}
+
+.stepper button:hover {
+  background: var(--line);
+}
+
+.stepper button:disabled {
+  background: none;
+  color: var(--soft);
+  opacity: 0.55;
+}
+
+.stepper output {
+  font-variant-numeric: tabular-nums;
+}

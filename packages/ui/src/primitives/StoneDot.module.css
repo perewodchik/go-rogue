@@ -1,0 +1,25 @@
+/* Камень в строке: чей цвет, чей ход. Размер можно задать с места: --stone. */
+.stone {
+  display: block;
+  flex: none;
+  width: var(--stone, 28px);
+  height: var(--stone, 28px);
+  border-radius: var(--r-round);
+}
+
+.black {
+  background: var(--stone-black);
+}
+
+[data-tone='dark'] .black {
+  box-shadow: 0 0 0 1.5px var(--stone-rim-night);
+}
+
+.white {
+  background: var(--stone-white);
+  box-shadow: 0 0 0 1.5px var(--stone-rim);
+}
+
+.accent {
+  background: var(--stone-accent);
+}

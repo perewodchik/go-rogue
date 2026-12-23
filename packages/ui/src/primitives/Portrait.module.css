@@ -1,0 +1,9 @@
+/* Размер можно задать с места: --portrait. */
+.portrait {
+  display: block;
+  flex: none;
+  width: var(--portrait, 52px);
+  height: var(--portrait, 52px);
+  border-radius: var(--r-round);
+  background: var(--face-color, var(--ground2)) var(--face) 50% 100% / 108% no-repeat;
+}

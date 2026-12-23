@@ -1,0 +1,76 @@
+/* Ровные ступени: текст, отступы, скругления, толщина, движение, слои. */
+:root {
+  --font-display: 'Rubik', 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --font-text: 'Nunito', 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+
+  /* Размеры текста */
+  --t-caption: 14px;
+  --t-small: 15px;
+  --t-ui: 16px;
+  --t-body: 17px;
+  --t-lead: 19px;
+  --t-title-s: 22px;
+  --t-title-m: 26px;
+  --t-title-l: 32px;
+  --t-title-xl: 38px;
+  --t-hero: 42px;
+
+  /* Отступы */
+  --s-4: 4px;
+  --s-6: 6px;
+  --s-8: 8px;
+  --s-10: 10px;
+  --s-12: 12px;
+  --s-14: 14px;
+  --s-16: 16px;
+  --s-20: 20px;
+  --s-24: 24px;
+  --s-28: 28px;
+  --s-32: 32px;
+
+  /* Скругления: ткань, кнопка внутри, кнопка, вложенная карточка, карточка на телефоне, карточка */
+  --r-6: 6px;
+  --r-12: 12px;
+  --r-16: 16px;
+  --r-20: 20px;
+  --r-24: 24px;
+  --r-28: 28px;
+  --r-round: 50%;
+
+  /* Толщина: ровная полоска снизу, как у камня на доске. Размытых теней нет. */
+  --lift-3: 3px;
+  --lift-4: 4px;
+  --lift-5: 5px;
+  --lift-7: 7px;
+
+  /* Обводка внутрь */
+  --ring-2: 2px;
+  --ring-3: 3px;
+  --ring-4: 4px;
+
+  /* Движение */
+  --time-press: 80ms;
+  --time-hover: 150ms;
+  --time-move: 220ms;
+  --time-slide: 400ms;
+  --time-theme: 700ms;
+
+  /* Слои внутри одной вещи */
+  --z-under: -1;
+  --z-base: 0;
+  --z-content: 1;
+  --z-raised: 2;
+  --z-sheet: 3;
+  --z-corner: 4;
+  --z-tray: 5;
+
+  /* Слои страницы */
+  --z-return: 11;
+  --z-popover: 12;
+  --z-veil: 14;
+  --z-stage: 15;
+  --z-nav: 20;
+  --z-feedback: 30;
+  --z-dialog: 40;
+  --z-over: 60;
+}

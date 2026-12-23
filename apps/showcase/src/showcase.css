@@ -1,17 +1,34 @@
+@import url('@tropa/ui/styles.css');
+
 .showcase {
   display: grid;
   grid-template-columns: 220px 1fr;
-  gap: 32px;
-  padding: 24px;
-  font-family: system-ui, sans-serif;
+  gap: var(--s-32);
+  min-height: 100%;
+  padding: var(--s-24);
 }
 
 .showcase nav {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--s-8);
 }
 
-.showcase a[aria-current] {
-  font-weight: 700;
+.showcase nav [aria-current] {
+  color: var(--accent);
+}
+
+.showcase header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-12);
+  margin-bottom: var(--s-24);
+}
+
+.showcase section {
+  margin-top: var(--s-24);
+}
+
+.showcase section > h2 {
+  margin-bottom: var(--s-12);
 }

@@ -1,0 +1,43 @@
+/* Можно подстроить: --segment-pad, --segment-pad-y, --segment-min. */
+.segmented {
+  display: inline-flex;
+  padding: var(--s-4);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+}
+
+.segmented button {
+  min-width: var(--segment-min, 44px);
+  min-height: 40px;
+  padding: var(--s-6) var(--segment-pad, var(--s-14));
+  border-radius: var(--r-12);
+  font-weight: 800;
+}
+
+.segmented button[aria-checked='true'],
+.segmented button[aria-selected='true'] {
+  background: var(--cloth);
+  color: var(--cloth-ink);
+}
+
+.segmented button:disabled {
+  color: var(--soft);
+  font-weight: 500;
+}
+
+.fill {
+  display: flex;
+}
+
+.fill button {
+  flex: 1 1 auto;
+}
+
+.fill button:not([aria-checked='true'], :disabled):hover {
+  background: var(--line);
+}
+
+.equal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}

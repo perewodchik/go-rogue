@@ -1,0 +1,25 @@
+.confirm {
+  --secondary-paper: var(--paper);
+  --input-paper: var(--paper);
+  --note-pale: 80%;
+
+  display: grid;
+  gap: var(--s-12);
+  padding: var(--s-18) var(--s-20) var(--s-20);
+  border-radius: var(--r-20);
+  background: var(--paper2);
+}
+
+.confirm > p {
+  line-height: 1.4;
+}
+
+.actions {
+  --primary-height: 48px;
+  --secondary-height: 48px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-12);
+}

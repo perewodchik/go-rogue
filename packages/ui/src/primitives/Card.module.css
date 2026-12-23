@@ -1,0 +1,29 @@
+/* Можно подстроить: --card-pad, --card-radius. */
+.card {
+  --card-pad-auto: var(--s-28) var(--s-32) var(--s-32);
+
+  padding: var(--card-pad, var(--card-pad-auto));
+  border-radius: var(--card-radius, var(--r-28));
+  background: var(--paper);
+  box-shadow: 0 var(--lift-7) 0 var(--edge);
+}
+
+@media (min-width: 1600px) and (min-height: 900px) {
+  .card {
+    --card-pad-auto: var(--s-34) var(--s-40) var(--s-38);
+  }
+}
+
+@media (max-width: 1239px) {
+  .card {
+    --card-pad-auto: var(--s-24) var(--s-24) var(--s-28);
+  }
+}
+
+@media (max-width: 760px) {
+  .card {
+    --card-pad-auto: var(--s-20) var(--s-18) var(--s-24);
+
+    border-radius: var(--card-radius, var(--r-24));
+  }
+}

@@ -15,6 +15,6 @@ export const pages: Page[] = Object.values(files)
   .map(({ default: about, ...views }) => ({
     id: about.title,
     title: about.title,
-    views: Object.entries(views).map(([name, View]) => ({ name, View })),
+    views: Object.entries(views).map(([name, View]) => ({ name: name.replaceAll('_', ' '), View })),
   }))
   .sort((a, b) => a.title.localeCompare(b.title, 'ru'))

@@ -1,0 +1,5 @@
+/* Общие стили: подключаются один раз, в самом начале приложения и витрины. */
+@import url('./tokens/scale.css');
+@import url('./tokens/exceptions.css');
+@import url('./tokens/colors.css');
+@import url('./tokens/reset.css');

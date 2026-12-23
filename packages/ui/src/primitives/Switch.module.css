@@ -1,0 +1,50 @@
+.switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-14);
+  min-height: 44px;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+}
+
+.track {
+  position: relative;
+  flex: none;
+  width: 56px;
+  height: 32px;
+  border-radius: var(--r-24);
+  background: var(--soft);
+  transition: background var(--time-hover);
+}
+
+.track::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-round);
+  background: white;
+  transition: transform var(--time-hover);
+}
+
+.switch :checked + .track {
+  background: var(--accent);
+}
+
+.switch :checked + .track::after {
+  transform: translateX(24px);
+}
+
+.switch :focus-visible + .track {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}

@@ -112,17 +112,16 @@ defineTheme({ id: 'tea', name: 'Чайная', when: 'Утро', dark: false, co
 
 | Компонент | Варианты и состояния | В прототипе |
 |---|---|---|
-| `Button` | `primary` одна на экран, `secondary`, `quiet`, `danger`; `size`, `wide`, `busy`, `disabled`, `icon`; умеет быть ссылкой | `.go`, `.alt`: 86 мест |
+| `Button` | `primary` одна на экран, `secondary`, `danger`; `wide`, `disabled`, `icon`; `ButtonLink` для ссылок | `.go`, `.alt`: 86 мест |
 | `Segmented` | Выбор одного из нескольких, стрелки на клавиатуре | `.seg`, `.langs`: написан четырежды |
 | `Tabs` | Разделы внутри страницы | `.modes`, `.bk-tabs` |
 | `Switch` | Включить и выключить | `.switches` |
 | `Stepper` | Меньше, больше | `.fr-step` |
 | `Field` | Подпись, поле, подсказка, ошибка; `PasswordField` с «Показать» | `.me-field`, `.fr-field` |
-| `Card` | `plain`, `raised`, `inset` | `.slab`, `.me-card`, `.fr-card`… |
-| `Portrait` | Лицо в круге с цветом персонажа, силуэт, размер | `.face`, `.mug` |
-| `Badge`, `Dot`, `Progress` | Метка, цвет камня, k из n | `.tag`, `.dotst`, `.rank` |
+| `Card` | Лист бумаги с толщиной снизу | `.slab`, `.me-card`, `.fr-card`… |
+| `Portrait` | Лицо в круге с цветом персонажа, размер задаёт место | `.face`, `.mug` |
+| `StoneDot`, `Rank` | Цвет камня в строке, ступень навыка | `.tag`, `.dotst`, `.rank` |
 | `Icon` | Все значки по имени, толщина линии 2,6–3 | Пять отдельных наборов |
-| `Kbd`, `Link`, `Stack`, `Row` | Клавиша, ссылка, раскладка без своих отступов в каждом файле | разное |
 
 ### Составные
 
@@ -141,6 +140,8 @@ defineTheme({ id: 'tea', name: 'Чайная', when: 'Утро', dark: false, co
 | `CopyLink` | Ссылка, «Скопировать», «Отправить», «Скопировано» | `ui/friend.js` |
 | `Toast` | Короткое сообщение | замечания, стол |
 
+`Popover`, `Dialog`, `ListRow`, `ChoiceGrid`, `EmptyState`, `CopyLink` и `Toast` появляются вместе с первым экраном, которому нужны: в прототипе они завязаны на свой экран, заранее их вид не угадать.
+
 ### Для го, в модуле `table`
 
 `BoardStage`, `MiniBoard`, `ReplayBar`, `PlayerCard`, `ClockView`, `CapturedStones`, `Tally`, `Sheet`, `LookTray`. Их описание в [01-modules.md](01-modules.md#table).
@@ -151,31 +152,21 @@ defineTheme({ id: 'tea', name: 'Чайная', when: 'Утро', dark: false, co
 
 ## Как выглядит компонент внутри
 
-```tsx
-// primitives/Button/Button.tsx
-export interface ButtonProps {
-  variant?: 'primary' | 'secondary' | 'quiet' | 'danger'
-  size?: 'm' | 's'
-  wide?: boolean
-  busy?: boolean
-  icon?: IconName
-  href?: string
-  onPress?: () => void
-  children: ReactNode
-}
-```
+Рядом лежат три файла: `Button.tsx`, `Button.module.css` и вид в витрине `*.stories.tsx`.
 
 ```css
-/* primitives/Button/Button.module.css */
+/* primitives/Button.module.css */
 .primary {
-  min-height: var(--control-l);
-  padding: var(--s-10) var(--s-26) var(--s-11);
+  min-height: var(--primary-height, 52px);
+  padding: var(--s-10) var(--primary-pad, var(--s-26)) var(--s-11);
   border-radius: var(--r-16);
   background: var(--accent);
   color: var(--accent-ink);
   box-shadow: 0 var(--lift-5) 0 var(--accent-2);
 }
 ```
+
+Прототип подгоняет кнопки под место: где-то ниже, где-то плотнее. Для этого у компонента есть ручки, переменные вида `--primary-height`. Они перечислены в начале его файла стилей. Экран ставит ручку на своём блоке и не пишет правил для чужих классов.
 
 `--s-26` и `--s-11` здесь исключения: они останутся, пока вы не разрешите выравнивание.
 
@@ -184,8 +175,8 @@ export interface ButtonProps {
 1. **Одна главная кнопка на экран.** Две `primary` рядом проверка сценариев считает ошибкой.
 2. **Компонент не задаёт себе внешних отступов.** Расстояния между вещами задаёт тот, кто их расставляет.
 3. **Компонент не знает про языки.** Текст приходит готовым. Надпись может быть вдвое длиннее русской и не ломает кнопку.
-4. **Цвет только из темы.** Число `#…` вне `themes/` и рисунков запрещено.
-5. **Экран не меняет чужой компонент снаружи.** Нужен другой вид, добавляем вариант. Сейчас экраны правят `.go` и `.alt` под себя в 59 местах.
+4. **Цвет только из темы.** Число `#…` вне `themes/`, `tokens/` и рисунков запрещено.
+5. **Экран не меняет чужой компонент снаружи.** Нужен другой вид, добавляем вариант или ручку. Сейчас экраны правят `.go` и `.alt` под себя в 59 местах.
 6. **Всё доступно с клавиатуры.** Рамка фокуса видна, у значков есть подпись, об изменениях за столом сообщается диктору.
 7. **Нажимаемое не меньше 44 px.** Где в прототипе меньше, это запись в исключениях.
 

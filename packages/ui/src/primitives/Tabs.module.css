@@ -1,0 +1,42 @@
+.tabs {
+  display: inline-flex;
+  gap: var(--s-4);
+  max-width: 100%;
+  padding: var(--s-5);
+  border-radius: var(--r-20);
+  background: var(--ground2);
+}
+
+.tabs button {
+  min-height: 44px;
+  padding: var(--s-8) var(--s-22);
+  border-radius: var(--r-16);
+  font: 800 var(--t-body) / 1.15 var(--font-text);
+}
+
+.tabs button[aria-selected='true'] {
+  background: var(--paper);
+  box-shadow: 0 var(--lift-3) 0 var(--edge);
+}
+
+.tabs button:not([aria-selected='true']):hover {
+  background: color-mix(in srgb, var(--paper), transparent 60%);
+}
+
+@media (max-width: 760px) {
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+  }
+
+  .tabs button {
+    padding: var(--s-6) var(--s-8);
+    font-size: var(--t-ui);
+  }
+}
+
+@media (max-width: 380px) {
+  .tabs button {
+    font-size: var(--t-small);
+  }
+}
