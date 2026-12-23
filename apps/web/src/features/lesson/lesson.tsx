@@ -16,6 +16,7 @@ import {
   getSaved,
   isDone,
   isSolved,
+  lessonNumber,
   record,
   type RouteStep,
   skillOf,
@@ -50,7 +51,7 @@ export async function teachLesson(desk: Desk, stop: RouteStep): Promise<void> {
   const { t } = i18n.now
   const more = topic && secondWay(topic)
   const answer = await desk.ask({
-    top: <LaidStone number={numberOf(stop)} />,
+    top: <LaidStone number={lessonNumber(stop)} />,
     mentor: { who: teacher },
     title: fresh ? t('Урок пройден') : t('Урок повторён'),
     body: withDot(t(lesson.skill)),
@@ -84,10 +85,6 @@ function outcomeText({ asked, clean }: Outcome): string {
   if (!asked) return ''
   return clean === asked ? i18n.now.t('Всё с первого раза.') : i18n.now.t('Ошибки ждут на вкладке «Задачи».')
 }
-/** Какой это урок в своём районе, считая с единицы. */
-const numberOf = ({ id, district }: RouteStep): number =>
-  district.steps.filter((step) => step.kind === 'lesson').findIndex((step) => step.id === id) + 1
-
 /** Камень с номером урока ложится рядом с учителем. */
 const LaidStone = ({ number }: { number: number }) => (
   <div className={styles['laid']}>

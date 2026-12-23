@@ -6,11 +6,11 @@ import { currentStep, stepTitle, useSaved } from '../model/index.ts'
 import { open } from '../nav/index.ts'
 
 export function FirstPage() {
-  const { t, lang } = useI18n()
+  const { t } = useI18n()
   const step = useSaved(currentStep)
   const [asking, setAsking] = useState(false)
   return (
-    <main lang={lang}>
+    <>
       <h1>{t('Тропа го')}</h1>
       {step && (
         <Button variant="primary" onClick={() => setAsking(true)}>
@@ -30,6 +30,6 @@ export function FirstPage() {
           </Button>
         </Card>
       )}
-    </main>
+    </>
   )
 }

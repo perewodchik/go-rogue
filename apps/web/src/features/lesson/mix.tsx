@@ -1,11 +1,11 @@
 // Смесь: темы вперемешку и без названий. Уйти можно в любой момент, остаток дождётся.
 import { type District, findTopic, topicOfLesson, topics } from '@tropa/content'
 import { i18n } from '@tropa/i18n'
-import { chooseMix, getSaved, type OpenMix, openMix, saveMix } from '../../model/index.ts'
+import { chooseMix, exerciseOf, getSaved, type OpenMix, openMix, saveMix } from '../../model/index.ts'
 import type { ExerciseRef } from '@tropa/content'
 import { close, open } from '../../nav/index.ts'
 import type { Desk } from '../../table/index.ts'
-import { disguise, markSolved, stepOf } from './exercises.ts'
+import { disguise, markSolved } from './exercises.ts'
 import { levelOf } from './lesson.tsx'
 import { type MixRow, MixSummary } from './MixSummary.tsx'
 import { endingOf } from './problems.tsx'
@@ -17,7 +17,7 @@ export function prepareMix(items?: ExerciseRef[]): OpenMix {
   const old = items ? null : openMix()
   const refs = old?.items ?? (items?.length ? items : chooseMix(getSaved(), Date.now()))
   return {
-    items: refs.filter((ref) => stepOf(ref)),
+    items: refs.filter((ref) => exerciseOf(ref)),
     res: old?.res ?? [],
     was: old?.was ?? Object.fromEntries(topics.map((topic) => [topic.id, levelOf(topic)])),
   }
@@ -32,7 +32,7 @@ export async function solveMix(desk: Desk, { teacher }: District, mix: OpenMix):
   let at = 0
   keep(0)
   await runSteps(
-    items.map((ref, k) => disguise(stepOf(ref)!, seed + k * 5)),
+    items.map((ref, k) => disguise(exerciseOf(ref)!, seed + k * 5)),
     {
       desk,
       mentor: teacher,

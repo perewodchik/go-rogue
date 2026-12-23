@@ -32,6 +32,10 @@ export function stepStatus(state: Saved, id: string): StepStatus {
 export const stepTitle = (step: TrailStep): string =>
   step.kind === 'lesson' ? findLesson(step.id)!.title : step.title
 
+/** Какой это урок в своём районе, считая с единицы. */
+export const lessonNumber = ({ id, district }: RouteStep): number =>
+  district.steps.filter((step) => step.kind === 'lesson').findIndex((step) => step.id === id) + 1
+
 /** Район, где человек сейчас. */
 export const currentDistrict = (state: Saved): District => (currentStep(state) ?? route.at(-1)!).district
 

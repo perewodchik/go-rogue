@@ -290,7 +290,7 @@ stateDiagram-v2
 | `trail` | Тропа | `layout/` раскладка дороги, чистые функции от шагов и ширины; `landscape/` холмы, река, сценки; `gates/` ворота и полёт; `StepCard`, `NextStep`, `Journey` | `ui/trail.js`, `ui/land.js`, `ui/gate.js`, `data/scenery.js`, `ui/story.js` частично |
 | `story` | Сюжет | `story` порядок реплик и ответы, `StoryScreen` | `ui/story.js` |
 | `lesson` | Урок и задачи за столом | `show`, `solve`, `questions` виды шагов, `refute` ответ на неверный ход, `lesson`, `problems`, `mix` занятия целиком | `ui/lesson.js` |
-| `drills` | Вкладка «Задачи» | `choose-main` какая карточка главная, `TopicGrid`, `Collections` | `ui/drills.js` |
+| `drills` | Вкладка «Задачи» | `choose-main` какое дело главное, `next-lesson` что добавит урок, `topic-tasks` счёт по теме, `TopicCard`, `MainBanner` | `ui/drills.js` |
 | `play` | Вкладка «Играть» | Соперники, условия, три раздела. Содержимое разделов дают `friend` и `ogs` через `app` | `ui/play.js` |
 | `match` | Партия с персонажем | `BotSession`, `help`, `lines` реплики, `handicap-rule`, `review` поиск важных ходов | `ui/match.js` |
 | `friend` | Партия по ссылке | `FriendSession`, `InviteForm`, `MyGames`, `Chat`, `GuestCard` | `ui/friend.js` |

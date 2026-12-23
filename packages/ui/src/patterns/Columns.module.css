@@ -1,0 +1,19 @@
+.columns {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  align-items: start;
+  gap: var(--s-24);
+}
+
+.columns > div {
+  display: grid;
+  gap: var(--s-24);
+}
+
+@media (max-width: 760px) {
+  .columns,
+  .columns > div {
+    gap: var(--s-16);
+  }
+}

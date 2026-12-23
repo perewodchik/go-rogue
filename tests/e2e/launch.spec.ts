@@ -29,7 +29,7 @@ test('готовая сборка со своим сервером, движок
     await expect(page.locator('meta[name=tropa-server]')).toHaveCount(1)
     await expect(page.locator('#root')).toHaveAttribute('data-engine', 'worker 2')
     await page.goto('http://localhost:8151/?lang=zh')
-    await expect(page.locator('main[lang=zh]')).toBeVisible()
+    await expect(page.locator('html[lang=zh-CN]')).toBeVisible()
     expect(errors).toEqual([])
   } finally {
     server.kill()

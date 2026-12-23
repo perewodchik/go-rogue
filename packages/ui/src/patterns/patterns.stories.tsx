@@ -1,4 +1,8 @@
+import { Button } from '../primitives/Button.tsx'
+import { Card } from '../primitives/Card.tsx'
+import { Banner } from './Banner.tsx'
 import { Bubble } from './Bubble.tsx'
+import { Columns } from './Columns.tsx'
 import { Confirm } from './Confirm.tsx'
 import { Mentor } from './Mentor.tsx'
 import { NoteBox } from './NoteBox.tsx'
@@ -34,5 +38,23 @@ export const Точно = () => (
     no="Отмена"
     onYes={stay}
     onNo={stay}
+  />
+)
+
+export const Полоса = () => (
+  <Banner>
+    <div>
+      <h2>Лестница</h2>
+      <p>Урок пройден, задач ещё не решали.</p>
+    </div>
+    <Button variant="primary">Решать задачи</Button>
+  </Banner>
+)
+export const Столбцы = () => (
+  <Columns
+    widths={[[680, 2]]}
+    items={['Первая', 'Вторая', 'Третья', 'Четвёртая'].map((name) => (
+      <Card key={name}>{name}</Card>
+    ))}
   />
 )

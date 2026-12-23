@@ -4,3 +4,16 @@
 body {
   overflow: hidden;
 }
+
+/* Место под меню сверху, на телефоне под полосу снизу. */
+:root {
+  --top: 112px;
+  --foot: 0px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --top: 0px;
+    --foot: 70px;
+  }
+}

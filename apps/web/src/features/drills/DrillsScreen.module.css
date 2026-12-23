@@ -1,0 +1,373 @@
+.drills {
+  --page: 1560px;
+}
+
+.drills ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drills > h2 {
+  margin: var(--s-40) 0 var(--s-16);
+}
+
+/* Главное сейчас и следующий урок. */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  gap: var(--s-24);
+}
+
+.top > .main {
+  padding: var(--s-34) var(--s-40) var(--s-40);
+}
+
+.main h1 {
+  font-size: var(--t-36);
+}
+
+.main h1 + p {
+  max-width: 46ch;
+  margin: var(--s-12) 0 0;
+}
+
+.buttons {
+  --secondary-paper: var(--cloth2);
+  --secondary-height: 52px;
+  --secondary-hover: color-mix(in srgb, var(--cloth2), black 14%);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-12);
+  margin-top: var(--s-24);
+}
+
+.pile {
+  display: flex;
+  flex: none;
+}
+
+.pile svg {
+  padding: var(--s-9);
+  border-radius: var(--r-16);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 var(--lift-5) 0 var(--cloth2);
+}
+
+.pile svg + svg {
+  margin-left: calc(-1 * var(--s-34));
+}
+
+.pile svg:nth-child(1) {
+  transform: rotate(-5deg);
+}
+
+.pile svg:nth-child(2) {
+  transform: rotate(3deg) translateY(-6px);
+}
+
+.pile svg:nth-child(3) {
+  transform: rotate(-2deg) translateY(6px);
+}
+
+.soon {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-12);
+  padding: var(--s-26) var(--s-28) var(--s-28);
+  border-radius: var(--r-28);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-7) 0 var(--edge);
+}
+
+.soon > .when {
+  color: var(--soft);
+  font-weight: 700;
+}
+
+.soon > div {
+  display: flex;
+  align-items: center;
+  gap: var(--s-14);
+}
+
+.soon h2 {
+  font-size: var(--t-23);
+}
+
+.soon button {
+  margin-top: auto;
+}
+
+.soon i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-round);
+  background: var(--stone-laid);
+  color: white;
+  font: 800 var(--t-20) / 1 var(--font-display);
+}
+
+/* Темы. */
+.group {
+  padding: var(--s-20) var(--s-12) var(--s-12);
+  border-radius: var(--r-24);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+}
+
+.group h3 {
+  padding: 0 var(--s-12) var(--s-8);
+  font: 800 var(--t-title-s) / 1.2 var(--font-display);
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--s-14);
+  width: 100%;
+  padding: var(--s-8) var(--s-12);
+  border-radius: var(--r-16);
+  line-height: 1.25;
+  text-align: left;
+}
+
+button.card:not(:disabled):hover {
+  background: var(--paper2);
+}
+
+.card svg {
+  flex: none;
+}
+
+.card span {
+  flex: 1;
+}
+
+.card b {
+  font-weight: 800;
+}
+
+.card small {
+  display: block;
+  margin-top: var(--s-2);
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.card .due {
+  font-weight: 700;
+}
+
+.closed {
+  justify-content: space-between;
+  padding: var(--s-9) var(--s-12);
+  color: var(--soft);
+}
+
+.closed b {
+  font-weight: 700;
+}
+
+.closed small {
+  flex: none;
+  margin: 0;
+}
+
+/* Позиции. */
+.positions {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--s-16);
+}
+
+.position {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-10);
+  height: 100%;
+  padding: var(--s-16) var(--s-18) var(--s-18);
+  border-radius: var(--r-24);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+}
+
+.position span {
+  flex: none;
+}
+
+.locked {
+  background: color-mix(in srgb, var(--paper), var(--ground) 62%);
+  box-shadow: none;
+}
+
+.locked svg {
+  opacity: 0.5;
+}
+
+.locked b {
+  font-weight: 700;
+}
+
+.later {
+  margin: var(--s-14) var(--s-4) 0;
+}
+
+/* Старые сборники. */
+.books {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-20) 48px;
+  padding: var(--s-22) var(--s-28) var(--s-24);
+  border-radius: var(--r-24);
+  background: color-mix(in srgb, var(--paper), var(--ground) 62%);
+}
+
+.books ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-14) 48px;
+}
+
+.books b {
+  display: block;
+  font: 800 var(--t-20) / 1.25 var(--font-display);
+}
+
+.books p {
+  flex: 1 1 280px;
+  color: var(--soft);
+}
+
+@media (max-width: 1500px) {
+  .pile svg:nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 1239px) {
+  .top {
+    grid-template-columns: minmax(0, 1fr) 316px;
+  }
+
+  .top > .main {
+    gap: var(--s-20);
+    padding: var(--s-28) var(--s-30) var(--s-34);
+  }
+
+  .pile svg {
+    width: 108px;
+    height: 108px;
+  }
+
+  .main h1 {
+    font-size: var(--t-31);
+  }
+}
+
+@media (max-width: 960px) {
+  .top {
+    grid-template-columns: 1fr;
+    gap: var(--s-20);
+  }
+
+  .soon {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--s-8) var(--s-20);
+  }
+
+  .soon p {
+    grid-column: 1;
+  }
+
+  .soon button {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+    margin: 0;
+  }
+
+  .positions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .position {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .position span {
+    flex: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .drills > h2 {
+    margin: var(--s-30) 0 var(--s-14);
+  }
+
+  .main h1 {
+    font-size: var(--t-28);
+  }
+
+  .top > .main {
+    padding: var(--s-24) var(--s-22) var(--s-28);
+  }
+
+  .pile {
+    order: -1;
+    align-self: center;
+  }
+
+  .soon {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .soon button {
+    align-self: stretch;
+  }
+
+  .buttons > * {
+    flex: 1 1 100%;
+  }
+
+  .positions {
+    grid-template-columns: 1fr;
+    gap: var(--s-12);
+  }
+
+  .far {
+    display: none;
+  }
+
+  .card {
+    gap: var(--s-12);
+  }
+
+  .card:not(.closed) {
+    padding-inline: var(--s-8);
+  }
+
+  .group {
+    padding: var(--s-18) var(--s-8) var(--s-10);
+  }
+
+  .books {
+    padding: var(--s-20) var(--s-22);
+  }
+}
+
+/* Одна полоса во всю ширину. */
+.alone {
+  grid-template-columns: 1fr;
+}

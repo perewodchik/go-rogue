@@ -42,14 +42,19 @@ export interface Setup {
   state?: object | null
   lang?: string
   seed?: number
+  /** Math.random всегда отвечает этим числом: порядок не зависит от того, сколько раз его спросили. */
+  chance?: number
   /** Во сколько раз короче паузы. Порядок событий прежний, а урок проходит за секунды. */
   hurry?: number
 }
 
 /** Кладёт прогресс и язык, задаёт случайные числа. Время останавливает page.clock. */
-export async function prepare(page: Page, { state, lang, seed = 1, hurry = 1 }: Setup): Promise<void> {
+export async function prepare(
+  page: Page,
+  { state, lang, seed = 1, hurry = 1, chance }: Setup,
+): Promise<void> {
   await page.addInitScript(
-    ({ state, lang, seed, hurry }) => {
+    ({ state, lang, seed, hurry, chance }) => {
       let value = seed >>> 0
       Object.assign(window, { seedRandom: (next: number) => (value = next >>> 0) })
       Math.random = () => {
@@ -58,6 +63,7 @@ export async function prepare(page: Page, { state, lang, seed = 1, hurry = 1 }: 
         mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed
         return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296
       }
+      if (chance !== undefined) Math.random = () => chance
       const later = window.setTimeout.bind(window)
       if (hurry > 1)
         Object.assign(window, {
@@ -68,6 +74,6 @@ export async function prepare(page: Page, { state, lang, seed = 1, hurry = 1 }: 
       if (state) localStorage.setItem('tropa.v1', JSON.stringify(state))
       if (lang) localStorage.setItem('tropa.lang', lang)
     },
-    { state, lang, seed, hurry },
+    { state, lang, seed, hurry, chance },
   )
 }

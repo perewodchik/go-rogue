@@ -19,6 +19,7 @@ export {
   startOver,
 } from './progress.ts'
 export { getSaved, useSaved } from './saved/store.ts'
+export { blank } from './saved/v1.ts'
 export type {
   Bookmark,
   DuelRecord,
@@ -40,6 +41,7 @@ export {
   findStep,
   isDone,
   kyuOf,
+  lessonNumber,
   lessonOfPosition,
   nextNote,
   notesOf,

@@ -1,24 +1,7 @@
-import {
-  type District,
-  type ExerciseRef,
-  findLesson,
-  lessonSteps,
-  problems,
-  problemSteps,
-  route,
-  topicOfLesson,
-  turnStep,
-} from '@tropa/content'
+import { type District, type ExerciseRef, problems, route, topicOfLesson, turnStep } from '@tropa/content'
 import { currentDistrict, finishStep, getSaved, isDone, isSolved } from '../../model/index.ts'
 import type { Step } from './teaching.ts'
 import { aimOf } from './texts.ts'
-
-/** Вопрос по ссылке из прогресса. Урок могли переписать, тогда его больше нет. */
-export function stepOf(ref: ExerciseRef): Step | undefined {
-  if ('i' in ref) return problemSteps(ref.lesson)[ref.i]
-  const lesson = findLesson(ref.lesson)
-  return lesson && lessonSteps(lesson)[ref.step]
-}
 
 /** Задача для смеси: приём не назван, а позиция повёрнута, чтобы её не узнали. */
 export function disguise(step: Step, seed: number): Step {

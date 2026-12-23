@@ -1,11 +1,11 @@
 import type { District } from '@tropa/content'
-import { chooseTasks, currentDistrict, findStep, getSaved } from '../../model/index.ts'
+import { chooseTasks, currentDistrict, exerciseOf, findStep, getSaved } from '../../model/index.ts'
 import { type Activity, close } from '../../nav/index.ts'
 import { type Desk, DeskSheet, TableScreen, useDesk } from '../../table/index.ts'
 import { findTopic } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { useState } from 'react'
-import { homeOf, stepOf } from './exercises.ts'
+import { homeOf } from './exercises.ts'
 import { teachLesson } from './lesson.tsx'
 import { prepareMix, solveMix } from './mix.tsx'
 import { solveLessonProblems, solveMistakes, solveTopic } from './problems.tsx'
@@ -34,12 +34,12 @@ function planOf(activity: Studies): Plan | null {
       }
     case 'topic': {
       const topic = findTopic(activity.topic)
-      const refs = topic ? chooseTasks(state, topic).filter(stepOf) : []
+      const refs = topic ? chooseTasks(state, topic).filter(exerciseOf) : []
       if (!refs[0]) return null
       return { district: homeOf(refs[0].lesson), run: (desk) => solveTopic(desk, activity.topic, refs) }
     }
     case 'mistakes': {
-      const refs = state.fix.filter(stepOf)
+      const refs = state.fix.filter(exerciseOf)
       return refs.length ? { district, run: (desk) => solveMistakes(desk, district, refs) } : null
     }
     case 'mix': {

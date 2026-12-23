@@ -4,6 +4,7 @@ import { mkdirSync } from 'node:fs'
 import type { Page } from '@playwright/test'
 import { serveApp, type Target } from '../support/app.ts'
 import { closeOgs, keepFonts, NOW, openBrowser, prepare } from '../support/browser.ts'
+import { mixState, passProblem, QUESTIONS } from '../support/drills.ts'
 import { readGolden } from '../support/golden.ts'
 import { lessonOf } from '../support/lessons.ts'
 import { progressAt, ROUTE } from '../support/states.ts'
@@ -71,9 +72,52 @@ const TOURS: Record<string, (visit: Visit) => Promise<void>> = {
     await snap('story-level')
   },
 }
+/** То же со вкладки «Задачи»: какой прогресс и что нажать. */
+const DRILLS: Record<string, { state: object; go: string; tour: (visit: Visit) => Promise<void> }> = {
+  mix: {
+    state: mixState(),
+    go: 'Продолжить',
+    async tour({ table, snap }) {
+      const answer = (name: string) => table.sheet.getByRole('button', { name, exact: true }).click()
+      await snap('question')
+      await answer('Нужно ответить')
+      await snap('named')
+      await table.button('Дальше').click()
+      await answer('Да, это обычный захват')
+      await answer(QUESTIONS[1]!.right)
+      await table.button('Дальше').click()
+      await answer(QUESTIONS[2]!.right)
+      await table.button('Готово').click()
+      await snap('summary')
+    },
+  },
+  // Часы стоят, поэтому поворот позиции одинаков в обоих приложениях.
+  turned: {
+    state: progressAt(24, 7, { skill: true }),
+    go: 'Решать смесь',
+    tour: ({ snap }) => snap('problem'),
+  },
+  topic: {
+    state: progressAt(3, 1),
+    go: 'Решать задачи',
+    async tour({ table, snap }) {
+      await snap('problem')
+      await passProblem(table, '0.02', 0)
+      await passProblem(table, '0.02', 1)
+      await snap('summary')
+    },
+  },
+}
 
 async function visit(page: Page, url: string, id: string) {
   await page.clock.setFixedTime(NOW)
+  const drills = DRILLS[id]
+  if (drills) {
+    await prepare(page, { state: drills.state, lang: 'ru', hurry: 8, chance: 0.37 })
+    await page.goto(`${url}#drills`)
+    await page.getByRole('button', { name: drills.go, exact: true }).click()
+    return
+  }
   await prepare(page, { state: progressAt(ROUTE.indexOf(id), 1), lang: 'ru', hurry: 8 })
   await page.goto(url)
   await page
@@ -87,7 +131,9 @@ async function main(which: Target, filter: string) {
   const folder = `.work/shots/tables-${which}`
   mkdirSync(folder, { recursive: true })
   const [browser, site] = await Promise.all([openBrowser(), serveApp(which)])
-  const queue = SIZES.flatMap(([width, height]) => Object.keys(TOURS).map((id) => ({ width, height, id })))
+  const queue = SIZES.flatMap(([width, height]) =>
+    [...Object.keys(TOURS), ...Object.keys(DRILLS)].map((id) => ({ width, height, id })),
+  )
   const failed: string[] = []
   let count = 0
   const worker = async () => {
@@ -107,7 +153,8 @@ async function main(which: Target, filter: string) {
       }
       try {
         await visit(page, site.url, id)
-        await TOURS[id]!({ page, table: new Table(page), snap })
+        const tour = DRILLS[id]?.tour ?? TOURS[id]!
+        await tour({ page, table: new Table(page), snap })
       } catch (error) {
         failed.push(`${width}-${id}: ${(error as Error).message.split('\n').slice(0, 4).join(' ')}`)
       } finally {

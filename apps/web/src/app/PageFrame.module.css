@@ -1,0 +1,15 @@
+.frame {
+  position: fixed;
+  inset: 0 0 var(--foot);
+  padding-top: var(--top);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--cloth) transparent;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  background: var(--ground);
+}
+
+.frame:focus {
+  outline: 0;
+}

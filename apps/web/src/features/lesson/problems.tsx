@@ -1,10 +1,10 @@
 // Задачи урока, темы и повторение ошибок. От урока отличаются тем, что объяснять уже нечего.
 import { type District, type ExerciseRef, findTopic, problemSteps, topicOfLesson } from '@tropa/content'
 import { i18n } from '@tropa/i18n'
-import { finishStep } from '../../model/index.ts'
+import { exerciseOf, finishStep } from '../../model/index.ts'
 import { close } from '../../nav/index.ts'
 import type { Choice, Desk, SheetContent } from '../../table/index.ts'
-import { homeOf, markSolved, stepOf } from './exercises.ts'
+import { homeOf, markSolved } from './exercises.ts'
 import { levelOf } from './lesson.tsx'
 import { RankedTopic } from './NamedTopic.tsx'
 import { type Outcome, runSteps } from './run-steps.ts'
@@ -46,7 +46,7 @@ export async function solveTopic(desk: Desk, id: string, refs: ExerciseRef[]): P
   const topic = findTopic(id)!
   const district = homeOf(refs[0]!.lesson)
   const was = levelOf(topic)
-  const steps = refs.map(stepOf).filter((step) => !!step)
+  const steps = refs.map(exerciseOf).filter((step) => !!step)
   const outcome = await runSteps(steps, { desk, mentor: district.teacher })
   markSolved(refs)
   const answer = await finish(desk, district, outcome, {
@@ -59,7 +59,7 @@ export async function solveTopic(desk: Desk, id: string, refs: ExerciseRef[]): P
 /** Всё, где ошибались и ещё не решили с первого раза. */
 export async function solveMistakes(desk: Desk, district: District, refs: ExerciseRef[]): Promise<void> {
   const steps = refs.flatMap((ref): Step[] => {
-    const step = stepOf(ref)
+    const step = exerciseOf(ref)
     return step ? [{ ...step, ref }] : []
   })
   await finish(desk, district, await runSteps(steps, { desk, mentor: district.teacher }))
