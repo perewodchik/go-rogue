@@ -39,6 +39,7 @@ export {
   currentStep,
   districtCount,
   findStep,
+  hasMet,
   isDone,
   kyuOf,
   lessonNumber,

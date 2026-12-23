@@ -79,3 +79,15 @@ test('З-1 З-5 З-6 «На тропу» и закрытые позиции', as
   await page.getByRole('button', { name: 'На тропу' }).first().click()
   await expect(page).toHaveURL(/#trail/)
 })
+
+test('З-5 позицию садятся доигрывать, соперник отвечает', async ({ open }) => {
+  const page = await open({ hash: 'drills', state: progressAt(30, 1), hurry })
+  await page.getByRole('button', { name: /Белый камень сбоку/ }).click()
+  const table = new Table(page)
+  await expect(table.button('Пас')).toBeEnabled({ timeout: 15_000 })
+  await table.tap('gg')
+  const moves = async () =>
+    ((await savedIn(page)) as unknown as { open: Record<string, { log: unknown[] }> }).open['pos-0']?.log
+      .length
+  await expect.poll(moves, { timeout: 15_000 }).toBeGreaterThanOrEqual(3)
+})

@@ -6,6 +6,7 @@ import type { DuelRecord } from '../../model/index.ts'
 import { explainMove } from './explain-move.ts'
 import { urgentMove } from './first-capture.ts'
 import { nextHandicap } from './handicap-rule.ts'
+import { timeToThink } from './rival-turn.ts'
 
 interface Sample {
   moves: string
@@ -74,4 +75,8 @@ describe('П-9 авто-фора', () => {
     expect(after({ h: 5, s: -2 }, false).changed).toBeNull()
     expect(after({ h: 0, s: 2 }, true)).toMatchObject({ record: { s: 3 }, changed: null })
   })
+})
+
+test('П-13 соперник думает не дольше 1,4 с, на 13×13 не дольше 2,4 с', () => {
+  expect([9, 13].map(timeToThink)).toEqual([1400, 2400])
 })

@@ -62,6 +62,15 @@ export function kyuOf(state: Saved): number {
   return Math.max(18, 30 - Math.round((done * 12) / 46))
 }
 
+/** Встретился ли соперник на тропе или за доской. */
+export const hasMet = (state: Saved, who: PersonId): boolean =>
+  route.some(
+    (step) =>
+      step.kind === 'duel' &&
+      step.rival === who &&
+      (stepStatus(state, step.id) !== 'lock' || !!state.beat[step.id]),
+  )
+
 /** Какую записку соперник отдаст следующей. */
 export function nextNote(state: Saved, who: PersonId): Note | undefined {
   const chapters = route.filter((step) => isDone(state, step.id)).map((step) => step.district.chapter)

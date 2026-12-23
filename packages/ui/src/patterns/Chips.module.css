@@ -1,0 +1,31 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-6);
+  color: var(--soft);
+  font: 700 var(--t-small) / 1.25 var(--font-text);
+}
+
+.chips > span {
+  padding: var(--s-4) var(--s-11) var(--s-5);
+  border-radius: var(--r-12);
+  background: var(--paper2);
+}
+
+@media (min-width: 1600px) and (min-height: 900px) {
+  .chips {
+    font-size: var(--t-ui);
+  }
+}
+
+@media (max-width: 760px), (max-height: 560px) {
+  .chips {
+    gap: var(--s-4);
+    font-size: var(--t-caption);
+  }
+
+  .chips > span {
+    padding: var(--s-3) var(--s-9) var(--s-4);
+    border-radius: var(--r-10);
+  }
+}

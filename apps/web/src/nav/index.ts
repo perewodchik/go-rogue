@@ -12,6 +12,7 @@ export {
   paintAs,
   type Place,
   settle,
+  turnTo,
   usePlace,
 } from './navigation.ts'
 export type * from './places.ts'

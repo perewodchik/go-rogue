@@ -194,7 +194,7 @@
   .duel:has(.extras > *) {
     gap: var(--s-9);
 
-    --portrait: none;
+    --mug: none;
   }
 
   .extras {

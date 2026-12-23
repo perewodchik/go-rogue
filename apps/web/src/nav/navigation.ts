@@ -68,6 +68,12 @@ export function go(route: Route, { replace = false } = {}): void {
 }
 /** Экран уточнил, что показывает: сюда вернёт «Встать из-за стола». Адрес остаётся как набран. */
 export const settle = (route: Route): void => usePlace.setState({ route })
+/** Раздел того же экрана: адрес новый, а экран не открывается заново. */
+export function turnTo(route: Route, { replace = false } = {}): void {
+  const hash = formatRoute(route)
+  usePlace.setState({ route, hash })
+  writeHash(hash, replace)
+}
 /** Партия по ссылке или запись из истории. */
 export function openGame(id: string, back?: Route): void {
   enter({ route: { screen: 'play' }, hash: gameHash(id), game: id }, false, back)

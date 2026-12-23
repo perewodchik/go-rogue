@@ -3,6 +3,7 @@
 import { mkdirSync } from 'node:fs'
 import { serveApp, type Target } from '../support/app.ts'
 import { closeOgs, keepFonts, NOW, openBrowser, prepare } from '../support/browser.ts'
+import { OPEN, savedGame } from '../support/matches.ts'
 import { SIZES } from '../support/sizes.ts'
 import { progressAt, STATES } from '../support/states.ts'
 
@@ -14,6 +15,7 @@ const HIDE = `header:has(nav), div:has(+ header nav), #nav, .brand, .plate, #fb,
 body::before { display: none !important }`
 
 const mixed = progressAt(24, 7, { skill: true, fix: 2 })
+const waiting = { ...mixed, open: { goro: savedGame(OPEN.goro), free: savedGame(OPEN.free) } }
 const PAGES: { name: string; hash: string; state: object; langs?: string[] }[] = [
   { name: 'drills', hash: 'drills', state: mixed, langs: ['ru', 'en', 'zh'] },
   { name: 'drills-first', hash: 'drills', state: STATES[0]!.state },
@@ -48,6 +50,9 @@ const PAGES: { name: string; hash: string; state: object; langs?: string[] }[] =
   { name: 'trail-port', hash: 'trail/port', state: STATES[5]!.state },
   { name: 'trail-school', hash: 'trail/school', state: STATES[5]!.state },
   { name: 'trail-salon', hash: 'trail/salon', state: STATES[5]!.state, langs: ['ru', 'en'] },
+  { name: 'play', hash: 'play', state: waiting, langs: ['ru', 'en', 'zh'] },
+  { name: 'play-start', hash: 'play', state: STATES[0]!.state },
+  { name: 'play-late', hash: 'play', state: STATES[19]!.state },
 ]
 
 async function main(which: Target, filter: string) {

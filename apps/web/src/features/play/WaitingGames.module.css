@@ -1,0 +1,37 @@
+.waiting {
+  --portrait: 44px;
+
+  display: flex;
+  flex: 1 1 270px;
+  flex-wrap: wrap;
+  gap: var(--s-10);
+}
+
+.waiting button {
+  display: flex;
+  flex: 1 1 270px;
+  align-items: center;
+  gap: var(--s-12);
+  padding: var(--s-5) var(--s-18) var(--s-5) var(--s-5);
+  border-radius: var(--r-16);
+  background: var(--paper);
+  line-height: 1.25;
+  text-align: left;
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+}
+
+.waiting button:hover {
+  background: var(--paper2);
+}
+
+.waiting span {
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+
+.waiting b {
+  display: block;
+  color: var(--ink);
+  font-size: var(--t-body);
+}

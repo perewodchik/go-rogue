@@ -1,4 +1,5 @@
 import { people, type PersonId } from '@tropa/content'
+import { Chips } from '@tropa/ui'
 import type { CSSProperties } from 'react'
 import { artUrl } from '../../model/index.ts'
 import styles from './RivalHead.module.css'
@@ -13,11 +14,7 @@ export function RivalHead({ rival, under }: { rival: PersonId; under: string[] }
       </div>
       <figcaption>
         <b>{nameOf(rival)}</b>
-        <span className={styles['under']}>
-          {under.filter(Boolean).map((line) => (
-            <span key={line}>{line}</span>
-          ))}
-        </span>
+        <Chips items={under} />
       </figcaption>
     </figure>
   )

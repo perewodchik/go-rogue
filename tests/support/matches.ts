@@ -103,11 +103,13 @@ export function finished(won: boolean): UnfinishedGame {
   return { ...OPEN.nao1, log }
 }
 
+/** Партия в том виде, в котором она лежит в прогрессе. */
+export const savedGame = ({ D, ho, log, help }: UnfinishedGame) => ({ D, ho, log, help })
+
 /** Прогресс, в котором ждёт только эта партия. */
 export const stateWith = (game: UnfinishedGame, beat: object = {}, steps = 10) => {
   const state = progressAt(steps, 1)
-  const { id, ho, log, help, D } = game
-  return { ...state, beat: { ...state.beat, ...beat }, open: { [id]: { D, ho, log, help } } }
+  return { ...state, beat: { ...state.beat, ...beat }, open: { [game.id]: savedGame(game) } }
 }
 
 /** Кнопка «Продолжить партию» в колонке тропы. */

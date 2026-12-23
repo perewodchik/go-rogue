@@ -47,11 +47,14 @@ export async function rivalTurn(match: Match, style: Style): Promise<void> {
 const doubtOf = ({ candidates: [first, second] }: EngineMove): number =>
   second ? second.visits / Math.max(1, first!.visits) : 0
 
+/** Сколько миллисекунд соперник думает самое большее. */
+export const timeToThink = (size: number): number => (size > 9 ? 2400 : 1400)
+
 async function consider(match: Match, style: Style): Promise<EngineMove> {
   const { board, rival, terms } = match.game
   const urgent = terms.first ? urgentMove(board, rival) : null
   if (urgent && Math.random() < 0.88) return { point: urgent, win: 0.5, candidates: [] }
-  return match.think(rival, style, board.size > 9 ? 2400 : 1400)
+  return match.think(rival, style, timeToThink(board.size))
 }
 
 /** Записывает, как изменился шанс человека после его хода: по этому ищем важные места. */
