@@ -10,6 +10,10 @@
     "packages/*"
   ],
   "scripts": {
+    "dev": "node tests/tools/dev.mjs",
+    "build": "vite build --config apps/web/vite.config.ts",
+    "build:file": "vite build --config apps/web/vite.config.ts --mode file",
+    "start": "node apps/server/src/main.ts",
     "check": "node tests/tools/run-all.mjs check:types check:types-node check:layers check:lint check:css check:format",
     "check:types": "tsc -p tsconfig.web.json",
     "check:types-node": "tsc -p tsconfig.node.json",
@@ -18,7 +22,8 @@
     "check:css": "stylelint \"{apps,packages}/**/*.css\" --allow-empty-input",
     "check:format": "prettier --check .",
     "format": "prettier --write .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "e2e": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

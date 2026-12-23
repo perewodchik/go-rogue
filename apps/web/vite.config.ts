@@ -1,0 +1,46 @@
+import react from '@vitejs/plugin-react'
+import { defineConfig, type Plugin } from 'vite'
+
+const SERVER = process.env.TROPA_SERVER ?? 'http://127.0.0.1:8147'
+
+/** В разработке страницу отдаёт Vite, поэтому метку сервера ставит он. В готовой сборке её ставит сервер. */
+const serverMark = (): Plugin => ({
+  name: 'tropa-server-mark',
+  apply: 'serve',
+  transformIndexHtml: () => [
+    { tag: 'meta', attrs: { name: 'tropa-server', content: '1' }, injectTo: 'head' },
+  ],
+})
+
+/** Страница, открытая как файл, не умеет загружать модули: собираем один обычный скрипт. */
+const classicScript = (): Plugin => ({
+  name: 'tropa-classic-script',
+  enforce: 'post',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (html) =>
+      html
+        .replace(/<script type="module" crossorigin/g, '<script defer')
+        .replace(/ crossorigin(?= href="\.)/g, ''),
+  },
+})
+
+export default defineConfig(({ mode }) => {
+  const asFile = mode === 'file'
+  return {
+    root: import.meta.dirname,
+    base: './',
+    define: { __AS_FILE__: JSON.stringify(asFile) },
+    plugins: [react(), serverMark(), ...(asFile ? [classicScript()] : [])],
+    server: { port: 5180, strictPort: true, proxy: { '/api': { target: SERVER, changeOrigin: false } } },
+    worker: { format: 'es' as const },
+    build: {
+      outDir: asFile ? 'dist/file' : 'dist/site',
+      emptyOutDir: true,
+      modulePreload: asFile ? false : undefined,
+      cssCodeSplit: !asFile,
+      chunkSizeWarningLimit: asFile ? 4000 : 700,
+      rolldownOptions: asFile ? { output: { format: 'iife' as const, codeSplitting: false } } : {},
+    },
+  }
+})
