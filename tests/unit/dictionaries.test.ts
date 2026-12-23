@@ -3,6 +3,9 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { loadDictionary } from '../../packages/i18n/src/index.ts'
 
+/** Строк, которых в прототипе не было: диктор называет пункт под меткой (Д-4). */
+const ADDED = ['{p}, чёрный камень', '{p}, белый камень', '{p}, пусто']
+
 test.each(['en', 'zh'] as const)('словарь %s совпадает с прототипом', async (lang) => {
   const old: Record<string, string> = {}
   const i18n = { add: (_: string, part: object) => Object.assign(old, part) }
@@ -10,5 +13,10 @@ test.each(['en', 'zh'] as const)('словарь %s совпадает с про
     const file = `design/concepts/tropa/js/i18n/${lang}/${part}.js`
     new Function('Tropa', readFileSync(file, 'utf8'))({ i18n })
   }
-  expect(await loadDictionary(lang)).toEqual(old)
+  const { ...dictionary } = await loadDictionary(lang)
+  for (const key of ADDED) {
+    expect(dictionary[key], key).toBeTruthy()
+    delete dictionary[key]
+  }
+  expect(dictionary).toEqual(old)
 })

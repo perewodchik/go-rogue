@@ -1,0 +1,66 @@
+// Задачи урока, темы и повторение ошибок. От урока отличаются тем, что объяснять уже нечего.
+import { type District, type ExerciseRef, findTopic, problemSteps, topicOfLesson } from '@tropa/content'
+import { i18n } from '@tropa/i18n'
+import { finishStep } from '../../model/index.ts'
+import { close } from '../../nav/index.ts'
+import type { Choice, Desk, SheetContent } from '../../table/index.ts'
+import { homeOf, markSolved, stepOf } from './exercises.ts'
+import { levelOf } from './lesson.tsx'
+import { RankedTopic } from './NamedTopic.tsx'
+import { type Outcome, runSteps } from './run-steps.ts'
+import { manualPage, type Step } from './teaching.ts'
+
+/** Заголовок итога и куда делись ошибки. */
+export function endingOf({ asked, clean }: Outcome): SheetContent {
+  const { t } = i18n.now
+  return {
+    title: clean === asked ? t('Всё с первого раза') : t('С первого раза {k} из {n}', { k: clean, n: asked }),
+    body: clean === asked ? '' : t('Остальные ждут на вкладке «Задачи».'),
+    go: t('Готово'),
+  }
+}
+async function finish(
+  desk: Desk,
+  { teacher }: District,
+  outcome: Outcome,
+  more?: SheetContent,
+): Promise<Choice> {
+  const answer = await desk.ask({ mentor: { who: teacher }, ...endingOf(outcome), ...more })
+  if (answer !== 'alt') close()
+  return answer
+}
+
+/** Задачи одного урока. */
+export async function solveLessonProblems(desk: Desk, lesson: string): Promise<void> {
+  const district = homeOf(lesson)
+  const topic = topicOfLesson(lesson)
+  const was = topic && levelOf(topic)
+  const outcome = await runSteps(problemSteps(lesson), { desk, mentor: district.teacher })
+  finishStep(`drill-${lesson}`)
+  const foot = topic && (() => <RankedTopic topic={topic} from={was!} />)
+  await finish(desk, district, outcome, { foot })
+}
+
+/** Несколько задач одной темы. */
+export async function solveTopic(desk: Desk, id: string, refs: ExerciseRef[]): Promise<void> {
+  const topic = findTopic(id)!
+  const district = homeOf(refs[0]!.lesson)
+  const was = levelOf(topic)
+  const steps = refs.map(stepOf).filter((step) => !!step)
+  const outcome = await runSteps(steps, { desk, mentor: district.teacher })
+  markSolved(refs)
+  const answer = await finish(desk, district, outcome, {
+    foot: () => <RankedTopic topic={topic} from={was} />,
+    alt: i18n.now.t('Страница учебника'),
+  })
+  if (answer === 'alt') close(manualPage(topic))
+}
+
+/** Всё, где ошибались и ещё не решили с первого раза. */
+export async function solveMistakes(desk: Desk, district: District, refs: ExerciseRef[]): Promise<void> {
+  const steps = refs.flatMap((ref): Step[] => {
+    const step = stepOf(ref)
+    return step ? [{ ...step, ref }] : []
+  })
+  await finish(desk, district, await runSteps(steps, { desk, mentor: district.teacher }))
+}

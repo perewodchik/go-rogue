@@ -1,0 +1,91 @@
+import { districts, people, type PersonId, type SkipLevel, stories, type StoryAnswer } from '@tropa/content'
+import { useI18n } from '@tropa/i18n'
+import { Button, cx } from '@tropa/ui'
+import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { artUrl, finishStep, getSaved, isDone, skipTo, useSaved } from '../../model/index.ts'
+import { close, markFresh, paintAs, useEscape } from '../../nav/index.ts'
+import { OptionList } from '../../table/index.ts'
+import { type Beat, nextBeat, startStory, type StoryState } from './story.ts'
+import styles from './StoryScreen.module.css'
+
+/** Сцену дошли до конца или пропустили. level: игрок сказал, что уже умеет. */
+function finish(step: string, level: SkipLevel | null): void {
+  if (!level && !isDone(getSaved(), step)) markFresh(step)
+  finishStep(step)
+  if (level) skipTo(level)
+  close({ screen: 'trail' })
+}
+
+/** Место на весь экран, говорящий крупно, одна реплика за раз. */
+export function StoryScreen({ step }: { step: string }) {
+  const { t } = useI18n()
+  const story = stories[step]!
+  const [state, setState] = useState<StoryState>(() => startStory(story))
+  const { beat, cast, speaker } = state
+  useLayoutEffect(() => paintAs(story.place), [story])
+  // Escape закрывает сцену, но пройденной её не считает.
+  useEscape(() => close({ screen: 'trail' }))
+  const go = (answer?: StoryAnswer) => {
+    const next = nextBeat(story, state, answer)
+    if (next.beat) setState(next)
+    else finish(step, next.level)
+  }
+  const { picture } = districts.find(({ id }) => id === story.place)!
+  return (
+    <div className={styles['stage']}>
+      <div className={styles['background']} style={{ backgroundImage: `url("${artUrl(picture)}")` }} />
+      <button type="button" className={styles['skip']} onClick={() => finish(step, null)}>
+        {t('Пропустить')}
+      </button>
+      <Cast cast={cast} speaker={speaker} />
+      {beat && <Speech beat={beat} onNext={go} />}
+    </div>
+  )
+}
+
+/** Первый говорящий встаёт слева, второй справа. Тот, кто слушает, отступает. */
+function Cast({ cast, speaker }: { cast: PersonId[]; speaker: PersonId | null }) {
+  const { t } = useI18n()
+  return (
+    <div>
+      {cast.map((who, i) => (
+        <img
+          key={who}
+          className={cx(styles[i % 2 ? 'right' : 'left'], who !== speaker && styles['quiet'])}
+          src={artUrl(who)}
+          alt={t(people[who].name)}
+        />
+      ))}
+    </div>
+  )
+}
+
+function Speech({ beat, onNext }: { beat: Beat; onNext(answer?: StoryAnswer): void }) {
+  const { t } = useI18n()
+  const box = useRef<HTMLDivElement>(null)
+  const hero = useSaved((state) => state.hero.name)
+  useEffect(() => box.current!.querySelector('button')!.focus({ preventScroll: true }), [beat])
+  if (beat.kind === 'question')
+    return (
+      <div ref={box} className={styles['speech']} aria-live="polite">
+        <b className={cx(styles['name'], styles['you'])}>{t(hero)}</b>
+        <OptionList
+          className={styles['options']}
+          options={beat.answers.map((answer) => t(answer.say))}
+          onChoose={(i) => onNext(beat.answers[i])}
+        />
+      </div>
+    )
+  const { name, color } = people[beat.who]
+  return (
+    <div ref={box} className={styles['speech']} aria-live="polite">
+      <b className={styles['name']} style={{ '--name': color } as CSSProperties}>
+        {t(name)}
+      </b>
+      <p>{t(beat.text)}</p>
+      <Button variant="primary" onClick={() => onNext()}>
+        {beat.last ? t('В путь') : t('Дальше')}
+      </Button>
+    </div>
+  )
+}

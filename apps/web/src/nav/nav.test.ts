@@ -1,0 +1,57 @@
+import { beforeEach, expect, test, vi } from 'vitest'
+import { readGolden } from '../../../../tests/support/golden.ts'
+import { close, getPlace, go, markFresh, open } from './navigation.ts'
+import { formatRoute, parseAddress } from './routes.ts'
+
+const SCREEN = {
+  trail: 'trail',
+  book: 'book',
+  drills: 'drills',
+  play: 'play',
+  studio: 'studio',
+  me: 'account',
+}
+const samples =
+  readGolden<{ hash: string; tab: keyof typeof SCREEN; after: string; table: boolean }[]>('routes')
+
+test.each(samples)('адрес «$hash»', ({ hash, tab, after, table }) => {
+  const address = parseAddress(hash)
+  expect(address.route.screen).toBe(SCREEN[tab])
+  expect(`#${address.hash}`).toBe(after)
+  expect(address.game !== undefined).toBe(table)
+})
+
+test.each([
+  'trail/tea',
+  'book/notes/c1',
+  'book/manual/ladder',
+  'me/games/bot',
+  'me/login',
+  'play/live',
+  'drills',
+])('адрес %s собирается обратно', (hash) => expect(formatRoute(parseAddress(hash).route)).toBe(hash))
+
+const pushed: string[] = []
+beforeEach(() => {
+  pushed.length = 0
+  const write = (kind: string) => (_: unknown, __: string, hash: string) => {
+    pushed.push(`${kind} ${hash}`)
+    location.hash = hash
+  }
+  vi.stubGlobal('location', { hash: '#trail' })
+  vi.stubGlobal('history', { pushState: write('push'), replaceState: write('replace') })
+})
+
+test('занятие возвращает туда, откуда ушли, и помнит шаг', () => {
+  go({ screen: 'play' })
+  open({ kind: 'step', step: '0.04' })
+  markFresh('0.04')
+  open({ kind: 'topic', topic: 'atari' })
+  expect(getPlace()).toMatchObject({ origin: '0.04', fresh: '0.04', route: { screen: 'play' } })
+  close()
+  expect(getPlace()).toMatchObject({ activity: null, route: { screen: 'play' }, fresh: '0.04' })
+  open({ kind: 'step', step: '0.05' })
+  expect(getPlace()).toMatchObject({ origin: '0.05', fresh: null })
+  close({ screen: 'trail' })
+  expect(pushed).toEqual(['push #play', 'replace #trail'])
+})

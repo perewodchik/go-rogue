@@ -32,8 +32,9 @@ module.exports = {
     packageMayUse('content', ['go']),
     packageMayUse('i18n', []),
     packageMayUse('protocol', ['go']),
-    webMayNotUse('platform', ['model', 'table', 'features', 'app']),
-    webMayNotUse('model', ['table', 'features', 'app']),
+    webMayNotUse('platform', ['model', 'nav', 'table', 'features', 'app']),
+    webMayNotUse('model', ['nav', 'table', 'features', 'app']),
+    webMayNotUse('nav', ['model', 'table', 'features', 'app']),
     webMayNotUse('table', ['features', 'app']),
     webMayNotUse('features', ['app']),
     forbid(
@@ -57,7 +58,7 @@ module.exports = {
     forbid(
       'layer-only-index',
       { path: '^apps/web/src/([^/]+)/' },
-      { path: '^apps/web/src/(model|table|platform)/', pathNot: ['^apps/web/src/$1/', '/index\\.tsx?$'] },
+      { path: '^apps/web/src/(model|nav|table|platform)/', pathNot: ['^apps/web/src/$1/', '/index\\.tsx?$'] },
       'Снаружи виден только index.ts',
     ),
     forbid(

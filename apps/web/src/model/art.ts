@@ -1,0 +1,12 @@
+import { artFile, heroes, people, type HeroId, type PersonId } from '@tropa/content'
+
+/** Адрес полный: относительный внутри CSS-переменной браузер считал бы от папки стилей. */
+export const artUrl = (name: string, size?: 'small'): string =>
+  new URL(artFile(name, size), document.baseURI).href
+
+const isHero = (id: string): id is HeroId => Object.hasOwn(heroes, id)
+/** Лицо для круга рядом с именем. */
+export const faceOf = (id: PersonId | HeroId): { color: string; image: string } => ({
+  color: isHero(id) ? heroes[id] : people[id].color,
+  image: artUrl(id, 'small'),
+})

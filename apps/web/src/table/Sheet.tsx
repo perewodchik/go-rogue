@@ -1,0 +1,121 @@
+import { people } from '@tropa/content'
+import type { Color } from '@tropa/go'
+import { useI18n } from '@tropa/i18n'
+import { Button, cx, Mentor, NoteBox, StepDots, StoneDot } from '@tropa/ui'
+import { type ReactNode, useEffect, useRef } from 'react'
+import { useStore } from 'zustand'
+import { faceOf } from '../model/index.ts'
+import type { Choice, Desk, SheetContent } from './desk.ts'
+import { OptionList } from './OptionList.tsx'
+import styles from './Sheet.module.css'
+
+/** Лист рядом с доской, на узком окне под ней. */
+export function Sheet({ className, ref, children }: SheetProps) {
+  return (
+    <aside ref={ref} className={cx(styles['sheet'], className)} aria-live="polite">
+      {children}
+    </aside>
+  )
+}
+export interface SheetProps {
+  className?: string
+  ref?: React.Ref<HTMLElement>
+  children: ReactNode
+}
+
+const SHAKE = [0, -7, 6, -4, 2, 0].map((x) => ({ transform: `translateX(${x}px)` }))
+
+/** Что сделать сейчас. shakes растёт, когда щёлкнули мимо: строка вздрагивает. */
+export function Act({
+  stone,
+  shakes = 0,
+  children,
+}: {
+  stone?: Color
+  shakes?: number
+  children: ReactNode
+}) {
+  const line = useRef<HTMLParagraphElement>(null)
+  const seen = useRef(shakes)
+  useEffect(() => {
+    if (seen.current !== shakes) line.current!.animate(SHAKE, 320)
+    seen.current = shakes
+  }, [shakes])
+  return (
+    <p ref={line} className={styles['act']}>
+      {stone && <StoneDot color={stone} />}
+      {children}
+    </p>
+  )
+}
+
+function Words({ title, body, note, tone }: SheetContent) {
+  if (!title && !body && !note) return null
+  return (
+    <div className={styles['say']}>
+      {title && <h2>{title}</h2>}
+      {body && <p>{body}</p>}
+      {note && <NoteBox tone={tone}>{note}</NoteBox>}
+    </div>
+  )
+}
+
+function Buttons({ alt, go, choose }: SheetContent & { choose(choice: Choice): void }) {
+  if (!alt && !go) return null
+  return (
+    <div className={styles['end']}>
+      {alt && <Button onClick={() => choose('alt')}>{alt}</Button>}
+      {go && (
+        <Button variant="primary" wide onClick={() => choose('go')} data-main>
+          {go}
+        </Button>
+      )}
+    </div>
+  )
+}
+
+/** Лист занятия: рисует то, что написал сценарий. */
+export function DeskSheet({ desk }: { desk: Desk }) {
+  const { t } = useI18n()
+  const { content, shakes } = useStore(desk.state)
+  const { steps, mentor, top, act, stone, options, foot } = content
+  const sheet = useRef<HTMLElement>(null)
+  useEffect(() => {
+    sheet.current!.scrollTop = 0
+    sheet.current!.querySelector<HTMLElement>('[data-main]')?.focus({ preventScroll: true })
+  }, [content])
+  const pinned = !!steps || !!top || content.pinned
+  const look = cx(styles['plain'], pinned && styles['pinned'], !!steps && styles['stepped'])
+  const who = mentor && (
+    <Mentor face={faceOf(mentor.who)} name={t(people[mentor.who].name)} warning={mentor.warning} />
+  )
+  return (
+    <Sheet ref={sheet} className={look}>
+      {steps && (
+        <StepDots
+          className={styles['steps']}
+          label={t('Шаг {i} из {n}', { i: steps.at + 1, n: steps.count })}
+          at={steps.at}
+          count={steps.count}
+        />
+      )}
+      {top ? (
+        <div className={styles['top']}>
+          {top}
+          {who}
+        </div>
+      ) : (
+        who
+      )}
+      <Words {...content} />
+      {act && (
+        <Act stone={stone} shakes={shakes}>
+          {act}
+        </Act>
+      )}
+      {options && <OptionList className={styles['options']} options={options} onChoose={desk.choose} />}
+      {foot?.(desk.choose)}
+      <Buttons {...content} choose={desk.choose} />
+    </Sheet>
+  )
+}

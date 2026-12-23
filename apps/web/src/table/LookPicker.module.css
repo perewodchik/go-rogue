@@ -1,0 +1,143 @@
+.picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: var(--s-12);
+}
+
+.picks button {
+  display: grid;
+  align-content: start;
+  gap: var(--s-8);
+  padding: var(--s-8) var(--s-8) var(--s-10);
+  border-radius: var(--r-16);
+  font-size: var(--t-small);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: left;
+  box-shadow: inset 0 0 0 var(--ring-3) transparent;
+  transition: box-shadow var(--time-120);
+}
+
+.picks button:hover {
+  box-shadow: inset 0 0 0 var(--ring-3) var(--line);
+}
+
+.picks button[aria-checked='true'] {
+  box-shadow: inset 0 0 0 var(--ring-4) var(--accent);
+}
+
+.picks small {
+  display: block;
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-weight: 500;
+}
+
+.picks em {
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.sample {
+  display: block;
+  height: 74px;
+  border-radius: var(--r-12);
+  background-position: 50%;
+  background-size: cover;
+}
+
+.scene {
+  background-position: 0 50% !important;
+  background-size: cover !important;
+}
+
+.many {
+  display: flex;
+  overflow: hidden;
+}
+
+.many b {
+  flex: 1;
+}
+
+.day {
+  position: relative;
+}
+
+.day b {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-round);
+}
+
+.day b + b {
+  left: 48px;
+}
+
+/* За столом: три в ряд и без пояснений. */
+.compact {
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-4);
+  margin: 0 calc(-1 * var(--s-8));
+}
+
+.compact button {
+  gap: var(--s-6);
+  font-size: var(--t-caption);
+  line-height: 1.2;
+}
+
+.compact small {
+  display: none;
+}
+
+.compact .sample {
+  height: 68px;
+}
+
+@media (min-width: 1600px) and (min-height: 900px) {
+  .compact .sample {
+    height: 92px;
+  }
+
+  .compact button {
+    font-size: var(--t-ui);
+  }
+}
+
+@media (max-height: 800px) {
+  .compact .sample {
+    height: 56px;
+  }
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .compact {
+    grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  }
+
+  .compact .sample {
+    height: 58px;
+  }
+}
+
+@media (max-width: 760px), (max-height: 560px) {
+  .compact {
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  }
+
+  .compact .sample {
+    height: 42px;
+  }
+
+  .compact button {
+    gap: var(--s-3);
+    padding: var(--s-5);
+    line-height: 1.15;
+  }
+}

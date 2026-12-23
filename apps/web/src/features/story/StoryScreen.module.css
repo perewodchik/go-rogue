@@ -1,0 +1,165 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-stage);
+  overflow: hidden;
+  overflow: clip;
+  background: var(--ground);
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  background: 50% 60% / cover no-repeat;
+}
+
+.skip {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  z-index: var(--z-corner);
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: var(--s-8) var(--s-20) var(--s-9);
+  border-radius: var(--r-16);
+  background: var(--paper);
+  font-weight: 800;
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+}
+
+.skip:hover {
+  background: var(--paper2);
+}
+
+.stage img {
+  position: absolute;
+  bottom: 0;
+  height: min(100vh, 900px, 60vw);
+  transition:
+    transform var(--time-300),
+    filter var(--time-300);
+  animation: enter var(--time-slide) cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.left {
+  left: 3vw;
+  transform-origin: 0 100%;
+}
+
+.right {
+  right: 3vw;
+  transform-origin: 50% 100%;
+  scale: -1 1;
+}
+
+.quiet {
+  filter: brightness(0.92) saturate(0.7);
+  transform: scale(0.94);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 60px;
+  }
+}
+
+.speech {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: var(--s-24);
+  width: min(880px, calc(100vw - 48px));
+  padding: var(--s-30) var(--s-30) var(--s-24);
+  border-radius: var(--r-28);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 var(--lift-7) 0 var(--edge);
+  transform: translateX(-50%);
+}
+
+.options {
+  grid-column: 1 / -1;
+}
+
+.speech p {
+  align-self: center;
+  font-size: var(--t-title-s);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.speech p + button {
+  justify-self: end;
+}
+
+.name {
+  position: absolute;
+  top: -20px;
+  left: 28px;
+  padding: var(--s-6) var(--s-22) var(--s-8);
+  border-radius: var(--r-16);
+  background: var(--name, var(--cloth));
+  color: var(--name-ink);
+  font: 800 var(--t-21) / 1.2 var(--font-display);
+}
+
+.you {
+  background: var(--cloth);
+  color: var(--cloth-ink);
+}
+
+@media (min-width: 1101px) {
+  .skip {
+    max-width: 158px;
+    line-height: 1.15;
+    text-align: left;
+  }
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .skip {
+    top: 14px;
+  }
+}
+
+@media (max-width: 760px), (max-height: 560px) {
+  .skip {
+    top: 8px;
+    min-height: 44px;
+  }
+
+  .stage img {
+    height: 46vh;
+  }
+}
+
+/* Угол справа внизу занимает кнопка «Замечание». */
+@media (max-width: 1060px) {
+  .speech {
+    bottom: 86px;
+  }
+
+  .stage img {
+    bottom: 240px;
+    height: min(62vh, 84vw);
+  }
+}
+
+@media (max-width: 760px) {
+  .speech {
+    grid-template-columns: 1fr;
+    gap: var(--s-16);
+    width: calc(100vw - 24px);
+    padding: var(--s-24) var(--s-20) var(--s-20);
+  }
+
+  .stage img {
+    bottom: 230px;
+    height: 50vh;
+  }
+}

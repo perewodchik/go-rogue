@@ -1,0 +1,22 @@
+.cheer {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-tray);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Стоит там же, где доска сцены. */
+.board {
+  position: absolute;
+  inset: var(--board-inset, 0);
+  width: var(--board-width, auto);
+  height: var(--board-height, auto);
+}
+
+.stone {
+  position: absolute;
+  top: 86%;
+  left: 50%;
+  opacity: 0;
+}

@@ -61,26 +61,40 @@ function extraStep(extra: Extra): LessonStep {
   }
 }
 
-/** Проверка себя: та же позиция, отражённая и с другими цветами. Запоминается приём, а не место. */
+/** Проверка себя: диаграмма урока, отражённая и с другими цветами. */
 function checkStep(lesson: Lesson, check: Check, order: number): SolveStep {
-  const source = check.diagram === 'trap' ? lesson.trap! : lesson.diagrams[check.diagram]!
-  const seed = lesson.id.charCodeAt(3) * 3 + order * 5 + 1
-  const line = source.moves.slice(0, check.moves)
-  const turn = turner(source.size, seed)
-  const [black, white] = [source.black.map(turn.point), source.white.map(turn.point)]
+  const position = check.diagram === 'trap' ? lesson.trap! : lesson.diagrams[check.diagram]!
+  const line = position.moves.slice(0, check.moves)
+  const answers = check.answers ?? starter(line)
+  const step: SolveStep = { kind: 'solve', position, line, alternatives: [], answers, goal: check.goal }
+  return turnStep(step, lesson.id.charCodeAt(3) * 3 + order * 5 + 1)
+}
+
+/** Та же задача, отражённая и с другими цветами. Запоминается приём, а не место. */
+export function turnStep(step: SolveStep, seed: number): SolveStep {
+  const { size, fragment, black, white } = step.position
+  const turn = turner(size, seed)
+  const turnLine = (line: MoveText[]) =>
+    line.map((move): MoveText => `${turn.color(move[0] as Color)}${turn.point(move.slice(1))}`)
+  const sides = [black.map(turn.point), white.map(turn.point)] as const
+  const [first, second] = turn.swaps ? [sides[1], sides[0]] : sides
   const position: Diagram = {
     text: '',
-    size: source.size,
-    ...(source.fragment && { fragment: true }),
-    black: turn.swaps ? white : black,
-    white: turn.swaps ? black : white,
+    size,
+    ...(fragment && { fragment }),
+    black: first,
+    white: second,
     moves: [],
     labels: {},
     marks: [],
   }
-  const turned = line.map((move): MoveText => `${turn.color(move[0] as Color)}${turn.point(move.slice(1))}`)
-  const answers = turn.color(check.answers ?? starter(line))
-  return { kind: 'solve', position, line: turned, alternatives: [], answers, goal: check.goal }
+  return {
+    ...step,
+    position,
+    line: turnLine(step.line),
+    alternatives: step.alternatives.map(turnLine),
+    answers: turn.color(step.answers),
+  }
 }
 
 const starter = (line: MoveText[]) => line[0]![0] as Color

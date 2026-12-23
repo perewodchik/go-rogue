@@ -1,0 +1,132 @@
+/* Тема и её ступени. */
+.told {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-10) var(--s-16);
+  padding: var(--s-12) var(--s-16);
+  border-radius: var(--r-16);
+  line-height: 1.25;
+  box-shadow: inset 0 0 0 var(--ring-3) var(--line);
+}
+
+.told b,
+.mixed b {
+  font-weight: 800;
+}
+
+.told small,
+.mixed small {
+  display: block;
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.mixed {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mixed li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  min-height: 40px;
+}
+
+.mixed li + li {
+  border-top: 2px solid var(--line);
+}
+
+.mixed button {
+  flex: 1;
+  min-height: 38px;
+  padding: var(--s-3) 0;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.mixed button:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Камень с номером урока ложится рядом с учителем. */
+.laid {
+  display: grid;
+  place-items: center;
+  justify-self: start;
+  width: 92px;
+  height: 92px;
+  border-radius: var(--r-round);
+  background: var(--stone-laid);
+  color: white;
+  font: 800 var(--t-34) / 1 var(--font-display);
+  box-shadow: 0 var(--lift-7) 0 var(--edge);
+  animation: laid var(--time-500) cubic-bezier(0.3, 0, 0.5, 1.3) both;
+}
+
+@keyframes laid {
+  from {
+    opacity: 0;
+    transform: translateY(-46px) scale(1.25);
+  }
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .laid {
+    width: 60px;
+    height: 60px;
+    font-size: var(--t-24);
+  }
+
+  .mixed {
+    columns: 2;
+    column-gap: var(--s-40);
+  }
+
+  .mixed li {
+    min-height: 44px;
+    break-inside: avoid;
+  }
+
+  .mixed li + li {
+    border-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .laid {
+    width: 46px;
+    height: 46px;
+    font-size: var(--t-lead);
+    box-shadow: none;
+  }
+
+  .told {
+    padding: var(--s-8) var(--s-14);
+  }
+
+  .told small {
+    display: inline;
+    margin-right: var(--s-8);
+  }
+
+  .brief small {
+    display: none;
+  }
+
+  .mixed {
+    columns: 1;
+  }
+
+  .mixed button {
+    min-height: 44px;
+  }
+
+  .mixed li + li {
+    border-top: 2px solid var(--line);
+  }
+}

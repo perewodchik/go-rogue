@@ -17,6 +17,8 @@ export interface SegmentedProps<Value> {
   onChange(value: NoInfer<Value>): void
   /** fill растягивает на всю строку, equal делит её на две равные части. */
   width?: 'fill' | 'equal'
+  /** Выбирают, что показать ниже, а не значение. Для диктора это вкладки. */
+  tabs?: boolean
   className?: string
 }
 
@@ -27,12 +29,13 @@ export function Segmented<Value extends string | number | boolean>({
   value,
   onChange,
   width,
+  tabs,
   className,
 }: SegmentedProps<Value>) {
   return (
     <div
       className={cx(styles['segmented'], width && styles[width], className)}
-      role="radiogroup"
+      role={tabs ? 'tablist' : 'radiogroup'}
       aria-label={label}
       onKeyDown={moveByArrows}
     >
@@ -40,8 +43,9 @@ export function Segmented<Value extends string | number | boolean>({
         <button
           key={String(option.value)}
           type="button"
-          role="radio"
-          aria-checked={option.value === value}
+          role={tabs ? 'tab' : 'radio'}
+          aria-checked={tabs ? undefined : option.value === value}
+          aria-selected={tabs ? option.value === value : undefined}
           aria-label={option.hint}
           title={option.hint}
           disabled={option.disabled}

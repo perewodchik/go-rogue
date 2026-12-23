@@ -1,4 +1,5 @@
 export { addGame, findGame, onGameAdded } from './archive.ts'
+export { artUrl, faceOf } from './art.ts'
 export { getEngine } from './engine.ts'
 export {
   addMistake,
@@ -49,3 +50,5 @@ export {
   stepTitle,
   type StopStatus,
 } from './trail.ts'
+export { chooseLang, hasChosenLang, startLang } from './language.ts'
+export { phraseText, sumText, wonBy } from './words.ts'

@@ -1,0 +1,6 @@
+@import url('@tropa/ui/styles.css');
+
+/* Прокручиваются сами экраны, а не окно. */
+body {
+  overflow: hidden;
+}

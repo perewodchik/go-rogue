@@ -180,31 +180,52 @@ type ErrorCode = 'auth' | 'taken' | 'conflict' | 'slow' | …
 
 *Зависит от:* `content`, `engine`, `platform`, `protocol`. *Откуда:* `core/state.js`, `core/skills.js`, `core/api.js`, функции прогресса из `data/world.js`.
 
+### `nav`
+
+Где человек сейчас и как попасть в другое место. Экраны зовут эти функции и ничего не знают друг о друге.
+
+| Файл | Что делает |
+|---|---|
+| `places.ts` | Типы `Route` (экран со своим адресом) и `Activity` (занятие поверх него) |
+| `routes.ts` | Адрес в экран и обратно, список в [02-data.md](02-data.md#адреса) |
+| `navigation.ts` | `go`, `open`, `openGame`, `close`, кнопка «Назад», куда вернуться (`origin`) и какой шаг только что пройден (`fresh`) |
+| `escape.ts` | `useEscape`: Escape закрывает то, что открыли последним |
+
+*Зависит от:* ничего, кроме типов `content` и `protocol`. *Откуда:* `T.go`, `T.from`, `T.justDone` из `ui/shell.js`.
+
 ### `table`
 
 Стол: общая часть урока, задачи, партии, записи и мастерской.
 
 ```ts
-class TableController {                 // без React: ждёт анимаций и ходов
-  show(position, last?); put(p, c): Promise<number>; lift(ps); marks(list)
-  territory(t); setView(v); askMove(color, signal): Promise<Point | null>
+class TableController {                 // доска без React: помнит позицию, сцена её только показывает
+  attach(scene); lay(diagram, line?); show(board, last?); setView(view)
+  put(point, color): Promise<number>; lift(points); marks(list); territory(land); seats(me)
+  askMove(color, signal?): Promise<Point>
+}
+class Desk {                           // одно занятие: доска, лист и порядок событий
+  table; signal
+  say(content); ask(content): Promise<Choice>; sleep(ms); nope(); cheer()
+  run(scenario); leave()
 }
 ```
+
+Занятие пишется обычной функцией: `await desk.table.askMove('B')`, `await desk.ask({ title, go })`. Когда человек уходит, любое такое ожидание прерывается, поэтому проверять после каждого шага, не ушёл ли он, не нужно.
 
 | Компонент | Что рисует |
 |---|---|
 | `TableScreen` | Окно со сценой, выход, «Вид», лист |
 | `SceneHost` | Выбранная сцена и её смена посреди партии |
-| `Sheet` | Лист: заголовок, текст, шаги, варианты, кнопки. На узком экране снизу |
+| `Sheet`, `DeskSheet` | Лист: заголовок, текст, шаги, варианты, кнопки. На узком экране снизу |
 | `PlayerCard`, `ClockView` | Игрок, снятые камни, часы |
 | `CountPanel`, `Tally` | Отметка мёртвых и таблица очков |
 | `ResultPanel` | Чем закончилось |
 | `ReplayBar` | Ход назад и вперёд, ползунок |
-| `LookTray` | «Вид»: сцена, доска, камни, удобство |
+| `LookTray`, `LookPicker` | «Вид»: сцена, доска, камни, удобство. Те же образцы в мастерской |
 
 Доской можно управлять с клавиатуры, диктор читает пункт под меткой.
 
-*Зависит от:* `board`, `ui`, `model/settings`. *Откуда:* `ui/table.js`, повторы из `match.js`, `friend.js`, `live.js`.
+*Зависит от:* `board`, `ui`, `model`, `nav`. *Откуда:* `ui/table.js`, повторы из `match.js`, `friend.js`, `live.js`.
 
 ### Партия
 
@@ -267,8 +288,8 @@ stateDiagram-v2
 | Папка | Экран | Главное внутри | Откуда |
 |---|---|---|---|
 | `trail` | Тропа | `layout/` раскладка дороги, чистые функции от шагов и ширины; `landscape/` холмы, река, сценки; `gates/` ворота и полёт; `StepCard`, `NextStep`, `Journey` | `ui/trail.js`, `ui/land.js`, `ui/gate.js`, `data/scenery.js`, `ui/story.js` частично |
-| `story` | Сюжет | `story-session` реплики и ответы, `StoryScreen` | `ui/story.js` |
-| `lesson` | Урок и задачи за столом | `steps` сборка шагов, `lesson-session`, `drill-session` для темы, ошибок и смеси, `Summary` | `ui/lesson.js` |
+| `story` | Сюжет | `story` порядок реплик и ответы, `StoryScreen` | `ui/story.js` |
+| `lesson` | Урок и задачи за столом | `show`, `solve`, `questions` виды шагов, `refute` ответ на неверный ход, `lesson`, `problems`, `mix` занятия целиком | `ui/lesson.js` |
 | `drills` | Вкладка «Задачи» | `choose-main` какая карточка главная, `TopicGrid`, `Collections` | `ui/drills.js` |
 | `play` | Вкладка «Играть» | Соперники, условия, три раздела. Содержимое разделов дают `friend` и `ogs` через `app` | `ui/play.js` |
 | `match` | Партия с персонажем | `BotSession`, `help`, `lines` реплики, `handicap-rule`, `review` поиск важных ходов | `ui/match.js` |
@@ -288,13 +309,12 @@ stateDiagram-v2
 | Файл | Что делает |
 |---|---|
 | `main.tsx` | Запуск: язык, тема, прогресс, связь с сервером, первый экран |
-| `routes.ts` | Адрес в экран и обратно, список в [02-data.md](02-data.md#адреса) |
-| `activities.ts` | Какое занятие какой экран открывает |
-| `navigation.ts` | `go`, `openActivity`, `close`, возврат туда, откуда пришли |
+| `activities.tsx` | Какое занятие какой экран открывает |
+| `theme.ts` | Чьи цвета на странице |
 | `Shell.tsx`, `NavBar.tsx` | Полотна на перекладине, плашка аккаунта, место под страницу |
 | `shortcuts.ts` | Escape, F2, рамка фокуса |
 
-Когда занятие закончено, оно возвращает итог: `{ outcome: 'done', step: '0.04' }`. Что показать дальше, решает `app`: камень на тропе, полёт к следующему шагу или прежний экран. Сейчас для этого служат общие `T.from`, `T.justDone`, `T.linkBack` и `T.afterLogin`.
+Когда занятие закончено, оно само говорит `nav`, что дальше: `markFresh(step)` кладёт камень на тропу, `close()` возвращает на прежний экран, `open()` начинает следующий шаг.
 
 *Откуда:* `ui/shell.js`, `index.html`.
 

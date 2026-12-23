@@ -58,9 +58,10 @@ go-rogue/
 ├─ apps/
 │  ├─ web/                    приложение в браузере
 │  │  └─ src/
-│  │     ├─ app/              запуск, адреса, оболочка, список занятий
+│  │     ├─ app/              запуск, оболочка, какое занятие какой экран открывает
 │  │     ├─ features/         экраны, каждый в своей папке
 │  │     ├─ table/            стол: доска, лист, игроки, часы, подсчёт
+│  │     ├─ nav/              адреса, занятия, возврат, Escape
 │  │     ├─ model/            прогресс, навыки, архив партий, аккаунт, настройки
 │  │     └─ platform/         браузер: хранилище, сеть, звук, буфер обмена
 │  ├─ showcase/               витрина компонентов, npm run ui
@@ -85,8 +86,10 @@ go-rogue/
 
 ```mermaid
 flowchart TD
-  app["app: запуск, адреса, оболочка"] --> features["features: экраны"]
+  app["app: запуск, оболочка"] --> features["features: экраны"]
   features --> table["table: стол"]
+  features --> nav["nav: адреса и занятия"]
+  table --> nav
   features --> model["model: прогресс и аккаунт"]
   table --> model
   table --> board["board: доска и сцены"]
@@ -107,7 +110,7 @@ flowchart TD
 
 Правила, которые проверяет программа, а не память:
 
-1. **Экран не импортирует другой экран.** Если урок должен открыть партию, он просит об этом `app` (см. ниже «Занятия»).
+1. **Экран не импортирует другой экран.** Если урок должен открыть партию, он просит об этом `nav` (см. ниже «Занятия»).
 2. **Пакеты не знают о приложении.** В `packages/` нет ни React-экранов, ни прогресса. React есть только в `ui` и в обёртке `board`.
 3. **Снаружи виден только `index.ts` модуля.** Внутренние файлы можно переписывать, не глядя на остальных.
 4. **Кругов нет.** Проверяет `dependency-cruiser`, он же рисует схему по настоящему коду.
@@ -119,12 +122,12 @@ flowchart TD
 
 ```
 features/lesson/
-├─ index.ts              что видно снаружи: экран и его тип занятия
-├─ lesson-session.ts     ход урока: шаги, ответы, ошибки. Без React и без доски на экране
-├─ lesson-session.test.ts
-├─ steps.ts              из урока собирает шаги
-├─ LessonScreen.tsx      стол и лист для текущего шага
-├─ parts/                куски листа: итог, ступень навыка, варианты ответа
+├─ index.ts              что видно снаружи: экран и его занятия
+├─ lesson.tsx            сценарий урока: шаги, итог, что дальше. Рядом problems.tsx и mix.tsx
+├─ run-steps.ts          шаг за шагом. Виды шагов: show, solve, questions
+├─ exercises.ts          находит задачу по ссылке из прогресса
+├─ LessonScreen.tsx      выбирает сценарий и садится за стол
+├─ MixSummary.tsx        куски листа: итог смеси, тема и её ступень
 └─ lesson.module.css     только раскладка, внешний вид берётся из ui
 ```
 
@@ -146,20 +149,17 @@ flowchart LR
 
 ```ts
 type Activity =
-  | { kind: 'story'; step: StepId }
-  | { kind: 'lesson'; lesson: LessonId }
-  | { kind: 'drill'; lesson: LessonId } | { kind: 'topic'; topic: TopicId }
-  | { kind: 'mix'; resume: boolean }    | { kind: 'mistakes' }
-  | { kind: 'duel'; step: StepId }      | { kind: 'free'; terms: FreeTerms }
-  | { kind: 'position'; index: number } | { kind: 'resume'; key: string }
-  | { kind: 'record'; game: GameId }    | { kind: 'friend'; game: GameId }
-  | { kind: 'ogs'; game: number }
+  | { kind: 'step'; step: string }          // шаг тропы: урок, партия или сцена
+  | { kind: 'problems'; lesson: string }    | { kind: 'topic'; topic: string }
+  | { kind: 'mix'; items?: ExerciseRef[] }  | { kind: 'mistakes' }
+  | { kind: 'position'; index: number }     | { kind: 'free'; terms: FreeTerms }
+  | { kind: 'resume'; game: string }        | { kind: 'game'; id: string; back?: Route }
 
-const { openActivity, go } = useNavigation()
-openActivity({ kind: 'lesson', lesson: '0.04' })
+open({ kind: 'topic', topic: 'ladder' })    // из любого экрана
+close()                                     // встать из-за стола
 ```
 
-`app/activities.ts` знает, какой экран какому занятию соответствует, и загружает его по требованию. Новый вид занятия это одна строка в типе и одна в таблице. TypeScript покажет, если про вторую забыли.
+Список лежит в `nav/places.ts`. `app/activities.tsx` знает, какой экран какому занятию соответствует, и загружает его по требованию. Новый вид занятия это одна строка в типе и одна в таблице. TypeScript покажет, если про вторую забыли.
 
 ## Партия: один договор на всех соперников
 

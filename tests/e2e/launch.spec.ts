@@ -67,8 +67,8 @@ test('npm run ui: витрина открывается и показывает 
   const ui = await start(8153, vite)
   try {
     await expect(async () => {
-      await page.goto('http://localhost:5192/#О витрине')
-      await expect(page.getByRole('heading', { name: 'Устройство' })).toBeVisible({ timeout: 3000 })
+      await page.goto('http://localhost:5192/#Кнопки и поля')
+      await expect(page.getByRole('heading', { name: 'Кнопки и поля' })).toBeVisible({ timeout: 3000 })
     }).toPass({ timeout: 30_000 })
   } finally {
     ui.kill()

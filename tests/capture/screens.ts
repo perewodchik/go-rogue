@@ -4,15 +4,9 @@ import { mkdirSync } from 'node:fs'
 import type { Page } from '@playwright/test'
 import { serveApp, type Target } from '../support/app.ts'
 import { closeOgs, keepFonts, NOW, openBrowser, prepare } from '../support/browser.ts'
+import { SIZES } from '../support/sizes.ts'
 import { STATES } from '../support/states.ts'
 
-export const SIZES = [
-  [1920, 1080],
-  [1366, 768],
-  [1071, 800],
-  [820, 1180],
-  [390, 844],
-] as const
 const NEXT_STEP = /Следующий шаг|Next step|下一步/
 
 interface Shot {

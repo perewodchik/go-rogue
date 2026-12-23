@@ -1,0 +1,106 @@
+// Где человек сейчас и как попасть в другое место. Экраны зовут эти функции и ничего не знают друг о друге:
+// какой экран нарисовать, решает app.
+import type { DistrictId } from '@tropa/content'
+import { create } from 'zustand'
+import type { Activity, Route } from './places.ts'
+import { type Address, formatRoute, gameHash, parseAddress } from './routes.ts'
+
+export interface Place {
+  route: Route
+  /** Занятие поверх экрана. */
+  activity: Activity | null
+  /** Растут с каждым переходом: экран и занятие открываются заново, даже если адрес тот же. */
+  visit: number
+  sitting: number
+  hash: string
+  /** Откуда ушли заниматься: шаг тропы или остановка на ветке. Туда вернётся взгляд. */
+  origin: string | null
+  /** Шаг, который только что прошли. Тропа положит на него камень. */
+  fresh: string | null
+  /** Район, чьи цвета просит занятие. */
+  paint: DistrictId | null
+}
+
+export const usePlace = create<Place>()(() => ({
+  route: { screen: 'trail' },
+  activity: null,
+  visit: 0,
+  sitting: 0,
+  hash: '',
+  origin: null,
+  fresh: null,
+  paint: null,
+}))
+export const getPlace = (): Place => usePlace.getState()
+
+const trim = (hash: string) => hash.replace(/\/+$/, '')
+function writeHash(hash: string, replace: boolean): void {
+  if (trim(location.hash.slice(1)) === trim(hash)) return
+  try {
+    history[replace ? 'replaceState' : 'pushState'](null, '', `#${hash}`)
+  } catch {
+    // В чужой рамке адрес менять нельзя.
+  }
+}
+
+function enter({ route, hash, game }: Address, replace: boolean, back?: Route): void {
+  const activity: Activity | null =
+    game === undefined ? null : { kind: 'game', id: game, ...(back && { back }) }
+  usePlace.setState(({ visit, sitting }) => ({
+    route,
+    hash,
+    activity,
+    visit: visit + 1,
+    sitting: sitting + 1,
+    paint: null,
+  }))
+  // Тропа занимает место прежнего шага в истории: см. находку 31.
+  writeHash(hash, replace || route.screen === 'trail')
+}
+
+/** replace: не добавлять шаг в историю браузера. */
+export function go(route: Route, { replace = false } = {}): void {
+  enter({ route, hash: formatRoute(route) }, replace)
+}
+/** Партия по ссылке или запись из истории. */
+export function openGame(id: string, back?: Route): void {
+  enter({ route: { screen: 'play' }, hash: gameHash(id), game: id }, false, back)
+}
+
+/** Имя остановки, к которой вернётся взгляд. */
+export const originOf = (activity: Activity): string | null => {
+  if (activity.kind === 'step') return activity.step
+  if (activity.kind === 'problems') return `problems:${activity.lesson}`
+  return activity.kind === 'position' ? `position:${activity.index}` : null
+}
+export function open(activity: Activity): void {
+  usePlace.setState(({ sitting, origin, fresh }) => ({
+    activity,
+    sitting: sitting + 1,
+    origin: originOf(activity) ?? origin,
+    fresh: activity.kind === 'step' ? null : fresh,
+    paint: null,
+  }))
+}
+/** Встать из-за стола. Без адреса возвращает на тот экран, с которого ушли заниматься. */
+export const close = (to?: Route): void => go(to ?? getPlace().route)
+
+export const markFresh = (step: string): void => usePlace.setState({ fresh: step })
+export const paintAs = (paint: DistrictId): void => usePlace.setState({ paint })
+/** Тропа показала, куда вернулись, и забывает об этом. */
+export const arrive = (): void => usePlace.setState({ origin: null, fresh: null })
+
+/** Открывает экран из адреса и следит за кнопками «Назад» и «Вперёд». */
+export function followAddress(): () => void {
+  const follow = () => {
+    const hash = location.hash.slice(1)
+    if (trim(hash) !== trim(getPlace().hash)) enter(parseAddress(hash), true)
+  }
+  enter(parseAddress(location.hash.slice(1)), true)
+  addEventListener('popstate', follow)
+  addEventListener('hashchange', follow)
+  return () => {
+    removeEventListener('popstate', follow)
+    removeEventListener('hashchange', follow)
+  }
+}

@@ -47,10 +47,14 @@
   --edge: rgb(20 16 50 / 13%);
   --step-done: #2b3048;
 
+  /* Имя персонажа на его цвете. */
+  --name-ink: #241436;
+
   /* Камни в строке текста: одинаковые во всех районах. */
   --stone-black: radial-gradient(circle at 36% 32%, #6b7180, #1b1e28 70%);
   --stone-white: radial-gradient(circle at 36% 32%, #fff, #e2dccf 80%);
   --stone-pale: radial-gradient(circle at 36% 32%, #fff, #d9cbe8 80%);
+  --stone-laid: radial-gradient(circle at 34% 28%, #59607a 0, #2b3048 34%, #171a2b 78%);
   --stone-rim: #c9c0af;
   --stone-rim-night: #8d7db4;
 

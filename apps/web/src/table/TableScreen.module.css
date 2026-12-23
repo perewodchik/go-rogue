@@ -1,0 +1,182 @@
+/*
+ * Сцена на весь экран, лист справа, на узком и высоком окне лист снизу.
+ * --gap отступ от края окна, --low отступ снизу, --sheet ширина листа, --pad поля листа.
+ * На высоком окне: --bar полоса с кнопками, --side сторона доски.
+ * Правый нижний угол всегда занят кнопкой «Замечание». На широком окне лист кончается над ней,
+ * на высоком она садится в угол листа, и последний ряд оставляет ей место: --corner.
+ */
+.stage {
+  --gap: 24px;
+  --low: 90px;
+  --corner: 0px;
+  --sheet: 404px;
+  --pad: 26px;
+  --board-inset: 34px calc(var(--sheet) + var(--gap) * 2) 30px 176px;
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-stage);
+  overflow: hidden;
+  overflow: clip;
+  background: var(--ground2);
+}
+
+.desk {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.desk:focus {
+  outline: 0;
+}
+
+body[data-keys] .desk:focus {
+  --board-outline: 3px solid var(--ink);
+}
+
+/* Слышно, но не видно. */
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.leave,
+.look {
+  position: absolute;
+  left: 24px;
+  z-index: var(--z-corner);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-8);
+  min-height: 46px;
+  padding: var(--s-8) var(--s-20) var(--s-9) var(--s-14);
+  border-radius: var(--r-16);
+  background: var(--paper);
+  font-weight: 800;
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+}
+
+.leave {
+  top: 24px;
+}
+
+.look {
+  bottom: 24px;
+}
+
+.leave svg,
+.look svg {
+  width: 22px;
+  height: 22px;
+}
+
+.leave:hover,
+.look:hover {
+  background: var(--paper2);
+}
+
+/* Длинная подпись ломается на две строки и не заходит на доску. */
+@media (min-width: 1101px) {
+  .leave {
+    max-width: 158px;
+    line-height: 1.15;
+    text-align: left;
+  }
+}
+
+@media (min-width: 1600px) and (min-height: 900px) {
+  .stage {
+    --sheet: 468px;
+    --pad: 32px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .stage {
+    --sheet: 344px;
+    --pad: 20px;
+    --board-inset: 84px calc(var(--sheet) + var(--gap) + 18px) 84px 24px;
+  }
+}
+
+/* Высокое окно: доска во всю ширину, под ней лист. */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .stage {
+    --gap: 16px;
+    --bar: 74px;
+    --low: 12px;
+    --corner: 64px;
+    --side: min(100vw - 48px, 56dvh);
+    --board-inset: var(--bar) auto auto calc(50% - var(--side) / 2);
+    --board-width: var(--side);
+    --board-height: calc(var(--side) * 1.036);
+  }
+
+  .leave {
+    top: 14px;
+    left: var(--gap);
+  }
+
+  .look {
+    top: 14px;
+    right: var(--gap);
+    bottom: auto;
+    left: auto;
+  }
+}
+
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .stage {
+    --pad: 26px;
+  }
+}
+
+@media (max-width: 760px), (max-height: 560px) {
+  .stage {
+    --gap: 8px;
+    --low: 8px;
+    --corner: 56px;
+    --pad: 14px;
+    --bar: 60px;
+    --side: min(100vw - 16px, 46dvh);
+  }
+
+  .leave,
+  .look {
+    top: 8px;
+    min-height: 44px;
+    padding: var(--s-7) var(--s-16) var(--s-8) var(--s-12);
+  }
+}
+
+/* Телефон на боку. */
+@media (min-width: 761px) and (max-height: 560px) {
+  .stage {
+    --board-inset: 10px calc(var(--sheet) + var(--gap) * 2) 10px 124px;
+  }
+
+  .leave {
+    left: 8px;
+    padding-inline: var(--s-8) var(--s-10);
+    font-size: var(--t-small);
+  }
+
+  .look {
+    top: auto;
+    right: auto;
+    bottom: 14px;
+    left: 8px;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 740px) {
+  .stage {
+    --side: min(100vw - 16px, 45dvh);
+  }
+}

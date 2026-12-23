@@ -1,0 +1,26 @@
+import { useI18n } from '@tropa/i18n'
+import { Button, Segmented } from '@tropa/ui'
+import { useState } from 'react'
+import { LookPicker } from './LookPicker.tsx'
+import { LookSwitches } from './LookSwitches.tsx'
+import styles from './LookTray.module.css'
+
+const SWITCHES = ['coords', 'light', 'sound'] as const
+
+/** «Вид» за столом. Одна вкладка за раз, поэтому всё помещается без прокрутки. */
+export function LookTray({ onClose }: { onClose(): void }) {
+  const { t } = useI18n()
+  const [kind, setKind] = useState<'scene' | 'board' | 'stones'>('scene')
+  const names = { scene: t('Сцена'), board: t('Доска'), stones: t('Камни') }
+  const tabs = (['scene', 'board', 'stones'] as const).map((value) => ({ value, label: names[value] }))
+  return (
+    <div className={styles['tray']}>
+      <header>
+        <Segmented tabs label={t('Вид')} options={tabs} value={kind} onChange={setKind} />
+        <Button onClick={onClose}>{t('Готово')}</Button>
+      </header>
+      <LookPicker compact kind={kind} label={names[kind]} />
+      <LookSwitches only={SWITCHES} className={styles['switches']} />
+    </div>
+  )
+}

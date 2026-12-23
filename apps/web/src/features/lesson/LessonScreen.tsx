@@ -1,0 +1,62 @@
+import type { District } from '@tropa/content'
+import { chooseTasks, currentDistrict, findStep, getSaved } from '../../model/index.ts'
+import { type Activity, close } from '../../nav/index.ts'
+import { type Desk, DeskSheet, TableScreen, useDesk } from '../../table/index.ts'
+import { findTopic } from '@tropa/content'
+import { useI18n } from '@tropa/i18n'
+import { useState } from 'react'
+import { homeOf, stepOf } from './exercises.ts'
+import { teachLesson } from './lesson.tsx'
+import { prepareMix, solveMix } from './mix.tsx'
+import { solveLessonProblems, solveMistakes, solveTopic } from './problems.tsx'
+
+/** Занятия, которые проходят за столом с учителем. */
+export type Studies = Extract<Activity, { kind: 'step' | 'problems' | 'topic' | 'mistakes' | 'mix' }>
+interface Plan {
+  district: District
+  isLesson?: boolean
+  run(desk: Desk): Promise<void>
+}
+
+/** Что делать за столом. null: решать нечего. */
+function planOf(activity: Studies): Plan | null {
+  const state = getSaved()
+  const district = currentDistrict(state)
+  switch (activity.kind) {
+    case 'step': {
+      const stop = findStep(activity.step)!
+      return { district: stop.district, isLesson: true, run: (desk) => teachLesson(desk, stop) }
+    }
+    case 'problems':
+      return {
+        district: homeOf(activity.lesson),
+        run: (desk) => solveLessonProblems(desk, activity.lesson),
+      }
+    case 'topic': {
+      const topic = findTopic(activity.topic)
+      const refs = topic ? chooseTasks(state, topic).filter(stepOf) : []
+      if (!refs[0]) return null
+      return { district: homeOf(refs[0].lesson), run: (desk) => solveTopic(desk, activity.topic, refs) }
+    }
+    case 'mistakes': {
+      const refs = state.fix.filter(stepOf)
+      return refs.length ? { district, run: (desk) => solveMistakes(desk, district, refs) } : null
+    }
+    case 'mix': {
+      const mix = prepareMix(activity.items)
+      return mix.items.length ? { district, run: (desk) => solveMix(desk, district, mix) } : null
+    }
+  }
+}
+
+export function LessonScreen({ activity }: { activity: Studies }) {
+  const { t } = useI18n()
+  const [plan] = useState(() => planOf(activity))
+  const desk = useDesk(async (opened) => (plan ? plan.run(opened) : close()))
+  if (!desk || !plan) return null
+  return (
+    <TableScreen desk={desk} district={plan.district} leaveLabel={plan.isLesson ? undefined : t('Закончить')}>
+      <DeskSheet desk={desk} />
+    </TableScreen>
+  )
+}

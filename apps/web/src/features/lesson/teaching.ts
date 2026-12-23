@@ -1,0 +1,48 @@
+import { type LessonStep, topicOfLesson } from '@tropa/content'
+import type { Lesson, PersonId, Topic } from '@tropa/content'
+import { addMistake, record } from '../../model/index.ts'
+import { close, type Route } from '../../nav/index.ts'
+import type { Desk, SheetContent } from '../../table/index.ts'
+
+/** Кто учит, за каким столом и ради чего. */
+export interface Teaching {
+  desk: Desk
+  mentor: PersonId
+  /** Урок. Нет: решают задачи. */
+  lesson?: Lesson
+  /** Темы вперемешку: называем их только после ответа. */
+  mix?: { onAnswer(clean: boolean): void }
+  /** Сколько вопросов решили раньше: смесь можно бросить и продолжить. */
+  before?: number
+}
+export type Step = LessonStep & {
+  /** Цель без названия приёма. Есть у задач в смеси. */
+  aim?: string
+}
+export interface StepContext extends Teaching {
+  steps: NonNullable<SheetContent['steps']>
+  last: boolean
+}
+/** Показали, решено с первого раза или с ошибками. */
+export type StepResult = 'shown' | 'clean' | 'miss'
+
+export const manualPage = (topic: Topic): Route => ({
+  screen: 'book',
+  place: { shelf: 'manual', page: topic.page },
+})
+export const topicOf = (step: Step): Topic | undefined => step.ref && topicOfLesson(step.ref.lesson)
+
+/** Встать из-за стола посреди занятия. */
+export function leaveFor(desk: Desk, route: Route): never {
+  desk.leave()
+  close(route)
+  throw desk.signal.reason
+}
+
+/** Запоминает каждый ответ. misses: сколько раз уже ошиблись, вместе с этим. */
+export function tellAnswer({ ref }: Step, { mix }: Teaching, ok: boolean, misses: number): void {
+  if (!ref) return
+  if (!ok) addMistake(ref)
+  const first = ok ? !misses : misses === 1
+  record({ type: 'answer', ref, ok, first, hint: ok && misses > 1, mix: !!mix })
+}
