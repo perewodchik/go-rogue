@@ -52,6 +52,27 @@
   --wood: #b98559;
   --wood-dark: #8f6244;
 
+  /* Вывески и дощечки тропы: столбы, перекладина, доска ветки, до которой не дошли. */
+  --post: #8f694d;
+  --beam: #c1936a;
+  --plank: #d8ab74;
+  --plank-light: #e3bc8a;
+  --plank-edge: #a9774f;
+  --plank-ink: #3a2519;
+  --plank-far: #e6cdaa;
+  --plank-far-edge: #c4a27c;
+  --plank-far-ink: #5b4534;
+
+  /* Камни шагов: пройденный и соперник. Отметка одинакова днём и ночью. */
+  --done-glint: #636c8c;
+  --done-top: #2b3048;
+  --done-rim: #1a1d30;
+  --done-edge: #10121f;
+  --rival: #fffdf6;
+  --rival-edge: #d6cdb8;
+  --stone-shade: rgb(30 24 60 / 12%);
+  --passed: #17805a;
+
   /* Имя персонажа на его цвете. */
   --name-ink: #241436;
 

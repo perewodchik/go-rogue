@@ -1,0 +1,220 @@
+/* шаг: круг с толщиной вниз. Середина круга это точка раскладки, от неё же идут кольца */
+.node {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.stone {
+  position: absolute;
+  z-index: var(--z-content);
+  left: calc(-1 * var(--r));
+  top: calc(-1 * var(--r));
+  width: calc(2 * var(--r));
+  height: calc(2 * var(--r));
+  border-radius: var(--r-round);
+  display: grid;
+  place-items: center;
+  font: 800 var(--t-27)/1 var(--font-text);
+  transition: transform var(--time-120);
+}
+.stone:hover {
+  transform: translateY(-3px);
+}
+.stone:active {
+  transform: translateY(3px);
+}
+.done .stone {
+  color: white;
+  background:
+    radial-gradient(ellipse 26% 14% at 32% 24%, var(--done-glint) 98%, transparent),
+    radial-gradient(circle at 44% 41%, var(--done-top) 0 62%, var(--done-rim) 63%);
+  box-shadow:
+    0 var(--lift-7) 0 var(--done-edge),
+    0 11px 0 4px var(--stone-shade);
+}
+.now .stone {
+  color: var(--accent-ink);
+  background: var(--accent);
+  box-shadow: 0 var(--lift-7) 0 var(--accent-2);
+}
+.lock .stone {
+  color: var(--soft);
+  background:
+    linear-gradient(var(--road2), var(--road2)) 50% / 3px 100% no-repeat,
+    linear-gradient(var(--road2), var(--road2)) 50% / 100% 3px no-repeat,
+    var(--road);
+  box-shadow: inset 0 0 0 var(--ring-4) var(--road2);
+}
+.lock .stone b {
+  background: var(--road);
+  padding: var(--s-3) var(--s-5);
+  border-radius: var(--r-8);
+}
+/* Кольцо повторяет форму шага вместе с его толщиной снизу, поэтому расходится ровно от середины. */
+.ring {
+  position: absolute;
+  left: calc(-1 * var(--r));
+  top: calc(-1 * var(--r));
+  width: calc(2 * var(--r));
+  height: calc(2 * var(--r) + 7px);
+  border-radius: var(--r);
+  background: var(--accent);
+  opacity: 0;
+  animation: ring var(--time-2400) cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  pointer-events: none;
+}
+.ring.two {
+  animation-delay: var(--time-1200);
+}
+.story .ring {
+  border-radius: var(--r-26) var(--r-26) var(--r-26) var(--r-10);
+}
+@keyframes ring {
+  from {
+    transform: none;
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1.62);
+    opacity: 0;
+  }
+}
+.node.duel .stone {
+  background: var(--rival);
+  box-shadow:
+    0 var(--lift-8) 0 var(--rival-edge),
+    0 13px 0 5px var(--stone-shade);
+}
+.node.duel .face {
+  width: calc(2 * var(--r) - 16px);
+  height: calc(2 * var(--r) - 16px);
+}
+.node.duel.now .stone {
+  background: var(--accent);
+  box-shadow: 0 var(--lift-7) 0 var(--accent-2);
+}
+.node.duel.lock .stone {
+  background: var(--road);
+  box-shadow: inset 0 0 0 var(--ring-4) var(--road2);
+}
+.node.duel.lock .face {
+  filter: grayscale(1) opacity(0.45);
+}
+.node.story .stone {
+  border-radius: var(--r-26) var(--r-26) var(--r-26) var(--r-10);
+}
+.node.story .stone svg {
+  width: 40px;
+  height: 40px;
+}
+.won {
+  color: white;
+  pointer-events: none;
+  position: absolute;
+  z-index: var(--z-raised);
+  left: 24px;
+  top: 22px;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-round);
+  background: var(--ok);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 var(--ring-4) var(--road);
+}
+.won svg {
+  width: 18px;
+}
+.tag {
+  position: absolute;
+  font: 800 var(--t-body)/1.25 var(--font-text);
+  text-wrap: balance;
+  pointer-events: none;
+  text-shadow:
+    0 0 3px var(--ground),
+    0 0 6px var(--ground),
+    0 0 9px var(--ground);
+}
+.tag.l {
+  text-align: right;
+}
+.tag.c {
+  text-align: center;
+}
+.tag small {
+  display: block;
+  font-size: var(--t-caption);
+  color: var(--soft);
+}
+.tag.tag.far {
+  color: var(--soft);
+}
+
+/* ветки: светлые остановки, у пройденных зелёная отметка */
+.node.branch .stone {
+  background: var(--cloth);
+  color: var(--cloth-ink);
+  box-shadow: 0 var(--lift-6) 0 var(--cloth2);
+}
+.node.branch .stone svg {
+  width: 32px;
+  height: 32px;
+}
+.node.page .stone {
+  border-radius: var(--r-16);
+}
+.node.branch.lock .stone {
+  color: var(--soft);
+  background: color-mix(in srgb, var(--road), var(--road2) 45%);
+  box-shadow: inset 0 0 0 var(--ring-3) color-mix(in srgb, var(--road2), var(--ink) 14%);
+}
+.node.branch.lock .stone svg {
+  opacity: 0.6;
+}
+.node.branch.done::after {
+  pointer-events: none;
+  content: '';
+  position: absolute;
+  z-index: var(--z-raised);
+  left: 12px;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--r-round);
+  background: var(--passed)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.5 3.5 6.5-7.5'/%3E%3C/svg%3E");
+  box-shadow: 0 0 0 var(--ring-3) var(--road);
+}
+.node.notes .stone {
+  border-radius: var(--r-14);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-6) 0 var(--line);
+}
+.node.notes .face {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-9);
+}
+.node.notes.lock .face {
+  filter: grayscale(1) opacity(0.5);
+}
+
+@media (max-width: 760px) {
+  .tag {
+    font-size: var(--t-caption);
+  }
+  .tag small {
+    font-size: var(--t-13);
+  }
+  .stone {
+    font-size: var(--t-24);
+  }
+  .node.branch .stone svg {
+    width: 27px;
+    height: 27px;
+  }
+  .node.story .stone svg {
+    width: 34px;
+    height: 34px;
+  }
+}

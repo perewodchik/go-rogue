@@ -1,0 +1,26 @@
+.soft {
+  color: var(--soft);
+}
+.small {
+  color: var(--soft);
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+.row {
+  display: flex;
+  gap: var(--s-14);
+  align-items: center;
+}
+.row .face {
+  width: 62px;
+  height: 62px;
+}
+.row svg {
+  flex: none;
+}
+.faces {
+  display: flex;
+}
+.faces .face + .face {
+  margin-left: calc(-1 * var(--s-18));
+}

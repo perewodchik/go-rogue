@@ -1,11 +1,11 @@
 import noteData from './data/built/notes.json' with { type: 'json' }
-import titles from './data/built/page-titles.json' with { type: 'json' }
+import pages from './data/built/page-index.json' with { type: 'json' }
 import type { Manual, Note } from './book-types.ts'
 
 export const notes = noteData as unknown as Note[]
 
-/** Названия страниц учебника: они нужны тропе и навыкам раньше самого учебника. */
-export const pageTitles: Record<string, string> = titles
+/** Название и главная мысль каждой страницы учебника: они нужны тропе и навыкам раньше самого учебника. */
+export const manualIndex: Record<string, { title: string; lead: string }> = pages
 
 let loaded: Promise<Manual> | undefined
 /** Учебник загружается, когда его открыли. */

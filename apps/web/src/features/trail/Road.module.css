@@ -1,0 +1,78 @@
+/* Пейзаж это готовая разметка, поэтому рисунок в ней находим по месту. */
+.path {
+  position: relative;
+  margin-top: calc(-1 * var(--s-1));
+}
+.landscape > svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+/* вывеска раздела: ткань на двух столбах поперёк дороги, стоит на гребне холма */
+.sign {
+  position: absolute;
+  height: 42px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  color: var(--cloth-ink);
+  font: 800 var(--t-18)/1 var(--font-text);
+  white-space: nowrap;
+  background: linear-gradient(rgb(255 255 255 / 20%) 0 8px, transparent 0), var(--cloth);
+  border-radius: var(--r-4) var(--r-4) var(--r-9) var(--r-9);
+  box-shadow: 0 var(--lift-4) 0 var(--cloth2);
+}
+.sign::before {
+  content: '';
+  position: absolute;
+  z-index: var(--z-under);
+  left: -13px;
+  right: -13px;
+  top: -5px;
+  height: 11px;
+  border-radius: var(--r-6);
+  background: linear-gradient(var(--beam) 55%, var(--post) 0);
+}
+.sign::after {
+  content: '';
+  position: absolute;
+  z-index: var(--z-under);
+  left: -5px;
+  right: -5px;
+  top: 0;
+  height: 72px;
+  background: linear-gradient(90deg, var(--post) 9px, transparent 0 calc(100% - 9px), var(--post) 0);
+}
+/* табличка ветки: дощечка у края поляны */
+.board {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: var(--s-7) var(--s-10) var(--s-8);
+  text-align: center;
+  font: 800 var(--t-ui)/1.22 var(--font-text);
+  color: var(--plank-ink);
+  background: linear-gradient(var(--plank-light), var(--plank));
+  border-radius: var(--r-9);
+  box-shadow: 0 var(--lift-4) 0 var(--plank-edge);
+}
+.board.closed {
+  color: var(--plank-far-ink);
+  background: var(--plank-far);
+  box-shadow: 0 var(--lift-4) 0 var(--plank-far-edge);
+}
+
+@media (max-width: 760px) {
+  .sign {
+    font-size: var(--t-ui);
+    height: 36px;
+  }
+  .sign::after {
+    height: 58px;
+  }
+  .board {
+    font-size: var(--t-13);
+    padding: var(--s-5) var(--s-6) var(--s-6);
+  }
+}

@@ -95,7 +95,7 @@ boardLooks, stoneLooks, scenes          // добавить вид = одна з
 ```ts
 lessons: Lesson[]; problems: Record<LessonId, Problem[]>; positions: PlayPosition[]; program: Stage[]
 lessonSteps(lesson): LessonStep[]; problemSteps(lesson)   // показать, решить, выбрать, снять мёртвых
-notes: Note[]; loadManual(): Promise<Manual>; pageTitles   // учебник загружается, когда его открыли
+notes: Note[]; loadManual(): Promise<Manual>; manualIndex   // учебник загружается, когда его открыли
 districts; route; people; heroes; stories; rivalLines; topics; topicGroups
 ```
 
@@ -188,7 +188,7 @@ type ErrorCode = 'auth' | 'taken' | 'conflict' | 'slow' | …
 |---|---|
 | `places.ts` | Типы `Route` (экран со своим адресом) и `Activity` (занятие поверх него) |
 | `routes.ts` | Адрес в экран и обратно, список в [02-data.md](02-data.md#адреса) |
-| `navigation.ts` | `go`, `open`, `openGame`, `close`, кнопка «Назад», куда вернуться (`origin`) и какой шаг только что пройден (`fresh`) |
+| `navigation.ts` | `go`, `open`, `openGame`, `close`, `settle` (экран уточнил, что показывает), кнопка «Назад», куда вернуться (`origin`) и какой шаг только что пройден (`fresh`) |
 | `escape.ts` | `useEscape`: Escape закрывает то, что открыли последним |
 
 *Зависит от:* ничего, кроме типов `content` и `protocol`. *Откуда:* `T.go`, `T.from`, `T.justDone` из `ui/shell.js`.
@@ -287,7 +287,7 @@ stateDiagram-v2
 
 | Папка | Экран | Главное внутри | Откуда |
 |---|---|---|---|
-| `trail` | Тропа | `layout/` раскладка дороги, чистые функции от шагов и ширины; `landscape/` холмы, река, сценки; `gates/` ворота и полёт; `StepCard`, `NextStep`, `Journey` | `ui/trail.js`, `ui/land.js`, `ui/gate.js`, `data/scenery.js`, `ui/story.js` частично |
+| `trail` | Тропа | `layout/` раскладка дороги, чистые функции от шагов и ширины; `landscape/` холмы, река, сценки; `gates/` ворота и полёт; `Road` дорога с камнями и карточкой; `NextStep`, `Journey` боковые колонки; `arrival.ts` куда смотрит тропа, когда на неё пришли | `ui/trail.js`, `ui/land.js`, `ui/gate.js`, `data/scenery.js`, `ui/story.js` частично |
 | `story` | Сюжет | `story` порядок реплик и ответы, `StoryScreen` | `ui/story.js` |
 | `lesson` | Урок и задачи за столом | `show`, `solve`, `questions` виды шагов, `refute` ответ на неверный ход, `lesson`, `problems`, `mix` занятия целиком | `ui/lesson.js` |
 | `drills` | Вкладка «Задачи» | `choose-main` какое дело главное, `next-lesson` что добавит урок, `topic-tasks` счёт по теме, `TopicCard`, `MainBanner` | `ui/drills.js` |

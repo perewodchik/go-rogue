@@ -1,4 +1,5 @@
 import { useI18n } from '@tropa/i18n'
+import { cx } from '@tropa/ui'
 import { usePlace } from '../nav/index.ts'
 import { ActivityScreen } from './activities.tsx'
 import { Menu } from './Menu.tsx'
@@ -14,7 +15,11 @@ export function App() {
   return (
     <>
       <Menu hidden={!!activity} />
-      <main key={`${visit} ${lang}`} className={styles['frame']} inert={!!activity}>
+      <main
+        key={`${visit} ${lang}`}
+        className={cx(styles['frame'], route.screen === 'trail' && styles['whole'])}
+        inert={!!activity}
+      >
         {showPage(route)}
       </main>
       {activity && <ActivityScreen key={sitting} activity={activity} />}

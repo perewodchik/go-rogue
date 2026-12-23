@@ -1,0 +1,71 @@
+import { type District, districts } from '@tropa/content'
+import { useI18n } from '@tropa/i18n'
+import { Icon } from '@tropa/ui'
+import type { CSSProperties } from 'react'
+import { artUrl, type Saved, stagesOf } from '../../model/index.ts'
+import type { Frame, Vista as Seat } from './layout/frame.ts'
+import { districtText } from './texts.ts'
+import type { Travel } from './travel.ts'
+import styles from './Vista.module.css'
+
+/** Верх района: рисунок места и название поверх него. */
+export function Vista(props: {
+  district: District
+  state: Saved
+  frame: Frame
+  seat: Seat
+  onTravel?: Travel
+}) {
+  const { district, state, frame, seat, onTravel } = props
+  const i18n = useI18n()
+  const { t } = i18n
+  const name = t(district.name)
+  const place = {
+    '--left': `${frame.left}px`,
+    '--right': `${frame.right}px`,
+    height: seat.low,
+  } as CSSProperties
+  const hop = (to: District | undefined, icon: 'prev' | 'next') =>
+    !!to && !frame.left && <Hop to={to} icon={icon} onTravel={onTravel} />
+  const at = districts.indexOf(district)
+  return (
+    <header className={styles['vista']} style={place}>
+      <img
+        className={styles['art']}
+        src={artUrl(district.picture)}
+        alt={t('Рисунок: {t}', { t: name })}
+        style={{ left: seat.left, top: seat.top, width: seat.w, height: seat.h }}
+      />
+      <div className={styles['title']}>
+        <div>
+          {hop(districts[at - 1], 'prev')}
+          <h1>{name}</h1>
+          {hop(districts[at + 1], 'next')}
+        </div>
+        <p>
+          {t('{k} кю', { k: kyuRange(district) })}
+          <i />
+          {districtText(state, district, i18n)}
+        </p>
+      </div>
+    </header>
+  )
+}
+const kyuRange = (district: District): string =>
+  district.id === 'salon' ? '6–2' : stagesOf(district)[0]!.kyu.replace(/\s*кю$/, '')
+
+function Hop({ to, icon, onTravel }: { to: District; icon: 'prev' | 'next'; onTravel?: Travel }) {
+  const { t } = useI18n()
+  const name = t(to.name)
+  return (
+    <button
+      type="button"
+      className={styles['hop']}
+      aria-label={name}
+      title={name}
+      onClick={() => onTravel?.(to)}
+    >
+      <Icon name={icon} />
+    </button>
+  )
+}

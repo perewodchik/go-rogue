@@ -1,0 +1,93 @@
+.vista {
+  --gutter: 42px;
+
+  position: relative;
+  overflow: hidden;
+  background: var(--sky);
+}
+.art {
+  position: absolute;
+  max-width: none;
+  mask: linear-gradient(transparent, black 7%);
+}
+.title {
+  position: absolute;
+  z-index: var(--z-raised);
+  left: 0;
+  right: 0;
+  top: calc(var(--top) + 14px);
+  padding: 0 calc(var(--right) + var(--gutter)) 0 calc(var(--left) + var(--gutter));
+  display: grid;
+  justify-items: center;
+  gap: var(--s-4);
+  text-align: center;
+  text-shadow:
+    0 0 5px var(--sky),
+    0 0 12px var(--sky);
+}
+.title > div {
+  display: flex;
+  align-items: center;
+  gap: var(--s-16);
+}
+.vista h1 {
+  font-size: clamp(var(--t-34), 3.7vw, var(--t-60));
+}
+.vista p {
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+}
+.vista p i {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-round);
+  background: currentColor;
+  opacity: 0.45;
+}
+.hop {
+  flex: none;
+  text-shadow: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-round);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-3) 0 var(--edge);
+}
+.hop:hover {
+  background: var(--paper2);
+}
+.hop svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 1239px) {
+  .vista {
+    --gutter: 24px;
+  }
+}
+@media (max-width: 760px) {
+  .vista {
+    --gutter: 16px;
+  }
+  .title {
+    top: 18px;
+  }
+  .vista h1 {
+    font-size: var(--t-title-m);
+  }
+  .title > div {
+    gap: var(--s-10);
+  }
+  .vista p {
+    font-size: var(--t-small);
+  }
+  .hop {
+    width: 40px;
+    height: 40px;
+  }
+}

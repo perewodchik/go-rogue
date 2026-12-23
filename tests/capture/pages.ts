@@ -10,7 +10,7 @@ import { progressAt, STATES } from '../support/states.ts'
 const CHANCE = 0.37
 const TALL = 2900
 /** Меню и замечание снимает screens.ts, здесь важна только страница. */
-const HIDE = `#nav, .brand, .plate, #fb, .fb { display: none !important }
+const HIDE = `header:has(nav), div:has(+ header nav), #nav, .brand, .plate, #fb, .fb { display: none !important }
 body::before { display: none !important }`
 
 const mixed = progressAt(24, 7, { skill: true, fix: 2 })
@@ -41,6 +41,13 @@ const PAGES: { name: string; hash: string; state: object; langs?: string[] }[] =
       },
     },
   },
+  { name: 'trail-tea', hash: 'trail/tea', state: STATES[5]!.state, langs: ['ru', 'en', 'zh'] },
+  { name: 'trail-tea-done', hash: 'trail/tea', state: STATES[19]!.state },
+  { name: 'trail-market', hash: 'trail/market', state: mixed, langs: ['ru', 'en', 'zh'] },
+  { name: 'trail-temple', hash: 'trail/temple', state: STATES[5]!.state, langs: ['ru', 'zh'] },
+  { name: 'trail-port', hash: 'trail/port', state: STATES[5]!.state },
+  { name: 'trail-school', hash: 'trail/school', state: STATES[5]!.state },
+  { name: 'trail-salon', hash: 'trail/salon', state: STATES[5]!.state, langs: ['ru', 'en'] },
 ]
 
 async function main(which: Target, filter: string) {

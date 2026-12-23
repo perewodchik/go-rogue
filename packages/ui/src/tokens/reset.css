@@ -62,8 +62,12 @@ a {
   color: inherit;
 }
 
-:focus-visible {
+/* Скругление только тем, у кого нет своего: порядок файлов в сборке не должен решать. */
+:where(:focus-visible) {
   border-radius: var(--r-12);
+}
+
+:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 3px;
 }

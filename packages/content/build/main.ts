@@ -29,7 +29,7 @@ saveData('program', buildProgram(new Set(lessons.map(({ id }) => id))))
 saveData('problem-counts', countTopics())
 saveData('notes', notes)
 saveData('manual', manual)
-saveData('page-titles', Object.fromEntries(manual.pages.map(({ id, title }) => [id, title])))
+saveData('page-index', Object.fromEntries(manual.pages.map(({ id, title, lead }) => [id, { title, lead }])))
 
 // Ссылки смотрим в том, что приложение загрузит: поэтому после записи.
 const { verifyLinks } = await import('./verify-links.ts')

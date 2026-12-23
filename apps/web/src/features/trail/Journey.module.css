@@ -1,0 +1,90 @@
+.journey {
+  position: absolute;
+  z-index: var(--z-tray);
+  top: 0;
+  bottom: 0;
+  padding: calc(var(--top) + var(--s-18)) 0 var(--s-40);
+  pointer-events: none;
+  left: 32px;
+  width: 268px;
+}
+.journey > div {
+  position: sticky;
+  top: calc(var(--top) + 18px);
+  display: grid;
+  pointer-events: auto;
+  padding: var(--s-20) var(--s-10) var(--s-12);
+  border-radius: var(--r-24);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-7) 0 var(--edge);
+  gap: var(--s-8);
+}
+.journey h2 {
+  font-size: var(--t-lead);
+  padding: 0 var(--s-12);
+}
+.journey ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.journey ol::before {
+  content: '';
+  position: absolute;
+  left: 29px;
+  top: 26px;
+  bottom: 26px;
+  width: 4px;
+  border-radius: var(--r-4);
+  background: var(--line);
+}
+.journey li button {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--s-14);
+  min-height: 58px;
+  padding: var(--s-6) var(--s-12) var(--s-6) var(--s-16);
+  border-radius: var(--r-16);
+  text-align: left;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.journey li button:hover {
+  background: color-mix(in srgb, var(--paper2) 70%, transparent);
+}
+.journey li button[aria-current] {
+  background: var(--paper2);
+}
+.journey li i {
+  color: white;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-round);
+  background: var(--district);
+  box-shadow: 0 0 0 var(--ring-4) var(--paper);
+  display: grid;
+  place-items: center;
+}
+.journey li i svg {
+  width: 17px;
+}
+.journey .far i {
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 var(--ring-4) var(--line),
+    0 0 0 var(--ring-4) var(--paper);
+}
+.journey .far {
+  color: var(--soft);
+}
+.journey small {
+  display: block;
+  margin-top: var(--s-2);
+  font-size: var(--t-caption);
+  font-weight: 700;
+  color: var(--soft);
+}

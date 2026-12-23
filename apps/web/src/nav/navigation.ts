@@ -7,6 +7,8 @@ import { type Address, formatRoute, gameHash, parseAddress } from './routes.ts'
 
 export interface Place {
   route: Route
+  /** Экран, который был до этого. Первый экран: null. */
+  previous: Route['screen'] | null
   /** Занятие поверх экрана. */
   activity: Activity | null
   /** Растут с каждым переходом: экран и занятие открываются заново, даже если адрес тот же. */
@@ -23,6 +25,7 @@ export interface Place {
 
 export const usePlace = create<Place>()(() => ({
   route: { screen: 'trail' },
+  previous: null,
   activity: null,
   visit: 0,
   sitting: 0,
@@ -46,8 +49,9 @@ function writeHash(hash: string, replace: boolean): void {
 function enter({ route, hash, game }: Address, replace: boolean, back?: Route): void {
   const activity: Activity | null =
     game === undefined ? null : { kind: 'game', id: game, ...(back && { back }) }
-  usePlace.setState(({ visit, sitting }) => ({
+  usePlace.setState(({ visit, sitting, route: old }) => ({
     route,
+    previous: visit ? old.screen : null,
     hash,
     activity,
     visit: visit + 1,
@@ -62,6 +66,8 @@ function enter({ route, hash, game }: Address, replace: boolean, back?: Route): 
 export function go(route: Route, { replace = false } = {}): void {
   enter({ route, hash: formatRoute(route) }, replace)
 }
+/** Экран уточнил, что показывает: сюда вернёт «Встать из-за стола». Адрес остаётся как набран. */
+export const settle = (route: Route): void => usePlace.setState({ route })
 /** Партия по ссылке или запись из истории. */
 export function openGame(id: string, back?: Route): void {
   enter({ route: { screen: 'play' }, hash: gameHash(id), game: id }, false, back)
@@ -73,11 +79,12 @@ export const originOf = (activity: Activity): string | null => {
   if (activity.kind === 'problems') return `problems:${activity.lesson}`
   return activity.kind === 'position' ? `position:${activity.index}` : null
 }
-export function open(activity: Activity): void {
+/** from: куда вернётся взгляд, если это не сама остановка. */
+export function open(activity: Activity, from = originOf(activity)): void {
   usePlace.setState(({ sitting, origin, fresh }) => ({
     activity,
     sitting: sitting + 1,
-    origin: originOf(activity) ?? origin,
+    origin: from ?? origin,
     fresh: activity.kind === 'step' ? null : fresh,
     paint: null,
   }))

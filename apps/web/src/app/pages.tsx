@@ -1,14 +1,14 @@
 // Какому адресу какой экран.
 import type { ReactNode } from 'react'
 import { DrillsScreen } from '../features/drills/index.ts'
+import { TrailScreen } from '../features/trail/index.ts'
 import type { Route, ScreenName } from '../nav/index.ts'
-import { FirstPage } from './FirstPage.tsx'
 
-/** Остальные экраны появятся на этапах 5–8. */
-const later = () => <FirstPage />
+/** Остальные экраны появятся на этапах 6–8. */
+const later = () => null
 
 const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) => ReactNode } = {
-  trail: later,
+  trail: ({ district }) => <TrailScreen district={district} />,
   book: later,
   drills: () => <DrillsScreen />,
   play: later,

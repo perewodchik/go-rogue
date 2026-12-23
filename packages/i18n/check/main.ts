@@ -3,6 +3,11 @@ import { loadDictionary } from '../src/dictionaries.ts'
 import { flaw } from './rules.ts'
 import { collectSources } from './sources.ts'
 
+/** Прототип показывает их по-русски на всех языках, находка 33. Появится перевод: уберите отсюда. */
+const KNOWN = new Set([
+  '{n} задача без подсказок|{n} задачи без подсказок|{n} задач без подсказок',
+  '{n} ошибка на повторение|{n} ошибки на повторение|{n} ошибок на повторение',
+])
 const full = process.argv.includes('--list')
 const sources = collectSources()
 let failed = false
@@ -14,7 +19,7 @@ function report(title: string, lines: string[]) {
 
 for (const lang of ['en', 'zh'] as const) {
   const dictionary = await loadDictionary(lang)
-  const missing = [...sources].filter((key) => !Object.hasOwn(dictionary, key))
+  const missing = [...sources].filter((key) => !Object.hasOwn(dictionary, key) && !KNOWN.has(key))
   const extra = Object.keys(dictionary).filter((key) => !sources.has(key))
   const flaws = Object.entries(dictionary).flatMap(([key, translation]) => {
     const why = flaw(lang, key, translation)

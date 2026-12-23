@@ -7,9 +7,9 @@ import {
   districts,
   heroes,
   loadManual,
+  manualIndex,
   type ManualStep,
   notes,
-  pageTitles,
   people,
   rivalLines,
   route,
@@ -124,5 +124,5 @@ test('учебник', async () => {
   )
   const parts = manual.parts.map(({ id, title, about, pages }) => ({ id, t: title, about, pages }))
   expect(plain({ parts, pages })).toEqual(box.TropaManual)
-  expect(Object.keys(pageTitles)).toHaveLength(pages.length)
+  expect(Object.keys(manualIndex)).toHaveLength(pages.length)
 })

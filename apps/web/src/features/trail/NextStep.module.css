@@ -1,0 +1,70 @@
+.next {
+  position: absolute;
+  z-index: var(--z-tray);
+  top: 0;
+  bottom: 0;
+  padding: calc(var(--top) + var(--s-18)) 0 var(--s-40);
+  pointer-events: none;
+  right: 32px;
+  width: 316px;
+}
+.next > div {
+  position: sticky;
+  top: calc(var(--top) + 18px);
+  display: grid;
+  pointer-events: auto;
+  gap: var(--s-16);
+}
+.slab,
+.rows {
+  padding: var(--s-22) var(--s-22) var(--s-26);
+  border-radius: var(--r-24);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-7) 0 var(--edge);
+  display: grid;
+  gap: var(--s-12);
+}
+.kicker {
+  font-weight: 800;
+  font-size: var(--t-small);
+  color: var(--soft);
+}
+.rows {
+  padding: var(--s-8);
+  gap: var(--s-2);
+}
+.rows button {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  padding: var(--s-10);
+  border-radius: var(--r-16);
+  text-align: left;
+}
+.rows button:hover {
+  background: var(--paper2);
+}
+.rows .face,
+.rows .sign {
+  width: 46px;
+  height: 46px;
+}
+.sign {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-12);
+  background: var(--paper2);
+}
+.sign svg {
+  width: 28px;
+  height: 28px;
+}
+.rows b {
+  display: block;
+  line-height: 1.25;
+}
+.rows small {
+  font-size: var(--t-caption);
+  color: var(--soft);
+}

@@ -11,6 +11,7 @@ export {
   originOf,
   paintAs,
   type Place,
+  settle,
   usePlace,
 } from './navigation.ts'
 export type * from './places.ts'
