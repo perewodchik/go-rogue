@@ -1,1 +1,5 @@
-export {}
+export { Board, colorOf, replay, sideOf, type PlayResult, type Refusal } from './board.ts'
+export { BLACK, EMPTY, Grid, lastLiberty, NOWHERE, otherSide, WHITE, type Side } from './grid.ts'
+export { handicapPoints, maxHandicap } from './handicap.ts'
+export { coordsOf, isPoint, pointAt } from './point.ts'
+export { otherColor, type Color, type Move, type Point, type Position } from './types.ts'
