@@ -1,0 +1,573 @@
+{
+  "0.02": [
+    {
+      "id": "beginnersendgameexercise2",
+      "size": 19,
+      "black": ["ga", "ha", "gb", "jb", "kb", "gc", "hc", "ic"],
+      "white": ["ia", "la", "hb", "ib", "lb", "jc", "kc", "lc"],
+      "line": ["Bja"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Снимите три белых камня одним ходом",
+      "source": "https://senseis.xmp.net/?BeginnersEndgameExercise2"
+    },
+    {
+      "id": "beginnerexercise49",
+      "size": 19,
+      "black": ["qa", "ob", "rb", "sb", "oc", "pc", "qc", "rc"],
+      "white": ["pa", "ra", "lb", "nb", "nc", "sc", "nd", "od", "pd", "qd", "rd"],
+      "line": ["Bsa"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Снимите белый камень в углу",
+      "source": "https://senseis.xmp.net/?BeginnerExercise49"
+    }
+  ],
+  "0.09": [
+    {
+      "id": "beginnerexercise205",
+      "size": 19,
+      "black": [
+        "ha", "ia", "ka", "bb", "eb", "jb", "kb", "cc", "fc", "hc", "ic", "cd", "gd", "hd", "jd", "ce", "if",
+        "cg", "dg", "gg", "hg", "bh", "eh"
+      ],
+      "white": ["ga", "cb", "db", "gb", "hb", "ib", "dc", "gc", "dd", "ed", "fd", "ge", "df", "ef", "ff", "gf"],
+      "line": ["Bja"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Два чёрных камня у края в атари. Спасите их",
+      "source": "https://senseis.xmp.net/?BeginnerExercise205"
+    },
+    {
+      "id": "kyuexercise98",
+      "size": 19,
+      "black": [
+        "bm", "cn", "en", "bo", "eo", "go", "ap", "bp", "cp", "ep", "hp", "ip", "bq", "eq", "iq", "br", "gr",
+        "ir", "kr", "bs", "hs"
+      ],
+      "white": ["co", "do", "dp", "cq", "dq", "fq", "gq", "hq", "dr", "er", "hr", "cs", "es", "gs"],
+      "line": ["Bfs"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Чёрный камень внизу в атари. Спасите его, сняв белый",
+      "source": "https://senseis.xmp.net/?KyuExercise98"
+    }
+  ],
+  "0.10": [
+    {
+      "id": "beginnerexercise63",
+      "size": 19,
+      "black": ["ba", "ea", "ab", "bb", "fb", "cc", "dc", "ec"],
+      "white": ["da", "cb", "gb", "bc", "fc", "hc", "bd", "cd", "dd", "ed", "fd"],
+      "line": ["Bca", "Wac", "Bdb"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Найдите двойное атари, от которого не спастись",
+      "source": "https://senseis.xmp.net/?BeginnerExercise63"
+    },
+    {
+      "id": "beginnerexercise36",
+      "size": 19,
+      "black": ["gh", "hh", "ih", "kh", "lh", "gi", "ii", "ji", "hj", "kj", "lj", "hk", "ik", "jk"],
+      "white": [
+        "gg", "hg", "ig", "jg", "kg", "lg", "fh", "jh", "mh", "fi", "mi", "gj", "jj", "mj", "gk", "kk", "lk",
+        "mk", "gl", "hl", "il", "jl"
+      ],
+      "line": ["Wki"],
+      "alternatives": [],
+      "task": "Белые ходят. Найдите двойное атари, от которого не спастись",
+      "source": "https://senseis.xmp.net/?BeginnerExercise36"
+    },
+    {
+      "id": "xuanxuanqijingproblem266",
+      "size": 19,
+      "black": ["qm", "pn", "qo", "ro", "so", "pp", "pq", "rq", "pr", "ps", "ss"],
+      "white": ["oo", "po", "op", "qp", "rp", "sp", "mq", "qq", "nr", "rr", "qs"],
+      "line": ["Bqr"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Поставьте в атари сразу две белые группы",
+      "source": "https://senseis.xmp.net/?XuanxuanQijingProblem266"
+    }
+  ],
+  "0.11": [
+    {
+      "id": "beginnerexercise189",
+      "size": 19,
+      "black": ["ca", "da", "ab", "bb", "eb", "cc", "dc"],
+      "white": ["ba", "fa", "fb", "bc", "ec", "fc", "bd", "cd", "dd"],
+      "line": ["Bdb"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Закройте разрез, чтобы спасти все камни",
+      "source": "https://senseis.xmp.net/?BeginnerExercise189"
+    }
+  ],
+  "0.12": [
+    {
+      "id": "capturingraceexercise8",
+      "size": 19,
+      "black": ["bb", "ac", "bc", "dc", "fc", "hc", "cd", "ed", "fd", "gd", "ae", "be", "ce", "af"],
+      "white": ["cb", "cc", "gc", "dd", "de", "bf", "cf", "df", "ag", "bh"],
+      "line": ["Bdb"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Прижмите к краю два белых камня вверху",
+      "source": "https://senseis.xmp.net/?CapturingRaceExercise8"
+    },
+    {
+      "id": "beginnerexercise293",
+      "size": 19,
+      "black": ["on", "pn", "qn", "no", "ro", "np", "op", "pq", "rq", "pr", "qr", "rr"],
+      "white": ["nm", "pm", "qm", "nn", "rn", "oo", "po", "pp", "qp", "rp", "sp", "qq"],
+      "line": ["Brm", "Wsn", "Bsm", "Wso", "Bsq"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Прижмите к краю белый камень справа",
+      "source": "https://senseis.xmp.net/?BeginnerExercise293"
+    }
+  ],
+  "0.13": [
+    {
+      "id": "beginnerexercise294",
+      "size": 19,
+      "black": ["aq", "cq", "ar", "cr", "cs"],
+      "white": ["ao", "bo", "co", "dp", "dq", "dr", "ds"],
+      "line": ["Bbp"],
+      "alternatives": [["Bbs"]],
+      "task": "Чёрные ходят. Сделайте два глаза у левого края",
+      "source": "https://senseis.xmp.net/?BeginnerExercise294"
+    },
+    {
+      "id": "beginnerexercise106",
+      "size": 19,
+      "black": ["da", "bb", "db", "ac", "bc", "cc"],
+      "white": ["ea", "eb", "dc", "ec", "ad", "bd", "cd", "dd"],
+      "line": ["Bba"],
+      "alternatives": [["Baa"], ["Bca"]],
+      "task": "Чёрные ходят. Сделайте два глаза в углу",
+      "source": "https://senseis.xmp.net/?BeginnerExercise106"
+    },
+    {
+      "id": "beginnerexercise203",
+      "size": 19,
+      "black": ["ca", "ea", "cb", "eb", "cd", "ed", "ce", "ee", "cf", "df"],
+      "white": ["ba", "da", "fa", "bb", "fb", "bc", "fc", "bd", "fd", "be", "fe", "bf", "ef", "ff", "cg", "dg"],
+      "line": ["Bdd"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Сделайте два глаза",
+      "source": "https://senseis.xmp.net/?BeginnerExercise203"
+    },
+    {
+      "id": "beginnerexercise211",
+      "size": 19,
+      "black": ["hh", "ih", "jh", "hi", "ji", "ki", "li", "hj", "hk", "lk", "il", "jl", "kl"],
+      "white": [
+        "hg", "ig", "jg", "kg", "lg", "gh", "kh", "mh", "gi", "ii", "mi", "gj", "ij", "lj", "mj", "gk", "ik",
+        "jk", "mk", "gl", "hl", "ml", "im", "jm", "km", "lm"
+      ],
+      "line": ["Bjj"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Сделайте два глаза",
+      "source": "https://senseis.xmp.net/?BeginnerExercise211"
+    },
+    {
+      "id": "beginnerexercise3",
+      "size": 19,
+      "black": ["iq", "jq", "kq", "hr", "ir", "kr", "lr"],
+      "white": ["hp", "ip", "jp", "kp", "lp", "gq", "mq", "gr", "mr", "gs", "ms"],
+      "line": ["Bjs", "Whs", "Bls"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Сделайте два глаза у нижнего края",
+      "source": "https://senseis.xmp.net/?BeginnerExercise3"
+    }
+  ],
+  "0.17": [
+    {
+      "id": "beginnerexercise226",
+      "size": 19,
+      "black": [
+        "ig", "kg", "hh", "ih", "kh", "lh", "gi", "hi", "ii", "ki", "li", "mi", "gk", "hk", "ik", "kk", "lk",
+        "mk", "hl", "il", "kl", "ll", "im", "km"
+      ],
+      "white": [
+        "hf", "if", "jf", "kf", "lf", "hg", "jg", "lg", "fh", "gh", "mh", "nh", "fi", "ni", "fj", "gj", "mj",
+        "nj", "fk", "nk", "fl", "gl", "ml", "nl", "hm", "jm", "lm", "hn", "in", "jn", "kn", "ln"
+      ],
+      "line": ["Bjj"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Одним ходом защитите обе группы",
+      "source": "https://senseis.xmp.net/?BeginnerExercise226"
+    },
+    {
+      "id": "beginnerexercise281",
+      "size": 19,
+      "black": ["gh", "hh", "ih", "jh", "gi", "ki", "li", "mi", "gj", "hj", "mj", "hk", "ik", "kk", "lk", "mk"],
+      "white": [
+        "fg", "gg", "hg", "ig", "jg", "fh", "kh", "lh", "mh", "nh", "fi", "ji", "ni", "fj", "nj", "fk", "gk",
+        "jk", "nk", "hl", "il", "jl", "kl", "ll", "ml", "nl"
+      ],
+      "line": ["Bjj", "Wii", "Bkj"],
+      "alternatives": [["Bjj", "Wkj", "Bii"]],
+      "task": "Чёрные ходят. Защитите слабое место, без него погибнут обе группы",
+      "source": "https://senseis.xmp.net/?BeginnerExercise281"
+    }
+  ],
+  "1.01": [
+    {
+      "id": "ladderexercise11",
+      "size": 19,
+      "black": ["fc", "fd", "cg", "ch"],
+      "white": ["fb", "ec", "gc", "gd", "ce", "cf"],
+      "line": ["Wfe", "Bed", "Wdd", "Bee", "Wef"],
+      "alternatives": [],
+      "task": "Белые ходят. Поймайте два чёрных камня лестницей",
+      "source": "https://senseis.xmp.net/?LadderExercise11"
+    },
+    {
+      "id": "ladderexercise12",
+      "size": 19,
+      "black": ["fc", "fd", "cf", "ch"],
+      "white": ["fb", "ec", "gc", "gd", "ce", "cg"],
+      "line": ["Wfe", "Bed", "Wdd", "Bee", "Wef"],
+      "alternatives": [],
+      "task": "Белые ходят. Поймайте два чёрных камня лестницей",
+      "source": "https://senseis.xmp.net/?LadderExercise12"
+    },
+    {
+      "id": "ladderexercise2",
+      "size": 19,
+      "black": [
+        "gb", "nb", "ob", "cc", "ec", "oc", "pd", "qd", "df", "fg", "gg", "fh", "di", "ei", "ki", "fj", "gj",
+        "hj", "ij", "kj", "ck", "jk", "el", "jl", "cn", "po", "pq"
+      ],
+      "white": [
+        "lc", "nc", "gd", "nd", "od", "ce", "de", "ee", "ef", "eg", "og", "eh", "gh", "ih", "fi", "gi", "ii",
+        "ji", "jj", "kk", "gl", "kl", "cm", "dm", "km", "dp", "fp"
+      ],
+      "line": ["Bhh", "Whi", "Big", "Wjh", "Bjg"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Найдите начало длинной лестницы",
+      "source": "https://senseis.xmp.net/?LadderExercise2"
+    }
+  ],
+  "1.03": [
+    {
+      "id": "beginnerexercise297",
+      "size": 19,
+      "black": [
+        "hg", "ig", "lg", "gh", "ei", "fi", "gi", "li", "mi", "ni", "ej", "ij", "kj", "ek", "fk", "hk", "hl",
+        "il"
+      ],
+      "white": ["hh", "hi", "fj", "gj", "hj", "lj", "ik", "jk", "lk", "jl", "ll"],
+      "line": ["Wji"],
+      "alternatives": [],
+      "task": "Белые ходят. Поймайте чёрный камень в центре, не ставя атари",
+      "source": "https://senseis.xmp.net/?BeginnerExercise297"
+    },
+    {
+      "id": "beginnerexercise311",
+      "size": 19,
+      "black": ["kb", "pb", "jc", "mc", "nc", "oc", "pd", "ie", "ke", "le", "pe", "if", "kf", "pf"],
+      "white": ["qb", "pc", "qc", "ld", "od", "qd", "me", "lf", "nf", "rf", "jg", "kg", "og", "pg", "qg"],
+      "line": ["Bne", "Woe", "Bof", "Wnd", "Bmd"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Поймайте белый камень в разрезе, не ставя атари",
+      "source": "https://senseis.xmp.net/?BeginnerExercise311"
+    }
+  ],
+  "1.04": [
+    {
+      "id": "beginnerexercise185",
+      "size": 19,
+      "black": ["np", "op", "qp", "rp", "mq", "pq", "mr", "ms", "ns", "qs"],
+      "white": ["nq", "qq", "rq", "nr", "pr", "rr", "os", "rs"],
+      "line": ["Bor"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Отдайте один камень и заберите больше",
+      "source": "https://senseis.xmp.net/?BeginnerExercise185"
+    },
+    {
+      "id": "beginnerexercise35",
+      "size": 19,
+      "black": ["oa", "pa", "qa", "ob", "rb", "sb", "oc", "pc"],
+      "white": ["na", "nb", "nc", "rc", "sc", "nd", "od", "pd", "qd"],
+      "line": ["Wqb", "Bqc", "Wra"],
+      "alternatives": [],
+      "task": "Белые ходят. Поймайте чёрных обратным захватом",
+      "source": "https://senseis.xmp.net/?BeginnerExercise35"
+    },
+    {
+      "id": "beginnerexercise23",
+      "size": 19,
+      "black": ["in", "jn", "kn", "go", "ho", "lo", "mo", "gq", "hq", "lq", "mq", "gr", "mr", "gs", "ms"],
+      "white": ["jo", "ko", "ip", "kp", "iq", "jq", "kq", "hr", "jr", "lr", "hs", "ls"],
+      "line": ["Bjs", "Wir", "Bkr"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Поймайте белых обратным захватом",
+      "source": "https://senseis.xmp.net/?BeginnerExercise23"
+    },
+    {
+      "id": "snapbackproblem34",
+      "size": 19,
+      "black": [
+        "in", "jn", "go", "ho", "fp", "gp", "jp", "kp", "np", "eq", "jq", "lq", "mq", "fr", "gr", "hr", "ir",
+        "nr", "hs"
+      ],
+      "white": ["im", "jm", "lm", "fn", "gn", "hn", "kn", "fo", "lo", "lp", "iq", "kq", "jr", "kr", "is"],
+      "line": ["Wip", "Bio", "Wjo"],
+      "alternatives": [["Wip", "Bjo", "Wio"]],
+      "task": "Белые ходят. Поймайте чёрные камни обратным захватом",
+      "source": "https://senseis.xmp.net/?SnapbackProblem34"
+    }
+  ],
+  "1.05": [
+    {
+      "id": "beginnerexercise21",
+      "size": 19,
+      "black": [
+        "dl", "cm", "dn", "gn", "hn", "bo", "do", "fo", "ho", "cp", "fp", "hp", "bq", "dq", "eq", "hq", "br",
+        "gr", "hr"
+      ],
+      "white": ["gl", "fm", "cn", "fn", "go", "gp", "cq", "fq", "gq", "cr", "dr", "er", "fr"],
+      "line": ["Weo"],
+      "alternatives": [],
+      "task": "Белые ходят. Поймайте два чёрных камня: соединиться они не успеют",
+      "source": "https://senseis.xmp.net/?BeginnerExercise21"
+    },
+    {
+      "id": "beginnerexercise191",
+      "size": 19,
+      "black": ["ap", "bp", "cp", "dp", "dq", "dr", "cs", "ds"],
+      "white": ["ao", "bo", "co", "do", "eo", "ep", "aq", "bq", "eq", "cr", "er", "es"],
+      "line": ["Bbr"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Поймайте белый камень: соединиться он не успеет",
+      "source": "https://senseis.xmp.net/?BeginnerExercise191"
+    },
+    {
+      "id": "beginnerexercise65",
+      "size": 19,
+      "black": ["cq", "dq", "ar", "br", "dr", "er"],
+      "white": ["bp", "cp", "dp", "bq", "eq", "fq", "fr", "hr", "cs"],
+      "line": ["Bbs", "Wes", "Bcr", "Wds", "Bfs"],
+      "alternatives": [["Bbs", "Wes", "Bfs"]],
+      "task": "Чёрные ходят. Спасите группу: белым не хватит дыханий на соединение",
+      "source": "https://senseis.xmp.net/?BeginnerExercise65"
+    },
+    {
+      "id": "beginnerexercise228",
+      "size": 19,
+      "black": ["ca", "ga", "ab", "cb", "db", "gb", "bc", "cc", "fc", "gc", "bd", "fd", "hd", "ee", "fe", "ge"],
+      "white": [
+        "ba", "fa", "eb", "hb", "dc", "ec", "ic", "ad", "cd", "ed", "id", "be", "ce", "de", "ie", "ef", "ff",
+        "gf", "hf", "dg"
+      ],
+      "line": ["Bea", "Wda", "Bfb"],
+      "alternatives": [["Bea", "Wfb", "Bdd"]],
+      "task": "Чёрные ходят. Отдайте камень: белые не успеют соединиться",
+      "source": "https://senseis.xmp.net/?BeginnerExercise228"
+    }
+  ],
+  "1.06": [
+    {
+      "id": "beginnerexercise303",
+      "size": 19,
+      "black": ["ba", "da", "bb", "fb", "hb", "bc", "dc", "gc", "cd", "gd", "ce", "de", "ee", "fe"],
+      "white": ["ca", "cb", "db", "eb", "fc", "dd", "ed"],
+      "line": ["Wcc", "Bea", "Wfa"],
+      "alternatives": [],
+      "task": "Белые ходят. Поймайте чёрный камень и спасите угол",
+      "source": "https://senseis.xmp.net/?BeginnerExercise303"
+    },
+    {
+      "id": "snapbackproblem21",
+      "size": 19,
+      "black": ["ea", "ab", "bb", "eb", "cc", "ec", "cd", "dd", "ed"],
+      "white": ["fa", "cb", "fb", "ac", "bc", "fc", "bd", "fd", "be", "ce", "de", "ee", "fe"],
+      "line": ["Bca", "Wdb", "Bba"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Поймайте белый камень вверху и спасите группу",
+      "source": "https://senseis.xmp.net/?SnapbackProblem21"
+    },
+    {
+      "id": "beginnerexercise206",
+      "size": 19,
+      "black": ["ga", "ia", "gb", "hb", "ic", "jc", "jd"],
+      "white": ["ja", "fb", "ib", "jb", "mb", "fc", "hc", "kc", "lc", "hd", "fe", "ie", "je", "ke"],
+      "line": ["Bkb", "Wha", "Bka"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Поймайте белых у верхнего края",
+      "source": "https://senseis.xmp.net/?BeginnerExercise206"
+    }
+  ],
+  "1.13": [
+    {
+      "id": "beginnerexercise66",
+      "size": 19,
+      "black": ["fa", "ma", "fb", "mb", "ec", "gc", "jc", "mc", "gd", "hd", "id", "jd", "kd", "ld", "md"],
+      "white": ["ja", "ka", "la", "gb", "hb", "jb", "lb", "hc", "ic", "kc", "lc"],
+      "line": ["Bha"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Сделайте один из белых глаз ложным",
+      "source": "https://senseis.xmp.net/?BeginnerExercise66"
+    },
+    {
+      "id": "beginnerexercise38",
+      "size": 19,
+      "black": ["ih", "kh", "lh", "ii", "ji", "li", "hj", "jj", "lj", "hk", "kk", "lk", "il", "kl"],
+      "white": [
+        "hg", "ig", "jg", "kg", "lg", "mg", "hh", "jh", "mh", "hi", "ki", "mi", "gj", "ij", "mj", "gk", "mk",
+        "gl", "ll", "hm", "im", "jm", "km", "lm"
+      ],
+      "line": ["Wjk", "Bik", "Wjl"],
+      "alternatives": [],
+      "task": "Белые ходят. Сделайте один из чёрных глаз ложным",
+      "source": "https://senseis.xmp.net/?BeginnerExercise38"
+    }
+  ],
+  "1.14": [
+    {
+      "id": "beginnerexercise73",
+      "size": 19,
+      "black": ["nq", "oq", "pq", "qq", "qr", "rr", "rs"],
+      "white": ["ro", "mp", "np", "op", "pp", "qp", "mq", "rq", "mr", "sr"],
+      "line": ["Bps"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Сделайте два глаза у нижнего края",
+      "source": "https://senseis.xmp.net/?BeginnerExercise73"
+    },
+    {
+      "id": "beginnerexercise74",
+      "size": 19,
+      "black": ["oa", "nb", "nc", "rc", "nd", "qd", "rd", "oe", "qf"],
+      "white": ["qa", "rb", "sb", "oc", "pc", "qc"],
+      "line": ["Wpa"],
+      "alternatives": [],
+      "task": "Белые ходят. Сделайте два глаза у верхнего края",
+      "source": "https://senseis.xmp.net/?BeginnerExercise74"
+    },
+    {
+      "id": "beginnerexercise83",
+      "size": 19,
+      "black": ["cn", "bo", "ap", "cp", "dp", "dq", "fq", "er"],
+      "white": ["bp", "bq", "cq", "dr", "cs"],
+      "line": ["Wbr"],
+      "alternatives": [],
+      "task": "Белые ходят. Сделайте два глаза в углу",
+      "source": "https://senseis.xmp.net/?BeginnerExercise83"
+    },
+    {
+      "id": "beginnerexercise169",
+      "size": 19,
+      "black": ["pa", "pb", "sb", "qc", "rc"],
+      "white": ["oa", "ob", "rb", "oc", "pc", "qd", "rd", "sd"],
+      "line": ["Bra"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Сделайте два глаза в углу",
+      "source": "https://senseis.xmp.net/?BeginnerExercise169"
+    }
+  ],
+  "1.16": [
+    {
+      "id": "beginnerexercise1",
+      "size": 19,
+      "black": ["bp", "dp", "aq", "eq", "fq", "fr", "hr", "bs"],
+      "white": ["ar", "br", "cr", "dr", "er", "es"],
+      "line": ["Bcs"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Внутри четыре пункта в ряд, один уже ваш. Добейте группу",
+      "source": "https://senseis.xmp.net/?BeginnerExercise1"
+    }
+  ],
+  "1.17": [
+    {
+      "id": "beginnerexercise196",
+      "size": 19,
+      "black": ["cp", "dp", "ep", "cq", "eq", "cr", "er", "fr", "gr", "hr", "cs"],
+      "white": ["co", "do", "eo", "fo", "bp", "fp", "hp", "bq", "fq", "hq", "br", "ir", "jr", "gs", "hs"],
+      "line": ["Wfs"],
+      "alternatives": [["Wdr"]],
+      "task": "Белые ходят. Сузьте место внутри и убейте группу",
+      "source": "https://senseis.xmp.net/?BeginnerExercise196"
+    },
+    {
+      "id": "beginnerexercise183",
+      "size": 19,
+      "black": ["hb", "ib", "lb", "mb", "jc", "kc", "mc", "ld", "md"],
+      "white": ["ma", "na", "eb", "gb", "nb", "gc", "hc", "ic", "nc", "id", "jd", "kd", "nd", "ke", "le", "me", "ne"],
+      "line": ["Wka", "Bkb", "Wla", "Bha", "Wja"],
+      "alternatives": [["Wka", "Bla", "Wkb"], ["Wka", "Bkb", "Wla", "Bja", "Wha"]],
+      "task": "Белые ходят. Сузьте место у верхнего края и убейте группу",
+      "source": "https://senseis.xmp.net/?BeginnerExercise183"
+    },
+    {
+      "id": "beginnerexercise254",
+      "size": 19,
+      "black": ["in", "jn", "kn", "io", "ko", "ip", "jp", "kp", "iq", "kq"],
+      "white": ["im", "jm", "km", "hn", "ln", "ho", "lo", "hp", "lp", "dq", "fq", "hq", "lq", "nq", "pq"],
+      "line": ["Wjr"],
+      "alternatives": [],
+      "task": "Белые ходят. Убейте группу у нижнего края",
+      "source": "https://senseis.xmp.net/?BeginnerExercise254"
+    },
+    {
+      "id": "beginnerexercise9",
+      "size": 19,
+      "black": ["bn", "bp", "cp", "dp", "ep", "fp", "aq", "gq", "hq", "ar", "dr", "hr", "ir", "ds", "es"],
+      "white": ["bq", "cq", "dq", "eq", "fq", "br", "fr", "gr", "bs", "cs", "gs"],
+      "line": ["Ber"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Убейте белую группу",
+      "source": "https://senseis.xmp.net/?BeginnerExercise9"
+    }
+  ],
+  "1.18": [
+    {
+      "id": "beginnerexercise343",
+      "size": 19,
+      "black": ["ih", "jh", "ji", "jj", "kj", "hk", "ik", "kk", "jl", "kl"],
+      "white": ["hg", "ig", "jg", "gh", "kh", "gi", "ki", "gj", "lj", "gk", "lk", "hl", "il", "ll", "im", "jm", "km"],
+      "line": ["Bhj"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Сделайте группу живой",
+      "source": "https://senseis.xmp.net/?BeginnerExercise343"
+    },
+    {
+      "id": "beginnerexercise131",
+      "size": 19,
+      "black": ["cb", "db", "eb", "ac", "bc", "cc"],
+      "white": ["ab", "bb", "fb", "gb", "dc", "ec", "fc", "ad", "bd", "cd", "dd"],
+      "line": ["Bea"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Сделайте группу живой у верхнего края",
+      "source": "https://senseis.xmp.net/?BeginnerExercise131"
+    },
+    {
+      "id": "beginnerexercise69",
+      "size": 19,
+      "black": ["ao", "bo", "co", "ap", "cp", "cq", "cr", "as"],
+      "white": ["an", "bn", "cn", "dn", "do", "bp", "dp", "dq", "dr", "cs"],
+      "line": ["Bbr"],
+      "alternatives": [["Bar"], ["Bbs"], ["Bds"], ["Bbq"]],
+      "task": "Чёрные ходят. Сделайте угол живым",
+      "source": "https://senseis.xmp.net/?BeginnerExercise69"
+    },
+    {
+      "id": "beginnerexercise116",
+      "size": 19,
+      "black": ["hh", "ih", "ii", "ki", "li", "gj", "hj", "ij", "jj", "lj", "hk", "lk", "il", "jl", "kl"],
+      "white": [
+        "gg", "hg", "ig", "gh", "jh", "kh", "lh", "mh", "fi", "ji", "mi", "fj", "mj", "fk", "gk", "kk", "mk",
+        "hl", "ll", "hm", "im", "jm", "km", "lm"
+      ],
+      "line": ["Bjk", "Wkj", "Bgi"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Пожертвуйте часть камней и спасите остальные",
+      "source": "https://senseis.xmp.net/?BeginnerExercise116"
+    }
+  ],
+  "1.23": [
+    {
+      "id": "beginnerexercise190",
+      "size": 19,
+      "black": ["bb", "eb", "fb", "bc", "fc", "cd", "ed", "ce", "ee", "bf", "bg", "bh"],
+      "white": ["cc", "dc", "ec", "gc", "bd", "fd", "be", "ge", "cf", "cg"],
+      "line": ["Wde", "Bdd", "Wef", "Bdf", "Wfe"],
+      "alternatives": [["Wde", "Bfe", "Wgd"]],
+      "task": "Белые ходят. Начните короткую лестницу и доведите её до конца",
+      "source": "https://senseis.xmp.net/?BeginnerExercise190"
+    }
+  ]
+}

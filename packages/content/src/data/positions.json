@@ -1,0 +1,112 @@
+[
+  {
+    "title": "Белый камень сбоку",
+    "stage": 1,
+    "page": "9x9TengenOpenings",
+    "turn": "W",
+    "side": "B",
+    "goal": "Доиграть и посчитать самому",
+    "lesson": "Начать с центра",
+    "black": ["ec", "ee"],
+    "white": ["eg"]
+  },
+  {
+    "title": "Ханэ сыграно",
+    "stage": 1,
+    "page": "TheArtOf9x9Go/game1",
+    "turn": "B",
+    "side": "W",
+    "goal": "Не потерять ни одной группы",
+    "lesson": "Касание на 9×9",
+    "black": ["cf", "fg", "gd"],
+    "white": ["cg", "dd", "df"]
+  },
+  {
+    "title": "Две слабые группы",
+    "stage": 1,
+    "page": "TheArtOf9x9Go/game1",
+    "turn": "B",
+    "side": "W",
+    "goal": "Выиграть хотя бы одну из двух",
+    "lesson": "Разделить на две слабые группы",
+    "black": ["cd", "ce", "cf", "dc", "fg", "gd", "gg", "hf"],
+    "white": ["cg", "dd", "de", "df", "eg", "ff", "gf", "he"]
+  },
+  {
+    "title": "Стена против стены",
+    "stage": 1,
+    "page": "TheArtOf9x9Go/game4",
+    "turn": "W",
+    "side": "B",
+    "goal": "Не дать белым соединиться по центру",
+    "lesson": "Запереть в маленькой зоне",
+    "black": ["db", "dd", "de", "df", "ec", "fe"],
+    "white": ["cc", "cd", "ce", "cf", "dc"]
+  },
+  {
+    "title": "Ворота закрыты",
+    "stage": 1,
+    "page": "TheArtOf9x9Go/game4",
+    "turn": "W",
+    "side": "B",
+    "goal": "Удержать белых внизу",
+    "lesson": "Запереть в маленькой зоне",
+    "black": ["db", "dd", "de", "df", "ec", "fe", "fg", "ge"],
+    "white": ["cc", "cd", "ce", "cf", "dc", "gf", "gg"]
+  },
+  {
+    "title": "Равные половины",
+    "stage": 2,
+    "page": "TheArtOf9x9Go/LM1",
+    "turn": "B",
+    "side": "W",
+    "goal": "Победить с коми 6,5",
+    "lesson": "Симметричный ответ",
+    "black": ["de"],
+    "white": ["fe"]
+  },
+  {
+    "title": "Ход чёрных в равной партии",
+    "stage": 2,
+    "page": "TheArtOf9x9Go/LM1",
+    "turn": "B",
+    "side": "B",
+    "goal": "Победить с коми 6,5",
+    "lesson": "Симметричный ответ",
+    "black": ["de"],
+    "white": ["fe"]
+  },
+  {
+    "title": "Камень под стеной",
+    "stage": 2,
+    "page": "9x9Strategy",
+    "turn": "B",
+    "side": "W",
+    "goal": "Получить верх или жизнь внизу",
+    "lesson": "Проба снизу",
+    "black": ["ee", "eg", "fh"],
+    "white": ["cd", "ec", "eh"]
+  },
+  {
+    "title": "Два выхода",
+    "stage": 2,
+    "page": "9x9Strategy",
+    "turn": "B",
+    "side": "W",
+    "goal": "Выжить справа",
+    "lesson": "Вторжение с двумя выходами",
+    "black": ["de", "df", "dg", "fd"],
+    "white": ["ce", "cf", "cg", "hd"]
+  },
+  {
+    "title": "Нападать на вторжение",
+    "stage": 2,
+    "page": "9x9Strategy",
+    "turn": "B",
+    "side": "B",
+    "goal": "Получить пользу от атаки, даже если белые живут",
+    "lesson": "Вторжение с двумя выходами",
+    "black": ["de", "df", "dg", "fd"],
+    "white": ["ce", "cf", "cg", "hd"]
+  }
+]

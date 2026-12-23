@@ -25,6 +25,7 @@
     "check:format": "prettier --check .",
     "format": "prettier --write .",
     "test": "vitest run",
+    "content": "node packages/content/build/main.ts",
     "i18n": "node packages/i18n/check/main.ts",
     "e2e": "playwright test"
   },

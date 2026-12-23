@@ -31,7 +31,7 @@ export function collectSources(): Set<string> {
   const code = globSync(CODE)
     .filter((file) => !SKIP.test(file))
     .flatMap((file) => stringsInCode(readFileSync(file, 'utf8')))
-  const folder = 'packages/content/data'
+  const folder = 'packages/content/src/data'
   const data = existsSync(folder)
     ? globSync(`${folder}/**/*.json`).flatMap((file) => stringsInData(JSON.parse(readFileSync(file, 'utf8'))))
     : []
