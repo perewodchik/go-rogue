@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "tropa", "runtimeExecutable": "node", "runtimeArgs": ["design/concepts/tropa/server/server.mjs", "8137"], "port": 8137 }
+  ]
+}

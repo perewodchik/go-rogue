@@ -1,0 +1,9 @@
+/* ---- страницы под вкладками ---- */
+.wrap { max-width: 1320px; margin: 0 auto; padding: 46px 48px 72px; }
+#page:not([data-tab=trail]) { background: var(--ground); }
+.leaf h1 + p, .me h2 + p, .racks h2 + p { margin-top: 8px; } .me .skills h2, .me .log h2 { margin-bottom: 18px; } .me .skills h2 + p, .me .log h2 + p { margin-top: 0; }
+.line { display: flex; align-items: center; gap: 14px; justify-content: space-between; font-weight: 700; } .seg { display: inline-flex; padding: 4px; border-radius: 16px; background: var(--paper2); } .seg button { min-width: 44px; min-height: 40px; padding: 6px 14px; border-radius: 12px; font-weight: 800; } .seg button[aria-checked=true] { background: var(--cloth); color: var(--cloth-ink); } .seg button:disabled { color: var(--soft); font-weight: 500; }
+
+
+@media (max-width: 1239px) { .wrap { padding: 32px 28px 72px; } }
+@media (max-width: 760px) { .wrap { padding: 20px 14px 32px; } }

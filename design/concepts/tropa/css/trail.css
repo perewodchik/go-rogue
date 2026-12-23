@@ -1,0 +1,78 @@
+/* ---- тропа: один район на странице. --cx это середина дороги, её считает js/ui/trail.js ---- */
+#page[data-tab=trail] { padding-top: 0; } /* пейзаж начинается от самого верха, вывеска висит над ним */
+.land { position: relative; background: var(--ground); color: var(--ink); overflow: clip; }
+.vista { position: relative; overflow: hidden; background: var(--sky); } .vista .art { position: absolute; max-width: none; -webkit-mask: linear-gradient(transparent, #000 7%); mask: linear-gradient(transparent, #000 7%); }
+.vista .title { position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--top) + 14px); padding: 0 calc(var(--pr) + var(--page)) 0 calc(var(--pl) + var(--page)); display: grid; justify-items: center; gap: 4px; text-align: center; } .vista .title > div { display: flex; align-items: center; gap: 16px; } .vista .title { text-shadow: 0 0 5px var(--sky), 0 0 12px var(--sky); } .hop { text-shadow: none; } .vista h1 { font-size: clamp(34px, 3.7vw, 60px); } .vista p { font-weight: 800; display: flex; align-items: center; gap: 12px; } .vista p i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .45; }
+.hop { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--paper); box-shadow: 0 3px 0 var(--edge); } .hop:hover { background: var(--paper2); } .hop svg { width: 18px; height: 18px; }
+
+.path { position: relative; margin-top: -1px; } .scape { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.node, .tag, .sign, .board, .pop { position: absolute; left: calc(var(--cx) + var(--x) * 1px); top: calc(var(--y) * 1px); }
+/* вывеска раздела: ткань на двух столбах поперёк дороги, стоит на гребне холма */
+.sign { width: calc(var(--w) * 1px); height: 42px; transform: translate(-50%, -50%); display: grid; place-items: center; color: var(--cloth-ink); font: 800 18px/1 var(--text); white-space: nowrap; background: linear-gradient(rgba(255, 255, 255, .2) 0 8px, transparent 0), var(--cloth); border-radius: 4px 4px 9px 9px; box-shadow: 0 4px 0 var(--cloth2); }
+.sign::before { content: ''; position: absolute; z-index: -1; left: -13px; right: -13px; top: -5px; height: 11px; border-radius: 6px; background: linear-gradient(#C1936A 55%, #8F694D 0); } .sign::after { content: ''; position: absolute; z-index: -1; left: -5px; right: -5px; top: 0; height: 72px; background: linear-gradient(90deg, #8F694D 9px, transparent 0 calc(100% - 9px), #8F694D 0); }
+/* табличка ветки: дощечка у края поляны */
+.board { width: calc(var(--w) * 1px); transform: translateX(-50%); padding: 7px 10px 8px; text-align: center; font: 800 16px/1.22 var(--text); color: #3A2519; background: linear-gradient(#E3BC8A, #D8AB74); border-radius: 9px; box-shadow: 0 4px 0 #A9774F; } .board.of-lock { color: #5B4534; background: #E6CDAA; box-shadow: 0 4px 0 #C4A27C; }
+
+/* шаг: круг с толщиной вниз. Центр круга это точка --x --y, от неё же идут кольца */
+.node { width: 0; height: 0; }
+.stone { position: absolute; z-index: 1; left: calc(var(--r) * -1px); top: calc(var(--r) * -1px); width: calc(var(--r) * 2px); height: calc(var(--r) * 2px); border-radius: 50%; display: grid; place-items: center; font: 800 27px/1 var(--text); transition: transform .12s; }
+.stone:hover { transform: translateY(-3px); } .stone:active { transform: translateY(3px); }
+.is-done .stone { color: #fff; background: radial-gradient(ellipse 26% 14% at 32% 24%, #636C8C 98%, transparent), radial-gradient(circle at 44% 41%, #2B3048 0 62%, #1A1D30 63%); box-shadow: 0 7px 0 #10121F, 0 11px 0 4px rgba(30, 24, 60, .12); }
+.is-now .stone { color: var(--accent-ink); background: var(--accent); box-shadow: 0 7px 0 var(--accent-2); }
+.is-lock .stone { color: var(--soft); background: linear-gradient(var(--road2), var(--road2)) 50% / 3px 100% no-repeat, linear-gradient(var(--road2), var(--road2)) 50% / 100% 3px no-repeat, var(--road); box-shadow: inset 0 0 0 4px var(--road2); } .is-lock .stone b { background: var(--road); padding: 3px 5px; border-radius: 8px; }
+/* Кольцо повторяет форму шага вместе с его толщиной (7px снизу), поэтому расходится ровно от середины. */
+.ring { position: absolute; left: calc(var(--r) * -1px); top: calc(var(--r) * -1px); width: calc(var(--r) * 2px); height: calc(var(--r) * 2px + 7px); border-radius: calc(var(--r) * 1px); background: var(--accent); opacity: 0; animation: ring 2.4s cubic-bezier(.2, .6, .4, 1) infinite; pointer-events: none; } .ring.two { animation-delay: 1.2s; }
+.tale .ring { border-radius: 26px 26px 26px 10px; }
+@keyframes ring { from { transform: none; opacity: .5; } to { transform: scale(1.62); opacity: 0; } }
+.node.duel .stone { background: #FFFDF6; box-shadow: 0 8px 0 #D6CDB8, 0 13px 0 5px rgba(30, 24, 60, .12); } .node.duel .face { width: calc(var(--r) * 2px - 16px); height: calc(var(--r) * 2px - 16px); }
+.node.duel.is-now .stone { background: var(--accent); box-shadow: 0 7px 0 var(--accent-2); } .node.duel.is-lock .stone { background: var(--road); box-shadow: inset 0 0 0 4px var(--road2); } .node.duel.is-lock .face { filter: grayscale(1) opacity(.45); }
+.node.tale .stone { border-radius: 26px 26px 26px 10px; } .node.tale .stone svg { width: 40px; height: 40px; }
+.won { position: absolute; z-index: 2; left: 24px; top: 22px; width: 34px; height: 34px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; box-shadow: 0 0 0 4px var(--road); } .won svg { width: 18px; }
+.tag { width: calc(var(--w) * 1px); font: 800 17px/1.25 var(--text); text-wrap: balance; pointer-events: none; text-shadow: 0 0 3px var(--ground), 0 0 6px var(--ground), 0 0 9px var(--ground); } .tag.l { text-align: right; } .tag.c { text-align: center; } .tag small { display: block; font-size: 14px; color: var(--soft); }
+.tag.of-now { font-weight: 800; } .tag.of-lock { color: var(--soft); }
+
+/* ветки: светлые остановки, у пройденных зелёная отметка */
+.node.br .stone { background: var(--cloth); color: var(--cloth-ink); box-shadow: 0 6px 0 var(--cloth2); } .node.br .stone svg { width: 32px; height: 32px; } .node.pg .stone { border-radius: 16px; }
+.node.br.is-lock .stone { color: var(--soft); background: color-mix(in srgb, var(--road), var(--road2) 45%); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--road2), var(--ink) 14%); } .node.br.is-lock .stone svg { opacity: .6; }
+.node.br.is-done::after { content: ''; position: absolute; z-index: 2; left: 12px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.600' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.500l3.500 3.500 6.500-7.500'/%3E%3C/svg%3E"); box-shadow: 0 0 0 3px var(--road); } [data-tone=dark] .node.br.is-done::after { background-color: #17805A; }
+.node.note .stone { border-radius: 14px; background: var(--paper); box-shadow: 0 6px 0 var(--line); } .node.note .face { width: 44px; height: 44px; border-radius: 9px; } .node.note.is-lock .face { filter: grayscale(1) opacity(.5); }
+
+/* карточка шага */
+.pop { z-index: 12; width: min(340px, calc(100vw - 24px)); transform: translateX(-50%); padding: 20px 22px 24px; border-radius: 24px; background: var(--paper); color: var(--ink); box-shadow: 0 7px 0 var(--edge); display: grid; gap: 12px; animation: pop .22s cubic-bezier(.3, 1.5, .5, 1); }
+.pop::before { content: ''; position: absolute; left: calc(50% + var(--tail, 0px)); top: -9px; width: 22px; height: 22px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 5px; }
+.land .row { display: flex; gap: 14px; align-items: center; } .land .row .face { width: 62px; height: 62px; } .land .row svg { flex: none; }
+.two-faces { display: flex; } .two-faces .face + .face { margin-left: -18px; }
+.pop .links { display: grid; gap: 4px; margin-top: 2px; } .pop .links button { min-height: 42px; padding: 6px 12px; border-radius: 12px; text-align: left; font-weight: 700; background: var(--paper2); } .pop .links button:hover { background: var(--line); }
+@keyframes pop { from { transform: translateX(-50%) scale(.85); opacity: 0; } }
+
+/* колонки широкого экрана */
+.land .now, .land .places { position: absolute; z-index: 5; top: 0; bottom: 0; padding: calc(var(--top) + 18px) 0 40px; pointer-events: none; } .land .now { right: 32px; width: 316px; } .places { left: 32px; width: 268px; }
+.stick { position: sticky; top: calc(var(--top) + 18px); display: grid; gap: 16px; pointer-events: auto; }
+.slab { padding: 22px 22px 26px; border-radius: 24px; background: var(--paper); box-shadow: 0 7px 0 var(--edge); display: grid; gap: 12px; } .kick { font-weight: 800; font-size: 15px; color: var(--soft); }
+.slab.rows { padding: 8px; gap: 2px; } .slab.rows button { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 16px; text-align: left; } .slab.rows button:hover { background: var(--paper2); } .slab.rows .face, .slab.rows .ic { width: 46px; height: 46px; } .ic { flex: none; display: grid; place-items: center; border-radius: 12px; background: var(--paper2); } .ic svg { width: 28px; height: 28px; } .slab.rows b { display: block; line-height: 1.25; } .slab.rows small { font-size: 14px; color: var(--soft); }
+.places .stick { padding: 20px 10px 12px; border-radius: 24px; background: var(--paper); box-shadow: 0 7px 0 var(--edge); gap: 8px; } .places h2 { font-size: 19px; padding: 0 12px; }
+.places ol { list-style: none; margin: 0; padding: 0; position: relative; } .places ol::before { content: ''; position: absolute; left: 29px; top: 26px; bottom: 26px; width: 4px; border-radius: 4px; background: var(--line); }
+.places li button { position: relative; width: 100%; display: flex; align-items: center; gap: 14px; min-height: 58px; padding: 6px 12px 6px 16px; border-radius: 16px; text-align: left; font-weight: 800; line-height: 1.2; } .places li button:hover { background: color-mix(in srgb, var(--paper2) 70%, transparent); } .places li button[aria-current] { background: var(--paper2); }
+.places li i { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px var(--paper); display: grid; place-items: center; } .places li i svg { width: 17px; } .places .far i { background: var(--paper); box-shadow: inset 0 0 0 4px var(--line), 0 0 0 4px var(--paper); } .places .far { color: var(--soft); } .places small { display: block; margin-top: 2px; font-size: 14px; font-weight: 700; color: var(--soft); }
+
+.resume { position: fixed; z-index: 11; right: 94px; bottom: calc(var(--foot) + 21px); max-width: calc(100vw - 32px); transition: translate .3s cubic-bezier(.3, 1.3, .5, 1), opacity .2s; } .resume svg { flex: none; width: 20px; height: 20px; transition: transform .2s; } .resume.up svg { transform: rotate(180deg); } .resume[hidden] { display: inline-flex; translate: 0 140px; opacity: 0; pointer-events: none; }
+
+/* район без уроков: что здесь будет */
+.ahead { position: relative; z-index: 1; padding: 30px 0 60px; display: grid; justify-items: start; gap: 22px; } .ahead > .folk, .ahead > h2 { width: var(--top-w, 100%); text-align: center; } @media (max-width: 760px) { .ahead { padding: 30px var(--page) 60px; } }
+.folk { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; } .folk figure { margin: 0; display: grid; justify-items: center; gap: 10px; font-weight: 800; } .folk .face { width: 132px; height: 132px; } .folk small { display: block; font-size: 15px; font-weight: 700; color: var(--soft); }
+.plan { width: 100%; columns: 215px; column-gap: 16px; text-align: left; } .plan article { break-inside: avoid; margin-bottom: 16px; padding: 18px 22px 20px; border-radius: 24px; background: var(--paper); box-shadow: 0 5px 0 var(--edge); } .plan ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 16px; line-height: 1.35; color: var(--soft); }
+
+/* ---- ворота в следующий район ---- */
+.arch { position: absolute; overflow: visible; pointer-events: none; } .gate { --lamp: #B9A79B; --lamp2: #97867C; } .gate.open { --lamp: #F2B04A; --lamp2: #CF8528; } .lamps { transition: opacity .3s; } .gate.open .lamps { filter: drop-shadow(0 0 12px rgba(255, 196, 92, .75)); }
+.flap { transform-box: fill-box; transform-origin: 50% 0; transition: transform .42s cubic-bezier(.3, .9, .3, 1) calc(var(--i) * .035s); } .gate.shut .flap { transform: scaleY(2.950); } .gate.shut.lift .flap { transform: none; }
+.ticket { position: absolute; z-index: 2; transform: translateX(-50%); padding: 20px 24px 26px; border-radius: 24px; background: var(--paper); color: var(--ink); box-shadow: 0 7px 0 var(--edge); display: grid; gap: 8px; text-align: center; } .ticket .row { justify-content: center; text-align: left; margin: 4px 0 8px; line-height: 1.4; } .ticket .row p:only-child { text-align: center; }
+
+/* сцена сюжета: угол справа внизу занимает кнопка замечания */
+@media (max-width: 1060px) { .tale-stage .speech { bottom: 86px; } .tale-stage .cast img { height: min(62vh, 84vw); bottom: 240px; } }
+@media (max-width: 760px) { .tale-stage .speech { grid-template-columns: 1fr; gap: 16px; padding: 24px 20px 20px; width: calc(100vw - 24px); } .tale-stage .cast img { height: 50vh; bottom: 230px; } }
+
+/* ---- переход: рисунок другого района позади страницы, она пролетает мимо вместе с воротами ---- */
+.drift { position: fixed; z-index: 12; inset: 0; overflow: hidden; pointer-events: none; } .drift svg { position: absolute; will-change: transform; }
+.beyond { position: fixed; inset: 0 0 var(--foot); overflow: hidden; background: linear-gradient(var(--sky) 50%, var(--ground) 0); color: var(--ink); } .beyond .far { position: absolute; inset: 0; } .beyond .far > i { position: absolute; left: -150vw; width: 400vw; height: 400vh; background: var(--ground); } .beyond .on { position: absolute; left: 0; overflow: visible; } .beyond .vista { overflow: visible; background: none; } .beyond .vista .art { -webkit-mask: none; mask: none; }
+
+@media (max-width: 760px) { .vista .title { top: 18px; } .vista h1 { font-size: 26px; } .vista .title > div { gap: 10px; } .vista p { font-size: 15px; } .hop { width: 40px; height: 40px; } .tag { font-size: 14px; } .tag small { font-size: 13px; } .sign { font-size: 16px; height: 36px; } .sign::after { height: 58px; } .board { font-size: 13px; padding: 5px 6px 6px; } .stone { font-size: 24px; } .node.br .stone svg { width: 27px; height: 27px; } .node.tale .stone svg { width: 34px; height: 34px; } .resume { left: 16px; right: 76px; bottom: calc(var(--foot) + 14px); } .folk .face { width: 104px; height: 104px; } }
