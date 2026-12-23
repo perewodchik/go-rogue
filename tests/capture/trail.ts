@@ -111,11 +111,9 @@ async function capture(lang: string) {
   return heard as { texts: Record<string, number>; boxes: Record<string, number[]> }
 }
 
-/** Номер пейзажа в именах заливок растёт с каждым показом, поэтому заменяем его одной буквой. */
-function stripCounter(art: string): string {
-  const number = /id="[^"]*?(-\d+)"/.exec(art)?.[1]
-  return number ? art.replaceAll(new RegExp(`${number}(?=["')])`, 'g'), '-N') : art
-}
+// Номер пейзажа в именах заливок растёт с каждым показом, поэтому заменяем его одной буквой.
+// Только в именах: такое же число бывает и координатой.
+const stripCounter = (art: string): string => art.replaceAll(/(hill0?)-\d+/g, '$1-N')
 
 const heard = await Promise.all(LANGS.map(capture))
 const texts = Object.fromEntries(

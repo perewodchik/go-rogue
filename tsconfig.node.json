@@ -16,6 +16,7 @@
     "packages/**/*.test.tsx",
     "apps/**/*.test.ts",
     "apps/**/*.test.tsx",
+    "apps/**/*.samples.ts",
     "apps/web/src/env.d.ts"
   ]
 }

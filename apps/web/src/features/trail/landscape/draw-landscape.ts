@@ -1,0 +1,52 @@
+// Весь пейзаж под дорогой. Собирается строкой: в нём тысячи фигур, и после рисования он не меняется.
+import type { District } from '@tropa/content'
+import type { RoadLayout } from '../layout/types.ts'
+import { terrains } from '../terrain.ts'
+import { crestsOf } from './crests.ts'
+import { type Art, place } from './drawings/brush.ts'
+import { scenes } from './drawings/scenes.ts'
+import { drawGrass } from './grass.ts'
+import { type Ground, groundOf } from './ground.ts'
+import { drawHills } from './hills.ts'
+import { placeLargeScenes } from './large-scenes.ts'
+import { looks } from './looks.ts'
+import { drawRoad } from './road.ts'
+import { mix } from './tones.ts'
+import { drawBridge, drawWater } from './water.ts'
+
+/** id отличает заливки: при переходе на странице сразу два пейзажа. */
+export function drawLandscape(district: District, layout: RoadLayout, height: number, id: string): Art {
+  const look = looks[district.id]
+  const ground = groundOf(district, layout, { terrain: terrains[district.id], look, height })
+  const crests = crestsOf(ground)
+  const land = drawHills(crests, ground, id) + drawWater(ground) + drawRoad(layout) + drawBridge(ground)
+  placeBranchScenes(ground)
+  placeLargeScenes(crests, ground)
+  const grass = drawGrass(ground)
+  const standing = ground.standing.sort((a, b) => a.y - b.y).map(({ art }) => art)
+  const { page } = layout.frame
+  return (
+    `<svg class="scape" width="${page}" height="${height}" viewBox="${ground.left} 0 ${page} ${height}" ` +
+    `aria-hidden="true"><defs>${gradients(id, look.lit ?? 20)}</defs>${land}${grass}${standing.join('')}</svg>`
+  )
+}
+function placeBranchScenes({ layout, standing }: Ground): void {
+  for (const { branch, scene } of layout.branches) {
+    const art = scenes[branch.look]?.() ?? ''
+    standing.push({ y: scene.y, art: place(scene.x, scene.y, layout.sizes.scene, art) })
+  }
+}
+const gradients = (id: string, lit: number): Art =>
+  gradient(`hill0${id}`, [
+    ['0', 'var(--ground)'],
+    ['1', mix('ground', 'var(--ground2)', 80)],
+  ]) +
+  gradient(`hill${id}`, [
+    ['0', mix('ground', '#fff', lit)],
+    ['.3', 'var(--ground)'],
+    ['1', mix('ground', 'var(--ground2)', 92)],
+  ])
+const gradient = (id: string, stops: [offset: string, color: string][]): Art => {
+  const list = stops.map(([offset, color]) => `<stop offset="${offset}" style="stop-color:${color}"/>`)
+  return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${list.join('')}</linearGradient>`
+}
