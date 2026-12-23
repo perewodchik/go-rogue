@@ -1,38 +1,90 @@
-// Сервер «Тропы». Пока только раздаёт готовое приложение, остальное добавит этап 2.
+// Сервер «Тропы»: отдаёт приложение, хранит аккаунты, ведёт партии по ссылке, принимает замечания.
+// node apps/server/src/main.ts [порт] [--lan] [--open] [--proxy] [--data папка]
 import { spawn } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { createServer } from 'node:http'
-import { resolve } from 'node:path'
-import { staticFiles } from './http/static.ts'
+import type { ServerInfo } from '@tropa/protocol'
+import { createApi } from './api.ts'
+import { createListener } from './http/listener.ts'
+import { networkAddresses } from './http/origin.ts'
+import { startServices } from './services.ts'
+import { readSettings } from './settings.ts'
 
-const args = process.argv.slice(2)
-const port = Number(args.find((arg) => /^\d+$/.test(arg)) ?? 8147)
-const serve = staticFiles(resolve(import.meta.dirname, '../../web/dist/site'))
+const settings = readSettings(process.argv.slice(2))
+const { port, lan, open, data, site } = settings
+const home = `http://localhost:${port}/`
 
-createServer((req, res) => {
-  if (req.url === '/api/info') {
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' })
-    res.end(JSON.stringify({ app: 'tropa', v: 1 }))
-    return
-  }
-  // Значка пока нет, а ошибка в консоли ни к чему.
-  if (req.url === '/favicon.ico') {
-    res.writeHead(204, { 'Cache-Control': 'max-age=86400' })
-    res.end()
-    return
-  }
-  serve(req, res, (req.url ?? '/').split(/[?#]/)[0] ?? '/')
-}).listen(port, '127.0.0.1', () => {
-  const home = `http://localhost:${port}/`
+if (!existsSync(site)) {
+  console.error(`Приложение ещё не собрано: нет папки ${site}. Соберите его: npm run build`)
+  process.exit(1)
+}
+
+const services = startServices(data)
+const server = createServer(createListener(settings, createApi(services, settings)))
+server.headersTimeout = 15e3
+server.requestTimeout = 90e3
+server.keepAliveTimeout = 20e3
+server.maxHeadersCount = 60
+
+server.on('error', (error: NodeJS.ErrnoException) => {
+  if (error.code !== 'EADDRINUSE') throw error
+  void explainBusyPort()
+})
+server.listen(port, lan ? '0.0.0.0' : '127.0.0.1', () => {
   console.log(`Тропа го: ${home}`)
-  if (args.includes('--open')) openInBrowser(home)
+  console.log(lan ? networkHint() : LOCAL_HINT)
+  console.log(`Данные: ${data}\nОстановить: Ctrl+C`)
+  if (open) openInBrowser(home)
 })
 
+const LOCAL_HINT =
+  'Виден только на этом компьютере. Чтобы играть с другом в одной сети Wi-Fi, запустите start-lan.cmd или добавьте --lan.'
+
+function networkHint(): string {
+  const links = networkAddresses().map((address) => `  http://${address}:${port}/`)
+  if (!links.length) return 'Сеть не найдена: подключитесь к Wi-Fi.'
+  return ['Для друга в вашей сети:', ...links].join('\n')
+}
+
+/** Второй запуск просто открывает уже работающую «Тропу». */
+async function explainBusyPort(): Promise<void> {
+  const ours = await fetch(`http://127.0.0.1:${port}/api/info`)
+    .then((response) => response.json() as Promise<ServerInfo>)
+    .then((info) => info.app === 'tropa')
+    .catch(() => false)
+  if (ours) {
+    console.log(`«Тропа» уже запущена: ${home}`)
+    if (open) openInBrowser(home)
+  } else {
+    console.error(`Порт ${port} занят другой программой. Укажите другой: npm start -- 8200`)
+    process.exitCode = 1
+  }
+  services.store.close()
+}
+
 function openInBrowser(url: string): void {
-  const [command, parts]: [string, string[]] =
-    process.platform === 'win32'
-      ? ['cmd', ['/c', 'start', '', url]]
-      : [process.platform === 'darwin' ? 'open' : 'xdg-open', [url]]
-  spawn(command, parts, { stdio: 'ignore', detached: true })
+  const commands: Partial<Record<NodeJS.Platform, [string, string[]]>> = {
+    win32: ['cmd', ['/c', 'start', '', url]],
+    darwin: ['open', [url]],
+  }
+  const [command, args] = commands[process.platform] ?? ['xdg-open', [url]]
+  spawn(command, args, { stdio: 'ignore', detached: true })
     .on('error', () => {})
     .unref()
 }
+
+function stop(): void {
+  services.stop()
+  server.close(() => {
+    services.store.close()
+    process.exit(0)
+  })
+  server.closeAllConnections()
+  setTimeout(() => process.exit(0), 1500).unref()
+}
+process.on('SIGINT', stop)
+process.on('SIGTERM', stop)
+// Остановка по каналу: для проверок на Windows.
+process.on('message', (message) => {
+  if (message === 'stop') stop()
+})

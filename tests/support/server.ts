@@ -10,6 +10,8 @@ export interface OwnServer {
   stop(): Promise<void>
 }
 
+/** TROPA_SERVER=new: новый сервер отдаёт прототип. Так видно, что ему подходят те же ответы. */
+const chosen: Target | undefined = process.env['TROPA_SERVER'] === 'new' ? 'new' : undefined
 const MAIN = { old: 'design/concepts/tropa/server/server.mjs', new: 'apps/server/src/main.ts' }
 
 export async function startServer(
@@ -19,7 +21,9 @@ export async function startServer(
   const data = resolve(`.work/data/e2e-${port}`)
   if (!keep) rmSync(data, { recursive: true, force: true })
   mkdirSync(data, { recursive: true })
-  const child = spawn(process.execPath, [MAIN[which], String(port), '--data', data])
+  const server = chosen ?? which
+  const site = server === 'new' && which === 'old' ? ['--site', 'design/concepts/tropa'] : []
+  const child = spawn(process.execPath, [MAIN[server], String(port), '--data', data, ...site])
   await new Promise<void>((ready, fail) => {
     let said = ''
     const hear = (chunk: Buffer) => {
