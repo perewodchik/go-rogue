@@ -154,3 +154,15 @@ test('Т-9 сквозь ворота вперёд, назад и через не
   await expect(title).toHaveText('Порт')
   await expect(main(page)).toHaveJSProperty('inert', false)
 })
+
+test('Т-14 на пройденный шаг ложится камень, взгляд у следующего', async ({ open }) => {
+  const page = await open({ state: at('st-arrive') })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await stone(page, 'Последняя станция. Следующий шаг').click()
+  await card(page).getByRole('button', { name: 'Подойти' }).click()
+  await page.getByRole('button', { name: 'Пропустить' }).click()
+  const laid = stone(page, 'Последняя станция. Пройдено')
+  await expect(laid).toBeVisible()
+  expect(await laid.evaluate((element) => element.getAnimations().length)).toBe(1)
+  await expect(stone(page, 'Доска, ходы и дыхания. Следующий шаг')).toBeInViewport()
+})
