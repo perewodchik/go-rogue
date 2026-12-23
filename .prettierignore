@@ -1,0 +1,16 @@
+node_modules
+.work
+dist
+curriculum
+design
+docs
+tools
+senseis-library*
+tests/golden
+packages/content/src/data
+packages/i18n/src/dict
+packages/board/src/art
+apps/web/public
+package-lock.json
+README.md
+.claude
