@@ -18,3 +18,8 @@
 .whole {
   padding-top: 0;
 }
+
+/* Позади страницы в это время рисунок другого района. */
+:global(body[data-flying]) .frame {
+  background: none;
+}

@@ -65,6 +65,14 @@
   height: 18px;
 }
 
+.flying {
+  overflow: visible;
+  background: none;
+}
+.flying .art {
+  mask: none;
+}
+
 @media (max-width: 1239px) {
   .vista {
     --gutter: 24px;

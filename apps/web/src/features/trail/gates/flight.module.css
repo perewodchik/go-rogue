@@ -1,0 +1,34 @@
+.drift {
+  position: fixed;
+  z-index: var(--z-popover);
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.drift svg {
+  position: absolute;
+  will-change: transform;
+}
+.beyond {
+  position: fixed;
+  inset: 0 0 var(--foot);
+  overflow: hidden;
+  background: linear-gradient(var(--sky) 50%, var(--ground) 0);
+  color: var(--ink);
+}
+.far {
+  position: absolute;
+  inset: 0;
+}
+.far > i {
+  position: absolute;
+  left: -150vw;
+  width: 400vw;
+  height: 400vh;
+  background: var(--ground);
+}
+.road {
+  position: absolute;
+  left: 0;
+  overflow: visible;
+}

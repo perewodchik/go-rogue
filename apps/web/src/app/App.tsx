@@ -18,6 +18,7 @@ export function App() {
       <main
         key={`${visit} ${lang}`}
         className={cx(styles['frame'], route.screen === 'trail' && styles['whole'])}
+        tabIndex={-1}
         inert={!!activity}
       >
         {showPage(route)}

@@ -113,3 +113,44 @@ test('Т-16 новая ширина перекладывает дорогу', as
   expect(box.x).toBeGreaterThan(0)
   expect(box.x + box.width).toBeLessThan(390)
 })
+
+test('Т-8 ворота закрыты до подписи босса, потом открыты', async ({ open }) => {
+  const page = await open({ state: at('goro') })
+  await expect(
+    main(page).getByText('Ворота открывает подпись. Её ставит Горо, нужны две победы.'),
+  ).toBeVisible()
+  await expect(main(page).getByRole('button', { name: 'Заглянуть вперёд' })).toBeVisible()
+})
+
+test('Т-8 с подписью ворота открыты, у последнего района ворот нет', async ({ open }) => {
+  const page = await open({ state: at('st-market'), hash: 'trail/tea' })
+  await expect(main(page).getByText('Подпись получена, ворота открыты.')).toBeVisible()
+  await page.goto(page.url().replace(/#.*/, '#trail/temple'))
+  await expect(main(page).getByText('Дорогу сюда ещё строят, но посмотреть уже можно.')).toBeVisible()
+  await page.goto(page.url().replace(/#.*/, '#trail/salon'))
+  await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('Столичный салон')
+  await expect(main(page).getByText('Дальше по дороге')).toHaveCount(0)
+})
+
+test('Т-9 сквозь ворота вперёд, назад и через несколько районов', async ({ open }) => {
+  const page = await open({ state: at('0.07') })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize({ width: 820, height: 800 })
+  const title = main(page).getByRole('heading', { level: 1 })
+  await main(page).getByRole('button', { name: 'Заглянуть вперёд' }).click()
+  await expect(main(page)).toHaveJSProperty('inert', true)
+  await expect(page).toHaveURL(/#trail\/market$/)
+  await expect(title).toHaveText('Старый рынок')
+  await expect(main(page)).toHaveJSProperty('inert', false)
+  expect(await main(page).evaluate((element) => element.scrollTop)).toBe(0)
+
+  await main(page).getByRole('button', { name: 'Чайная у станции', exact: true }).click()
+  await expect(title).toHaveText('Чайная у станции')
+  await expect(main(page)).toHaveJSProperty('inert', false)
+  await expect(main(page).getByRole('button', { name: 'Заглянуть вперёд' })).toBeInViewport()
+
+  await page.setViewportSize({ width: 1600, height: 800 })
+  await main(page).getByRole('button', { name: /Порт/ }).click()
+  await expect(title).toHaveText('Порт')
+  await expect(main(page)).toHaveJSProperty('inert', false)
+})

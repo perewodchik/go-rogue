@@ -24,7 +24,7 @@
   transition: opacity var(--time-250);
 }
 
-:global(body[data-art]) .veil {
+:global(body:is([data-art], [data-flying])) .veil {
   opacity: 0;
 }
 

@@ -3,9 +3,11 @@
 import { type District, type DistrictId, districts } from '@tropa/content'
 import { type CSSProperties, type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { currentDistrict, currentStep, findStep, getSaved, type Saved } from '../../model/index.ts'
-import { arrive, getPlace, go, settle } from '../../nav/index.ts'
+import { arrive, getPlace, settle } from '../../nav/index.ts'
 import { Ahead } from './Ahead.tsx'
-import { arriveAt, comeFrom } from './arrival.ts'
+import { arriveAt } from './arrival.ts'
+import { cross } from './gates/cross.ts'
+import { Gate } from './gates/Gate.tsx'
 import { lookAtNow } from './gaze.ts'
 import { Journey } from './Journey.tsx'
 import type { Frame } from './layout/frame.ts'
@@ -44,18 +46,16 @@ export function TrailScreen({ district: asked }: { district?: DistrictId }) {
     settle({ screen: 'trail', ...(!isHome && { district: district.id }) })
     arrive()
   }, [asked, district, state])
-  const isReady = !!build
+  // Рассказ о районе меряет себя сам, поэтому дорога готова не сразу. До этого смотреть некуда.
+  const [isLaid, setIsLaid] = useState(false)
   useEffect(() => {
-    if (isReady) return arriveAt(root.current!.closest('main')!, visit)
-  }, [isReady, visit])
+    if (isLaid) return arriveAt(root.current!.closest('main')!, visit)
+  }, [isLaid, visit])
   const step = currentStep(state)
   const travel = (to: District) => {
     const page = root.current!.closest('main')!
     if (to === district) page.scrollTo({ top: 0, behavior: 'smooth' })
-    else {
-      comeFrom('far')
-      go({ screen: 'trail', district: to.id })
-    }
+    else void cross(district, to)
   }
   const backToStep = () => {
     if (step!.district === district) lookAtNow(root.current!.closest('main')!)
@@ -64,10 +64,21 @@ export function TrailScreen({ district: asked }: { district?: DistrictId }) {
   return (
     <div ref={root}>
       {build && (
-        <Land key={build.count} {...{ root, district, state }} frame={build.frame} onTravel={travel} />
+        <Land
+          key={build.count}
+          {...{ root, district, state }}
+          frame={build.frame}
+          onTravel={travel}
+          onLaid={setIsLaid}
+        />
       )}
       {build && step && !build.frame.right && (
-        <ReturnButton root={root} step={step} here={district} onReturn={backToStep} />
+        <ReturnButton
+          key={`return ${build.count}`}
+          {...{ root, step }}
+          here={district}
+          onReturn={backToStep}
+        />
       )}
     </div>
   )
@@ -79,19 +90,35 @@ interface LandProps {
   state: Saved
   frame: Frame
   onTravel(to: District): void
+  onLaid(isLaid: true): void
 }
-function Land({ root, district, state, frame, onTravel }: LandProps) {
+function Land({ root, district, state, frame, onTravel, onLaid }: LandProps) {
   const [seat] = useState(() => vistaOf(frame, terrains[district.id]))
   useArtUnderMenu(root, seat.low)
+  const next = districts[districts.indexOf(district) + 1]
   const Body = district.steps.length ? Road : Ahead
   return (
-    <div className={styles['land']} style={{ '--cx': `${frame.center}px` } as CSSProperties}>
+    <div data-land className={styles['land']} style={{ '--cx': `${frame.center}px` } as CSSProperties}>
       <Vista {...{ district, state, frame, seat, onTravel }} />
-      <Body {...{ district, state, frame, seat }} gate={() => null} />
+      <Body
+        {...{ district, state, frame, seat }}
+        gate={(layout) => (
+          <>
+            {next && <Gate here={district} {...{ next, state, layout, onTravel }} />}
+            <Laid onLaid={onLaid} />
+          </>
+        )}
+      />
       {frame.right > 0 && <NextStep here={district} state={state} onTravel={onTravel} />}
       {frame.left > 0 && <Journey here={district} state={state} onTravel={onTravel} />}
     </div>
   )
+}
+
+/** Появляется вместе с готовой дорогой. */
+function Laid({ onLaid }: { onLaid(isLaid: true): void }) {
+  useLayoutEffect(() => onLaid(true), [onLaid])
+  return null
 }
 
 /** Пока под меню рисунок района, пелена под ним не нужна. */

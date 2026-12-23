@@ -1,6 +1,6 @@
 import { type District, districts } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Icon } from '@tropa/ui'
+import { cx, Icon } from '@tropa/ui'
 import type { CSSProperties } from 'react'
 import { artUrl, type Saved, stagesOf } from '../../model/index.ts'
 import type { Frame, Vista as Seat } from './layout/frame.ts'
@@ -15,8 +15,10 @@ export function Vista(props: {
   frame: Frame
   seat: Seat
   onTravel?: Travel
+  /** Позади ворот: по бокам отражения, чтобы у рисунка не было краёв. */
+  isFlying?: boolean
 }) {
-  const { district, state, frame, seat, onTravel } = props
+  const { district, state, frame, seat, onTravel, isFlying } = props
   const i18n = useI18n()
   const { t } = i18n
   const name = t(district.name)
@@ -29,14 +31,15 @@ export function Vista(props: {
     !!to && !frame.left && <Hop to={to} icon={icon} onTravel={onTravel} />
   const at = districts.indexOf(district)
   return (
-    <header className={styles['vista']} style={place}>
+    <header className={cx(styles['vista'], isFlying && styles['flying'])} style={place}>
+      {isFlying && <Mirrors district={district} seat={seat} />}
       <img
         className={styles['art']}
         src={artUrl(district.picture)}
         alt={t('Рисунок: {t}', { t: name })}
         style={{ left: seat.left, top: seat.top, width: seat.w, height: seat.h }}
       />
-      <div className={styles['title']}>
+      <div className={styles['title']} data-title>
         <div>
           {hop(districts[at - 1], 'prev')}
           <h1>{name}</h1>
@@ -51,6 +54,22 @@ export function Vista(props: {
     </header>
   )
 }
+const Mirrors = ({ district, seat }: { district: District; seat: Seat }) =>
+  [-1, 1].map((side) => (
+    <img
+      key={side}
+      className={styles['art']}
+      src={artUrl(district.picture)}
+      alt=""
+      style={{
+        left: seat.left + side * (seat.w - 1),
+        top: seat.top,
+        width: seat.w,
+        height: seat.h,
+        transform: 'scaleX(-1)',
+      }}
+    />
+  ))
 const kyuRange = (district: District): string =>
   district.id === 'salon' ? '6–2' : stagesOf(district)[0]!.kyu.replace(/\s*кю$/, '')
 

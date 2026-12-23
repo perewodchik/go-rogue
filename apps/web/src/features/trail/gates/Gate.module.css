@@ -1,0 +1,58 @@
+.arch {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+.gate {
+  --lamp: var(--lamp-off);
+  --lamp2: var(--lamp-off-shade);
+}
+.gate[data-gate='open'] {
+  --lamp: var(--lamp-on);
+  --lamp2: var(--lamp-on-shade);
+}
+.lamps {
+  transition: opacity var(--time-300);
+}
+.gate[data-gate='open'] .lamps {
+  filter: drop-shadow(0 0 12px var(--lamp-glow));
+}
+.flap {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transition: transform var(--time-420) cubic-bezier(0.3, 0.9, 0.3, 1) calc(var(--i) * var(--time-35));
+}
+.gate[data-gate='shut'] .flap {
+  transform: scaleY(2.95);
+}
+.gate[data-gate='shut'][data-lift] .flap {
+  transform: none;
+}
+.ticket {
+  position: absolute;
+  z-index: var(--z-raised);
+  transform: translateX(-50%);
+  padding: var(--s-20) var(--s-24) var(--s-26);
+  border-radius: var(--r-24);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 var(--lift-7) 0 var(--edge);
+  display: grid;
+  gap: var(--s-8);
+  text-align: center;
+}
+.ticket .words {
+  justify-content: center;
+  text-align: left;
+  margin: var(--s-4) 0 var(--s-8);
+  line-height: 1.4;
+}
+.ticket .words p:only-child {
+  text-align: center;
+}
+
+.kicker {
+  font-weight: 800;
+  font-size: var(--t-small);
+  color: var(--soft);
+}

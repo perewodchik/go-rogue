@@ -63,6 +63,13 @@
   --plank-far-edge: #c4a27c;
   --plank-far-ink: #5b4534;
 
+  /* Фонари у ворот: горят, когда ворота открыты. */
+  --lamp-on: #f2b04a;
+  --lamp-on-shade: #cf8528;
+  --lamp-off: #b9a79b;
+  --lamp-off-shade: #97867c;
+  --lamp-glow: rgb(255 196 92 / 75%);
+
   /* Камни шагов: пройденный и соперник. Отметка одинакова днём и ночью. */
   --done-glint: #636c8c;
   --done-top: #2b3048;
