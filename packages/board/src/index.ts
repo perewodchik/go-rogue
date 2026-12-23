@@ -1,1 +1,8 @@
-export {}
+export { type BoardLook, boardLooks, findBoard } from './looks/boards.ts'
+export { findStones, type StoneLook, stoneLooks } from './looks/stones.ts'
+export { boardSample, stonesSample } from './matter/samples.ts'
+export { type BoardOptions, type BoardSettings, BoardView, type PlaceOptions } from './view/BoardView.ts'
+export { crop, type Cropped, type View, wholeBoard } from './view/crop.ts'
+export type { Spot } from './view/frame.ts'
+export type { Mark } from './view/marks.ts'
+export type { Territory } from './view/top.ts'
