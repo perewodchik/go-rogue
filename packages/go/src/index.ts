@@ -3,3 +3,13 @@ export { BLACK, EMPTY, Grid, lastLiberty, NOWHERE, otherSide, WHITE, type Side }
 export { handicapPoints, maxHandicap } from './handicap.ts'
 export { coordsOf, isPoint, pointAt } from './point.ts'
 export { otherColor, type Color, type Move, type Point, type Position } from './types.ts'
+export { enclosedLand, score, type Score, type Tally } from './score.ts'
+export {
+  parseSgf,
+  SgfError,
+  type Rank,
+  type SgfPlayer,
+  type SgfProblem,
+  type SgfRecord,
+  type SgfResult,
+} from './sgf.ts'

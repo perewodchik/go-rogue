@@ -19,13 +19,15 @@ type Point = string                    // 'aa'…'ss', как в SGF
 interface Position { size: number; black: Point[]; white: Point[] }
 interface Move { color: Color; point: Point | null }   // null это пас
 
-class Board { play(move): PlayResult; group(p); liberties(p, max); area(); copy() }
+class Board { play(move): PlayResult; refusal(color, p); group(p); liberties(p); remove(ps); copy() }
 type PlayResult = { ok: true; captured: Point[] } | { ok: false; why: 'ko' | 'suicide' | 'taken' }
 
 replay(setup, moves): Board            // доска после любого числа ходов
-score(board, dead, komi): Score        // площадь, камни, коми, всего
+score(board, dead, komi): Score        // площадь, камни, коми, всего, территория обоих
+enclosedLand(board)                    // территория для диаграмм урока
 handicapPoints(size, count): Point[]
-sgf.parse(text): GameRecord            // и обратно sgf.write
+parseSgf(text): SgfRecord              // ошибка SgfError с причиной; слова подбирает экран
+class Grid                             // та же доска числами, для движка
 ```
 
 Внутри доска остаётся массивом чисел: движку нужна скорость. Наружу выходят буквы и цвета, поэтому перевод `1 → 'B'`, который сейчас повторён в шести файлах, живёт в одном месте. `score` заменяет четыре одинаковых подсчёта: в партии с персонажем, с другом, на OGS и на сервере.
