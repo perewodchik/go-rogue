@@ -1,0 +1,15 @@
+[
+{"text":"(;GM[1]FF[4]SZ[9]KM[6.5]PB[Anna]PW[Boris]BR[5k]WR[2d]DT[2026-01-02]RE[B+3.5];B[ee];W[cc];B[gc];W[];B[tt])","record":{"n":9,"komi":6.5,"setup":{"b":[],"w":[]},"moves":[{"c":"B","p":"ee"},{"c":"W","p":"cc"},{"c":"B","p":"gc"},{"c":"W","p":null},{"c":"B","p":null}],"black":{"name":"Anna","rank":{"t":"{k} кю","v":{"k":5}}},"white":{"name":"Boris","rank":{"t":"{k} дан","v":{"k":2}}},"date":"2026-01-02","result":{"t":"Чёрные выиграли, разница {k}","v":{"k":3.5}}}},
+{"text":"(;SZ[19]KM[650]PB[黑]PW[白]BR[3段]WR[9级]RE[W+R]AB[dd][pp];W[dp];B[pd])","record":{"n":19,"komi":6.5,"setup":{"b":["dd","pp"],"w":[]},"moves":[{"c":"W","p":"dp"},{"c":"B","p":"pd"}],"black":{"name":"黑","rank":{"t":"{k} дан","v":{"k":3}}},"white":{"name":"白","rank":{"t":"{k} кю","v":{"k":9}}},"date":"","result":{"t":"Белые выиграли, чёрные сдались"}}},
+{"text":"(;SZ[13]AB[aa:cc]AW[kk]RE[B+T];B[gg](;W[hh];B[ii])(;W[aa];B[bb]))","record":{"n":13,"komi":null,"setup":{"b":["aa","ab","ac","ba","bb","bc","ca","cb","cc"],"w":["kk"]},"moves":[{"c":"B","p":"gg"},{"c":"W","p":"hh"},{"c":"B","p":"ii"}],"black":{"name":{"t":"Чёрные"},"rank":""},"white":{"name":{"t":"Белые"},"rank":""},"date":"","result":{"t":"Чёрные выиграли по времени"}}},
+{"text":"(;SZ[9]C[text with \\] bracket (;B[aa\\])];B[ab];C[note]W[ba])","record":{"n":9,"komi":null,"setup":{"b":[],"w":[]},"moves":[{"c":"B","p":"ab"},{"c":"W","p":"ba"}],"black":{"name":{"t":"Чёрные"},"rank":""},"white":{"name":{"t":"Белые"},"rank":""},"date":"","result":""}},
+{"text":"(;KM[0,5]RE[0];B[aa])","record":{"n":19,"komi":0.5,"setup":{"b":[],"w":[]},"moves":[{"c":"B","p":"aa"}],"black":{"name":{"t":"Чёрные"},"rank":""},"white":{"name":{"t":"Белые"},"rank":""},"date":"","result":{"t":"Ничья"}}},
+{"text":"(;SZ[9]RE[W+];Black[aa];White[bb])","record":{"n":9,"komi":null,"setup":{"b":[],"w":[]},"moves":[{"c":"B","p":"aa"},{"c":"W","p":"bb"}],"black":{"name":{"t":"Чёрные"},"rank":""},"white":{"name":{"t":"Белые"},"rank":""},"date":"","result":{"t":"Белые выиграли"}}},
+{"text":"(;SZ[25];B[aa])","error":"Доска такого размера не поддерживается"},
+{"text":"(;SZ[9:13];B[aa])","error":"Доска такого размера не поддерживается"},
+{"text":"(;SZ[9]RE[B+Resign])","error":"В этой записи нет ходов"},
+{"text":"(;SZ[9]AB[ee]RE[Draw])","record":{"n":9,"komi":null,"setup":{"b":["ee"],"w":[]},"moves":[],"black":{"name":{"t":"Чёрные"},"rank":""},"white":{"name":{"t":"Белые"},"rank":""},"date":"","result":{"t":"Ничья"}}},
+{"text":"просто текст","error":"Это не похоже на запись SGF"},
+{"text":"","error":"Это не похоже на запись SGF"},
+{"text":"(;SZ[9]KM[abc]BR[12 kyu]WR[1D];B[zz];W[aa];B[ss])","record":{"n":9,"komi":null,"setup":{"b":[],"w":[]},"moves":[{"c":"B","p":null},{"c":"W","p":"aa"},{"c":"B","p":null}],"black":{"name":{"t":"Чёрные"},"rank":{"t":"{k} кю","v":{"k":12}}},"white":{"name":{"t":"Белые"},"rank":{"t":"{k} дан","v":{"k":1}}},"date":"","result":""}}
+]
