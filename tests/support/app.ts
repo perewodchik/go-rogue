@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { serveFolder } from './files.ts'
 
 export type Target = 'old' | 'new'
-export const target: Target = process.env['TROPA_APP'] === 'new' ? 'new' : 'old'
+export const target: Target = process.env['TROPA_APP'] === 'old' ? 'old' : 'new'
 
 export const serveApp = (which: Target = target) =>
   serveFolder(resolve(which === 'old' ? 'design/concepts/tropa' : 'apps/web/dist/site'))

@@ -1,4 +1,4 @@
-// Общая подготовка сценариев. TROPA_APP=old гоняет их на прототипе, TROPA_APP=new на новой сборке.
+// Общая подготовка сценариев. Идут на готовой сборке, а с TROPA_APP=old на прототипе: он образец.
 import { test as base, type Page } from '@playwright/test'
 import { serveApp } from './app.ts'
 import { closeOgs, keepFonts, NOW, prepare, type Setup } from './browser.ts'

@@ -28,7 +28,8 @@
     "test": "vitest run",
     "content": "node packages/content/build/main.ts",
     "i18n": "node packages/i18n/check/main.ts",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "e2e:old": "node tests/tools/e2e-old.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

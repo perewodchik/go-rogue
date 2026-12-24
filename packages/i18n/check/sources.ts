@@ -37,3 +37,14 @@ export function collectSources(): Set<string> {
     : []
   return new Set([...code, ...data])
 }
+
+/** Все строки кода в кавычках: и те, что выбраны условием или лежат в таблице. */
+const QUOTED = /'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g
+
+export function collectQuoted(): Set<string> {
+  const files = globSync([...CODE, 'apps/server/src/**/*.ts']).filter((file) => !SKIP.test(file))
+  const texts = files.flatMap((file) =>
+    [...readFileSync(file, 'utf8').matchAll(QUOTED)].map((match) => unescape(match[1] ?? match[2] ?? '')),
+  )
+  return new Set(texts.filter((text) => RUSSIAN.test(text)))
+}

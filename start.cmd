@@ -24,8 +24,8 @@ echo Для аккаунтов и партий по ссылке нужен Node
 if not exist "apps\web\dist\site\index.html" (echo Приложение ещё не собрано, без Node его не собрать. & pause & exit /b 1)
 where python >nul 2>nul || (echo Нет ни Node, ни Python. Поставьте Node и запустите этот файл снова. & pause & exit /b 1)
 echo Запускаю без них, через Python.
-start "" http://localhost:8147/
-python -m http.server 8147 --bind 127.0.0.1 --directory apps\web\dist\site
+start "" http://localhost:8137/
+python -m http.server 8137 --bind 127.0.0.1 --directory apps\web\dist\site
 exit /b
 
 :failed

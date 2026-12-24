@@ -22,7 +22,7 @@ export function readSettings(args: string[], env: NodeJS.ProcessEnv = process.en
   const isValue = (i: number) => ['--data', '--site'].includes(args[i - 1] ?? '')
   const port = args.find((arg, i) => /^\d+$/.test(arg) && !isValue(i))
   return {
-    port: Number(port ?? env['PORT'] ?? 8147),
+    port: Number(port ?? env['PORT'] ?? 8137),
     lan: args.includes('--lan'),
     proxy: args.includes('--proxy'),
     open: args.includes('--open'),

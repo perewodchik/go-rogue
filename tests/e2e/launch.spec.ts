@@ -43,7 +43,7 @@ async function playMove(page: Page, address: string): Promise<number> {
 }
 
 test('готовая сборка со своим сервером, движок в отдельном потоке', async ({ page }) => {
-  const server = await start(8151, ['apps/server/src/main.ts', '8151'])
+  const server = await start(8151, ['apps/server/src/main.ts', '8151', '--data', '.work/data/launch'])
   const errors = collectErrors(page)
   try {
     await page.goto('http://localhost:8151/')

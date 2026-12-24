@@ -71,6 +71,8 @@ async function play(page: Page, id: string, old: boolean, light: boolean): Promi
 
 for (const id of SCENES)
   test(`сцена ${id} как в прототипе`, async ({ browser }) => {
+    // Пока рядом идут другие сценарии, двадцать четыре снимка снимаются дольше.
+    test.setTimeout(90_000)
     mkdirSync(FOLDER, { recursive: true })
     const [server, code] = [
       await servePrototype(),
