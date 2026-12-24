@@ -93,7 +93,16 @@
     "1.16": ["beginnerexercise1"],
     "1.17": ["beginnerexercise196", "beginnerexercise183", "beginnerexercise254", "beginnerexercise9"],
     "1.18": ["beginnerexercise343", "beginnerexercise131", "beginnerexercise69", "beginnerexercise116"],
-    "1.23": ["beginnerexercise190"]
+    "1.23": ["beginnerexercise190"],
+    "2.09": ["beginnerexercise89"],
+    "2.11": ["beginnerexercise91"],
+    "2.12": ["beginnerexercise43", "beginnerexercise100"],
+    "2.13": ["beginnerexercise289", "beginnerexercise152"],
+    "2.14": ["beginnerexercise67", "beginnerexercise312", "beginnerexercise72"],
+    "2.15": ["beginnerexercise8", "beginnerexercise309"],
+    "2.16": ["beginnerexercise319", "beginnerexercise318"],
+    "2.18": ["capturingraceexercise20"],
+    "2.20": ["beginnerexercise125", "beginnerexercise96", "capturingraceexercise17"]
   },
   "positions": [
     "Белый камень сбоку",

@@ -2,6 +2,7 @@
 import { type Topic } from '@tropa/content'
 import type { Evidence, Saved } from '../saved/types.ts'
 import { keyOf, problemsOf, quizOf } from './exercises.ts'
+import { reachedPart } from './reached.ts'
 
 export interface Rung {
   /** Условие ступени выполнено. */
@@ -26,7 +27,8 @@ export interface Measure {
 }
 
 /** Считает по доказательствам. Показывать надо skillOf: там учтено, что ступень не отнимают. */
-export function measure(state: Saved, topic: Topic): Measure {
+export function measure(state: Saved, whole: Topic): Measure {
+  const topic = reachedPart(state, whole)
   const evidence = (state.skill[topic.id] as Evidence | undefined) ?? {}
   const rungs: Measure['rungs'] = [
     lessonsRung(state, topic, evidence),

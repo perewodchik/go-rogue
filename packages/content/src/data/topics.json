@@ -97,7 +97,7 @@
       "id": "nakade",
       "group": "life",
       "title": "Фигуры глаз",
-      "lessons": ["1.15", "1.16"],
+      "lessons": ["1.15", "1.16", "2.01", "2.02", "2.07"],
       "problems": ["1.16"],
       "positions": [],
       "page": "four"
@@ -106,8 +106,8 @@
       "id": "kill",
       "group": "life",
       "title": "Убить или выжить",
-      "lessons": ["1.07", "1.17", "1.18"],
-      "problems": ["1.17", "1.18"],
+      "lessons": ["1.07", "1.17", "1.18", "2.03", "2.09", "2.10", "2.12", "2.13", "2.14", "2.15"],
+      "problems": ["1.17", "1.18", "2.09", "2.12", "2.13", "2.14", "2.15"],
       "positions": [],
       "page": "status"
     },
@@ -115,9 +115,9 @@
       "id": "corner",
       "group": "life",
       "title": "Группы в углу",
-      "lessons": [],
-      "later": ["temple", "port"],
-      "problems": [],
+      "lessons": ["2.04", "2.05", "2.06", "2.08", "2.11"],
+      "later": ["port"],
+      "problems": ["2.11"],
       "positions": [],
       "page": "ell"
     },
@@ -134,7 +134,7 @@
       "id": "split",
       "group": "fight",
       "title": "Слабые группы",
-      "lessons": ["1.21", "1.22", "1.24"],
+      "lessons": ["1.21", "1.22", "1.24", "2.30"],
       "problems": [],
       "positions": [2, 3, 4],
       "page": "strong"
@@ -143,7 +143,7 @@
       "id": "ko",
       "group": "fight",
       "title": "Ко",
-      "lessons": ["0.03", "0.04"],
+      "lessons": ["0.03", "0.04", "2.31"],
       "problems": [],
       "positions": [],
       "page": "ko"
@@ -152,9 +152,8 @@
       "id": "race",
       "group": "fight",
       "title": "Гонка дыханий",
-      "lessons": [],
-      "later": ["temple"],
-      "problems": [],
+      "lessons": ["2.16", "2.17", "2.18", "2.19", "2.20"],
+      "problems": ["2.16", "2.18", "2.20"],
       "positions": [],
       "page": "race"
     },
@@ -162,7 +161,7 @@
       "id": "open9",
       "group": "board",
       "title": "Начало на 9×9",
-      "lessons": ["0.15", "0.18"],
+      "lessons": ["0.15", "0.18", "2.21", "2.22", "2.23", "2.24", "2.25"],
       "problems": [],
       "positions": [0, 5, 6],
       "page": "nine"
@@ -171,7 +170,7 @@
       "id": "think",
       "group": "board",
       "title": "Выбор хода",
-      "lessons": ["0.19", "1.25", "1.26"],
+      "lessons": ["0.19", "1.25", "1.26", "2.34"],
       "problems": [],
       "positions": [],
       "page": "r-before"
@@ -180,8 +179,7 @@
       "id": "invade",
       "group": "board",
       "title": "Вторжение",
-      "lessons": [],
-      "later": ["temple"],
+      "lessons": ["2.26", "2.27", "2.28", "2.29"],
       "problems": [],
       "positions": [7, 8, 9],
       "page": "invade"
@@ -209,7 +207,7 @@
       "id": "score",
       "group": "end",
       "title": "Счёт",
-      "lessons": ["0.05", "0.07", "0.08"],
+      "lessons": ["0.05", "0.07", "0.08", "2.32"],
       "problems": [],
       "positions": [],
       "page": "score"
@@ -218,7 +216,7 @@
       "id": "finish",
       "group": "end",
       "title": "Вовремя закончить",
-      "lessons": ["0.06", "0.17"],
+      "lessons": ["0.06", "0.17", "2.33"],
       "problems": ["0.17"],
       "positions": [],
       "page": "repair",

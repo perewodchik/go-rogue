@@ -54,7 +54,8 @@ test.each(samples.map((sample, i) => ({ ...sample, i })))('навыки как �
   expect({ topic: advice.topic?.id ?? null, why: phrase(advice.why), act: t(advice.label) }).toEqual(
     sample.next,
   )
-  expect(currentStep(state)?.id ?? null).toBe(sample.current)
+  // В прототипе тропа кончалась рынком, теперь за ним храм.
+  expect(currentStep(state)?.id).toBe(sample.current ?? 'st-temple')
   expect(kyuOf(state)).toBe(sample.kyu)
   const counts = districts.map((district) => districtCount(state, district))
   expect(counts.map(({ done, all }) => [done, all])).toEqual(sample.districts)

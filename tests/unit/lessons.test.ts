@@ -12,6 +12,7 @@ import {
   program,
 } from '../../packages/content/src/index.ts'
 import { readGolden } from '../support/golden.ts'
+import { asBefore, isTemple } from '../support/temple.ts'
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- данные прототипа без типов */
 const box: any = {}
@@ -41,11 +42,14 @@ test('уроки', () => {
       src: sources,
     }
   })
-  expect(mine).toEqual(old.lessons)
+  const known = new Set(old.lessons.map(({ id }: { id: string }) => id))
+  expect(mine.filter(({ id }) => known.has(id))).toEqual(old.lessons)
+  expect(mine.filter(({ id }) => !known.has(id) && !isTemple(id))).toEqual([])
 })
 
 test('задачи, позиции, программа', () => {
-  const mine = Object.entries(problems).map(([lesson, list]) => [
+  const before = Object.entries(problems).filter(([lesson]) => !isTemple(lesson))
+  const mine = before.map(([lesson, list]) => [
     lesson,
     list.map(({ id, size, black, white, line, alternatives, task, source }) => {
       return { id, n: size, b: black, w: white, v: line, alt: alternatives, task, src: source }
@@ -54,6 +58,7 @@ test('задачи, позиции, программа', () => {
   expect(Object.fromEntries(mine)).toEqual(old.pick)
   expect(positions).toEqual(old.drills)
   expect(problemCounts).toEqual(old.topics)
+  const wasReady = new Set(old.lessons.map(({ id }: { id: string }) => id))
   const stages = program.map(({ number, title, exam, kyu, sections }) => ({
     n: number,
     t: title,
@@ -61,7 +66,11 @@ test('задачи, позиции, программа', () => {
     kyu,
     sections: sections.map((section) => ({
       t: section.title,
-      l: section.lessons.map(({ id, title, ready }) => [id, title, ready ? 1 : 0]),
+      l: section.lessons.map(({ id, title, ready }) => [
+        id,
+        title,
+        ready && !(isTemple(id) && !wasReady.has(id)) ? 1 : 0,
+      ]),
     })),
   }))
   expect(stages).toEqual(old.program)
@@ -93,5 +102,5 @@ function oldEssence(s: any) {
 
 test.each(readGolden<{ id: string; steps: any[] }[]>('lesson-steps'))('шаги урока $id', ({ id, steps }) => {
   const lesson = lessons.find((one) => one.id === id)!
-  expect(lessonSteps(lesson).map(essence)).toEqual(steps.map(oldEssence))
+  expect(asBefore(id, lessonSteps(lesson), steps).map(essence)).toEqual(steps.map(oldEssence))
 })

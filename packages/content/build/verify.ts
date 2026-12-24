@@ -47,6 +47,8 @@ export function verifyLessons(lessons: Lesson[], report: Report): void {
       const where = `урок ${id}, шаг ${i}`
       const board = verifyDiagram(where, step.position, report)
       if (step.kind === 'solve' && !step.position.moves.length) report(`${where}: нет решения`)
+      if (step.kind === 'solve')
+        for (const line of step.alternatives ?? []) verifyLine(where, step.position, line, report)
       if (step.kind === 'choice') {
         verifyLine(where, step.position, step.before, report)
         if (!step.options[step.right]) report(`${where}: нет верного ответа`)

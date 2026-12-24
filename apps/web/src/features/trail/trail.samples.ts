@@ -52,8 +52,12 @@ const state = STATES[5]!.state as Saved
 
 export const districtOf = (id: Sample['id']) => districts.find((one) => one.id === id)!
 
-/** Телефонная дорога с подписями: она разложена не так, как в прототипе, находки 17 и 18. */
-export const isRelaid = ({ id, width }: Sample): boolean => width <= 760 && !!districtOf(id).steps.length
+/**
+ * Дорога, которой в прототипе не было: телефонная с крупными подписями (находки 17 и 18) и весь храм.
+ * Её сверяем не с образцом, а с правилом.
+ */
+export const isRelaid = ({ id, width }: Sample): boolean =>
+  !!districtOf(id).steps.length && (width <= 760 || id === 'temple')
 
 /**
  * Конец дороги, как в прототипе. В приложении ворота нарочно стоят посередине страницы, замечание 7.

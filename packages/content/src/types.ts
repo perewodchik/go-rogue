@@ -31,7 +31,14 @@ export interface Check {
 /** Шаг, придуманный для приложения. */
 export type Extra =
   | { kind: 'show'; position: Diagram }
-  | { kind: 'solve'; position: Diagram; answers?: Color; task: string }
+  | {
+      kind: 'solve'
+      position: Diagram
+      answers?: Color
+      /** Другие верные ответы. */
+      alternatives?: MoveText[][]
+      task: string
+    }
   | {
       kind: 'choice'
       position: Diagram

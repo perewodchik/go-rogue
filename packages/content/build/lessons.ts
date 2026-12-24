@@ -1,9 +1,12 @@
 // Уроки: материалы Sensei's Library плюс правки, проверки и шаги из build/source.
 import type { Diagram, Extra, Lesson } from '../src/types.ts'
+import { readDrawing } from './drawing.ts'
+import { lessonNames } from './program.ts'
 import {
   type ChecksSource,
   type ExtraSource,
   type LessonEdits,
+  type OwnLesson,
   readOwn,
   readSenseis,
   type SenseisLesson,
@@ -25,6 +28,10 @@ export function buildLessons(): Lesson[] {
     extras: [],
     sources: source.pages,
   }))
+  const own = readOwn<OwnLesson[]>('own-lessons')
+  lessons.push(...own.map(toLesson))
+  lessons.sort((a, b) => a.id.localeCompare(b.id))
+  for (const { id, extras: steps } of own) extras[id] = steps
   for (const lesson of lessons) applyEdits(lesson, edits[lesson.id] ?? {})
   // Шаги ссылаются на диаграммы по исходным номерам, поэтому лишние убираем в конце.
   for (const lesson of lessons)
@@ -34,6 +41,21 @@ export function buildLessons(): Lesson[] {
     lesson.diagrams = lesson.diagrams.filter((_, i) => !drop.includes(i))
   }
   return lessons
+}
+
+function toLesson({ id, idea, diagrams, trap }: OwnLesson): Lesson {
+  const name = lessonNames().get(id)
+  if (!name) throw new Error(`Урока ${id} нет в программе`)
+  return {
+    id,
+    ...name,
+    idea,
+    diagrams: diagrams.map(readDrawing),
+    trap: trap ? readDrawing(trap) : null,
+    checks: [],
+    extras: [],
+    sources: [],
+  }
 }
 
 function applyEdits(lesson: Lesson, { moves = {}, texts = {}, unmark = {}, territory = [] }: LessonEdits) {
@@ -47,12 +69,18 @@ function applyEdits(lesson: Lesson, { moves = {}, texts = {}, unmark = {}, terri
 
 function toExtra(step: ExtraSource, lesson: Lesson, lessons: Lesson[]): Extra {
   const position = positionOf(step, lesson, lessons)
-  const { answers, explanation = '', question = '' } = step
+  const { answers, alternatives, explanation = '', question = '' } = step
   switch (step.kind) {
     case 'show':
       return { kind: 'show', position }
     case 'solve':
-      return { kind: 'solve', position, ...(answers && { answers }), task: step.task! }
+      return {
+        kind: 'solve',
+        position,
+        ...(answers && { answers }),
+        ...(alternatives && { alternatives }),
+        task: step.task!,
+      }
     case 'choice': {
       const { before = [], options = [], right = 0 } = step
       return { kind: 'choice', position, before, question, options, right, explanation }
@@ -64,6 +92,7 @@ function toExtra(step: ExtraSource, lesson: Lesson, lessons: Lesson[]): Extra {
 
 function positionOf(step: ExtraSource, lesson: Lesson, lessons: Lesson[]): Diagram {
   const { from, without = [], text = '', size = 9, black = [], white = [], labels = {}, moves = [] } = step
+  if (step.rows) return readDrawing({ text, rows: step.rows, moves })
   const own: Diagram = { text, size, black, white, moves, labels, marks: [] }
   if (!from) return own
   const { diagrams, trap } = from.lesson ? lessons.find(({ id }) => id === from.lesson)! : lesson

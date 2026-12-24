@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs'
 import type { Color, Point } from '@tropa/go'
 import type { Check, Diagram, MoveText } from '../src/types.ts'
+import type { Drawing } from './drawing.ts'
 
 const ROOT = new URL('../../../', import.meta.url)
 const read = (path: string | URL) => readFileSync(new URL(path, ROOT), 'utf8')
@@ -45,6 +46,9 @@ export interface ExtraSource extends Partial<Omit<Diagram, 'territory' | 'fragme
   /** Взять позицию из диаграммы этого или другого урока. */
   from?: { lesson?: string; diagram: number }
   without?: Point[]
+  /** Или нарисовать её. */
+  rows?: string[]
+  alternatives?: MoveText[][]
   before?: MoveText[]
   answers?: Color
   task?: string
@@ -53,6 +57,14 @@ export interface ExtraSource extends Partial<Omit<Diagram, 'territory' | 'fragme
   right?: number
   dead?: Point[]
   explanation?: string
+}
+/** Урок, у которого нет статьи в Sensei's Library. Название и навык берутся из программы. */
+export interface OwnLesson {
+  id: string
+  idea: string
+  diagrams: Drawing[]
+  trap?: Drawing
+  extras: ExtraSource[]
 }
 export type ChecksSource = Record<string, Check[]>
 

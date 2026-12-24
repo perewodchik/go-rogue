@@ -55,7 +55,7 @@ function extraStep(extra: Extra): LessonStep {
     kind: 'solve',
     position: extra.position,
     line,
-    alternatives: [],
+    alternatives: extra.alternatives ?? [],
     answers: extra.answers ?? starter(line),
     task: extra.task,
   }

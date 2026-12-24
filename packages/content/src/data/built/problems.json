@@ -569,5 +569,196 @@
       "task": "Белые ходят. Начните короткую лестницу и доведите её до конца",
       "source": "https://senseis.xmp.net/?BeginnerExercise190"
     }
+  ],
+  "2.09": [
+    {
+      "id": "beginnerexercise89",
+      "size": 19,
+      "black": ["ao", "bo", "co", "do", "eo", "bp", "fp", "fq", "ar", "fr", "hr"],
+      "white": ["ap", "cp", "dp", "ep", "aq", "bq", "eq", "dr", "er", "fs"],
+      "line": ["Bcq"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Не дайте белым жить в углу",
+      "source": "https://senseis.xmp.net/?BeginnerExercise89"
+    }
+  ],
+  "2.11": [
+    {
+      "id": "beginnerexercise91",
+      "size": 19,
+      "black": ["cb", "db", "gb", "bc", "fc", "hc", "bd", "gd", "ce", "fe", "cf", "df", "ef", "ff"],
+      "white": ["bb", "eb", "cc", "dc", "ec", "cd", "ed", "de", "ee"],
+      "line": ["Bba"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Пункт у самого угла решает всё",
+      "source": "https://senseis.xmp.net/?BeginnerExercise91"
+    }
+  ],
+  "2.12": [
+    {
+      "id": "beginnerexercise43",
+      "size": 19,
+      "black": ["ha", "gb", "kb", "pb", "hc", "ic", "lc", "oc", "pc", "jd", "kd", "ld", "md", "nd"],
+      "white": ["la", "ib", "jb", "lb", "nb", "ob", "jc", "kc", "mc", "nc"],
+      "line": ["Bja", "Wka", "Bia"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Сделайте глаз ложным",
+      "source": "https://senseis.xmp.net/?BeginnerExercise43"
+    },
+    {
+      "id": "beginnerexercise100",
+      "size": 19,
+      "black": ["ba", "cb", "db", "hb", "ec", "fc", "gc", "hc"],
+      "white": ["bb", "eb", "fb", "gb", "bc", "cc", "dc", "de"],
+      "line": ["Bea"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Выиграйте гонку вбросом",
+      "source": "https://senseis.xmp.net/?BeginnerExercise100"
+    }
+  ],
+  "2.13": [
+    {
+      "id": "beginnerexercise289",
+      "size": 19,
+      "black": ["ap", "bp", "cp", "dp", "cq", "cr", "dr", "er", "es"],
+      "white": ["ao", "bo", "co", "do", "ep", "bq", "eq", "fq", "br", "fr", "bs", "fs"],
+      "line": ["Bcs", "Wdq", "Baq"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Белым не хватает дыханий, найдите место",
+      "source": "https://senseis.xmp.net/?BeginnerExercise289"
+    },
+    {
+      "id": "beginnerexercise152",
+      "size": 19,
+      "black": ["ea", "db", "gb", "hb", "ib", "dc", "fc", "ed", "fd"],
+      "white": ["cb", "eb", "fb", "jb", "cc", "gc", "hc", "ic", "jc", "dd", "de", "ee", "ge", "he"],
+      "line": ["Bia"],
+      "alternatives": [],
+      "task": "Чёрные ходят и живут",
+      "source": "https://senseis.xmp.net/?BeginnerExercise152"
+    }
+  ],
+  "2.14": [
+    {
+      "id": "beginnerexercise67",
+      "size": 19,
+      "black": ["ra", "ob", "qb", "rb", "sb", "oc", "pc", "rc", "sd", "re", "se"],
+      "white": ["lb", "nb", "nc", "qc", "nd", "od", "pd", "qd", "rd", "qf", "rg", "qh"],
+      "line": ["Woa"],
+      "alternatives": [],
+      "task": "Белые ходят и убивают. Дочитайте ответы до хода",
+      "source": "https://senseis.xmp.net/?BeginnerExercise67"
+    },
+    {
+      "id": "beginnerexercise312",
+      "size": 19,
+      "black": ["nb", "ob", "qb", "oc", "pc", "nd", "od"],
+      "white": ["na", "mb", "lc", "nc", "md", "le", "ne", "oe", "pe", "re"],
+      "line": ["Wrc"],
+      "alternatives": [],
+      "task": "Белые ходят. Угол решает один ход",
+      "source": "https://senseis.xmp.net/?BeginnerExercise312"
+    },
+    {
+      "id": "beginnerexercise72",
+      "size": 19,
+      "black": ["bo", "ap", "bq", "cq", "dq", "eq", "ar", "br", "dr", "fr", "as", "es"],
+      "white": ["bn", "cn", "en", "bp", "cp", "dp", "ep", "fq", "gq", "gr", "gs"],
+      "line": ["Wcs"],
+      "alternatives": [],
+      "task": "Белые ходят. Убейте чёрную группу",
+      "source": "https://senseis.xmp.net/?BeginnerExercise72"
+    }
+  ],
+  "2.15": [
+    {
+      "id": "beginnerexercise8",
+      "size": 19,
+      "black": ["dp", "ep", "fp", "dq", "dr", "fr", "ds", "fs"],
+      "white": ["cn", "fn", "do", "go", "ho", "cp", "cq", "hq", "cr", "hr", "gs"],
+      "line": ["Bgq"],
+      "alternatives": [],
+      "task": "Чёрные ходят и живут",
+      "source": "https://senseis.xmp.net/?BeginnerExercise8"
+    },
+    {
+      "id": "beginnerexercise309",
+      "size": 19,
+      "black": ["cb", "db", "cc", "ce", "de", "ee", "bf", "df"],
+      "white": ["eb", "dc", "fc", "dd", "fd", "fe", "cf", "ff", "cg", "dg", "eg", "ch"],
+      "line": ["Wbd"],
+      "alternatives": [],
+      "task": "Белые ходят и убивают",
+      "source": "https://senseis.xmp.net/?BeginnerExercise309"
+    }
+  ],
+  "2.16": [
+    {
+      "id": "beginnerexercise319",
+      "size": 19,
+      "black": ["kb", "lb", "mb", "nb", "ob", "pc", "od", "qd", "rd", "sd"],
+      "white": ["ib", "jb", "pb", "qb", "kc", "lc", "mc", "nc", "oc"],
+      "line": ["Wrb"],
+      "alternatives": [],
+      "task": "Белые ходят. Выиграйте гонку",
+      "source": "https://senseis.xmp.net/?BeginnerExercise319"
+    },
+    {
+      "id": "beginnerexercise318",
+      "size": 19,
+      "black": ["kb", "lb", "mb", "nb", "ob", "pc", "od", "pd", "qd", "re", "se"],
+      "white": ["ib", "jb", "pb", "qb", "sb", "kc", "lc", "mc", "nc", "oc", "qc"],
+      "line": ["Brc", "Wrb", "Boa"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Та же гонка с другой стороны",
+      "source": "https://senseis.xmp.net/?BeginnerExercise318"
+    }
+  ],
+  "2.18": [
+    {
+      "id": "capturingraceexercise20",
+      "size": 19,
+      "black": ["kp", "lp", "mp", "np", "op", "fq", "gq", "hq", "iq", "jq", "oq", "fr", "jr", "or", "fs", "js"],
+      "white": [
+        "ep", "fp", "gp", "hp", "ip", "jp", "eq", "kq", "lq", "mq", "nq", "er", "hr", "kr", "nr", "es", "ks",
+        "ns"
+      ],
+      "line": ["Bhs"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Выиграйте гонку",
+      "source": "https://senseis.xmp.net/?CapturingRaceExercise20"
+    }
+  ],
+  "2.20": [
+    {
+      "id": "beginnerexercise125",
+      "size": 19,
+      "black": ["db", "dc", "hc", "dd", "gd", "ee", "fe", "ge", "df"],
+      "white": ["cb", "cc", "fc", "cd", "ed", "fd", "ce", "de"],
+      "line": ["Bfb", "Web", "Bea"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Выиграйте гонку",
+      "source": "https://senseis.xmp.net/?BeginnerExercise125"
+    },
+    {
+      "id": "beginnerexercise96",
+      "size": 19,
+      "black": ["do", "eo", "cp", "fp", "cq", "fq", "br", "cr", "dr", "gr", "bs", "ds"],
+      "white": ["cn", "co", "bp", "dp", "aq", "bq", "dq", "eq", "ar", "er", "es"],
+      "line": ["Bbo"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Гонка в углу",
+      "source": "https://senseis.xmp.net/?BeginnerExercise96"
+    },
+    {
+      "id": "capturingraceexercise17",
+      "size": 19,
+      "black": ["ea", "ab", "eb", "bc", "ec", "bd", "dd", "be", "de", "af", "cf", "df"],
+      "white": ["bb", "db", "ac", "cc", "cd", "ce", "bf", "bg", "bh"],
+      "line": ["Bcb"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Дыханий мало, порядок важен",
+      "source": "https://senseis.xmp.net/?CapturingRaceExercise17"
+    }
   ]
 }
