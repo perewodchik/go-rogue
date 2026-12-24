@@ -1,6 +1,7 @@
 // node design/art/build.mjs: рисунки из raw/ в приложение. Работает установленным Chrome через Playwright.
 // У портретов убирает ровный фон, места и столы просто сжимает. Рисунок линиями с тем же именем
 // из приложения уходит (он остаётся в истории git), список растра пишется в packages/content.
+import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
 import { chromium } from '@playwright/test'
@@ -82,4 +83,5 @@ await browser.close()
 
 const painted = readdirSync(art).filter((name) => name.endsWith('.webp'))
 writeFileSync(list, `${JSON.stringify(painted.map((name) => basename(name, '.webp')).sort(), null, 2)}\n`)
+execFileSync('npx', ['prettier', '--write', list])
 console.log(`Рисунков из растра: ${painted.length}`)
