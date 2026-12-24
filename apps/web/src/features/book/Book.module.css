@@ -1,0 +1,113 @@
+/* Общее для всех страниц книги: поля, переплёт, лист. */
+.book {
+  --side: 42px;
+  --view: calc(100dvh - var(--top) - var(--foot));
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: var(--s-14) var(--side) var(--s-26);
+  overflow-x: clip; /* холст доски шире самой доски на тень */
+  --button-icon: 24px;
+}
+
+:where(.book) :is(ul, ol) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+:where(.book) a {
+  text-decoration: none;
+}
+
+:where(.book) svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: 40px;
+  margin-left: calc(-1 * var(--s-8));
+  padding: var(--s-4) var(--s-14) var(--s-4) var(--s-6);
+  border-radius: var(--r-12);
+  font-weight: 800;
+  color: var(--soft);
+  transition:
+    background var(--time-hover),
+    color var(--time-hover);
+}
+
+.back:hover {
+  background: var(--paper2);
+  color: var(--ink);
+}
+
+.hint {
+  color: var(--soft);
+}
+
+.from {
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--soft);
+}
+
+.binding {
+  padding: var(--s-12) var(--s-12) var(--s-22);
+  border-radius: var(--r-26);
+  background: var(--cloth);
+  box-shadow: 0 var(--lift-6) 0 var(--cloth2);
+}
+
+.sheet {
+  position: relative;
+  border-radius: var(--r-16);
+  background: var(--paper);
+  box-shadow:
+    0 var(--lift-3) 0 var(--line),
+    0 var(--lift-6) 0 var(--paper),
+    0 var(--lift-9) 0 var(--line);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+}
+
+@media (max-width: 1239px) {
+  .book {
+    --side: 24px;
+  }
+}
+
+@media (max-width: 760px) {
+  .book {
+    --side: 16px;
+    padding: 0;
+  }
+
+  .binding {
+    padding: var(--s-8) 0 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .sheet {
+    border-radius: 0;
+    box-shadow: none;
+    min-height: calc(var(--view) - 8px);
+  }
+}

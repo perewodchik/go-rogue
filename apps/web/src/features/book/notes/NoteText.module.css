@@ -1,0 +1,168 @@
+/* Сама записка. Рисунок встаёт рядом с ходами, когда лист достаточно широк. */
+.text {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-30) var(--s-40) var(--s-20);
+}
+
+.quote {
+  display: flex;
+  align-items: center;
+  gap: var(--s-14);
+  max-width: 60ch;
+  font-weight: 700;
+}
+
+.quote span {
+  padding: var(--s-11) var(--s-18) var(--s-12);
+  border-radius: var(--r-4) var(--r-16) var(--r-16) var(--r-16);
+  background: var(--paper2);
+  line-height: 1.4;
+}
+
+.text h2 {
+  margin-top: var(--s-22);
+  font-size: var(--t-title-l);
+}
+
+.body {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-16);
+  margin-top: var(--s-16);
+  font-size: var(--t-18);
+  line-height: 1.6;
+}
+
+.body > p {
+  max-width: 62ch;
+}
+
+.figure {
+  display: grid;
+  gap: var(--s-14);
+  width: 100%;
+  max-width: 460px;
+  margin: var(--s-8) 0;
+}
+
+.figure.big {
+  max-width: 600px;
+}
+
+.figure figcaption {
+  display: grid;
+  gap: var(--s-14);
+  align-content: center;
+}
+
+.figure figcaption > p {
+  font: 700 var(--t-ui)/1.4 var(--font-text);
+}
+
+.text footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-16);
+  margin-top: auto;
+  padding-top: var(--s-28);
+}
+
+.text footer .other {
+  margin-left: auto;
+  padding: var(--s-8) var(--s-12) var(--s-8) var(--s-18);
+  text-align: left;
+  line-height: 1.2;
+}
+
+.source {
+  font-size: var(--t-caption);
+  color: var(--soft);
+}
+
+.source summary {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+
+.source summary::-webkit-details-marker {
+  display: none;
+}
+
+.source summary:hover,
+.source[open] summary {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.source a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.empty {
+  margin: auto;
+  display: grid;
+  justify-items: center;
+  gap: var(--s-14);
+  max-width: 40ch;
+  padding: var(--s-40) 0;
+  text-align: center;
+  color: var(--soft);
+}
+
+.text .empty h2 {
+  margin: 0;
+  color: var(--ink);
+}
+
+.empty img {
+  width: min(100%, 420px);
+  margin-bottom: var(--s-6);
+  border-radius: var(--r-24);
+}
+
+@media (min-width: 1240px) {
+  .text {
+    padding-inline: 48px;
+  }
+}
+
+@media (min-width: 1240px) and (min-height: 940px) {
+  .body {
+    font-size: var(--t-lead);
+  }
+}
+
+@container (min-width: 540px) {
+  .figure:not(.big) {
+    grid-template-columns: minmax(0, 400px) minmax(212px, 1fr);
+    max-width: none;
+    gap: var(--s-22);
+  }
+}
+
+@media (max-width: 760px) {
+  .text {
+    padding: var(--s-20) var(--s-18) var(--s-24);
+    padding-bottom: 86px;
+  }
+
+  .text h2 {
+    font-size: var(--t-27);
+  }
+
+  .body {
+    font-size: var(--t-body);
+  }
+}
+
+/* Место доски, до которой ещё не долистали. */
+.place {
+  aspect-ratio: 1;
+}

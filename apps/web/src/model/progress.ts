@@ -35,7 +35,10 @@ export const giveAllNotes = (): void =>
 export const markRead = (page: string): void =>
   changeSaved(({ read }) => (read[page] ? {} : { read: mark(read, [page]) }))
 export const setBookmark = (place: Bookmark): void =>
-  changeSaved(({ book }) => ({ book: { last: '', note: '', page: '', num: true, ...book, ...place } }))
+  changeSaved(({ book }) => {
+    const isSame = Object.entries(place).every(([key, value]) => book?.[key as keyof Bookmark] === value)
+    return isSame ? {} : { book: { last: '', note: '', page: '', num: true, ...book, ...place } }
+  })
 
 export const duelRecord = (state: Saved, id: string): DuelRecord => state.beat[id] ?? { w: 0, l: 0 }
 /** Записывает счёт. Запись появляется уже в начале партии: по ней видно, с кем человек знаком. */

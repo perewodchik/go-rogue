@@ -1,0 +1,192 @@
+/* Полка: книги стоят на доске во всю ширину окна, под ней подписи. */
+.shelf {
+  max-width: none;
+  min-height: var(--view);
+  padding-block: var(--s-30) var(--s-28);
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 540px) minmax(32px, 1fr) minmax(0, 540px) 1fr;
+  grid-template-rows: auto 26px auto;
+  align-content: center;
+}
+
+.shelf::before,
+.tag::before {
+  content: '';
+  grid-area: 2 / 1 / 3 / -1;
+  margin-inline: calc(var(--side) * -1);
+  background: linear-gradient(var(--road) 11px, var(--road2) 0);
+  box-shadow: 0 var(--lift-5) 0 var(--edge);
+}
+
+.tag::before {
+  display: none;
+}
+
+.one + .one {
+  grid-column: 4;
+}
+
+.one {
+  grid-area: 1 / 2 / 4 / 3;
+  display: grid;
+  grid-template-rows: subgrid;
+}
+
+.stand {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-34);
+}
+
+.prop {
+  height: clamp(84px, calc(var(--view) * 0.16), 170px);
+  margin-bottom: calc(-1 * var(--s-5));
+}
+
+.cover {
+  position: relative;
+  z-index: var(--z-content);
+  flex: none;
+  display: block;
+  container-type: size;
+  height: clamp(230px, calc(var(--view) * 0.49), 540px);
+  aspect-ratio: 3 / 4;
+  margin-bottom: -1.2%;
+  transition: transform var(--time-250) cubic-bezier(0.3, 1.4, 0.5, 1);
+  transform-origin: 10% 100%;
+}
+
+.cover svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  font: 800 var(--t-title-s) var(--font-display);
+  overflow: visible;
+}
+
+.cover:hover {
+  transform: rotate(-2.4deg);
+}
+
+[data-book='manual'] .cover {
+  transform-origin: 90% 100%;
+}
+
+[data-book='manual'] .cover:hover {
+  transform: rotate(2.4deg);
+}
+
+.cover b {
+  position: absolute;
+  left: 23%;
+  right: 14%;
+  top: 13.5%;
+  font: 800 13cqw/1.1 var(--font-display);
+  letter-spacing: -0.012em;
+  color: var(--accent-ink);
+}
+
+[data-book='manual'] .cover b {
+  right: 6%;
+  top: 11%;
+  color: var(--cloth-ink);
+}
+
+.tag {
+  grid-row: 3;
+  padding: var(--s-26) 0 0 1.5%;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+}
+
+.tag h2 {
+  font-size: var(--t-30);
+}
+
+.tag > p {
+  margin-top: var(--s-6);
+  max-width: 44ch;
+}
+
+.tag ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4) var(--s-20);
+  margin: var(--s-12) 0 var(--s-20);
+  font-weight: 700;
+  color: var(--soft);
+}
+
+.tag li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+}
+
+.tag .bookmark {
+  width: 100%;
+  color: var(--ink);
+}
+
+.tag .bookmark svg {
+  width: 20px;
+  height: 20px;
+  margin-left: calc(-1 * var(--s-3));
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-14);
+  align-items: center;
+}
+
+.actions .other {
+  min-height: 52px;
+  padding-inline: var(--s-24);
+  font-weight: 800;
+  background: var(--paper);
+  box-shadow: 0 var(--lift-5) 0 var(--edge);
+}
+
+.actions .other:hover {
+  background: var(--paper2);
+}
+
+@media (max-width: 760px) {
+  .shelf::before {
+    display: none;
+  }
+
+  .one {
+    display: block;
+  }
+
+  .one + .one {
+    margin-top: 44px;
+  }
+
+  .cover {
+    height: 280px;
+  }
+
+  .tag {
+    position: relative;
+    padding-top: 48px;
+  }
+
+  .tag::before {
+    display: block;
+    position: absolute;
+    grid-area: auto;
+    inset: 0 0 auto;
+    height: 26px;
+  }
+
+  .shelf {
+    display: block;
+    padding: var(--s-26) var(--s-16) var(--s-32);
+    padding-bottom: 86px;
+  }
+}

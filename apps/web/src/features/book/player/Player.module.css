@@ -1,0 +1,221 @@
+/*
+ * Доска книги и полоса ходов под ней.
+ * side: на странице учебника, figure: рядом с рисунком записки, tiny: под карточкой памятки.
+ */
+.board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  font-weight: 800;
+}
+
+.bar svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.reel {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  max-width: 330px;
+  padding: var(--s-4);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+}
+
+.reel button {
+  display: grid;
+  flex: 1 1 34px;
+  place-items: center;
+  max-width: 46px;
+  height: 40px;
+  border-radius: var(--r-12);
+  transition: background var(--time-120);
+}
+
+.reel button:hover:not(:disabled) {
+  background: var(--line);
+}
+
+.reel button:active:not(:disabled) {
+  background: var(--cloth);
+  color: var(--cloth-ink);
+}
+
+.reel button:disabled {
+  color: var(--soft);
+  opacity: 0.38;
+}
+
+.reel span {
+  flex: 1 0 auto;
+  min-width: 88px;
+  padding: 0 var(--s-2);
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.run {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-8);
+  min-width: 148px;
+  min-height: 48px;
+  padding: var(--s-6) var(--s-16) var(--s-6) var(--s-12);
+  border-radius: var(--r-16);
+  background: var(--cloth);
+  color: var(--cloth-ink);
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background var(--time-hover);
+}
+
+.run:hover {
+  background: var(--cloth2);
+}
+
+.numbers {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-16);
+  color: var(--soft);
+  box-shadow: inset 0 0 0 var(--ring-2) var(--line);
+  transition: background var(--time-hover);
+}
+
+.numbers:hover {
+  background: var(--paper2);
+}
+
+.numbers[aria-pressed='true'] {
+  background: var(--paper2);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.numbers svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* У этого рисунка ходов нет, а у соседнего шага есть: место не прыгает. */
+.empty {
+  visibility: hidden;
+}
+
+.side {
+  margin: var(--s-8) 3% 0;
+}
+
+.side .numbers {
+  margin-left: auto;
+}
+
+.tiny {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  margin-top: var(--s-10);
+}
+
+.tiny .reel button,
+.tiny .numbers,
+.tiny .run b {
+  display: none;
+}
+
+.tiny .reel {
+  padding: 0;
+  background: none;
+}
+
+.tiny .reel span {
+  min-width: 0;
+  color: var(--soft);
+  line-height: 1.2;
+  text-align: left;
+  white-space: normal;
+}
+
+.tiny .run {
+  width: 44px;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--s-6);
+  border-radius: var(--r-12);
+}
+
+.tiny.empty {
+  display: none;
+}
+
+@container (min-width: 540px) {
+  .figure {
+    flex-wrap: wrap;
+    max-width: 260px;
+  }
+
+  .figure .reel {
+    flex-basis: 100%;
+  }
+
+  .figure .run {
+    flex: 1;
+  }
+}
+
+@media (max-width: 980px) {
+  .side {
+    width: min(100%, max(calc(var(--b) * 0.94), 330px));
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .side.empty {
+    display: none;
+  }
+
+  .bar {
+    gap: var(--s-6);
+  }
+
+  .reel {
+    max-width: none;
+    padding: var(--s-3);
+  }
+
+  .reel span {
+    min-width: 74px;
+    font-size: var(--t-caption);
+  }
+
+  .run {
+    width: 48px;
+    min-width: 0;
+    padding: var(--s-6);
+  }
+
+  .run b {
+    display: none;
+  }
+}

@@ -57,6 +57,7 @@
   --lift-1: 1px; /* base, feedback */
   --lift-6: 6px; /* book, trail */
   --lift-8: 8px; /* trail */
+  --lift-9: 9px; /* book: третий лист в стопке страниц */
 
   /* Длительности */
   --time-35: 35ms; /* trail */

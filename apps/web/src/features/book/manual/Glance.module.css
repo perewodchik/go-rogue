@@ -1,0 +1,162 @@
+/* Памятка: все рисунки сразу, на одном развороте. */
+.glance {
+  padding-bottom: var(--s-18);
+}
+
+.glance .sheet {
+  padding: 0 var(--s-34) var(--s-12);
+}
+
+.root .cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-12);
+  margin-top: var(--s-16);
+}
+
+.root .cards:is(.n1, .n2, .n4) {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.root .cards:is(.n7, .n8) {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.cards li {
+  display: grid;
+  grid-template-columns: minmax(130px, 44%) 1fr;
+  gap: var(--s-16);
+  align-items: center;
+  padding: var(--s-12) var(--s-16) var(--s-12) var(--s-12);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  line-height: 1.35;
+}
+
+.cards b {
+  display: block;
+  font-weight: 800;
+  line-height: 1.22;
+}
+
+.cards p {
+  margin-top: var(--s-6);
+  font-size: var(--t-ui);
+}
+
+.cards i {
+  display: block;
+  margin-bottom: var(--s-4);
+  font: 800 var(--t-24)/1 var(--font-display);
+  color: var(--cloth);
+}
+
+.cards em {
+  font: 800 var(--t-caption)/1.2 var(--font-text);
+  color: var(--bad);
+}
+
+@media (min-width: 1101px) {
+  .root .cards.pairs.n6 {
+    grid-auto-flow: column;
+    grid-template-rows: auto auto;
+  }
+}
+
+.cards .bare {
+  grid-template-columns: 1fr;
+  align-items: start;
+  padding: var(--s-18) var(--s-20);
+}
+
+.cards .bare p {
+  margin-top: 0;
+  font-size: var(--t-18);
+}
+
+.glance footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--s-10) var(--s-28);
+  margin-top: var(--s-12);
+  padding-bottom: var(--s-8);
+}
+
+.glance .foot {
+  grid-area: 1 / 2 / span 2;
+  padding: 0;
+}
+
+.root.glance .practice,
+.glance .near {
+  grid-column: 1;
+  padding: 0;
+}
+
+.glance .near:empty {
+  display: none;
+}
+
+.glance .practice button {
+  background: var(--paper2);
+  box-shadow: none;
+}
+
+@media (max-height: 800px) {
+  .cards li:not(.bare) {
+    grid-template-columns: 132px 1fr;
+    padding-block: var(--s-6);
+  }
+}
+
+@media (max-width: 980px) {
+  .root .cards,
+  .root .cards:is(.n1, .n2, .n4, .n7, .n8) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .glance .foot {
+    position: static;
+    border: 0;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .glance {
+    padding-bottom: 0;
+  }
+
+  .glance .sheet {
+    padding: 0 var(--s-16) var(--s-20);
+    padding-bottom: 86px;
+  }
+
+  .root .cards,
+  .root .cards:is(.n1, .n2, .n4, .n7, .n8) {
+    grid-template-columns: 1fr;
+    gap: var(--s-10);
+  }
+
+  .cards li {
+    grid-template-columns: 150px 1fr;
+    padding: var(--s-10) var(--s-14) var(--s-10) var(--s-10);
+  }
+
+  .glance footer {
+    grid-template-columns: 1fr;
+  }
+
+  .glance .foot {
+    grid-area: auto;
+  }
+
+  .glance .foot .main {
+    flex: 1;
+  }
+}
+
+.cards .board {
+  cursor: pointer;
+}
