@@ -34,11 +34,9 @@ function hush(match: Match): void {
 
 function pass(match: Match): void {
   const { game } = match
-  game.board.play({ color: game.me, point: null })
-  game.add(game.me, null)
+  game.pass(game.me)
   match.showBoard()
   hush(match)
-  game.turn = game.rival
   game.save()
 }
 
@@ -107,9 +105,9 @@ async function estimate(match: Match): Promise<void> {
   }
   game.help!.fan!--
   const engine = await match.engine
-  const one = await engine.settle(game.board, 'B', 220)
-  const two = await engine.settle(game.board, 'W', 220)
-  match.desk.signal.throwIfAborted()
+  const one = await engine.settle(game.board, 'B', 220, match.signal)
+  const two = await engine.settle(game.board, 'W', 220, match.signal)
+  match.signal.throwIfAborted()
   const black = (one.black - one.white + two.black - two.white) / 2 - game.komi
   match.tip = leadText(game.me === 'B' ? black : -black)
   game.save()

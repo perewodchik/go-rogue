@@ -1,14 +1,16 @@
 // Партия от приветствия до итога.
 import { wholeBoard } from '@tropa/board'
+import type { Score } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import { duelRecord, getSaved, saveOpenGame, setDuelRecord } from '../../model/index.ts'
+import { handTurn, selfTurn } from './control.ts'
 import { countTogether } from './count.tsx'
 import { finishMatch } from './finish.ts'
 import { lineOf } from './lines.ts'
 import type { Match } from './match.ts'
 import { playerTurn } from './player-turn.ts'
 import { showResult } from './result.tsx'
-import { rivalTurn, styleOf } from './rival-turn.ts'
+import { rivalTurn } from './rival-turn.ts'
 
 export async function playMatch(match: Match): Promise<void> {
   const { id } = match.game.terms
@@ -30,20 +32,24 @@ function sitDown(match: Match): void {
 }
 
 /** Играет до конца. Возвращает счёт, если дошло до подсчёта. */
-async function play(match: Match) {
-  const { game } = match
-  const style = styleOf(match.rival)
+async function play(match: Match): Promise<Score | null> {
   while (!match.isOver) {
-    if (game.board.passes >= 2) {
-      const score = await countTogether(match)
-      if (score) {
-        match.ending = 'count'
-        return score
-      }
-      playOn(match)
-    } else if (game.turn === game.me) await playerTurn(match)
-    else await rivalTurn(match, style)
+    const score = await match.takeTurn(() => nextTurn(match))
+    if (!score) continue
+    match.ending = 'count'
+    return score
   }
+  return null
+}
+async function nextTurn(match: Match): Promise<Score | null> {
+  const { game, options } = match
+  if (game.board.passes >= 2) {
+    const score = await countTogether(match)
+    if (!score) playOn(match)
+    return score
+  }
+  if (game.turn === game.me) await (options.me === 'hand' ? playerTurn(match) : selfTurn(match))
+  else await (options.foe === 'hand' ? handTurn(match) : rivalTurn(match))
   return null
 }
 function playOn(match: Match): void {

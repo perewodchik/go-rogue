@@ -3,7 +3,8 @@ import { existsSync, globSync, readFileSync } from 'node:fs'
 
 const RUSSIAN = /[А-Яа-яЁё]/
 const CODE = ['apps/web/src/**/*.{ts,tsx}', 'packages/{ui,board,content}/src/**/*.{ts,tsx}']
-const SKIP = /\.(test|stories)\.tsx?$/
+/** Панель разработчика не переводим: игрок её не видит. */
+const SKIP = /\.(test|stories)\.tsx?$|features[\\/]debug[\\/]|model[\\/]lab\.ts$/
 
 /** t('…'), i18n.now.t('…'), msg('…') и готовые фразы { t: '…' }. */
 const CALLS = /(?:\b(?:t|msg)\(\s*|\bt:\s*)(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|`((?:[^`\\$]|\\.)*)`)/g

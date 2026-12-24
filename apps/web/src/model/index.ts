@@ -1,7 +1,8 @@
 export * from './account/index.ts'
 export { addGame, findGame, onGameAdded } from './archive.ts'
 export { artUrl, faceOf } from './art.ts'
-export { getEngine } from './engine.ts'
+export { getEngine, newEngine } from './engine.ts'
+export * from './lab.ts'
 export {
   addMistake,
   dropDemo,

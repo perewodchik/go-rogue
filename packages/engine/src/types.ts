@@ -29,6 +29,8 @@ export interface EngineMove {
   point: Point | null
   /** Шанс того, кто ходит. */
   win: number
+  /** Сколько вариантов просмотрел. 0: думать не пришлось. */
+  visits: number
   /** До пяти ходов, самые изученные первыми. */
   candidates: Candidate[]
 }

@@ -1,0 +1,98 @@
+.candidates,
+.decisions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tape {
+  display: flex;
+  gap: var(--s-8);
+  align-items: center;
+}
+
+.tape input {
+  flex: 1;
+  accent-color: var(--cloth);
+}
+
+.candidates button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 48px 1fr;
+  gap: var(--s-8);
+  width: 100%;
+  padding: var(--s-4) var(--s-6);
+  text-align: left;
+}
+
+.candidates button:hover:not(:disabled) {
+  background: var(--edge);
+}
+
+.candidates button:disabled {
+  cursor: default;
+}
+
+.candidates i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+}
+
+.candidates small,
+.decisions small {
+  text-align: right;
+  opacity: 0.72;
+}
+
+.decisions {
+  max-height: 420px;
+  overflow: auto;
+}
+
+.decisions li > button {
+  display: grid;
+  grid-template-columns: 28px 28px 44px 48px 1fr;
+  gap: var(--s-8);
+  align-items: center;
+  width: 100%;
+  padding: var(--s-4) var(--s-6);
+  text-align: left;
+}
+
+.decisions li > button[aria-expanded='true'] {
+  background: var(--edge);
+}
+
+.chances {
+  margin: 0;
+}
+
+.chances figcaption {
+  opacity: 0.72;
+}
+
+.chances svg {
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--edge);
+}
+
+.chances polyline {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.chances circle {
+  fill: var(--accent);
+  stroke: none;
+  cursor: pointer;
+}
+
+.chances [data-now] {
+  stroke: var(--cloth);
+}

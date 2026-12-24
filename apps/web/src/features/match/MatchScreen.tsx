@@ -2,6 +2,7 @@ import { useI18n } from '@tropa/i18n'
 import { useState } from 'react'
 import { type Activity, close } from '../../nav/index.ts'
 import { TableScreen, useDesk } from '../../table/index.ts'
+import { insightOf } from './control.ts'
 import { Game } from './game.ts'
 import { Match } from './match.ts'
 import { MatchSheet } from './MatchSheet.tsx'
@@ -16,6 +17,7 @@ export function MatchScreen({ activity }: { activity: Activity }) {
     const seat = seatOf(activity)
     if (!seat) return close()
     const started = new Match(opened, new Game(seat))
+    opened.match = insightOf(started)
     setMatch(started)
     await playMatch(started)
   })

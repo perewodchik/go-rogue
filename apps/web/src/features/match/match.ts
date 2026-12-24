@@ -4,8 +4,9 @@ import type { Engine, Style } from '@tropa/engine'
 import type { Color, Point } from '@tropa/go'
 import { createStore } from 'zustand'
 import { getEngine } from '../../model/index.ts'
-import type { Desk } from '../../table/index.ts'
+import type { Decision, Desk, PlayOptions } from '../../table/index.ts'
 import type { Game, Help, HelpKind } from './game.ts'
+import { styleOf } from './style.ts'
 import { goalOf } from './texts.ts'
 
 export type PlayButton = HelpKind | 'pass' | 'resign' | 'stay' | 'flag'
@@ -45,6 +46,7 @@ export class Match {
   /** Загружается, пока соперник здоровается. */
   readonly engine: Promise<Engine> = getEngine()
   readonly state
+  readonly style: Style
   tip = ''
   say = ''
   /** Помощь, пас или подтверждённая сдача. Другие кнопки только меняют лист. */
@@ -55,11 +57,18 @@ export class Match {
   hasArgued = false
   /** Совет для той же позиции не меняется и вторую чашку не тратит. */
   advice: { key: string; point: Point | null; text: string } | null = null
+  /** Что соперник решал и как ему велено ходить. Меняет это только панель разработчика. */
+  decisions: Decision[] = []
+  options: PlayOptions = { me: 'hand', foe: 'auto', ms: null }
+  waiting: { decision: Decision; go(): void } | null = null
   private turn: AbortController | null = null
+  private asking: AbortController | null = null
+  private change: (() => void) | null = null
 
   constructor(desk: Desk, game: Game) {
     this.desk = desk
     this.game = game
+    this.style = styleOf(game.terms.rival)
     this.state = createStore<MatchState>(() => ({ card: null, under: goalOf(game), parting: '' }))
   }
 
@@ -108,19 +117,60 @@ export class Match {
       this.turn?.abort()
     } else if (this.game.turn === this.game.me) {
       this.pressed = button
-      this.turn?.abort()
+      this.asking?.abort()
+    }
+  }
+
+  /** Прерывает и ход, и уход из-за стола. */
+  get signal(): AbortSignal {
+    const { signal } = this.desk
+    return this.turn ? AbortSignal.any([signal, this.turn.signal]) : signal
+  }
+  /** Один ход или подсчёт. null: его прервали, партия решит заново, что дальше. */
+  async takeTurn<T>(run: () => Promise<T>): Promise<T | null> {
+    const turn = (this.turn = new AbortController())
+    let result: T | null = null
+    try {
+      result = await run()
+    } catch (error) {
+      this.desk.signal.throwIfAborted()
+      if (!turn.signal.aborted) throw error
+    }
+    this.turn = null
+    this.change?.()
+    if (this.change) result = null
+    this.change = null
+    return result
+  }
+  /** Бросить ход и поменять партию. После конца менять нечего. */
+  interrupt(change: () => void): void {
+    if (!this.turn || this.isOver) return
+    this.change = change
+    this.turn.abort()
+  }
+  sleep(ms: number): Promise<void> {
+    return this.desk.sleep(ms, this.signal)
+  }
+  /** Запоминает решение соперника. Если ему велено спрашивать, ждёт разрешения. */
+  async tell(decision: Decision): Promise<void> {
+    this.decisions.push(decision)
+    if (this.options.foe !== 'step') return
+    try {
+      await this.desk.wait<void>((go) => (this.waiting = { decision, go }), this.signal)
+    } finally {
+      this.waiting = null
     }
   }
 
   /** Ждёт, куда поставят камень. null: вместо хода нажали кнопку. */
   async askPoint(): Promise<Point | null> {
     this.pressed = null
-    this.turn = new AbortController()
+    const { signal } = (this.asking = new AbortController())
     try {
-      return await this.table.askMove(this.game.me, this.turn.signal)
+      return await this.table.askMove(this.game.me, AbortSignal.any([signal, this.signal]))
     } catch (error) {
-      this.desk.signal.throwIfAborted()
-      if (!this.turn.signal.aborted) throw error
+      if (!signal.aborted) throw error
+      this.signal.throwIfAborted()
       return null
     }
   }
@@ -138,8 +188,8 @@ export class Match {
   async think(color: Color, style: Style, ms: number, board = this.game.board) {
     const { komi } = this.game
     const engine = await this.engine
-    const move = await engine.move({ board, color, komi, style, ms }, this.desk.signal)
-    this.desk.signal.throwIfAborted()
+    const move = await engine.move({ board, color, komi, style, ms }, this.signal)
+    this.signal.throwIfAborted()
     return move
   }
   /** Человек сдался, пока все думали. */

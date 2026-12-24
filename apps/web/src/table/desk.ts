@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import { createStore } from 'zustand'
 import { chime, knock } from '../model/index.ts'
 import { prefersCalm } from '../platform/index.ts'
+import type { MatchInsight } from './insight.ts'
 import { TableController } from './TableController.ts'
 
 /** Что нажали: главную кнопку, запасную, номер варианта или своё имя из подвала листа. */
@@ -39,10 +40,19 @@ interface DeskState {
   cheers: number
 }
 
+/** Верный ответ на то, о чём сейчас спрашивают. Видит его только панель разработчика. */
+export interface RightAnswer {
+  text: string
+  give(): void
+}
+
 export class Desk {
   readonly table: TableController
   readonly signal: AbortSignal
   readonly state = createStore<DeskState>(() => ({ content: {}, shakes: 0, cheers: 0 }))
+  right: RightAnswer | null = null
+  /** Партия изнутри. Есть, только пока играют с персонажем. */
+  match: MatchInsight | null = null
   private readonly stop = new AbortController()
   private answer: ((choice: Choice) => void) | null = null
 
@@ -76,29 +86,39 @@ export class Desk {
     })
   }
   /** Пишет на листе и ждёт кнопку или пункт на доске. */
-  async askOrPoint(content: SheetContent): Promise<Choice | { point: Point }> {
+  async askOrPoint(content: SheetContent, signal = this.signal): Promise<Choice | { point: Point }> {
     const pressed = new AbortController()
     const tapped = this.table.askMove(null, pressed.signal).then((point) => ({ point }))
     // Нажали кнопку: доску больше не ждём, и это не ошибка.
     tapped.catch(() => {})
     try {
-      return await Promise.race([this.ask(content), tapped])
+      return await Promise.race([this.ask(content), tapped, this.wait<never>(() => {}, signal)])
     } finally {
       pressed.abort()
     }
   }
   readonly choose = (choice: Choice): void => this.answer?.(choice)
 
-  sleep(ms: number): Promise<void> {
-    return this.wait((done) => void setTimeout(done, ms))
+  /** Ждёт ответа и помнит, какой из них верный. */
+  async expecting<T>(right: RightAnswer, answer: Promise<T>): Promise<T> {
+    this.right = right
+    try {
+      return await answer
+    } finally {
+      this.right = null
+    }
   }
-  private wait<T>(start: (done: (value: T) => void) => void): Promise<T> {
+  sleep(ms: number, signal?: AbortSignal): Promise<void> {
+    return this.wait((done) => void setTimeout(done, ms), signal)
+  }
+  /** Ждёт, пока не позовут done. signal прерывает раньше, чем встали из-за стола. */
+  wait<T>(start: (done: (value: T) => void) => void, signal = this.signal): Promise<T> {
     return new Promise((resolve, reject) => {
-      const give = () => reject(this.signal.reason as Error)
-      if (this.signal.aborted) return give()
-      this.signal.addEventListener('abort', give, { once: true })
+      const give = () => reject(signal.reason as Error)
+      if (signal.aborted) return give()
+      signal.addEventListener('abort', give, { once: true })
       start((value) => {
-        this.signal.removeEventListener('abort', give)
+        signal.removeEventListener('abort', give)
         resolve(value)
       })
     })

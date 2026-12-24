@@ -52,7 +52,8 @@ async function playByHand(position: Diagram, sheet: SheetContent, { desk }: Step
         ? t('Поставьте чёрный камень на отмеченный пункт')
         : t('Поставьте белый камень на отмеченный пункт')
     desk.say({ ...sheet, act, stone: color })
-    while ((await table.askMove(color)) !== point) desk.nope()
+    const right = { text: point, give: () => table.choose(point) }
+    while ((await desk.expecting(right, table.askMove(color))) !== point) desk.nope()
     table.marks(marksOf(position))
     await table.put(point, color)
   }

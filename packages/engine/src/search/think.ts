@@ -15,6 +15,7 @@ export interface Surroundings {
 export interface Thought {
   move: number
   win: number
+  visits: number
   candidates: { move: number; visits: number; win: number }[]
 }
 
@@ -29,7 +30,8 @@ export async function think(
 ): Promise<Thought> {
   const { random, now, slice, breathe } = world
   const corner = emptyCorner(grid, side, random)
-  if (corner >= 0) return { move: corner, win: 0.5, candidates: [{ move: corner, visits: 1, win: 0.5 }] }
+  if (corner >= 0)
+    return { move: corner, win: 0.5, visits: 0, candidates: [{ move: corner, visits: 1, win: 0.5 }] }
   const root = newNode(NOWHERE)
   expand(root, grid, side, style)
   const start = now()
@@ -41,10 +43,10 @@ export async function think(
     signal?.throwIfAborted()
     rested = now()
   }
-  return choose(root.children!, style, random)
+  return { ...choose(root.children!, style, random), visits: root.visits }
 }
 
-function choose(moves: TreeNode[], style: Style, random: Random): Thought {
+function choose(moves: TreeNode[], style: Style, random: Random): Omit<Thought, 'visits'> {
   if (!moves.length) return { move: NOWHERE, win: 0.5, candidates: [] }
   moves.sort((a, b) => b.visits - a.visits)
   const best = moves[0]!

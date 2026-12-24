@@ -21,7 +21,8 @@ export async function choose(
   const ask = (note?: string) =>
     desk.ask({ mentor: { who: mentor }, title, note, tone: 'bad', options, steps })
   let misses = 0
-  while ((await ask(misses ? why : undefined)) !== step.right) {
+  const right = { text: options[step.right]!, give: () => desk.choose(step.right) }
+  while ((await desk.expecting(right, ask(misses ? why : undefined))) !== step.right) {
     misses++
     tellAnswer(step, context, false, misses)
     knock(0.2)
@@ -49,7 +50,9 @@ export async function clearDead(
       act: t('Остался {n} камень|Осталось {n} камня|Осталось {n} камней', { n: left.size }),
       steps,
     })
-    const point = await table.askMove(null)
+    const wanted = [...left][0]!
+    const right = { text: wanted, give: () => table.choose(wanted) }
+    const point = await desk.expecting(right, table.askMove(null))
     if (!table.at(point)) continue
     if (!left.has(point)) {
       misses++

@@ -40,7 +40,8 @@ export async function solve(step: SolveStep, context: StepContext): Promise<'cle
       at++
       continue
     }
-    const point = await table.askMove(me)
+    const wanted = next.slice(1)
+    const point = await desk.expecting({ text: wanted, give: () => table.choose(wanted) }, table.askMove(me))
     if (table.at(point)) {
       desk.nope()
       continue

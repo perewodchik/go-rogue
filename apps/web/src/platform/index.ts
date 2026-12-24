@@ -1,4 +1,5 @@
 export { copyText } from './clipboard.ts'
+export { isDebug } from './debug.ts'
 export { downloadFile, downloadJson } from './download.ts'
 export { errorText } from './error-text.ts'
 export { hasServer, isHomeNetwork, isLocalSite, listen, request, ServerError, siteUrl } from './http.ts'

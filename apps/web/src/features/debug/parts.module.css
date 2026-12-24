@@ -1,0 +1,73 @@
+.group {
+  display: grid;
+  gap: var(--s-8);
+  padding: var(--s-12) 0;
+  border-bottom: 1px solid var(--edge);
+}
+
+.group header {
+  display: flex;
+  gap: var(--s-8);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.group h3 {
+  font: 800 var(--t-small) / 1.2 var(--font-text);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-6);
+  align-items: center;
+}
+
+.soft {
+  opacity: 0.72;
+}
+
+.act {
+  min-height: 30px;
+  padding: var(--s-4) var(--s-8);
+  border-radius: var(--r-6);
+  background: var(--edge);
+  color: inherit;
+  font: 700 var(--t-caption) / 1.2 var(--font-text);
+}
+
+.act:hover:not(:disabled) {
+  outline: 2px solid var(--cloth);
+}
+
+.act:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.act[aria-pressed='true'],
+.main {
+  background: var(--cloth);
+  color: var(--cloth-ink);
+}
+
+.flag {
+  display: inline-flex;
+  gap: var(--s-6);
+  align-items: center;
+  cursor: pointer;
+}
+
+.pick {
+  display: flex;
+  gap: var(--s-8);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pick > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  justify-content: end;
+}

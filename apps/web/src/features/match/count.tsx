@@ -14,15 +14,15 @@ export async function countTogether(match: Match): Promise<Score | null> {
   const { t } = i18n.now
   match.talk()
   desk.say({ title: t('Считаем вместе'), body: t('Ищу камни, которым не спастись.') })
-  await desk.sleep(60)
-  const found = (await (await match.engine).settle(board, turn, 500)).dead
-  desk.signal.throwIfAborted()
+  await match.sleep(60)
+  const found = (await (await match.engine).settle(board, turn, 500, match.signal)).dead
+  match.signal.throwIfAborted()
   let dead = new Set(found)
   for (;;) {
     const result = score(board, dead, komi)
     const disagrees = !match.hasArgued && !isSame(dead, found)
     showCount(match, dead, result)
-    const answer = await desk.askOrPoint(sheetOf(match, result, dead.size, disagrees))
+    const answer = await desk.askOrPoint(sheetOf(match, result, dead.size, disagrees), match.signal)
     if (typeof answer === 'object') {
       if (table.at(answer.point)) dead = toggled(dead, board.group(answer.point), answer.point)
     } else if (answer === 'alt' && disagrees) {

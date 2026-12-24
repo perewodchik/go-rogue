@@ -1,0 +1,39 @@
+.stop {
+  display: flex;
+  gap: var(--s-4);
+  align-items: center;
+  padding: var(--s-4) 0;
+}
+
+.branch {
+  padding-left: var(--s-24);
+}
+
+.stop label {
+  display: flex;
+  flex: 1;
+  gap: var(--s-8);
+  align-items: center;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.stop small {
+  display: block;
+  opacity: 0.66;
+}
+
+.score {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8);
+  padding: 0 0 var(--s-6) var(--s-24);
+}
+
+.score input {
+  width: 44px;
+  padding: var(--s-2) var(--s-4);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-6);
+  background: none;
+}

@@ -70,6 +70,19 @@ export class Game {
   add(color: Color, point: Point | null): void {
     this.log.push({ c: color, p: point })
   }
+  pass(color: Color): void {
+    this.board.play({ color, point: null })
+    this.add(color, null)
+    this.turn = otherColor(color)
+  }
+  /** Место в записи после стольких ходов. line: запись, по которой ходят. */
+  goTo(count: number, line: readonly OpenMove[] = this.log): void {
+    const kept = line.slice(0, count)
+    this.log.splice(0, this.log.length, ...kept)
+    this.board = this.at(count)
+    this.turn = kept.length ? otherColor(kept.at(-1)!.c) : this.opener()
+    this.chance = kept.findLast((move) => move.w != null)?.w ?? 0.5
+  }
   /** Назад до своего последнего хода включительно. Очередь снова за человеком. */
   takeBack(): void {
     while (this.log.length && this.log.pop()!.c !== this.me);

@@ -23,6 +23,7 @@ export function createInlineEngine(options: Partial<Surroundings> = {}): Engine 
       return {
         point: board.pointOf(thought.move),
         win: thought.win,
+        visits: thought.visits,
         candidates: thought.candidates.map(({ move, visits, win }) => ({
           point: board.pointOf(move)!,
           visits,

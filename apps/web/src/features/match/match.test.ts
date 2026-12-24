@@ -6,7 +6,7 @@ import type { DuelRecord } from '../../model/index.ts'
 import { explainMove } from './explain-move.ts'
 import { urgentMove } from './first-capture.ts'
 import { nextHandicap } from './handicap-rule.ts'
-import { timeToThink } from './rival-turn.ts'
+import { timeToThink } from './style.ts'
 
 interface Sample {
   moves: string

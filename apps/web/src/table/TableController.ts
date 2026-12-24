@@ -9,6 +9,12 @@ interface Waiting {
   resolve(point: Point): void
 }
 
+/** Метки поверх партии. Территория, если она есть, заменяет показанную. */
+export interface Overlay {
+  marks: readonly Mark[]
+  land: Territory | null
+}
+
 export const marksOf = ({ labels, marks }: Pick<Diagram, 'labels' | 'marks'>): Mark[] => [
   ...Object.entries(labels).map(([point, text]): Mark => ({ point, kind: 'text', text })),
   ...marks.map((point): Mark => ({ point, kind: 'dot' })),
@@ -25,6 +31,8 @@ export class TableController {
   private stones = new Map<Point, Color>()
   private shownMarks: readonly Mark[] = []
   private land: Territory | null = null
+  /** Что поверх всего рисует панель разработчика. */
+  private over: Overlay | null = null
   private view: View = wholeBoard(9)
   private last: Point | null = null
   /** Последний ход, который сцена не обводит сама: она появилась позже. */
@@ -59,10 +67,11 @@ export class TableController {
     this.scene?.setStones(of('B'), of('W'))
     this.ring = this.last && this.stones.has(this.last) ? this.last : null
     this.paint()
-    this.scene?.territory(this.land)
+    this.scene?.territory(this.over?.land ?? this.land)
   }
   private paint(): void {
-    const { ring, shownMarks } = this
+    const { ring, over } = this
+    const shownMarks = over ? [...this.shownMarks, ...over.marks] : this.shownMarks
     const covered = !ring || shownMarks.some((mark) => mark.point === ring)
     this.scene?.marks(covered ? shownMarks : [...shownMarks, { point: ring, kind: 'last' }])
   }
@@ -105,7 +114,12 @@ export class TableController {
   }
   territory(land: Territory | null): void {
     this.land = land
-    this.scene?.territory(land)
+    this.scene?.territory(this.over?.land ?? land)
+  }
+  overlay(over: Overlay | null): void {
+    this.over = over
+    this.paint()
+    this.scene?.territory(over?.land ?? this.land)
   }
   at(point: Point): Color | undefined {
     return this.stones.get(point)
