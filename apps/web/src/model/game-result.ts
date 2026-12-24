@@ -1,11 +1,11 @@
 // Итог партии с человеком. Хранится ключом с подстановками: в истории его прочтут на другом языке.
 import { type Color, otherColor } from '@tropa/go'
-import type { Message } from '@tropa/i18n'
-import type { GameResult } from '@tropa/protocol'
+
+import type { GameResult, Words } from '@tropa/protocol'
 import { wonBy } from './words.ts'
 
 /** me: за кого играл тот, кому показываем. foe: имя соперника. */
-export function resultMessage(result: GameResult, me: Color | null | undefined, foe: string): Message {
+export function resultMessage(result: GameResult, me: Color | null | undefined, foe: string): Words {
   if (result.by === 'cancel') return { t: 'Партию отменили' }
   const { winner } = result
   if (!winner) return { t: 'Ничья' }

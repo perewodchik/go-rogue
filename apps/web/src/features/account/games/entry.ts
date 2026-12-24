@@ -3,7 +3,7 @@ import { type PersonId, people } from '@tropa/content'
 import { type Color, type Point, type Position, replay } from '@tropa/go'
 import type { Translator } from '@tropa/i18n'
 import type { GameResult, HistoryItem, HistoryKind, Words } from '@tropa/protocol'
-import { phraseText, resultMessage, type SavedGame, sumText } from '../../../model/index.ts'
+import { findPerson, phraseText, resultMessage, type SavedGame, sumText } from '../../../model/index.ts'
 
 export interface GameEntry {
   id: string
@@ -25,8 +25,7 @@ export interface GameEntry {
   pos?: HistoryItem['pos']
 }
 
-export const personOf = ({ foe }: GameEntry): PersonId | null =>
-  foe && Object.hasOwn(people, foe) ? (foe as PersonId) : null
+export const personOf = ({ foe }: GameEntry): PersonId | null => findPerson(foe)
 export function rivalName(game: GameEntry, { t }: Translator): string {
   const person = personOf(game)
   if (person) return t(people[person].name)

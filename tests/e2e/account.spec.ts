@@ -2,12 +2,12 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Browser, type Page } from '@playwright/test'
 import { closeOgs, keepFonts, prepare } from '../support/browser.ts'
-import { startServer, type OwnServer } from '../support/server.ts'
+import { portFor, startServer, type OwnServer } from '../support/server.ts'
 import { ROUTE, STATES } from '../support/states.ts'
 
 let server: OwnServer
 test.beforeAll(async ({}, info) => {
-  server = await startServer(8160 + info.workerIndex)
+  server = await startServer(portFor(info))
 })
 test.afterAll(() => server.stop())
 

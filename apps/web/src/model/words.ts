@@ -1,13 +1,25 @@
 // Фразы, которые живут дольше экрана: в записи партии лежит ключ и значения, переводим при показе.
-import { personByName } from '@tropa/content'
+import { people, personByName, type PersonId } from '@tropa/content'
 import { i18n, type Message } from '@tropa/i18n'
+import type { Words } from '@tropa/protocol'
 import type { SavedGame } from './saved/types.ts'
 
 const isPerson = (name: string): boolean => !!personByName(name)
+/** Кто это, если в записи партии ключ персонажа. */
+export const findPerson = (key: string | undefined): PersonId | null =>
+  key && Object.hasOwn(people, key) ? (key as PersonId) : null
 /** Имена людей с тропы переводятся, ники остаются как есть. */
 export const phraseText = (message: Message | null | undefined): string => i18n.now.phrase(message, isPerson)
 
-export const wonBy = (black: boolean, margin: number): Message => ({
+/** Сила: у OGS числом, в файлах и старых записях словами. */
+export function rankText(rank: Words | number | null | undefined): string {
+  if (typeof rank !== 'number') return phraseText(rank)
+  if (Number.isNaN(rank)) return ''
+  const { t } = i18n.now
+  return rank < 30 ? t('{k} кю', { k: Math.ceil(30 - rank) }) : t('{k} дан', { k: Math.floor(rank - 29) })
+}
+
+export const wonBy = (black: boolean, margin: number): Words => ({
   t: black ? 'Чёрные выиграли, разница {k}' : 'Белые выиграли, разница {k}',
   v: { k: margin },
 })

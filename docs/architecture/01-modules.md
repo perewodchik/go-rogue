@@ -165,8 +165,8 @@ type ErrorCode = 'auth' | 'taken' | 'conflict' | 'slow' | …
 | `skills` | 23 темы и ступени. `spotting/` ищет приёмы в сыгранных партиях | `skillOf(state, topic, now)`, `nextAdvice`, `chooseMix`, `chooseTasks`, `record(evidence)`, `watchGames` |
 | `archive` | История партий | `addGame(record)`, `findGame(state, id)`, `onGameAdded` |
 | `settings` | Сцена, доска, камни, тема, координаты, свет, звук | `setSetting(key, value)`, `knock`, `chime` |
-| `account` | Кто вошёл, вход, выход, перенос прогресса гостя | `login`, `register`, `logout`, `claimGuest` |
-| `sync` | Отправка прогресса и слияние версий | работает сам, слушает остальных |
+| `account/` | `identity` кто вошёл, `session` вход, выход и аккаунт, `sync` отправка прогресса и слияние версий, `start` запуск | `useAccount`, `login`, `register`, `logout`, `claimGuest`, `accountReady` |
+| `player`, `friend-game` | Имя и портрет человека, запись партии с человеком | `playerName`, `setHero`, `rememberGame` |
 | `trail` | Вычисления по пути: текущий шаг, состояние шага, район, уровень | чистые функции от `progress` |
 
 Событий с именами-строками больше нет. Кому нужно, тот подписан на хранилище. Что было раньше и чем стало:
@@ -217,11 +217,11 @@ class Desk {                           // одно занятие: доска, �
 | `TableScreen` | Окно со сценой, выход, «Вид», лист |
 | `SceneHost` | Выбранная сцена и её смена посреди партии |
 | `Sheet`, `DeskSheet` | Лист: заголовок, текст, шаги, варианты, кнопки. На узком экране снизу |
-| `PlayerCard`, `ClockView` | Игрок, снятые камни, часы |
-| `CountPanel`, `Tally` | Отметка мёртвых и таблица очков |
-| `ResultPanel` | Чем закончилось |
-| `ReplayBar` | Ход назад и вперёд, ползунок |
-| `LookTray`, `LookPicker` | «Вид»: сцена, доска, камни, удобство. Те же образцы в мастерской |
+| `PairSheet`, `SheetEnd` | Лист партии с человеком и записи, кнопки внизу |
+| `Players` | Две дощечки игроков: имя, сила, часы или счёт, чей ход |
+| `Tally` | Таблица очков |
+| `LookTray`, `LookPicker`, `LookSwitches` | «Вид»: сцена, доска, камни, удобство. Те же образцы в мастерской и на аккаунте |
+| `LangPicker` | Выбор языка: на аккаунте и на приглашении |
 
 Доской можно управлять с клавиатуры, диктор читает пункт под меткой.
 
@@ -263,7 +263,6 @@ type GameAction =
 |---|---|---|---|---|
 | `FriendSession` | наш сервер | сервер | оба игрока | Приглашение, переписка, «Ещё раз» |
 | `OgsSession` | OGS | OGS | оба игрока | Боты, рейтинг, просмотр чужих партий |
-| `ReplaySession` | запись | нет | уже посчитано | Перемотка, «сыграть отсюда» |
 
 Своё каждая сессия отдаёт отдельным полем, например `friend.talk`. Экран рисует его в отведённом месте листа, общая часть о нём не знает.
 
@@ -296,14 +295,14 @@ stateDiagram-v2
 | `match` | Партия с персонажем | `scenario` партия по порядку, `player-turn` ход и помощь, `rival-turn` ход соперника, `count` подсчёт и спор, `finish` что записать, `handicap-rule` авто-фора, `lines` реплики, `moments` и `review` разбор | `ui/match.js` |
 | `friend` | Партия по ссылке | `FriendSession`, `InviteForm`, `MyGames`, `Chat`, `GuestCard` | `ui/friend.js` |
 | `ogs` | OGS | `ogs-client` вход и связь, `OgsSession`, `Lobby`, `LiveNow` | `core/ogs.js`, `ui/live.js` |
-| `records` | Запись партии | `ReplaySession`, открыть файл, открыть по номеру | `ui/live.js`, `ui/me.js` |
+| `records` | Запись партии | `player` какой ход на доске, `ReplayScreen`, `replays` записи из истории, с сервера и из SGF в одном виде, `LinkedGameScreen` что лежит по адресу `#g/<номер>`, `SgfCard` открыть файл | `ui/live.js`, `ui/me.js` |
 | `book` | Книга | `Shelf`, `notes/`, `manual/`, `DiagramPlayer` проигрыватель ходов | `ui/book.js` |
 | `skills` | Навыки | `SkillsScreen` темы и ступени, `SkillsBrief` они же на обзоре аккаунта, `NextTopic` совет, `TopicDetails` подробности темы | `ui/skills.js` |
-| `account` | Аккаунт | `Profile`, `AuthForm`, `History`, `Signatures`, `Settings`, `LanguagePicker` | `ui/me.js` |
+| `account` | Аккаунт | `home/` обзор: карточка, подписи, последние партии, настройки; `entry/` вход и регистрация; `games/` история партий | `ui/me.js` |
 | `studio` | Мастерская | `StudioScreen` живой стол и образцы, общие с «Видом» | `ui/studio.js` |
 | `feedback` | Замечание | `FeedbackButton`, `FeedbackForm`, `ShotMarkup`, `outbox` очередь отправки | `ui/feedback.js` |
 
-Двум экранам нужно показать кусок третьего: на обзоре аккаунта видны навыки, на вкладке «Играть» раздел с другом. Импортировать друг друга им нельзя, поэтому `app` передаёт готовый кусок: `<AccountScreen skills={<SkillsBrief />} />`.
+Двум экранам нужно показать кусок третьего: на обзоре аккаунта видны навыки, на вкладке «Играть» раздел с другом. Импортировать друг друга им нельзя, поэтому `app` передаёт готовый кусок: `<AccountScreen skills={<SkillsBrief />} />`. Так же по адресу партии: её ищет `records`, а стол для двоих ему передаёт `app` из `friend`.
 
 ### `app`
 

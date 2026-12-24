@@ -1,10 +1,11 @@
 // Какое занятие какой экран открывает. Новый вид занятия: строка в nav/places.ts и строка здесь.
-import { type ReactNode, useEffect } from 'react'
+import type { ReactNode } from 'react'
 import { LessonScreen, type Studies } from '../features/lesson/index.ts'
 import { MatchScreen } from '../features/match/index.ts'
+import { LinkedGameScreen, ReplayScreen } from '../features/records/index.ts'
 import { StoryScreen } from '../features/story/index.ts'
 import { findStep } from '../model/index.ts'
-import { type Activity, close } from '../nav/index.ts'
+import type { Activity } from '../nav/index.ts'
 
 type Screens = { [Kind in Activity['kind']]: (activity: Extract<Activity, { kind: Kind }>) => ReactNode }
 
@@ -25,13 +26,8 @@ const SCREENS: Screens = {
   position: match,
   free: match,
   resume: match,
-  game: () => <Later />,
-}
-
-/** Партии по ссылке и записи появятся на этапе 8. Пока возвращаемся туда, откуда пришли. */
-function Later() {
-  useEffect(() => close(), [])
-  return null
+  game: ({ id, back }) => <LinkedGameScreen key={id} id={id} back={back} table={() => null} />,
+  replay: ({ replay, back }) => <ReplayScreen replay={replay} back={back} />,
 }
 
 export function ActivityScreen({ activity }: { activity: Activity }) {

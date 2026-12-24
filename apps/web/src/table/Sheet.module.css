@@ -260,3 +260,84 @@
     line-height: 1.15;
   }
 }
+
+/* Партия с человеком и запись. */
+.pair {
+  gap: var(--s-16);
+}
+
+@media (max-height: 800px) {
+  .pair {
+    gap: var(--s-12);
+  }
+}
+
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .pair {
+    gap: var(--s-14);
+  }
+}
+
+@media (max-width: 760px), (max-height: 560px) {
+  .pair {
+    gap: var(--s-10);
+  }
+}
+
+@media (max-width: 760px) and (max-height: 740px) {
+  .pair {
+    gap: var(--s-8);
+  }
+}
+
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .pair > .act {
+    min-height: 44px;
+    padding-block: var(--s-6);
+  }
+
+  .pair > .end {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .pair > .end > * {
+    flex: 1 1 200px;
+  }
+}
+
+@media (max-width: 760px), (max-height: 560px) {
+  .pair > .act {
+    min-height: 38px;
+    padding-block: var(--s-5);
+  }
+
+  .pair > .end {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-8);
+
+    --secondary-pad: var(--s-8);
+    --primary-pad: var(--s-10);
+  }
+
+  .pair > .end > * {
+    flex: 1 1 100px;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 560px) {
+  .pair > .end:last-child {
+    padding-right: 78px;
+  }
+}
+
+.tall {
+  bottom: var(--gap);
+  min-height: 0;
+  max-height: none;
+}
+
+.tall > .say + .end {
+  margin-top: 0;
+}

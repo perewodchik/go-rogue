@@ -55,6 +55,7 @@ export {
   type StopStatus,
 } from './trail.ts'
 export { chooseLang, hasChosenLang, startLang } from './language.ts'
-export { phraseText, sumText, wonBy } from './words.ts'
+export { rememberGame, seatName } from './friend-game.ts'
+export { findPerson, phraseText, rankText, sumText, wonBy } from './words.ts'
 export { resultMessage } from './game-result.ts'
 export { chosenName, heroIds, NO_NAME, playerName, setHero, usePlayerName } from './player.ts'

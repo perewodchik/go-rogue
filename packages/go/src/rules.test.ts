@@ -64,6 +64,14 @@ describe('доска', () => {
     expect(board.moves).toBe(3)
   })
 
+  test('ход из чужой записи встаёт в любом случае', () => {
+    const board = Board.from({ size: 5, black: ['ba', 'ab'], white: [] })
+    board.force({ color: 'W', point: 'aa' })
+    expect(board.at('aa')).toBe('W')
+    board.force({ color: 'B', point: null })
+    expect([board.moves, board.passes]).toEqual([2, 1])
+  })
+
   test('копия живёт отдельно', () => {
     const board = Board.from(position)
     const copy = board.copy()

@@ -4,6 +4,7 @@ import { AccountScreen } from '../features/account/index.ts'
 import { BookScreen } from '../features/book/index.ts'
 import { DrillsScreen } from '../features/drills/index.ts'
 import { PlayScreen } from '../features/play/index.ts'
+import { SgfCard } from '../features/records/index.ts'
 import { SkillsBrief, SkillsScreen } from '../features/skills/index.ts'
 import { StudioScreen } from '../features/studio/index.ts'
 import { TrailScreen } from '../features/trail/index.ts'
@@ -13,7 +14,7 @@ const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) =
   trail: ({ district }) => <TrailScreen district={district} />,
   book: ({ place }) => <BookScreen place={place} />,
   drills: () => <DrillsScreen />,
-  play: ({ section }) => <PlayScreen section={section} friend={null} live={null} />,
+  play: ({ section }) => <PlayScreen section={section} friend={null} live={<SgfCard />} />,
   studio: () => <StudioScreen />,
   account: ({ tab, kind }) => (
     <AccountScreen tab={tab} kind={kind} skills={<SkillsScreen />} brief={<SkillsBrief />} />

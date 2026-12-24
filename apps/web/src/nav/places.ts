@@ -1,7 +1,7 @@
 // Куда можно попасть: экраны со своим адресом и занятия поверх них.
 import type { DistrictId, ExerciseRef, PersonId } from '@tropa/content'
-import type { Color, Point } from '@tropa/go'
-import type { HistoryKind, Words } from '@tropa/protocol'
+import type { Color, Move, Point, Position } from '@tropa/go'
+import type { HistoryKind, RecordPlayer, Words } from '@tropa/protocol'
 
 export type BookPlace =
   | { shelf: 'all' }
@@ -37,6 +37,19 @@ export interface FreeTerms {
   /** Чей стол и цвета. Без него район, где человек сейчас. */
   district?: DistrictId
 }
+/** Сыгранная партия, которую листают. */
+export interface Replay {
+  setup: Position
+  moves: Move[]
+  komi: number | null
+  players: Record<Color, RecordPlayer>
+  /** За кого играл человек. null: партия чужая. */
+  me: Color | null
+  result?: Words
+  date?: string
+  /** Партия на OGS. */
+  url?: string
+}
 export type Activity =
   /** Шаг тропы: урок, партия или сцена. */
   | { kind: 'step'; step: string }
@@ -51,3 +64,5 @@ export type Activity =
   | { kind: 'resume'; game: string }
   /** Партия по ссылке или запись из истории. back: куда вернуться. */
   | { kind: 'game'; id: string; back?: Route }
+  /** back: куда вернуться. Без него на экран, с которого открыли. */
+  | { kind: 'replay'; replay: Replay; back?: Route }

@@ -66,6 +66,14 @@ export class Board {
     return { ok: true, captured: this.goneSince(before) }
   }
 
+  /** Ход из чужой записи: правила уже проверили там, поэтому камень встаёт в любом случае. */
+  force(move: Move): void {
+    this.grid.ko = NOWHERE
+    if (this.play(move).ok || !move.point) return
+    this.grid.cells[this.indexOf(move.point)] = sideOf(move.color)
+    this.grid.moves++
+  }
+
   /** Почему сюда нельзя. null: можно. */
   refusal(color: Color, point: Point): Refusal | null {
     const index = this.indexOf(point)

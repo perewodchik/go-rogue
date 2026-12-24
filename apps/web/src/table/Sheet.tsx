@@ -74,8 +74,19 @@ function Buttons({ alt, go, choose }: SheetContent & { choose(choice: Choice): v
   )
 }
 
-/** Лист занятия: рисует то, что написал сценарий. */
-export function DeskSheet({ desk }: { desk: Desk }) {
+/** Лист партии с человеком и записи. tall: до самого низа, угол под «Замечанием» не отдаём. */
+export function PairSheet({ tall, className, ...rest }: SheetProps & { tall?: boolean }) {
+  return (
+    <Sheet className={cx(styles['plain'], styles['pair'], tall && styles['tall'], className)} {...rest} />
+  )
+}
+/** Кнопки внизу листа. */
+export function SheetEnd({ children }: { children: ReactNode }) {
+  return <div className={styles['end']}>{children}</div>
+}
+
+/** Лист занятия: рисует то, что написал сценарий. pair: лист партии с человеком. */
+export function DeskSheet({ desk, pair }: { desk: Desk; pair?: boolean }) {
   const { t } = useI18n()
   const { content, shakes } = useStore(desk.state)
   const { steps, mentor, top, act, stone, options, foot } = content
@@ -85,7 +96,12 @@ export function DeskSheet({ desk }: { desk: Desk }) {
     sheet.current!.querySelector<HTMLElement>('[data-main]')?.focus({ preventScroll: true })
   }, [content])
   const pinned = !!steps || !!top || content.pinned
-  const look = cx(styles['plain'], pinned && styles['pinned'], !!steps && styles['stepped'])
+  const look = cx(
+    styles['plain'],
+    pinned && styles['pinned'],
+    !!steps && styles['stepped'],
+    pair && `${styles['pair']} ${styles['tall']}`,
+  )
   const who = mentor && (
     <Mentor face={faceOf(mentor.who)} name={t(people[mentor.who].name)} warning={mentor.warning} />
   )

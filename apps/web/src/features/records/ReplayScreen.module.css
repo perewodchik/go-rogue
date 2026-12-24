@@ -1,0 +1,36 @@
+.from {
+  justify-content: flex-start;
+  gap: var(--s-14);
+  text-align: left;
+
+  --portrait: 44px;
+  --secondary-line: 1.25;
+  --secondary-pad-y: var(--s-10);
+}
+
+.from small {
+  display: block;
+  color: var(--soft);
+  font-weight: 500;
+}
+
+@media (max-width: 760px), (max-height: 560px) {
+  .from {
+    gap: var(--s-8);
+
+    --portrait: 28px;
+    --secondary-line: 1.15;
+    --secondary-font: var(--t-small);
+  }
+
+  .from small {
+    display: none;
+  }
+}
+
+/* Условия уступают место, если есть итог. */
+@media (max-width: 760px) and (max-height: 740px) {
+  .sheet > p ~ span {
+    display: none;
+  }
+}
