@@ -1,4 +1,5 @@
 export { type Choice, Desk, type SheetContent } from './desk.ts'
+export { currentDesk } from './current.ts'
 export { LangPicker } from './LangPicker.tsx'
 export { LookPicker, type LookKind } from './LookPicker.tsx'
 export { LookSwitches, type LookSwitch } from './LookSwitches.tsx'

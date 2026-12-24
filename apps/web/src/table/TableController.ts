@@ -138,6 +138,22 @@ export class TableController {
     this.showBowls()
   }
 
+  /** Что стоит на доске, словами. */
+  report() {
+    const { black, white } = this.board.stones()
+    return {
+      board: this.board.size,
+      black: black.join(' '),
+      white: white.join(' '),
+      last: this.last ?? undefined,
+      turn: this.waiting?.color ?? undefined,
+    }
+  }
+  /** Пункт под точкой окна. */
+  pick(x: number, y: number): Point | null {
+    return this.scene?.pick(x, y) ?? null
+  }
+
   // Ход человека
 
   /** Ждёт, какой пункт выберут. color: чей камень показывать под указателем, null: никакой. */

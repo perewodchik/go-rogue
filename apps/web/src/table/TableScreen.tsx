@@ -1,10 +1,11 @@
 import type { District } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Icon } from '@tropa/ui'
-import { type KeyboardEvent, type ReactNode, useLayoutEffect, useState } from 'react'
+import { type KeyboardEvent, type ReactNode, useEffect, useLayoutEffect, useState } from 'react'
 import { useStore } from 'zustand'
 import { close, paintAs, useEscape } from '../nav/index.ts'
 import { Cheer } from './Cheer.tsx'
+import { sitAt } from './current.ts'
 import type { Desk } from './desk.ts'
 import { LookTray } from './LookTray.tsx'
 import { SceneHost } from './SceneHost.tsx'
@@ -29,6 +30,7 @@ export function TableScreen({ desk, district, leaveLabel, onLeave, onKey, childr
   const [choosing, setChoosing] = useState(false)
   const cheers = useStore(desk.state, (state) => state.cheers)
   useLayoutEffect(() => paintAs(district.id), [district.id])
+  useEffect(() => sitAt(desk), [desk])
   const leave = () => {
     desk.leave()
     if (onLeave) onLeave()

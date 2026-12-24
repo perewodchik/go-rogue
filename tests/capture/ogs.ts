@@ -58,7 +58,6 @@ async function enter(room: Room, { isLogged = true, lang = 'ru', height }: Look 
   const kept = isLogged ? LOGGED : { client: '' }
   await page.addInitScript((text) => localStorage.setItem('tropa.ogs', text), JSON.stringify(kept))
   await page.goto(`${room.site}#play/live`)
-  await page.addStyleTag({ content: '#fb-open { display: none !important }' })
   await page.getByText('kata-fan').waitFor()
   return new Shooter(page, ogs, `${room.folder}/${lang}-${width}`)
 }

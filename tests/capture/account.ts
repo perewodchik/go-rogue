@@ -10,7 +10,7 @@ import { progressAt } from '../support/states.ts'
 
 const PASSWORD = 'тихий пруд 81'
 const guest = { ...progressAt(24, 7, { skill: true }), games: PLAYED }
-const HIDE = `header:has(nav), div:has(+ header nav), #nav, .brand, .plate, #fb, #fb-open { display: none !important }
+const HIDE = `header:has(nav), div:has(+ header nav), #nav, .brand, .plate { display: none !important }
 body::before { display: none !important }`
 
 const button = (page: Page, name: string) =>

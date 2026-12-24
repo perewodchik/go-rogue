@@ -1,0 +1,405 @@
+/* Кнопка в правом нижнем углу на всех экранах, форма и «Записано» над ней, снимок во весь экран. */
+.feedback {
+  --side: 24px;
+  --bottom: calc(var(--foot) + 20px);
+  --button: 54px;
+  --above: calc(var(--bottom) + var(--button) + 18px);
+}
+
+.opener {
+  position: fixed;
+  right: var(--side);
+  bottom: var(--bottom);
+  z-index: var(--z-feedback);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--button);
+  height: var(--button);
+  border-radius: var(--r-16);
+  background: var(--cloth);
+  color: var(--cloth-ink);
+  font: 800 var(--t-body) / 1 var(--font-text);
+  box-shadow: 0 var(--lift-5) 0 var(--cloth2);
+  transition:
+    transform var(--time-press),
+    box-shadow var(--time-press);
+}
+
+.opener svg {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin: var(--s-2) var(--s-13) 0;
+}
+
+.opener:active {
+  transform: translateY(4px);
+  box-shadow: 0 var(--lift-1) 0 var(--cloth2);
+}
+
+.opener span {
+  max-width: 0;
+  overflow: hidden;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition:
+    max-width var(--time-move) cubic-bezier(0.3, 0.8, 0.3, 1),
+    padding var(--time-move);
+}
+
+@media (hover: hover) and (min-width: 761px) {
+  .opener:is(:hover, :focus-visible):not([aria-expanded='true']) span {
+    max-width: 220px;
+    padding-right: var(--s-18);
+  }
+}
+
+.form,
+.toast {
+  position: fixed;
+  right: var(--side);
+  bottom: var(--above);
+  z-index: var(--z-dialog);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 var(--ring-4) var(--cloth),
+    0 var(--s-11) 0 var(--edge);
+  animation: rise var(--time-180) cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.form {
+  --pad: var(--s-22);
+  --pad-top: var(--s-20);
+  --pad-bottom: var(--s-22);
+  --button-icon: 24px;
+
+  display: grid;
+  gap: var(--s-14);
+  width: 440px;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100dvh - var(--above) - 16px);
+  padding: var(--pad-top) var(--pad) var(--pad-bottom);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--r-24);
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
+}
+
+.form header {
+  position: sticky;
+  top: calc(-1 * var(--pad-top));
+  z-index: var(--z-raised);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-12);
+  margin: calc(-1 * var(--pad-top)) calc(-1 * var(--pad)) calc(-1 * var(--s-8));
+  padding: var(--pad-top) var(--pad) var(--s-8);
+  background: var(--paper);
+}
+
+.close {
+  --secondary-pad: 0;
+
+  width: 44px;
+  padding-block: 0;
+}
+
+.form textarea {
+  display: block;
+  width: 100%;
+  min-height: 104px;
+  max-height: 260px;
+  padding: var(--s-13) var(--s-16);
+  border: 0;
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  color: var(--ink);
+  font: 600 var(--t-18) / 1.45 var(--font-text);
+  box-shadow: inset 0 0 0 var(--ring-3) var(--line);
+  resize: none;
+  field-sizing: content;
+}
+
+.form textarea::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+
+.form textarea:focus {
+  outline: 0;
+  box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
+}
+
+.form footer {
+  position: sticky;
+  bottom: calc(-1 * var(--pad-bottom));
+  z-index: var(--z-content);
+  margin: 0 calc(-1 * var(--pad));
+  padding: var(--s-6) var(--pad) var(--s-8);
+  background: var(--paper);
+}
+
+.with {
+  color: var(--soft);
+  font-size: var(--t-caption);
+  line-height: 1.4;
+}
+
+.feedback kbd {
+  padding: var(--s-5) var(--s-8);
+  border-radius: var(--r-8);
+  font: 700 var(--t-caption) / 1 var(--font-text);
+  box-shadow: inset 0 0 0 var(--ring-2) color-mix(in srgb, currentcolor, transparent 60%);
+}
+
+.shot {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.failed {
+  padding: var(--s-10) var(--s-16);
+  border-radius: var(--r-16);
+  background: color-mix(in srgb, var(--bad), var(--paper) 84%);
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+
+.pad {
+  position: relative;
+  justify-self: center;
+  margin-bottom: var(--s-4);
+  overflow: hidden;
+  border-radius: var(--r-12);
+  box-shadow: 0 0 0 var(--ring-3) var(--line);
+  cursor: crosshair;
+  user-select: none;
+  touch-action: none;
+}
+
+.pad img,
+.pad svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pad svg {
+  position: absolute;
+  inset: 0;
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-10);
+  min-height: 40px;
+  color: var(--soft);
+  font-size: var(--t-small);
+  line-height: 1.3;
+}
+
+.hint button {
+  color: var(--ink);
+}
+
+.tools {
+  display: grid;
+  grid-auto-columns: auto;
+  grid-auto-flow: column;
+  gap: var(--s-8);
+}
+
+.tools,
+.hint {
+  --button-icon: 20px;
+  --secondary-height: 40px;
+  --secondary-pad: var(--s-12);
+  --secondary-pad-y: var(--s-6);
+  --secondary-font: var(--t-small);
+}
+
+.tools button,
+.hint button {
+  gap: var(--s-6);
+}
+
+.tall {
+  grid-template-rows: auto 1fr;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--s-16);
+}
+
+.tall .pad {
+  grid-row: 1 / 3;
+}
+
+.tall .hint {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tall .tools {
+  grid-auto-flow: row;
+  align-content: end;
+}
+
+.tall button {
+  justify-content: flex-start;
+}
+
+.toast {
+  --secondary-pad: var(--s-14);
+
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  min-height: 64px;
+  padding: var(--s-10) var(--s-12) var(--s-10) var(--s-14);
+  border-radius: var(--r-20);
+}
+
+.toast > i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-round);
+  background: var(--ok);
+  color: var(--paper);
+}
+
+.toast svg {
+  width: 22px;
+  height: 22px;
+}
+
+.toast b {
+  padding-right: var(--s-6);
+}
+
+.big {
+  --edge-room: 24px;
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-over);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--cloth2);
+  color: var(--cloth-ink);
+}
+
+.room {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  margin: var(--edge-room) var(--edge-room) 0;
+  overflow: hidden;
+}
+
+.picture {
+  display: grid;
+  max-width: 100%;
+  max-height: 100%;
+  margin-bottom: var(--s-4);
+  overflow: hidden;
+  border-radius: var(--r-12);
+}
+
+.picture img {
+  max-width: calc(100vw - 2 * var(--edge-room));
+  max-height: calc(100dvh - 124px);
+}
+
+.big .pad {
+  box-shadow: none;
+}
+
+.bar {
+  --secondary-paper: var(--paper);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-12) var(--s-16);
+  min-height: 100px;
+  padding: var(--s-16) var(--s-24) var(--s-21);
+}
+
+.bar button:not([data-main]) {
+  color: var(--ink);
+}
+
+@media (hover: none) {
+  .feedback kbd {
+    display: none;
+  }
+}
+
+/* Телефон: за столом полосы разделов нет, поэтому угол там настоящий. */
+@media (max-width: 760px) {
+  .feedback {
+    --side: 14px;
+    --bottom: calc(var(--foot) + 14px);
+    --button: 50px;
+  }
+
+  .feedback.atTable {
+    --bottom: 14px;
+  }
+
+  .opener svg {
+    margin-inline: var(--s-11);
+  }
+
+  .form,
+  .toast {
+    left: 14px;
+  }
+
+  .form {
+    --pad: var(--s-16);
+    --pad-top: var(--s-14);
+    --pad-bottom: var(--s-18);
+    --above: max(calc(var(--bottom) + var(--button) + 16px), calc(var(--keyboard, 0px) + 12px));
+
+    gap: var(--s-12);
+    width: auto;
+    max-width: none;
+  }
+
+  .form header {
+    margin-bottom: calc(-1 * var(--s-6));
+    padding-bottom: var(--s-6);
+  }
+
+  .form textarea {
+    min-height: 86px;
+  }
+
+  .feedback kbd {
+    display: none;
+  }
+
+  .toast button {
+    margin-left: auto;
+  }
+
+  .big {
+    --edge-room: 12px;
+  }
+}

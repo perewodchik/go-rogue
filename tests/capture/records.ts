@@ -50,7 +50,6 @@ async function main(which: Target, filter: string) {
         }
         await page.evaluate(() => document.fonts.ready)
         await page.waitForTimeout(500)
-        await page.addStyleTag({ content: '#fb-open { display: none !important }' })
         const path = `${folder}/${lang}-${width}-${name}.png`
         await page.screenshot({ path, animations: 'disabled', caret: 'hide' })
       } catch (error) {

@@ -1,8 +1,9 @@
 import { useI18n } from '@tropa/i18n'
 import { cx } from '@tropa/ui'
+import { Feedback } from '../features/feedback/index.ts'
 import { usePlace } from '../nav/index.ts'
 import { ActivityScreen } from './activities.tsx'
-import { Menu } from './Menu.tsx'
+import { Menu, sectionName } from './Menu.tsx'
 import { showPage } from './pages.tsx'
 import { useAppTheme } from './theme.ts'
 import styles from './PageFrame.module.css'
@@ -24,6 +25,7 @@ export function App() {
         {showPage(route)}
       </main>
       {activity && <ActivityScreen key={sitting} activity={activity} />}
+      <Feedback sectionName={sectionName} />
     </>
   )
 }

@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { expect, test, type Page } from '@playwright/test'
 import { openGame } from '../support/bot.ts'
+import { FeedbackForm } from '../support/feedback.ts'
 import { OPEN, stateWith } from '../support/matches.ts'
 import { Table } from '../support/table.ts'
 
@@ -96,4 +97,12 @@ test('npm run ui: витрина открывается и показывает 
   } finally {
     ui.kill()
   }
+})
+
+test('Ф-3 открытая как файл страница тоже снимает себя', async ({ page }) => {
+  await page.goto(`${pathToFileURL(resolve('apps/web/dist/file/index.html')).href}?lang=ru#studio`)
+  await page.getByRole('main').waitFor()
+  await page.keyboard.press('F2')
+  const feedback = new FeedbackForm(page)
+  await feedback.shoot()
 })

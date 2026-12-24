@@ -34,9 +34,13 @@ export interface Theme {
 export const defineTheme = (theme: Theme): Theme => theme
 
 /** Красит страницу или её часть. */
-export function applyTheme({ colors, dark }: Theme, element: HTMLElement = document.documentElement): void {
+export function applyTheme(
+  { id, colors, dark }: Theme,
+  element: HTMLElement = document.documentElement,
+): void {
   for (const [name, color] of Object.entries(colors) as [string, string][])
     element.style.setProperty(`--${name}`, color)
   element.style.colorScheme = dark ? 'dark' : 'light'
+  element.dataset['theme'] = id
   element.dataset['tone'] = dark ? 'dark' : 'light'
 }

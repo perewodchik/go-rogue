@@ -12,7 +12,7 @@ import { progressAt, STATES } from '../support/states.ts'
 const CHANCE = 0.37
 const TALL = 2900
 /** Меню и замечание снимает screens.ts, здесь важна только страница. */
-const HIDE = `header:has(nav), div:has(+ header nav), #nav, .brand, .plate, #fb, #fb-open { display: none !important }
+const HIDE = `header:has(nav), div:has(+ header nav), #nav, .brand, .plate { display: none !important }
 body::before { display: none !important }`
 
 const mixed = progressAt(24, 7, { skill: true, fix: 2 })

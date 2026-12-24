@@ -1,5 +1,5 @@
 // Меню: перекладина на двух верёвках, поверх неё переброшены полотна. Двигается только длина открытого.
-import { useI18n } from '@tropa/i18n'
+import { i18n, useI18n } from '@tropa/i18n'
 import { cx, Icon, type IconName, Portrait } from '@tropa/ui'
 import { faceOf, kyuOf, usePlayerName, useSaved } from '../model/index.ts'
 import { go, type Route, usePlace } from '../nav/index.ts'
@@ -13,6 +13,13 @@ const TABS: { route: Route; icon: IconName; name: string }[] = [
   { route: { screen: 'play' }, icon: 'match', name: 'Партия' },
   { route: { screen: 'studio' }, icon: 'studio', name: 'Мастерская' },
 ]
+
+/** Как раздел из адреса называется в меню. */
+export function sectionName(id: string): string | undefined {
+  const names: Record<string, string> = { me: 'Аккаунт', g: 'Партия' }
+  const name = TABS.find(({ route }) => route.screen === id)?.name ?? names[id]
+  return name && i18n.now.t(name)
+}
 
 /** hidden: человек за столом, меню уехало за край. */
 export function Menu({ hidden }: { hidden: boolean }) {

@@ -12,7 +12,7 @@ import styles from './Sheet.module.css'
 /** Лист рядом с доской, на узком окне под ней. */
 export function Sheet({ className, ref, children }: SheetProps) {
   return (
-    <aside ref={ref} className={cx(styles['sheet'], className)} aria-live="polite">
+    <aside ref={ref} className={cx(styles['sheet'], className)} aria-live="polite" data-sheet>
       {children}
     </aside>
   )

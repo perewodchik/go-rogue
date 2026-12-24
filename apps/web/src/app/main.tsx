@@ -1,13 +1,16 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { startFeedback } from '../features/feedback/index.ts'
 import { finishLogin, isLoginAnswer } from '../features/ogs/index.ts'
 import { startAccount, startLang, watchGames } from '../model/index.ts'
 import { followAddress, getPlace, go } from '../nav/index.ts'
+import { watchErrors } from '../platform/index.ts'
 import { App } from './App.tsx'
 import { listenKeys } from './shortcuts.ts'
 import './app.css'
 
 async function start(root: HTMLElement): Promise<void> {
+  watchErrors()
   await startLang()
   listenKeys()
   followAddress()
@@ -19,6 +22,7 @@ async function start(root: HTMLElement): Promise<void> {
       if (!getPlace().activity) go(getPlace().route, { replace: true })
     },
   })
+  startFeedback()
   createRoot(root).render(
     <StrictMode>
       <App />

@@ -18,8 +18,6 @@ const hideNumber = (page: Page) =>
       if (/^\d+:\d\d$/.test(time.textContent!)) time.textContent = '9:59'
   })
 
-const hideFeedback = (page: Page) => page.addStyleTag({ content: '#fb-open { display: none !important }' })
-
 class Visitor {
   readonly page: Page
   private readonly name: string
@@ -63,7 +61,6 @@ async function enter({ browser, folder, size, url }: Room, hash: string, name: s
   const state = { ...progressAt(24, 7), hero: { name, face: 'hero-c' } }
   await prepare(page, { state, lang: 'ru', chance: 0.37 })
   await page.goto(`${url}#${hash}`)
-  await hideFeedback(page)
   return new Visitor(page, `${folder}/${width}`)
 }
 
@@ -82,7 +79,6 @@ async function invite(room: Room): Promise<string> {
   const link = await page.getByText(/#g\//).innerText()
   await host.shoot('invitation')
   await page.reload()
-  await hideFeedback(page)
   await page.getByRole('heading', { name: 'Ваши партии' }).waitFor()
   await host.shoot('list')
   await page.context().close()
