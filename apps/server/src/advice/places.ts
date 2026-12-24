@@ -10,10 +10,12 @@ export interface KatagoFiles {
 }
 
 /** null: KataGo не установлен. TROPA_KATAGO=off выключает его, иначе это путь к своей программе. */
-export function findKatago(env: NodeJS.ProcessEnv = process.env): KatagoFiles | null {
+export function findKatago(env: NodeJS.ProcessEnv = process.env, home = KATAGO_HOME): KatagoFiles | null {
   const own = env['TROPA_KATAGO']
   if (own === 'off') return null
-  const program = own ?? resolve(KATAGO_HOME, 'bin/katago')
-  const model = env['TROPA_KATAGO_MODEL'] ?? resolve(KATAGO_HOME, 'model.bin.gz')
-  return existsSync(program) && existsSync(model) ? { program, model } : null
+  // На Windows у программы есть расширение.
+  const programs = own ? [own] : ['bin/katago', 'bin/katago.exe'].map((file) => resolve(home, file))
+  const program = programs.find((file) => existsSync(file))
+  const model = env['TROPA_KATAGO_MODEL'] ?? resolve(home, 'model.bin.gz')
+  return program && existsSync(model) ? { program, model } : null
 }

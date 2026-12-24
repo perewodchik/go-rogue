@@ -1,5 +1,8 @@
-import { resolve } from 'node:path'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
 import { afterEach, expect, test } from 'vitest'
+import { findKatago } from '../src/advice/places.ts'
 import { fromGtp, toGtp } from '../src/advice/query.ts'
 import { Person } from './person.ts'
 import { TestServer } from './server.ts'
@@ -61,6 +64,18 @@ test('программа упала или её нет: советов нет, �
   await server.stop()
   await server.start('new')
   expect((await ask(6.5)).advice).toBeNull()
+})
+
+test.each(['katago', 'katago.exe'])('своя папка: %s находится сам, без сети не считается', (name) => {
+  const home = mkdtempSync(join(tmpdir(), 'tropa-katago-'))
+  const program = resolve(home, 'bin', name)
+  mkdirSync(resolve(home, 'bin'))
+  writeFileSync(program, '')
+  expect(findKatago({}, home)).toBeNull()
+  writeFileSync(resolve(home, 'model.bin.gz'), '')
+  expect(findKatago({}, home)).toEqual({ program, model: resolve(home, 'model.bin.gz') })
+  expect(findKatago({ TROPA_KATAGO: 'off' }, home)).toBeNull()
+  rmSync(home, { recursive: true })
 })
 
 test('пункты: у KataGo нет буквы I, ряды считаются снизу', () => {

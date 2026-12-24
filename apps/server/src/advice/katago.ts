@@ -60,7 +60,9 @@ export class Katago {
   private start(): ChildProcess {
     const { program, model } = this.files
     const config = resolve(import.meta.dirname, 'katago.cfg')
-    const child = spawn(program, ['analysis', '-config', config, '-model', model], {
+    // Обёртку на JavaScript запускает Node: Windows не считает такой файл программой.
+    const [command, first] = /\.m?js$/.test(program) ? [process.execPath, [program]] : [program, []]
+    const child = spawn(command, [...first, 'analysis', '-config', config, '-model', model], {
       stdio: ['pipe', 'pipe', 'ignore'],
     })
     createInterface({ input: child.stdout }).on('line', (line) => this.hear(line))

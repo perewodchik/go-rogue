@@ -99,5 +99,9 @@ else {
   console.log('Сама команда умеет ставить KataGo только на Mac с процессором Apple.')
   console.log('Скачайте программу: https://github.com/lightvector/KataGo/releases')
   console.log('и сеть b18c384nbt: https://katagotraining.org/networks/')
-  console.log('Затем запустите сервер с TROPA_KATAGO=путь/к/katago и TROPA_KATAGO_MODEL=путь/к/сети.bin.gz')
+  console.log(`Распакуйте архив в ${resolve(KATAGO_HOME, 'bin')}`)
+  console.log(`Сеть положите туда же под именем ${resolve(KATAGO_HOME, 'model.bin.gz')}`)
+  console.log(
+    'Сервер найдёт их сам. Лежат в другом месте: TROPA_KATAGO=путь/к/katago и TROPA_KATAGO_MODEL=путь/к/сети',
+  )
 }
