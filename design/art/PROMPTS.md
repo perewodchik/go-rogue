@@ -1,6 +1,6 @@
 # Рисунки, которых не хватает «Тропе»
 
-24 картинки. Сейчас вместо них стоят векторные рисунки, нарисованные кодом: игра работает и без новых, но Мика, Горо, Тома, Нао и чайный домик нарисованы лучше. Готовые файлы складывай в `design/art/raw/`, в приложение их потом переносит разработчик. Дальше текст по-английски: его читает Antigravity.
+26 картинок. Сейчас вместо них стоят векторные рисунки, нарисованные кодом: игра работает и без новых, но Мика, Горо, Тома, Нао и чайный домик нарисованы лучше. Готовые файлы складывай в `design/art/raw/`, в приложение их потом переносит разработчик. Дальше текст по-английски: его читает Antigravity.
 
 # Task for the agent
 
@@ -11,7 +11,7 @@ Generate the images listed below for "Тропа" (The Trail), an app that teach
 - Do not edit, create or delete any other file in the project. Do not commit, push or switch branches: another agent is working in this folder right now.
 - One image per entry. No collages, no variants.
 - Look at these first and attach them as style references to every image: `design/concepts/tropa/art/raw/toma.png`, `probe-nao.png`, `probe-goro.png`, `mika.png` (people) and `probe-tea.png` (places) from the same folder. Match their style exactly.
-- Build each prompt from the entry + its block (PORTRAIT, PLACE or TABLE) + STYLE.
+- Build each prompt from the entry + its block (PORTRAIT, PLACE, TABLE or COVER) + STYLE.
 - Look at every result. If it has text, letters, a frame, outlines, or a background that is not flat in a portrait, generate it once more.
 - Work in the order given. If you hit a usage limit, stop and list what is left. Do not substitute anything for the missing images.
 
@@ -30,6 +30,16 @@ Wide 16:9 landscape, eye level slightly above the ground. The place sits in the 
 ## TABLE
 
 Wide 16:9, strict top-down view (camera looks straight down). The central 60% of the picture is empty flat surface: a game board will be placed there later. Objects lie only near the left and right edges and corners, some cropped by the edge. Do not draw a game board or a grid.
+
+## COVER
+
+Portrait 3:4. The front of a book cover seen perfectly flat and straight on: only the printed artwork, edge to edge. Do not draw a book, a spine, page edges, a table or a shadow around it. The top 35% is one calm flat area in the given cover colour with nothing on it: a title will be placed there later. The picture lives in the lower two thirds and touches the bottom edge. No text, no Go grid.
+
+## Set 5. Book covers (do these first)
+
+**cover-notes.png** — COVER. A traveller's collection of notes given by friends along a road. Warm yellow-orange cover #F7B23C. In the lower part a loose fan of blank cream paper slips and folded letters in teal, raspberry, pale blue and cream, tucked under a round tea cup, one glossy black and one white Go stone resting on the top slip, a sprig of bamboo leaves entering from the right. Accents deep green #17594A, raspberry #D23B5A, cream #FFF6E3.
+
+**cover-manual.png** — COVER. A calm study book. Deep green cover #17594A. In the lower part a pale winding road climbs from the bottom edge through big rounded layered hills in three greens, on the hills stand a few huge smooth black and white Go stones like boulders with one tiny red-roofed tea house beside them, a big pale yellow sun half hidden behind the farthest hill. Accents cream #FFF6E3, yellow #F6B23C.
 
 ## Set 1. Trail characters (first priority)
 

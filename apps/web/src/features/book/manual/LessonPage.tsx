@@ -28,7 +28,7 @@ export function LessonPage({ manual, page }: ManualPageProps) {
   const tasks = practiceOf(page, state, i18n)
   const isDone = current === items.length - 1
   return (
-    <PageSpread manual={manual} page={page} state={state}>
+    <PageSpread manual={manual} page={page}>
       <article className={cx(parts['root'], styles['root'], styles['page'], isDone && styles['done'])}>
         <div ref={refs.sheet} className={player ? styles['duo'] : styles['solo']}>
           <Lead page={page} className={styles['lead']} />

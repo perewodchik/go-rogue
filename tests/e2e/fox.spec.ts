@@ -118,6 +118,7 @@ test('обрыв, возвращение на вкладку, сдача и вх
   await expect(table.sheet.getByText('Ваш ход.')).toBeVisible()
   await table.button('Сдаться').click()
   await expect(table.sheet.getByText('Выйти из партии? Пока ходов мало, Fox её не засчитает.')).toBeVisible()
+  await table.expectTwins('Играть дальше', 'Сдаться')
   await table.button('Сдаться').click()
   await expect(table.sheet.getByRole('heading', { name: 'Партия не засчитана' })).toBeVisible()
   await table.button('Дальше').click()

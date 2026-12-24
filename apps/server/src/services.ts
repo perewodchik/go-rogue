@@ -4,6 +4,7 @@ import { Guests } from './accounts/guests.ts'
 import { Advisor } from './advice/advisor.ts'
 import { findKatago } from './advice/places.ts'
 import { Feedback } from './feedback/feedback.ts'
+import type { Remarks } from './feedback/remarks.ts'
 import { Foxes } from './fox/Foxes.ts'
 import { FoxLogins } from './fox/FoxLogins.ts'
 import { readFoxAddress } from './fox/settings.ts'
@@ -25,35 +26,37 @@ export interface Services {
   rooms: Rooms
   games: Games
   owners: Owners
-  feedback: Feedback
+  feedback: Remarks
   advisor: Advisor
   foxes: Foxes
   limit: Limit
+  /** Убирает устаревшее. */
+  sweep(): void
   stop(): void
 }
 
+/** Сервер на одном компьютере: база и замечания лежат в папке. */
 export function startServices({ data, proxy }: Settings): Services {
-  const store = openStore(data)
+  const services = createServices(openStore(data), new Feedback(data), proxy)
+  services.sweep()
+  setInterval(() => {
+    try {
+      services.sweep()
+    } catch (error) {
+      console.error(error)
+    }
+  }, SWEEP_EVERY).unref()
+  services.rooms.start()
+  return services
+}
+
+export function createServices(store: Store, feedback: Remarks, proxy: boolean): Services {
   const accounts = new Accounts(store)
   const guests = new Guests(store)
   const history = new History(store)
   const rooms = new Rooms(store, history)
   const foxLogins = new FoxLogins(store)
 
-  const sweep = () => {
-    accounts.sweep()
-    guests.sweep()
-    foxLogins.sweep()
-  }
-  sweep()
-  setInterval(() => {
-    try {
-      sweep()
-    } catch (error) {
-      console.error(error)
-    }
-  }, SWEEP_EVERY).unref()
-  rooms.start()
   const advisor = new Advisor(findKatago())
   const foxes = new Foxes(readFoxAddress(process.env['TROPA_FOX'], proxy), foxLogins)
 
@@ -65,10 +68,15 @@ export function startServices({ data, proxy }: Settings): Services {
     rooms,
     games: new Games(rooms),
     owners: new Owners(rooms, history),
-    feedback: new Feedback(data),
+    feedback,
     advisor,
     foxes,
     limit: createLimiter(),
+    sweep: () => {
+      accounts.sweep()
+      guests.sweep()
+      foxLogins.sweep()
+    },
     stop: () => {
       rooms.stop()
       advisor.stop()

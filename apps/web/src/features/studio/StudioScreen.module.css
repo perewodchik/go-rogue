@@ -28,16 +28,94 @@
 
   display: grid;
   align-content: start;
-  gap: var(--s-32);
-  padding-top: var(--s-8);
+  gap: var(--s-16);
 }
 
-.racks h2 {
+.rack,
+.comfort {
+  border-radius: var(--r-28);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-7) 0 var(--edge);
+}
+
+.comfort {
+  padding: var(--s-20) var(--s-24);
+}
+
+.comfort h2 {
   margin-bottom: var(--s-6);
 }
 
-.racks h2 + .note {
-  margin-top: var(--s-8);
+.rack h2 button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-16);
+  width: 100%;
+  min-height: 72px;
+  padding: var(--s-12) var(--s-24);
+  border-radius: var(--r-28);
+  letter-spacing: inherit;
+  text-align: left;
+  transition: background var(--time-hover);
+}
+
+.rack h2 button:hover {
+  background: var(--paper2);
+}
+
+/* В заголовке раздела ничего, кроме названия, не набрано шрифтом заголовков. */
+.rack h2 button > span + span {
+  font-family: var(--font-text);
+  letter-spacing: 0;
+  transition: opacity var(--time-move);
+}
+
+/* Уголок смотрит вниз, у раскрытого вверх. */
+.rack svg {
+  width: 24px;
+  height: 24px;
+  color: var(--soft);
+  transform: rotate(90deg);
+  transition: transform var(--time-move);
+}
+
+.open h2 svg {
+  transform: rotate(-90deg);
+}
+
+/* Раскрыто: выбранное и так обведено, повторять его в заголовке незачем. */
+.open h2 button > span + span {
+  opacity: 0;
+}
+
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--time-slide) cubic-bezier(0.3, 0.8, 0.3, 1),
+    visibility var(--time-slide);
+}
+
+.open .fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.fold > div {
+  overflow: hidden;
+  padding: 0 var(--s-20);
+}
+
+.fold > div::after {
+  content: '';
+  display: block;
+  height: var(--s-20);
+}
+
+.note {
+  padding: 0 var(--s-4);
   color: var(--soft);
 }
 
@@ -47,7 +125,7 @@
 }
 
 .racks [role='radio'] {
-  background: var(--paper);
+  background: var(--paper2);
 }
 
 .slot {
@@ -111,7 +189,7 @@
   .racks {
     --looks: repeat(auto-fill, minmax(150px, 1fr));
 
-    padding-top: var(--s-28);
+    padding-top: var(--s-20);
   }
 }
 

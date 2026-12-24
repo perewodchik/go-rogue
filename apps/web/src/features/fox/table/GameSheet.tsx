@@ -85,7 +85,7 @@ function Keys({ table, isLinked }: { table: FoxTable; isLinked: boolean }) {
         <Button disabled={isStuck} onClick={() => table.answer(false)}>
           {t('Играть дальше')}
         </Button>
-        <Button variant="primary" disabled={isStuck} onClick={() => table.answer(true)}>
+        <Button variant="primary" data-main disabled={isStuck} onClick={() => table.answer(true)}>
           {count.stage === 'offer' ? t('Согласиться') : t('Посчитать')}
         </Button>
       </SheetEnd>
@@ -94,7 +94,7 @@ function Keys({ table, isLinked }: { table: FoxTable; isLinked: boolean }) {
     return (
       <SheetEnd row>
         <Button onClick={() => table.askResign(false)}>{t('Играть дальше')}</Button>
-        <Button variant="primary" disabled={isSending || !isLinked} onClick={() => table.resign()}>
+        <Button variant="primary" data-main disabled={isSending || !isLinked} onClick={() => table.resign()}>
           {t('Сдаться')}
         </Button>
       </SheetEnd>

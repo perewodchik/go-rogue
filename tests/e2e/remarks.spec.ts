@@ -39,29 +39,78 @@ for (const lang of ['ru', 'en'])
       }
   })
 
-test('Замечания 7 и 4: карточка «Дальше по дороге» у самых ворот, рядом с ними или сразу под ними', async ({
-  open,
-}) => {
+test('Ворота посередине страницы, табличка «Дальше по дороге» прямо над крышей', async ({ open }) => {
   test.slow()
   const page = await open({ state: FAR, hash: 'trail/tea' })
   for (const width of WIDTHS)
     for (const district of DISTRICTS.slice(0, -1)) {
       await visit(page, district, width)
-      const [card, door] = [main(page).locator('[data-ticket]'), main(page).locator('[data-door]')]
-      if (width > 760) {
-        const [one, two] = [(await card.boundingBox())!, (await door.boundingBox())!]
-        const gap = Math.max(one.x - two.x - two.width, two.x - one.x - one.width)
-        expect.soft(gap, `зазор ${district} ${width}`).toBeGreaterThan(60)
-        expect.soft(gap, `зазор ${district} ${width}`).toBeLessThan(130)
-        const level = one.y + one.height / 2 - two.y - two.height / 2
-        expect.soft(Math.abs(level), `высота ${district} ${width}`).toBeLessThan(80)
-      } else {
-        for (const part of [card, door])
-          await expect.soft.poll(offCenter(part), `${district} ${width}`).toBeLessThan(8)
-        const drop = (await card.boundingBox())!.y - (await door.boundingBox())!.y
-        expect.soft(drop, `высота ${district} ${width}`).toBeLessThan(290)
-      }
+      const [sign, door] = [main(page).locator('[data-sign]'), main(page).locator('[data-door]')]
+      for (const part of [sign, door])
+        await expect.soft.poll(offCenter(part), `${district} ${width}`).toBeLessThan(8)
+      const roof = main(page).locator('[data-gate] svg').first()
+      const [one, two] = [(await sign.boundingBox())!, (await roof.boundingBox())!]
+      const gap = two.y - one.y - one.height
+      expect.soft(gap, `зазор ${district} ${width}`).toBeGreaterThanOrEqual(0)
+      expect.soft(gap, `зазор ${district} ${width}`).toBeLessThan(30)
+      expect.soft(one.x, `табличка на странице, ${district} ${width}`).toBeGreaterThanOrEqual(0)
+      expect.soft(one.x + one.width, `табличка на странице, ${district} ${width}`).toBeLessThanOrEqual(width)
     }
+})
+
+test('Под указателем и с клавиатуры ворота открываются и зовут дальше', async ({ open }) => {
+  const page = await open({ state: FAR, hash: 'trail/port' })
+  const gate = main(page).locator('[data-gate]')
+  const offer = gate.getByText('Заглянуть вперёд')
+  await gate.scrollIntoViewIfNeeded()
+  await page.mouse.move(2, 2)
+  await expect(gate.getByText('Горная школа')).toBeVisible()
+  await expect(offer).toBeHidden()
+  await gate.hover()
+  await expect(offer).toBeVisible()
+  await page.mouse.move(2, 2)
+  await expect(offer).toBeHidden()
+  await page.keyboard.press('Tab')
+  await gate.focus()
+  await expect(offer).toBeVisible()
+  await gate.press('Enter')
+  await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('Горная школа')
+})
+
+test('Разделы мастерской свёрнуты, на строке виден выбор', async ({ open }) => {
+  const page = await open({ state: FAR, hash: 'me/studio' })
+  for (const name of ['Сцена', 'Доска', 'Камни', 'Цвета приложения']) {
+    const [head, choice] = [
+      main(page).getByRole('button', { name: new RegExp(`^${name}`) }),
+      main(page).getByRole('radiogroup', { name }),
+    ]
+    await expect(head).toHaveAttribute('aria-expanded', 'false')
+    await expect(choice).toBeHidden()
+    await head.click()
+    await expect(head).toHaveAttribute('aria-expanded', 'true')
+    await expect(choice).toBeVisible()
+    await choice.getByRole('radio').nth(1).click()
+    const picked = choice.getByRole('radio', { checked: true }).locator('span')
+    const chosen = await picked.evaluate((span) => span.firstChild!.textContent!)
+    await head.click()
+    await expect(choice).toBeHidden()
+    await expect(head).toContainText(chosen)
+  }
+})
+
+test('Новые записки живут в «Разработке», книга прежняя', async ({ open }) => {
+  const page = await open({ state: FAR, hash: 'dev/notes' })
+  await main(page).getByRole('radio', { name: 'Все готовые' }).click()
+  await main(page).locator('[data-note]', { hasText: 'Лестница Ли Седоля' }).click()
+  await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('Лестница Ли Седоля')
+  const figures = main(page).locator('button[aria-pressed]', { hasText: /ходы/i })
+  await expect(figures.first()).toHaveAttribute('aria-pressed', 'true')
+  await figures.nth(1).click()
+  await expect(figures.nth(1)).toHaveAttribute('aria-pressed', 'true')
+  await main(page).getByRole('link', { name: 'Все записки' }).click()
+  await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('Записки')
+  await main(page).getByRole('link', { name: 'Сравнить с нынешней' }).click()
+  await expect(page).toHaveURL(/#book\/notes/)
 })
 
 const waiting = (count: number) =>

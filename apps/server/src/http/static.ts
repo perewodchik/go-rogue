@@ -72,12 +72,13 @@ function rootFrom(path: string): string | null {
   return isPage ? '../'.repeat(rest.length) || './' : null
 }
 
-/** По метке страница узнаёт, что за ней свой сервер. Файлы свои она ищет от корня. */
 function readBody(file: Found, root: string): Buffer {
   const body = readFileSync(file.real)
-  if (file.rel !== 'index.html') return body
-  return Buffer.from(body.toString('utf8').replace('</head>', MARK).replaceAll('="./', `="${root}`))
+  return file.rel === 'index.html' ? Buffer.from(markPage(body.toString('utf8'), root)) : body
 }
+/** По метке страница узнаёт, что за ней свой сервер. Файлы свои она ищет от корня. */
+export const markPage = (html: string, root: string): string =>
+  html.replace('</head>', MARK).replaceAll('="./', `="${root}`)
 
 export function staticFiles(root: string) {
   const base = realpathSync.native(root)

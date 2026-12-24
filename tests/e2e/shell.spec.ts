@@ -19,7 +19,9 @@ for (const { hash, after, heading: old } of readGolden<RouteSample[]>('routes'))
   const heading = (target === 'new' && MOVED[hash]) || old
   test(`О-4 О-5 адрес «${hash}» открывает «${heading}»`, async ({ open }) => {
     const page = await open({ state, hash })
-    await expect(page.getByRole('main').locator('h1, h2').first()).toHaveText(heading)
+    // В мастерской на строке раздела стоит ещё и то, что в нём выбрано.
+    const shown = target === 'new' && after === '#studio' ? new RegExp(`^${heading}`) : heading
+    await expect(page.getByRole('main').locator('h1, h2').first()).toHaveText(shown)
     await expect.poll(() => new URL(page.url()).hash).toBe(placeOf(after))
   })
 }

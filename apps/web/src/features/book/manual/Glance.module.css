@@ -1,18 +1,28 @@
-/* Памятка: все рисунки сразу, на одной странице. */
+/* Памятка: все рисунки сразу, поровну на двух страницах. Между столбцами проходит сгиб. */
 .glance {
-  padding: 0 var(--s-32) var(--s-12);
+  --gutter: 72px;
+
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 var(--s-32) 44px;
+}
+
+/* Заголовок остаётся на левой странице, через сгиб не идёт. */
+.glance > header {
+  max-width: calc(50% - var(--gutter) / 2);
 }
 
 .root .cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--s-12);
+  gap: var(--s-12) var(--gutter);
   margin-top: var(--s-16);
 }
 
 .cards li {
   display: grid;
-  grid-template-columns: minmax(130px, 44%) 1fr;
+  grid-template-columns: minmax(130px, min(44%, calc((var(--view) - 420px) / 2))) 1fr;
   gap: var(--s-16);
   align-items: center;
   padding: var(--s-12) var(--s-16) var(--s-12) var(--s-12);
@@ -44,18 +54,6 @@
   color: var(--bad);
 }
 
-/* Страница широкая: три в ряд, а пары «да и нет» одна под другой. */
-@container (min-width: 1060px) {
-  .root .cards:not(.n1, .n2, .n4) {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .root .cards.pairs.n6 {
-    grid-auto-flow: column;
-    grid-template-rows: auto auto;
-  }
-}
-
 .cards .bare {
   grid-template-columns: 1fr;
   align-items: start;
@@ -71,9 +69,9 @@
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: var(--s-10) var(--s-28);
-  margin-top: var(--s-12);
-  padding-bottom: var(--s-8);
+  gap: var(--s-10) var(--gutter);
+  margin-top: auto;
+  padding: var(--s-16) var(--s-24) 0 0;
 }
 
 .glance .foot {

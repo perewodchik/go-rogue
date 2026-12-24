@@ -12,6 +12,7 @@
   "scripts": {
     "dev": "node tests/tools/dev.mjs",
     "build": "vite build --config apps/web/vite.config.ts",
+    "build:cloud": "npm run build && node apps/server/build/cloud.ts",
     "build:file": "vite build --config apps/web/vite.config.ts --mode file",
     "start": "node apps/server/src/main.ts",
     "admin": "node apps/server/src/admin.ts",

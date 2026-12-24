@@ -1,9 +1,10 @@
 // База: встроенный node:sqlite. Все запросы подготовлены, значения в текст SQL не попадают.
 import { existsSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { DatabaseSync, type SQLInputValue, type StatementSync } from 'node:sqlite'
+import { constants, DatabaseSync, type Session, type SQLInputValue, type StatementSync } from 'node:sqlite'
 import { MIGRATIONS } from './schema.ts'
 
+export const STORE_FILE = 'tropa.db'
 const PRAGMAS = `
   PRAGMA journal_mode = WAL;
   PRAGMA foreign_keys = ON;
@@ -15,6 +16,8 @@ export class Store {
   private readonly db: DatabaseSync
   private readonly prepared = new Map<string, StatementSync>()
   private inTransaction = false
+  /** Запись на весь запрос, см. beginUnit. */
+  private unit: Session | null = null
 
   constructor(db: DatabaseSync) {
     this.db = db
@@ -35,17 +38,45 @@ export class Store {
   transaction<T>(work: () => T): T {
     if (this.inTransaction) return work()
     this.inTransaction = true
-    this.db.exec('BEGIN IMMEDIATE')
+    const [begin, commit, rollback] = this.unit
+      ? ['SAVEPOINT work', 'RELEASE work', 'ROLLBACK TO work; RELEASE work']
+      : ['BEGIN IMMEDIATE', 'COMMIT', 'ROLLBACK']
+    this.db.exec(begin!)
     try {
       const result = work()
-      this.db.exec('COMMIT')
+      this.db.exec(commit!)
       return result
     } catch (error) {
-      this.db.exec('ROLLBACK')
+      this.db.exec(rollback!)
       throw error
     } finally {
       this.inTransaction = false
     }
+  }
+
+  /**
+   * Одна запись на весь запрос: пока она открыта, изменения можно собрать, отдать другим
+   * и только потом оставить у себя. Нужна в облаке, где копий сервера несколько.
+   */
+  beginUnit(): void {
+    this.unit = this.db.createSession()
+    this.db.exec('BEGIN IMMEDIATE')
+  }
+  /** Что изменилось с beginUnit. Пусто, если ничего. */
+  unitChanges(): Uint8Array {
+    return this.unit!.changeset()
+  }
+  endUnit(keep: boolean): void {
+    this.unit!.close()
+    this.unit = null
+    this.db.exec(keep ? 'COMMIT' : 'ROLLBACK')
+  }
+  /** Изменения другой копии сервера. Они уже проверены там, поэтому каскады здесь выключены. */
+  apply(changes: Uint8Array): void {
+    this.db.exec('PRAGMA foreign_keys = OFF')
+    const done = this.db.applyChangeset(changes, { onConflict: () => constants.SQLITE_CHANGESET_ABORT })
+    this.db.exec('PRAGMA foreign_keys = ON')
+    if (!done) throw new Error('Чужие изменения не подошли к этой копии базы')
   }
 
   /** Целая копия базы в новый файл. Можно делать, пока сервер работает. */
@@ -64,11 +95,13 @@ export class Store {
   }
 }
 
-export function openStore(folder: string): Store {
+/** beforeMigration: последнее, что делают с базой прежней версии. */
+export function openStore(folder: string, beforeMigration?: (store: Store) => void): Store {
   mkdirSync(folder, { recursive: true })
-  const db = new DatabaseSync(join(folder, 'tropa.db'))
+  const db = new DatabaseSync(join(folder, STORE_FILE))
   db.exec(PRAGMAS)
   const store = new Store(db)
+  beforeMigration?.(store)
   migrate(db, store, folder)
   return store
 }

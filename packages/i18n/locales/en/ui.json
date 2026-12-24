@@ -149,7 +149,6 @@
   "Источник": "Source",
   "По статье {a}, Sensei’s Library": "Based on the article {a}, Sensei’s Library",
   "Этой записки у вас ещё нет. Её отдаст соперник после партии.": "You don’t have this note yet. An opponent will give it to you after a game.",
-  "Сюда вы ещё не дошли.": "You haven’t got this far yet.",
   "Здесь появятся записки. Их отдают соперники после партии, и после победы, и после поражения.": "Notes will appear here. Opponents hand them out after games, win or lose.",
   "Полка": "Shelf",
   "Главы": "Chapters",
@@ -608,7 +607,6 @@
   "Приложение": "App",
   "Оставить замечание": "Leave a note",
   "Пока прогресс только в этом браузере. С аккаунтом он будет на всех ваших устройствах.": "For now your progress lives only in this browser. With an account it will be on all your devices.",
-  "Сохранить прогресс": "Save my progress",
   "Подписи: {k} из {n}": "Signatures: {k} of {n}",
   "Всё, что вы уже прошли здесь, перейдёт в новый аккаунт.": "Everything you have done here will move to the new account.",
   "Старый пароль": "Old password",
@@ -951,5 +949,8 @@
   "Если аккаунта нет": "No account yet?",
   "Его заводят на сайте Fox: там просят код из письма и проверку, что вы не робот. Подойдёт почта Gmail, Outlook, Hotmail, Yahoo, iCloud или Naver.": "You create one on the Fox site: it asks for a code from an email and a check that you are not a robot. Gmail, Outlook, Hotmail, Yahoo, iCloud and Naver addresses work.",
   "Страница там на китайском": "That page is in Chinese",
-  "Поля сверху вниз: имя, имя латиницей, почта, код, пароль дважды, сила. Имя от 3 до 10 знаков, пароль от 6 до 15, с буквой и цифрой. В списке силы сразу стоит 3 дан, поменяйте на свою: 级 это кю, 段 это дан.": "Fields from top to bottom: name, name in Latin letters, email, code, password twice, rank. The name takes 3 to 10 characters, the password 6 to 15 with a letter and a digit. The rank list starts at 3 dan, so set your own: 级 is kyu, 段 is dan."
+  "Поля сверху вниз: имя, имя латиницей, почта, код, пароль дважды, сила. Имя от 3 до 10 знаков, пароль от 6 до 15, с буквой и цифрой. В списке силы сразу стоит 3 дан, поменяйте на свою: 级 это кю, 段 это дан.": "Fields from top to bottom: name, name in Latin letters, email, code, password twice, rank. The name takes 3 to 10 characters, the password 6 to 15 with a letter and a digit. The rank list starts at 3 dan, so set your own: 级 is kyu, 段 is dan.",
+  "К началу главы": "Chapter opening",
+  "Вы не вошли в аккаунт": "You are not signed in",
+  "вход не выполнен": "not signed in"
 }

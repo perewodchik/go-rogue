@@ -73,11 +73,6 @@ export interface GatePlace extends Point {
   side: number
   scale: number
 }
-/** Карточка следующего района. x: её середина, y: середина высоты рядом с воротами или верх под ними. */
-export interface TicketPlace extends Point {
-  w: number
-  isBeside: boolean
-}
 export interface RoadLayout {
   frame: Frame
   vista: Vista
@@ -89,7 +84,6 @@ export interface RoadLayout {
   road: RoadPoint[]
   length: number
   gate: GatePlace
-  ticket: TicketPlace
   /** Самая нижняя точка дороги. */
   low: number
   /** Половина ширины, в которой живут подписи. */

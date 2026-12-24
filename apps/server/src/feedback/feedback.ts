@@ -3,18 +3,18 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFile
 import { join } from 'node:path'
 import type { FeedbackItem, NewFeedback } from '@tropa/protocol'
 import type { PlayerKey } from '../accounts/player.ts'
-import { cleanLine, cleanText } from '../clean.ts'
+import { cleanText } from '../clean.ts'
 import { need } from '../fault.ts'
 import type { Untrusted } from '../http/messages.ts'
 import { dayOf, indexPage, type NoteFile } from './index-page.ts'
 import type { Author, FeedbackNote } from './note.ts'
-import { type Picture, readPicture } from './picture.ts'
+import type { Picture } from './picture.ts'
+import { readRemark, type Remarks } from './remarks.ts'
 
 const MAX_FILES = 5000
-const MAX_CONTEXT = 100e3
 const FILE = /^\d+-\d{4}-\d\d-\d\d\.json$/
 
-export class Feedback {
+export class Feedback implements Remarks {
   readonly folder: string
   /** Чьё замечание: чтобы не перечитывать все файлы. */
   private owners: Map<string, PlayerKey | undefined> | null = null
@@ -30,13 +30,11 @@ export class Feedback {
   }
 
   /** Возвращает номер замечания. */
-  add({ text, shot, page, ctx }: Untrusted<NewFeedback>, by: Author): number {
-    const words = cleanText(text, 4000)
-    need(words.length >= 2, 'empty')
-    const picture = shot ? readPicture(typeof shot === 'string' ? shot : '') : null
+  add(remark: Untrusted<NewFeedback>, by: Author): number {
+    const { picture, ...words } = readRemark(remark)
     const names = this.names()
     need(names.length < MAX_FILES, 'full', 507)
-    const note = { page: cleanLine(page, 200), text: words, by, ctx: readContext(ctx), done: null }
+    const note = { ...words, by, done: null }
     // Номер мог занять соседний запрос, тогда берём следующий.
     let no = names.length ? parseInt(names.at(-1)!) + 1 : 1
     while (!this.create({ ...note, no, at: Date.now(), shot: null }, picture)) no++
@@ -123,11 +121,4 @@ export class Feedback {
     this.owners ??= new Map(this.names().map((file) => [file, this.read(file)?.by?.key]))
     return this.owners
   }
-}
-
-/** Что было на экране. Слишком длинное обрезаем, но не теряем. */
-function readContext(context: unknown): unknown {
-  if (!context || typeof context !== 'object') return null
-  const text = JSON.stringify(context)
-  return text.length < MAX_CONTEXT ? context : { cut: text.slice(0, MAX_CONTEXT) }
 }

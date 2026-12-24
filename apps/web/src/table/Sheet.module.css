@@ -63,7 +63,10 @@
   margin-top: auto;
 }
 
+/* Кнопки в ряду одного роста. */
 .row {
+  --secondary-height: 52px;
+
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -72,6 +75,13 @@
 
 .row > * {
   flex: 1 1 128px;
+}
+
+/* Рядом с главной и обычная кнопка с толщиной: выбор равный. */
+.row:has(> [data-main]) {
+  padding-bottom: var(--s-6);
+
+  --secondary-lift: 0 var(--lift-5) 0 var(--line);
 }
 
 /* Лист бывает длинным, кнопка видна всегда. */
@@ -136,6 +146,10 @@
     gap: var(--s-10);
     padding: var(--s-14) var(--s-14) var(--s-10);
     border-radius: var(--r-24);
+  }
+
+  .row {
+    --secondary-height: 48px;
   }
 
   .sheet > .options:last-child {

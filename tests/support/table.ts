@@ -37,6 +37,13 @@ export class Table {
     return this.sheet.getByRole('button', { name })
   }
 
+  /** Выбор из двух кнопок: стоят рядом, одного размера. */
+  async expectTwins(one: string, other: string): Promise<void> {
+    const boxes = await Promise.all([one, other].map((name) => this.button(name).boundingBox()))
+    const [first, second] = boxes.map((box) => [box!.y, box!.width, box!.height].map(Math.round))
+    expect(first).toEqual(second)
+  }
+
   /** Стол ждёт хода, когда на листе написано, чей он. */
   async myTurn(): Promise<void> {
     await expect(

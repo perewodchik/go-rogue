@@ -8,7 +8,7 @@ export function feedbackRoutes({
   limit,
 }: Services): Routes<'GET /api/feedback' | 'POST /api/feedback'> {
   return {
-    'GET /api/feedback': ({ visitor }) => ({ items: feedback.mine(visitor.keys) }),
+    'GET /api/feedback': async ({ visitor }) => ({ items: await feedback.mine(visitor.keys) }),
     'POST /api/feedback': async ({ visitor, body, ip }) => {
       limit(`say:${ip}`, 12, 600)
       limit(`sayday:${ip}`, 80, 86400)
@@ -19,7 +19,7 @@ export function feedbackRoutes({
         { name: guest?.name || note.name, face: guest?.face ?? note.face },
         limit,
       )
-      return { no: feedback.add(note, { key: who, name, ...(user && { login: user.login }) }) }
+      return { no: await feedback.add(note, { key: who, name, ...(user && { login: user.login }) }) }
     },
   }
 }

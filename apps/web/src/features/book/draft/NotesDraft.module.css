@@ -1,0 +1,16 @@
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-10) var(--s-24);
+  margin-bottom: var(--s-24);
+  color: var(--soft);
+}
+
+.about a {
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

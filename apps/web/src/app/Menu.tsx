@@ -1,7 +1,7 @@
 // Меню: перекладина на двух верёвках, поверх неё переброшены полотна. Двигается только длина открытого.
 import { i18n, useI18n } from '@tropa/i18n'
 import { cx, Icon, type IconName, Portrait } from '@tropa/ui'
-import { faceOf, kyuOf, usePlayerName, useSaved } from '../model/index.ts'
+import { faceOf, kyuOf, useAccount, usePlayerName, useSaved } from '../model/index.ts'
 import { go, type Route, usePlace } from '../nav/index.ts'
 import { isDebug } from '../platform/index.ts'
 import { Logo } from './Logo.tsx'
@@ -81,6 +81,7 @@ function AccountPlate({ current }: { current: 'page' | undefined }) {
   const name = usePlayerName()
   const face = useSaved((state) => state.hero.face)
   const kyu = useSaved(kyuOf)
+  const isGuest = useAccount(({ user, server }) => !user && server !== 'asking')
   return (
     <button
       type="button"
@@ -92,7 +93,7 @@ function AccountPlate({ current }: { current: 'page' | undefined }) {
       <Portrait {...faceOf(face)} />
       <span>
         {name}
-        <small>{t('около {k} кю', { k: kyu })}</small>
+        <small>{isGuest ? t('вход не выполнен') : t('около {k} кю', { k: kyu })}</small>
       </span>
     </button>
   )

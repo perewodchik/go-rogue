@@ -1,6 +1,4 @@
-// Сколько места нужно под дорогой: в конце стоят ворота, рядом или под ними карточка следующего района.
-import { TICKET } from './layout/tail.ts'
+// Сколько места нужно под дорогой: ниже её петли только земля.
 import type { RoadLayout } from './layout/types.ts'
 
-export const heightWithGate = ({ low, frame, ticket }: RoadLayout): number =>
-  Math.round(Math.max(low + 80, ticket.isBeside ? 0 : ticket.y + TICKET + (frame.phone ? 38 : 0)))
+export const heightWithGate = ({ low }: RoadLayout): number => Math.round(low + 80)

@@ -44,12 +44,19 @@ function isDoorSeen(): boolean {
   return !!door && door.bottom > 40 && door.top < innerHeight - 40
 }
 
+/** Занавески подняты. Под указателем они поднялись раньше, тогда ждать нечего. */
+const lifted = (gate: HTMLElement) =>
+  Promise.race([
+    Promise.allSettled(gate.getAnimations({ subtree: true }).map(({ finished }) => finished)),
+    sleep(420),
+  ])
+
 async function flyOn(from: District, to: District): Promise<void> {
   const page = pageNow()
   const gate = page.querySelector<HTMLElement>('[data-gate]')!
   if (gate.dataset['gate'] === 'shut') {
     gate.dataset['lift'] = ''
-    await sleep(420)
+    await lifted(gate)
   }
   const flight = fly({ page, here: from, other: to })
   try {

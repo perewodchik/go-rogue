@@ -24,10 +24,14 @@ async function guest(browser: Browser): Promise<Page> {
 const press = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click()
 const open = (page: Page, hash: string) => page.evaluate((next) => void (location.hash = next), hash)
 
-test('А-5 гостя зовут одной строкой, после входа он там же, откуда пришёл', async ({ browser }) => {
+test('А-5 гостю первым делом видно, что он не вошёл, после входа он там же, откуда пришёл', async ({
+  browser,
+}) => {
   const page = await guest(browser)
   await expect(page.getByLabel('Логин')).toHaveCount(0)
-  await press(page, 'Сохранить прогресс')
+  await expect(page.getByText('Вы не вошли в аккаунт')).toBeInViewport()
+  await expect(page.getByRole('button', { name: 'Аккаунт', exact: true })).toContainText('вход не выполнен')
+  await press(page, 'Создать аккаунт')
   await expect(page.getByRole('heading', { name: 'Новый аккаунт' })).toBeVisible()
   await expect(page.getByLabel('Логин')).toBeFocused()
   await expect(page.getByLabel('Логин')).toHaveAttribute('autocomplete', 'username')
@@ -46,7 +50,10 @@ test('А-5 гостя зовут одной строкой, после вход�
   // Вошедшему по старой ссылке форму не показываем.
   await open(page, 'me')
   await expect(page.getByRole('heading', { name: 'sveta-nine' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Сохранить прогресс' })).toHaveCount(0)
+  await expect(page.getByText('Вы не вошли в аккаунт')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Аккаунт', exact: true })).not.toContainText(
+    'вход не выполнен',
+  )
   await open(page, 'me/login')
   await expect(page).toHaveURL(/[#/]me$/)
 })

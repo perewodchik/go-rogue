@@ -1,20 +1,22 @@
-.arch {
-  position: absolute;
-  overflow: visible;
-  pointer-events: none;
-}
+/* Кнопка это весь рисунок ворот вместе с табличкой над крышей. */
 .gate {
   --lamp: var(--lamp-off);
   --lamp2: var(--lamp-off-shade);
+
+  position: absolute;
+  border-radius: var(--r-28);
 }
-.gate:is([data-gate='open'], [data-gate='opening']) {
+.gate:is([data-gate='open'], [data-gate='opening'], [data-lift], :focus-visible) {
   --lamp: var(--lamp-on);
   --lamp2: var(--lamp-on-shade);
 }
-.lamps {
-  transition: opacity var(--time-move);
+.arch {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
-.gate:is([data-gate='open'], [data-gate='opening']) .lamps {
+.gate:is([data-gate='open'], [data-gate='opening'], [data-lift], :focus-visible) .lamps {
   filter: drop-shadow(0 0 12px var(--lamp-glow));
 }
 .flap {
@@ -25,37 +27,131 @@
 .gate:is([data-gate='shut'], [data-gate='opening']) .flap {
   transform: scaleY(2.95);
 }
-.gate[data-gate='shut'][data-lift] .flap {
+.gate[data-gate='shut']:is([data-lift], :focus-visible) .flap {
   transform: none;
 }
-.ticket {
+
+/* Табличка стоит на крыше и растёт вверх: ворота при этом не двигаются. */
+.sign {
   position: absolute;
   z-index: var(--z-raised);
-  transform: translateX(-50%);
-  padding: var(--s-20) var(--s-24) var(--s-24);
-  border-radius: var(--r-24);
+  bottom: calc(100% + var(--s-2));
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  width: max-content;
+  min-width: 190px;
+  max-width: min(340px, 100vw - var(--s-32));
+  padding: var(--s-12) var(--s-20) var(--s-14);
+  border-radius: var(--r-20);
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 var(--lift-7) 0 var(--edge);
+  box-shadow: 0 var(--lift-5) 0 var(--edge);
+  line-height: 1.25;
+  text-align: center;
+  transform: translateX(-50%);
+}
+/* Хвостик к крыше. */
+.sign::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: calc(50% - 9px);
+  width: 18px;
+  height: 18px;
+  border-radius: 0 0 var(--r-6);
+  background: var(--paper);
+  transform: rotate(45deg);
+}
+.sign small {
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 800;
+}
+.sign b {
+  font: 800 var(--t-title-m) / 1.12 var(--font-display);
+  letter-spacing: -0.006em;
+}
+.more {
   display: grid;
-  gap: var(--s-8);
-  text-align: center;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--time-slide) cubic-bezier(0.3, 0.9, 0.3, 1),
+    opacity var(--time-move),
+    visibility var(--time-slide);
 }
-.beside {
-  transform: translate(-50%, -50%);
+.more > span {
+  display: grid;
+  overflow: hidden;
 }
-.ticket .words {
+.gate:is([data-gate='open'], [data-gate='opening'], :focus-visible) .more {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+.words {
+  display: flex;
+  align-items: center;
   justify-content: center;
-  text-align: left;
-  margin: var(--s-4) 0 var(--s-8);
-  line-height: 1.4;
+  gap: var(--s-12);
+  padding-top: var(--s-10);
+  font-size: var(--t-small);
+  font-weight: 700;
+  line-height: 1.35;
 }
-.ticket .words p:only-child {
-  text-align: center;
+.words .face {
+  width: 48px;
+  height: 48px;
+}
+.words .face + span {
+  text-align: left;
+}
+.offer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-8);
+  min-height: 44px;
+  margin: var(--s-12) 0 var(--s-6);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  font-weight: 800;
+}
+/* Главное дело страницы это только открытые ворота. Пока закрыто, главное ещё впереди. */
+.gate:not([data-gate='shut']) .offer {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 var(--lift-5) 0 var(--accent-2);
+}
+.offer svg {
+  width: 22px;
+  height: 22px;
 }
 
-.kicker {
-  font-weight: 800;
-  font-size: var(--t-small);
-  color: var(--soft);
+/* Навести можно только указателем. Пальцу всё видно сразу, а занавески поднимет нажатие. */
+@media (hover: hover) {
+  .gate:hover {
+    --lamp: var(--lamp-on);
+    --lamp2: var(--lamp-on-shade);
+  }
+  .gate:hover .lamps {
+    filter: drop-shadow(0 0 12px var(--lamp-glow));
+  }
+  .gate[data-gate='shut']:hover .flap {
+    transform: none;
+  }
+  .gate:hover .more {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
+  }
+}
+@media (hover: none) {
+  .more {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    opacity: 1;
+  }
 }

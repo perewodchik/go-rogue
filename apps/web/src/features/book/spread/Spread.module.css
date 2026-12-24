@@ -1,9 +1,9 @@
 /*
- * Раскрытая книга. Обложка лежит снизу, на ней закладки, на них страницы:
+ * Раскрытая книга: обе страницы равны, сгиб посередине. Обложка лежит снизу, на ней закладки, на них страницы:
  * поэтому закладки торчат из-под страниц.
  */
 .spread {
-  --fold: clamp(290px, 26%, 400px);
+  --fold: 50%;
   --tabs: 0px;
   --rim: var(--s-12);
   --tuck: 28px; /* сколько закладки спрятано под страницей */
@@ -76,7 +76,57 @@
 }
 
 .open .leaves {
-  grid-template-columns: var(--fold) minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.open .leaf {
+  grid-area: 1 / 1;
+}
+
+/* Содержание на обе страницы сразу. */
+.across {
+  container-type: inline-size;
+  position: relative;
+  grid-area: 1 / 1 / 2 / 3;
+  min-width: 0;
+}
+
+/* Номера страниц стоят у наружных углов, как в печатной книге. */
+.number {
+  position: absolute;
+  bottom: var(--s-20);
+  min-width: 2ch;
+  font: 700 var(--t-small) / 1 var(--font-text);
+  text-align: center;
+  color: var(--soft);
+  pointer-events: none;
+}
+
+.even {
+  left: var(--s-24);
+}
+
+.odd {
+  right: var(--s-24);
+}
+
+/* Чистый лист, который переворачивается через сгиб. Без движения его не видно. */
+.turning {
+  position: absolute;
+  z-index: var(--z-raised);
+  inset: 0 0 0 50%;
+  perspective: 2600px;
+  perspective-origin: 0 40%;
+  pointer-events: none;
+}
+
+.turning > div {
+  height: 100%;
+  border-radius: var(--r-12) var(--r-6) var(--r-6) var(--r-12);
+  background: linear-gradient(to right, var(--fold-shade), transparent 18%), var(--paper);
+  box-shadow: 0 0 0 1px var(--line);
+  transform-origin: 0 50%;
+  visibility: hidden;
 }
 
 /* У сгиба углы круглее: в вырезах сверху и снизу виден корешок. */
@@ -89,6 +139,7 @@
 }
 
 .open .right {
+  grid-column: 2;
   border-radius: var(--r-12) var(--r-6) var(--r-6) var(--r-12);
 }
 

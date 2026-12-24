@@ -10,7 +10,8 @@ import { PlayerBar } from '../player/PlayerBar.tsx'
 import { useMoveKeys } from '../player/use-move-keys.ts'
 import styles from './NoteText.module.css'
 
-export function NoteBody({ parts }: { parts: (string | Diagram)[] }) {
+/** isBeside: подпись и ходы стоят сбоку от доски, а не под ней. */
+export function NoteBody({ parts, isBeside }: { parts: (string | Diagram)[]; isBeside?: boolean }) {
   const { t } = useI18n()
   /** Чьи ходы листают стрелки: рисунок, который трогали или до которого долистали. */
   const active = useRef<MovePlayer | null>(null)
@@ -24,6 +25,7 @@ export function NoteBody({ parts }: { parts: (string | Diagram)[] }) {
           <Figure
             key={i}
             diagram={part}
+            isBeside={isBeside}
             onSeen={(player) => !active.current?.isRunning && (active.current = player)}
             onTouch={(player) => (active.current = player)}
           />
@@ -36,10 +38,11 @@ export function NoteBody({ parts }: { parts: (string | Diagram)[] }) {
 const BIG_FROM = 11
 interface FigureProps {
   diagram: Diagram
+  isBeside: boolean | undefined
   onSeen(player: MovePlayer): void
   onTouch(player: MovePlayer): void
 }
-function Figure({ diagram, onSeen, onTouch }: FigureProps) {
+function Figure({ diagram, isBeside, onSeen, onTouch }: FigureProps) {
   const { t } = useI18n()
   const place = useRef<HTMLElement>(null)
   const [player] = useState(() => new MovePlayer(diagram))
@@ -73,7 +76,7 @@ function Figure({ diagram, onSeen, onTouch }: FigureProps) {
       {isNear ? <DiagramBoard player={player} diagram={diagram} /> : <div className={styles['place']} />}
       <figcaption>
         <p>{t(diagram.text)}</p>
-        {diagram.moves.length > 0 && <PlayerBar player={player} place={isBig ? undefined : 'figure'} />}
+        {diagram.moves.length > 0 && <PlayerBar player={player} place={isBeside ? 'figure' : undefined} />}
       </figcaption>
     </figure>
   )

@@ -15,23 +15,20 @@ import styles from './Gate.module.css'
 export const PICTURE = 204
 export const DOOR = 186
 
-export function Arch({ gate, here, next }: { gate: GatePlace; here: District; next: District }) {
-  const { x, y, scale } = gate
+/** Где лежит рисунок ворот. */
+export const archPlace = ({ x, y, scale }: GatePlace): CSSProperties => ({
+  left: `calc(var(--cx) + ${Math.round(x - 170 * scale)}px)`,
+  top: Math.round(y - 256 * scale),
+  width: 340 * scale,
+  height: 290 * scale,
+})
+
+export function Arch({ here, next }: { here: District; next: District }) {
   const door = useId()
   const foot = { __html: looks[here.id].foot?.() ?? bush(112, 3) }
   const lamp = { __html: lantern('var(--lamp)', 'var(--lamp2)') }
   return (
-    <svg
-      className={styles['arch']}
-      style={{
-        left: `calc(var(--cx) + ${Math.round(x - 170 * scale)}px)`,
-        top: Math.round(y - 256 * scale),
-      }}
-      width={340 * scale}
-      height={290 * scale}
-      viewBox="-170 -70 340 290"
-      aria-hidden="true"
-    >
+    <svg className={styles['arch']} viewBox="-170 -70 340 290" aria-hidden="true">
       <ellipse cx="6" cy="187" rx="142" ry="13" fill="#16323A" opacity=".13" />
       <clipPath id={door}>
         <rect x="-93" y="0" width={DOOR} height="187" />

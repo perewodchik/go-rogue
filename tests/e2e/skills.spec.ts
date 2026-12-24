@@ -50,6 +50,7 @@ test('на узком экране подробности открываются
 
 test('М-2 мастерская: выбор виден на столе сразу и остаётся', async ({ open }) => {
   const page = await open({ hash: 'me/studio', state: MIXED })
+  const unfold = (group: RegExp) => main(page).getByRole('button', { name: group }).click()
   const choose = (group: string, name: RegExp) =>
     main(page).getByRole('radiogroup', { name: group }).getByRole('radio', { name }).click()
   const board = new Table(page).board
@@ -57,9 +58,11 @@ test('М-2 мастерская: выбор виден на столе сраз�
   await expect(board).toBeVisible()
   const was = await look()
   const boards = main(page).getByRole('radiogroup', { name: 'Доска' }).getByRole('radio')
+  await unfold(/^Доска/)
   await boards.nth(2).click()
   await expect(boards.nth(2)).toHaveAttribute('aria-checked', 'true')
   await expect.poll(look).not.toBe(was)
+  await unfold(/^Цвета приложения/)
   await choose('Цвета приложения', /^Рынок/)
   await main(page).getByText('Координаты на доске').click()
   const { set } = (await savedIn(page)) as unknown as { set: Record<string, unknown> }
@@ -67,6 +70,7 @@ test('М-2 мастерская: выбор виден на столе сраз�
   expect(set['board']).not.toBe('kaya')
   expect(set['theme']).not.toBe('auto')
   await page.reload()
+  await unfold(/^Доска/)
   await expect(boards.nth(2)).toHaveAttribute('aria-checked', 'true')
 })
 

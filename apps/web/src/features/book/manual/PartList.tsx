@@ -16,21 +16,18 @@ interface PartListProps {
   state: Saved
   /** Страница, которая открыта справа. */
   shown: ManualPage | undefined
-  /** Стоит рядом с открытой страницей: заголовок экрана тогда у неё, а это навигация. */
-  isBeside?: boolean
   children?: ReactNode
 }
-export function PartList({ manual, part, state, shown, isBeside, children }: PartListProps) {
+export function PartList({ manual, part, state, shown, children }: PartListProps) {
   const { t } = useI18n()
   const pages = pagesOf(manual, part.pages)
   // Если сила у всех страниц одна, пишем её один раз в заголовке.
   const from = pages[0]?.from
   const common = pages.length > 1 && from && pages.every((page) => page.from === from) ? from : null
-  const [Block, Title] = isBeside ? (['nav', 'p'] as const) : (['section', 'h2'] as const)
   return (
-    <Block className={styles['list']} aria-label={isBeside ? t('Оглавление') : undefined}>
+    <section className={styles['list']}>
       <header>
-        <Title className={styles['title']}>{t(part.title)}</Title>
+        <h2 className={styles['title']}>{t(part.title)}</h2>
         <p>{t(part.about)}</p>
         {common && <p>{t('для {k}', { k: t(common) })}</p>}
       </header>
@@ -47,7 +44,7 @@ export function PartList({ manual, part, state, shown, isBeside, children }: Par
           </li>
         ))}
       </ul>
-    </Block>
+    </section>
   )
 }
 

@@ -1,41 +1,36 @@
-/* Записки: список главы на левой странице. */
+/* Записки главы списком. */
 .list {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  padding: var(--s-28) var(--s-28) var(--s-24) var(--s-32);
-}
-
-.list h1 {
-  font-size: var(--t-title-l);
-}
-
-.list > .hint {
-  margin-top: var(--s-6);
-}
-
-.list .have {
   display: grid;
-  gap: var(--s-6);
-  margin: var(--s-20) calc(-1 * var(--s-12)) 0;
+  align-content: start;
+  gap: var(--s-2);
+  padding: var(--s-20) var(--s-28) 48px var(--s-32);
 }
 
-.note {
+.note,
+.blank {
   display: flex;
   align-items: center;
   gap: var(--s-14);
-  padding: var(--s-10) var(--s-14) var(--s-10) var(--s-12);
+  min-height: 52px;
+  padding: var(--s-4) var(--s-14) var(--s-6) var(--s-8);
   border-radius: var(--r-16);
   line-height: 1.25;
+}
+
+.note {
   transition: background var(--time-hover);
 }
 
-.note .face {
-  width: 48px;
-  height: 48px;
+.note:hover {
+  background: var(--paper2);
 }
 
-.note span {
+.list .face {
+  width: 42px;
+  height: 42px;
+}
+
+.note > span {
   flex: 1;
 }
 
@@ -52,18 +47,10 @@
   color: var(--soft);
 }
 
-.note:hover {
-  background: var(--paper2);
-}
-
-.note[aria-current] {
-  background: var(--cloth);
-  color: var(--cloth-ink);
-}
-
-.note[aria-current] small {
-  color: inherit;
-  opacity: 0.88;
+.note > svg {
+  width: 22px;
+  height: 22px;
+  color: var(--soft);
 }
 
 .note em {
@@ -71,73 +58,30 @@
   flex: none;
   width: 12px;
   height: 12px;
+  margin-right: var(--s-4);
   border-radius: var(--r-round);
   background: var(--accent);
 }
 
-.list .rest {
-  display: grid;
-  gap: var(--s-10);
-  margin-top: var(--s-20);
+/* Место для записки, которой ещё нет. */
+.blank .face {
+  opacity: 0.45;
+  filter: grayscale(1);
 }
 
-.rest li {
-  display: flex;
-  align-items: center;
-  gap: var(--s-14);
-  font-weight: 700;
-  color: var(--soft);
+.blank i:last-child {
+  flex: 1;
+  height: 0;
+  border-bottom: 3px dotted var(--line);
 }
 
-.rest .face {
-  width: 38px;
-  height: 38px;
-  margin: 0 var(--s-6);
-}
-
-.how {
-  display: grid;
-  justify-items: start;
-  gap: var(--s-12);
-  margin-top: var(--s-20);
-  font-size: var(--t-small);
-  line-height: 1.4;
-  color: var(--soft);
-}
-
-.how .other {
-  color: var(--ink);
-  font-size: var(--t-body);
-}
-
-.full {
-  display: flex;
-  align-items: center;
-  gap: var(--s-8);
-  margin-top: var(--s-20);
-  font-weight: 800;
-  color: var(--ok);
-}
-
-.still {
-  margin: auto 0 0 auto;
-  padding-top: var(--s-24);
-  height: 180px;
-}
-
-@media (max-height: 800px) {
-  .still {
-    display: none;
-  }
-}
-
-@media (max-width: 760px) {
-  .still {
-    display: none;
-  }
-
+@media (max-width: 980px) {
   .list {
-    padding: var(--s-20) var(--s-20) var(--s-28);
-    padding-bottom: 86px;
+    margin: var(--s-14) calc(-1 * var(--s-10)) 0;
+    padding: 0;
+  }
+
+  .blank {
+    display: none;
   }
 }

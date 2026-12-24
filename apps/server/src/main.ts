@@ -21,7 +21,8 @@ if (!existsSync(site)) {
 }
 
 const services = startServices(settings)
-const server = createServer(createListener(settings, createApi(services, settings)))
+const listener = createListener(settings, createApi(services, settings))
+const server = createServer((req, res) => void listener(req, res))
 server.headersTimeout = 15e3
 server.requestTimeout = 90e3
 server.keepAliveTimeout = 20e3

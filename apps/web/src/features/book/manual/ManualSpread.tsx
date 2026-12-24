@@ -1,4 +1,4 @@
-// Учебник как книга: закладки это части, слева оглавление части, справа то, что дал экран.
+// Учебник как книга: закладки это части, в начале части слева её оглавление, а страница занимает разворот.
 import type { Manual, ManualPage, ManualPart } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx } from '@tropa/ui'
@@ -9,22 +9,19 @@ import book from '../Book.module.css'
 import { toBook, toPage } from '../links.ts'
 import { BookTabs } from '../spread/BookTabs.tsx'
 import { Spread } from '../spread/Spread.tsx'
-import { useIsRoomy, useIsWide } from '../spread/use-is-wide.ts'
-import { PartList } from './PartList.tsx'
-import { isRead, pagesOf, partAddress, partOf } from './parts.ts'
+import { useIsWide } from '../spread/use-is-wide.ts'
+import { isRead, pagesOf, partAddress, partOf, spreadOf } from './parts.ts'
 
 interface PageSpreadProps {
   manual: Manual
   page: ManualPage
-  state: Saved
   className?: string | undefined
   children: ReactNode
 }
-/** Открытая страница. Оглавление рядом с ней, пока хватает места, иначе в него ведёт ссылка сверху. */
-export function PageSpread({ manual, page, state, className, children }: PageSpreadProps) {
+/** Открытая страница на весь разворот. В оглавление ведут закладки и ссылка сверху. */
+export function PageSpread({ manual, page, className, children }: PageSpreadProps) {
   const { t } = useI18n()
   const isWide = useIsWide()
-  const isRoomy = useIsRoomy()
   const part = partOf(manual, page)
   const pages = pagesOf(manual, part.pages)
   const contents = toPage(partAddress(manual, part))
@@ -32,6 +29,7 @@ export function PageSpread({ manual, page, state, className, children }: PageSpr
     <div className={cx(book['book'], className)}>
       <Spread
         book="manual"
+        at={spreadOf(manual, part, page)}
         bar={
           <>
             {isWide && <BackLink {...toBook({ shelf: 'all' })}>{t('Полка')}</BackLink>}
@@ -48,8 +46,7 @@ export function PageSpread({ manual, page, state, className, children }: PageSpr
           </>
         }
         tabs={isWide && <PartTabs manual={manual} now={part} />}
-        left={isRoomy && <PartList manual={manual} part={part} state={state} shown={page} isBeside />}
-        right={children}
+        {...(isWide ? { across: children } : { right: children })}
       />
     </div>
   )
@@ -66,9 +63,11 @@ interface ContentsSpreadProps {
 export function ContentsSpread({ manual, part, left, right, state }: ContentsSpreadProps) {
   const { t } = useI18n()
   const read = manual.pages.filter((page) => isRead(state, page)).length
+  const isWide = useIsWide()
   return (
     <Spread
       book="manual"
+      at={spreadOf(manual, part)}
       bar={
         <>
           <BackLink {...toBook({ shelf: 'all' })}>{t('Полка')}</BackLink>
@@ -79,7 +78,7 @@ export function ContentsSpread({ manual, part, left, right, state }: ContentsSpr
                   k: read,
                   n: manual.pages.length,
                 })
-              : t('Страницы можно открывать в любом порядке.')}
+              : isWide && t('Страницы можно открывать в любом порядке.')}
           </p>
         </>
       }

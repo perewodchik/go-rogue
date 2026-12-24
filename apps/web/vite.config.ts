@@ -14,6 +14,20 @@ const serverMark = (): Plugin => ({
   ],
 })
 
+/**
+ * В разработке Vite отдаёт JSON уже скриптом, а браузер при `with { type: 'json' }` ждёт сам JSON
+ * и отказывает. Пометка нужна только Node, поэтому в разработке её снимаем.
+ */
+const plainJson = (): Plugin => ({
+  name: 'tropa-plain-json',
+  apply: 'serve',
+  enforce: 'pre',
+  transform: (code, id) =>
+    id.endsWith('.ts') && code.includes("type: 'json'")
+      ? code.replace(/, \{ with: \{ type: 'json' \} \}|(?<=') with \{ type: 'json' \}/g, '')
+      : null,
+})
+
 /** Страница, открытая как файл, не умеет загружать модули: собираем один обычный скрипт. */
 const classicScript = (): Plugin => ({
   name: 'tropa-classic-script',
@@ -33,7 +47,7 @@ export default defineConfig(({ mode }) => {
     root: import.meta.dirname,
     base: './',
     define: { __AS_FILE__: JSON.stringify(asFile) },
-    plugins: [react(), serverMark(), ...(asFile ? [classicScript()] : [offline()])],
+    plugins: [react(), serverMark(), plainJson(), ...(asFile ? [classicScript()] : [offline()])],
     server: { port: 5180, strictPort: true, proxy: { '/api': { target: SERVER, changeOrigin: false } } },
     worker: { format: 'es' as const },
     build: {

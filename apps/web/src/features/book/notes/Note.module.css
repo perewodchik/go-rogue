@@ -1,0 +1,287 @@
+/* Страницы записки. */
+.page {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Кто отдал: цветная плашка во всю ширину страницы, портрет срезан её краем. */
+.giver {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: clamp(130px, calc(var(--view) * 0.23), 210px);
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--r-6) var(--r-12) 0 0;
+  background: var(--c);
+}
+
+.giver img {
+  align-self: flex-end;
+  flex: none;
+  height: 100%;
+  margin-left: var(--s-12);
+}
+
+.giver figcaption {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-6);
+  padding: var(--s-12) var(--s-28) var(--s-12) var(--s-12);
+  color: var(--name-ink);
+}
+
+.giver b {
+  font: 800 var(--t-ui) / 1.2 var(--font-display);
+}
+
+.giver span {
+  padding: var(--s-10) var(--s-16);
+  border-radius: var(--r-6) var(--r-16) var(--r-16);
+  background: var(--leaf);
+  color: var(--name-ink);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Без досок портрет занимает всю страницу. */
+.giver.whole {
+  position: sticky;
+  top: 0;
+  flex-direction: column-reverse;
+  justify-content: space-between;
+  height: calc(var(--view) - 136px - var(--ribbon, 0px));
+  border-radius: var(--r-6) var(--r-12) var(--r-12) var(--r-6);
+}
+
+/* Слова длиннее экрана: портрет стоит на месте, цвет идёт до конца страницы. */
+.plate {
+  border-radius: var(--r-6) var(--r-12) var(--r-12) var(--r-6);
+  background: var(--c);
+}
+
+.whole img {
+  align-self: center;
+  height: min(100cqw, calc(var(--view) * 0.58));
+  margin: 0;
+}
+
+.whole figcaption {
+  justify-items: center;
+  max-width: 48ch;
+  padding: var(--s-40) var(--s-40) 0;
+  text-align: center;
+}
+
+.whole span {
+  padding: var(--s-14) var(--s-24);
+  border-radius: var(--r-24);
+  font-size: var(--t-lead);
+}
+
+.words {
+  flex: 1;
+  padding: var(--s-24) var(--s-40) var(--s-16);
+}
+
+.words .title {
+  font-size: var(--t-title-xl);
+  text-wrap: balance;
+}
+
+.words.only {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: var(--s-40);
+}
+
+.only .title {
+  font-size: var(--t-hero);
+}
+
+.source {
+  margin-top: var(--s-16);
+  font-size: var(--t-caption);
+  color: var(--soft);
+}
+
+.source summary {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+
+.source summary::-webkit-details-marker {
+  display: none;
+}
+
+.source summary:hover,
+.source[open] summary {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.source a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Доски: одна крупно, две и три стопкой, подпись рядом. --b сторона доски. */
+.boards {
+  --b: min(100%, max(330px, calc(var(--view) - 380px)));
+
+  flex: 1;
+  display: grid;
+  align-content: center;
+  padding: var(--s-24) var(--s-40) var(--s-8);
+}
+
+.boards figure {
+  grid-template-columns: var(--b);
+  justify-content: center;
+  max-width: none;
+}
+
+.boards.n2 {
+  --b: clamp(200px, calc((var(--view) - 270px) / 2), 56cqw);
+}
+
+.boards.n3 {
+  --b: clamp(180px, calc((var(--view) - 230px) / 3), 46cqw);
+}
+
+.boards:is(.n2, .n3) figure {
+  grid-template-columns: var(--b) minmax(0, 1fr);
+  gap: var(--s-20);
+}
+
+/* Нижние углы: прошлая и следующая записка. Рядом стоит номер страницы. */
+.turn {
+  display: flex;
+  padding: var(--s-6) var(--s-14) var(--s-10);
+}
+
+.turn a {
+  max-width: 85%;
+  min-height: 40px;
+  padding: var(--s-6) var(--s-12);
+  gap: var(--s-8);
+  background: none;
+  box-shadow: none;
+  line-height: 1.2;
+  color: var(--soft);
+}
+
+.turn span {
+  text-wrap: balance;
+}
+
+.turn a:hover {
+  background: var(--paper2);
+  color: var(--ink);
+}
+
+.back {
+  padding-left: 56px;
+}
+
+.onward {
+  justify-content: flex-end;
+  padding-right: 56px;
+}
+
+.whole + .back {
+  position: absolute;
+  bottom: 0;
+}
+
+.whole + .back a {
+  background: var(--leaf);
+  color: var(--name-ink);
+}
+
+.missing {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--s-14);
+  height: 100%;
+  padding: var(--s-40);
+  text-align: center;
+  color: var(--soft);
+}
+
+.missing h2 {
+  color: var(--ink);
+}
+
+.missing p {
+  max-width: 40ch;
+}
+
+@media (max-width: 1239px) {
+  .words,
+  .boards {
+    padding-inline: var(--s-28);
+  }
+
+  .words .title {
+    font-size: var(--t-title-l);
+  }
+}
+
+@media (max-height: 800px) {
+  .words .title {
+    font-size: var(--t-title-l);
+  }
+
+  .words {
+    padding-top: var(--s-16);
+  }
+
+  /* Экран невысокий, страница длиннее его: доски начинаются сверху, вровень со словами. */
+  .boards {
+    align-content: start;
+  }
+
+  .words.only {
+    justify-content: flex-start;
+    padding-block: var(--s-28) var(--s-16);
+  }
+}
+
+@media (max-width: 980px) {
+  .giver {
+    height: 150px;
+    border-radius: 0;
+  }
+
+  .onward {
+    padding-right: var(--s-14);
+  }
+}
+
+@media (max-width: 760px) {
+  .giver {
+    height: 120px;
+  }
+
+  .giver figcaption {
+    padding-right: var(--s-16);
+  }
+
+  .words {
+    padding: var(--s-16) var(--s-16) var(--s-8);
+  }
+
+  .onward {
+    justify-content: flex-start;
+    padding: 0 var(--s-4) 86px;
+  }
+}

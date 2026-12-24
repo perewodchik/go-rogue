@@ -96,7 +96,7 @@ function GameKeys({ session, shot }: { session: LiveSession; shot: GameShot }) {
     return (
       <SheetEnd row>
         <Button onClick={() => session.resume()}>{t('Играть дальше')}</Button>
-        <Button variant="primary" onClick={() => session.agree()}>
+        <Button variant="primary" data-main onClick={() => session.agree()}>
           {t('Согласиться')}
         </Button>
       </SheetEnd>
@@ -105,7 +105,7 @@ function GameKeys({ session, shot }: { session: LiveSession; shot: GameShot }) {
     return (
       <SheetEnd row>
         <Button onClick={() => session.refuseUndo()}>{t('Играем дальше')}</Button>
-        <Button variant="primary" onClick={() => session.giveUndo()}>
+        <Button variant="primary" data-main onClick={() => session.giveUndo()}>
           {t('Вернуть ход')}
         </Button>
       </SheetEnd>
@@ -114,7 +114,7 @@ function GameKeys({ session, shot }: { session: LiveSession; shot: GameShot }) {
     return (
       <SheetEnd row>
         <Button onClick={() => session.askResign(false)}>{t('Играть дальше')}</Button>
-        <Button variant="primary" onClick={() => session.resign()}>
+        <Button variant="primary" data-main onClick={() => session.resign()}>
           {early ? t('Отменить') : t('Сдаться')}
         </Button>
       </SheetEnd>

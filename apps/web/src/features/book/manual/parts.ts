@@ -11,4 +11,10 @@ export const partAddress = ({ parts }: Manual, part: ManualPart): string => `c${
 export const partAt = ({ parts }: Manual, address = ''): ManualPart | undefined =>
   /^c\d$/.test(address) ? parts[Number(address[1]) - 1] : undefined
 
+/** Который это разворот книги: у начала части свой, дальше по одному на страницу. */
+export function spreadOf({ parts }: Manual, part: ManualPart, page?: ManualPage): number {
+  const before = parts.slice(0, parts.indexOf(part)).reduce((sum, { pages }) => sum + 1 + pages.length, 0)
+  return before + (page ? part.pages.indexOf(page.id) + 1 : 0)
+}
+
 export const isRead = (state: Saved, { id }: ManualPage): boolean => !!state.read[`manual/${id}`]

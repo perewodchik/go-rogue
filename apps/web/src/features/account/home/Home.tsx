@@ -23,10 +23,10 @@ export function Home({ advice, skills }: HomeProps) {
   const onServer = Object.values(history.counts ?? {}).reduce((sum, count) => sum + count, 0)
   return (
     <div className={styles['home']}>
+      <Invite />
       <WhoCard games={Math.max(onServer, own)} />
       <GuestCard onMoved={() => void history.load()} />
       {advice}
-      <Invite />
       <div className={styles['pair']}>
         <Card>
           <header className={styles['head']}>

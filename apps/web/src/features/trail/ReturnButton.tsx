@@ -20,8 +20,8 @@ export function ReturnButton(props: {
     const page = root.current!.closest('main')!
     const watch = () => {
       const top = nowStone(page)?.getBoundingClientRect().top
-      const ticket = page.querySelector('[data-ticket]')?.getBoundingClientRect().top
-      const atGate = ticket !== undefined && ticket < innerHeight - 90
+      const gate = page.querySelector('[data-gate]')?.getBoundingClientRect().top
+      const atGate = gate !== undefined && gate < innerHeight - 90
       const inView = top !== undefined && top > 130 && top < innerHeight - 60
       const up = top === undefined ? districts.indexOf(here) > districts.indexOf(step.district) : top < 130
       const hidden = atGate || inView

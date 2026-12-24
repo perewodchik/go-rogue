@@ -9,9 +9,6 @@ const useMedia = (query: MediaQueryList): boolean =>
     () => query.matches,
   )
 const wide = matchMedia('(min-width: 981px)')
-const roomy = matchMedia('(min-width: 1240px)')
 
 /** Хватает ли места на разворот. */
 export const useIsWide = (): boolean => useMedia(wide)
-/** Хватает ли места на оглавление рядом со страницей учебника. */
-export const useIsRoomy = (): boolean => useMedia(roomy)

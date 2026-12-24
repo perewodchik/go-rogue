@@ -1,1 +1,21 @@
-["aoi", "enso", "fumi", "goro", "kei", "mika", "nao", "place-tea", "ryoko", "soyun", "toma", "zheng"]
+[
+  "aoi",
+  "cover-manual",
+  "cover-notes",
+  "enso",
+  "fumi",
+  "goro",
+  "kei",
+  "mika",
+  "nao",
+  "place-market",
+  "place-port",
+  "place-salon",
+  "place-school",
+  "place-tea",
+  "place-temple",
+  "ryoko",
+  "soyun",
+  "toma",
+  "zheng"
+]

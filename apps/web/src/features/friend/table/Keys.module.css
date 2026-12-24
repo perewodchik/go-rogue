@@ -8,9 +8,17 @@
   --secondary-line: 1.2;
 }
 
-.main > :first-child {
+.main > :only-child {
   grid-column: 1 / -1;
-  margin-bottom: var(--s-6);
+}
+
+/* Главная и обычная рядом, одного размера: выбор равный. */
+.main {
+  /* Лист доходит до низа окна, а в углу стоит «Замечание»: ряд держится над ней. */
+  padding-bottom: var(--s-32);
+
+  --secondary-height: 52px;
+  --secondary-lift: 0 var(--lift-5) 0 var(--line);
 }
 
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
@@ -20,11 +28,8 @@
   }
 
   .main {
-    grid-template-columns: 1.4fr 1fr;
-  }
-
-  .main > :first-child {
-    grid-column: auto;
+    grid-template-columns: 1fr 1fr;
+    padding-bottom: var(--s-6);
   }
 }
 
@@ -43,10 +48,9 @@
   }
 
   .main {
-    grid-template-columns: 1.3fr 1fr;
-  }
+    grid-template-columns: 1fr 1fr;
+    padding-bottom: var(--s-6);
 
-  .main > :first-child {
-    grid-column: auto;
+    --secondary-height: 46px;
   }
 }

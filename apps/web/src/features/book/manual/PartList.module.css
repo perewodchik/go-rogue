@@ -1,18 +1,17 @@
 /* Левая страница учебника: оглавление части. */
 .list {
-  padding: var(--s-24) var(--s-20) var(--s-20) var(--s-24);
+  padding: var(--s-28) var(--s-32) 56px var(--s-40);
 }
 
 .list header p {
   margin-top: var(--s-6);
-  font-size: var(--t-small);
   line-height: 1.4;
   color: var(--soft);
 }
 
 .list header .title {
   margin: 0;
-  font: 800 var(--t-title-m) / 1.15 var(--font-display);
+  font: 800 var(--t-title-l) / 1.15 var(--font-display);
   color: var(--ink);
 }
 

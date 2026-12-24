@@ -1,4 +1,5 @@
 // Партия с соперником на тропе.
+import { target } from '../support/app.ts'
 import { boardOf, openGame, strongMove } from '../support/bot.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { progressAt, ROUTE } from '../support/states.ts'
@@ -91,6 +92,7 @@ test('П-5 П-6 сдача с подтверждением, поражение �
   const table = new Table(page)
   await table.button('Сдаться').click()
   await expect(table.sheet.getByText('Сдаться? Партия запишется как поражение.')).toBeVisible()
+  if (target === 'new') await table.expectTwins('Играть дальше', 'Сдаться')
   await table.button('Играть дальше').click()
   await table.button('Сдаться').click()
   await table.button('Сдаться').click()

@@ -121,10 +121,10 @@ test('Т-16 новая ширина перекладывает дорогу', as
 
 test('Т-8 ворота закрыты до подписи босса, потом открыты', async ({ open }) => {
   const page = await open({ state: at('goro') })
+  await main(page).getByRole('button', { name: 'Заглянуть вперёд' }).hover()
   await expect(
     main(page).getByText('Ворота открывает подпись. Её ставит Горо, нужны две победы.'),
   ).toBeVisible()
-  await expect(main(page).getByRole('button', { name: 'Заглянуть вперёд' })).toBeVisible()
 })
 
 test('Т-8 с подписью ворота открыты, у последнего района ворот нет', async ({ open }) => {

@@ -10,7 +10,7 @@ import type { Box } from './layout/geometry.ts'
 import { layPlain } from './layout/lay-plain.ts'
 import { layRoad, type Place } from './layout/lay-road.ts'
 import type { Ruler } from './layout/ruler.ts'
-import type { LayTail } from './layout/tail.ts'
+import { gateObstacle, type LayTail } from './layout/tail.ts'
 import { stopsOf } from './stops.ts'
 import { terrains } from './terrain.ts'
 
@@ -77,7 +77,7 @@ export const oldTail: LayTail = (x, y, { phone, width }) => {
   const gate = { x: x + side * 2 * turn, y: bottom - 34, side, scale: phone ? 0.74 : narrow ? 0.94 : 1.08 }
   points.push({ x: gate.x, y: gate.y - 8 })
   const low = bottom + turn * 1.04 + 50
-  return { points, gate, ticket: { x: gate.x, y: low + 14, w: 300, isBeside: false }, low }
+  return { points, gate, low, hard: [gateObstacle(gate)] }
 }
 
 /** Раскладка для строки образца. */

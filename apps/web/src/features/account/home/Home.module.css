@@ -33,8 +33,37 @@
   background: var(--ground2);
 }
 
-.strip > :first-child {
+.strip > :first-child,
+.guest > :first-child {
   flex: 1 1 280px;
+}
+
+/* Вход не выполнен: плотная ткань с белым кантом, её не примешь за ещё одну карточку. */
+.guest {
+  --secondary-paper: var(--leaf);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-16) var(--s-32);
+  padding: var(--s-20) var(--s-24) var(--s-20) var(--s-32);
+  border-radius: var(--r-24);
+  background: var(--cloth);
+  color: var(--cloth-ink);
+  box-shadow: inset 0 0 0 var(--ring-2) var(--leaf);
+}
+
+.guest .actions button:first-child {
+  color: var(--leaf-ink);
+}
+
+.guest b {
+  font: 800 var(--t-title-m) / 1.2 var(--font-display);
+}
+
+.guest p {
+  margin-top: var(--s-4);
 }
 
 .actions {
@@ -62,11 +91,13 @@
 }
 
 @media (max-width: 760px) {
-  .strip {
+  .strip,
+  .guest {
     padding: var(--s-16);
   }
 
-  .strip > :first-child {
+  .strip > :first-child,
+  .guest > :first-child {
     flex-basis: 100%;
   }
 }

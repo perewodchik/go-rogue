@@ -6,10 +6,10 @@ import { Fault } from '../fault.ts'
 import type { Store } from '../store/store.ts'
 import { checkClock, restClock, timeLeft, wakeClock } from './clock.ts'
 import type { History } from './history.ts'
-import { Room } from './room.ts'
+import { asPresence, type Company, Room } from './room.ts'
 import { createGame, type GameState, isId, newId, type Opening } from './state.ts'
 import { GameTable } from './table.ts'
-import { briefGame, viewGame } from './view.ts'
+import { briefGame, type Presence, viewGame } from './view.ts'
 
 export class Rooms {
   readonly table: GameTable
@@ -18,6 +18,10 @@ export class Rooms {
   private readonly live = new Map<string, GameState>()
   private readonly rooms = new Map<string, Room>()
   private readonly timers = new Map<string, NodeJS.Timeout>()
+  /** Кто смотрит партии через другие копии сервера. На одном компьютере копия одна. */
+  private far = new Map<string, Company>()
+  /** Часы меняют партию сами, без запроса. В облаке такую запись надо провести через общий журнал. */
+  onTimer: (work: () => void) => void = (work) => work()
 
   constructor(store: Store, history: History) {
     this.store = store
@@ -31,6 +35,7 @@ export class Rooms {
     if (live) return live
     const game = this.table.read(id)
     if (game && (game.phase !== 'end' || this.rooms.has(id))) this.live.set(id, game)
+    if (game) this.watchClock(game)
     return game
   }
   find(id: string): GameState {
@@ -40,12 +45,12 @@ export class Rooms {
   }
 
   view(game: GameState, keys: PlayerKey[]): GameView {
-    return viewGame(game, keys, this.rooms.get(game.id))
+    return viewGame(game, keys, this.presence(game.id))
   }
   openOf(keys: PlayerKey[]): GameBrief[] {
     return this.table
       .openOf(keys)
-      .map((game) => briefGame(this.live.get(game.id) ?? game, keys, this.rooms.get(game.id)))
+      .map((game) => briefGame(this.live.get(game.id) ?? game, keys, this.presence(game.id)))
   }
 
   open(opening: Omit<Opening, 'id' | 'now'>): GameState {
@@ -88,7 +93,8 @@ export class Rooms {
     const { id } = game
     let room = this.rooms.get(id)
     if (!room) {
-      room = new Room({ left: () => this.tell(this.find(id)), empty: () => this.leave(id) })
+      const events = { left: () => this.tell(this.find(id)), empty: () => this.leave(id) }
+      room = new Room(events, () => this.far.get(id))
       this.rooms.set(id, room)
     }
     this.live.set(id, game)
@@ -122,10 +128,45 @@ export class Rooms {
     this.timers.delete(game.id)
     if (game.phase !== 'play' || !game.run) return
     const wait = Math.max(20, timeLeft(game, Date.now()) + 30)
-    const check = () => (checkClock(game, Date.now()) ? this.commit(game) : this.watchClock(game))
-    this.timers.set(game.id, setTimeout(check, wait).unref())
+    const check = () => {
+      const now = this.load(game.id)
+      if (!now) return
+      if (checkClock(now, Date.now())) this.commit(now)
+      else this.watchClock(now)
+    }
+    this.timers.set(game.id, setTimeout(() => this.onTimer(check), wait).unref())
   }
 
+  /** Кто смотрит партии через эту копию сервера. */
+  get near(): Record<string, Company> {
+    return Object.fromEntries([...this.rooms].map(([id, room]) => [id, room.near]))
+  }
+  /** Кто смотрит их через другие. Показываем только там, где что-то изменилось. */
+  setFar(far: Map<string, Company>): void {
+    const before = this.far
+    this.far = far
+    for (const id of this.rooms.keys()) {
+      if (JSON.stringify(before.get(id)) === JSON.stringify(far.get(id))) continue
+      const game = this.load(id)
+      if (game) this.tell(game)
+    }
+  }
+  /** Базу изменила другая копия сервера или запись отменили: копии в памяти больше не верны. */
+  refresh(): void {
+    const before = new Map([...this.rooms.keys()].map((id) => [id, JSON.stringify(this.live.get(id))]))
+    this.live.clear()
+    for (const [id, was] of before) {
+      const game = this.load(id)
+      if (!game || JSON.stringify(game) === was) continue
+      this.tell(game)
+      this.seated(game)
+    }
+  }
+
+  private presence(id: string): Presence | undefined {
+    const far = this.far.get(id)
+    return this.rooms.get(id) ?? (far && asPresence(far))
+  }
   private tell(game: GameState): void {
     this.rooms.get(game.id)?.tell(game)
   }

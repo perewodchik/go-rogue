@@ -24,7 +24,7 @@ export function GlancePage({ manual, page }: ManualPageProps) {
   }, [page])
   const tasks = practiceOf(page, state, i18n)
   return (
-    <PageSpread manual={manual} page={page} state={state}>
+    <PageSpread manual={manual} page={page}>
       <article className={cx(parts['root'], styles['root'], styles['glance'])}>
         <Lead page={page} />
         <Cards page={page} />

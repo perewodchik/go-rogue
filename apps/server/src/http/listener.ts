@@ -1,5 +1,5 @@
 // Один запрос от начала до конца: свой ли это сайт, API это или файл, что ответить на ошибку.
-import type { IncomingMessage, RequestListener, ServerResponse } from 'node:http'
+import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Settings } from '../settings.ts'
 import { SECURITY_HEADERS } from './headers.ts'
 import { sendError } from './messages.ts'
@@ -9,7 +9,10 @@ import { staticFiles } from './static.ts'
 
 type Api = (request: Request, path: string) => Promise<void>
 
-export function createListener(settings: Settings, api: Api): RequestListener {
+export function createListener(
+  settings: Settings,
+  api: Api,
+): (req: IncomingMessage, res: ServerResponse) => Promise<void> {
   const serveFile = staticFiles(settings.site)
 
   async function answer(req: IncomingMessage, res: ServerResponse): Promise<void> {
@@ -45,9 +48,10 @@ export function createListener(settings: Settings, api: Api): RequestListener {
     serveFile(req, res, path)
   }
 
+  /** Готово, когда обработчик ответил или открыл поток. */
   return (req, res) => {
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(name, value)
-    answer(req, res).catch((error: unknown) => {
+    return answer(req, res).catch((error: unknown) => {
       sendError(res, error, `${req.method} ${(req.url ?? '').split('?')[0]}`)
     })
   }

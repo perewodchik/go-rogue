@@ -280,7 +280,7 @@ stateDiagram-v2
 | `ogs` | OGS | `core/` без экрана: `session` вход и лампочка, `login`, `link` связь, `api`, `seek` поиск и вызов, `lists`, `OgsGame` партия по событиям, `clock`, `record`; `table/` стол: `LiveSession`, `GameSheet`, `OverSheet`, `status`; `lobby/` вкладка: `QuickGame`, `LoginCard`, `LiveNow` | `core/ogs.js`, `ui/live.js` |
 | `fox` | Fox | `core/`: `session` что происходит на Fox, поток от своего сервера и действия, `halls` выбранный зал, `clock`, `words` сила, залы и итоги словами, `record`; `lobby/` вкладка: `LoginCard`, `SearchCard`, `Hints` о рисках; `table/` стол: `FoxTable` ход и доска, `GameSheet`, `OverSheet`, `status` | новое |
 | `records` | Запись партии | `player` какой ход на доске, `ReplayScreen`, `replays` записи из истории, с сервера и из SGF в одном виде, `LinkedGameScreen` что лежит по адресу `/g/<номер>`, `SgfCard` открыть файл | `ui/live.js`, `ui/me.js` |
-| `book` | Книга | `shelf/` полка, `spread/` разворот с закладками, общий для обеих книг, `notes/` записки, `manual/` учебник, `player/` проигрыватель ходов | `ui/book.js` |
+| `book` | Книга | `shelf/` полка, `spread/` разворот с закладками, общий для обеих книг, `notes/` записки, `manual/` учебник, `player/` проигрыватель ходов, `draft/` черновик новых записок для вкладки «Разработка» | `ui/book.js` |
 | `skills` | Навыки | `SkillsScreen` темы и ступени, `SkillsBrief` они же на обзоре аккаунта, `NextTopic` совет, `TopicDetails` подробности темы | `ui/skills.js` |
 | `account` | Аккаунт | `home/` обзор: карточка с тропой, совет, навыки, последние партии; `settings/` настройки; `entry/` вход и регистрация; `games/` история партий | `ui/me.js` |
 | `studio` | Мастерская, раздел аккаунта | `StudioScreen` живой стол и образцы, общие с «Видом» | `ui/studio.js` |

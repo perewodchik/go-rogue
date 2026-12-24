@@ -1,11 +1,11 @@
 import { type District, people } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Button, cx, Portrait } from '@tropa/ui'
+import { Icon, Portrait } from '@tropa/ui'
+import { useId } from 'react'
 import { faceOf, isDone, type Saved } from '../../../model/index.ts'
 import type { RoadLayout } from '../layout/types.ts'
 import type { Travel } from '../travel.ts'
-import { Arch } from './Arch.tsx'
-import about from '../StepAbout.module.css'
+import { Arch, archPlace } from './Arch.tsx'
 import styles from './Gate.module.css'
 
 interface GateProps {
@@ -15,9 +15,13 @@ interface GateProps {
   layout: RoadLayout
   onTravel: Travel
 }
-/** Ворота в конце дороги и карточка следующего района. Открываются, когда получена подпись босса. */
+/**
+ * Ворота в конце дороги, они же кнопка в следующий район. Под указателем занавески поднимаются,
+ * а табличка над крышей разворачивается. Подпись босса получена: открыто и развёрнуто сразу.
+ */
 export function Gate({ here, next, state, layout, onTravel }: GateProps) {
   const { t } = useI18n()
+  const about = useId()
   const boss = here.people.at(-1)!
   const last = here.steps.at(-1)
   const isOpen = !!last && isDone(state, last.id)
@@ -26,30 +30,34 @@ export function Gate({ here, next, state, layout, onTravel }: GateProps) {
     : last
       ? t('Ворота открывает подпись. Её ставит {t}, нужны две победы.', { t: t(people[boss].name) })
       : t('Дорогу сюда ещё строят, но посмотреть уже можно.')
+  const offer = isOpen ? t('В путь') : t('Заглянуть вперёд')
   return (
-    <div className={styles['gate']} data-gate={isOpen ? 'open' : 'shut'}>
-      <Arch gate={layout.gate} here={here} next={next} />
-      <div
-        className={cx(styles['ticket'], layout.ticket.isBeside && styles['beside'])}
-        data-ticket
-        style={ticketPlace(layout)}
-      >
-        <p className={styles['kicker']}>{t('Дальше по дороге')}</p>
-        <h2>{t(next.name)}</h2>
-        <div className={cx(about['row'], styles['words'])}>
-          {!isOpen && last && <Portrait {...faceOf(boss)} className={about['face']} />}
-          <p>{words}</p>
-        </div>
-        <Button variant={isOpen ? 'primary' : 'secondary'} wide onClick={() => onTravel(next)}>
-          {isOpen ? t('В путь') : t('Заглянуть вперёд')}
-        </Button>
-      </div>
-    </div>
+    <button
+      type="button"
+      className={styles['gate']}
+      data-gate={isOpen ? 'open' : 'shut'}
+      style={archPlace(layout.gate)}
+      aria-label={`${offer}: ${t(next.name)}`}
+      aria-describedby={about}
+      onClick={() => onTravel(next)}
+    >
+      <Arch here={here} next={next} />
+      <span className={styles['sign']} data-sign>
+        <small>{t('Дальше по дороге')}</small>
+        <b>{t(next.name)}</b>
+        <span className={styles['more']}>
+          <span>
+            <span className={styles['words']}>
+              {!isOpen && last && <Portrait {...faceOf(boss)} className={styles['face']!} />}
+              <span id={about}>{words}</span>
+            </span>
+            <span className={styles['offer']}>
+              {offer}
+              <Icon name="forward" />
+            </span>
+          </span>
+        </span>
+      </span>
+    </button>
   )
 }
-
-const ticketPlace = ({ ticket: { x, y, w } }: RoadLayout) => ({
-  left: `calc(var(--cx) + ${Math.round(x)}px)`,
-  top: Math.round(y),
-  width: w,
-})

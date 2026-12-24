@@ -20,6 +20,20 @@ interface Eye {
   host: boolean
 }
 
+/** Кто смотрит партию: игроки, хозяин и зрители. */
+export interface Company {
+  B: boolean
+  W: boolean
+  host: boolean
+  watchers: string[]
+}
+/** То же глазами того, кто показывает партию. */
+export const asPresence = (company: Company): Presence => ({
+  isHere: (color) => company[color],
+  hostIsHere: company.host,
+  watchers: new Set(company.watchers).size,
+})
+
 interface RoomEvents {
   /** Игрок вышел. */
   left(): void
@@ -32,21 +46,29 @@ export class Room implements Presence {
   private readonly here = { B: false, W: false }
   private readonly leaving: Partial<Record<Color, NodeJS.Timeout>> = {}
   private readonly events: RoomEvents
+  /** Кто смотрит эту же партию через другую копию сервера. */
+  private readonly far: () => Company | undefined
 
-  constructor(events: RoomEvents) {
+  constructor(events: RoomEvents, far: () => Company | undefined) {
     this.events = events
+    this.far = far
   }
 
   isHere(color: Color): boolean {
-    return this.here[color]
+    return this.here[color] || (this.far()?.[color] ?? false)
   }
   get hostIsHere(): boolean {
-    return [...this.eyes].some((eye) => eye.host)
+    return this.near.host || (this.far()?.host ?? false)
   }
   /** Сколько человек смотрят со стороны. */
   get watchers(): number {
-    const aside = [...this.eyes].filter((eye) => !eye.side && !eye.host)
-    return new Set(aside.map((eye) => eye.watcher)).size
+    return new Set([...this.near.watchers, ...(this.far()?.watchers ?? [])]).size
+  }
+  /** Кто смотрит именно здесь. */
+  get near(): Company {
+    const eyes = [...this.eyes]
+    const aside = eyes.filter((eye) => !eye.side && !eye.host)
+    return { ...this.here, host: eyes.some((eye) => eye.host), watchers: aside.map((eye) => eye.watcher) }
   }
 
   enter(game: GameState, keys: PlayerKey[], watcher: string, res: ServerResponse): void {

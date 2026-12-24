@@ -123,6 +123,7 @@ test('Л-14 связь пропала и вернулась, ход дошёл, 
   await expect(table.sheet.getByText('Ваш ход.')).toBeVisible({ timeout: 20_000 })
   await table.button('Отменить партию').click()
   await expect(table.sheet.getByText('Отменить партию? Пока это можно.')).toBeVisible()
+  await table.expectTwins('Играть дальше', 'Отменить')
   await table.button('Играть дальше').click()
   await table.tap('ee')
   await expect(table.sheet.getByText('Ходит Boris.')).toBeVisible()

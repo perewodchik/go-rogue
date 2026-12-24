@@ -5,6 +5,7 @@ node_modules/
 senseis-library*
 .work/
 dist/
+.vercel/
 test-results/
 playwright-report/
 storybook-static/

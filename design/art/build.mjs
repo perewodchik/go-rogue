@@ -1,8 +1,8 @@
 // node design/art/build.mjs: рисунки из raw/ в приложение. Работает установленным Chrome через Playwright.
-// У портретов убирает ровный фон, места и столы просто сжимает. Рисунок линиями с тем же именем
+// У портретов убирает ровный фон, места, столы и обложки просто сжимает. Рисунок линиями с тем же именем
 // из приложения уходит (он остаётся в истории git), список растра пишется в packages/content.
 import { execFileSync } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
 import { chromium } from '@playwright/test'
 
@@ -71,10 +71,13 @@ const browser = await chromium.launch({ channel: process.env.CHANNEL ?? 'chrome'
 const page = await browser.newPage()
 for (const file of readdirSync(resolve(here, 'raw')).filter((name) => name.endsWith('.png'))) {
   const name = basename(file, '.png')
-  const portrait = !/^(place|table)-/.test(name)
+  const ready = resolve(art, `${name}.webp`)
+  // Уже перенесённый рисунок не трогаем: другой браузер сжал бы его иначе, и файл изменился бы зря.
+  if (existsSync(ready) && statSync(ready).mtimeMs >= statSync(resolve(here, 'raw', file)).mtimeMs) continue
+  const portrait = !/^(place|table|cover)-/.test(name)
   const data = `data:image/png;base64,${readFileSync(resolve(here, 'raw', file), 'base64')}`
-  const [big, small] = await page.evaluate(convert, { data, portrait, sizes: portrait ? [768, 208] : [1344] })
-  writeFileSync(resolve(art, `${name}.webp`), big, 'base64')
+  const [big, small] = await page.evaluate(convert, { data, portrait, sizes: portrait ? [768, 208] : [name.startsWith('cover-') ? 768 : 1344] })
+  writeFileSync(ready, big, 'base64')
   if (small) writeFileSync(resolve(art, 'small', `${name}.webp`), small, 'base64')
   const drawn = resolve(art, `${name}.svg`)
   if (existsSync(drawn)) rmSync(drawn)
@@ -83,5 +86,5 @@ await browser.close()
 
 const painted = readdirSync(art).filter((name) => name.endsWith('.webp'))
 writeFileSync(list, `${JSON.stringify(painted.map((name) => basename(name, '.webp')).sort(), null, 2)}\n`)
-execFileSync('npx', ['prettier', '--write', list])
+execFileSync(process.execPath, [resolve(here, '../../node_modules/prettier/bin/prettier.cjs'), '--write', list])
 console.log(`Рисунков из растра: ${painted.length}`)

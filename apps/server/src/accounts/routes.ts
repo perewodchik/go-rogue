@@ -15,7 +15,7 @@ const KB = 1024
 const MB = 1024 * KB
 
 /** Гость стал человеком с аккаунтом: партии и замечания переходят к нему. */
-function moveGuest(
+async function moveGuest(
   { visitor }: Pick<Request, 'res'> & { visitor: Visitor },
   user: UserRow,
   services: Services,
@@ -24,7 +24,7 @@ function moveGuest(
   if (!guest) return
   const from = guestKey(guest.id)
   services.store.transaction(() => services.owners.adopt(from, user))
-  services.feedback.reassign(from, { key: userKey(user.id), name: user.name, login: user.login })
+  await services.feedback.reassign(from, { key: userKey(user.id), name: user.name, login: user.login })
   visitor.forgetGuest()
 }
 
@@ -36,7 +36,7 @@ export function authRoutes(services: Services): Routes<AuthEndpoint> {
       const form = await call.body(3 * MB)
       limit(`reg:${call.ip}`, 12, 3600)
       const { user, key } = await accounts.register(form)
-      moveGuest(call, user, services)
+      await moveGuest(call, user, services)
       const rev = form.state ? progress.keep(user.id, form.state) : 0
       call.visitor.enter(key)
       return { me: showUser(user), rev }
@@ -72,14 +72,14 @@ export function authRoutes(services: Services): Routes<AuthEndpoint> {
         owners.forget(who)
         accounts.remove(user.id)
       })
-      feedback.reassign(who, { key: 'x', name: '' })
+      await feedback.reassign(who, { key: 'x', name: '' })
       visitor.leave()
       return {}
     },
     'POST /api/auth/claim': async (call) => {
       const user = call.visitor.member()
       await call.body(KB)
-      moveGuest(call, user, services)
+      await moveGuest(call, user, services)
       return {}
     },
   }
@@ -110,7 +110,7 @@ export function profileRoutes(services: Services): Routes<ProfileEndpoint> {
       const { state, rev } = await body(3 * MB)
       return { rev: progress.replace(id, state, rev) }
     },
-    'GET /api/export': ({ visitor }) => {
+    'GET /api/export': async ({ visitor }) => {
       const { user, owner } = visitor
       if (!owner) throw new Fault('auth', 401)
       limit(`export:${owner}`, 10, 600)
@@ -118,7 +118,7 @@ export function profileRoutes(services: Services): Routes<ProfileEndpoint> {
         account: user && showUser(user),
         progress: user && showState(user).state,
         games: history.everything(owner),
-        notes: feedback.mine([owner]),
+        notes: await feedback.mine([owner]),
       }
     },
   }

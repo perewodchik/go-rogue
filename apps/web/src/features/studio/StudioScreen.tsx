@@ -2,9 +2,17 @@
 import type { Diagram } from '@tropa/content'
 import { otherColor, type Color } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
-import { type ReactNode, useEffect, useState } from 'react'
+import { cx, Icon } from '@tropa/ui'
+import { type ReactNode, useEffect, useId, useState } from 'react'
 import { currentDistrict, getSaved } from '../../model/index.ts'
-import { LookPicker, LookSwitches, SceneHost, TableController } from '../../table/index.ts'
+import {
+  ChosenLook,
+  type LookKind,
+  LookPicker,
+  LookSwitches,
+  SceneHost,
+  TableController,
+} from '../../table/index.ts'
 import styles from './StudioScreen.module.css'
 
 const SAMPLE: Diagram = {
@@ -23,8 +31,7 @@ export function StudioScreen() {
     <div className={styles['studio']}>
       <Showcase />
       <div className={styles['racks']}>
-        <Rack title={t('Сцена')} note={t('Всё окно с доской. Меняется и посреди партии.')}>
-          <LookPicker kind="scene" label={t('Сцена')} />
+        <Rack kind="scene" title={t('Сцена')} note={t('Всё окно с доской. Меняется и посреди партии.')}>
           <p className={styles['slot']}>
             <b>{t('Место для вашей сцены')}</b>
             <span>
@@ -32,29 +39,52 @@ export function StudioScreen() {
             </span>
           </p>
         </Rack>
-        <Rack title={t('Доска')}>
-          <LookPicker kind="board" label={t('Доска')} />
-        </Rack>
-        <Rack title={t('Камни')}>
-          <LookPicker kind="stones" label={t('Камни')} />
-        </Rack>
-        <Rack title={t('Цвета приложения')} note={t('На тропе цвет всегда задаёт район.')}>
-          <LookPicker kind="theme" label={t('Цвета приложения')} />
-        </Rack>
-        <Rack title={t('Удобство')}>
+        <Rack kind="board" title={t('Доска')} />
+        <Rack kind="stones" title={t('Камни')} />
+        <Rack kind="theme" title={t('Цвета приложения')} note={t('На тропе цвет всегда задаёт район.')} />
+        <section className={styles['comfort']}>
+          <h2>{t('Удобство')}</h2>
           <LookSwitches only={['coords', 'light', 'sound']} />
-        </Rack>
+        </section>
       </div>
     </div>
   )
 }
 
-function Rack({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
+/** Какие разделы раскрыты. Помним, пока приложение открыто: вернулись, и всё как было. */
+const unfolded = new Set<LookKind>()
+
+interface RackProps {
+  kind: LookKind
+  title: string
+  note?: string
+  children?: ReactNode
+}
+/** Раздел сворачивается. В свёрнутом видно, что выбрано. */
+function Rack({ kind, title, note, children }: RackProps) {
+  const [isOpen, setIsOpen] = useState(() => unfolded.has(kind))
+  const body = useId()
+  const toggle = () => {
+    if (isOpen) unfolded.delete(kind)
+    else unfolded.add(kind)
+    setIsOpen(!isOpen)
+  }
   return (
-    <section>
-      <h2>{title}</h2>
-      {note && <p className={styles['note']}>{note}</p>}
-      {children}
+    <section className={cx(styles['rack'], isOpen && styles['open'])}>
+      <h2>
+        <button type="button" aria-expanded={isOpen} aria-controls={body} onClick={toggle}>
+          <span>{title}</span>
+          <ChosenLook kind={kind} />
+          <Icon name="next" />
+        </button>
+      </h2>
+      <div id={body} className={styles['fold']} inert={!isOpen}>
+        <div>
+          {note && <p className={styles['note']}>{note}</p>}
+          <LookPicker kind={kind} label={title} />
+          {children}
+        </div>
+      </div>
     </section>
   )
 }

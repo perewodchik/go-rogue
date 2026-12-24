@@ -91,3 +91,17 @@ export function LookPicker({ kind, label, compact }: { kind: LookKind; label: st
     </div>
   )
 }
+
+/** Что выбрано сейчас: образец и название. */
+export function ChosenLook({ kind }: { kind: LookKind }) {
+  const { t } = useI18n()
+  const chosen = useSettings()[kind]
+  const looks = LOOKS[kind]()
+  const { name, sample } = looks.find(({ id }) => id === chosen) ?? looks[0]!
+  return (
+    <span className={styles['chosen']}>
+      <span>{t(name)}</span>
+      {sample}
+    </span>
+  )
+}

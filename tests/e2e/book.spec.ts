@@ -40,6 +40,23 @@ test('К-2 чего нет в записках, видно по главам: у
   await expect(page).toHaveURL(/#play$/)
 })
 
+test('К-2 записки главы листаются по порядку, за последней начало главы', async ({ open }) => {
+  const page = await open({ hash: 'book/notes/c1', state: ALL_NOTES })
+  await page.setViewportSize({ width: 1481, height: 866 })
+  const list = main(page).getByRole('listitem').getByRole('link')
+  const count = await list.count()
+  expect(count).toBe(8)
+  await list.first().click()
+  for (let i = 1; i < count; i++) {
+    const before = await main(page).getByRole('heading', { level: 1 }).innerText()
+    await main(page).locator('footer').getByRole('link').last().click()
+    await expect(main(page).getByRole('heading', { level: 1 })).not.toHaveText(before)
+  }
+  await main(page).locator('footer').getByRole('link', { name: 'К началу главы' }).click()
+  await expect(page).toHaveURL(/#book\/notes\/c1$/)
+  await expect(main(page).getByText('8 из 8 записок')).toBeVisible()
+})
+
 test('К-3 источник записки спрятан, пока его не раскрыли', async ({ open }) => {
   const page = await open({ hash: `book/notes/${numberOf(PICTURED.title)}`, state: ALL_NOTES })
   await expect(main(page).getByRole('heading', { name: PICTURED.title })).toBeVisible()
@@ -84,11 +101,12 @@ test('К-4 со страницы в оглавление той же части,
   await expect.poll(top).toBe(was)
 })
 
-test('К-4 оглавление стоит рядом со страницей, но не внутри неё', async ({ open }) => {
+test('К-4 страница учебника занимает разворот: доска слева от сгиба, слова справа', async ({ open }) => {
   const page = await open({ hash: 'book/manual/ladder', state: READER })
   await page.setViewportSize({ width: 1481, height: 866 })
-  const pages = main(page).getByRole('listitem').getByRole('link')
-  await expect(pages.and(page.locator('[aria-current="page"]'))).toHaveText(/^Лестница/)
+  const board = (await main(page).getByRole('img').first().boundingBox())!
+  const title = (await main(page).getByRole('heading', { level: 1 }).boundingBox())!
+  expect(board.x + board.width).toBeLessThan(title.x)
   await expect(main(page).getByRole('article').getByRole('link', { name: 'Оглавление' })).toHaveCount(0)
   await link(page, /^Сеть/).first().click()
   await expect(page).toHaveURL(/#book\/manual\/net$/)
