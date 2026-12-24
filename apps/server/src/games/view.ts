@@ -32,8 +32,12 @@ function clockOf({ left, clock, run, since }: GameState): GameClock | null {
   return { kind: clock, inc: terms.inc, B: left.B, W: left.W, run, since, now: Date.now() }
 }
 
-// Номер растёт и после перезапуска: опоздавший ответ не затрёт на экране более новый.
-let version = Date.now() * 100
+let version = 0
+/**
+ * Опоздавший ответ не затрёт на экране более новый. Номер берём от времени, а не считаем с запуска:
+ * ответы и поток одному человеку в облаке приходят от разных копий сервера.
+ */
+const nextVersion = () => (version = Math.max(version + 1, Date.now() * 100))
 
 export function viewGame(game: GameState, keys: PlayerKey[], room?: Presence): GameView {
   const you = sideOf(game, keys)
@@ -44,7 +48,7 @@ export function viewGame(game: GameState, keys: PlayerKey[], room?: Presence): G
     return sitting && seat(sitting, room?.isHere(color) ?? false)
   }
   return {
-    v: ++version,
+    v: nextVersion(),
     id: game.id,
     n: game.n,
     komi: game.komi,

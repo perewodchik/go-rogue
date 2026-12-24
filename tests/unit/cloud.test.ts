@@ -149,3 +149,30 @@ test('отказ не мешает следующему запросу к дру
   expect(answer.status).toBe(400)
   expect((await newBrowser().ask(`${two}/api/games`, TERMS)).status).toBe(200)
 })
+
+test('номер показа идёт от времени: ответ свежей копии не заслоняет поток давней', async () => {
+  const ledger = new MemoryLedger()
+  const copy = await startCopy(ledger)
+  const anya = newBrowser()
+  const { game } = await anya.ask(`${copy}/api/games`, TERMS)
+  await new Promise((done) => setTimeout(done, 100))
+  const now = Date.now() * 100
+  expect((await anya.ask(`${copy}/api/games/${game.id}`)).game.v).toBeGreaterThanOrEqual(now)
+})
+
+test('зритель ушёл: остальные видят нынешнюю партию, а не ту, что была при его входе', async () => {
+  const ledger = new MemoryLedger()
+  const [one, two] = await Promise.all([startCopy(ledger), startCopy(ledger)])
+  const [anya, boris] = [newBrowser(), newBrowser()]
+  const { game } = await anya.ask(`${one}/api/games`, TERMS)
+  const at = `/api/games/${game.id}`
+  await boris.ask(`${two}${at}/join`, { name: 'Боря', face: 'hero-b' })
+  const anyaSees = await anya.watch(`${one}${at}/events`)
+  const guest = await newBrowser().watch(`${one}${at}/events`)
+  await expect.poll(() => anyaSees.last()?.watching, soon).toBe(1)
+  await anya.ask(`${two}${at}/do`, { type: 'move', k: 0, p: 'ee' })
+  await expect.poll(() => anyaSees.last()?.moves.length, soon).toBe(1)
+  guest.close()
+  await expect.poll(() => anyaSees.last()?.watching, soon).toBe(0)
+  expect(anyaSees.last()?.moves.length).toBe(1)
+})

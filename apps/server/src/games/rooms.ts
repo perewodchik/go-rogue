@@ -93,7 +93,7 @@ export class Rooms {
     const { id } = game
     let room = this.rooms.get(id)
     if (!room) {
-      const events = { left: () => this.tell(this.find(id)), empty: () => this.leave(id) }
+      const events = { left: () => this.showAgain(id), empty: () => this.leave(id) }
       room = new Room(events, () => this.far.get(id))
       this.rooms.set(id, room)
     }
@@ -166,6 +166,13 @@ export class Rooms {
   private presence(id: string): Presence | undefined {
     const far = this.far.get(id)
     return this.rooms.get(id) ?? (far && asPresence(far))
+  }
+  /** Показывает партию без запроса. В облаке сначала догоняем журнал, иначе покажем вчерашнюю. */
+  private showAgain(id: string): void {
+    this.onTimer(() => {
+      const game = this.rooms.has(id) && this.load(id)
+      if (game) this.tell(game)
+    })
   }
   private tell(game: GameState): void {
     this.rooms.get(game.id)?.tell(game)

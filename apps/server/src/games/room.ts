@@ -35,7 +35,7 @@ export const asPresence = (company: Company): Presence => ({
 })
 
 interface RoomEvents {
-  /** Игрок вышел. */
+  /** Кто-то вышел: остальным пора показать партию заново. */
   left(): void
   /** Никого не осталось. */
   empty(): void
@@ -77,7 +77,7 @@ export class Room implements Presence {
     openStream(res, () => {
       this.eyes.delete(eye)
       if (eye.side) this.notePresence()
-      else this.tell(game)
+      else this.events.left()
       this.checkEmpty()
     })
     this.eyes.add(eye)
