@@ -1,0 +1,137 @@
+/* Краски висят на перекладинах полотнами, как меню. */
+.racks {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--s-32) var(--s-20);
+}
+
+.rack ul {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  gap: var(--s-8);
+  margin: var(--s-12) 0 0;
+  padding: 0 var(--s-10);
+  list-style: none;
+}
+
+.rack ul::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 0;
+  left: 0;
+  height: 14px;
+  border-radius: var(--r-6);
+  background:
+    linear-gradient(90deg, var(--wood-dark) 7px, transparent 0 calc(100% - 7px), var(--wood-dark) 0),
+    linear-gradient(var(--wood) 0 7px, var(--wood-dark) 0);
+  box-shadow: 0 var(--lift-3) 0 var(--edge);
+}
+
+.strip {
+  display: grid;
+  width: 100%;
+  line-height: 1.35;
+}
+
+.strip i {
+  height: 112px;
+  margin-bottom: var(--s-10);
+  border-radius: var(--r-6) var(--r-6) var(--r-12) var(--r-12);
+  background-image: linear-gradient(rgb(255 255 255 / 26%) 0 4px, transparent 0 18px, rgb(0 0 0 / 16%) 0 21px, transparent 0);
+  box-shadow:
+    inset 0 0 0 1px var(--edge),
+    0 var(--lift-4) 0 var(--edge);
+  transition: height var(--time-move) cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.strip:hover i {
+  height: 118px;
+  margin-bottom: var(--s-4);
+}
+
+.strip b {
+  font: 700 var(--t-caption) / 1.35 var(--font-code);
+}
+
+.strip small,
+.rack li p {
+  color: var(--soft);
+  font-size: var(--t-caption);
+  line-height: 1.35;
+}
+
+.fixed {
+  columns: 340px;
+  column-gap: var(--s-40);
+}
+
+.fixed > div {
+  break-inside: avoid;
+  padding-bottom: var(--s-24);
+}
+
+.fixed p {
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+
+.fixed ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4) var(--s-14);
+  margin: var(--s-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  min-height: 36px;
+  font: 600 var(--t-caption) / 1.3 var(--font-code);
+}
+
+.chip i {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-12);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+@media (max-width: 1239px) {
+  .racks {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .racks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-24);
+  }
+
+  /* Пять полотен в ряд не помещаются: коды цветов слиплись бы. */
+  .rack ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-14) var(--s-6);
+    padding: 0 var(--s-6);
+  }
+
+  .strip i {
+    height: 76px;
+  }
+
+  .strip:hover i {
+    height: 80px;
+    margin-bottom: var(--s-6);
+  }
+
+  .strip b {
+    font-family: var(--font-text);
+    overflow-wrap: anywhere;
+  }
+}

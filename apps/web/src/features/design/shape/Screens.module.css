@@ -1,0 +1,132 @@
+.screens {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-28) var(--s-32);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.screens li {
+  flex: 0 1 auto;
+  max-width: 280px;
+}
+
+.screens h3 {
+  margin-top: var(--s-14);
+}
+
+.screens p {
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.screens p:first-of-type {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.screens small {
+  margin-left: var(--s-4);
+  color: var(--soft);
+  font-size: var(--t-caption);
+}
+
+/* Окно в масштабе: полотна, доска и лист стоят там же, где в игре. */
+.frame {
+  position: relative;
+  max-width: 100%;
+  border-radius: var(--r-12);
+  background: var(--ground);
+  box-shadow:
+    0 0 0 var(--ring-3) var(--ink),
+    0 var(--lift-5) 0 var(--ring-3) var(--edge);
+  overflow: clip;
+}
+
+.frame i {
+  position: absolute;
+  display: block;
+}
+
+.menu {
+  top: 0;
+  left: 50%;
+  display: flex !important;
+  gap: var(--s-2);
+  transform: translateX(-50%);
+}
+
+.menu b {
+  width: 13px;
+  height: 12px;
+  border-radius: 0 0 var(--ring-3) var(--ring-3);
+  background: var(--cloth);
+}
+
+.menu b:first-child {
+  height: 14px;
+  background: var(--accent);
+}
+
+.board {
+  background: var(--wood);
+  border-radius: var(--ring-2);
+}
+
+.sheet {
+  border-radius: var(--ring-4);
+  background: var(--paper);
+}
+
+.phone .menu {
+  inset: auto 0 0;
+  height: 10px;
+  background: var(--cloth);
+  transform: none;
+}
+
+.phone .menu b {
+  flex: 1;
+  height: 100%;
+  border-radius: 0;
+}
+
+.phone .board {
+  inset: 8% 6% auto;
+  aspect-ratio: 1;
+}
+
+.phone .sheet {
+  inset: 56% 6% 14px;
+}
+
+.tablet .board {
+  inset: 14% 10% auto;
+  aspect-ratio: 1;
+}
+
+.tablet .sheet {
+  inset: 74% 10% 5%;
+}
+
+.desktop .board,
+.wide .board {
+  top: 20%;
+  bottom: 8%;
+  left: 14%;
+  aspect-ratio: 1;
+}
+
+.desktop .sheet {
+  inset: 20% 5% 8% 65%;
+}
+
+.wide .board {
+  left: 18%;
+}
+
+.wide .sheet {
+  inset: 20% 9% 8% 66%;
+}

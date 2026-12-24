@@ -1,7 +1,8 @@
 // Какому адресу какой экран.
-import { lazy, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { AccountScreen } from '../features/account/index.ts'
 import { BookScreen } from '../features/book/index.ts'
+import { DevScreen } from '../features/dev/index.ts'
 import { DrillsScreen } from '../features/drills/index.ts'
 import { openFeedback } from '../features/feedback/index.ts'
 import { FriendPane } from '../features/friend/index.ts'
@@ -12,22 +13,17 @@ import { SkillsAdvice, SkillsBrief, SkillsScreen } from '../features/skills/inde
 import { StudioScreen } from '../features/studio/index.ts'
 import { TrailScreen } from '../features/trail/index.ts'
 import type { Route, ScreenName } from '../nav/index.ts'
-
-const BotsScreen = lazy(() => import('../features/bots/index.ts'))
+import { DEV_TOOLS } from './dev-tools.tsx'
 
 const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) => ReactNode } = {
   trail: ({ district }) => <TrailScreen district={district} />,
   book: ({ place }) => <BookScreen place={place} />,
   drills: () => <DrillsScreen />,
   play: ({ section }) => (
-    <PlayScreen
-      section={section}
-      friend={<FriendPane />}
-      live={<OgsPane records={<SgfCard />} />}
-      bots={<BotsScreen />}
-    />
+    <PlayScreen section={section} friend={<FriendPane />} live={<OgsPane records={<SgfCard />} />} />
   ),
   studio: () => <StudioScreen />,
+  dev: ({ tool, page }) => <DevScreen tools={DEV_TOOLS} tool={tool} page={page} />,
   account: ({ tab, kind }) => (
     <AccountScreen
       tab={tab}

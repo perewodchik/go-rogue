@@ -1,0 +1,133 @@
+.fonts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-24);
+}
+
+.big {
+  font: 800 var(--t-60) / 1.1 var(--font-display);
+  letter-spacing: -0.012em;
+}
+
+.plain {
+  font-family: var(--font-text);
+  letter-spacing: 0;
+}
+
+.letters {
+  margin-top: var(--s-16);
+  color: var(--soft);
+  font: 800 var(--t-title-s) / 1.4 var(--font-display);
+  overflow-wrap: anywhere;
+}
+
+.weights {
+  display: grid;
+  margin-top: var(--s-16);
+  color: var(--soft);
+  font-size: var(--t-title-s);
+  line-height: 1.4;
+}
+
+.weights span:nth-child(2) {
+  font-weight: 700;
+}
+
+.weights span:nth-child(3) {
+  font-weight: 800;
+}
+
+.sizes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sizes li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: baseline;
+  gap: var(--s-4) var(--s-24);
+  padding: var(--s-14) 0;
+  border-top: 2px solid var(--line);
+}
+
+.sizes li:first-child {
+  border-top: 0;
+}
+
+.sizes p {
+  line-height: 1.2;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.012em;
+}
+
+.sizes span {
+  display: grid;
+  grid-template-columns: 84px 32px minmax(0, 1fr);
+  align-items: baseline;
+  font-weight: 700;
+}
+
+.sizes code {
+  font: 700 var(--t-small) / 1.3 var(--font-code);
+}
+
+.sizes small {
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 600;
+}
+
+.langs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-20);
+}
+
+.langs > div {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-6);
+  padding: var(--s-20) var(--s-24) var(--s-24);
+  border-radius: var(--r-20);
+  background: var(--paper2);
+}
+
+.langs h3 {
+  font: 800 var(--t-title-m) / 1.2 var(--font-display);
+}
+
+.langs b {
+  margin-top: var(--s-10);
+  padding: var(--s-8) var(--s-16);
+  border-radius: var(--r-16);
+  background: var(--cloth);
+  color: var(--cloth-ink);
+  font-weight: 800;
+}
+
+@media (max-width: 980px) {
+  .fonts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sizes li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .langs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .big {
+    font-size: var(--t-hero);
+  }
+}

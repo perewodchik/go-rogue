@@ -1,3 +1,19 @@
+import type { ThemeColors } from './theme.ts'
+
+/** Меньше этого мелкий текст читать трудно. */
+export const READABLE = 4.5
+/** Текст и поверхности, на которых он бывает. */
+export const TEXT_PAIRS: readonly [text: keyof ThemeColors, surface: keyof ThemeColors][] = [
+  ['ink', 'paper'],
+  ['ink', 'paper2'],
+  ['ink', 'ground'],
+  ['soft', 'paper'],
+  ['soft', 'paper2'],
+  ['soft', 'ground'],
+  ['cloth-ink', 'cloth'],
+  ['accent-ink', 'accent'],
+]
+
 /** Контраст двух цветов #rrggbb по правилам WCAG: от 1 до 21. */
 export function contrast(a: string, b: string): number {
   const [light, dark] = [brightness(a), brightness(b)].sort((x, y) => y - x) as [number, number]

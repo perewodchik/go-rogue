@@ -1,0 +1,44 @@
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 720px;
+  border-spacing: var(--s-4);
+}
+
+.table th {
+  padding: var(--s-4) var(--s-8);
+  font-size: var(--t-small);
+  font-weight: 700;
+  text-align: center;
+}
+
+.table tbody th {
+  font-family: var(--font-code);
+  font-size: var(--t-caption);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table th span {
+  color: var(--soft);
+}
+
+.table tbody td {
+  padding: var(--s-10) var(--s-8);
+  border-radius: var(--r-12);
+  font-size: var(--t-small);
+  text-align: center;
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+
+.table b {
+  margin-right: var(--s-4);
+  font-weight: 800;
+}
+
+.table .faint {
+  box-shadow: inset 0 0 0 var(--ring-4) var(--bad);
+}

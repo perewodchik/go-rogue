@@ -1,0 +1,45 @@
+.scroll {
+  margin: 0 calc(-1 * var(--s-8));
+  overflow-x: auto;
+}
+
+.states {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+}
+
+.states thead th {
+  padding: 0 var(--s-8) var(--s-10);
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 700;
+  text-align: left;
+}
+
+.states tbody th {
+  width: 210px;
+  padding: var(--s-14) var(--s-20) var(--s-14) var(--s-8);
+  text-align: left;
+}
+
+.states td {
+  padding: var(--s-14) var(--s-8);
+  white-space: nowrap;
+}
+
+.states tbody tr {
+  border-top: 2px solid var(--line);
+}
+
+.states code {
+  font: 700 var(--t-small) / 1.4 var(--font-code);
+}
+
+.states small {
+  display: block;
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 600;
+  line-height: 1.35;
+}

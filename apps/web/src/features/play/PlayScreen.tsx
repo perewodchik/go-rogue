@@ -1,7 +1,7 @@
-// Партия: соперники с тропы, друг по ссылке, OGS и записи, турниры ботов. Стол у них один и тот же.
+// Партия: соперники с тропы, друг по ссылке, OGS и записи. Стол у них один и тот же.
 import { useI18n } from '@tropa/i18n'
 import { Page } from '@tropa/ui'
-import { type ReactNode, Suspense, useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { type Route, turnTo } from '../../nav/index.ts'
 import { seatLatest } from './choice.ts'
 import { Crowd } from './Crowd.tsx'
@@ -15,8 +15,6 @@ export interface PlayScreenProps {
   /** Содержимое разделов дают другие экраны. */
   friend: ReactNode
   live: ReactNode
-  /** Загружается, когда вкладку открыли. */
-  bots: ReactNode
 }
 
 export function PlayScreen({ section, ...panes }: PlayScreenProps) {
@@ -26,7 +24,7 @@ export function PlayScreen({ section, ...panes }: PlayScreenProps) {
     return (
       <Page className={styles['play']}>
         {modes}
-        <Suspense>{panes[section]}</Suspense>
+        {panes[section]}
       </Page>
     )
   return (
@@ -51,7 +49,6 @@ function Modes({ section }: { section: Section }) {
     [undefined, t('Соперники')],
     ['friend', t('С другом')],
     ['live', t('OGS и записи')],
-    ['bots', t('Турниры')],
   ]
   return (
     <div className={styles['modes']} role="tablist" aria-label={t('С кем играть')}>

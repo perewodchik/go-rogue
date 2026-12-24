@@ -207,6 +207,20 @@
   color: var(--accent-ink);
 }
 
+.tabs .dev {
+  --flag: var(--paper);
+
+  color: var(--ink);
+}
+
+.tabs .dev:hover {
+  --flag: color-mix(in srgb, var(--paper), var(--ground) 34%);
+}
+
+.tabs .dev:focus-visible {
+  outline-color: var(--ink);
+}
+
 .tabs :focus-visible {
   outline-color: white;
   outline-offset: -7px;
@@ -247,6 +261,14 @@
     width: 94px;
     font-size: var(--t-caption);
   }
+
+  .tabs .dev {
+    width: 48px;
+  }
+
+  .tabs .dev span {
+    display: none;
+  }
 }
 
 /* Телефон: полотна лежат внизу, под большим пальцем. */
@@ -257,7 +279,8 @@
   .tabs::after,
   .tabs button::before,
   .plate::before,
-  .tabs .wide {
+  .tabs .wide,
+  .tabs .dev {
     display: none;
   }
 

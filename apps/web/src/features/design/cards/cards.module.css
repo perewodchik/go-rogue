@@ -1,0 +1,19 @@
+.ground {
+  width: 100%;
+  padding: var(--s-24);
+  border-radius: var(--r-20);
+  background: var(--ground);
+}
+
+.notes,
+.ranks,
+.steps {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-12);
+  width: 100%;
+}
+
+.full {
+  width: 100%;
+}

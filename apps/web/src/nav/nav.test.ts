@@ -30,9 +30,14 @@ test.each([
   'me/join',
   'me/settings',
   'play/live',
-  'play/bots',
+  'dev',
+  'dev/bots',
+  'dev/design/shape',
   'drills',
 ])('адрес %s собирается обратно', (hash) => expect(formatRoute(parseAddress(hash).route)).toBe(hash))
+
+test('прежний адрес турнира открывает его на новом месте', () =>
+  expect(parseAddress('play/bots')).toEqual({ route: { screen: 'dev', tool: 'bots' }, hash: 'dev/bots' }))
 
 const pushed: string[] = []
 beforeEach(() => {

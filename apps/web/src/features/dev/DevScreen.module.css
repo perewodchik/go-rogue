@@ -1,0 +1,53 @@
+/* Справа снизу стоит кнопка «Замечание»: под неё оставлено поле, как на вкладке «Партия». */
+.dev {
+  padding: var(--s-28) 78px var(--s-32) 48px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-8) var(--s-20);
+  margin-bottom: var(--s-16);
+}
+
+.head p {
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.head kbd {
+  display: inline-block;
+  margin-right: var(--s-4);
+  padding: var(--s-2) var(--s-8);
+  border-radius: var(--r-6);
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 var(--t-caption) / 1.4 var(--font-code);
+  box-shadow: 0 var(--lift-3) 0 var(--edge);
+}
+
+@media (min-width: 1560px) and (min-height: 900px) {
+  .dev {
+    --page: 1640px;
+
+    padding-top: var(--s-40);
+  }
+}
+
+@media (max-width: 1239px) {
+  .dev {
+    padding: var(--s-24) var(--s-24) 96px;
+  }
+}
+
+@media (max-width: 760px) {
+  .dev {
+    padding: var(--s-16) var(--s-14) 96px;
+  }
+
+  .head p {
+    display: none;
+  }
+}

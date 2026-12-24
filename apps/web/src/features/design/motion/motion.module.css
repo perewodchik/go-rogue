@@ -1,0 +1,146 @@
+.start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-12) var(--s-16);
+}
+
+.calm {
+  margin-bottom: var(--s-16);
+  color: var(--soft);
+}
+
+.race,
+.pile {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.race {
+  display: grid;
+  gap: var(--s-16);
+}
+
+.race li {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-6) var(--s-24);
+}
+
+.race span {
+  display: grid;
+  line-height: 1.35;
+}
+
+.race b {
+  font-weight: 800;
+}
+
+.race small {
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+/* Дорожка на одну ширину камня короче: камень останавливается у самого края. */
+.race div {
+  --stone: 40px;
+
+  padding: var(--s-4);
+  border-radius: var(--r-28);
+  background: var(--paper2);
+}
+
+.run {
+  display: block;
+  width: 100%;
+  transition: transform linear;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.there .run {
+  transform: translateX(calc(100% - var(--stone)));
+}
+
+/* Плиты заходят друг на друга, верхняя закрывает край нижней. */
+.pile {
+  display: flex;
+  isolation: isolate;
+  padding: 0 var(--s-28) var(--s-8) 0;
+}
+
+.pile li {
+  position: relative;
+  flex: 1 1 0;
+  margin-right: calc(-1 * var(--s-28));
+}
+
+.pile li:nth-child(even) {
+  top: 18px;
+}
+
+.pile button {
+  display: grid;
+  align-content: start;
+  width: 100%;
+  min-height: 148px;
+  padding: var(--s-14) var(--s-40) var(--s-16) var(--s-16);
+  border-radius: var(--r-20);
+  background: var(--paper2);
+  line-height: 1.3;
+  box-shadow:
+    0 0 0 var(--ring-3) var(--paper),
+    0 var(--lift-7) 0 var(--ring-3) var(--edge);
+}
+
+.pile li:nth-child(even) button {
+  background: var(--line);
+}
+
+.pile b {
+  font: 800 var(--t-title-m) / 1.2 var(--font-display);
+}
+
+.pile span {
+  font: 700 var(--t-small) / 1.4 var(--font-code);
+}
+
+.pile small {
+  margin-top: var(--s-4);
+  color: var(--soft);
+  font-size: var(--t-caption);
+}
+
+.pile li:nth-child(even) small {
+  color: var(--ink);
+}
+
+@media (max-width: 1239px) {
+  .pile {
+    flex-direction: column;
+    max-width: 520px;
+    padding: 0 0 var(--s-20);
+  }
+
+  .pile li {
+    width: 78%;
+    margin: 0 0 calc(-1 * var(--s-16));
+  }
+
+  .pile li:nth-child(even) {
+    top: 0;
+    left: 22%;
+  }
+
+  .pile button {
+    min-height: 0;
+    padding: var(--s-12) var(--s-16) var(--s-28);
+  }
+}
+
+@media (max-width: 760px) {
+  .race li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

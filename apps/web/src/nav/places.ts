@@ -14,9 +14,11 @@ export type Route =
   | { screen: 'trail'; district?: DistrictId }
   | { screen: 'book'; place: BookPlace }
   | { screen: 'drills' }
-  | { screen: 'play'; section?: 'friend' | 'live' | 'bots' }
+  | { screen: 'play'; section?: 'friend' | 'live' }
   | { screen: 'studio' }
   | { screen: 'account'; tab?: AccountTab; kind?: HistoryKind }
+  /** Инструменты разработчика. page: страница внутри инструмента, её понимает он сам. */
+  | { screen: 'dev'; tool?: string; page?: string }
 export type ScreenName = Route['screen']
 
 /** Место, с которого доигрывают: позиция из учебника, ход из разбора или из записи. */

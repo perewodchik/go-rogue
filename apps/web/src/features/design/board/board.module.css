@@ -1,0 +1,140 @@
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-24);
+}
+
+.stand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: center;
+  gap: var(--s-32);
+}
+
+.stage {
+  --board-inset: 28px;
+
+  position: relative;
+  height: 620px;
+  border-radius: var(--r-20);
+  overflow: hidden;
+}
+
+.stand dl {
+  margin: 0;
+}
+
+.stand dl > div {
+  padding: var(--s-10) 0;
+  border-top: 2px solid var(--line);
+}
+
+.stand dl > div:first-child {
+  border-top: 0;
+}
+
+.stand dt {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-12);
+  font: 700 var(--t-small) / 1.4 var(--font-code);
+}
+
+.stand dt span {
+  color: var(--soft);
+  font-family: var(--font-text);
+}
+
+.stand dd {
+  margin: 0;
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--s-12);
+}
+
+.wide {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.shelf button {
+  display: grid;
+  align-content: start;
+  padding: var(--s-8) var(--s-8) var(--s-12);
+  border-radius: var(--r-20);
+  line-height: 1.35;
+  text-align: left;
+  box-shadow: inset 0 0 0 var(--ring-3) transparent;
+  transition: box-shadow var(--time-hover);
+}
+
+.shelf button:hover {
+  box-shadow: inset 0 0 0 var(--ring-3) var(--line);
+}
+
+.shelf button[aria-checked='true'] {
+  box-shadow: inset 0 0 0 var(--ring-4) var(--accent);
+}
+
+.shelf i {
+  height: 100px;
+  margin-bottom: var(--s-8);
+  border-radius: var(--r-12);
+}
+
+.wide i {
+  height: 124px;
+}
+
+.shelf :is(b, code, small) {
+  padding: 0 var(--s-6);
+}
+
+.shelf b {
+  font-weight: 800;
+}
+
+.shelf code {
+  font: 600 var(--t-caption) / 1.4 var(--font-code);
+}
+
+.shelf small {
+  color: var(--soft);
+  font-size: var(--t-caption);
+}
+
+@media (max-width: 980px) {
+  .stand {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stand dl {
+    columns: 2;
+    column-gap: var(--s-28);
+  }
+
+  .stand dl > div {
+    break-inside: avoid;
+  }
+}
+
+@media (max-width: 760px) {
+  .stage {
+    --board-inset: 10px;
+
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .shelf {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stand dl {
+    columns: 1;
+  }
+}

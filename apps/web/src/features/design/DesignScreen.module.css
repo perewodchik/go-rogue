@@ -1,0 +1,86 @@
+.design {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-32);
+}
+
+.rail {
+  position: sticky;
+  top: var(--s-12);
+  display: grid;
+  gap: var(--s-20);
+}
+
+.contents {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.contents button {
+  min-height: 44px;
+  padding: var(--s-8) var(--s-16);
+  border-radius: var(--r-16);
+  font-weight: 700;
+  text-align: left;
+}
+
+.contents button:hover {
+  background: color-mix(in srgb, var(--paper), transparent 60%);
+}
+
+.contents button[aria-current] {
+  background: var(--paper);
+  font-weight: 800;
+  box-shadow: 0 var(--lift-3) 0 var(--edge);
+}
+
+.page {
+  display: grid;
+  gap: var(--s-24);
+}
+
+.page > header {
+  display: grid;
+  gap: var(--s-6);
+  max-width: 860px;
+  text-wrap: pretty;
+}
+
+.page > header p {
+  color: var(--soft);
+  font-size: var(--t-lead);
+}
+
+@media (max-width: 1239px) {
+  .design {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-24);
+  }
+
+  .rail {
+    position: static;
+    gap: var(--s-12);
+  }
+
+  .contents {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4);
+  }
+}
+
+@media (max-width: 760px) {
+  .contents button {
+    padding: var(--s-6) var(--s-12);
+    font-size: var(--t-ui);
+  }
+
+  .page > header h1 {
+    font-size: var(--t-title-l);
+  }
+
+  .page > header p {
+    font-size: var(--t-body);
+  }
+}

@@ -1,0 +1,214 @@
+.gaps,
+.slabs,
+.corners ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gaps {
+  gap: var(--s-28) var(--s-40);
+}
+
+.gaps li {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-10);
+}
+
+.gaps span {
+  --stone: 36px;
+
+  display: flex;
+  align-items: center;
+}
+
+.gap {
+  height: 10px;
+  background: var(--accent);
+}
+
+.gaps b,
+.corners b {
+  display: block;
+  min-width: 32px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.corners {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-28) 56px;
+}
+
+/* Карточка, вложенная карточка, кнопка, кнопка внутри, ткань. */
+.nest div {
+  position: relative;
+  padding: var(--s-32) var(--s-20) var(--s-20) 44px;
+}
+
+.nest em {
+  position: absolute;
+  top: 5px;
+  left: 14px;
+  font-size: var(--t-small);
+  font-style: normal;
+  font-weight: 800;
+}
+
+.nest {
+  padding: 0;
+}
+
+.nest > div {
+  border-radius: var(--r-28);
+  background: var(--ground);
+  box-shadow: 0 var(--lift-7) 0 var(--edge);
+}
+
+.nest > div > div {
+  border-radius: var(--r-20);
+  background: var(--paper);
+}
+
+.nest > div > div > div {
+  border-radius: var(--r-16);
+  background: var(--line);
+}
+
+.nest > div > div > div > div {
+  border-radius: var(--r-12);
+  background: var(--cloth);
+  color: var(--cloth-ink);
+}
+
+.nest > div > div > div > div > div {
+  border-radius: var(--r-6);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.corners ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--s-20) var(--s-24);
+}
+
+.corners li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-14);
+}
+
+/* Один угол крупно: линия листа поворачивает по своему радиусу. */
+.corners li i {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border: solid var(--ink);
+  border-width: 4px 0 0 4px;
+  background: linear-gradient(135deg, var(--paper2) 40%, transparent 80%);
+}
+
+.corners li span {
+  display: grid;
+  line-height: 1.3;
+}
+
+.corners li b {
+  min-width: 0;
+  font-size: var(--t-lead);
+  text-align: left;
+}
+
+.corners small,
+.slabs small {
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.slabs {
+  gap: var(--s-24) var(--s-28);
+}
+
+.slabs li {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-2);
+  width: 184px;
+}
+
+.slabs i {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 84px;
+  margin-bottom: var(--s-14);
+  border-radius: var(--r-20);
+  background: var(--cloth);
+  color: var(--cloth-ink);
+  font: 800 var(--t-title-m) / 1 var(--font-display);
+}
+
+.slabs .ring {
+  height: 64px;
+  margin-bottom: var(--s-8);
+  background: none;
+  color: var(--ink);
+}
+
+.next {
+  margin: var(--s-32) 0 var(--s-16);
+}
+
+/* Так выглядит то, чего в «Тропе» нет. */
+.blurred {
+  padding: var(--s-14) var(--s-24);
+  border-radius: var(--r-16);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+  line-height: 1.2;
+  box-shadow: 0 12px 26px rgb(0 0 0 / 38%);
+}
+
+@media (max-width: 980px) {
+  .corners {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nest {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 760px) {
+  .gaps {
+    gap: var(--s-20) var(--s-28);
+  }
+
+  .slabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-20) var(--s-16);
+  }
+
+  .slabs li {
+    width: auto;
+  }
+
+  .corners ul {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--s-16);
+  }
+
+  .corners li i {
+    width: 44px;
+    height: 44px;
+  }
+}

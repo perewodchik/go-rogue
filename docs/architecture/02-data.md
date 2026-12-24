@@ -76,8 +76,9 @@ interface SavedState {
 | `#book/notes`, `#book/notes/<n>`, `#book/notes/c<глава>` | Записки |
 | `#book/manual`, `#book/manual/c<часть>`, `#book/manual/<страница>` | Учебник |
 | `#drills` | Задачи |
-| `#play`, `#play/friend`, `#play/live`, `#play/bots` | Играть, последний это турниры ботов |
+| `#play`, `#play/friend`, `#play/live` | Играть |
 | `#studio` | Мастерская |
+| `#dev`, `#dev/design/<страница>`, `#dev/bots` | Разработка: каталог дизайн-системы и турнир ботов. Без отладки ведёт на тропу. Сюда же ведёт прежний `#play/bots` |
 | `#me`, `#me/games`, `#me/games/<вид>`, `#me/skills`, `#me/settings` | Аккаунт |
 | `#me/login`, `#me/join` | Вход и регистрация, отдельная страница |
 | `#g/<партия>` | Стол поверх вкладки «Играть»: партия по ссылке или запись |
@@ -88,6 +89,7 @@ type Route =
   | { screen: 'book'; at: BookPlace }
   | { screen: 'play'; section?: 'friend' | 'live' }
   | { screen: 'account'; tab?: 'games' | 'skills' | 'login'; kind?: GameKind }
+  | { screen: 'dev'; tool?: string; page?: string }
   | { screen: 'drills' } | { screen: 'studio' } | { screen: 'game'; id: GameId }
 
 parseRoute(hash: string): Route      // неизвестное превращается в тропу

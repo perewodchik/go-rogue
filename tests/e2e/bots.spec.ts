@@ -1,4 +1,4 @@
-// Вкладка «Турниры»: боты играют друг с другом, счёт копится между запусками.
+// «Турнир ботов» на вкладке «Разработка»: боты играют друг с другом, счёт копится между запусками.
 import type { Page } from '@playwright/test'
 import { expect, test } from '../support/fixtures.ts'
 
@@ -13,9 +13,9 @@ test('слабая пара быстро доигрывает, счёт пере
   open,
 }) => {
   test.setTimeout(60_000)
-  const page = await open({ hash: 'play' })
-  await main(page).getByRole('tab', { name: 'Турниры' }).click()
-  await expect(page).toHaveURL(/#play\/bots$/)
+  const page = await open({ hash: 'dev' })
+  await main(page).getByRole('tab', { name: 'Турнир ботов' }).click()
+  await expect(page).toHaveURL(/#dev\/bots$/)
   await choose(page, 'Партий', '2').click()
   await choose(page, 'Скорость', 'Быстро').click()
   await button(page, 'Начать: 2 партии').click()
@@ -45,7 +45,7 @@ test('слабая пара быстро доигрывает, счёт пере
 })
 
 test('пауза держит партию, уход с вкладки её прекращает', async ({ open }) => {
-  const page = await open({ hash: 'play/bots' })
+  const page = await open({ hash: 'dev/bots' })
   await choose(page, 'Скорость', 'Обычно').click()
   await button(page, /^Начать: /).click()
   const status = main(page).getByText(/^Ход \d+\. Ходят/)
@@ -58,8 +58,8 @@ test('пауза держит партию, уход с вкладки её пр
   await button(page, 'Продолжить').click()
   await expect(status).not.toHaveText(held!)
 
-  await main(page).getByRole('tab', { name: 'Соперники' }).click()
-  await main(page).getByRole('tab', { name: 'Турниры' }).click()
+  await main(page).getByRole('tab', { name: 'Дизайн-система' }).click()
+  await main(page).getByRole('tab', { name: 'Турнир ботов' }).click()
   await expect(button(page, /^Начать: /)).toBeVisible()
   expect(await saved(page)).toBe(0)
 })

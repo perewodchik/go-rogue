@@ -1,0 +1,48 @@
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-8) var(--s-16);
+}
+
+.picker [role='radiogroup'] {
+  display: flex;
+  gap: var(--s-6);
+}
+
+/* Камень района: небо, полотно и главная кнопка. */
+.picker button {
+  position: relative;
+  width: 33px;
+  height: 44px;
+  border-radius: var(--r-round);
+}
+
+.picker button::before {
+  content: '';
+  position: absolute;
+  inset: 6px 0;
+  border-radius: var(--r-round);
+  background: linear-gradient(var(--sky) 0 40%, var(--cloth) 40% 72%, var(--accent) 72%);
+  box-shadow: 0 var(--lift-3) 0 var(--edge);
+  transition: transform var(--time-hover);
+}
+
+.picker button:hover::before {
+  transform: scale(1.08);
+}
+
+.picker button[aria-checked='true']::before {
+  box-shadow:
+    0 0 0 var(--ring-2) var(--ground),
+    0 0 0 5px var(--ink);
+}
+
+.picker p {
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.picker b {
+  color: var(--ink);
+}

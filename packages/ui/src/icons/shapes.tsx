@@ -52,6 +52,7 @@ const sections = {
   drills: drawn(40, 3, dot(20, 20, 7.5), path('M20 5v30M5 20h30')),
   match: drawn(40, 3, dot(14, 20, 10), <circle cx={26} cy={20} r={9} />, path('M20 9a11 11 0 110 22')),
   studio: drawn(40, 3, path('M23 17L34 6M8 32c0-6 3-9 7-9s6 3 5 6c-1 4-6 5-12 3zM18 22l5 4')),
+  dev: drawn(40, 3, path('M13 11l-8 9 8 9M27 11l8 9-8 9M23 8l-6 24')),
 }
 
 /** Виды шагов на тропе. */
@@ -153,3 +154,14 @@ const feedback = {
 }
 
 export const shapes = { ...arrows, ...sections, ...steps, ...reading, ...tools, ...feedback }
+
+const names = <Group extends Partial<typeof shapes>>(group: Group) => Object.keys(group) as (keyof Group)[]
+/** Для каталога: какие значки рядом по смыслу. */
+export const iconGroups: Record<string, readonly (keyof typeof shapes)[]> = {
+  'Стрелки и ход по списку': names(arrows),
+  'Разделы меню': names(sections),
+  'Шаги тропы': names(steps),
+  'Страница учебника': names(reading),
+  'За столом и в аккаунте': names(tools),
+  Замечание: names(feedback),
+}

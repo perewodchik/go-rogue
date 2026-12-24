@@ -1,0 +1,99 @@
+.section > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-12) var(--s-24);
+  margin-bottom: var(--s-24);
+}
+
+.section > header > div:first-child {
+  display: grid;
+  gap: var(--s-4);
+  max-width: 760px;
+  text-wrap: pretty;
+}
+
+.section > header p {
+  color: var(--soft);
+  font-size: var(--t-ui);
+}
+
+.samples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-32) var(--s-28);
+}
+
+.sample {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-2);
+}
+
+.sample > p {
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.sample > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-12) var(--s-24);
+  width: 100%;
+  margin-top: var(--s-12);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.rule {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--s-20);
+  margin-top: var(--s-28);
+}
+
+.rule figure {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  margin: 0;
+  border-radius: var(--r-20);
+  background: var(--paper2);
+  overflow: clip;
+}
+
+.rule figure > div {
+  display: grid;
+  place-items: center;
+  padding: var(--s-28) var(--s-20);
+}
+
+.rule figcaption {
+  padding: var(--s-10) var(--s-16);
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+
+.good {
+  border-top: 4px solid var(--ok);
+}
+
+.bad {
+  border-top: 4px solid var(--bad);
+}
+
+@media (min-width: 1560px) {
+  .samples {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .samples {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

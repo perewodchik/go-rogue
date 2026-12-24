@@ -818,7 +818,7 @@
   "{n} ошибка на повторение|{n} ошибки на повторение|{n} ошибок на повторение": "{n} mistake to review|{n} mistakes to review",
   "{n} задача без подсказок|{n} задачи без подсказок|{n} задач без подсказок": "{n} problem without hints|{n} problems without hints",
   "Убрать незаконченную партию": "Remove the unfinished game",
-  "Турниры": "Tournaments",
+  "Разработка": "Dev",
   "снято: {k}": "captured: {k}",
   "Доска пуста, первыми ходят чёрные.": "The board is empty. Black plays first.",
   "Чёрные пасуют.": "Black passes.",

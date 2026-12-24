@@ -1,6 +1,7 @@
 // Адреса начинаются с #, а не с #/: старые ссылки вида #g/<партия> должны открываться.
 import { type DistrictId, districts } from '@tropa/content'
 import type { HistoryKind } from '@tropa/protocol'
+import { isDebug } from '../platform/index.ts'
 import type { AccountTab, BookPlace, Route } from './places.ts'
 
 export interface Address {
@@ -21,8 +22,12 @@ const decode = (text: string): string => {
   }
 }
 
+/** Разделы, которые переехали: прежние ссылки и закладки открывают новое место. */
+const MOVED: Record<string, string> = { 'play/bots': 'dev/bots' }
+
 /** Неизвестное превращается в тропу. */
-export function parseAddress(hash: string): Address {
+export function parseAddress(address: string): Address {
+  const hash = MOVED[address] ?? address
   const [screen, ...args] = hash.split('/').map(decode)
   if (screen === 'g') return { route: { screen: 'play' }, game: args[0] ?? '', hash }
   const route = parseRoute(screen!, args)
@@ -43,7 +48,7 @@ function parseRoute(screen: string, [first, second]: string[]): Route | null {
     case 'play':
       return {
         screen,
-        ...((first === 'friend' || first === 'live' || first === 'bots') && { section: first }),
+        ...((first === 'friend' || first === 'live') && { section: first }),
       }
     case 'me': {
       const tab = ACCOUNT_TABS.find((known) => known === first)
@@ -53,6 +58,9 @@ function parseRoute(screen: string, [first, second]: string[]): Route | null {
         ...(tab === 'games' && second && { kind: second as HistoryKind }),
       }
     }
+    case 'dev':
+      // Игроку на чужом адресе инструменты не показываем.
+      return isDebug() ? { screen, ...(first && { tool: first }), ...(second && { page: second }) } : null
     default:
       return null
   }
@@ -81,6 +89,8 @@ function partsOf(route: Route): [string, ...(string | undefined)[]] {
       return ['play', route.section]
     case 'account':
       return ['me', route.tab, route.kind]
+    case 'dev':
+      return ['dev', route.tool, route.page]
     default:
       return [route.screen]
   }
