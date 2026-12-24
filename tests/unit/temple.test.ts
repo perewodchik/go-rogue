@@ -48,11 +48,14 @@ test('ветки ведут к настоящим задачам, страниц
       if ('problems' in stop) expect(problems[stop.problems]?.length, stop.problems).toBeGreaterThan(0)
       else if ('page' in stop) expect(manualIndex[stop.page], stop.page).toBeTruthy()
       else if ('position' in stop) expect(positions[stop.position], String(stop.position)).toBeTruthy()
-      else
-        expect(
-          notes.some(({ giver }) => giver === people[stop.notes].name),
-          stop.notes,
-        ).toBe(true)
+      else {
+        // Записку дают за победу: соперник встречается не позже своей ветки, и текст у неё есть.
+        const met = temple.steps.findIndex((step) => step.kind === 'duel' && step.rival === stop.notes)
+        expect(met, stop.notes).toBeGreaterThanOrEqual(0)
+        expect(met, stop.notes).toBeLessThanOrEqual(temple.steps.findIndex((step) => step.id === at))
+        const written = notes.filter(({ giver, parts }) => parts && giver === people[stop.notes].name)
+        expect(written.length, stop.notes).toBeGreaterThan(0)
+      }
     }
   }
 })
