@@ -1,5 +1,5 @@
 // Словари перенесены из прототипа без потерь.
-import { readFileSync } from 'node:fs'
+import { globSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { districts, lessons, problems, rivalLines, stories } from '../../packages/content/src/index.ts'
 import { loadDictionary } from '../../packages/i18n/src/index.ts'
@@ -87,6 +87,8 @@ const REMOVED = [
   'Соберите все пять, и Сидзука пустит вас за первую доску.',
   'Есть',
   'Впереди',
+  // На Fox теперь играют и отсюда.
+  'Играть в Fox можно только в их программе. Чужие доски запрещены правилами, за них могут закрыть аккаунт.',
 ]
 
 /** Всё, что говорят в новых районах: их не было в прототипе. */
@@ -96,7 +98,14 @@ const added = JSON.stringify([
   Object.entries(problems).filter(([id]) => isAdded(id)),
   [rivalLines, stories],
 ])
-const isAddedWord = (key: string) => added.includes(JSON.stringify(key))
+/** Fox в прототипе не было: его слова ищем там, где они написаны. */
+const WITH_FOX = [
+  ...globSync('apps/web/src/features/fox/**/*.{ts,tsx}'),
+  'apps/web/src/features/records/SgfCard.tsx',
+  'apps/web/src/platform/error-text.ts',
+]
+const foxCode = WITH_FOX.map((file) => readFileSync(file, 'utf8')).join('\n')
+const isAddedWord = (key: string) => added.includes(JSON.stringify(key)) || foxCode.includes(`'${key}'`)
 
 test.each(['en', 'zh'] as const)('словарь %s совпадает с прототипом', async (lang) => {
   const old: Record<string, string> = {}

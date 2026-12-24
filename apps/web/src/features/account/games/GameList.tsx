@@ -112,6 +112,6 @@ function Face({ game }: { game: GameEntry }) {
   const hero = heroIds.find((id) => id === game.face)
   const className = styles['face']!
   if (person ?? hero) return <Portrait {...faceOf((person ?? hero)!)} className={className} />
-  const sign = game.kind === 'sgf' ? 'SGF' : game.kind === 'ogs' ? 'OGS' : ''
+  const sign = { sgf: 'SGF', ogs: 'OGS', fox: 'Fox' }[game.kind as string] ?? ''
   return <SignPortrait sign={sign} className={className} />
 }

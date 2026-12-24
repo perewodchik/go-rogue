@@ -4,6 +4,7 @@ import { authRoutes, profileRoutes } from './accounts/routes.ts'
 import { Visitor } from './accounts/visitor.ts'
 import { adviceRoutes } from './advice/routes.ts'
 import { feedbackRoutes } from './feedback/routes.ts'
+import { foxRoutes } from './fox/routes.ts'
 import { gameRoutes } from './games/routes.ts'
 import { sendJson } from './http/messages.ts'
 import type { Request } from './http/request.ts'
@@ -19,6 +20,7 @@ export function createApi(services: Services, settings: Settings) {
     ...profileRoutes(services),
     ...gameRoutes(services),
     ...feedbackRoutes(services),
+    ...foxRoutes(services),
     ...adviceRoutes(services),
   }
 

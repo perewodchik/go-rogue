@@ -34,6 +34,10 @@ export const ERROR_CODES = [
   'late',
   'many_games',
   'terms',
+  // Fox
+  'fox_off',
+  'fox_lost',
+  'fox_open',
   // замечания
   'empty',
   'shot_bad',

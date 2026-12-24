@@ -14,7 +14,7 @@ export interface Note {
   rec: GameRecord | null
 }
 
-const KINDS: readonly unknown[] = ['bot', 'ogs', 'sgf'] satisfies HistoryNote['kind'][]
+const KINDS: readonly unknown[] = ['bot', 'ogs', 'fox', 'sgf'] satisfies HistoryNote['kind'][]
 const MAX_MOVES = 1200
 const DAY = 864e5
 const LONG_AGO = 1.5e12

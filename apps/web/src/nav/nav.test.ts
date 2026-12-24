@@ -30,6 +30,7 @@ test.each([
   'me/join',
   'me/settings',
   'play/live',
+  'play/fox',
   'dev',
   'dev/bots',
   'dev/design/shape',

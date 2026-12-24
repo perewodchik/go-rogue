@@ -4,9 +4,9 @@ import type { GameView } from '@tropa/protocol'
 import { StoneDot } from '@tropa/ui'
 import { type ReactNode, useEffect, useState } from 'react'
 import { seatName } from '../../../model/index.ts'
-import { type PlayerPlate, Players } from '../../../table/index.ts'
+import { boardOf, clockText, type PlayerPlate, Players } from '../../../table/index.ts'
 import { Face } from '../Face.tsx'
-import { boardOf, isCounted, scoreOf } from './BoardFollower.ts'
+import { isCounted, scoreOf } from './BoardFollower.ts'
 import styles from './Plates.module.css'
 
 const HURRY = 20
@@ -25,13 +25,6 @@ function useClock({ clock, phase }: GameView, drift: number): Record<Color, numb
   const left = (color: Color) =>
     Math.max(0, clock[color] - (clock.run === color ? now + drift - clock.since : 0)) / 1000
   return { B: left('B'), W: left('W') }
-}
-const two = (value: number) => String(value).padStart(2, '0')
-function clockText(seconds: number): string {
-  const all = Math.ceil(seconds)
-  const minutes = Math.floor(all / 60)
-  const hours = Math.floor(minutes / 60)
-  return hours ? `${hours}:${two(minutes % 60)}:${two(all % 60)}` : `${minutes}:${two(all % 60)}`
 }
 
 const isAway = ({ players, you, phase }: GameView, color: Color): boolean =>

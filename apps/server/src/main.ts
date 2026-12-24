@@ -20,7 +20,7 @@ if (!existsSync(site)) {
   process.exit(1)
 }
 
-const services = startServices(data)
+const services = startServices(settings)
 const server = createServer(createListener(settings, createApi(services, settings)))
 server.headersTimeout = 15e3
 server.requestTimeout = 90e3

@@ -5,6 +5,7 @@ import { BookScreen } from '../features/book/index.ts'
 import { DevScreen } from '../features/dev/index.ts'
 import { DrillsScreen } from '../features/drills/index.ts'
 import { openFeedback } from '../features/feedback/index.ts'
+import { FoxPane } from '../features/fox/index.ts'
 import { FriendPane } from '../features/friend/index.ts'
 import { OgsPane } from '../features/ogs/index.ts'
 import { PlayScreen } from '../features/play/index.ts'
@@ -20,7 +21,12 @@ const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) =
   book: ({ place }) => <BookScreen place={place} />,
   drills: () => <DrillsScreen />,
   play: ({ section }) => (
-    <PlayScreen section={section} friend={<FriendPane />} live={<OgsPane records={<SgfCard />} />} />
+    <PlayScreen
+      section={section}
+      friend={<FriendPane />}
+      live={<OgsPane records={<SgfCard />} />}
+      fox={<FoxPane />}
+    />
   ),
   studio: () => <StudioScreen />,
   dev: ({ tool, page }) => <DevScreen tools={DEV_TOOLS} tool={tool} page={page} />,

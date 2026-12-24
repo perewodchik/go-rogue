@@ -1,0 +1,272 @@
+.pane {
+  --card-pad: var(--s-28) var(--s-32) var(--s-32);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-20);
+}
+
+.pane h1 {
+  font-size: var(--t-title-l);
+}
+
+.pane h2 {
+  font-size: var(--t-title-s);
+}
+
+.card,
+.form {
+  display: grid;
+  gap: var(--s-16);
+}
+
+.small {
+  color: var(--soft);
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+
+/* Карточка с пояснениями. */
+.hints {
+  display: grid;
+  gap: var(--s-14);
+  margin: 0;
+}
+
+.hints dt {
+  font-weight: 800;
+}
+
+.hints dd {
+  margin: var(--s-2) 0 0;
+  color: var(--soft);
+  font-size: var(--t-ui);
+  line-height: 1.45;
+}
+
+/* Шаги входа: прошли, идёт, впереди. */
+.steps {
+  display: grid;
+  gap: var(--s-12);
+  margin: 0;
+  padding: 0;
+  color: var(--soft);
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  font-weight: 700;
+}
+
+.steps li::before {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--r-round);
+  background: var(--lamp-off);
+}
+
+.steps .done::before {
+  background: var(--ok);
+}
+
+.steps .now {
+  color: var(--ink);
+}
+
+.steps .now::before {
+  background: var(--lamp-wait);
+  animation: wait var(--time-1600) ease-in-out infinite alternate;
+}
+
+@keyframes wait {
+  to {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steps .now::before {
+    animation: none;
+  }
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-6) var(--s-16);
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  font-weight: 800;
+}
+
+.soft {
+  color: var(--soft);
+}
+
+/* На связи ли мы. */
+.lamp {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--r-round);
+}
+
+.on {
+  background: var(--ok);
+}
+
+.wait {
+  background: var(--lamp-wait);
+}
+
+.lost {
+  background: var(--lamp-lost);
+}
+
+.link {
+  padding: var(--s-8);
+  color: var(--soft);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: var(--ink);
+}
+
+.line {
+  --segment-pad: var(--s-12);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-6) var(--s-14);
+  font-weight: 700;
+}
+
+.halls {
+  display: grid;
+  gap: var(--s-8);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.halls legend {
+  padding: 0 0 var(--s-8);
+  font-weight: 700;
+}
+
+.hall {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-14);
+  min-height: 56px;
+  padding: var(--s-8) var(--s-16);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.hall:hover {
+  background: var(--line);
+}
+
+.hall:has(:checked) {
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+
+.hall:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.hall input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  outline: 0;
+  accent-color: var(--accent);
+}
+
+.hall small {
+  display: block;
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+
+.hall em {
+  font-weight: 800;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.seek {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-16);
+  overflow: hidden;
+  padding: var(--s-14) var(--s-14) var(--s-16) var(--s-20);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+}
+
+.seek span {
+  margin-left: var(--s-12);
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.seek small {
+  display: block;
+  margin-top: var(--s-2);
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+/* Сколько Fox ещё будет искать. */
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--accent);
+  transform: scaleX(var(--part));
+  transform-origin: left;
+}
+
+@media (max-width: 1239px) {
+  .pane {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .pane {
+    --card-pad: var(--s-20) var(--s-16) var(--s-24);
+
+    gap: var(--s-14);
+  }
+
+  .pane h1 {
+    font-size: var(--t-title-m);
+  }
+}

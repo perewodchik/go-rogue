@@ -2,30 +2,14 @@ import type { Endpoint } from '@tropa/protocol'
 import type { PlayerKey } from '../accounts/player.ts'
 import { userKey } from '../accounts/player.ts'
 import { need } from '../fault.ts'
-import type { Request } from '../http/request.ts'
 import type { Routes } from '../http/router.ts'
+import { streamCounter } from '../http/stream.ts'
 import type { Services } from '../services.ts'
 import type { GameState } from './state.ts'
 
 type GameEndpoint = Extract<Endpoint, `${string} /api/games${string}` | `${string} /api/history`>
 
 const KB = 1024
-const MAX_STREAMS = 60
-
-/** Сколько потоков открыто с одного адреса. */
-function streamCounter() {
-  const open = new Map<string, number>()
-  return ({ ip, res }: Pick<Request, 'ip' | 'res'>) => {
-    const count = open.get(ip) ?? 0
-    need(count < MAX_STREAMS, 'slow', 429)
-    open.set(ip, count + 1)
-    res.on('close', () => {
-      const left = (open.get(ip) ?? 1) - 1
-      if (left > 0) open.set(ip, left)
-      else open.delete(ip)
-    })
-  }
-}
 
 export function gameRoutes({ rooms, games, history, limit }: Services): Routes<GameEndpoint> {
   const countStream = streamCounter()

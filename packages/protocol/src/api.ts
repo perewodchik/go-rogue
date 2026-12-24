@@ -2,6 +2,7 @@
 import type { Color } from '@tropa/go'
 import type { AdviceAnswer, AdviceRequest } from './advice.ts'
 import type { FeedbackItem, NewFeedback } from './feedback.ts'
+import type { FoxAction, FoxLogin } from './fox.ts'
 import type { GameAction, GameBrief, GameView, Introduction, NewGame } from './game.ts'
 import type { HistoryItem, HistoryKind, HistoryNote, OpenRecord } from './history.ts'
 import type { Guest, Registration, StoredState, User } from './people.ts'
@@ -72,6 +73,15 @@ export interface Api {
 
   'GET /api/feedback': Route<null, { items: FeedbackItem[] }>
   'POST /api/feedback': Route<NewFeedback, { no: number }>
+
+  /** Поток: каждое событие это FoxView целиком. */
+  'GET /api/fox/events': Route<null, never>
+  /** Пароль уходит только на Fox. */
+  'POST /api/fox/login': Route<FoxLogin, Nothing>
+  /** Забыть запомненный вход. */
+  'POST /api/fox/forget': Route<Nothing, Nothing>
+  'POST /api/fox/logout': Route<Nothing, Nothing>
+  'POST /api/fox/do': Route<FoxAction, Nothing>
 
   /** Подсказка сильной программы. */
   'POST /api/advice': Route<AdviceRequest, AdviceAnswer>

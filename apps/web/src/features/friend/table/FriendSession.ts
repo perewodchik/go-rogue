@@ -6,8 +6,8 @@ import type { GameAction, GameErrorBody, GameView, Introduction } from '@tropa/p
 import { createStore } from 'zustand'
 import { knock, rememberGame, seatName } from '../../../model/index.ts'
 import { errorText, listen, request, ServerError } from '../../../platform/index.ts'
-import type { Desk } from '../../../table/index.ts'
-import { BoardFollower, boardOf } from './BoardFollower.ts'
+import { boardOf, type Desk, type MoveFollower } from '../../../table/index.ts'
+import { followGame } from './BoardFollower.ts'
 import { newsOf } from './news.ts'
 import type { SessionState } from './session-state.ts'
 import { isMyTurn } from './status.ts'
@@ -23,7 +23,7 @@ export class FriendSession {
   readonly id: string
   readonly state
   private readonly desk: Desk
-  private readonly board: BoardFollower
+  private readonly board: MoveFollower<GameView>
   private asking = new AbortController()
   private closeStream: (() => void) | null = null
   private flashTimer?: ReturnType<typeof setTimeout>
@@ -32,7 +32,7 @@ export class FriendSession {
   constructor(desk: Desk, game: GameView) {
     this.id = game.id
     this.desk = desk
-    this.board = new BoardFollower(desk.table)
+    this.board = followGame(desk.table)
     this.state = createStore<SessionState>(() => ({
       game,
       isBusy: false,

@@ -1,5 +1,6 @@
 // Какое занятие какой экран открывает. Новый вид занятия: строка в nav/places.ts и строка здесь.
 import type { ReactNode } from 'react'
+import { FoxScreen } from '../features/fox/index.ts'
 import { FriendScreen } from '../features/friend/index.ts'
 import { LessonScreen, type Studies } from '../features/lesson/index.ts'
 import { MatchScreen } from '../features/match/index.ts'
@@ -36,6 +37,7 @@ const SCREENS: Screens = {
     />
   ),
   live: ({ id }) => <LiveScreen id={id} />,
+  fox: () => <FoxScreen />,
   replay: ({ replay, back }) => <ReplayScreen replay={replay} back={back} />,
 }
 

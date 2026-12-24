@@ -12,7 +12,7 @@ import { GONE, isUser } from './view.ts'
 const PAGE = 30
 const MAX_ITEMS = 20000
 const FOREVER = 9e15
-const KINDS: readonly (string | null | undefined)[] = ['bot', 'friend', 'guest', 'ogs', 'sgf']
+const KINDS: readonly (string | null | undefined)[] = ['bot', 'friend', 'guest', 'ogs', 'fox', 'sgf']
 
 interface Row {
   id: string

@@ -68,7 +68,7 @@ export class Person {
       headers: { Cookie: this.cookieHeader() },
     })
     const seen: GameView[] = []
-    void readEvents(response, (game) => seen.push(game))
+    void readEvents<GameView>(response, (game) => seen.push(game))
     return {
       seen,
       stop: () => closing.abort(),
@@ -78,6 +78,16 @@ export class Person {
         return last()!
       },
     }
+  }
+
+  /** Любой поток событий: список растёт сам. */
+  async follow<T>(path: string, signal: AbortSignal): Promise<T[]> {
+    const headers = { Cookie: this.cookieHeader() }
+    const response = await fetch(this.server.url + path, { signal, headers })
+    for (const cookie of response.headers.getSetCookie()) this.remember(cookie)
+    const seen: T[] = []
+    void readEvents<T>(response, (data) => seen.push(data))
+    return seen
   }
 
   private cookieHeader(): string {
@@ -92,13 +102,13 @@ export class Person {
   }
 }
 
-async function readEvents(response: Response, tell: (game: GameView) => void): Promise<void> {
+async function readEvents<T>(response: Response, tell: (data: T) => void): Promise<void> {
   let rest = ''
   try {
     for await (const chunk of response.body as unknown as AsyncIterable<Uint8Array>) {
       const parts = (rest + Buffer.from(chunk).toString()).split('\n\n')
       rest = parts.pop()!
-      for (const part of parts) if (part.startsWith('data: ')) tell(JSON.parse(part.slice(6)) as GameView)
+      for (const part of parts) if (part.startsWith('data: ')) tell(JSON.parse(part.slice(6)) as T)
     }
   } catch {
     // Поток закрыли.

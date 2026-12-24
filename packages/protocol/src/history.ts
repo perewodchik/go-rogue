@@ -2,7 +2,7 @@ import type { Color, Point } from '@tropa/go'
 import type { GameResult, Stones } from './game.ts'
 import type { Phrase } from './state.ts'
 
-export type HistoryKind = 'bot' | 'friend' | 'guest' | 'ogs' | 'sgf'
+export type HistoryKind = 'bot' | 'friend' | 'guest' | 'ogs' | 'fox' | 'sgf'
 export type Words = string | Phrase
 
 /** Игрок в записи. rank числом бывает у OGS. */
@@ -53,7 +53,7 @@ export type OpenRecord = Omit<HistoryItem, 'rec'> & {
 /** Что присылает браузер. Сервер берёт только понятное ему, поэтому поля необязательны. */
 export interface HistoryNote {
   id?: string
-  kind: 'bot' | 'ogs' | 'sgf'
+  kind: 'bot' | 'ogs' | 'fox' | 'sgf'
   n: number
   at?: number
   who?: string

@@ -14,7 +14,7 @@ export type Route =
   | { screen: 'trail'; district?: DistrictId }
   | { screen: 'book'; place: BookPlace }
   | { screen: 'drills' }
-  | { screen: 'play'; section?: 'friend' | 'live' }
+  | { screen: 'play'; section?: 'friend' | 'live' | 'fox' }
   | { screen: 'studio' }
   | { screen: 'account'; tab?: AccountTab; kind?: HistoryKind }
   /** Инструменты разработчика. page: страница внутри инструмента, её понимает он сам. */
@@ -70,5 +70,7 @@ export type Activity =
   | { kind: 'game'; id: string; back?: Route }
   /** Партия на OGS: своя или чужая. */
   | { kind: 'live'; id: number }
+  /** Партия на Fox. Она там одна, поэтому без номера. */
+  | { kind: 'fox' }
   /** back: куда вернуться. Без него на экран, с которого открыли. */
   | { kind: 'replay'; replay: Replay; back?: Route }

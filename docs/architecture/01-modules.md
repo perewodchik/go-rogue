@@ -269,13 +269,14 @@ stateDiagram-v2
 | `story` | Сюжет | `story` порядок реплик и ответы, `StoryScreen` | `ui/story.js` |
 | `lesson` | Урок и задачи за столом | `show`, `solve`, `questions` виды шагов, `refute` ответ на неверный ход, `lesson`, `problems`, `mix` занятия целиком | `ui/lesson.js` |
 | `drills` | Вкладка «Задачи» | `choose-main` какое дело главное, `next-lesson` что добавит урок, `topic-tasks` счёт по теме, `TopicCard`, `MainBanner` | `ui/drills.js` |
-| `play` | Вкладка «Играть» | Соперники, условия, три раздела. Содержимое разделов дают `friend` и `ogs` через `app` | `ui/play.js` |
+| `play` | Вкладка «Играть» | Соперники, условия, разделы. Их содержимое дают `friend`, `ogs` и `fox` через `app` | `ui/play.js` |
 | `match` | Партия с персонажем | `scenario` партия по порядку, `player-turn` ход и помощь, `rival-turn` ход соперника, `count` подсчёт и спор, `finish` что записать, `handicap-rule` авто-фора, `lines` реплики, `moments` и `review` разбор | `ui/match.js` |
 | `bots` | Турнир ботов, инструмент вкладки «Разработка» | `core/` расписание, партия, рейтинг Эло и вывод о порядке, `stage/` доска и управление, `results/` таблица и лестница | новое |
 | `dev` | Вкладка «Разработка» | Список инструментов и подсказка про F1. Сами инструменты перечислены в `app/dev-tools.tsx`: новый это папка в `features` и строка там | новое |
 | `design` | Каталог дизайн-системы, инструмент вкладки «Разработка» | `pages` список страниц, по папке на страницу; `parts/` лист, образец, «как надо и как не надо», копирование имени; `controls/forced-states` показывает кнопку наведённой и нажатой по её настоящим стилям | новое |
-| `friend` | Партия по ссылке | `pane/` вкладка: условия, приглашение, начатые партии, как запустить сервер; `table/` стол: `FriendSession` связь и действия, `BoardFollower` доска догоняет сервер, `news` и `status` что сказать, `GameSheet` лист от первого хода до итога, `HostCard` и `GuestCard` приглашение | `ui/friend.js` |
+| `friend` | Партия по ссылке | `pane/` вкладка: условия, приглашение, начатые партии, как запустить сервер; `table/` стол: `FriendSession` связь и действия, `BoardFollower` метки и земля на доске, `news` и `status` что сказать, `GameSheet` лист от первого хода до итога, `HostCard` и `GuestCard` приглашение | `ui/friend.js` |
 | `ogs` | OGS | `core/` без экрана: `session` вход и лампочка, `login`, `link` связь, `api`, `seek` поиск и вызов, `lists`, `OgsGame` партия по событиям, `clock`, `record`; `table/` стол: `LiveSession`, `GameSheet`, `OverSheet`, `status`; `lobby/` вкладка: `QuickGame`, `LoginCard`, `LiveNow` | `core/ogs.js`, `ui/live.js` |
+| `fox` | Fox | `core/`: `session` что происходит на Fox, поток от своего сервера и действия, `halls` выбранный зал, `clock`, `words` сила, залы и итоги словами, `record`; `lobby/` вкладка: `LoginCard`, `SearchCard`, `Hints` о рисках; `table/` стол: `FoxTable` ход и доска, `GameSheet`, `OverSheet`, `status` | новое |
 | `records` | Запись партии | `player` какой ход на доске, `ReplayScreen`, `replays` записи из истории, с сервера и из SGF в одном виде, `LinkedGameScreen` что лежит по адресу `#g/<номер>`, `SgfCard` открыть файл | `ui/live.js`, `ui/me.js` |
 | `book` | Книга | `shelf/` полка, `spread/` разворот с закладками, общий для обеих книг, `notes/` записки, `manual/` учебник, `player/` проигрыватель ходов | `ui/book.js` |
 | `skills` | Навыки | `SkillsScreen` темы и ступени, `SkillsBrief` они же на обзоре аккаунта, `NextTopic` совет, `TopicDetails` подробности темы | `ui/skills.js` |
@@ -317,6 +318,7 @@ stateDiagram-v2
 | `games/games.ts`, `owners.ts` | Позвать, сесть, ещё раз; что происходит с партиями, когда человек меняет имя или удаляет аккаунт |
 | `games/history.ts`, `note.ts` | История и записи, присланные браузером |
 | `advice/` | Подсказки KataGo: процесс, вопросы и ответы, установка `npm run katago`. Приложение спрашивает через `model/coach.ts`, а без программы думает само |
+| `fox/` | Партия на Fox, см. [04-server.md](../04-server.md#fox). `wire`, `frames` чтение и запись байтов; `names` номера сообщений; `Link` соединение, `enter` вход, `Gate` письма и пульс; `Search` поиск; `opening`, `clock`, `ending`, `FoxTable` партия; `FoxSession` один человек, `Foxes` все, `FoxLogins` запомненные входы |
 | `feedback/` | Замечания по файлам, `INDEX.md` |
 | `store/` | База, схема, переходы между версиями |
 

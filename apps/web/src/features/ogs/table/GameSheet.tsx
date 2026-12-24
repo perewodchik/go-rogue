@@ -4,8 +4,15 @@ import { Button, ButtonLink, Chips } from '@tropa/ui'
 import { useEffect, useState } from 'react'
 import { useStore } from 'zustand'
 import { rankText } from '../../../model/index.ts'
-import { PairSheet, type PlayerPlate, Players, PlayersStatus, SheetEnd } from '../../../table/index.ts'
-import { clockText, timeLeft } from '../core/clock.ts'
+import {
+  clockText,
+  PairSheet,
+  type PlayerPlate,
+  Players,
+  PlayersStatus,
+  SheetEnd,
+} from '../../../table/index.ts'
+import { timeLeft } from '../core/clock.ts'
 import { ogsNow } from '../core/link.ts'
 import type { GameShot } from '../core/OgsGame.ts'
 import { gameAddress } from '../core/record.ts'

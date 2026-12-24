@@ -1,11 +1,11 @@
 // Стол для двоих: приглашение, партия, подсчёт и итог.
 import { useI18n } from '@tropa/i18n'
 import type { GameView } from '@tropa/protocol'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useStore } from 'zustand'
 import { currentDistrict, getSaved } from '../../../model/index.ts'
 import { close, type Route } from '../../../nav/index.ts'
-import { PairSheet, SheetText, TableScreen, useDesk } from '../../../table/index.ts'
+import { PairSheet, SheetText, TableScreen, useDesk, useTitleCall } from '../../../table/index.ts'
 import { FriendSession } from './FriendSession.ts'
 import { GameSheet } from './GameSheet.tsx'
 import { GuestCard } from './GuestCard.tsx'
@@ -70,22 +70,4 @@ function Full() {
       </div>
     </PairSheet>
   )
-}
-
-/** Вкладка в стороне, а ход наш: зовём заголовком страницы. */
-function useTitleCall(isCalling: boolean): void {
-  const { t } = useI18n()
-  useEffect(() => {
-    if (!isCalling) return
-    const title = document.title
-    const show = () => {
-      document.title = document.hidden ? `● ${t('Ваш ход')}` : title
-    }
-    show()
-    document.addEventListener('visibilitychange', show)
-    return () => {
-      document.removeEventListener('visibilitychange', show)
-      document.title = title
-    }
-  }, [isCalling, t])
 }

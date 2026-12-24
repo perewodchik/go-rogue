@@ -130,7 +130,8 @@ button.row:hover {
   background: color-mix(in srgb, var(--accent), var(--paper) 82%);
 }
 
-.row .ogs {
+.row .ogs,
+.row .fox {
   background: color-mix(in srgb, var(--cloth), var(--paper) 82%);
 }
 

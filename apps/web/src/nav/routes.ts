@@ -12,6 +12,7 @@ export interface Address {
   hash: string
 }
 
+const PLAY_SECTIONS = ['friend', 'live', 'fox'] as const
 const ACCOUNT_TABS: readonly AccountTab[] = ['games', 'skills', 'settings', 'login', 'join']
 
 const decode = (text: string): string => {
@@ -45,11 +46,10 @@ function parseRoute(screen: string, [first, second]: string[]): Route | null {
     case 'drills':
     case 'studio':
       return { screen }
-    case 'play':
-      return {
-        screen,
-        ...((first === 'friend' || first === 'live') && { section: first }),
-      }
+    case 'play': {
+      const section = PLAY_SECTIONS.find((known) => known === first)
+      return { screen, ...(section && { section }) }
+    }
     case 'me': {
       const tab = ACCOUNT_TABS.find((known) => known === first)
       return {

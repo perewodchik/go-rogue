@@ -87,7 +87,7 @@ function forget({ redraw }: AccountHooks): void {
  */
 function sendGame(game: SavedGame): void {
   const { kind } = game
-  if (!getUser() || !game.rec || (kind !== 'bot' && kind !== 'ogs' && kind !== 'sgf')) return
+  if (!getUser() || !game.rec || kind === 'friend' || kind === 'guest') return
   request('POST /api/history', { ...game, kind }).catch(() => {})
 }
 function sendLang(): void {

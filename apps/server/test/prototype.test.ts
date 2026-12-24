@@ -3,6 +3,7 @@ import { existsSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { afterAll, expect, test } from 'vitest'
+import { MIGRATIONS } from '../src/store/schema.ts'
 import { type Answer, newPassword, Person } from './person.ts'
 import { TestServer } from './server.ts'
 import { playLine, seatTwo } from './table.ts'
@@ -88,7 +89,7 @@ test('папка данных прототипа открывается без �
     db.close()
     return { version: row, users }
   }
-  expect(version('tropa.db')).toEqual({ version: 1, users: 1 })
+  expect(version('tropa.db')).toEqual({ version: MIGRATIONS.length, users: 1 })
   expect(version('tropa-before-v1.db')).toEqual({ version: 0, users: 1 })
 })
 

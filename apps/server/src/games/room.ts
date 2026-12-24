@@ -3,15 +3,13 @@ import type { ServerResponse } from 'node:http'
 import type { Color } from '@tropa/go'
 import type { PlayerKey } from '../accounts/player.ts'
 import { need } from '../fault.ts'
+import { openStream, tell } from '../http/stream.ts'
 import type { GameState } from './state.ts'
 import { isHost, type Presence, sideOf, viewGame } from './view.ts'
 
 /** Столько ждём, прежде чем сказать «вышел»: страница могла просто перезагрузиться. */
 const AWAY = 5000
-const HEARTBEAT = 20e3
 const MAX_EYES = 200
-/** Кто не читает поток, того отключаем. */
-const MAX_UNREAD = 1 << 20
 
 interface Eye {
   res: ServerResponse
@@ -53,24 +51,16 @@ export class Room implements Presence {
 
   enter(game: GameState, keys: PlayerKey[], watcher: string, res: ServerResponse): void {
     need(this.eyes.size < MAX_EYES, 'slow', 429)
-    res.writeHead(200, {
-      'Content-Type': 'text/event-stream; charset=utf-8',
-      'Cache-Control': 'no-store',
-      'X-Accel-Buffering': 'no',
-    })
-    res.write('retry: 1500\n\n')
     const eye: Eye = { res, keys, watcher, side: sideOf(game, keys), host: isHost(game, keys) }
-    this.eyes.add(eye)
-    this.notePresence()
-    this.tell(game)
-    const beat = setInterval(() => res.write(': \n\n'), HEARTBEAT).unref()
-    res.on('close', () => {
-      clearInterval(beat)
+    openStream(res, () => {
       this.eyes.delete(eye)
       if (eye.side) this.notePresence()
       else this.tell(game)
       this.checkEmpty()
     })
+    this.eyes.add(eye)
+    this.notePresence()
+    this.tell(game)
   }
 
   /** Рассылает партию всем, каждому его глазами. */
@@ -78,8 +68,7 @@ export class Room implements Presence {
     for (const eye of this.eyes) {
       eye.side = sideOf(game, eye.keys)
       eye.host = isHost(game, eye.keys)
-      if (eye.res.writableLength > MAX_UNREAD) eye.res.destroy()
-      else eye.res.write(`data: ${JSON.stringify(viewGame(game, eye.keys, this))}\n\n`)
+      tell(eye.res, viewGame(game, eye.keys, this))
     }
   }
 

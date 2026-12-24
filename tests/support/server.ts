@@ -21,9 +21,15 @@ const MAIN = { old: 'design/concepts/tropa/server/server.mjs', new: 'apps/server
 export const portFor = ({ workerIndex }: { workerIndex: number }): number =>
   (target === 'new' ? 8260 : 8160) + Number(process.env['TROPA_PORTS'] ?? 0) + workerIndex
 
+interface StartOptions {
+  which?: Target
+  /** Не стирать данные прошлого запуска. */
+  keep?: boolean
+  env?: Record<string, string>
+}
 export async function startServer(
   port: number,
-  { which = target, keep = false }: { which?: Target; keep?: boolean } = {},
+  { which = target, keep = false, env: more = {} }: StartOptions = {},
 ): Promise<OwnServer> {
   const data = resolve(`.work/data/e2e-${port}`)
   if (!keep) rmSync(data, { recursive: true, force: true })
@@ -31,7 +37,7 @@ export async function startServer(
   const server = chosen ?? which
   const site = server === 'new' && which === 'old' ? ['--site', 'design/concepts/tropa'] : []
   // Сильная программа отвечает каждый раз немного по-разному, поэтому в сценариях её нет.
-  const env = { ...process.env, TROPA_KATAGO: 'off' }
+  const env = { ...process.env, TROPA_KATAGO: 'off', TROPA_FOX: 'off', ...more }
   const child = spawn(process.execPath, [MAIN[server], String(port), '--data', data, ...site], { env })
   await new Promise<void>((ready, fail) => {
     let said = ''

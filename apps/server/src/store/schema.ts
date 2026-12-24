@@ -39,4 +39,8 @@ export const MIGRATIONS: readonly string[] = [
   CREATE INDEX IF NOT EXISTS history_list ON history(owner, at DESC);
   CREATE INDEX IF NOT EXISTS history_id ON history(id);
   `,
+  // 2. Запомненные входы в Fox. hash: отпечаток метки браузера, box: зашифрованный вход.
+  `
+  CREATE TABLE fox_logins (hash TEXT PRIMARY KEY, box BLOB NOT NULL, seen INTEGER NOT NULL) STRICT;
+  `,
 ]

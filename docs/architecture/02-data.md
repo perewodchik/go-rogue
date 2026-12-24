@@ -76,7 +76,7 @@ interface SavedState {
 | `#book/notes`, `#book/notes/<n>`, `#book/notes/c<глава>` | Записки |
 | `#book/manual`, `#book/manual/c<часть>`, `#book/manual/<страница>` | Учебник |
 | `#drills` | Задачи |
-| `#play`, `#play/friend`, `#play/live` | Играть |
+| `#play`, `#play/friend`, `#play/live`, `#play/fox` | Играть |
 | `#studio` | Мастерская |
 | `#dev`, `#dev/design/<страница>`, `#dev/bots` | Разработка: каталог дизайн-системы и турнир ботов. Без отладки ведёт на тропу. Сюда же ведёт прежний `#play/bots` |
 | `#me`, `#me/games`, `#me/games/<вид>`, `#me/skills`, `#me/settings` | Аккаунт |
@@ -87,7 +87,7 @@ interface SavedState {
 type Route =
   | { screen: 'trail'; district?: DistrictId }
   | { screen: 'book'; at: BookPlace }
-  | { screen: 'play'; section?: 'friend' | 'live' }
+  | { screen: 'play'; section?: 'friend' | 'live' | 'fox' }
   | { screen: 'account'; tab?: 'games' | 'skills' | 'login'; kind?: GameKind }
   | { screen: 'dev'; tool?: string; page?: string }
   | { screen: 'drills' } | { screen: 'studio' } | { screen: 'game'; id: GameId }

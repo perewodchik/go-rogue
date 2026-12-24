@@ -23,7 +23,7 @@ export class TestServer {
     const child = fork(file, [String(this.port), '--data', this.data, ...site], {
       stdio: ['ignore', 'pipe', 'inherit', 'ipc'],
       execArgv: ['--disable-warning=ExperimentalWarning'],
-      env: { ...process.env, TROPA_KATAGO: 'off', ...env },
+      env: { ...process.env, TROPA_KATAGO: 'off', TROPA_FOX: 'off', ...env },
     })
     this.child = child
     return new Promise((ready, fail) => {

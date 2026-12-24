@@ -55,13 +55,3 @@ function periodsLeft(time: Reserve, main: number, spent: number): Pick<TimeLeft,
     note: n > 1 ? t('ещё {n} период|ещё {n} периода|ещё {n} периодов', { n }) : t('последний период'),
   }
 }
-
-const DAY = 86_400
-export function clockText(seconds: number): string {
-  if (seconds >= 2 * DAY) return i18n.now.t('{n} день|{n} дня|{n} дней', { n: Math.floor(seconds / DAY) })
-  const all = Math.ceil(seconds)
-  const hours = Math.floor(all / 3600)
-  const minutes = Math.floor(all / 60) % 60
-  const two = (value: number) => String(value).padStart(2, '0')
-  return hours ? `${hours}:${two(minutes)}:${two(all % 60)}` : `${minutes}:${two(all % 60)}`
-}
