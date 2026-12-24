@@ -42,7 +42,6 @@ export {
   findStep,
   hasMet,
   isDone,
-  kyuOf,
   lessonNumber,
   lessonOfPosition,
   nextNote,
@@ -59,3 +58,4 @@ export { rememberGame, seatName } from './friend-game.ts'
 export { findPerson, phraseText, rankText, sumText, wonBy } from './words.ts'
 export { resultMessage } from './game-result.ts'
 export { chosenName, heroIds, NO_NAME, playerName, setHero, usePlayerName } from './player.ts'
+export { kyuOf } from './kyu.ts'

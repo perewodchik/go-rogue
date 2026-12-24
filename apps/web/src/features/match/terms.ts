@@ -81,6 +81,14 @@ function duelTerms(id: string): Terms | null {
   })
 }
 
+/** Рынок делят его хозяева: первые позиции с Томой, последние с Фуми. В храме пока играет она же. */
+function localRival(index: number): PersonId {
+  const { stage } = positions[index]!
+  if (stage > 1) return 'fumi'
+  const local = positions.filter((position) => position.stage === stage)
+  return local.indexOf(positions[index]!) * 2 < local.length ? 'toma' : 'fumi'
+}
+
 function positionTerms(index: number): Terms | null {
   const position = positions[index]
   if (!position) return null
@@ -88,7 +96,7 @@ function positionTerms(index: number): Terms | null {
   const { id: theme, scene } = own ?? currentDistrict(getSaved())
   return readTerms({
     id: `pos-${index}`,
-    foe: position.stage ? 'toma' : 'mika',
+    foe: localRival(index),
     komi: DEFAULT_KOMI,
     scene,
     theme,

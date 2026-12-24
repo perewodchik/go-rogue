@@ -56,12 +56,6 @@ export function districtCount(state: Saved, district: District): Count {
 export const stagesOf = (district: District) =>
   program.filter(({ number }) => number === district.stage || (district.id === 'salon' && number === 6))
 
-/** Сила. Пока партий мало, это оценка по пройденной программе. */
-export function kyuOf(state: Saved): number {
-  const done = route.filter((step) => step.kind === 'lesson' && isDone(state, step.id)).length
-  return Math.max(18, 30 - Math.round((done * 12) / 46))
-}
-
 /** Встретился ли соперник на тропе или за доской. */
 export const hasMet = (state: Saved, who: PersonId): boolean =>
   route.some(

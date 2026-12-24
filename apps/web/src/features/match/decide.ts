@@ -4,7 +4,7 @@ import { type Color, otherColor } from '@tropa/go'
 import type { Decision, Why } from '../../table/index.ts'
 import { urgentMove } from './first-capture.ts'
 import type { Match } from './match.ts'
-import { timeToThink } from './style.ts'
+import { LONGEST_THOUGHT } from './style.ts'
 
 interface Decided extends Decision {
   /** Насколько второй ход похож на первый: 1 значит, что выбрать трудно. */
@@ -51,7 +51,7 @@ async function consider(match: Match, color: Color, style: Style): Promise<Thoug
   const urgent = terms.first ? urgentMove(board, color) : null
   if (urgent && Math.random() < 0.88)
     return { move: { point: urgent, win: 0.5, visits: 0, candidates: [] }, why: 'urgent' }
-  const move = await match.think(color, style, match.options.ms ?? timeToThink(board.size))
+  const move = await match.think(color, style, match.options.ms ?? LONGEST_THOUGHT)
   return { move, why: whyOf(move) }
 }
 function whyOf({ point, visits, candidates }: EngineMove): Why {

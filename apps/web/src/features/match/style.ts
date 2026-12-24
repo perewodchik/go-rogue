@@ -6,7 +6,10 @@ export function styleOf(rival: string): Style {
   const style = STYLES[rival as StyleId] ?? STYLES.nao
   if (rival !== 'nao') return style
   const wins = Object.values(getSaved().beat).reduce((sum, record) => sum + record.w, 0)
-  return { ...style, visits: 260 + 90 * wins }
+  return { ...style, visits: style.visits + 60 * wins }
 }
-/** Сколько миллисекунд соперник думает самое большее. */
-export const timeToThink = (size: number): number => (size > 9 ? 2400 : 1400)
+/**
+ * Сколько миллисекунд соперник думает самое большее. Силу задаёт число вариантов, а это запас
+ * для очень медленных телефонов: на обычном ход занимает доли секунды.
+ */
+export const LONGEST_THOUGHT = 6000

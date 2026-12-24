@@ -9,6 +9,8 @@ export interface Style {
   solid: number
   /** Как часто берёт не лучший ход, а один из соседних по силе. */
   slack: number
+  /** Как охотно проверяет неизученные ходы. Больше: смотрит шире, но каждый ход видит хуже. */
+  explore: number
 }
 
 export interface MoveRequest {

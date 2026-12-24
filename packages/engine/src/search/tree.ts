@@ -34,7 +34,7 @@ export function expand(node: TreeNode, grid: Grid, side: Side, style: Style): vo
 }
 
 /** Самый многообещающий ход: свои исходы, исходы из доигрываний и надбавка за неизученность. */
-function mostPromising(node: TreeNode): TreeNode {
+function mostPromising(node: TreeNode, explore: number): TreeNode {
   let best = node.children![0]!
   let bestValue = -1
   const log = Math.log(node.visits + 1)
@@ -43,7 +43,7 @@ function mostPromising(node: TreeNode): TreeNode {
     const trust = loose.visits / (loose.visits + visits + (loose.visits * visits) / 400 + 1e-6)
     const own = visits ? child.wins / visits : 0.5
     const value =
-      (1 - trust) * own + trust * (loose.wins / loose.visits) + 0.28 * Math.sqrt(log / (visits + 1)) * 0.5
+      (1 - trust) * own + trust * (loose.wins / loose.visits) + explore * Math.sqrt(log / (visits + 1)) * 0.5
     if (value > bestValue) {
       bestValue = value
       best = child
@@ -66,7 +66,7 @@ export function visit(root: TreeNode, start: Grid, toMove: Side, { komi, style, 
   let node = root
   let side = toMove
   while (node.children?.length) {
-    node = mostPromising(node)
+    node = mostPromising(node, style.explore)
     grid.play(node.move, side)
     firstBy[node.move] ||= side
     path.push(node)
