@@ -3,6 +3,7 @@ import { readFileSync, realpathSync, statSync, type Stats } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { extname, join, relative, sep } from 'node:path'
 import { gzipSync } from 'node:zlib'
+import { PAGES, PATHS_MARK, SERVER_MARK } from '@tropa/protocol'
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -27,7 +28,7 @@ const TYPES: Record<string, string> = {
 const CLOSED = [/^server(\/|$)/, /^tools(\/|$)/, /^review(\/|$)/, /^art\/raw(\/|$)/, /^node_modules(\/|$)/]
 
 const FORBIDDEN_CHARS = /[\\:%~\u0000-\u001f<>"|?*]/
-const SERVER_MARK = '<meta name="tropa-server" content="1">\n</head>'
+const MARK = `<meta name="${SERVER_MARK}" content="${PATHS_MARK}">\n</head>`
 
 interface Found {
   real: string
@@ -64,11 +65,18 @@ function findFile(base: string, path: string): Found | null {
   return stats.isFile() ? { real, rel, type, stats } : null
 }
 
-/** По этой метке страница узнаёт, что за ней свой сервер. */
-function readBody(file: Found): Buffer {
+/** Адрес вида /trail/temple: на нём ту же страницу рисует приложение. Возвращает путь от него к корню. */
+function rootFrom(path: string): string | null {
+  const [first, ...rest] = path.slice(1).split('/')
+  const isPage = PAGES.includes(first!) && rest.every((part) => /^[\w%-]*$/.test(part))
+  return isPage ? '../'.repeat(rest.length) || './' : null
+}
+
+/** По метке страница узнаёт, что за ней свой сервер. Файлы свои она ищет от корня. */
+function readBody(file: Found, root: string): Buffer {
   const body = readFileSync(file.real)
   if (file.rel !== 'index.html') return body
-  return Buffer.from(body.toString('utf8').replace('</head>', SERVER_MARK))
+  return Buffer.from(body.toString('utf8').replace('</head>', MARK).replaceAll('="./', `="${root}`))
 }
 
 export function staticFiles(root: string) {
@@ -76,7 +84,8 @@ export function staticFiles(root: string) {
   const packed = new Map<string, { tag: string; body: Buffer }>()
 
   return (req: IncomingMessage, res: ServerResponse, path: string): void => {
-    const file = findFile(base, path)
+    const root = rootFrom(path)
+    const file = findFile(base, root ? '/index.html' : path)
     if (!file) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' })
       res.end('Не найдено')
@@ -98,10 +107,10 @@ export function staticFiles(root: string) {
       res.end()
       return
     }
-    const key = file.rel + zip
+    const key = `${file.rel}${zip}${root ?? ''}`
     let entry = packed.get(key)
     if (entry?.tag !== tag) {
-      const body = readBody(file)
+      const body = readBody(file, root ?? './')
       entry = { tag, body: zip ? gzipSync(body) : body }
       if (text) packed.set(key, entry)
     }

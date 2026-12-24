@@ -2,7 +2,7 @@
 import { type Frame, sizesOf } from './frame.ts'
 import { bezier, sweep, withLength } from './geometry.ts'
 import { type Place, softOf } from './lay-road.ts'
-import { gateObstacle, layTail } from './tail.ts'
+import { gateObstacle, layTail, ticketObstacles } from './tail.ts'
 import type { RoadLayout } from './types.ts'
 
 /** Место для рассказа: левый край, ширина, ширина первой строки. x: где идёт дорога. */
@@ -48,10 +48,12 @@ export function layPlain({ frame, vista, tail: toGate = layTail }: Place, bottom
     road,
     length: road.at(-1)!.l,
     gate: tail.gate,
+    ticket: tail.ticket,
     low: tail.low,
     half: width / 2 - 20,
     hard: [
       gateObstacle(tail.gate),
+      ...ticketObstacles(tail.ticket),
       { x: -width / 2, y: -50, w: phone ? width : x - sizes.road / 2 - 20 + width / 2, h: bottom },
     ],
     soft: softOf(road, sizes.road),

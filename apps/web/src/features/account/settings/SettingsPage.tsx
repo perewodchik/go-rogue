@@ -31,9 +31,6 @@ function AppCard({ onNote }: { onNote(): void }) {
       </div>
       <LookSwitches only={['sound', 'coords']} />
       <div className={styles['list']}>
-        <button type="button" onClick={() => go({ screen: 'studio' })}>
-          {t('Мастерская')}
-        </button>
         {isDebug() && (
           <button type="button" onClick={() => go({ screen: 'dev' })}>
             {t('Разработка')}

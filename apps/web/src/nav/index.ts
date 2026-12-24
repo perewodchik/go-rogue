@@ -1,3 +1,4 @@
+export { fullAddress, hrefOf, readAddress } from './address-bar.ts'
 export { escape, useEscape } from './escape.ts'
 export {
   arrive,
@@ -18,4 +19,4 @@ export {
   usePlace,
 } from './navigation.ts'
 export type * from './places.ts'
-export { formatRoute, gameHash, gameUrl, parseAddress } from './routes.ts'
+export { formatRoute, gamePath, parseAddress } from './routes.ts'

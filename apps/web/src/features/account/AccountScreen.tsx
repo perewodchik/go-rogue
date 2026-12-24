@@ -1,4 +1,4 @@
-// Аккаунт: обзор, партии, навыки и настройки. Вход и регистрация на отдельной странице без вкладок.
+// Аккаунт: обзор, партии, навыки, мастерская и настройки. У входа и регистрации своя страница без вкладок.
 import { useI18n } from '@tropa/i18n'
 import { Page, Tabs } from '@tropa/ui'
 import type { ReactNode } from 'react'
@@ -19,11 +19,13 @@ export interface AccountScreenProps {
   skills: ReactNode
   advice: ReactNode
   brief: ReactNode
+  /** Мастерская: чем играют. */
+  studio: ReactNode
   /** Открыть форму замечания. */
   onNote(): void
 }
 
-export function AccountScreen({ tab, kind, skills, advice, brief, onNote }: AccountScreenProps) {
+export function AccountScreen({ tab, kind, skills, advice, brief, studio, onNote }: AccountScreenProps) {
   const { t } = useI18n()
   if (tab === 'login' || tab === 'join')
     return (
@@ -45,6 +47,7 @@ export function AccountScreen({ tab, kind, skills, advice, brief, onNote }: Acco
           { id: 'home', label: t('Обзор') },
           { id: 'games', label: t('Партии') },
           { id: 'skills', label: t('Навыки') },
+          { id: 'studio', label: t('Мастерская') },
           { id: 'settings', label: t('Настройки') },
         ]}
         active={active}
@@ -53,6 +56,7 @@ export function AccountScreen({ tab, kind, skills, advice, brief, onNote }: Acco
       {active === 'home' && <Home advice={advice} skills={brief} />}
       {active === 'games' && <GamesLog kind={kind} />}
       {active === 'skills' && skills}
+      {active === 'studio' && studio}
       {active === 'settings' && <SettingsPage onNote={onNote} />}
     </Page>
   )

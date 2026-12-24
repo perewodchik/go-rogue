@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto'
 import { globSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve, sep } from 'node:path'
+import { PAGES } from '@tropa/protocol'
 import type { Plugin } from 'vite'
 
 export function offline(): Plugin {
@@ -21,7 +22,7 @@ export function offline(): Plugin {
       const hash = createHash('sha1').update(rules)
       for (const file of files) hash.update(file).update(readFileSync(join(folder, file)))
       const version = hash.digest('hex').slice(0, 12)
-      const head = `const VERSION = '${version}'\nconst FILES = ${JSON.stringify(files)}\n`
+      const head = `const VERSION = '${version}'\nconst FILES = ${JSON.stringify(files)}\nconst PAGES = ${JSON.stringify(PAGES)}\n`
       writeFileSync(join(folder, 'sw.js'), head + rules)
     },
   }

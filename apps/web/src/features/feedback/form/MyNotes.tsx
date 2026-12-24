@@ -87,8 +87,9 @@ export function MyNotes({ sectionName }: { sectionName(id: string): string | und
 
 /** Раздел словами, а за столом ещё название занятия. */
 function placeOf(page: string, sectionName: (id: string) => string | undefined): string {
-  const [hash = '', more] = page.split(' · ')
-  return [sectionName(hash.replace('#', '').split('/')[0]!), more].filter(Boolean).join(': ')
+  const [path = '', more] = page.split(' · ')
+  // Прежние замечания записаны с «#».
+  return [sectionName(path.replace(/^[#/]/, '')), more].filter(Boolean).join(': ')
 }
 
 function NoteRow({ row, place }: { row: Row; place: string }) {

@@ -41,7 +41,7 @@ const PLACES: [hash: string, scrolled: number][] = [
   ['book/manual/ladder', 1],
   ['drills', 1],
   ['play', 1],
-  ['studio', 1],
+  ['me/studio', 1],
   ['me', 1],
   ['me/skills', 1],
 ]

@@ -25,6 +25,9 @@ const spyOnShot = (page: Page) =>
       return text
     }
   })
+/** Прототип записывал место со знаком «#». */
+const at = (path: string) => (target === 'new' ? '/' : '#') + path
+
 async function enter(page: Page, hash = '', name = 'Аграфена'): Promise<FeedbackForm> {
   await keepFonts(page.context())
   await closeOgs(page.context())
@@ -37,7 +40,7 @@ async function enter(page: Page, hash = '', name = 'Аграфена'): Promise<
 }
 
 test('Ф-1 Ф-3 Ф-5 Ф-7 F2, снимок, пометки, отправка и ответ', async ({ page }) => {
-  const feedback = await enter(page, 'studio')
+  const feedback = await enter(page, 'me/studio')
   await page.keyboard.press('F2')
   await expect(feedback.text).toBeFocused()
   await page.keyboard.press('Control+Enter')
@@ -56,8 +59,14 @@ test('Ф-1 Ф-3 Ф-5 Ф-7 F2, снимок, пометки, отправка и 
   await expect(feedback.form).toBeHidden()
 
   const [note] = writtenNotes(server.data)
-  expect(note).toMatchObject({ no: 1, text: 'Доска слишком светлая', page: '#studio', done: null })
-  expect(note!.ctx).toMatchObject({ tab: 'studio', lang: 'ru', theme: expect.any(String), server: true })
+  expect(note).toMatchObject({ no: 1, text: 'Доска слишком светлая', page: at('me/studio'), done: null })
+  expect(note!.ctx).toMatchObject({
+    tab: 'me',
+    args: ['studio'],
+    lang: 'ru',
+    theme: expect.any(String),
+    server: true,
+  })
   expect(note!.ctx.marks).toHaveLength(1)
   expect(note!.ctx.marks![0]!.on).toContain(' > ')
   const { width, height } = page.viewportSize()!
@@ -87,7 +96,7 @@ test('Ф-2 черновик переживает другой раздел и п
   await feedback.shoot()
   await feedback.circle(0.5, 0.5)
   await page.getByRole('button', { name: 'Книга' }).click()
-  await expect(page).toHaveURL(/#book$/)
+  await expect(page).toHaveURL(/[#/]book$/)
   await expect(feedback.text).toHaveValue('Первая мысль')
   await page.waitForTimeout(600)
   await page.reload()
@@ -191,7 +200,7 @@ test('Ф-6 без сервера всё скачивается одним фай
   expect(file.suggestedFilename()).toMatch(/^tropa-zamechaniya-[\d-]+\.html$/)
   const html = readFileSync(await file.path(), 'utf8')
   const json = html.match(/id="tropa-feedback">(.*)<\/script>/)![1]!
-  expect(JSON.parse(json)).toMatchObject([{ no: 1, text: 'Из файла <b>', page: '#book', shot: '#shot-1' }])
+  expect(JSON.parse(json)).toMatchObject([{ no: 1, text: 'Из файла <b>', page: at('book'), shot: '#shot-1' }])
   expect(html).toContain('<img id="shot-1" src="data:image/jpeg')
   expect(html).toContain('Из файла &lt;b&gt;')
 })

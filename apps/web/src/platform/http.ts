@@ -5,24 +5,8 @@ import {
   type ErrorCode,
   type RequestOf,
   type ResponseOf,
-  SERVER_MARK,
 } from '@tropa/protocol'
-
-/** Метку в страницу ставит сам сервер. */
-export const hasServer = (): boolean =>
-  typeof document !== 'undefined' &&
-  /^https?:$/.test(location.protocol) &&
-  !!document.querySelector(`meta[name="${SERVER_MARK}"]`)
-
-/** Адрес страницы без своего раздела и файла: от него считаются запросы и ссылки на партии. */
-export const siteUrl = (): string => location.href.split(/[?#]/)[0]!.replace(/[^/]*$/, '')
-
-/** Страница открыта на этом же компьютере: ссылка на неё у других не откроется. */
-export const isLocalSite = (): boolean =>
-  /^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost)$/.test(location.hostname)
-
-/** Страницу открыли по адресу домашней сети. */
-export const isHomeNetwork = (): boolean => /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(location.hostname)
+import { hasServer, siteUrl } from './site.ts'
 
 /** Отказ сервера или связи. Слова подбирает errorText. */
 export class ServerError extends Error {

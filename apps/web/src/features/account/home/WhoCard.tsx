@@ -21,7 +21,13 @@ export function WhoCard({ games }: { games: number }) {
       <div className={styles['about']}>
         <div className={styles['name']}>
           <h1>{name}</h1>
-          <p>{login ? t('Логин: {l}', { l: login }) : t('Гость на тропе')}</p>
+          <p>
+            {!login
+              ? t('Гость на тропе')
+              : login === name
+                ? t('Это ваш логин')
+                : t('Логин: {l}', { l: login })}
+          </p>
         </div>
         <Facts games={games} />
       </div>

@@ -3,7 +3,7 @@ import { heroes } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Button, Card, Field, NoteBox, Segmented } from '@tropa/ui'
 import { type CSSProperties, useEffect, useRef } from 'react'
-import { artUrl, useAccount, useSaved } from '../../../model/index.ts'
+import { artUrl, chosenName, useAccount, useSaved } from '../../../model/index.ts'
 import { goAfterLogin, turnTo } from '../../../nav/index.ts'
 import { LangPicker } from '../../../table/index.ts'
 import styles from './EntryPage.module.css'
@@ -62,9 +62,7 @@ function Entry({ isNew }: { isNew: boolean }) {
     <div ref={body} className={styles['body']}>
       <h1>{isNew ? t('Новый аккаунт') : t('Вход в аккаунт')}</h1>
       <p className={styles['soft']}>
-        {t(
-          'С аккаунтом прогресс и история партий доступны на всех ваших устройствах, а друзья видят ваше имя.',
-        )}{' '}
+        {t('С аккаунтом прогресс и история партий доступны на всех ваших устройствах.')}{' '}
         {isNew && t('Всё, что вы уже прошли здесь, перейдёт в новый аккаунт.')}
       </p>
       <Segmented
@@ -85,6 +83,8 @@ function Entry({ isNew }: { isNew: boolean }) {
 function Fields({ isNew }: { isNew: boolean }) {
   const { t } = useI18n()
   const entry = useEntry(isNew)
+  // Имя гость мог выбрать раньше: тогда соперник по-прежнему видит его, а не логин.
+  const loginNote = chosenName() ? t('От 3 до 20 знаков.') : t('От 3 до 20 знаков. Так вас увидит соперник.')
   return (
     <form
       ref={entry.form}
@@ -101,20 +101,9 @@ function Fields({ isNew }: { isNew: boolean }) {
         spellCheck={false}
         value={entry.login}
         onChange={({ target }) => entry.changeLogin(target.value)}
-        note={isNew ? t('От 3 до 20 знаков. Его видите только вы.') : ''}
+        note={isNew ? loginNote : ''}
         error={entry.flaw.at('login')}
       />
-      {isNew && (
-        <Field
-          label={t('Имя')}
-          name="name"
-          maxLength={24}
-          autoComplete="nickname"
-          value={entry.name}
-          onChange={({ target }) => entry.changeName(target.value)}
-          note={t('Так вас увидит соперник. Можно оставить пустым.')}
-        />
-      )}
       <SecretField
         label={t('Пароль')}
         name="password"

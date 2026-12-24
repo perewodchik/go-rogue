@@ -11,6 +11,7 @@ import {
   TextInput,
 } from '@tropa/ui'
 import { useState } from 'react'
+import { hrefOf } from '../../../nav/index.ts'
 import { Rule, Sample, Samples, Section } from '../parts/Section.tsx'
 import { ButtonStates } from './ButtonStates.tsx'
 import styles from './controls.module.css'
@@ -42,7 +43,7 @@ export function ControlsPage() {
             </Button>
           </Sample>
           <Sample name="ButtonLink" when="Ведёт на другой сайт, но стоит среди кнопок.">
-            <ButtonLink href="#dev/design/controls" icon="external">
+            <ButtonLink href={hrefOf('dev/design/controls')} icon="external">
               Партия на OGS
             </ButtonLink>
           </Sample>

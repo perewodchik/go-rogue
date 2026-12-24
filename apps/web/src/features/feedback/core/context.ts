@@ -1,7 +1,7 @@
 // Что происходило на странице: уходит вместе с текстом, чтобы ошибку можно было повторить.
 import { i18n } from '@tropa/i18n'
 import { currentDistrict, getSaved, getUser, isOnline, NO_NAME } from '../../../model/index.ts'
-import { type Activity, formatRoute, getPlace } from '../../../nav/index.ts'
+import { type Activity, formatRoute, getPlace, readAddress } from '../../../nav/index.ts'
 import { hideNames, prefersCalm } from '../../../platform/index.ts'
 import { currentDesk } from '../../../table/index.ts'
 
@@ -59,7 +59,7 @@ export function describeScreen() {
   return {
     tab,
     args,
-    hash: location.hash,
+    path: readAddress(),
     district: route.screen === 'trail' ? (route.district ?? currentDistrict(saved).id) : undefined,
     scroll: Math.round(main?.scrollTop ?? 0),
     size: [innerWidth, innerHeight],
@@ -80,8 +80,9 @@ export function describeScreen() {
 export type ScreenContext = ReturnType<typeof describeScreen>
 
 /** Где это было, одной строкой: раздел, а за столом ещё название и шаг. */
-export function pageOf({ hash, tab, table }: ScreenContext): string {
-  if (!table) return hash || `#${tab}`
+export function pageOf({ path, tab, table }: ScreenContext): string {
+  const page = `/${path || tab}`
+  if (!table) return page
   const what = [table.title ?? table.says ?? i18n.now.t('За столом'), table.step].filter(Boolean).join(', ')
-  return `${hash || `#${tab}`} · ${what.slice(0, 90)}`
+  return `${page} · ${what.slice(0, 90)}`
 }

@@ -3,7 +3,6 @@ import { useI18n } from '@tropa/i18n'
 import { Button, cx, Portrait } from '@tropa/ui'
 import { faceOf, isDone, type Saved } from '../../../model/index.ts'
 import type { RoadLayout } from '../layout/types.ts'
-import { ticketWidth } from '../page-height.ts'
 import type { Travel } from '../travel.ts'
 import { Arch } from './Arch.tsx'
 import about from '../StepAbout.module.css'
@@ -30,7 +29,11 @@ export function Gate({ here, next, state, layout, onTravel }: GateProps) {
   return (
     <div className={styles['gate']} data-gate={isOpen ? 'open' : 'shut'}>
       <Arch gate={layout.gate} here={here} next={next} />
-      <div className={styles['ticket']} data-ticket style={ticketPlace(layout)}>
+      <div
+        className={cx(styles['ticket'], layout.ticket.isBeside && styles['beside'])}
+        data-ticket
+        style={ticketPlace(layout)}
+      >
         <p className={styles['kicker']}>{t('Дальше по дороге')}</p>
         <h2>{t(next.name)}</h2>
         <div className={cx(about['row'], styles['words'])}>
@@ -45,9 +48,8 @@ export function Gate({ here, next, state, layout, onTravel }: GateProps) {
   )
 }
 
-/** Карточка под воротами, на одной оси с ними. */
-const ticketPlace = ({ gate, frame, low }: RoadLayout) => ({
-  left: `calc(var(--cx) + ${Math.round(gate.x)}px)`,
-  top: Math.round(low + 14),
-  width: ticketWidth(frame),
+const ticketPlace = ({ ticket: { x, y, w } }: RoadLayout) => ({
+  left: `calc(var(--cx) + ${Math.round(x)}px)`,
+  top: Math.round(y),
+  width: w,
 })

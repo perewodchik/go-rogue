@@ -69,30 +69,35 @@ interface SavedState {
 
 ## Адреса
 
+Свой сервер отдаёт страницу по любому из этих адресов, список первых слов общий: `PAGES` в `packages/protocol`. Что по адресу показать, решает приложение.
+
 | Адрес | Экран |
 |---|---|
-| пусто, `#trail`, `#trail/<район>` | Тропа |
-| `#book` | Полка |
-| `#book/notes`, `#book/notes/<n>`, `#book/notes/c<глава>` | Записки |
-| `#book/manual`, `#book/manual/c<часть>`, `#book/manual/<страница>` | Учебник |
-| `#drills` | Задачи |
-| `#play`, `#play/friend`, `#play/live`, `#play/fox` | Играть |
-| `#studio` | Мастерская |
-| `#dev`, `#dev/design/<страница>`, `#dev/bots` | Разработка: каталог дизайн-системы и турнир ботов. Без отладки ведёт на тропу. Сюда же ведёт прежний `#play/bots` |
-| `#me`, `#me/games`, `#me/games/<вид>`, `#me/skills`, `#me/settings` | Аккаунт |
-| `#me/login`, `#me/join` | Вход и регистрация, отдельная страница |
-| `#g/<партия>` | Стол поверх вкладки «Играть»: партия по ссылке или запись |
+| `/`, `/trail`, `/trail/<район>` | Тропа |
+| `/book` | Полка |
+| `/book/notes`, `/book/notes/<n>`, `/book/notes/c<глава>` | Записки |
+| `/book/manual`, `/book/manual/c<часть>`, `/book/manual/<страница>` | Учебник |
+| `/drills` | Задачи |
+| `/play`, `/play/friend`, `/play/live`, `/play/fox` | Играть |
+| `/dev`, `/dev/design/<страница>`, `/dev/bots` | Разработка: каталог дизайн-системы и турнир ботов. Без отладки ведёт на тропу. Сюда же ведёт прежний `/play/bots` |
+| `/me`, `/me/games`, `/me/games/<вид>`, `/me/skills`, `/me/studio`, `/me/settings` | Аккаунт. Прежний адрес мастерской `#studio` ведёт в `/me/studio` |
+| `/me/login`, `/me/join` | Вход и регистрация, отдельная страница |
+| `/g/<партия>` | Стол поверх вкладки «Играть»: партия по ссылке или запись |
+
+Раньше раздел стоял после `#`: `/#g/<партия>`. Такие ссылки открывают то же место, и адрес сразу становится новым. Без своего сервера (файл на диске, Python, простой хостинг) страницу по адресу `/trail` никто не отдаст, там раздел по-прежнему стоит после `#`. Узнаёт это приложение по метке `tropa-server` со значением `2`: у сервера прежней версии там `1`.
+
+Файлы сайта ищутся от корня (`siteUrl`), а не от адреса страницы: на `/trail/temple` сервер поправляет ссылки в странице, без сети то же делает `sw.js`.
 
 ```ts
 type Route =
   | { screen: 'trail'; district?: DistrictId }
   | { screen: 'book'; at: BookPlace }
   | { screen: 'play'; section?: 'friend' | 'live' | 'fox' }
-  | { screen: 'account'; tab?: 'games' | 'skills' | 'login'; kind?: GameKind }
+  | { screen: 'account'; tab?: 'games' | 'skills' | 'studio' | 'settings' | 'login' | 'join'; kind?: GameKind }
   | { screen: 'dev'; tool?: string; page?: string }
-  | { screen: 'drills' } | { screen: 'studio' } | { screen: 'game'; id: GameId }
+  | { screen: 'drills' }
 
-parseRoute(hash: string): Route      // неизвестное превращается в тропу
+parseAddress(path: string): Address  // неизвестное превращается в тропу
 formatRoute(route: Route): string
 ```
 

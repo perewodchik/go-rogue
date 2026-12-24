@@ -2,8 +2,9 @@
 // какой экран нарисовать, решает app.
 import type { DistrictId } from '@tropa/content'
 import { create } from 'zustand'
+import { isSame, readAddress, writeAddress } from './address-bar.ts'
 import type { Activity, Route } from './places.ts'
-import { type Address, formatRoute, gameHash, parseAddress } from './routes.ts'
+import { type Address, formatRoute, gamePath, parseAddress } from './routes.ts'
 
 export interface Place {
   route: Route
@@ -14,7 +15,8 @@ export interface Place {
   /** Растут с каждым переходом: экран и занятие открываются заново, даже если адрес тот же. */
   visit: number
   sitting: number
-  hash: string
+  /** Адрес экрана без корня сайта. */
+  path: string
   /** Откуда ушли заниматься: шаг тропы или остановка на ветке. Туда вернётся взгляд. */
   origin: string | null
   /** Шаг, который только что прошли. Тропа положит на него камень. */
@@ -29,22 +31,12 @@ export const usePlace = create<Place>()(() => ({
   activity: null,
   visit: 0,
   sitting: 0,
-  hash: '',
+  path: '',
   origin: null,
   fresh: null,
   paint: null,
 }))
 export const getPlace = (): Place => usePlace.getState()
-
-const trim = (hash: string) => hash.replace(/\/+$/, '')
-function writeHash(hash: string, replace: boolean): void {
-  if (trim(location.hash.slice(1)) === trim(hash)) return
-  try {
-    history[replace ? 'replaceState' : 'pushState'](null, '', `#${hash}`)
-  } catch {
-    // В чужой рамке адрес менять нельзя.
-  }
-}
 
 const isEntry = (route: Route) =>
   route.screen === 'account' && (route.tab === 'login' || route.tab === 'join')
@@ -57,7 +49,7 @@ function rememberEntry(next: Route): void {
   else if (visit && !isEntry(route)) before = route
 }
 
-function enter({ route, hash, game }: Address, replace: boolean, back?: Route): void {
+function enter({ route, path, game }: Address, replace: boolean, back?: Route): void {
   const activity: Activity | null =
     game === undefined ? null : { kind: 'game', id: game, ...(back && { back }) }
   rememberEntry(route)
@@ -65,31 +57,31 @@ function enter({ route, hash, game }: Address, replace: boolean, back?: Route): 
   usePlace.setState(({ visit, sitting, route: old }) => ({
     route,
     previous: visit ? old.screen : null,
-    hash,
+    path,
     activity,
     visit: visit + 1,
     sitting: sitting + 1,
     paint: null,
   }))
   // Районы тропы листают, как страницу: каждый в историю не пишем.
-  writeHash(hash, replace || (wasTrail && route.screen === 'trail'))
+  writeAddress(path, replace || (wasTrail && route.screen === 'trail'))
 }
 
 /** replace: не добавлять шаг в историю браузера. */
 export function go(route: Route, { replace = false } = {}): void {
-  enter({ route, hash: formatRoute(route) }, replace)
+  enter({ route, path: formatRoute(route) }, replace)
 }
 /** Экран уточнил, что показывает: сюда вернёт «Встать из-за стола». Адрес остаётся как набран. */
 export const settle = (route: Route): void => usePlace.setState({ route })
 /** Раздел того же экрана: адрес новый, а экран не открывается заново. */
 export function turnTo(route: Route, { replace = false } = {}): void {
-  const hash = formatRoute(route)
-  usePlace.setState({ route, hash })
-  writeHash(hash, replace)
+  const path = formatRoute(route)
+  usePlace.setState({ route, path })
+  writeAddress(path, replace)
 }
 /** Партия по ссылке или запись из истории. */
 export function openGame(id: string, back?: Route): void {
-  enter({ route: { screen: 'play' }, hash: gameHash(id), game: id }, false, back)
+  enter({ route: { screen: 'play' }, path: gamePath(id), game: id }, false, back)
 }
 
 export function loginThenGame(id: string): void {
@@ -129,10 +121,11 @@ export const arrive = (): void => usePlace.setState({ origin: null, fresh: null 
 /** Открывает экран из адреса и следит за кнопками «Назад» и «Вперёд». */
 export function followAddress(): () => void {
   const follow = () => {
-    const hash = location.hash.slice(1)
-    if (trim(hash) !== trim(getPlace().hash)) enter(parseAddress(hash), true)
+    const path = readAddress()
+    if (isSame(path, getPlace().path)) writeAddress(path, true)
+    else enter(parseAddress(path), true)
   }
-  enter(parseAddress(location.hash.slice(1)), true)
+  enter(parseAddress(readAddress()), true)
   addEventListener('popstate', follow)
   addEventListener('hashchange', follow)
   return () => {

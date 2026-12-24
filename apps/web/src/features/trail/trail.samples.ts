@@ -76,7 +76,8 @@ export const oldTail: LayTail = (x, y, { phone, width }) => {
   }
   const gate = { x: x + side * 2 * turn, y: bottom - 34, side, scale: phone ? 0.74 : narrow ? 0.94 : 1.08 }
   points.push({ x: gate.x, y: gate.y - 8 })
-  return { points, gate, low: bottom + turn * 1.04 + 50 }
+  const low = bottom + turn * 1.04 + 50
+  return { points, gate, ticket: { x: gate.x, y: low + 14, w: 300, isBeside: false }, low }
 }
 
 /** Раскладка для строки образца. */

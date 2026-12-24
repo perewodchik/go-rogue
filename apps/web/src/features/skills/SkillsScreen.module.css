@@ -58,6 +58,12 @@
   border-radius: var(--r-12);
   line-height: 1.25;
   text-align: left;
+  transition: background var(--time-hover);
+}
+
+/* Полоса наведения не слипается с выбранной строкой. */
+.row + .row {
+  margin-top: var(--s-4);
 }
 
 .row span {
@@ -94,13 +100,30 @@
   flex: none;
 }
 
-.row:hover,
-.picked {
-  background: var(--paper2);
+.row:hover {
+  background: color-mix(in srgb, var(--paper2), var(--line) 45%);
+}
+
+/* Выбранная тема того же цвета, что глава в учебнике. Камни справа читаются на полотне. */
+.picked,
+.picked:hover {
+  --paper: var(--cloth);
+  --soft: var(--cloth-ink);
+  --line: color-mix(in srgb, var(--cloth-ink), var(--cloth) 55%);
+
+  background: var(--cloth);
+  color: var(--cloth-ink);
+}
+
+[data-tone='light'] .picked {
+  --stone-black: var(--stone-pale);
+}
+
+[data-tone='dark'] .picked {
+  --stone-pale: var(--stone-black);
 }
 
 .picked span > b {
-  color: var(--ink);
   font-weight: 800;
 }
 

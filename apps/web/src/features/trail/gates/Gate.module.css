@@ -41,6 +41,9 @@
   gap: var(--s-8);
   text-align: center;
 }
+.beside {
+  transform: translate(-50%, -50%);
+}
 .ticket .words {
   justify-content: center;
   text-align: left;

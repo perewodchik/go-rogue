@@ -18,9 +18,11 @@ test('В-5 В-6 готовая сборка через Python: занятия и
     await keepFonts(page.context())
     await closeOgs(page.context())
     await prepare(page, { lang: 'ru', state: stateWith(OPEN.nao1) })
+    // Ждём сервер запросом: страница ошибки браузера сама бросает исключения.
     await expect(async () => {
-      await page.goto('http://127.0.0.1:8154/#play/friend')
+      expect((await fetch('http://127.0.0.1:8154/')).ok).toBe(true)
     }).toPass({ timeout: 15_000 })
+    await page.goto('http://127.0.0.1:8154/#play/friend')
     await expect(page.getByRole('main')).toContainText('start.cmd')
     await page.goto('http://127.0.0.1:8154/#play')
     await page.getByRole('button', { name: /Нао ждёт за доской/ }).click()

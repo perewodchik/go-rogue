@@ -8,7 +8,7 @@ const SCREEN = {
   book: 'book',
   drills: 'drills',
   play: 'play',
-  studio: 'studio',
+  studio: 'account',
   me: 'account',
 }
 const samples =
@@ -17,7 +17,8 @@ const samples =
 test.each(samples)('адрес «$hash»', ({ hash, tab, after, table }) => {
   const address = parseAddress(hash)
   expect(address.route.screen).toBe(SCREEN[tab])
-  expect(`#${address.hash}`).toBe(after)
+  // Мастерская переехала в аккаунт.
+  expect(`#${address.path}`).toBe(after === '#studio' ? '#me/studio' : after)
   expect(address.game !== undefined).toBe(table)
 })
 
@@ -29,6 +30,7 @@ test.each([
   'me/login',
   'me/join',
   'me/settings',
+  'me/studio',
   'play/live',
   'play/fox',
   'dev',
@@ -38,7 +40,7 @@ test.each([
 ])('адрес %s собирается обратно', (hash) => expect(formatRoute(parseAddress(hash).route)).toBe(hash))
 
 test('прежний адрес турнира открывает его на новом месте', () =>
-  expect(parseAddress('play/bots')).toEqual({ route: { screen: 'dev', tool: 'bots' }, hash: 'dev/bots' }))
+  expect(parseAddress('play/bots')).toEqual({ route: { screen: 'dev', tool: 'bots' }, path: 'dev/bots' }))
 
 const pushed: string[] = []
 beforeEach(() => {
@@ -66,10 +68,10 @@ test('занятие возвращает туда, откуда ушли, и п
 })
 
 test('после входа возвращаемся туда, откуда пришли', () => {
-  go({ screen: 'studio' })
+  go({ screen: 'account', tab: 'studio' })
   go({ screen: 'account', tab: 'login' })
   goAfterLogin()
-  expect(getPlace().route).toEqual({ screen: 'studio' })
+  expect(getPlace().route).toEqual({ screen: 'account', tab: 'studio' })
   // Передумали входить и ушли сами: прежнее место забыто.
   loginThenGame('abc')
   go({ screen: 'drills' })

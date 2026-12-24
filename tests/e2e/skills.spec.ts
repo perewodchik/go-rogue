@@ -49,7 +49,7 @@ test('на узком экране подробности открываются
 })
 
 test('М-2 мастерская: выбор виден на столе сразу и остаётся', async ({ open }) => {
-  const page = await open({ hash: 'studio', state: MIXED })
+  const page = await open({ hash: 'me/studio', state: MIXED })
   const choose = (group: string, name: RegExp) =>
     main(page).getByRole('radiogroup', { name: group }).getByRole('radio', { name }).click()
   const board = new Table(page).board
@@ -71,7 +71,7 @@ test('М-2 мастерская: выбор виден на столе сраз�
 })
 
 test('М-1 камни ставятся по очереди', async ({ open }) => {
-  const page = await open({ hash: 'studio', state: MIXED })
+  const page = await open({ hash: 'me/studio', state: MIXED })
   const { board } = new Table(page)
   await expect(board).toBeVisible()
   const box = (await board.boundingBox())!

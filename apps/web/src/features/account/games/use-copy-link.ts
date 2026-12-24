@@ -1,7 +1,7 @@
 import { useI18n } from '@tropa/i18n'
 import { useEffect, useRef, useState } from 'react'
 import { getUser, isOnline } from '../../../model/index.ts'
-import { gameUrl } from '../../../nav/index.ts'
+import { fullAddress, gamePath } from '../../../nav/index.ts'
 import { copyText, isLocalSite } from '../../../platform/index.ts'
 import type { GameEntry } from './entry.ts'
 
@@ -16,11 +16,12 @@ export function useCopyLink() {
 
   const copy = async (game: GameEntry) => {
     const isOnServer = isOnline() && (!!getUser() || game.kind === 'friend' || game.kind === 'guest')
-    const isCopied = await copyText(gameUrl(game.id))
+    const isCopied = await copyText(fullAddress(gamePath(game.id)))
     setCopied(isCopied ? game.id : null)
     clearTimeout(timer.current)
     timer.current = setTimeout(() => setCopied(null), SHOWN)
-    if (!isCopied) setSaid(t('Браузер не дал скопировать. Адрес партии: {url}', { url: gameUrl(game.id) }))
+    if (!isCopied)
+      setSaid(t('Браузер не дал скопировать. Адрес партии: {url}', { url: fullAddress(gamePath(game.id)) }))
     else if (!isOnServer)
       setSaid(t('Ссылка скопирована. Она откроется только в этом браузере: запись хранится в нём.'))
     else if (isLocalSite())

@@ -11,23 +11,29 @@ interface Tab {
   route: Route
   icon: IconName
   name: string
-  /** Чем полотно отличается: wide не помещается на телефоне, dev из неокрашенной ткани. */
-  look?: 'wide' | 'dev'
+  /** Из неокрашенной ткани: полотно не для игроков. */
+  isDev?: boolean
 }
 const TABS: Tab[] = [
   { route: { screen: 'trail' }, icon: 'trail', name: 'Тропа' },
   { route: { screen: 'book', place: { shelf: 'all' } }, icon: 'book', name: 'Книга' },
   { route: { screen: 'drills' }, icon: 'drills', name: 'Задачи' },
   { route: { screen: 'play' }, icon: 'match', name: 'Партия' },
-  { route: { screen: 'studio' }, icon: 'studio', name: 'Мастерская', look: 'wide' },
   // Полотно видит только разработчик: на своём компьютере или с ?debug в адресе.
-  ...(isDebug() ? [{ route: { screen: 'dev' }, icon: 'dev', name: 'Разработка', look: 'dev' } as const] : []),
+  ...(isDebug() ? [{ route: { screen: 'dev' }, icon: 'dev', name: 'Разработка', isDev: true } as const] : []),
 ]
 
+/** Чего в меню нет. studio: прежний адрес мастерской, он остался в старых замечаниях. */
+const OTHERS: Record<string, string> = {
+  me: 'Аккаунт',
+  'me/studio': 'Мастерская',
+  studio: 'Мастерская',
+  g: 'Партия',
+}
 /** Как раздел из адреса называется в меню. */
-export function sectionName(id: string): string | undefined {
-  const names: Record<string, string> = { me: 'Аккаунт', g: 'Партия' }
-  const name = TABS.find(({ route }) => route.screen === id)?.name ?? names[id]
+export function sectionName(address: string): string | undefined {
+  const id = address.split('/')[0]!
+  const name = OTHERS[address] ?? OTHERS[id] ?? TABS.find(({ route }) => route.screen === id)?.name
   return name && i18n.now.t(name)
 }
 
@@ -50,11 +56,11 @@ export function Menu({ hidden }: { hidden: boolean }) {
           <b>{t('Тропа го')}</b>
         </button>
         <nav className={styles['tabs']} aria-label={t('Разделы')}>
-          {TABS.map(({ route, icon, name, look }) => (
+          {TABS.map(({ route, icon, name, isDev }) => (
             <button
               key={icon}
               type="button"
-              className={cx(look && styles[look])}
+              className={cx(isDev && styles['dev'])}
               aria-label={t(name)}
               aria-current={isHere(route.screen)}
               onClick={() => go(route)}

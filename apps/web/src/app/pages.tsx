@@ -28,7 +28,6 @@ const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) =
       fox={<FoxPane />}
     />
   ),
-  studio: () => <StudioScreen />,
   dev: ({ tool, page }) => <DevScreen tools={DEV_TOOLS} tool={tool} page={page} />,
   account: ({ tab, kind }) => (
     <AccountScreen
@@ -37,6 +36,7 @@ const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) =
       skills={<SkillsScreen />}
       advice={<SkillsAdvice />}
       brief={<SkillsBrief />}
+      studio={<StudioScreen />}
       onNote={openFeedback}
     />
   ),

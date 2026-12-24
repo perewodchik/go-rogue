@@ -26,10 +26,9 @@ async function device(browser: Browser, hash: string, saved: object | null = sta
 async function register(page: Page, login: string): Promise<void> {
   await page.getByRole('radio', { name: 'Регистрация' }).click()
   await page.getByLabel('Логин').fill(login)
-  await page.getByLabel('Имя', { exact: true }).fill('Света')
   await page.getByLabel('Пароль', { exact: true }).fill(PASSWORD)
   await page.getByRole('button', { name: 'Создать аккаунт', exact: true }).click()
-  await expect(page.getByText(`Логин: ${login}`)).toBeVisible()
+  await expect(page.getByRole('heading', { name: login })).toBeVisible()
 }
 const open = (page: Page, hash: string) => page.evaluate((to) => void (location.hash = to), hash)
 
@@ -60,17 +59,17 @@ test('А-3 А-4 сорок партий приходят по 30, запись �
 
   await rows.first().getByRole('button').first().click()
   await expect(new Table(page).sheet.getByText('Ход 0 из 8')).toBeVisible()
-  const id = new URL(page.url()).hash
+  const id = page.url().split(/[#/]g\//)[1]!
   await new Table(page).button('Готово').click()
   await expect(rows.first()).toBeVisible()
 
-  const stranger = await device(browser, id.slice(1))
+  const stranger = await device(browser, `g/${id}`)
   const sheet = new Table(stranger).sheet
-  await expect(sheet.getByText('Света')).toBeVisible()
+  await expect(sheet.getByText('sveta-many')).toBeVisible()
   await expect(sheet.getByText('Нао', { exact: true })).toBeVisible()
   await expect(sheet.getByText(/Вы 45/)).toHaveCount(0) // «Вы» здесь не этот человек
   await new Table(stranger).button('Готово').click()
-  await expect(stranger).toHaveURL(/#play\/friend$/)
+  await expect(stranger).toHaveURL(/[#/]play\/friend$/)
 })
 
 test('Л-16 файл SGF: ползунок, клавиши, игра с любого хода, строка в истории', async ({ browser }) => {
@@ -122,5 +121,5 @@ test('А-4 нет такой партии', async ({ browser }) => {
   const page = await device(browser, 'g/abcdefgh')
   await expect(page.getByRole('heading', { name: 'Такой партии нет' })).toBeVisible()
   await new Table(page).button('К партиям').click()
-  await expect(page).toHaveURL(/#play\/friend$/)
+  await expect(page).toHaveURL(/[#/]play\/friend$/)
 })

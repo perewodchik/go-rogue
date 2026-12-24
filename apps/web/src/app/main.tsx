@@ -4,13 +4,14 @@ import { startFeedback } from '../features/feedback/index.ts'
 import { finishLogin, isLoginAnswer } from '../features/ogs/index.ts'
 import { startAccount, startLang, watchGames } from '../model/index.ts'
 import { followAddress, getPlace, go } from '../nav/index.ts'
-import { keepOffline, watchErrors } from '../platform/index.ts'
+import { keepOffline, pinSite, watchErrors } from '../platform/index.ts'
 import { App } from './App.tsx'
 import { listenKeys } from './shortcuts.ts'
 import './app.css'
 
 async function start(root: HTMLElement): Promise<void> {
   watchErrors()
+  pinSite()
   keepOffline()
   await startLang()
   listenKeys()

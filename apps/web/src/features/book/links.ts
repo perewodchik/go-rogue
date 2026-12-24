@@ -1,10 +1,10 @@
 // Страницы книги это настоящие ссылки: их можно открыть в новой вкладке.
 import type { MouseEvent } from 'react'
-import { type BookPlace, formatRoute, go, type Route } from '../../nav/index.ts'
+import { type BookPlace, formatRoute, go, hrefOf, type Route } from '../../nav/index.ts'
 
 export function linkTo(route: Route) {
   return {
-    href: `#${formatRoute(route)}`,
+    href: hrefOf(formatRoute(route)),
     onClick(event: MouseEvent) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.button) return
       event.preventDefault()

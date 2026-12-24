@@ -23,7 +23,9 @@ test('Находки 27 и 28: сервер выключен, а приложе�
   } finally {
     await server.stop()
   }
-  await page.reload()
+  await page.goto(`${server.url}book/manual/net`)
+  await expect(page.getByRole('main').getByRole('heading').first()).toBeVisible()
+  await page.goto(server.url)
   const main = page.getByRole('main')
   await main.getByRole('button', { name: /Следующий шаг$/ }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Подойти' }).click()

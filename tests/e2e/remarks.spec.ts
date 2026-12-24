@@ -39,17 +39,27 @@ for (const lang of ['ru', 'en'])
       }
   })
 
-test('Замечание 7: ворота и карточка «Дальше по дороге» посередине страницы', async ({ open }) => {
+test('Замечания 7 и 4: карточка «Дальше по дороге» у самых ворот, рядом с ними или сразу под ними', async ({
+  open,
+}) => {
   test.slow()
   const page = await open({ state: FAR, hash: 'trail/tea' })
   for (const width of WIDTHS)
     for (const district of DISTRICTS.slice(0, -1)) {
       await visit(page, district, width)
-      for (const part of ['[data-ticket]', '[data-door]']) {
-        // Страница уже окна на полосу прокрутки, поэтому середина уходит на половину полосы.
-        await expect.soft
-          .poll(offCenter(main(page).locator(part)), `${part} ${district} ${width}`)
-          .toBeLessThan(8)
+      const [card, door] = [main(page).locator('[data-ticket]'), main(page).locator('[data-door]')]
+      if (width > 760) {
+        const [one, two] = [(await card.boundingBox())!, (await door.boundingBox())!]
+        const gap = Math.max(one.x - two.x - two.width, two.x - one.x - one.width)
+        expect.soft(gap, `зазор ${district} ${width}`).toBeGreaterThan(60)
+        expect.soft(gap, `зазор ${district} ${width}`).toBeLessThan(130)
+        const level = one.y + one.height / 2 - two.y - two.height / 2
+        expect.soft(Math.abs(level), `высота ${district} ${width}`).toBeLessThan(80)
+      } else {
+        for (const part of [card, door])
+          await expect.soft.poll(offCenter(part), `${district} ${width}`).toBeLessThan(8)
+        const drop = (await card.boundingBox())!.y - (await door.boundingBox())!.y
+        expect.soft(drop, `высота ${district} ${width}`).toBeLessThan(290)
       }
     }
 })

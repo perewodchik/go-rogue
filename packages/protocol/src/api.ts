@@ -92,3 +92,7 @@ export type ResponseOf<E extends Endpoint> = Api[E]['res']
 
 /** Метка в странице, которую ставит сервер: по ней приложение узнаёт, что за ним свой сервер. */
 export const SERVER_MARK = 'tropa-server'
+/** Содержимое метки у сервера, который отдаёт страницу по адресам приложения. У прежнего там было «1». */
+export const PATHS_MARK = '2'
+/** Первое слово этих адресов. Что по ним показать, решает приложение. */
+export const PAGES: readonly string[] = ['trail', 'book', 'drills', 'play', 'me', 'dev', 'g']

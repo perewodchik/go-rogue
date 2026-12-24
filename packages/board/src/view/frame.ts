@@ -28,13 +28,15 @@ export interface FrameOptions {
   flat: boolean
 }
 
+/** Торец и место под тень, в ширинах доски. seat: сколько торца учтено, когда доску ставят в середину. */
+const THICK = { lip: 0.052, seat: 0.036, shadow: 0.03 }
+
 export function frameFor(width: number, height: number, view: View, { coords, flat }: FrameOptions): Frame {
   const border = coords ? 1.06 : 0.74
   const across = view.x1 - view.x0 + border * 2
   const down = view.y1 - view.y0 + border * 2
-  const lip = flat ? 0 : 0.036
-  const shadow = flat ? 0 : 0.03
-  const cell = Math.min(width / (across * (1 + shadow)), height / (down + across * (lip + shadow)))
+  const { lip, seat, shadow } = flat ? { lip: 0, seat: 0, shadow: 0 } : THICK
+  const cell = Math.min(width / (across * (1 + shadow)), height / (down + across * (seat + shadow)))
   const board = { width: across * cell, height: down * cell }
   return {
     view,
@@ -42,7 +44,7 @@ export function frameFor(width: number, height: number, view: View, { coords, fl
     ...board,
     lip: lip * board.width,
     x: (width - board.width) / 2,
-    y: (height - board.height - lip * board.width) / 2,
+    y: (height - board.height - seat * board.width) / 2,
     margin: border * cell,
     coords,
     flat,

@@ -10,7 +10,7 @@ import { Table } from '../support/table.ts'
 const state = progressAt(9, 1)
 /** Надписи, по которым виден чужой язык. Имена людей и портреты по-русски не считаем: их нет в списке. */
 const HASHES = [
-  ...['trail', 'book', 'drills', 'play', 'studio', 'me', 'me/skills', 'me/settings', 'me/login'],
+  ...['trail', 'book', 'drills', 'play', 'me', 'me/skills', 'me/studio', 'me/settings', 'me/login'],
   ...['play/friend', 'play/live'],
 ]
 const openTable = async (page: Page) => {
@@ -44,7 +44,7 @@ test('О-8 О-11 язык меняют в настройках аккаунта,
   await expect(page.getByRole('navigation').getByRole('radio')).toHaveCount(0)
   await page.getByRole('main').getByRole('radio', { name: 'EN' }).click()
   await expect(page.getByRole('navigation').getByRole('button').first()).toHaveText('Trail')
-  await expect(page).toHaveURL(/#me\/settings$/)
+  await expect(page).toHaveURL(/[#/]me\/settings$/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await page.getByRole('main').getByRole('radio', { name: '中文' }).click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')
@@ -62,7 +62,7 @@ test('О-10 просили меньше движения: ничего не дв
           .filter((one) => one.playState === 'running' && Number(one.effect?.getTiming().duration) > 50)
           .length,
     )
-  for (const hash of ['trail', 'trail/market', 'book', 'studio', 'drills', 'play']) {
+  for (const hash of ['trail', 'trail/market', 'book', 'me/studio', 'drills', 'play']) {
     await page.evaluate((hash) => void (location.hash = hash), hash)
     await page.waitForTimeout(900)
     expect(await moving(), hash).toBe(0)

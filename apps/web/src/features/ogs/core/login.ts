@@ -1,6 +1,7 @@
 // Вход: OAuth2 с PKCE, секрета у приложения нет.
 // Пароль вводят только на сайте OGS, сюда приходит временный ключ.
 import { i18n } from '@tropa/i18n'
+import { fullAddress } from '../../../nav/index.ts'
 import { getKept, keepToken, OGS, returnAddress, useOgs } from './session.ts'
 
 const PROOF = 'tropa.pkce'
@@ -91,7 +92,7 @@ export async function finishLogin(): Promise<void> {
   const { t } = i18n.now
   const query = new URLSearchParams(location.search)
   const proof = takeProof()
-  history.replaceState(null, '', `${location.pathname}#play/live`)
+  history.replaceState(null, '', fullAddress('play/live'))
   let fault = ''
   if (proof?.st !== query.get('state')) fault = t('Вход начали в другом окне. Попробуйте ещё раз.')
   else if (query.get('error')) fault = t('OGS не дал доступ. Можно попробовать ещё раз.')

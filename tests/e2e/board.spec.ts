@@ -1,9 +1,10 @@
-// Одни и те же команды старой и новой доске: холсты должны совпасть до точки,
-// в том числе посреди полёта камня.
+// Одни и те же команды старой и новой доске: холсты должны совпасть, в том числе посреди полёта камня.
+// Торец, фаску и тень нарисовали заново по замечанию 3 от 23.12.2026: дерево и линии сверяем внутри верха.
 import { expect, test, type Page } from '@playwright/test'
 import { resolve } from 'node:path'
 import { keepFonts, NOW, servePrototype } from '../support/browser.ts'
 import { bundle } from '../support/bundle.ts'
+import { difference } from '../support/pictures.ts'
 
 // Запись хода проверки втрое замедляет съёмку, а картинки сохраняются и так.
 test.use({ trace: 'off' })
@@ -128,7 +129,27 @@ async function around(pages: Page[], point: string): Promise<string[]> {
   return Promise.all(pages.map((page) => page.evaluate(wipe, spot)))
 }
 
+/** Оставляет на холсте доски только верхнюю плоскость без фаски. */
+async function facesOf(pages: Page[]): Promise<string[]> {
+  const box = await pages[1]!.evaluate(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { x, y, width, height } = (window as any).view.frame as Record<string, number>
+    const gap = width! * 0.02
+    return [x! + gap, y! + gap, width! - gap * 2, height! - gap * 2] as const
+  })
+  const cut = (box: readonly [number, number, number, number]) => {
+    const canvas = document.querySelector<HTMLCanvasElement>('#case canvas')!
+    const pen = canvas.getContext('2d')!
+    pen.globalCompositeOperation = 'destination-in'
+    pen.fillRect(...box)
+    pen.globalCompositeOperation = 'source-over'
+    return canvas.toDataURL()
+  }
+  return Promise.all(pages.map((page) => page.evaluate(cut, box)))
+}
+
 test('доска рисует то же, что прототип', async ({ browser }) => {
+  test.setTimeout(60_000)
   const [server, code] = [
     await servePrototype(),
     await bundle(resolve('packages/board/src/index.ts'), 'board'),
@@ -143,10 +164,13 @@ test('доска рисует то же, что прототип', async ({ brow
     await page.clock.pauseAt(NOW + 10_000)
   }
   await pages[1]!.addScriptTag({ content: code.script })
+  const judge = await context.newPage()
   for (const scenario of SCENARIOS) {
     const [before, after] = [await run(pages[0]!, scenario, true), await run(pages[1]!, scenario, false)]
     expect.soft(before.length).toBe(2)
-    expect.soft(after[0] === before[0], `${scenario.name}: дерево и линии`).toBe(true)
+    const pair = await facesOf(pages)
+    const { share } = await judge.evaluate(difference, { pair, gapOver: 8 })
+    expect.soft(share, `${scenario.name}: дерево и линии`).toBeLessThan(0.001)
     const [was, now] = scenario.ghost ? await around(pages, scenario.ghost) : [before[1], after[1]]
     expect.soft(now === was, `${scenario.name}: камни и метки`).toBe(true)
   }

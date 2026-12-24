@@ -146,6 +146,7 @@ type ErrorCode = 'auth' | 'taken' | 'conflict' | 'slow' | …
 |---|---|
 | `storage.ts` | Чтение и запись с запасным вариантом, если хранилище запрещено |
 | `http.ts` | Запросы по типам из `protocol`, живой поток событий, повтор связи |
+| `site.ts` | Есть ли свой сервер и умеет ли он адреса, корень сайта `siteUrl` |
 | `sound.ts` | Стук камня и четыре ноты |
 | `clipboard.ts`, `share.ts`, `download.ts` | Скопировать, поделиться, сохранить файл |
 | `page-shot/` | Снимок страницы для замечания: `shootPage`, запасной `shootScreen`, имена закрывает `hideNames`. Там же последние ошибки страницы, `watchErrors` |
@@ -189,6 +190,7 @@ type ErrorCode = 'auth' | 'taken' | 'conflict' | 'slow' | …
 |---|---|
 | `places.ts` | Типы `Route` (экран со своим адресом) и `Activity` (занятие поверх него) |
 | `routes.ts` | Адрес в экран и обратно, список в [02-data.md](02-data.md#адреса) |
+| `address-bar.ts` | Строка браузера: обычный адрес со своим сервером, после `#` без него. `hrefOf` для ссылок, `fullAddress` для друга |
 | `navigation.ts` | `go`, `open`, `openGame`, `close`, `settle` (экран уточнил, что показывает), кнопка «Назад», куда вернуться (`origin`) и какой шаг только что пройден (`fresh`) |
 | `escape.ts` | `useEscape`: Escape закрывает то, что открыли последним |
 
@@ -277,11 +279,11 @@ stateDiagram-v2
 | `friend` | Партия по ссылке | `pane/` вкладка: условия, приглашение, начатые партии, как запустить сервер; `table/` стол: `FriendSession` связь и действия, `BoardFollower` метки и земля на доске, `news` и `status` что сказать, `GameSheet` лист от первого хода до итога, `HostCard` и `GuestCard` приглашение | `ui/friend.js` |
 | `ogs` | OGS | `core/` без экрана: `session` вход и лампочка, `login`, `link` связь, `api`, `seek` поиск и вызов, `lists`, `OgsGame` партия по событиям, `clock`, `record`; `table/` стол: `LiveSession`, `GameSheet`, `OverSheet`, `status`; `lobby/` вкладка: `QuickGame`, `LoginCard`, `LiveNow` | `core/ogs.js`, `ui/live.js` |
 | `fox` | Fox | `core/`: `session` что происходит на Fox, поток от своего сервера и действия, `halls` выбранный зал, `clock`, `words` сила, залы и итоги словами, `record`; `lobby/` вкладка: `LoginCard`, `SearchCard`, `Hints` о рисках; `table/` стол: `FoxTable` ход и доска, `GameSheet`, `OverSheet`, `status` | новое |
-| `records` | Запись партии | `player` какой ход на доске, `ReplayScreen`, `replays` записи из истории, с сервера и из SGF в одном виде, `LinkedGameScreen` что лежит по адресу `#g/<номер>`, `SgfCard` открыть файл | `ui/live.js`, `ui/me.js` |
+| `records` | Запись партии | `player` какой ход на доске, `ReplayScreen`, `replays` записи из истории, с сервера и из SGF в одном виде, `LinkedGameScreen` что лежит по адресу `/g/<номер>`, `SgfCard` открыть файл | `ui/live.js`, `ui/me.js` |
 | `book` | Книга | `shelf/` полка, `spread/` разворот с закладками, общий для обеих книг, `notes/` записки, `manual/` учебник, `player/` проигрыватель ходов | `ui/book.js` |
 | `skills` | Навыки | `SkillsScreen` темы и ступени, `SkillsBrief` они же на обзоре аккаунта, `NextTopic` совет, `TopicDetails` подробности темы | `ui/skills.js` |
 | `account` | Аккаунт | `home/` обзор: карточка с тропой, совет, навыки, последние партии; `settings/` настройки; `entry/` вход и регистрация; `games/` история партий | `ui/me.js` |
-| `studio` | Мастерская | `StudioScreen` живой стол и образцы, общие с «Видом» | `ui/studio.js` |
+| `studio` | Мастерская, раздел аккаунта | `StudioScreen` живой стол и образцы, общие с «Видом» | `ui/studio.js` |
 | `feedback` | Замечание | `core/`: `draft` черновик, `box` хранилище браузера, `delivery` очередь отправки, `context` что было на экране, `marks` пометки, `save-file`; `form/`: `Feedback` кнопка и F2, `FeedbackForm`, `ShotPart` и `MarkPad` снимок и рисование, `BigShot`, `MyNotes` | `ui/feedback.js` |
 
 Двум экранам нужно показать кусок третьего: на обзоре аккаунта видны навыки, на вкладке «Играть» раздел с другом. Импортировать друг друга им нельзя, поэтому `app` передаёт готовый кусок: `<AccountScreen skills={<SkillsBrief />} />`. Так же по адресу партии: её ищет `records`, а стол для двоих ему передаёт `app` из `friend`.

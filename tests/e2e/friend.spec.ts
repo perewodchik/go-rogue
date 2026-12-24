@@ -134,7 +134,6 @@ test('Л-3 вход в аккаунт по дороге на партию воз
   await new Table(guest).button('Войти').click()
   await guest.getByRole('radio', { name: 'Регистрация' }).click()
   await guest.getByLabel('Логин').fill('boris-one')
-  await guest.getByLabel('Имя', { exact: true }).fill('Боря')
   await guest.getByLabel('Пароль', { exact: true }).fill('тихий пруд 81')
   await guest.getByRole('button', { name: 'Создать аккаунт', exact: true }).click()
   await expect(guest.getByText('Вы играете белыми')).toBeVisible()

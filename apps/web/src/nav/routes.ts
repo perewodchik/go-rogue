@@ -1,4 +1,4 @@
-// Адреса начинаются с #, а не с #/: старые ссылки вида #g/<партия> должны открываться.
+// Какой экран открывает адрес и какой адрес у экрана. Старые ссылки вида #g/<партия> должны открываться.
 import { type DistrictId, districts } from '@tropa/content'
 import type { HistoryKind } from '@tropa/protocol'
 import { isDebug } from '../platform/index.ts'
@@ -9,11 +9,11 @@ export interface Address {
   /** Адрес ведёт к столу: партия по ссылке или запись поверх вкладки «Играть». */
   game?: string
   /** Что останется в строке браузера. */
-  hash: string
+  path: string
 }
 
 const PLAY_SECTIONS = ['friend', 'live', 'fox'] as const
-const ACCOUNT_TABS: readonly AccountTab[] = ['games', 'skills', 'settings', 'login', 'join']
+const ACCOUNT_TABS: readonly AccountTab[] = ['games', 'skills', 'studio', 'settings', 'login', 'join']
 
 const decode = (text: string): string => {
   try {
@@ -24,15 +24,15 @@ const decode = (text: string): string => {
 }
 
 /** Разделы, которые переехали: прежние ссылки и закладки открывают новое место. */
-const MOVED: Record<string, string> = { 'play/bots': 'dev/bots' }
+const MOVED: Record<string, string> = { 'play/bots': 'dev/bots', studio: 'me/studio' }
 
 /** Неизвестное превращается в тропу. */
 export function parseAddress(address: string): Address {
-  const hash = MOVED[address] ?? address
-  const [screen, ...args] = hash.split('/').map(decode)
-  if (screen === 'g') return { route: { screen: 'play' }, game: args[0] ?? '', hash }
+  const path = MOVED[address] ?? address
+  const [screen, ...args] = path.split('/').map(decode)
+  if (screen === 'g') return { route: { screen: 'play' }, game: args[0] ?? '', path }
   const route = parseRoute(screen!, args)
-  return route ? { route, hash } : { route: { screen: 'trail' }, hash: 'trail' }
+  return route ? { route, path } : { route: { screen: 'trail' }, path: 'trail' }
 }
 
 function parseRoute(screen: string, [first, second]: string[]): Route | null {
@@ -44,7 +44,6 @@ function parseRoute(screen: string, [first, second]: string[]): Route | null {
     case 'book':
       return { screen, place: bookPlace(first, second) }
     case 'drills':
-    case 'studio':
       return { screen }
     case 'play': {
       const section = PLAY_SECTIONS.find((known) => known === first)
@@ -95,7 +94,4 @@ function partsOf(route: Route): [string, ...(string | undefined)[]] {
       return [route.screen]
   }
 }
-export const gameHash = (id: string): string => `g/${encodeURIComponent(id)}`
-/** Адрес партии целиком: его отправляют другу. */
-export const gameUrl = (id: string): string =>
-  `${location.href.split(/[?#]/)[0]!.replace(/index\.html$/, '')}#${gameHash(id)}`
+export const gamePath = (id: string): string => `g/${encodeURIComponent(id)}`

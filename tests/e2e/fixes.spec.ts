@@ -65,11 +65,11 @@ test('Находка 37: сдаться можно, пока соперник д
   expect(Date.now() - start).toBeLessThan(900)
 })
 
-test('Находка 15: на телефоне в мастерскую ведёт строка настроек', async ({ open, page }) => {
+test('Находка 15: на телефоне мастерская тоже есть, во вкладках аккаунта', async ({ open, page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await open({ hash: 'me/settings' })
-  await main(page).getByRole('button', { name: 'Мастерская' }).click()
-  await expect(page).toHaveURL(/#studio$/)
+  await open({ hash: 'me' })
+  await main(page).getByRole('tab', { name: 'Мастерская' }).click()
+  await expect(page).toHaveURL(/#me\/studio$/)
 })
 
 test('Находка 38: без сервера ссылка «войти» показывает пояснение, а не форму', async ({ open }) => {

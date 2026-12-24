@@ -4,14 +4,13 @@ import { chosenName, login, register } from '../../../model/index.ts'
 import { type Flaw, flawOf, useFlaw } from './use-flaw.ts'
 
 /** Набранное переживает смену языка. Пароль не запоминаем. */
-const draft = { login: '', name: '' }
+const draft = { login: '' }
 type Name = 'login' | 'password'
 
 /** Что человек набрал и что будет по кнопке. После входа страница уходит сама. */
 export function useEntry(isNew: boolean) {
   const { t } = useI18n()
   const form = useRef<HTMLFormElement>(null)
-  const [name, setName] = useState(() => draft.name || chosenName())
   const [typed, setTyped] = useState(draft.login)
   const [password, setPassword] = useState('')
   const [isBusy, setBusy] = useState(false)
@@ -26,8 +25,8 @@ export function useEntry(isNew: boolean) {
     setBusy(true)
     setFlaw(null)
     try {
-      await (isNew ? register({ ...who, name: name.trim() || who.login }) : login(who))
-      Object.assign(draft, { login: '', name: '' })
+      await (isNew ? register({ ...who, name: chosenName() || who.login }) : login(who))
+      draft.login = ''
     } catch (reason) {
       setBusy(false)
       setFlaw(flawOf(reason))
@@ -38,8 +37,6 @@ export function useEntry(isNew: boolean) {
     submit,
     isBusy,
     flaw,
-    name,
-    changeName: (value: string) => setName((draft.name = value)),
     login: typed,
     changeLogin(value: string) {
       clear('login')

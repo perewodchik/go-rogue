@@ -1,3 +1,4 @@
+import { PATHS_MARK, SERVER_MARK } from '@tropa/protocol'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 import { offline } from './build/offline.ts'
@@ -9,7 +10,7 @@ const serverMark = (): Plugin => ({
   name: 'tropa-server-mark',
   apply: 'serve',
   transformIndexHtml: () => [
-    { tag: 'meta', attrs: { name: 'tropa-server', content: '1' }, injectTo: 'head' },
+    { tag: 'meta', attrs: { name: SERVER_MARK, content: PATHS_MARK }, injectTo: 'head' },
   ],
 })
 

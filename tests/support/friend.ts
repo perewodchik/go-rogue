@@ -19,7 +19,7 @@ export async function invite(host: Page, name: string): Promise<string> {
   await host.getByLabel('Ваше имя').fill(name)
   await host.getByRole('button', { name: 'Создать ссылку' }).click()
   await expect(host.getByRole('heading', { name: 'Отправьте ссылку другу' })).toBeVisible()
-  return (await host.getByText(/#g\//).innerText()).trim()
+  return (await host.getByText(/[#/]g\//).innerText()).trim()
 }
 
 export async function sit(guest: Page, name: string): Promise<void> {

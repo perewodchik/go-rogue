@@ -1,7 +1,7 @@
 // Какую ссылку дать другу и откроется ли она у него.
 import { useI18n } from '@tropa/i18n'
 import { useEffect, useState } from 'react'
-import { gameUrl } from '../../nav/index.ts'
+import { fullAddress, gamePath } from '../../nav/index.ts'
 import { isHomeNetwork, isLocalSite, request } from '../../platform/index.ts'
 
 interface Reach {
@@ -11,10 +11,10 @@ interface Reach {
 }
 let homeAddress: string | undefined
 async function reachOf(id: string): Promise<Reach> {
-  const url = gameUrl(id)
+  const url = fullAddress(gamePath(id))
   if (!isLocalSite()) return { url, who: isHomeNetwork() ? 'home' : 'all' }
   homeAddress ??= (await request('GET /api/info').catch(() => null))?.urls?.[0]
-  return homeAddress ? { url: `${homeAddress}#g/${id}`, who: 'home' } : { url, who: 'nobody' }
+  return homeAddress ? { url: homeAddress + gamePath(id), who: 'home' } : { url, who: 'nobody' }
 }
 
 export function useInviteLink(id: string): { url: string; note: string; isBad: boolean } | null {

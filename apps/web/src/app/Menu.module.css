@@ -279,7 +279,6 @@
   .tabs::after,
   .tabs button::before,
   .plate::before,
-  .tabs .wide,
   .tabs .dev {
     display: none;
   }

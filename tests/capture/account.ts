@@ -20,7 +20,7 @@ const register = async (page: Page, login: string) => {
   await page.getByLabel('Логин').fill(login)
   await page.getByLabel('Пароль', { exact: true }).fill(PASSWORD)
   await button(page, 'Создать аккаунт')
-  await page.getByText(`Логин: ${login}`).waitFor()
+  await page.getByRole('heading', { name: login }).waitFor()
 }
 type Shoot = (name: string) => Promise<void>
 

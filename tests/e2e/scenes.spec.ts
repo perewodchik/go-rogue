@@ -1,7 +1,10 @@
 // Каждая сцена рядом со своей копией из прототипа: свет, полёт камней, листья и круги на воде.
+// Край доски с торцом и тенью нарисован заново по замечанию 3 от 23.12.2026: он закрыт рамкой с обеих сторон.
 import { expect, test, type Page } from '@playwright/test'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { wholeBoard } from '../../packages/board/src/view/crop.ts'
+import { frameFor } from '../../packages/board/src/view/frame.ts'
 import { keepFonts, NOW, prepare, servePrototype } from '../support/browser.ts'
 import { bundle } from '../support/bundle.ts'
 import { asSource, difference } from '../support/pictures.ts'
@@ -11,12 +14,27 @@ test.use({ trace: 'off' })
 
 const SCENES = ['tea', 'market', 'temple', 'port', 'school', 'salon', 'pond', 'plain']
 const FOLDER = resolve('.work/shots/scenes')
+const SIZE = { width: 1200, height: 700 }
+const INSET = { top: 34, right: 480, bottom: 30, left: 260 }
+
+/** Рамка поверх края доски: внутри верх без фаски, снаружи стол, куда тень уже не достаёт. */
+function edgeStyle(): string {
+  const [width, height] = [SIZE.width - INSET.left - INSET.right, SIZE.height - INSET.top - INSET.bottom]
+  const board = frameFor(width, height, wholeBoard(9), { coords: false, flat: false })
+  const [inside, outside] = [board.width * 0.012, board.width * 0.14]
+  const place = { left: INSET.left + board.x - outside, top: INSET.top + board.y - outside }
+  const size = [board.width, board.height].map((side) => side + outside * 2)
+  return (
+    `position:absolute;box-sizing:border-box;left:${place.left}px;top:${place.top}px;` +
+    `width:${size[0]}px;height:${size[1]}px;border:${inside + outside}px solid #888`
+  )
+}
 
 /** Ставит сцену, делает ход соперника и снимает камень. */
 async function play(page: Page, id: string, old: boolean, light: boolean): Promise<Buffer[]> {
   await page.clock.runFor(16 - (await page.evaluate(() => performance.now() % 16)))
   await page.evaluate(
-    ({ id, old, light }) => {
+    ({ id, old, light, inset, edge }) => {
       // Старый код без типов.
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const world = window as any
@@ -24,11 +42,12 @@ async function play(page: Page, id: string, old: boolean, light: boolean): Promi
       document.querySelector('#case')?.remove()
       const stage = document.createElement('div')
       stage.id = 'case'
-      const inset = '34px 480px 30px 260px'
       stage.style.cssText = `position:fixed;z-index:999;inset:0;--board-inset:${inset}`
       const host = document.createElement('div')
       host.style.cssText = 'position:absolute;inset:0'
-      stage.append(host)
+      const frame = document.createElement('div')
+      frame.style.cssText = edge
+      stage.append(host, frame)
       document.body.append(stage)
       world.seedRandom(7)
       if (old) {
@@ -45,7 +64,15 @@ async function play(page: Page, id: string, old: boolean, light: boolean): Promi
       const captured = { B: 2, W: 7 }
       world.scene.bowls(old ? { me: 'B', foe: 'W', cap: captured } : { me: 'B', foe: 'W', captured })
     },
-    { id, old, light },
+    {
+      id,
+      old,
+      light,
+      inset: Object.values(INSET)
+        .map((side) => `${side}px`)
+        .join(' '),
+      edge: edgeStyle(),
+    },
   )
   // Рисунок стола приходит с сервера, это не зависит от остановленных часов.
   await page.waitForLoadState('networkidle')
@@ -78,7 +105,7 @@ for (const id of SCENES)
       await servePrototype(),
       await bundle(resolve('packages/board/src/index.ts'), 'board'),
     ]
-    const context = await browser.newContext({ viewport: { width: 1200, height: 700 } })
+    const context = await browser.newContext({ viewport: SIZE })
     await keepFonts(context)
     const pages = [await context.newPage(), await context.newPage()]
     for (const page of pages) {

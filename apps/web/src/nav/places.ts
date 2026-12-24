@@ -9,13 +9,12 @@ export type BookPlace =
   | { shelf: 'notes'; at?: string }
   | { shelf: 'manual'; page?: string }
 /** login и join: вход и регистрация, отдельная страница без вкладок. */
-export type AccountTab = 'games' | 'skills' | 'settings' | 'login' | 'join'
+export type AccountTab = 'games' | 'skills' | 'studio' | 'settings' | 'login' | 'join'
 export type Route =
   | { screen: 'trail'; district?: DistrictId }
   | { screen: 'book'; place: BookPlace }
   | { screen: 'drills' }
   | { screen: 'play'; section?: 'friend' | 'live' | 'fox' }
-  | { screen: 'studio' }
   | { screen: 'account'; tab?: AccountTab; kind?: HistoryKind }
   /** Инструменты разработчика. page: страница внутри инструмента, её понимает он сам. */
   | { screen: 'dev'; tool?: string; page?: string }

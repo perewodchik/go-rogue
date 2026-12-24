@@ -8,7 +8,7 @@ import { layLabels } from './labels.ts'
 import type { Ruler } from './ruler.ts'
 import { laySigns } from './signs.ts'
 import { layStream } from './stream.ts'
-import { gateObstacle, layTail, type LayTail } from './tail.ts'
+import { gateObstacle, layTail, type LayTail, ticketObstacles } from './tail.ts'
 import type { Obstacle, PlacedStop, RoadLayout, Stop } from './types.ts'
 
 export interface Place {
@@ -31,7 +31,7 @@ export function layRoad(
   const tail = toGate(last.x, last.y, frame, last.r)
   const whole = withLength([...road.filter((point) => point.l < last.l), ...tail.points])
   const soft = softOf(whole, sizes.road)
-  const hard: Obstacle[] = [...stonesOf(stops), gateObstacle(tail.gate)]
+  const hard: Obstacle[] = [...stonesOf(stops), gateObstacle(tail.gate), ...ticketObstacles(tail.ticket)]
 
   const { signs, obstacles } = laySigns(stops, road, { frame, sizes, kerb: !!terrain.kerb, ruler })
   hard.push(...obstacles)
@@ -52,6 +52,7 @@ export function layRoad(
     road: whole,
     length: whole.at(-1)!.l,
     gate: tail.gate,
+    ticket: tail.ticket,
     low: tail.low,
     half: halfOf(frame),
     hard,

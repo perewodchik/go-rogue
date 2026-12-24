@@ -1,6 +1,6 @@
 // Панель разработчика открывается по F1 в npm run dev и на своём компьютере. На чужом адресе её нет,
 // пока не откроют страницу с ?debug: браузер запомнит это до ?debug=0.
-import { isLocalSite } from './http.ts'
+import { isLocalSite } from './site.ts'
 import { readText, writeText } from './storage.ts'
 
 const KEY = 'tropa.debug'

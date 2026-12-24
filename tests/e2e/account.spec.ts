@@ -31,10 +31,9 @@ const press = (page: Page, name: string) => page.getByRole('button', { name, exa
 async function register(page: Page, login: string): Promise<void> {
   await page.getByRole('radio', { name: 'Регистрация' }).click()
   await page.getByLabel('Логин').fill(login)
-  await page.getByLabel('Имя', { exact: true }).fill('Света')
   await page.getByLabel('Пароль', { exact: true }).fill(PASSWORD)
   await press(page, 'Создать аккаунт')
-  await expect(page.getByText(`Логин: ${login}`)).toBeVisible()
+  await expect(page.getByText(login).first()).toBeVisible()
 }
 async function login(page: Page, name: string, password = PASSWORD): Promise<void> {
   await page.getByLabel('Логин').fill(name)
@@ -58,7 +57,7 @@ test('А-5 А-7 регистрация с прогрессом, вход на в
   await login(phone, 'sveta-one', 'не тот пароль')
   await expect(phone.getByText('Логин или пароль не подходят.')).toBeVisible()
   await login(phone, 'sveta-one')
-  await expect(phone.getByRole('heading', { name: 'Света' })).toBeVisible()
+  await expect(phone.getByRole('heading', { name: 'sveta-one' })).toBeVisible()
   await expect.poll(async () => Object.keys((await savedState(phone)).done ?? {}).length).toBe(before)
 })
 
@@ -106,7 +105,7 @@ test('А-7 два устройства читали разное: ничего �
   await register(home, 'sveta-three')
   const phone = await device(browser)
   await login(phone, 'sveta-three')
-  await expect(phone.getByRole('heading', { name: 'Света' })).toBeVisible()
+  await expect(phone.getByRole('heading', { name: 'sveta-three' })).toBeVisible()
 
   const first = sent(phone)
   await open(phone, 'book/manual/r-before')
@@ -127,7 +126,7 @@ test('А-7 А-8 вышли везде: неотправленное ждёт с�
   await register(home, 'sveta-four')
   const phone = await device(browser)
   await login(phone, 'sveta-four')
-  await expect(phone.getByRole('heading', { name: 'Света' })).toBeVisible()
+  await expect(phone.getByRole('heading', { name: 'sveta-four' })).toBeVisible()
 
   await phone.context().route('**/api/state', (route) => route.abort())
   await open(phone, 'book/manual/r-before')
@@ -146,7 +145,7 @@ test('А-7 А-8 вышли везде: неотправленное ждёт с�
   const again = sent(phone)
   await open(phone, 'me/login')
   await login(phone, 'sveta-four')
-  await expect(phone.getByRole('heading', { name: 'Света' })).toBeVisible()
+  await expect(phone.getByRole('heading', { name: 'sveta-four' })).toBeVisible()
   await again
   expect(await readPages(phone)).toEqual(['manual/r-before'])
 })
@@ -184,7 +183,7 @@ test('А-6 гость отказался переносить и после вы
     await phone.reload()
     await expect(phone.getByRole('button', { name: 'Выйти', exact: true })).toBeVisible()
     await open(phone, 'me')
-    await expect(phone.getByText('Логин: sveta-six')).toBeVisible()
+    await expect(phone.getByRole('heading', { name: 'sveta-six' })).toBeVisible()
     await expect(phone.getByRole('heading', { name: 'Перенести прогресс гостя?' })).toBeHidden()
   }
   await toSettings(phone)
@@ -217,7 +216,7 @@ test('А-9 свои данные скачиваются файлом', async ({ 
   await toSettings(home)
   const own = await download()
   expect(Object.keys(own).sort()).toEqual(['account', 'games', 'notes', 'progress'])
-  expect(own['account']).toMatchObject({ login: 'sveta-seven', name: 'Света' })
+  expect(own['account']).toMatchObject({ login: 'sveta-seven', name: 'sveta-seven' })
 })
 
 test('А-10 начать с нуля стирает прогресс и на другом устройстве', async ({ browser }) => {
@@ -235,7 +234,7 @@ test('А-10 начать с нуля стирает прогресс и на д�
   const wiped = sent(home)
   await press(home, 'Стереть')
   await wiped
-  await expect(home).toHaveURL(/#trail$/)
+  await expect(home).toHaveURL(/[#/]trail$/)
   expect(Object.keys((await savedState(home)).done ?? {})).toEqual([])
   await phone.reload()
   await expect.poll(async () => Object.keys((await savedState(phone)).done ?? {})).toEqual([])
