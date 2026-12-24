@@ -32,11 +32,16 @@ function bodyOf(game: GameView, { t }: Translator): string {
   return `${phraseText(resultMessage(result!, me, you ? seatName(foeOf(game)) : ''))}.`
 }
 
+interface OutcomeProps {
+  game: GameView
+  isCalled: boolean
+  /** Без таблицы очков. */
+  isShort?: boolean
+}
 /** Чем кончилось и из чего сложился счёт. */
-export function Outcome({ game, isCalled }: { game: GameView; isCalled: boolean }) {
+export function Outcome({ game, isCalled, isShort }: OutcomeProps) {
   const i18n = useI18n()
   const { t } = i18n
-  const { you, players, result } = game
   const foe = foeOf(game)
   return (
     <>
@@ -44,19 +49,26 @@ export function Outcome({ game, isCalled }: { game: GameView; isCalled: boolean 
         <h2>{titleOf(game, i18n)}</h2>
         <p>{isCalled ? t('{foe} зовёт сыграть ещё раз.', { foe: seatName(foe) }) : bodyOf(game, i18n)}</p>
       </SheetText>
-      {result!.by === 'score' && (
-        <PairTally
-          className={styles['tally']}
-          score={scoreOf(game)}
-          first={you ?? 'B'}
-          nameOf={(color) => (color === you ? t('Вы') : seatName(players[color]))}
-        />
-      )}
+      {!isShort && <GameTally game={game} />}
     </>
   )
 }
+/** Таблица очков, если партию досчитали. */
+export function GameTally({ game }: { game: GameView }) {
+  const { t } = useI18n()
+  const { you, players, result } = game
+  if (result?.by !== 'score') return null
+  return (
+    <PairTally
+      className={styles['tally']}
+      score={scoreOf(game)}
+      first={you ?? 'B'}
+      nameOf={(color) => (color === you ? t('Вы') : seatName(players[color]))}
+    />
+  )
+}
 
-interface EndKeysProps {
+export interface EndKeysProps {
   session: FriendSession
   isCalled: boolean
   onPlay(): void

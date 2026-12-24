@@ -1,7 +1,7 @@
-// Полка: слева записки, справа учебник. Главная кнопка у той книги, которую читали последней.
+// Полка: записки и учебник. Открывает книгу сама книга, закладка ведёт на последнюю страницу.
 import { manualIndex } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { ButtonLink, cx, Icon } from '@tropa/ui'
+import { cx, Icon } from '@tropa/ui'
 import { type ReactNode, useState } from 'react'
 import { artUrl, getSaved } from '../../../model/index.ts'
 import book from '../Book.module.css'
@@ -21,7 +21,6 @@ export function Shelf() {
   const page = manualIndex[state.book?.page ?? '']
   const fresh = have.filter((note) => isFresh(state, note)).length
   const read = PAGES.filter((id) => state.read[`manual/${id}`]).length
-  const isNotesMain = state.book?.last === 'notes' && !!note
   return (
     <div className={cx(book['book'], styles['shelf'])}>
       <h1 className={book['hidden']}>{t('Книги')}</h1>
@@ -37,8 +36,7 @@ export function Shelf() {
             : t('Пока ни одной записки'),
           fresh ? t('{n} ещё не прочитана|{n} ещё не прочитаны|{n} ещё не прочитаны', { n: fresh }) : '',
         ]}
-        bookmark={note && { title: note.title, link: toNote(numberOf(note)), all: t('Все записки') }}
-        isMain={isNotesMain}
+        bookmark={note && { title: note.title, link: toNote(numberOf(note)) }}
       />
       <Volume
         name={t('Учебник')}
@@ -54,8 +52,7 @@ export function Shelf() {
               })
             : t('{n} страница|{n} страницы|{n} страниц', { n: PAGES.length }),
         ]}
-        bookmark={page && { title: page.title, link: toPage(state.book!.page), all: t('Оглавление') }}
-        isMain={!isNotesMain}
+        bookmark={page && { title: page.title, link: toPage(state.book!.page) }}
         isManual
       />
     </div>
@@ -70,18 +67,15 @@ interface VolumeProps {
   prop: string
   facts: string[]
   all: Link
-  bookmark?: { title: string; link: Link; all: string } | undefined
-  isMain: boolean
+  bookmark?: { title: string; link: Link } | undefined
   isManual?: boolean
 }
-function Volume({ name, about, cover, prop, facts, all, bookmark, isMain, isManual }: VolumeProps) {
+function Volume({ name, about, cover, prop, facts, all, bookmark, isManual }: VolumeProps) {
   const { t } = useI18n()
-  const variant = isMain ? 'primary' : 'secondary'
-  const look = isMain ? undefined : styles['other']
   return (
     <section className={styles['one']} data-book={isManual ? 'manual' : 'notes'}>
       <div className={styles['stand']}>
-        <a className={styles['cover']} {...all} tabIndex={-1} aria-hidden="true">
+        <a className={styles['cover']} {...all}>
           {cover}
           <b>{name}</b>
         </a>
@@ -96,21 +90,13 @@ function Volume({ name, about, cover, prop, facts, all, bookmark, isMain, isManu
           ))}
           {bookmark && (
             <li className={styles['bookmark']}>
-              <Icon name="bookmark" />
-              <span>{t('Закладка: «{t}»', { t: t(bookmark.title) })}</span>
+              <a {...bookmark.link}>
+                <Icon name="bookmark" />
+                <span>{t('Закладка: «{t}»', { t: t(bookmark.title) })}</span>
+              </a>
             </li>
           )}
         </ul>
-        <div className={styles['actions']}>
-          <ButtonLink variant={variant} className={look} {...(bookmark?.link ?? all)}>
-            {bookmark ? t('Читать дальше') : t('Открыть')}
-          </ButtonLink>
-          {bookmark && (
-            <ButtonLink className={styles['other']} {...all}>
-              {bookmark.all}
-            </ButtonLink>
-          )}
-        </div>
       </div>
     </section>
   )

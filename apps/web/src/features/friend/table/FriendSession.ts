@@ -4,7 +4,7 @@ import type { Color, Point } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import type { GameAction, GameErrorBody, GameView, Introduction } from '@tropa/protocol'
 import { createStore } from 'zustand'
-import { knock, rememberGame, seatName } from '../../../model/index.ts'
+import { knock, rememberGame } from '../../../model/index.ts'
 import { errorText, listen, request, ServerError } from '../../../platform/index.ts'
 import { boardOf, type Desk, type MoveFollower } from '../../../table/index.ts'
 import { followGame } from './BoardFollower.ts'
@@ -17,7 +17,6 @@ type ActionType = Exclude<GameAction['type'], 'say'>
 const LONG = 5000
 /** Короткий обрыв не показываем. */
 const LOST_AFTER = 1500
-const isPhone = () => matchMedia('(max-width: 760px)').matches
 
 export class FriendSession {
   readonly id: string
@@ -94,12 +93,7 @@ export class FriendSession {
     if (game.moves.length > was.moves.length) this.state.setState({ isResigning: false })
     const news = newsOf(was, game)
     if (news !== undefined) this.say(news?.text ?? '', news?.ms)
-    const line = game.talk.at(-1)
-    if (!line || game.talk.length <= was.talk.length || line.c === game.you) return
-    knock(0.3)
-    // На телефоне переписка ниже края листа.
-    const foe = seatName(game.players[line.c])
-    if (isPhone()) this.say(i18n.now.t('{foe}: {text}', { foe, text: line.t }), 9000)
+    if (game.talk.length > was.talk.length && game.talk.at(-1)!.c !== game.you) knock(0.3)
   }
   private say(flash: string, ms = LONG): void {
     clearTimeout(this.flashTimer)

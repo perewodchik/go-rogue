@@ -180,3 +180,11 @@ body[data-keys] .desk:focus {
     --side: min(100vw - 16px, max(39dvh, 280px));
   }
 }
+
+/* Доска внизу. --head место над доской под выход и полосу, --under место под ней: там «Замечание». */
+.low.low {
+  --head: 200px;
+  --under: 80px;
+  --side: min(100vw - 16px, (100dvh - var(--head) - var(--under)) / 1.036);
+  --board-inset: auto auto var(--under) calc(50% - var(--side) / 2);
+}

@@ -1,0 +1,63 @@
+.veil {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-tray);
+  background: rgb(0 0 0 / 28%);
+}
+
+.drawer {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: var(--z-tray);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-10);
+  width: min(340px, 100vw - 44px);
+  padding: var(--s-12) var(--s-14) var(--s-14);
+  border-radius: var(--r-24) 0 0 var(--r-24);
+  background: var(--paper);
+  color: var(--ink);
+  outline: 0;
+  animation: arrive var(--time-move) ease-out;
+}
+
+.drawer > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* В углу стоит «Замечание». */
+.drawer > :last-child {
+  padding-right: 62px;
+}
+
+.drawer h2 {
+  font-size: var(--t-title-s);
+}
+
+.drawer > header button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-16);
+  background: var(--paper2);
+}
+
+.drawer > header svg {
+  width: 22px;
+  height: 22px;
+}
+
+@keyframes arrive {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    animation: none;
+  }
+}

@@ -1,6 +1,6 @@
 import type { District } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Icon } from '@tropa/ui'
+import { cx, Icon } from '@tropa/ui'
 import { type KeyboardEvent, type ReactNode, useEffect, useLayoutEffect, useState } from 'react'
 import { useStore } from 'zustand'
 import { close, paintAs, useEscape } from '../nav/index.ts'
@@ -9,6 +9,7 @@ import { sitAt } from './current.ts'
 import type { Desk } from './desk.ts'
 import { LookTray } from './LookTray.tsx'
 import { SceneHost } from './SceneHost.tsx'
+import { OpenLook } from './open-look.ts'
 import styles from './TableScreen.module.css'
 
 export interface TableScreenProps {
@@ -20,12 +21,15 @@ export interface TableScreenProps {
   onLeave?(): void
   /** Клавиши экрана: приходят раньше, чем их получит доска. */
   onKey?(event: KeyboardEvent): void
+  /** Доска внизу окна, над ней полоса. «Вид» открывает сам экран через useOpenLook. */
+  isLow?: boolean
   /** Лист. */
   children: ReactNode
 }
 
 /** Экран со столом: доска и лист рядом, на узком окне лист снизу. */
-export function TableScreen({ desk, district, leaveLabel, onLeave, onKey, children }: TableScreenProps) {
+export function TableScreen(props: TableScreenProps) {
+  const { desk, district, leaveLabel, onLeave, onKey, isLow, children } = props
   const { t } = useI18n()
   const [choosing, setChoosing] = useState(false)
   const cheers = useStore(desk.state, (state) => state.cheers)
@@ -39,7 +43,7 @@ export function TableScreen({ desk, district, leaveLabel, onLeave, onKey, childr
   useEscape(leave)
   useEscape(choosing ? () => setChoosing(false) : null)
   return (
-    <div className={styles['stage']} onKeyDownCapture={onKey}>
+    <div className={cx(styles['stage'], isLow && !choosing && styles['low'])} onKeyDownCapture={onKey}>
       {/* Первый щелчок мимо панели закрывает её, а не ставит камень. */}
       <div
         onClickCapture={(event) => {
@@ -54,22 +58,29 @@ export function TableScreen({ desk, district, leaveLabel, onLeave, onKey, childr
         <Icon name="leave" />
         {leaveLabel ?? t('На тропу')}
       </button>
-      <button
-        type="button"
-        className={styles['look']}
-        aria-expanded={choosing}
-        onClick={() => setChoosing(!choosing)}
-      >
-        <Icon name="palette" />
-        {t('Вид')}
-      </button>
+      {!isLow && (
+        <button
+          type="button"
+          className={styles['look']}
+          aria-expanded={choosing}
+          onClick={() => setChoosing(!choosing)}
+        >
+          <Icon name="palette" />
+          {t('Вид')}
+        </button>
+      )}
       {/* В «Виде» стрелки выбирают образец. */}
       {choosing && (
         <div data-tray>
           <LookTray onClose={() => setChoosing(false)} />
         </div>
       )}
-      <div inert={choosing}>{children}</div>
+      <OpenLook value={() => setChoosing(true)}>
+        {/* Выбирают вид: доска встаёт на обычное место над лотком, полоса на это время уходит. */}
+        <div inert={choosing} hidden={isLow && choosing}>
+          {children}
+        </div>
+      </OpenLook>
       {cheers > 0 && <Cheer key={cheers} />}
     </div>
   )

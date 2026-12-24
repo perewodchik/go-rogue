@@ -370,6 +370,8 @@
   "Не в этот раз": "Not this time",
   "Партию отменили до начала.": "The game was cancelled before it began.",
   "{foe} зовёт сыграть ещё раз.": "{foe} wants a rematch.",
+  "Чат": "Chat",
+  "Новых сообщений: {n}": "New messages: {n}",
   "Разговор": "Chat",
   "Реплика": "Phrase",
   "Написать сопернику": "Message your opponent",

@@ -19,7 +19,7 @@ test('К-1 полка: сколько собрано и прочитано', asy
   await expect(main(page).getByText('Собрано 8 записок')).toBeVisible()
   await expect(main(page).getByText('7 ещё не прочитаны')).toBeVisible()
   await expect(main(page).getByText('Прочитано 2 из 59 страниц')).toBeVisible()
-  await link(page, 'Все записки').click()
+  await link(page, 'Записки').click()
   await expect(page).toHaveURL(/#book\/notes$/)
 })
 
@@ -154,7 +154,9 @@ test('К-6 страница сама показывает ходы, пауза �
   await test.step('движение включено', async () => {
     const page = await open({ hash: 'book', state: READER })
     await page.emulateMedia({ reducedMotion: 'no-preference' })
-    await link(page, 'Читать дальше').last().click()
+    await link(page, /^Закладка:/)
+      .last()
+      .click()
     await press(page, 'Пауза')
     const at = await bar(page).innerText()
     await page.waitForTimeout(1500)
@@ -206,8 +208,7 @@ test('К-8 закладка: полка предлагает последнюю 
   const name = await main(page).getByRole('heading', { level: 1 }).innerText()
   await link(page, 'Оглавление').click()
   await link(page, 'Полка').click()
-  await expect(main(page).getByText(`Закладка: «${name}»`)).toBeVisible()
-  await link(page, 'Читать дальше').click()
+  await link(page, `Закладка: «${name}»`).click()
   await expect(page).toHaveURL(/#book\/manual\/net$/)
 })
 

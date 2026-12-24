@@ -110,9 +110,15 @@
     padding: var(--s-14) var(--s-14) 84px;
   }
 
+  /* Четыре вкладки в один ряд. Длинное название ложится в две строки. */
   .modes {
-    display: grid;
-    grid-template-columns: repeat(2, auto);
+    display: flex;
+    width: 100%;
+    padding: var(--s-4);
+  }
+
+  .bar > .modes {
+    flex: 1 0 100%;
   }
 
   .bar,
@@ -121,7 +127,8 @@
   }
 
   .modes button {
-    padding: var(--s-6) var(--s-8);
+    flex: 1 1 auto;
+    padding: var(--s-4) var(--s-6);
     font-size: var(--t-ui);
   }
 }

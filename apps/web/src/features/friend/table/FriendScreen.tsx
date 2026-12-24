@@ -5,7 +5,15 @@ import { useState } from 'react'
 import { useStore } from 'zustand'
 import { currentDistrict, getSaved } from '../../../model/index.ts'
 import { close, type Route } from '../../../nav/index.ts'
-import { PairSheet, SheetText, TableScreen, useDesk, useTitleCall } from '../../../table/index.ts'
+import {
+  type Desk,
+  PairSheet,
+  SheetText,
+  TableScreen,
+  useDesk,
+  useIsPhone,
+  useTitleCall,
+} from '../../../table/index.ts'
 import { FriendSession } from './FriendSession.ts'
 import { GameSheet } from './GameSheet.tsx'
 import { GuestCard } from './GuestCard.tsx'
@@ -19,14 +27,23 @@ export interface FriendScreenProps {
   /** Пролистать законченную партию. */
   onLook(game: GameView): void
 }
-export function FriendScreen({ game, back, onLook }: FriendScreenProps) {
-  const { t } = useI18n()
+export function FriendScreen({ game, ...rest }: FriendScreenProps) {
   const [session, setSession] = useState<FriendSession | null>(null)
   const desk = useDesk((opened) => {
     setSession(new FriendSession(opened, game))
     return Promise.resolve()
   })
-  if (!desk || !session) return null
+  return desk && session && <FriendTable desk={desk} session={session} {...rest} />
+}
+
+interface FriendTableProps extends Omit<FriendScreenProps, 'game'> {
+  desk: Desk
+  session: FriendSession
+}
+function FriendTable({ desk, session, back, onLook }: FriendTableProps) {
+  const { t } = useI18n()
+  const isPhone = useIsPhone()
+  const isLow = useStore(session.state, ({ game }) => isPhone && !!game.you && game.phase !== 'wait')
   const leave = () => {
     desk.leave()
     close(back)
@@ -36,23 +53,25 @@ export function FriendScreen({ game, back, onLook }: FriendScreenProps) {
       desk={desk}
       district={currentDistrict(getSaved())}
       leaveLabel={t('Выйти')}
+      isLow={isLow}
       onLeave={() => close(back)}
     >
-      <FriendSheet session={session} onLeave={leave} onLook={() => onLook(session.game)} />
+      <FriendSheet session={session} isLow={isLow} onLeave={leave} onLook={() => onLook(session.game)} />
     </TableScreen>
   )
 }
 
 interface FriendSheetProps {
   session: FriendSession
+  isLow: boolean
   onLeave(): void
   onLook(): void
 }
-function FriendSheet({ session, onLeave, onLook }: FriendSheetProps) {
+function FriendSheet({ session, ...rest }: FriendSheetProps) {
   const game = useStore(session.state, (state) => state.game)
   useTitleCall(isMyTurn(game))
-  if (game.phase !== 'wait') return <GameSheet session={session} onLeave={onLeave} onLook={onLook} />
-  if (game.mine) return <HostCard session={session} onLeave={onLeave} />
+  if (game.phase !== 'wait') return <GameSheet session={session} {...rest} />
+  if (game.mine) return <HostCard session={session} onLeave={rest.onLeave} />
   return game.free ? <GuestCard session={session} /> : <Full />
 }
 

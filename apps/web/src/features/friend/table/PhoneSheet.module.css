@@ -1,0 +1,95 @@
+/* Полоса стоит прямо над доской. Размеры доски задаёт стол: --side и --under. */
+.strip.strip {
+  top: auto;
+  bottom: calc(var(--under) + var(--side) * 1.036 + 10px);
+  gap: var(--s-8);
+  padding: var(--s-10);
+  overflow: visible;
+}
+
+.turn {
+  display: flex;
+  gap: var(--s-8);
+}
+
+.turn > p {
+  flex: 1 1 0;
+}
+
+.turn > button {
+  --secondary-height: 46px;
+
+  flex: 0 0 92px;
+}
+
+/* Под доской слева. Справа в этом ряду стоит «Замечание». */
+.keys {
+  position: absolute;
+  bottom: 12px;
+  left: var(--gap);
+  right: 74px;
+  z-index: var(--z-sheet);
+}
+
+.keys > div {
+  padding: 0 0 var(--s-6);
+}
+
+.opener {
+  position: absolute;
+  top: 8px;
+  right: var(--gap);
+  z-index: var(--z-corner);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-8);
+  min-height: 44px;
+  padding: var(--s-8) var(--s-16) var(--s-8) var(--s-12);
+  border-radius: var(--r-16);
+  background: var(--paper);
+  font-weight: 800;
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+}
+
+.opener svg {
+  width: 22px;
+  height: 22px;
+}
+
+.opener > b {
+  min-width: 24px;
+  padding: var(--s-2) var(--s-6);
+  border-radius: var(--r-12);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--t-small);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.letter {
+  position: absolute;
+  top: 62px;
+  right: var(--gap);
+  z-index: var(--z-tray);
+  display: grid;
+  gap: var(--s-2);
+  max-width: min(300px, 80vw);
+  padding: var(--s-10) var(--s-16) var(--s-12);
+  border-radius: var(--r-16) var(--r-6) var(--r-16) var(--r-16);
+  background: var(--paper);
+  font-size: var(--t-ui);
+  line-height: 1.3;
+  text-align: left;
+  box-shadow:
+    0 0 0 var(--ring-3) var(--accent),
+    0 var(--lift-5) 0 var(--edge);
+}
+
+.letter span {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
