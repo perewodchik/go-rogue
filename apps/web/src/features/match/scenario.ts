@@ -17,7 +17,7 @@ export async function playMatch(match: Match): Promise<void> {
   setDuelRecord(id, duelRecord(getSaved(), id))
   sitDown(match)
   const score = await play(match)
-  saveOpenGame(id, null)
+  saveOpenGame(match.game.terms.seat, null)
   await showResult(match, finishMatch(match, score))
 }
 

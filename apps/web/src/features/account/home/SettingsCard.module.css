@@ -29,6 +29,16 @@
   color: var(--bad);
 }
 
+.list > .narrow {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .list > .narrow {
+    display: block;
+  }
+}
+
 .told {
   margin-top: var(--s-14);
 }

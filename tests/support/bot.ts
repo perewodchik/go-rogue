@@ -11,10 +11,12 @@ const LETTERS = 'abcdefghijklmnopqrs'
 const Go = oldGo(5)
 
 export const openGame = (page: Page, id: string) =>
-  page.evaluate<OpenGame | null, string>(
-    (id) => JSON.parse(localStorage.getItem('tropa.v1') ?? '{}').open?.[id] ?? null,
-    id,
-  )
+  page.evaluate<OpenGame | null, string>((id) => {
+    const open = JSON.parse(localStorage.getItem('tropa.v1') ?? '{}').open ?? {}
+    // Свободные партии лежат каждая под своим именем: free-mb3k2. В прототипе она одна, находка 1.
+    const key = Object.keys(open).findLast((key) => key === id || (id === 'free' && key.startsWith('free-')))
+    return key ? open[key] : null
+  }, id)
 
 export function boardOf(game: OpenGame): OldBoard {
   const board = new Go.Board(game.D.n ?? 9)

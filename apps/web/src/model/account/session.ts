@@ -103,7 +103,7 @@ export async function claimGuest(): Promise<void> {
 }
 export function leaveGuest(): void {
   const known = readMark()
-  if (known) writeMark({ ...known, skip: true }) // Следующая отправка ответ сотрёт: находка 39.
+  if (known) writeMark({ ...known, skip: true })
   // Ответ лежит в браузере, а не в хранилище: просим экраны посмотреть ещё раз.
   useAccount.setState({ user: getUser() && { ...getUser()! } })
 }

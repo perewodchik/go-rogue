@@ -88,6 +88,10 @@ for (const id of SCENES)
       await page.evaluate(() => document.fonts.ready)
       await page.clock.pauseAt(NOW + 10_000)
     }
+    // Лампу салона в прототипе перебивал чужой стиль, находка 32. Сравниваем с такой, какой её рисовали.
+    await pages[0]!.addStyleTag({
+      content: '.scene-light.lamp { width: auto; height: auto; border-radius: 0; }',
+    })
     await pages[1]!.addScriptTag({ content: code.script })
     await pages[1]!.addStyleTag({ content: code.styles })
     const judge = await context.newPage()

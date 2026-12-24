@@ -80,7 +80,7 @@ export function nextNote(state: Saved, who: PersonId): Note | undefined {
       personByName(note.giver) === who &&
       note.parts &&
       note.stage <= reached &&
-      !state.notes.includes(note.title),
+      !state.notes.includes(note.id),
   )
 }
 
@@ -89,7 +89,7 @@ export function notesOf(state: Saved, who: PersonId): { all: Note[]; have: Note[
   const met = people[who] && route.find((step) => step.kind === 'duel' && step.rival === who)
   const reached = Math.max(currentDistrict(state).chapter, met ? met.district.chapter : 0)
   const all = notes.filter((note) => note.parts && personByName(note.giver) === who && note.stage <= reached)
-  return { all, have: all.filter((note) => state.notes.includes(note.title)) }
+  return { all, have: all.filter((note) => state.notes.includes(note.id)) }
 }
 
 /** Урок, после которого позицию можно доиграть. */

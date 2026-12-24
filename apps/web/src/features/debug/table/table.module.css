@@ -34,6 +34,10 @@
   cursor: default;
 }
 
+.candidates b {
+  white-space: nowrap;
+}
+
 .candidates i {
   position: absolute;
   bottom: 0;

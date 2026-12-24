@@ -14,7 +14,7 @@ flowchart LR
   v1 <--> api["PUT /api/state"]
 ```
 
-Когда вы решите поменять формат (находки 3 и 4), появится `v2.ts` рядом, а экраны не изменятся.
+Если формат придётся поменять, рядом появится `v2.ts`, а экраны не изменятся. Номера задач и имена записок, на которые ссылается прогресс, выдаёт `packages/content/build/numbers.ts`.
 
 ## Прогресс игрока
 
@@ -34,7 +34,7 @@ interface SavedState {
   set: { theme; scene; board; stones: string; coords; sound; light: boolean }
   book?: { last?; note?; page?; num? }
   skip?: 'rules' | 'tea' | 'market'  // с чего начал
-  since?: number; zero?: number; demo?: 1
+  since?: number; zero?: number
 }
 ```
 

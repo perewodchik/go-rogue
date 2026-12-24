@@ -27,7 +27,7 @@ export function openNotes(state: Saved, at: string | undefined, isWide: boolean)
   const passed = route.filter((step) => isDone(state, step.id)).map((step) => step.district.chapter)
   const reached = Math.max(0, ...passed, ...mine.map((note) => note.stage))
   const asked = /^\d+$/.test(at ?? '') ? (notes[Number(at) - 1] ?? null) : null
-  const last = mine.find((note) => note.title === state.book?.note)
+  const last = mine.find((note) => note.id === state.book?.note)
   const fromAddress = /^c\d$/.test(at ?? '') && chapters[Number(at![1]) - 1] ? Number(at![1]) - 1 : null
   const chapter = fromAddress ?? asked?.stage ?? last?.stage ?? reached
   const all = notes.filter((note) => note.stage === chapter)

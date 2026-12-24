@@ -1,4 +1,6 @@
+import type { Report } from './verify.ts'
 import type { MoveText, PlayPosition, Problem } from '../src/types.ts'
+import { inOrder, type Numbers } from './numbers.ts'
 import { readOwn, readSenseis } from './sources.ts'
 
 interface SenseisProblem {
@@ -21,14 +23,19 @@ interface PickedProblem {
 const points = (text: string) => (text ? text.split(' ') : [])
 
 /** Задачи к урокам: позиция из Sensei's Library, условие и решение проверены руками. */
-export function buildProblems(): Record<string, Problem[]> {
+export function buildProblems(numbers: Numbers, report: Report): Record<string, Problem[]> {
   const all = new Map(readSenseis<SenseisProblem[]>('problems').map((problem) => [problem.id, problem]))
   const toProblem = ({ id, task, line, alternatives = [] }: PickedProblem): Problem => {
     const { size, black, white, source } = all.get(id)!
     return { id, size, black: points(black), white: points(white), line, alternatives, task, source }
   }
   const picked = Object.entries(readOwn<Record<string, PickedProblem[]>>('problems'))
-  return Object.fromEntries(picked.map(([lesson, list]) => [lesson, list.map(toProblem)]))
+  return Object.fromEntries(
+    picked.map(([lesson, list]) => {
+      const known = (numbers.problems[lesson] ??= [])
+      return [lesson, inOrder(list, known, ({ id }) => id, `урок ${lesson}`, report).map(toProblem)]
+    }),
+  )
 }
 
 /** Сколько всего задач собрано по темам. */
@@ -38,4 +45,5 @@ export function countTopics(): Record<string, number> {
   return counts
 }
 
-export const buildPositions = (): PlayPosition[] => readSenseis<PlayPosition[]>('drills')
+export const buildPositions = ({ positions }: Numbers, report: Report): PlayPosition[] =>
+  inOrder(readSenseis<PlayPosition[]>('drills'), positions, ({ title }) => title, 'позиции', report)

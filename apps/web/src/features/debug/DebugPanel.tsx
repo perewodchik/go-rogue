@@ -1,5 +1,5 @@
 // Панель разработчика: управлять тропой, видеть партию изнутри, менять прогресс.
-// Открывается кнопкой в левом нижнем углу или клавишами Ctrl + `.
+// Пока не нажали F1, её не видно. Второе нажатие прячет.
 import { cx } from '@tropa/ui'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -12,7 +12,6 @@ import { TrailTab } from './trail/TrailTab.tsx'
 
 const TABS = { trail: 'Тропа', table: 'Стол', progress: 'Прогресс' }
 interface Look {
-  isOpen: boolean
   isRight: boolean
   tab: keyof typeof TABS
 }
@@ -20,30 +19,25 @@ const KEY = 'tropa.debug.look'
 
 export function DebugPanel() {
   const [look, setLook] = useState<Look>(() => ({
-    isOpen: false,
     isRight: false,
     tab: 'trail',
     ...readJson<Partial<Look>>(KEY),
   }))
+  const [isOpen, setOpen] = useState(false)
   const change = (next: Partial<Look>) => setLook((old) => ({ ...old, ...next }))
   useEffect(() => writeJson(KEY, look), [look])
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.code !== 'Backquote' || !event.ctrlKey) return
+      if (event.key !== 'F1') return
       event.preventDefault()
-      setLook((old) => ({ ...old, isOpen: !old.isOpen }))
+      setOpen((old) => !old)
     }
     addEventListener('keydown', onKey)
     return () => removeEventListener('keydown', onKey)
   }, [])
-  const { isOpen, isRight, tab } = look
+  const { isRight, tab } = look
   useRoom(isOpen, isRight)
-  if (!isOpen)
-    return (
-      <button type="button" className={styles['opener']} onClick={() => change({ isOpen: true })}>
-        Отладка
-      </button>
-    )
+  if (!isOpen) return null
   return createPortal(
     <aside className={cx(styles['panel'], isRight && styles['right'])} aria-label="Отладка" data-own-escape>
       <header className={styles['head']}>
@@ -56,7 +50,7 @@ export function DebugPanel() {
         <Act title="Перенести на другую сторону" onClick={() => change({ isRight: !isRight })}>
           {isRight ? '⇤' : '⇥'}
         </Act>
-        <Act title="Свернуть, Ctrl + `" onClick={() => change({ isOpen: false })}>
+        <Act title="Спрятать, F1" onClick={() => setOpen(false)}>
           ✕
         </Act>
       </header>

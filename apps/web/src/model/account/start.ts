@@ -3,7 +3,6 @@ import { i18n } from '@tropa/i18n'
 import type { ResponseOf } from '@tropa/protocol'
 import { hasServer, request } from '../../platform/index.ts'
 import { onGameAdded } from '../archive.ts'
-import { dropDemo } from '../progress.ts'
 import { getSaved, onLocalChange } from '../saved/store.ts'
 import type { SavedGame } from '../saved/types.ts'
 import {
@@ -41,10 +40,6 @@ export function startAccount(hooks: AccountHooks): void {
   answered = request('GET /api/me').then(
     (visit) => {
       useAccount.setState({ server: 'on' })
-      if (getSaved().demo && !visit.me) {
-        dropDemo()
-        hooks.redraw()
-      }
       if (visit.me) resume(visit, hooks)
       else forget(hooks)
       return true

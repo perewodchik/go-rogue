@@ -60,11 +60,7 @@
   animation: sway 11s ease-in-out infinite alternate;
 }
 
-/* Находка 32: в прототипе размер перебит чужим правилом, лампа видна точкой в углу. Без трёх первых строк она светит. */
 .lamp {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
   background: radial-gradient(ellipse 62% 78% at 40% 44%, #fffbf2 0, #fbe9cd 44%, #c3aacf 76%, #8e7abc 100%);
 }
 

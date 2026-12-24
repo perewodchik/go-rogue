@@ -27,11 +27,10 @@ export interface RoadProps {
   /** Ворота в следующий район. */
   gate(layout: RoadLayout): ReactNode
 }
-/** Какая карточка открыта. hidden: её убрал Escape, но камень об этом помнит, см. находку 34. */
+/** Какая карточка открыта. */
 interface OpenCard {
   stop: string
   index?: number
-  hidden?: true
 }
 
 export function Road({ district, state, frame, seat, gate }: RoadProps) {
@@ -46,7 +45,7 @@ export function Road({ district, state, frame, seat, gate }: RoadProps) {
     [state, district, i18n, frame, seat],
   )
   const [card, setCard] = useState<OpenCard | null>(null)
-  useEscape(card && !card.hidden ? () => setCard({ ...card, hidden: true }) : null)
+  useEscape(card ? () => setCard(null) : null)
   const toggle = (stop: string, index?: number) =>
     setCard(
       card?.stop === stop && card.index === index ? null : { stop, ...(index !== undefined && { index }) },
@@ -79,7 +78,7 @@ export function Road({ district, state, frame, seat, gate }: RoadProps) {
         />
       ))}
       {gate(layout)}
-      {card && !card.hidden && <CardOf card={card} layout={layout} state={state} />}
+      {card && <CardOf card={card} layout={layout} state={state} />}
     </section>
   )
 }

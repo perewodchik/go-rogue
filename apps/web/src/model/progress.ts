@@ -27,10 +27,9 @@ export const addMistake = (ref: ExerciseRef): void =>
 export const dropMistake = (ref: ExerciseRef): void =>
   changeSaved(({ fix }) => ({ fix: fix.filter((known) => !sameRef(known, ref)) }))
 
-export const giveNote = (note: Note): void =>
-  changeSaved((state) => ({ notes: [...state.notes, note.title] }))
+export const giveNote = (note: Note): void => changeSaved((state) => ({ notes: [...state.notes, note.id] }))
 export const giveAllNotes = (): void =>
-  changeSaved(() => ({ notes: notes.filter((note) => note.parts).map((note) => note.title) }))
+  changeSaved(() => ({ notes: notes.filter((note) => note.parts).map((note) => note.id) }))
 
 export const markRead = (page: string): void =>
   changeSaved(({ read }) => (read[page] ? {} : { read: mark(read, [page]) }))
@@ -45,7 +44,8 @@ export const duelRecord = (state: Saved, id: string): DuelRecord => state.beat[i
 export const setDuelRecord = (id: string, record: DuelRecord): void =>
   changeSaved(({ beat }) => ({ beat: { ...beat, [id]: record } }))
 
-const MOST_OPEN = 6
+/** Столько не наберётся случайно, а лишнюю партию убирают сами на вкладке «Партия». */
+const MOST_OPEN = 40
 /** Партия, которую можно продолжить. Без ходов продолжать нечего. */
 export function openGame(state: Saved, id: string): OpenGame | null {
   const game = state.open[id]
@@ -69,8 +69,4 @@ export function startOver(mode: 'blank' | 'sample', { keepHero = false } = {}): 
   const { set, hero } = getSaved()
   const fresh = mode === 'sample' ? sample() : blank()
   replaceSaved({ ...fresh, set, zero: Date.now(), ...(keepHero && { hero }) })
-}
-/** На сервере новичок начинает с первого шага: образец прогресса только для показа без сервера. */
-export function dropDemo(): void {
-  if (getSaved().demo) replaceSaved({ ...blank(), set: getSaved().set }, { fromServer: true })
 }

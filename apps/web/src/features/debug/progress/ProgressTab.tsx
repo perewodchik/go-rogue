@@ -67,7 +67,7 @@ function WaitingGames() {
 function Notes({ held }: { held: readonly string[] }) {
   const [isOpen, setOpen] = useState(false)
   const written = notes.filter((note) => note.parts)
-  const isHeld = (note: Note) => held.includes(note.title)
+  const isHeld = (note: Note) => held.includes(note.id)
   const side = <Act onClick={() => setOpen(!isOpen)}>{isOpen ? 'Свернуть' : 'Список'}</Act>
   return (
     <Group title={`Записки: ${written.filter(isHeld).length} из ${written.length}`} side={side}>

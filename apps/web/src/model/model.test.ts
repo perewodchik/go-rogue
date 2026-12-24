@@ -18,15 +18,13 @@ async function open(saved?: object) {
 }
 beforeEach(() => stored.clear())
 
-test('первый запуск показывает образец и не записывает его, пока человек ничего не сделал', async () => {
-  const { getSaved, finishStep, dropDemo } = await open()
-  expect(getSaved()).toMatchObject({ demo: 1, hero: { name: 'Вы' }, fix: [{ lesson: '0.02', i: 1 }] })
+test('первый запуск начинается с первой сцены и ничего не записывает, пока человек ничего не сделал', async () => {
+  const { getSaved, finishStep, currentStep } = await open()
+  expect(getSaved()).toMatchObject({ done: {}, hero: { name: 'Вы' }, fix: [] })
+  expect(currentStep(getSaved())?.id).toBe('st-arrive')
   expect(stored.size).toBe(0)
-  finishStep('0.05')
-  expect(written()).toMatchObject({ done: { '0.04': 1, '0.05': 1 } })
-  expect(written()).not.toHaveProperty('demo')
-  dropDemo()
-  expect(getSaved().done).toHaveProperty('0.05')
+  finishStep('st-arrive')
+  expect(written()).toMatchObject({ done: { 'st-arrive': 1 } })
 })
 
 test('старая запись открывается, незнакомые поля остаются', async () => {
@@ -52,15 +50,17 @@ test('старая запись открывается, незнакомые п�
   expect(written()).toMatchObject({ later: 7, set: { board: 'slate', coords: true } })
 })
 
-test('помнит шесть незаконченных партий, пустую не хранит', async () => {
+test('помнит сорок незаконченных партий, пустую не хранит', async () => {
   const { getSaved, saveOpenGame, openGames, openGame } = await open({})
   const game = (id: string) => ({ D: { id, foe: 'mika' }, ho: 0, log: [{ c: 'B' as const, p: 'cc' }] })
   for (const id of ['a', 'b', 'c', 'd', 'e', 'f', 'a', 'g']) saveOpenGame(id, game(id))
-  expect(Object.keys(getSaved().open)).toEqual(['c', 'd', 'e', 'f', 'a', 'g'])
+  expect(Object.keys(getSaved().open)).toEqual(['b', 'c', 'd', 'e', 'f', 'a', 'g'])
   saveOpenGame('c', { ...game('c'), log: [] })
   saveOpenGame('d', null)
-  expect(openGames(getSaved())).toHaveLength(4)
+  expect(openGames(getSaved())).toHaveLength(5)
   expect(openGame(getSaved(), 'c')).toBeNull()
+  for (let i = 0; i < 50; i++) saveOpenGame(`free-${i}`, game(`free-${i}`))
+  expect(openGames(getSaved())).toHaveLength(40)
 })
 
 test('ошибка записывается один раз, архив обновляет партию с тем же номером', async () => {

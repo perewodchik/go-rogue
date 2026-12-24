@@ -7,8 +7,8 @@ export const nowStone = (page: HTMLElement): HTMLElement | null =>
   page.querySelector<HTMLElement>('[data-now]')
 
 /** Где остановить страницу, чтобы камень был посередине. У первого шага рисунок района остаётся на экране. */
-export function scrollFor(page: HTMLElement, stone: HTMLElement, extra = 0): number {
-  const y = stone.getBoundingClientRect().top - page.getBoundingClientRect().top + page.scrollTop + extra
+export function scrollFor(page: HTMLElement, stone: HTMLElement): number {
+  const y = stone.getBoundingClientRect().top - page.getBoundingClientRect().top + page.scrollTop
   const isFirst = stone === page.querySelector('[data-step], [data-branch]')
   return Math.max(
     0,

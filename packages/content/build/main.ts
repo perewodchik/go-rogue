@@ -2,6 +2,7 @@
 import { saveData } from './json.ts'
 import { buildLessons } from './lessons.ts'
 import { buildManual } from './manual.ts'
+import { readNumbers, saveNumbers } from './numbers.ts'
 import { buildNotes } from './notes.ts'
 import { buildPositions, buildProblems, countTopics } from './problems.ts'
 import { buildProgram } from './program.ts'
@@ -10,18 +11,20 @@ import { verifyDiagram, verifyLessons, verifyPositions, verifyProblems } from '.
 const problemsFound: string[] = []
 const report = (problem: string) => problemsFound.push(problem)
 
+const numbers = readNumbers()
 const lessons = buildLessons()
-const problems = buildProblems()
-const positions = buildPositions()
+const problems = buildProblems(numbers, report)
+const positions = buildPositions(numbers, report)
 verifyLessons(lessons, report)
 verifyProblems(problems, lessons, report)
 verifyPositions(positions, lessons, report)
-const notes = buildNotes()
+const notes = buildNotes(numbers)
 for (const { title, parts = [] } of notes)
   for (const part of parts) if (typeof part !== 'string') verifyDiagram(`записка «${title}»`, part, report)
 const manual = await buildManual(report)
 
 stopIfWrong()
+saveNumbers(numbers)
 saveData('lessons', lessons)
 saveData('problems', problems)
 saveData('positions', positions)

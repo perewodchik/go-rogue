@@ -14,26 +14,6 @@
   margin-bottom: var(--s-16);
 }
 
-.trial {
-  --secondary-paper: var(--ground2);
-
-  margin-top: var(--s-28);
-  padding-top: var(--s-20);
-  border-top: 3px dashed color-mix(in srgb, var(--ink), transparent 76%);
-}
-
-.trial p {
-  font-size: var(--t-small);
-  line-height: 1.4;
-}
-
-.trial > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-10);
-  margin-top: var(--s-12);
-}
-
 @media (min-width: 1600px) and (min-height: 900px) {
   .home,
   .column {

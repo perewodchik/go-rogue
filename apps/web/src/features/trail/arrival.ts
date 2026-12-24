@@ -15,15 +15,13 @@ interface Arrival {
   district: District
   origin: string | null
   fresh: string | null
-  /** Пришли с другой вкладки. */
-  outside: boolean
 }
 /** Возвращает, как всё это остановить. */
-export function arriveAt(page: HTMLElement, { district, origin, fresh, outside }: Arrival): () => void {
+export function arriveAt(page: HTMLElement, { district, origin, fresh }: Arrival): () => void {
   const { came } = memory
   const walked = memory.walked === district.id
   Object.assign(memory, { walked: district.id, came: null })
-  const scrollTo = (stone: HTMLElement) => scrollFor(page, stone, outside && prefersCalm() ? menuHeight() : 0)
+  const scrollTo = (stone: HTMLElement) => scrollFor(page, stone)
   const stops: (() => void)[] = []
   const now = nowStone(page)
   const back = origin && !fresh ? stoneOf(page, origin) : null
@@ -36,9 +34,6 @@ export function arriveAt(page: HTMLElement, { district, origin, fresh, outside }
   if (fresh) layStone(page, fresh)
   return () => stops.forEach((stop) => stop())
 }
-
-/** При «меньше движения» с другой вкладки взгляд ниже на высоту меню: так в прототипе, находка 35. */
-const menuHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))
 
 const stoneOf = (page: HTMLElement, place: string) =>
   page.querySelector<HTMLElement>(`[data-step="${place}"], [data-branch="${place}"]`)

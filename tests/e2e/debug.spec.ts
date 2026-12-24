@@ -11,17 +11,23 @@ const savedOf = (page: Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem('tropa.v1') ?? '{}') as { done: Record<string, 1> })
 
 async function openPanel(open: Open, page: Page, step: string) {
-  await page.addInitScript(() => localStorage.setItem('tropa.debug', '1'))
   await open({ state: progressAt(ROUTE.indexOf(step), 1), hurry: 8 })
-  await page.getByRole('button', { name: 'Отладка' }).click()
   const panel = page.getByRole('complementary', { name: 'Отладка' })
+  await expect(async () => {
+    await page.keyboard.press('F1')
+    await expect(panel).toBeVisible({ timeout: 700 })
+  }).toPass()
   const press = (name: string | RegExp) => panel.getByRole('button', { name }).first().click()
   return { panel, press }
 }
 
-test('ОТ-1 игрок панели не видит', async ({ open }) => {
-  const page = await open()
-  await expect(page.getByRole('button', { name: 'Отладка' })).toHaveCount(0)
+test('ОТ-1 панели не видно, пока не нажали F1, и второе нажатие её прячет', async ({ open, page }) => {
+  await open()
+  await expect(page.getByRole('complementary', { name: 'Отладка' })).toHaveCount(0)
+  await expect(page.getByText('Отладка')).toHaveCount(0)
+  const { panel } = await openPanel(open, page, '0.02')
+  await page.keyboard.press('F1')
+  await expect(panel).toHaveCount(0)
 })
 
 test('ОТ-2 тропа: встать на любой шаг, засчитать, отложить и вернуть прогресс', async ({ open, page }) => {

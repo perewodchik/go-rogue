@@ -12,8 +12,7 @@ import { draft, useEntry } from './use-entry.ts'
 export function EntryCard({ asked }: { asked: boolean }) {
   const { t } = useI18n()
   const server = useAccount((account) => account.server)
-  // Как в прототипе: по ссылке «войти» форма видна и без сервера, см. находку 38.
-  if (server === 'off' && !asked)
+  if (server === 'off')
     return (
       <Card className={styles['entry']}>
         <h2>{t('Аккаунт')}</h2>

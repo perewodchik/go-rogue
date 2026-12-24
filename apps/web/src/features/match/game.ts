@@ -94,7 +94,7 @@ export class Game {
 
   save(): void {
     const { terms, handicap, log, help } = this
-    saveOpenGame(terms.id, {
+    saveOpenGame(terms.seat, {
       D: { ...terms.stored },
       ho: handicap,
       log: log.map((move) => ({ ...move })),

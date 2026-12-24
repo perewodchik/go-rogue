@@ -1,9 +1,10 @@
 // Аккаунт: свой сервер с пустой базой, два устройства одного человека.
 import { readFileSync } from 'node:fs'
 import { expect, test, type Browser, type Page } from '@playwright/test'
+import { target } from '../support/app.ts'
 import { closeOgs, keepFonts, prepare } from '../support/browser.ts'
 import { portFor, startServer, type OwnServer } from '../support/server.ts'
-import { ROUTE, STATES } from '../support/states.ts'
+import { STATES } from '../support/states.ts'
 
 let server: OwnServer
 test.beforeAll(async ({}, info) => {
@@ -170,6 +171,15 @@ test('А-6 гость отказался переносить и после вы
   await login(phone, 'sveta-six')
   await press(phone, 'Не нужно')
   await expect(phone.getByRole('heading', { name: 'Перенести прогресс гостя?' })).toBeHidden()
+  if (target === 'new') {
+    // Находка 39: прототип забывал ответ после первого же сохранения.
+    const saved = sent(phone)
+    await phone.getByText('Координаты на доске').click()
+    await saved
+    await phone.reload()
+    await expect(phone.getByRole('button', { name: 'Выйти', exact: true })).toBeVisible()
+    await expect(phone.getByRole('heading', { name: 'Перенести прогресс гостя?' })).toBeHidden()
+  }
   await press(phone, 'Выйти')
   await expect(phone.getByText('Гость на тропе')).toBeVisible()
   expect(Object.keys((await savedState(phone)).done ?? {})).toHaveLength(guest)
@@ -220,13 +230,8 @@ test('А-10 начать с нуля стирает прогресс и на д�
   await expect.poll(async () => Object.keys((await savedState(phone)).done ?? {})).toEqual([])
 })
 
-test('А-10 кнопки для проверки', async ({ browser }) => {
+test('А-10 кнопок для проверки в готовом приложении нет', async ({ browser }) => {
+  test.skip(target === 'old', 'находка 20: в прототипе они видны всем')
   const page = await device(browser)
-  await press(page, 'Открыть два района')
-  await expect(page).toHaveURL(/#trail$/)
-  expect(Object.keys((await savedState(page)).done ?? {})).toHaveLength(ROUTE.length)
-  await open(page, 'me')
-  await press(page, 'Вернуть пример')
-  await expect(page).toHaveURL(/#trail$/)
-  expect(Object.keys((await savedState(page)).done ?? {})).toHaveLength(6)
+  await expect(page.getByRole('button', { name: /Вернуть пример|Открыть два района/ })).toHaveCount(0)
 })

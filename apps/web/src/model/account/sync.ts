@@ -41,13 +41,15 @@ export function whenEnded(run: () => void): void {
 
 export function mark(dirty: boolean): void {
   const user = getUser()
+  const known = readMark()
   writeMark(
     user && {
+      ...(known?.skip && known.user === user.login && { skip: true }),
       user: user.login,
       rev,
       dirty,
       hero: heroOf(user),
-      at: dirty ? Date.now() : (readMark()?.at ?? Date.now()),
+      at: dirty ? Date.now() : (known?.at ?? Date.now()),
     },
   )
 }

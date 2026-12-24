@@ -49,6 +49,7 @@ function writeHash(hash: string, replace: boolean): void {
 function enter({ route, hash, game }: Address, replace: boolean, back?: Route): void {
   const activity: Activity | null =
     game === undefined ? null : { kind: 'game', id: game, ...(back && { back }) }
+  const wasTrail = getPlace().visit > 0 && getPlace().route.screen === 'trail'
   usePlace.setState(({ visit, sitting, route: old }) => ({
     route,
     previous: visit ? old.screen : null,
@@ -58,8 +59,8 @@ function enter({ route, hash, game }: Address, replace: boolean, back?: Route): 
     sitting: sitting + 1,
     paint: null,
   }))
-  // Тропа занимает место прежнего шага в истории: см. находку 31.
-  writeHash(hash, replace || route.screen === 'trail')
+  // Районы тропы листают, как страницу: каждый в историю не пишем.
+  writeHash(hash, replace || (wasTrail && route.screen === 'trail'))
 }
 
 /** replace: не добавлять шаг в историю браузера. */

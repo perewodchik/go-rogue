@@ -1,4 +1,5 @@
 import type { Note } from '../src/book-types.ts'
+import type { Numbers } from './numbers.ts'
 import { readSenseis, type SenseisDiagram, toDiagram } from './sources.ts'
 
 interface SenseisPage {
@@ -11,8 +12,9 @@ interface SenseisPage {
   parts?: (string | { text: string; sgf?: SenseisDiagram })[]
 }
 
-export const buildNotes = (): Note[] =>
+export const buildNotes = ({ notes }: Numbers): Note[] =>
   readSenseis<SenseisPage[]>('book').map(({ title, about, where, note, stage, page, parts }) => ({
+    id: (notes[page] ??= title),
     title,
     about,
     giver: where,

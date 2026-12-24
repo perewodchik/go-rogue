@@ -776,10 +776,6 @@
   "Регистрация": "Sign up",
   "Почту мы не спрашиваем, поэтому восстановить пароль по письму нельзя. Запишите его. Новый пароль сможет задать только тот, кто запустил сервер.": "We don’t ask for email, so a password can’t be recovered by letter. Write it down. Only the person running the server can set a new one.",
   "Создать аккаунт": "Create account",
-  "Для проверки": "For testing",
-  "Кнопки прототипа, в готовом приложении их не будет.": "Prototype buttons. The finished app won’t have them.",
-  "Вернуть пример": "Restore the sample",
-  "Открыть два района": "Open two districts",
   "Портрет": "Portrait",
   "Портрет {k}": "Portrait {k}",
   "Сила": "Strength",
@@ -817,5 +813,8 @@
   "Удалить аккаунт": "Delete account",
   "Удалить аккаунт навсегда?": "Delete the account forever?",
   "Прогресс и история на сервере исчезнут. У соперников партии останутся, но без вашего имени.": "Progress and history on the server will be gone. Your opponents keep the games, without your name.",
-  "Удалить": "Delete"
+  "Удалить": "Delete",
+  "{n} ошибка на повторение|{n} ошибки на повторение|{n} ошибок на повторение": "{n} mistake to review|{n} mistakes to review",
+  "{n} задача без подсказок|{n} задачи без подсказок|{n} задач без подсказок": "{n} problem without hints|{n} problems without hints",
+  "Убрать незаконченную партию": "Remove the unfinished game"
 }

@@ -3,11 +3,6 @@ import { loadDictionary } from '../src/dictionaries.ts'
 import { flaw } from './rules.ts'
 import { collectQuoted, collectSources } from './sources.ts'
 
-/** Прототип показывает их по-русски на всех языках, находка 33. Появится перевод: уберите отсюда. */
-const KNOWN = new Set([
-  '{n} задача без подсказок|{n} задачи без подсказок|{n} задач без подсказок',
-  '{n} ошибка на повторение|{n} ошибки на повторение|{n} ошибок на повторение',
-])
 /**
  * Есть в словарях прототипа, но показать их он не может: учебник и вкладка друга загружены всегда,
  * а у совета всегда есть причина.
@@ -31,7 +26,7 @@ function report(title: string, lines: string[]) {
 
 for (const lang of ['en', 'zh'] as const) {
   const dictionary = await loadDictionary(lang)
-  const missing = [...sources].filter((key) => !Object.hasOwn(dictionary, key) && !KNOWN.has(key))
+  const missing = [...sources].filter((key) => !Object.hasOwn(dictionary, key))
   const extra = Object.keys(dictionary).filter(
     (key) => !sources.has(key) && !quoted.has(key) && !UNREACHABLE.has(key),
   )

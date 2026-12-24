@@ -20,9 +20,9 @@ export function standAt(id: string | null): void {
   const passed = route.slice(0, end).map((step): [string, 1] => [step.id, 1])
   change({ done: Object.fromEntries([...others, ...passed]) })
 }
-export function holdNote({ title }: Note, isHeld: boolean): void {
-  const others = getSaved().notes.filter((known) => known !== title)
-  change({ notes: isHeld ? [...others, title] : others })
+export function holdNote({ id }: Note, isHeld: boolean): void {
+  const others = getSaved().notes.filter((known) => known !== id)
+  change({ notes: isHeld ? [...others, id] : others })
 }
 export const forgetMistakes = (): void => change({ fix: [] })
 

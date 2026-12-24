@@ -25,7 +25,7 @@ interface FlightOptions {
   /** Район по ту сторону. */
   other: District
   isBack?: boolean
-  /** Дорога, с которой улетаем назад. Должна бы гаснуть, но в прототипе остаётся, см. находку 36. */
+  /** Дорога, с которой улетаем назад: гаснет в начале полёта. */
   ghost?: HTMLElement
 }
 export interface Flight {
@@ -44,7 +44,10 @@ export function fly({ page, here, other, isBack = false, ghost }: FlightOptions)
   const { far, remove } = drawFar(page, other, frame, seat)
   const inner = far.querySelector<HTMLElement>('[data-far]')!
   const from = placeInDoor(inner, door, view, seat)
-  if (ghost) inner.append(ghost)
+  if (ghost) {
+    inner.append(ghost)
+    ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, fill: 'both' })
+  }
   const center = { x: door.left + door.width / 2, y: door.top + door.height / 2 }
   const clear = cutDoor(land, door, here)
   const title = inner.querySelector('[data-title]')!.animate(titleFrames(isBack), TIME)

@@ -25,10 +25,9 @@ export const blank = (): Saved => ({
   },
 })
 
-/** Без сервера приложение открывается посередине первого района: видно тропу в работе. */
+/** Образец для показа и проверки: середина первого района. Включают его из панели разработчика. */
 export const sample = (): Saved => ({
   ...blank(),
-  demo: 1,
   done: { 'st-arrive': 1, '0.01': 1, '0.02': 1, '0.03': 1, 'mika-first': 1, '0.04': 1 },
   beat: { 'mika-first': { w: 1, l: 1 } },
   notes: ['Чёрные и белые камни', 'Кто начинает'],
@@ -65,7 +64,7 @@ export function complete(state: Partial<Saved>): Saved {
 
 export function readSaved(): Saved {
   const stored = readJson<Partial<Saved>>(KEY)
-  const state = stored ? complete(stored) : sample()
+  const state = stored ? complete(stored) : blank()
   // С какого дня человек здесь: по первой партии, если раньше это не записали.
   const first = Math.min(Date.now(), ...state.games.map((game) => game.at || Infinity))
   return { ...state, since: state.since || first }

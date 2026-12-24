@@ -22,8 +22,10 @@ interface StoredTerms {
 }
 
 export interface Terms {
-  /** Шаг тропы, pos-3 или free. */
+  /** Шаг тропы, pos-3 или free: под этим именем лежит счёт с соперником. */
   id: string
+  /** Под каким именем партия ждёт продолжения. Свободные ждут каждая отдельно: free-mb3k2. */
+  seat: string
   rival: PersonId
   size: number
   /** Коми без форы. */
@@ -42,11 +44,13 @@ export interface Terms {
 }
 
 export const DEFAULT_KOMI = 6.5
+const FREE = 'free'
 
 function readTerms(stored: StoredTerms): Terms {
   const { id, foe, pos, scene, theme } = stored
   return {
-    id,
+    id: stored.free ? FREE : id,
+    seat: id,
     rival: foe,
     size: stored.n || 9,
     komi: stored.komi ?? DEFAULT_KOMI,
@@ -96,7 +100,7 @@ function positionTerms(index: number): Terms | null {
 function freeTerms({ rival, size, start, district, color, handicap, komi }: FreeTerms): Terms {
   const home = districts.find(({ id }) => id === district) ?? currentDistrict(getSaved())
   return readTerms({
-    id: 'free',
+    id: `${FREE}-${Date.now().toString(36)}`,
     foe: rival,
     n: size,
     komi: komi ?? (handicap ? 0.5 : DEFAULT_KOMI),

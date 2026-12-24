@@ -1,4 +1,3 @@
-.opener,
 .panel {
   position: fixed;
   z-index: var(--z-over);
@@ -6,16 +5,6 @@
   color: var(--ink);
   font: 600 var(--t-caption) / 1.35 var(--font-text);
   box-shadow: 0 0 0 1px var(--edge);
-}
-
-.opener {
-  bottom: var(--s-8);
-  left: var(--s-8);
-  padding: var(--s-6) var(--s-10);
-  border-radius: var(--r-6);
-}
-
-.panel {
   inset: 0 auto 0 0;
   display: flex;
   flex-direction: column;

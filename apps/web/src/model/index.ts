@@ -5,7 +5,6 @@ export { getEngine, newEngine } from './engine.ts'
 export * from './lab.ts'
 export {
   addMistake,
-  dropDemo,
   dropMistake,
   duelRecord,
   finishStep,

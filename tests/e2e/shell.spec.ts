@@ -1,4 +1,5 @@
 // Оболочка: адреса, вкладки, сюжет, пропуск сцены.
+import { target } from '../support/app.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { readGolden } from '../support/golden.ts'
 import { STATES } from '../support/states.ts'
@@ -30,7 +31,12 @@ test('О-1 О-4 вкладки меняют адрес, «Назад» и «Вп
     await tabs.getByRole('button', { name }).click()
     await expect(page).toHaveURL(new RegExp(`${hash}$`))
   }
-  await page.goBack() // шаг «Мастерская» затёрт: тропа занимает его место в истории, см. находку 31
+  // Прототип затирал «Мастерскую» тропой, находка 31.
+  await page.goBack()
+  if (target === 'new') {
+    await expect(page).toHaveURL(/#studio$/)
+    await page.goBack()
+  }
   await expect(page).toHaveURL(/#play$/)
   await page.goBack()
   await expect(page).toHaveURL(/#drills$/)

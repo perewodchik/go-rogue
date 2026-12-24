@@ -126,8 +126,6 @@ export interface Saved {
   since?: number
   /** Когда начали с нуля. */
   zero?: number
-  /** Это образец прогресса для показа без сервера. */
-  demo?: Yes
   /** Что записало более новое приложение: храним, не разбираясь. */
   [unknown: string]: unknown
 }

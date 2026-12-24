@@ -27,6 +27,8 @@ export function SettingsCard({ className }: { className?: string }) {
       <h2>{t('Настройки')}</h2>
       <LookSwitches className={styles['switches']} only={['sound', 'coords']} />
       <div className={styles['list']}>
+        {/* На телефоне мастерской в меню нет: там пять вкладок не помещаются. */}
+        {item(t('Мастерская'), () => go({ screen: 'studio' }), styles['narrow'])}
         {isIn && item(t('Сменить пароль'), () => ask('password'))}
         {question === 'password' && <PasswordForm onDone={tellChanged} onCancel={close} />}
         {item(t('Скачать мои данные'), save)}

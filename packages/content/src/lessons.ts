@@ -8,7 +8,7 @@ import type { Lesson, MoveText, PlayPosition, Problem, Stage } from './types.ts'
 
 // Данные проверены при сборке, поэтому здесь им верим.
 export const lessons = lessonData as unknown as Lesson[]
-/** Задачи по урокам. В прогрессе ошибка хранится порядковым номером: порядок менять нельзя. */
+/** Задачи по урокам. В прогрессе ошибка хранится порядковым номером: порядок держит build/numbers.ts. */
 export const problems = problemData as unknown as Record<string, Problem[]>
 /** Позиции для игры. Номер в списке хранится в прогрессе. */
 export const positions = positionData as unknown as PlayPosition[]

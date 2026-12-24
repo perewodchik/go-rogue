@@ -22,8 +22,8 @@ export function NoteText({ open, className }: { open: OpenNotes; className?: str
 function Read({ note, next }: { note: Note; next: Note | undefined }) {
   const { t } = useI18n()
   useEffect(() => {
-    setBookmark({ last: 'notes', note: note.title })
-    markRead(note.title)
+    setBookmark({ last: 'notes', note: note.id })
+    markRead(note.id)
   }, [note])
   return (
     <>

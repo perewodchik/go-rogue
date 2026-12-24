@@ -53,5 +53,5 @@ test('занятие возвращает туда, откуда ушли, и п
   open({ kind: 'step', step: '0.05' })
   expect(getPlace()).toMatchObject({ origin: '0.05', fresh: null })
   close({ screen: 'trail' })
-  expect(pushed).toEqual(['push #play', 'replace #trail'])
+  expect(pushed).toEqual(['push #play', 'push #trail'])
 })
