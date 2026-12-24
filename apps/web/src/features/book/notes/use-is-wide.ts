@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-const narrow = matchMedia('(max-width: 900px)')
+const narrow = matchMedia('(max-width: 980px)')
 const subscribe = (changed: () => void) => {
   narrow.addEventListener('change', changed)
   return () => narrow.removeEventListener('change', changed)

@@ -31,7 +31,7 @@
   gap: var(--s-16);
 }
 .vista h1 {
-  font-size: clamp(var(--t-34), 3.7vw, var(--t-60));
+  font-size: clamp(var(--t-title-l), 3.7vw, var(--t-60));
 }
 .vista p {
   font-weight: 800;

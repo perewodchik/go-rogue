@@ -1,15 +1,17 @@
 import { i18n, type Lang, LANGS } from '@tropa/i18n'
 import { describe, expect, it } from 'vitest'
 import { readGolden } from '../../../../../../tests/support/golden.ts'
-import { lay, type Sample } from '../trail.samples.ts'
-import type { Box } from './geometry.ts'
+import { isRelaid, lay, type Sample } from '../trail.samples.ts'
+import { around, type Box, cross } from './geometry.ts'
 
 const box = ({ x, y, w, h }: Box) => ({ x, y, w, h })
 const spot = ({ x, y }: { x: number; y: number }) => ({ x, y })
 
 describe.each(Object.keys(LANGS) as Lang[])('Т-2 раскладка дороги совпадает с прототипом, %s', (lang) => {
   it.each(
-    readGolden<Sample[]>(`trail-${lang}`).map((sample) => [`${sample.id} ${sample.width}`, sample] as const),
+    readGolden<Sample[]>(`trail-${lang}`)
+      .filter((sample) => !isRelaid(sample))
+      .map((sample) => [`${sample.id} ${sample.width}`, sample] as const),
   )('%s', async (_, sample) => {
     await i18n.setLang(lang)
     const { vista, stops, signs, branches, stream, gate, road, soft, hard, low, length } = lay(sample)
@@ -55,3 +57,36 @@ describe.each(Object.keys(LANGS) as Lang[])('Т-2 раскладка дорог�
     expect(hard.map(box)).toEqual(sample.obstacles.hard.map(box))
   })
 })
+
+// На телефоне мелкие подписи крупнее, чем в прототипе, и стоят по-своему. Проверяем само правило.
+describe.each(Object.keys(LANGS) as Lang[])(
+  'Находки 17 и 18: подписи на телефоне не наезжают, %s',
+  (lang) => {
+    it.each(
+      readGolden<Sample[]>(`trail-${lang}`)
+        .filter(isRelaid)
+        .map((sample) => [`${sample.id} ${sample.width}`, sample] as const),
+    )('%s', async (_, sample) => {
+      await i18n.setLang(lang)
+      const { stops, branches } = lay(sample)
+      const bad = stops.flatMap(({ id, tag }) => [
+        ...branches
+          .filter(
+            ({ board }) =>
+              cross(tag, { x: board.x - board.w / 2, y: board.y, w: board.w, h: 32 }) > 0.02 * tag.w * tag.h,
+          )
+          .map(({ board }) => `${id} на дощечке ${Math.round(board.x)}`),
+        ...(Math.max(-tag.x, tag.x + tag.w) > sample.width / 2 ? [`${id} за краем`] : []),
+        ...stops.flatMap((other) => {
+          if (other.id === id) return []
+          const share = (over: number) => over / (tag.w * tag.h)
+          const stone = share(cross(tag, around(other.x, other.y, other.r)))
+          const label = share(cross(tag, other.tag))
+          // Угол подписи может зайти в пустой угол рамки вокруг круглого камня.
+          return stone + label > 0.05 ? [`${id} на ${other.id}: ${(stone + label).toFixed(2)}`] : []
+        }),
+      ])
+      expect(bad).toEqual([])
+    })
+  },
+)

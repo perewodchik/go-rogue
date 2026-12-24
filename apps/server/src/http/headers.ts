@@ -1,12 +1,12 @@
 const CONTENT_POLICY = [
   "default-src 'self'",
   "script-src 'self'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' data: https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
   "img-src 'self' data: blob:",
   "media-src 'self' data: blob:",
   // Шрифты и data: нужны снимку страницы для замечания.
-  "connect-src 'self' data: blob: https://online-go.com wss://online-go.com https://fonts.googleapis.com https://fonts.gstatic.com",
+  "connect-src 'self' data: blob: https://online-go.com wss://online-go.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'none'",

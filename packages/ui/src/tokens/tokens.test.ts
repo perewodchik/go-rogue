@@ -27,3 +27,22 @@ test('каждая использованная величина есть на �
   )
   expect(unknown).toEqual([])
 })
+
+test('границы экрана только общие: ширина 380, 760, 980, 1240, 1560, высота 560, 800, 900', () => {
+  const allowed = new Set([
+    ...[380, 760, 980, 1239, 1559].map((x) => `max-width: ${x}px`),
+    ...[761, 981, 1240, 1560].map((x) => `min-width: ${x}px`),
+    ...[560, 800].map((x) => `max-height: ${x}px`),
+    ...[801, 900].map((x) => `min-height: ${x}px`),
+  ])
+  const odd = files
+    .filter((file) => file.endsWith('.css'))
+    .flatMap((file) =>
+      [...read(file).matchAll(/@media[^{]+/g)].flatMap(([query]) =>
+        [...query.matchAll(/(?:min|max)-(?:width|height): \d+px/g)]
+          .filter(([edge]) => !allowed.has(edge))
+          .map(([edge]) => `${file.slice(ROOT.length + 1)}: ${edge}`),
+      ),
+    )
+  expect(odd).toEqual([])
+})

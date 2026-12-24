@@ -2,10 +2,10 @@
 .ahead {
   position: relative;
   z-index: var(--z-content);
-  padding: var(--s-30) 0 60px;
+  padding: var(--s-28) 0 60px;
   display: grid;
   justify-items: start;
-  gap: var(--s-22);
+  gap: var(--s-20);
 }
 .ahead > .residents,
 .ahead > h2 {
@@ -14,14 +14,14 @@
 }
 @media (max-width: 760px) {
   .ahead {
-    padding: var(--s-30) var(--s-16) 60px;
+    padding: var(--s-28) var(--s-16) 60px;
   }
 }
 .residents {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--s-30);
+  gap: var(--s-28);
 }
 .residents figure {
   margin: 0;
@@ -49,7 +49,7 @@
 .plan article {
   break-inside: avoid;
   margin-bottom: var(--s-16);
-  padding: var(--s-18) var(--s-22) var(--s-20);
+  padding: var(--s-16) var(--s-20) var(--s-20);
   border-radius: var(--r-24);
   background: var(--paper);
   box-shadow: 0 var(--lift-5) 0 var(--edge);

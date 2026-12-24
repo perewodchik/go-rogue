@@ -54,9 +54,12 @@ test('ОТ-6 панель лежит поверх игры, её таскают 
   expect(await place()).toEqual(moved)
   // За край целиком не утащить: шапка остаётся видна.
   await page.setViewportSize({ width: 390, height: 400 })
-  const small = await place()
-  expect(small.x).toBeLessThanOrEqual(310)
-  expect(small.y).toBeLessThanOrEqual(352)
+  await expect
+    .poll(async () => {
+      const { x, y } = await place()
+      return x <= 310 && y <= 352
+    })
+    .toBe(true)
 })
 
 test('ОТ-2 тропа: встать на любой шаг, засчитать, отложить и вернуть прогресс', async ({ open, page }) => {

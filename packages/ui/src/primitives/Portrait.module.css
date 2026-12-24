@@ -13,5 +13,5 @@
   place-items: center;
   background: var(--sign);
   color: white;
-  font: 800 var(--portrait-sign, var(--t-12)) / 1 var(--font-text);
+  font: 800 var(--portrait-sign, var(--t-caption)) / 1 var(--font-text);
 }

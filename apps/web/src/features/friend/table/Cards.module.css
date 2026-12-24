@@ -73,11 +73,11 @@
 }
 
 .hello > :has(> [type='submit']) {
-  padding-bottom: var(--s-5);
+  padding-bottom: var(--s-6);
 }
 
 .hello > :has(> [type='submit']):last-child {
-  margin-bottom: var(--s-34);
+  margin-bottom: var(--s-32);
 }
 
 .login {
@@ -99,7 +99,7 @@
 }
 
 .host > :last-child {
-  padding-bottom: var(--s-38);
+  padding-bottom: var(--s-40);
 }
 
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
@@ -107,7 +107,7 @@
     display: grid;
     grid-template-columns: 280px 1fr;
     align-content: center;
-    gap: var(--s-12) var(--s-26);
+    gap: var(--s-12) var(--s-24);
   }
 
   .foe {
@@ -179,7 +179,7 @@
   }
 
   .foe small {
-    margin-top: var(--s-1);
+    margin-top: var(--s-2);
     color: inherit;
     font-size: var(--t-ui);
   }
@@ -191,7 +191,7 @@
   }
 
   .langs > * {
-    padding: var(--s-3);
+    padding: var(--s-4);
     box-shadow: none;
 
     --segment-min: 50px;
@@ -202,7 +202,7 @@
     bottom: 0;
     z-index: var(--z-content);
     margin: auto calc(-1 * var(--s-14)) 0;
-    padding: var(--s-6) 74px var(--s-13) var(--s-14);
+    padding: var(--s-6) 74px var(--s-12) var(--s-14);
     background: var(--paper);
   }
 

@@ -15,7 +15,7 @@
 }
 
 .small {
-  padding: var(--s-11) var(--s-16);
+  padding: var(--s-12) var(--s-16);
   font-size: var(--t-ui);
   line-height: 1.4;
 }
@@ -26,7 +26,7 @@
 
 @media (max-width: 760px), (max-height: 560px) {
   .note:not(.small) {
-    padding: var(--s-9) var(--s-13);
+    padding: var(--s-8) var(--s-12);
     font-size: var(--t-ui);
     line-height: 1.35;
   }

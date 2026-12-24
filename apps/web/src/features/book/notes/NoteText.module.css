@@ -3,7 +3,7 @@
   container-type: inline-size;
   display: flex;
   flex-direction: column;
-  padding: var(--s-30) var(--s-40) var(--s-20);
+  padding: var(--s-28) var(--s-40) var(--s-20);
 }
 
 .quote {
@@ -15,14 +15,14 @@
 }
 
 .quote span {
-  padding: var(--s-11) var(--s-18) var(--s-12);
-  border-radius: var(--r-4) var(--r-16) var(--r-16) var(--r-16);
+  padding: var(--s-12) var(--s-16) var(--s-12);
+  border-radius: var(--r-6) var(--r-16) var(--r-16) var(--r-16);
   background: var(--paper2);
   line-height: 1.4;
 }
 
 .text h2 {
-  margin-top: var(--s-22);
+  margin-top: var(--s-20);
   font-size: var(--t-title-l);
 }
 
@@ -31,7 +31,7 @@
   justify-items: start;
   gap: var(--s-16);
   margin-top: var(--s-16);
-  font-size: var(--t-18);
+  font-size: var(--t-body);
   line-height: 1.6;
 }
 
@@ -72,7 +72,7 @@
 
 .text footer .other {
   margin-left: auto;
-  padding: var(--s-8) var(--s-12) var(--s-8) var(--s-18);
+  padding: var(--s-8) var(--s-12) var(--s-8) var(--s-16);
   text-align: left;
   line-height: 1.2;
 }
@@ -133,7 +133,7 @@
   }
 }
 
-@media (min-width: 1240px) and (min-height: 940px) {
+@media (min-width: 1240px) and (min-height: 900px) {
   .body {
     font-size: var(--t-lead);
   }
@@ -143,18 +143,18 @@
   .figure:not(.big) {
     grid-template-columns: minmax(0, 400px) minmax(212px, 1fr);
     max-width: none;
-    gap: var(--s-22);
+    gap: var(--s-20);
   }
 }
 
 @media (max-width: 760px) {
   .text {
-    padding: var(--s-20) var(--s-18) var(--s-24);
+    padding: var(--s-20) var(--s-16) var(--s-24);
     padding-bottom: 86px;
   }
 
   .text h2 {
-    font-size: var(--t-27);
+    font-size: var(--t-title-m);
   }
 
   .body {

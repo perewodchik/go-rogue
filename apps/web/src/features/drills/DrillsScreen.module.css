@@ -20,11 +20,11 @@
 }
 
 .top > .main {
-  padding: var(--s-34) var(--s-40) var(--s-40);
+  padding: var(--s-32) var(--s-40) var(--s-40);
 }
 
 .main h1 {
-  font-size: var(--t-36);
+  font-size: var(--t-title-xl);
 }
 
 .main h1 + p {
@@ -50,7 +50,7 @@
 }
 
 .pile svg {
-  padding: var(--s-9);
+  padding: var(--s-8);
   border-radius: var(--r-16);
   background: var(--paper);
   color: var(--ink);
@@ -58,7 +58,7 @@
 }
 
 .pile svg + svg {
-  margin-left: calc(-1 * var(--s-34));
+  margin-left: calc(-1 * var(--s-32));
 }
 
 .pile svg:nth-child(1) {
@@ -78,7 +78,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--s-12);
-  padding: var(--s-26) var(--s-28) var(--s-28);
+  padding: var(--s-24) var(--s-28) var(--s-28);
   border-radius: var(--r-28);
   background: var(--paper);
   box-shadow: 0 var(--lift-7) 0 var(--edge);
@@ -96,7 +96,7 @@
 }
 
 .soon h2 {
-  font-size: var(--t-23);
+  font-size: var(--t-title-s);
 }
 
 .soon button {
@@ -112,7 +112,7 @@
   border-radius: var(--r-round);
   background: var(--stone-laid);
   color: white;
-  font: 800 var(--t-20) / 1 var(--font-display);
+  font: 800 var(--t-lead) / 1 var(--font-display);
 }
 
 /* Темы. */
@@ -168,7 +168,7 @@ button.card:not(:disabled):hover {
 
 .closed {
   justify-content: space-between;
-  padding: var(--s-9) var(--s-12);
+  padding: var(--s-8) var(--s-12);
   color: var(--soft);
 }
 
@@ -193,7 +193,7 @@ button.card:not(:disabled):hover {
   align-items: flex-start;
   gap: var(--s-10);
   height: 100%;
-  padding: var(--s-16) var(--s-18) var(--s-18);
+  padding: var(--s-16) var(--s-16) var(--s-16);
   border-radius: var(--r-24);
   background: var(--paper);
   box-shadow: 0 var(--lift-4) 0 var(--edge);
@@ -226,7 +226,7 @@ button.card:not(:disabled):hover {
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s-20) 48px;
-  padding: var(--s-22) var(--s-28) var(--s-24);
+  padding: var(--s-20) var(--s-28) var(--s-24);
   border-radius: var(--r-24);
   background: color-mix(in srgb, var(--paper), var(--ground) 62%);
 }
@@ -239,7 +239,7 @@ button.card:not(:disabled):hover {
 
 .books b {
   display: block;
-  font: 800 var(--t-20) / 1.25 var(--font-display);
+  font: 800 var(--t-lead) / 1.25 var(--font-display);
 }
 
 .books p {
@@ -247,7 +247,7 @@ button.card:not(:disabled):hover {
   color: var(--soft);
 }
 
-@media (max-width: 1500px) {
+@media (max-width: 1559px) {
   .pile svg:nth-child(3) {
     display: none;
   }
@@ -260,7 +260,7 @@ button.card:not(:disabled):hover {
 
   .top > .main {
     gap: var(--s-20);
-    padding: var(--s-28) var(--s-30) var(--s-34);
+    padding: var(--s-28) var(--s-28) var(--s-32);
   }
 
   .pile svg {
@@ -269,11 +269,11 @@ button.card:not(:disabled):hover {
   }
 
   .main h1 {
-    font-size: var(--t-31);
+    font-size: var(--t-title-l);
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 980px) {
   .top {
     grid-template-columns: 1fr;
     gap: var(--s-20);
@@ -312,15 +312,15 @@ button.card:not(:disabled):hover {
 
 @media (max-width: 760px) {
   .drills > h2 {
-    margin: var(--s-30) 0 var(--s-14);
+    margin: var(--s-28) 0 var(--s-14);
   }
 
   .main h1 {
-    font-size: var(--t-28);
+    font-size: var(--t-title-m);
   }
 
   .top > .main {
-    padding: var(--s-24) var(--s-22) var(--s-28);
+    padding: var(--s-24) var(--s-20) var(--s-28);
   }
 
   .pile {
@@ -359,11 +359,11 @@ button.card:not(:disabled):hover {
   }
 
   .group {
-    padding: var(--s-18) var(--s-8) var(--s-10);
+    padding: var(--s-16) var(--s-8) var(--s-10);
   }
 
   .books {
-    padding: var(--s-20) var(--s-22);
+    padding: var(--s-20) var(--s-20);
   }
 }
 

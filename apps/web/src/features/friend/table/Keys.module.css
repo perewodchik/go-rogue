@@ -10,7 +10,7 @@
 
 .main > :first-child {
   grid-column: 1 / -1;
-  margin-bottom: var(--s-5);
+  margin-bottom: var(--s-6);
 }
 
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {

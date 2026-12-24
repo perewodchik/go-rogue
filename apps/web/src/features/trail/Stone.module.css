@@ -14,8 +14,8 @@
   border-radius: var(--r-round);
   display: grid;
   place-items: center;
-  font: 800 var(--t-27)/1 var(--font-text);
-  transition: transform var(--time-120);
+  font: 800 var(--t-title-m)/1 var(--font-text);
+  transition: transform var(--time-hover);
 }
 .stone:hover {
   transform: translateY(-3px);
@@ -47,8 +47,8 @@
 }
 .lock .stone b {
   background: var(--road);
-  padding: var(--s-3) var(--s-5);
-  border-radius: var(--r-8);
+  padding: var(--s-4) var(--s-6);
+  border-radius: var(--r-6);
 }
 /* Кольцо повторяет форму шага вместе с его толщиной снизу, поэтому расходится ровно от середины. */
 .ring {
@@ -67,7 +67,7 @@
   animation-delay: var(--time-1200);
 }
 .story .ring {
-  border-radius: var(--r-26) var(--r-26) var(--r-26) var(--r-10);
+  border-radius: var(--r-24) var(--r-24) var(--r-24) var(--r-12);
 }
 @keyframes ring {
   from {
@@ -101,7 +101,7 @@
   filter: grayscale(1) opacity(0.45);
 }
 .node.story .stone {
-  border-radius: var(--r-26) var(--r-26) var(--r-26) var(--r-10);
+  border-radius: var(--r-24) var(--r-24) var(--r-24) var(--r-12);
 }
 .node.story .stone svg {
   width: 40px;
@@ -186,14 +186,14 @@
   box-shadow: 0 0 0 var(--ring-3) var(--road);
 }
 .node.notes .stone {
-  border-radius: var(--r-14);
+  border-radius: var(--r-12);
   background: var(--paper);
   box-shadow: 0 var(--lift-6) 0 var(--line);
 }
 .node.notes .face {
   width: 44px;
   height: 44px;
-  border-radius: var(--r-9);
+  border-radius: var(--r-12);
 }
 .node.notes.lock .face {
   filter: grayscale(1) opacity(0.5);
@@ -204,10 +204,10 @@
     font-size: var(--t-caption);
   }
   .tag small {
-    font-size: var(--t-13);
+    font-size: var(--t-caption);
   }
   .stone {
-    font-size: var(--t-24);
+    font-size: var(--t-title-s);
   }
   .node.branch .stone svg {
     width: 27px;

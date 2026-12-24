@@ -3,7 +3,7 @@
   z-index: var(--z-tray);
   top: 0;
   bottom: 0;
-  padding: calc(var(--top) + var(--s-18)) 0 var(--s-40);
+  padding: calc(var(--top) + var(--s-16)) 0 var(--s-40);
   pointer-events: none;
   left: 32px;
   width: 268px;
@@ -36,7 +36,7 @@
   top: 26px;
   bottom: 26px;
   width: 4px;
-  border-radius: var(--r-4);
+  border-radius: var(--r-6);
   background: var(--line);
 }
 .journey li button {

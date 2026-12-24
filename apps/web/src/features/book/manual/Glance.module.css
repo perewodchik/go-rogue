@@ -1,10 +1,10 @@
 /* Памятка: все рисунки сразу, на одном развороте. */
 .glance {
-  padding-bottom: var(--s-18);
+  padding-bottom: var(--s-16);
 }
 
 .glance .sheet {
-  padding: 0 var(--s-34) var(--s-12);
+  padding: 0 var(--s-32) var(--s-12);
 }
 
 .root .cards {
@@ -47,7 +47,7 @@
 .cards i {
   display: block;
   margin-bottom: var(--s-4);
-  font: 800 var(--t-24)/1 var(--font-display);
+  font: 800 var(--t-title-s)/1 var(--font-display);
   color: var(--cloth);
 }
 
@@ -56,7 +56,7 @@
   color: var(--bad);
 }
 
-@media (min-width: 1101px) {
+@media (min-width: 1240px) {
   .root .cards.pairs.n6 {
     grid-auto-flow: column;
     grid-template-rows: auto auto;
@@ -66,12 +66,12 @@
 .cards .bare {
   grid-template-columns: 1fr;
   align-items: start;
-  padding: var(--s-18) var(--s-20);
+  padding: var(--s-16) var(--s-20);
 }
 
 .cards .bare p {
   margin-top: 0;
-  font-size: var(--t-18);
+  font-size: var(--t-body);
 }
 
 .glance footer {

@@ -37,7 +37,7 @@ h2 {
 }
 
 h2 {
-  font-size: var(--t-25);
+  font-size: var(--t-title-m);
   letter-spacing: -0.006em;
 }
 

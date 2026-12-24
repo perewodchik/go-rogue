@@ -5,7 +5,7 @@
 
   display: grid;
   gap: var(--s-12);
-  padding: var(--s-18) var(--s-20) var(--s-20);
+  padding: var(--s-16) var(--s-20) var(--s-20);
   border-radius: var(--r-20);
   background: var(--paper2);
 }
@@ -26,5 +26,5 @@
 
 /* Место под толщину главной кнопки. */
 .actions .main {
-  margin-bottom: var(--s-5);
+  margin-bottom: var(--s-6);
 }

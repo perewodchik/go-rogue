@@ -11,8 +11,8 @@
   font-weight: 800;
   text-align: left;
   transition:
-    border-color var(--time-120),
-    background var(--time-120);
+    border-color var(--time-hover),
+    background var(--time-hover);
 }
 
 .options button:hover {

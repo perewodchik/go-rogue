@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { i18n, type Lang, LANGS } from '@tropa/i18n'
 import { describe, expect, it } from 'vitest'
 import { readGolden } from '../../../../../../tests/support/golden.ts'
-import { districtOf, lay, type Sample } from '../trail.samples.ts'
+import { districtOf, isRelaid, lay, type Sample } from '../trail.samples.ts'
 import { drawLandscape } from './draw-landscape.ts'
 
 const print = (art: string) => ({
@@ -11,7 +11,7 @@ const print = (art: string) => ({
 })
 /** Полная разметка образца лежит в .work/landscapes, в git её отпечаток. */
 describe.each(Object.keys(LANGS) as Lang[])('Т-1 пейзаж совпадает с прототипом до знака, %s', (lang) => {
-  const samples = readGolden<Sample[]>(`trail-${lang}`)
+  const samples = readGolden<Sample[]>(`trail-${lang}`).filter((sample) => !isRelaid(sample))
   it.each(samples.map((sample) => [`${sample.id} ${sample.width}`, sample] as const))(
     '%s',
     async (_, sample) => {

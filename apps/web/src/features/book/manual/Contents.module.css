@@ -1,7 +1,7 @@
 /* Оглавление учебника. */
 .contents .sheet {
   min-height: calc(var(--view) - 80px);
-  padding: var(--s-22) var(--s-40) var(--s-34);
+  padding: var(--s-20) var(--s-40) var(--s-32);
 }
 
 .head {
@@ -39,12 +39,12 @@
   display: none;
   flex-wrap: wrap;
   gap: var(--s-8);
-  margin-top: var(--s-18);
+  margin-top: var(--s-16);
 }
 
 .jump button {
   min-height: 44px;
-  padding: var(--s-6) var(--s-16) var(--s-7);
+  padding: var(--s-6) var(--s-16) var(--s-8);
   border-radius: var(--r-12);
   background: var(--paper2);
   font-weight: 800;
@@ -57,9 +57,9 @@
 .part {
   display: grid;
   grid-template-columns: 240px 1fr;
-  gap: var(--s-8) var(--s-36);
-  margin-top: var(--s-26);
-  padding-top: var(--s-26);
+  gap: var(--s-8) var(--s-32);
+  margin-top: var(--s-24);
+  padding-top: var(--s-24);
   border-top: 3px solid var(--line);
   scroll-margin-top: calc(var(--top) - 12px);
 }
@@ -186,7 +186,7 @@
 
 @media (max-width: 760px) {
   .head h1 {
-    font-size: var(--t-30);
+    font-size: var(--t-title-l);
   }
 
   .contents .sheet {
@@ -229,7 +229,7 @@
   }
 
   .jump button {
-    padding-inline: var(--s-13);
+    padding-inline: var(--s-12);
     font-size: var(--t-small);
   }
 }

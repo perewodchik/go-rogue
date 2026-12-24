@@ -52,8 +52,12 @@ export function layLabels(
 ): TaggedStop[] {
   const { phone } = frame
   const half = halfOf(frame)
-  const text = phone ? { title: 14, small: 13, max: 120 } : { title: 17, small: 14, max: 172 }
-  const stones: Obstacle[] = stops.map((stop) => ({ ...around(stop.x, stop.y, stop.r + 30), owner: stop.id }))
+  const text = phone ? { title: 14, small: 14, max: 120 } : { title: 17, small: 14, max: 172 }
+  const stonesWith = (room: number): Obstacle[] =>
+    stops.map(({ id, x, y, r }) => ({ ...around(x, y, r + room), owner: id }))
+  const stones = stonesWith(30)
+  /** На телефоне тесно: рядом с камнем стоять можно, а на нём нельзя. */
+  const solid = phone ? stonesWith(4) : []
   const taken = new Map<string, Obstacle>()
   const tags = new Map<string, Tag>()
 
@@ -73,6 +77,7 @@ export function layLabels(
     const old = taken.get(stop.id)
     if (old) hard.splice(hard.indexOf(old), 1)
     const [hardNear, stonesNear] = [near(hard, stop.y, 260), near(stones, stop.y, 260)]
+    const solidNear = near(solid, stop.y, 260)
     const softNear = near(soft, stop.y, 260)
     const covered = (list: Obstacle[], box: Box) =>
       list.reduce((sum, other) => sum + (other.owner === stop.id ? 0 : cross(box, other)), 0)
@@ -88,7 +93,8 @@ export function layLabels(
           narrower * 45 +
           (how === 'c' ? 420 : 0) +
           outside * 4000 +
-          covered(hardNear, box) * 8 +
+          covered(hardNear, box) * (phone ? 40 : 8) +
+          covered(solidNear, box) * 40 +
           covered(stonesNear, box) * 1.5 +
           covered(softNear, box) * 0.14
         if (cost < best.cost) best = { ...box, how, cost }

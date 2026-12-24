@@ -2,19 +2,19 @@
   display: grid;
   grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
   align-items: start;
-  gap: var(--s-22);
+  gap: var(--s-20);
 }
 
 .column {
   display: grid;
-  gap: var(--s-22);
+  gap: var(--s-20);
 }
 
 .skills > h2 {
   margin-bottom: var(--s-16);
 }
 
-@media (min-width: 1600px) and (min-height: 900px) {
+@media (min-width: 1560px) and (min-height: 900px) {
   .home,
   .column {
     gap: var(--s-28);
@@ -24,15 +24,15 @@
 @media (max-width: 1239px) {
   .home {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: var(--s-18);
+    gap: var(--s-16);
   }
 
   .column {
-    gap: var(--s-18);
+    gap: var(--s-16);
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 980px) {
   .home {
     display: flex;
     flex-direction: column;

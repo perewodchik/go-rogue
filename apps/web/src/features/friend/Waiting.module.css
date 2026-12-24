@@ -15,7 +15,7 @@
 }
 
 .second {
-  animation-delay: var(--time-800);
+  animation-delay: var(--time-theme);
 }
 
 @keyframes hop {

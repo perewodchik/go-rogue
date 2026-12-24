@@ -37,9 +37,10 @@ const looks = [
 ]
 const ruler: Ruler = {
   text(text, size) {
-    const width = widths[`800|${size}px|${text}`]
-    if (width === undefined) throw new Error(`нет замера: ${size} ${text}`)
-    return width
+    // Мелкие подписи телефона прототип мерил в 13 px, теперь они 14: пересчитываем.
+    const small = widths[`800|13px|${text}`]
+    const about = small ? (small * size) / 13 : text.length * size * 0.56
+    return widths[`800|${size}px|${text}`] ?? about
   },
   scene(look) {
     const [x, y, w, h] = boxes[looks.indexOf(SAME[look] ?? look)]!
@@ -49,6 +50,9 @@ const ruler: Ruler = {
 const state = STATES[5]!.state as Saved
 
 export const districtOf = (id: Sample['id']) => districts.find((one) => one.id === id)!
+
+/** Телефонная дорога с подписями: она разложена не так, как в прототипе, находки 17 и 18. */
+export const isRelaid = ({ id, width }: Sample): boolean => width <= 760 && !!districtOf(id).steps.length
 
 /** Раскладка для строки образца. */
 export function lay({ id, width, obstacles }: Sample) {

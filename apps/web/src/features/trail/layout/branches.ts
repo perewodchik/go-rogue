@@ -35,7 +35,7 @@ export function layBranches(stops: PlacedStop[], ground: Ground): PlacedBranch[]
 }
 
 function gladeOf({ branch }: BranchStop, { frame: { phone }, sizes, ruler }: Ground): Glade {
-  const label = measureLabel(ruler, branch.name, phone ? 13 : 16, phone ? 150 : 210)
+  const label = measureLabel(ruler, branch.name, phone ? 14 : 16, phone ? 150 : 210)
   const row = (branch.stops.length - 1) * sizes.branchGap
   const scene = ruler.scene(branch.look)
   const sceneWidth = scene.w * sizes.scene

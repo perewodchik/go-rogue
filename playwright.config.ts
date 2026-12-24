@@ -17,5 +17,5 @@ export default defineConfig({
   workers: 4,
   timeout: 30_000,
   reporter: [['list']],
-  use: { channel, locale: 'ru-RU', trace: 'retain-on-failure' },
+  use: { channel, locale: 'ru-RU', trace: 'retain-on-failure', serviceWorkers: 'block' },
 })

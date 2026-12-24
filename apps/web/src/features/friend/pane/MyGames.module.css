@@ -17,7 +17,7 @@
   display: flex;
   align-items: center;
   gap: var(--s-12);
-  padding: var(--s-10) var(--s-18) var(--s-12) var(--s-12);
+  padding: var(--s-10) var(--s-16) var(--s-12) var(--s-12);
   border-radius: var(--r-20);
   background: var(--paper);
   line-height: 1.25;
@@ -36,7 +36,7 @@
 .row b {
   display: block;
   overflow: hidden;
-  font-size: var(--t-18);
+  font-size: var(--t-body);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -57,7 +57,7 @@
 }
 
 .calling em {
-  padding: var(--s-6) var(--s-12) var(--s-7);
+  padding: var(--s-6) var(--s-12) var(--s-8);
   border-radius: var(--r-12);
   background: var(--accent);
   color: var(--accent-ink);

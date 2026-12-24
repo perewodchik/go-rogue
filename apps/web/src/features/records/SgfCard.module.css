@@ -3,11 +3,11 @@
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: var(--s-16) var(--s-40);
-  padding: var(--s-30) var(--s-32) var(--s-32);
+  padding: var(--s-28) var(--s-32) var(--s-32);
 }
 
 .card h2 {
-  font-size: var(--t-24);
+  font-size: var(--t-title-s);
 }
 
 .card p {
@@ -31,6 +31,6 @@
 @media (max-width: 760px) {
   .card {
     grid-template-columns: 1fr;
-    padding: var(--s-22) var(--s-18) var(--s-24);
+    padding: var(--s-20) var(--s-16) var(--s-24);
   }
 }

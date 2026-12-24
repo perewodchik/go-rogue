@@ -38,12 +38,12 @@
 }
 
 .talk li > i {
-  margin-top: var(--s-9);
+  margin-top: var(--s-8);
 }
 
 .talk li > span {
-  padding: var(--s-6) var(--s-13) var(--s-7);
-  border-radius: var(--r-4) var(--r-14) var(--r-14) var(--r-14);
+  padding: var(--s-6) var(--s-12) var(--s-8);
+  border-radius: var(--r-6) var(--r-12) var(--r-12) var(--r-12);
   background: var(--paper2);
   overflow-wrap: anywhere;
 }
@@ -54,7 +54,7 @@
 }
 
 .talk .mine > span {
-  border-radius: var(--r-14) var(--r-4) var(--r-14) var(--r-14);
+  border-radius: var(--r-12) var(--r-6) var(--r-12) var(--r-12);
   background: color-mix(in srgb, var(--cloth), var(--paper) 86%);
 }
 
@@ -68,7 +68,7 @@
 }
 
 .talk .hints > button {
-  padding-block: var(--s-6) var(--s-7);
+  padding-block: var(--s-6) var(--s-8);
 }
 
 .talk form {

@@ -2,14 +2,14 @@
   display: inline-flex;
   gap: var(--s-4);
   max-width: 100%;
-  padding: var(--s-5);
+  padding: var(--s-6);
   border-radius: var(--r-20);
   background: var(--ground2);
 }
 
 .tabs button {
   min-height: 44px;
-  padding: var(--s-8) var(--s-22);
+  padding: var(--s-8) var(--s-20);
   border-radius: var(--r-16);
   font: 800 var(--t-body) / 1.15 var(--font-text);
 }

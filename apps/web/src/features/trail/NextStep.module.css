@@ -3,7 +3,7 @@
   z-index: var(--z-tray);
   top: 0;
   bottom: 0;
-  padding: calc(var(--top) + var(--s-18)) 0 var(--s-40);
+  padding: calc(var(--top) + var(--s-16)) 0 var(--s-40);
   pointer-events: none;
   right: 32px;
   width: 316px;
@@ -17,7 +17,7 @@
 }
 .slab,
 .rows {
-  padding: var(--s-22) var(--s-22) var(--s-26);
+  padding: var(--s-20) var(--s-20) var(--s-24);
   border-radius: var(--r-24);
   background: var(--paper);
   box-shadow: 0 var(--lift-7) 0 var(--edge);

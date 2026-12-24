@@ -1,10 +1,10 @@
 .pane {
-  --card-pad: var(--s-30) var(--s-32) var(--s-32);
+  --card-pad: var(--s-28) var(--s-32) var(--s-32);
 
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
   align-items: start;
-  gap: var(--s-22);
+  gap: var(--s-20);
 }
 
 .pane h1 {
@@ -17,7 +17,7 @@
 
 .card {
   display: grid;
-  gap: var(--s-18);
+  gap: var(--s-16);
 }
 
 /* Подчёркнутая кнопка: второстепенное действие. */
@@ -42,12 +42,12 @@
 
 @media (max-width: 760px) {
   .pane {
-    --card-pad: var(--s-22) var(--s-18) var(--s-24);
+    --card-pad: var(--s-20) var(--s-16) var(--s-24);
 
     gap: var(--s-14);
   }
 
   .pane h1 {
-    font-size: var(--t-27);
+    font-size: var(--t-title-m);
   }
 }

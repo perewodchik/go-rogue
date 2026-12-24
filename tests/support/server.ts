@@ -14,9 +14,12 @@ export interface OwnServer {
 const chosen: Target | undefined = process.env['TROPA_SERVER'] === 'new' ? 'new' : undefined
 const MAIN = { old: 'design/concepts/tropa/server/server.mjs', new: 'apps/server/src/main.ts' }
 
-/** Свой порт у каждого работника, а у старого и нового приложения разные: их можно проверять одновременно. */
+/**
+ * Свой порт у каждого работника, а у старого и нового приложения разные: их можно проверять одновременно.
+ * Запускаете две части прогона рядом: второй дайте TROPA_PORTS=30, чтобы порты не совпали.
+ */
 export const portFor = ({ workerIndex }: { workerIndex: number }): number =>
-  (target === 'new' ? 8260 : 8160) + workerIndex
+  (target === 'new' ? 8260 : 8160) + Number(process.env['TROPA_PORTS'] ?? 0) + workerIndex
 
 export async function startServer(
   port: number,

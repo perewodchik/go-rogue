@@ -3,7 +3,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--s-6) var(--s-18);
+  gap: var(--s-6) var(--s-16);
 }
 
 .soft {
@@ -63,7 +63,7 @@
 }
 
 .line {
-  --segment-pad: var(--s-13);
+  --segment-pad: var(--s-12);
 
   display: flex;
   align-items: center;
@@ -90,7 +90,7 @@
 .call {
   display: grid;
   gap: var(--s-8);
-  padding-top: var(--s-18);
+  padding-top: var(--s-16);
   border-top: 3px solid var(--line);
 }
 

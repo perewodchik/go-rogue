@@ -65,7 +65,7 @@
 .rungs .off i::before {
   width: 12px;
   height: 3px;
-  border-radius: var(--r-2);
+  border-radius: var(--r-6);
   background: var(--line);
   box-shadow: none;
 }

@@ -30,7 +30,7 @@
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--s-12) var(--s-22);
+    gap: var(--s-12) var(--s-20);
   }
 
   .plates {
@@ -90,7 +90,7 @@
   }
 
   .over .plates [data-side] {
-    padding-block: var(--s-7);
+    padding-block: var(--s-8);
   }
 
   .over .talk {

@@ -29,7 +29,7 @@
 }
 
 /* Условия уступают место, если есть итог. */
-@media (max-width: 760px) and (max-height: 740px) {
+@media (max-width: 760px) and (max-height: 800px) {
   .sheet > p ~ span {
     display: none;
   }

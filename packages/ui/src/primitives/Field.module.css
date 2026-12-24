@@ -23,7 +23,7 @@
 
 .field {
   --input-height: 50px;
-  --input-font: var(--t-18);
+  --input-font: var(--t-body);
 
   display: grid;
   gap: var(--s-6);

@@ -21,7 +21,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 46px;
-  padding: var(--s-8) var(--s-20) var(--s-9);
+  padding: var(--s-8) var(--s-20) var(--s-8);
   border-radius: var(--r-16);
   background: var(--paper);
   font-weight: 800;
@@ -37,8 +37,8 @@
   bottom: 0;
   height: min(100vh, 900px, 60vw);
   transition:
-    transform var(--time-300),
-    filter var(--time-300);
+    transform var(--time-move),
+    filter var(--time-move);
   animation: enter var(--time-slide) cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
@@ -74,7 +74,7 @@
   align-items: end;
   gap: var(--s-24);
   width: min(880px, calc(100vw - 48px));
-  padding: var(--s-30) var(--s-30) var(--s-24);
+  padding: var(--s-28) var(--s-28) var(--s-24);
   border-radius: var(--r-28);
   background: var(--paper);
   color: var(--ink);
@@ -101,11 +101,11 @@
   position: absolute;
   top: -20px;
   left: 28px;
-  padding: var(--s-6) var(--s-22) var(--s-8);
+  padding: var(--s-6) var(--s-20) var(--s-8);
   border-radius: var(--r-16);
   background: var(--name, var(--cloth));
   color: var(--name-ink);
-  font: 800 var(--t-21) / 1.2 var(--font-display);
+  font: 800 var(--t-title-s) / 1.2 var(--font-display);
 }
 
 .you {
@@ -113,7 +113,7 @@
   color: var(--cloth-ink);
 }
 
-@media (min-width: 1101px) {
+@media (min-width: 1240px) {
   .skip {
     max-width: 158px;
     line-height: 1.15;
@@ -139,7 +139,7 @@
 }
 
 /* Угол справа внизу занимает кнопка «Замечание». */
-@media (max-width: 1060px) {
+@media (max-width: 1239px) {
   .speech {
     bottom: 86px;
   }

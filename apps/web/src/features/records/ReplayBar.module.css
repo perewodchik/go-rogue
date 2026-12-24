@@ -50,7 +50,7 @@
   appearance: none;
   width: 28px;
   height: 28px;
-  margin-top: calc(-1 * var(--s-9));
+  margin-top: calc(-1 * var(--s-8));
   border-radius: var(--r-round);
   background: var(--stone-black);
 }

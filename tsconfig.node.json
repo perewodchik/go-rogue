@@ -9,6 +9,7 @@
     "*.config.ts",
     "apps/server/**/*.ts",
     "apps/*/vite*.config.ts",
+    "apps/*/build/**/*.ts",
     "tests/**/*.ts",
     "packages/*/build/**/*.ts",
     "packages/*/check/**/*.ts",

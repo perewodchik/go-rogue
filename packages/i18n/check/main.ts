@@ -40,4 +40,7 @@ for (const lang of ['en', 'zh'] as const) {
   report('  ошибок', flaws)
   failed ||= missing.length + extra.length + flaws.length > 0
 }
-if (failed) process.exitCode = 1
+if (failed) {
+  console.log('Поправили русскую фразу? Перевод перенесёт npm run i18n:move')
+  process.exitCode = 1
+}

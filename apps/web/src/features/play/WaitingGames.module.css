@@ -26,7 +26,7 @@
   flex: 1;
   align-items: center;
   gap: var(--s-12);
-  padding: var(--s-5) 52px var(--s-5) var(--s-5);
+  padding: var(--s-6) 52px var(--s-6) var(--s-6);
   border-radius: var(--r-16);
   background: var(--paper);
   line-height: 1.25;

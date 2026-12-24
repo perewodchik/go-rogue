@@ -1,7 +1,7 @@
 /* Ровные ступени: текст, отступы, скругления, толщина, движение, слои. */
 :root {
-  --font-display: 'Rubik', 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
-  --font-text: 'Nunito', 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --font-display: 'Rubik', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-text: 'Nunito', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   --font-code: Consolas, 'Cascadia Mono', monospace;
 
   /* Размеры текста */
@@ -16,7 +16,8 @@
   --t-title-xl: 38px;
   --t-hero: 42px;
 
-  /* Отступы */
+  /* Отступы. 2 это поправка на глаз, 40 поля страницы */
+  --s-2: 2px;
   --s-4: 4px;
   --s-6: 6px;
   --s-8: 8px;
@@ -28,6 +29,7 @@
   --s-24: 24px;
   --s-28: 28px;
   --s-32: 32px;
+  --s-40: 40px;
 
   /* Скругления: ткань, кнопка внутри, кнопка, вложенная карточка, карточка на телефоне, карточка */
   --r-6: 6px;

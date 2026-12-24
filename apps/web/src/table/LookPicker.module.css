@@ -15,7 +15,7 @@
   line-height: 1.25;
   text-align: left;
   box-shadow: inset 0 0 0 var(--ring-3) transparent;
-  transition: box-shadow var(--time-120);
+  transition: box-shadow var(--time-hover);
 }
 
 .picks button:hover {
@@ -100,7 +100,7 @@
   height: 68px;
 }
 
-@media (min-width: 1600px) and (min-height: 900px) {
+@media (min-width: 1560px) and (min-height: 900px) {
   .compact .sample {
     height: 92px;
   }
@@ -136,8 +136,8 @@
   }
 
   .compact button {
-    gap: var(--s-3);
-    padding: var(--s-5);
+    gap: var(--s-4);
+    padding: var(--s-6);
     line-height: 1.15;
   }
 }

@@ -1,7 +1,7 @@
 /* Пейзаж это готовая разметка, поэтому рисунок в ней находим по месту. */
 .path {
   position: relative;
-  margin-top: calc(-1 * var(--s-1));
+  margin-top: calc(-1 * var(--s-2));
 }
 .landscape > svg {
   position: absolute;
@@ -18,10 +18,10 @@
   display: grid;
   place-items: center;
   color: var(--cloth-ink);
-  font: 800 var(--t-18)/1 var(--font-text);
+  font: 800 var(--t-body)/1 var(--font-text);
   white-space: nowrap;
   background: linear-gradient(rgb(255 255 255 / 20%) 0 8px, transparent 0), var(--cloth);
-  border-radius: var(--r-4) var(--r-4) var(--r-9) var(--r-9);
+  border-radius: var(--r-6) var(--r-6) var(--r-12) var(--r-12);
   box-shadow: 0 var(--lift-4) 0 var(--cloth2);
 }
 .sign::before {
@@ -49,12 +49,12 @@
 .board {
   position: absolute;
   transform: translateX(-50%);
-  padding: var(--s-7) var(--s-10) var(--s-8);
+  padding: var(--s-8) var(--s-10) var(--s-8);
   text-align: center;
   font: 800 var(--t-ui)/1.22 var(--font-text);
   color: var(--plank-ink);
   background: linear-gradient(var(--plank-light), var(--plank));
-  border-radius: var(--r-9);
+  border-radius: var(--r-12);
   box-shadow: 0 var(--lift-4) 0 var(--plank-edge);
 }
 .board.closed {
@@ -72,7 +72,7 @@
     height: 58px;
   }
   .board {
-    font-size: var(--t-13);
-    padding: var(--s-5) var(--s-6) var(--s-6);
+    font-size: var(--t-caption);
+    padding: var(--s-6) var(--s-6) var(--s-6);
   }
 }

@@ -1,7 +1,7 @@
 .bubble {
   position: relative;
   min-height: 54px;
-  padding: var(--s-12) var(--s-18);
+  padding: var(--s-12) var(--s-16);
   border-radius: var(--r-16);
   background: var(--paper2);
   font-weight: 700;
@@ -15,7 +15,7 @@
   left: 30px;
   width: 20px;
   height: 20px;
-  border-radius: var(--r-4);
+  border-radius: var(--r-6);
   background: inherit;
   transform: rotate(45deg);
 }

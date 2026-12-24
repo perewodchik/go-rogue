@@ -1,6 +1,6 @@
 .card {
   display: grid;
-  gap: var(--s-18);
+  gap: var(--s-16);
 }
 
 .card header {
@@ -8,11 +8,11 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--s-6) var(--s-18);
+  gap: var(--s-6) var(--s-16);
 }
 
 .card h2 {
-  font-size: var(--t-24);
+  font-size: var(--t-title-s);
 }
 
 .card header p {
@@ -40,7 +40,7 @@
   width: 20px;
   height: 3px;
   margin: 0 var(--s-10);
-  border-radius: var(--r-2);
+  border-radius: var(--r-6);
   background: var(--line);
   vertical-align: middle;
 }

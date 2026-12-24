@@ -12,7 +12,7 @@
   --lamp2: var(--lamp-on-shade);
 }
 .lamps {
-  transition: opacity var(--time-300);
+  transition: opacity var(--time-move);
 }
 .gate:is([data-gate='open'], [data-gate='opening']) .lamps {
   filter: drop-shadow(0 0 12px var(--lamp-glow));
@@ -20,7 +20,7 @@
 .flap {
   transform-box: fill-box;
   transform-origin: 50% 0;
-  transition: transform var(--time-420) cubic-bezier(0.3, 0.9, 0.3, 1) calc(var(--i) * var(--time-35));
+  transition: transform var(--time-slide) cubic-bezier(0.3, 0.9, 0.3, 1) calc(var(--i) * var(--time-35));
 }
 .gate:is([data-gate='shut'], [data-gate='opening']) .flap {
   transform: scaleY(2.95);
@@ -32,7 +32,7 @@
   position: absolute;
   z-index: var(--z-raised);
   transform: translateX(-50%);
-  padding: var(--s-20) var(--s-24) var(--s-26);
+  padding: var(--s-20) var(--s-24) var(--s-24);
   border-radius: var(--r-24);
   background: var(--paper);
   color: var(--ink);

@@ -8,9 +8,9 @@
   box-shadow: 0 var(--lift-7) 0 var(--edge);
 }
 
-@media (min-width: 1600px) and (min-height: 900px) {
+@media (min-width: 1560px) and (min-height: 900px) {
   .card {
-    --card-pad-auto: var(--s-34) var(--s-40) var(--s-38);
+    --card-pad-auto: var(--s-32) var(--s-40) var(--s-40);
   }
 }
 
@@ -22,7 +22,7 @@
 
 @media (max-width: 760px) {
   .card {
-    --card-pad-auto: var(--s-20) var(--s-18) var(--s-24);
+    --card-pad-auto: var(--s-20) var(--s-16) var(--s-24);
 
     border-radius: var(--card-radius, var(--r-24));
   }

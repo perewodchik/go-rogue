@@ -5,10 +5,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 520px;
   align-items: start;
-  gap: var(--s-34);
+  gap: var(--s-32);
   max-width: 1760px;
   margin: 0 auto;
-  padding: 0 var(--s-34);
+  padding: 0 var(--s-32);
 }
 
 .show {
@@ -18,7 +18,7 @@
   position: sticky;
   top: 18px;
   height: calc(var(--view) - 46px);
-  margin-top: var(--s-18);
+  margin-top: var(--s-16);
   overflow: hidden;
   border-radius: var(--r-28);
   box-shadow: 0 var(--lift-7) 0 var(--edge);
@@ -30,8 +30,8 @@
 
   display: grid;
   align-content: start;
-  gap: var(--s-34);
-  padding: var(--s-26) 0 96px;
+  gap: var(--s-32);
+  padding: var(--s-24) 0 96px;
 }
 
 .racks h2 {
@@ -65,7 +65,7 @@
   font-size: var(--t-small);
 }
 
-@media (min-width: 1600px) {
+@media (min-width: 1560px) {
   .studio {
     grid-template-columns: minmax(0, 1fr) 640px;
   }
@@ -92,7 +92,7 @@
 }
 
 /* Доска сверху и остаётся на виду, пока выбирают. */
-@media (max-width: 960px) {
+@media (max-width: 980px) {
   .studio {
     display: block;
     padding: 0 var(--s-28);

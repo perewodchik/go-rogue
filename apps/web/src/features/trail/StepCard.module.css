@@ -4,7 +4,7 @@
   z-index: var(--z-popover);
   width: min(340px, calc(100vw - 24px));
   transform: translateX(-50%);
-  padding: var(--s-20) var(--s-22) var(--s-24);
+  padding: var(--s-20) var(--s-20) var(--s-24);
   border-radius: var(--r-24);
   background: var(--paper);
   color: var(--ink);
@@ -22,7 +22,7 @@
   height: 22px;
   background: inherit;
   transform: translateX(-50%) rotate(45deg);
-  border-radius: var(--r-5);
+  border-radius: var(--r-6);
 }
 .links {
   display: grid;

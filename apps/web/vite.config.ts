@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
+import { offline } from './build/offline.ts'
 
 const SERVER = process.env.TROPA_SERVER ?? 'http://127.0.0.1:8147'
 
@@ -31,7 +32,7 @@ export default defineConfig(({ mode }) => {
     root: import.meta.dirname,
     base: './',
     define: { __AS_FILE__: JSON.stringify(asFile) },
-    plugins: [react(), serverMark(), ...(asFile ? [classicScript()] : [])],
+    plugins: [react(), serverMark(), ...(asFile ? [classicScript()] : [offline()])],
     server: { port: 5180, strictPort: true, proxy: { '/api': { target: SERVER, changeOrigin: false } } },
     worker: { format: 'es' as const },
     build: {

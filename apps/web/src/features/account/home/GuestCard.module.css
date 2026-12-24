@@ -2,7 +2,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--s-18) var(--s-24);
+  gap: var(--s-16) var(--s-24);
 }
 
 .guest > :first-child {
@@ -25,5 +25,5 @@
 }
 
 .actions > :last-child {
-  margin-bottom: var(--s-5);
+  margin-bottom: var(--s-6);
 }

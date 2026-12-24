@@ -5,14 +5,14 @@ button.return {
   bottom: calc(var(--foot) + 21px);
   max-width: calc(100vw - 32px);
   transition:
-    translate var(--time-300) cubic-bezier(0.3, 1.3, 0.5, 1),
-    opacity var(--time-200);
+    translate var(--time-move) cubic-bezier(0.3, 1.3, 0.5, 1),
+    opacity var(--time-move);
 }
 .return svg {
   flex: none;
   width: 20px;
   height: 20px;
-  transition: transform var(--time-200);
+  transition: transform var(--time-move);
 }
 .return.up svg {
   transform: rotate(180deg);

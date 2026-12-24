@@ -6,7 +6,7 @@
 }
 
 .tally :is(th, td) {
-  padding: var(--s-5) 0 var(--s-5) var(--s-8);
+  padding: var(--s-6) 0 var(--s-6) var(--s-8);
   text-align: right;
 }
 
@@ -37,10 +37,10 @@
 }
 
 .tally .all td {
-  font: 800 var(--t-20) / 1.2 var(--font-display);
+  font: 800 var(--t-lead) / 1.2 var(--font-display);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1239px) {
   .tally :is(th, td) {
     padding-left: var(--s-6);
   }

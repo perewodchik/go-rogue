@@ -1,16 +1,16 @@
 .details {
-  padding: var(--s-6) var(--s-12) var(--s-18);
+  padding: var(--s-6) var(--s-12) var(--s-16);
 }
 
 .card {
-  padding: var(--s-26) var(--s-28) var(--s-30);
+  padding: var(--s-24) var(--s-28) var(--s-28);
   border-radius: var(--r-24);
   background: var(--paper);
   box-shadow: 0 var(--lift-4) 0 var(--edge);
 }
 
 .details h3 {
-  font: 800 var(--t-25) / 1.15 var(--font-display);
+  font: 800 var(--t-title-m) / 1.15 var(--font-display);
 }
 
 /* Под строкой темы названия нет, а место над первым абзацем остаётся. */
@@ -19,7 +19,7 @@
 }
 
 .details > ol {
-  margin-top: var(--s-18);
+  margin-top: var(--s-16);
 }
 
 .fresh {

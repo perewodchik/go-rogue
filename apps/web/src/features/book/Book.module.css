@@ -4,7 +4,7 @@
   --view: calc(100dvh - var(--top) - var(--foot));
   max-width: 1640px;
   margin: 0 auto;
-  padding: var(--s-14) var(--side) var(--s-26);
+  padding: var(--s-14) var(--side) var(--s-24);
   overflow-x: clip; /* холст доски шире самой доски на тень */
   --button-icon: 24px;
 }
@@ -65,8 +65,8 @@
 }
 
 .binding {
-  padding: var(--s-12) var(--s-12) var(--s-22);
-  border-radius: var(--r-26);
+  padding: var(--s-12) var(--s-12) var(--s-20);
+  border-radius: var(--r-24);
   background: var(--cloth);
   box-shadow: 0 var(--lift-6) 0 var(--cloth2);
 }
