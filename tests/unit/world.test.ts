@@ -18,7 +18,7 @@ import {
   topicGroups,
   topics,
 } from '../../packages/content/src/index.ts'
-import { ADDED_DISTRICTS, isAdded } from '../support/added.ts'
+import { ADDED_DISTRICTS, ADDED_GIVERS, isAdded } from '../support/added.ts'
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- данные прототипа без типов */
 const T: any = { state: { done: {}, notes: [] }, on() {}, save() {} }
@@ -105,6 +105,7 @@ test('темы', () => {
 
 test('записки', () => {
   const mine = notes.map(({ title, about, giver, words, stage, page, parts }) => {
+    if (ADDED_GIVERS.includes(giver)) return { t: title, about, who: giver, note: null, stage, page }
     const old = { t: title, about, who: giver, note: words, stage, page }
     return { ...old, parts: parts?.map((part) => (typeof part === 'string' ? part : oldDiagram(part))) }
   })

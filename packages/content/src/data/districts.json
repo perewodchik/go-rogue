@@ -1348,7 +1348,7 @@
     ],
     "branches": [
       {
-        "at": "4.02",
+        "at": "4.03",
         "look": "scales",
         "title": "Срочное или большое",
         "stops": [{ "page": "urgent" }, { "page": "strong" }]
@@ -1359,6 +1359,7 @@
         "title": "Прежде чем уйти",
         "stops": [{ "page": "groups" }, { "page": "r-before" }]
       },
+      { "at": "kei", "look": "post", "title": "Записки Кэя", "stops": [{ "notes": "kei" }] },
       { "at": "4.07", "look": "net", "title": "Гость у вашего угла", "stops": [{ "page": "pincer" }] },
       {
         "at": "4.11",

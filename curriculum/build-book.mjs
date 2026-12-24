@@ -38,9 +38,11 @@ if (byTitle.size !== book.length || new Set(book.map((p) => p.page)).size !== bo
 for (const [name, list] of Object.entries(threads)) list.reduce((a, t) => { const s = byTitle.get(t)?.stage ?? fail(`нет страницы ${t}`); if (s < a) fail(`нить «${name}» идёт назад: ${t}`); return s }, 0)
 
 const { diagram, used } = diagrams(sl)
+/** Буквы, о которых в записке ни слова, только мешают. */
+const onlyNamed = (d, named) => (named === undefined ? d : { ...d, sgf: { ...d.sgf, labels: d.sgf.labels.filter((label) => named.includes(label.slice(3))) } })
 const written = pages.map((p) => {
   const b = byTitle.get(p.t) ?? fail(`нет страницы ${p.t}`)
-  const parts = p.parts.map((x) => (typeof x === 'string' ? x : diagram(x.d)))
+  const parts = p.parts.map((x) => (typeof x === 'string' ? x : onlyNamed(diagram(x.d), x.d[3])))
   const words = parts.map((x) => (typeof x === 'string' ? x : x.text)).join(' ').split(/\s+/).length
   if (words > 150) fail(`длинная страница, ${words} слов: ${p.t}`)
   if (!p.note) fail(`нет слов соперника: ${p.t}`)

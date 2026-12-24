@@ -1,9 +1,9 @@
 // Словари перенесены из прототипа без потерь.
 import { globSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { districts, lessons, problems, rivalLines, stories } from '../../packages/content/src/index.ts'
+import { districts, lessons, notes, problems, rivalLines, stories } from '../../packages/content/src/index.ts'
 import { loadDictionary } from '../../packages/i18n/src/index.ts'
-import { ADDED_DISTRICTS, isAdded } from '../support/added.ts'
+import { ADDED_DISTRICTS, ADDED_GIVERS, isAdded } from '../support/added.ts'
 
 /** Строк, которых в прототипе не было: диктор называет пункт под меткой (Д-4). */
 const ADDED = [
@@ -106,6 +106,7 @@ const added = JSON.stringify([
   lessons.filter(({ id }) => isAdded(id)),
   Object.entries(problems).filter(([id]) => isAdded(id)),
   [rivalLines, stories],
+  notes.filter(({ giver }) => ADDED_GIVERS.includes(giver)),
 ])
 /** Fox в прототипе не было: его слова ищем там, где они написаны. */
 const WITH_FOX = [
