@@ -63,6 +63,17 @@
   margin-top: auto;
 }
 
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-10);
+}
+
+.row > * {
+  flex: 1 1 128px;
+}
+
 /* Лист бывает длинным, кнопка видна всегда. */
 .pinned > .end {
   position: sticky;

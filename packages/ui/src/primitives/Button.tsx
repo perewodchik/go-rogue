@@ -36,6 +36,28 @@ export function Button({ variant, wide, icon, className, children, type = 'butto
   )
 }
 
+interface FileButtonProps extends Look {
+  accept: string
+  onFile(file: File): void
+}
+/** Кнопка, которая открывает файл. Тот же файл можно выбрать и второй раз. */
+export function FileButton({ variant, wide, accept, onFile, children }: FileButtonProps) {
+  return (
+    <label className={look({ variant, wide }, styles['file'])}>
+      {children}
+      <input
+        type="file"
+        accept={accept}
+        onChange={({ target }) => {
+          const file = target.files?.[0]
+          if (file) onFile(file)
+          target.value = ''
+        }}
+      />
+    </label>
+  )
+}
+
 /** Ссылка, которая выглядит кнопкой. */
 export function ButtonLink({ variant, wide, icon, className, children, ...rest }: ButtonLinkProps) {
   return (

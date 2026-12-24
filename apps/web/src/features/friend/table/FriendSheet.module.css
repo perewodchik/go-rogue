@@ -4,16 +4,6 @@
   flex-direction: column;
 }
 
-.status {
-  display: flex;
-  align-items: center;
-  min-height: 70px;
-}
-
-.status::before {
-  display: none;
-}
-
 .over .plates [data-side] {
   min-height: 66px;
   padding-block: var(--s-6);
@@ -31,12 +21,6 @@
 /* Имя и портрет хозяина начинаются от самого края. */
 .guest.guest.guest {
   padding-top: 0;
-}
-
-@media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  .status {
-    min-height: 54px;
-  }
 }
 
 /* Планшет стоя: слева игроки, справа разговор или итог. */
@@ -97,15 +81,6 @@
 
   .guest.guest.guest {
     padding-block: 0;
-  }
-}
-
-@media (max-width: 760px), (max-height: 560px) {
-  .status.status {
-    min-height: 46px;
-    padding: var(--s-8) var(--s-14);
-    font-size: var(--t-ui);
-    line-height: 1.25;
   }
 }
 

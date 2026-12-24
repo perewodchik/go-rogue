@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { FriendScreen } from '../features/friend/index.ts'
 import { LessonScreen, type Studies } from '../features/lesson/index.ts'
 import { MatchScreen } from '../features/match/index.ts'
+import { LiveScreen } from '../features/ogs/index.ts'
 import { LinkedGameScreen, ReplayScreen } from '../features/records/index.ts'
 import { StoryScreen } from '../features/story/index.ts'
 import { findStep } from '../model/index.ts'
@@ -34,6 +35,7 @@ const SCREENS: Screens = {
       table={(game, back, look) => <FriendScreen game={game} back={back} onLook={look} />}
     />
   ),
+  live: ({ id }) => <LiveScreen id={id} />,
   replay: ({ replay, back }) => <ReplayScreen replay={replay} back={back} />,
 }
 

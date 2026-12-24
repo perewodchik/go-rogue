@@ -55,7 +55,6 @@
   --time-move: 220ms;
   --time-slide: 400ms;
   --time-theme: 700ms;
-  --time-hop: 1600ms;
 
   /* Слои внутри одной вещи */
   --z-under: -1;

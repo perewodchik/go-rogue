@@ -11,11 +11,11 @@
 }
 
 .stone {
-  animation: hop var(--time-hop) cubic-bezier(0.3, 0.6, 0.4, 1) infinite;
+  animation: hop var(--time-1600) cubic-bezier(0.3, 0.6, 0.4, 1) infinite;
 }
 
 .second {
-  animation-delay: calc(var(--time-hop) / 2);
+  animation-delay: var(--time-800);
 }
 
 @keyframes hop {

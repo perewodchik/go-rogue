@@ -1,7 +1,7 @@
 import { useI18n } from '@tropa/i18n'
-import { Bubble, Chips } from '@tropa/ui'
+import { Chips } from '@tropa/ui'
 import { useStore } from 'zustand'
-import { PairSheet } from '../../../table/index.ts'
+import { PairSheet, PlayersStatus } from '../../../table/index.ts'
 import { termsText } from '../game-terms.ts'
 import type { FriendSession } from './FriendSession.ts'
 import styles from './FriendSheet.module.css'
@@ -30,9 +30,9 @@ export function GameSheet({ session, onLeave, onLook }: GameSheetProps) {
     <PairSheet tall className={isOver ? styles['over'] : styles['play']}>
       <Plates game={game} drift={drift} className={styles['plates']}>
         {!isOver && (
-          <Bubble className={styles['status']} role="status">
+          <PlayersStatus className={styles['status']} role="status">
             {statusText(state, i18n)}
-          </Bubble>
+          </PlayersStatus>
         )}
       </Plates>
       {isOver && <Outcome game={game} isCalled={isCalled} />}

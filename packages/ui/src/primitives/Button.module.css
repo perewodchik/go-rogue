@@ -86,6 +86,24 @@
   background: color-mix(in srgb, var(--bad), var(--paper) 86%);
 }
 
+.file {
+  position: relative;
+  cursor: pointer;
+}
+
+.file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  font-size: 0;
+  cursor: pointer;
+}
+
+.file:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .wide {
   width: 100%;
 }

@@ -18,6 +18,7 @@
 .about > .small {
   color: var(--soft);
   font-size: var(--t-small);
+  line-height: 1.4;
 }
 
 .actions {
@@ -25,24 +26,6 @@
   gap: var(--s-10);
   min-width: 210px;
   text-align: center;
-}
-
-.file {
-  position: relative;
-  cursor: pointer;
-}
-
-.file input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  font-size: 0;
-  cursor: pointer;
-}
-
-.file:focus-within {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
 }
 
 @media (max-width: 760px) {

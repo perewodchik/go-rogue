@@ -231,33 +231,10 @@ class Desk {                           // одно занятие: доска, �
 
 Партия с персонажем и партия с человеком устроены по-разному, и общего у них меньше, чем казалось. Персонажу некуда спешить: ход человека, ход соперника, подсчёт, итог и разбор идут по порядку, как шаги урока. Поэтому это сценарий за столом, `playMatch` в `features/match`: `Game` хранит доску, запись и очередь, `Match` лист и нажатые кнопки, а каждая часть партии лежит в своём файле. Общие с остальными партиями `Tally` и ожидание «кнопка или пункт на доске», `desk.askOrPoint`.
 
-Партией с человеком управляет сервер, и события приходят когда угодно. Для неё нужен договор ниже: одна запись состояния и две реализации, наш сервер и OGS.
+Партией с человеком управляет сервер, и события приходят когда угодно. Таких партий две, и общего договора у них нет: наш сервер присылает всю партию целиком, OGS присылает отдельные события, а просьбы, согласие и часы устроены иначе. Общий интерфейс пришлось бы заполнять полями «есть только у одного». Поэтому каждый экран держит свою сессию, а общими остались стол и лист: `PairSheet`, `Players`, `PlayersStatus`, `Tally`, `SheetEnd`.
 
-```ts
-interface GameSession {
-  readonly snapshot: GameSnapshot
-  subscribe(fn): Unsubscribe
-  send(action: GameAction): void
-  dispose(): void
-}
-
-interface GameSnapshot {
-  phase: 'loading' | 'waiting' | 'play' | 'count' | 'end'
-  setup: Setup; moves: Move[]; turn: Color | null; you: Color | null
-  players: Record<Color, Player>        // имя, портрет, на месте ли, сила
-  clock: Clock | null
-  dead: Point[]; agreed: Record<Color, boolean>
-  undo: { by: Color } | null
-  result: Result | null
-  link: 'ok' | 'lost'
-  can: Record<'play' | 'pass' | 'resign' | 'cancel' | 'undo' | 'help' | 'talk' | 'again', boolean>
-}
-
-type GameAction =
-  | { type: 'play'; point: Point } | { type: 'pass' } | { type: 'resign' } | { type: 'cancel' }
-  | { type: 'undo.ask' } | { type: 'undo.answer'; yes: boolean }
-  | { type: 'dead.toggle'; point: Point } | { type: 'count.accept' } | { type: 'count.resume' }
-```
+- `FriendSession` в `features/friend/table`: последний присланный снимок партии и действия, доску ведёт `BoardFollower`.
+- `OgsGame` в `features/ogs/core`: партия по событиям OGS, без экрана. На неё подписываются `LiveSession` (стол) и живая доска в списке.
 
 | Сессия | Откуда ходы | Часы | Кто считает | Своё, чего нет у других |
 |---|---|---|---|---|
@@ -294,7 +271,7 @@ stateDiagram-v2
 | `play` | Вкладка «Играть» | Соперники, условия, три раздела. Содержимое разделов дают `friend` и `ogs` через `app` | `ui/play.js` |
 | `match` | Партия с персонажем | `scenario` партия по порядку, `player-turn` ход и помощь, `rival-turn` ход соперника, `count` подсчёт и спор, `finish` что записать, `handicap-rule` авто-фора, `lines` реплики, `moments` и `review` разбор | `ui/match.js` |
 | `friend` | Партия по ссылке | `pane/` вкладка: условия, приглашение, начатые партии, как запустить сервер; `table/` стол: `FriendSession` связь и действия, `BoardFollower` доска догоняет сервер, `news` и `status` что сказать, `GameSheet` лист от первого хода до итога, `HostCard` и `GuestCard` приглашение | `ui/friend.js` |
-| `ogs` | OGS | `ogs-client` вход и связь, `OgsSession`, `Lobby`, `LiveNow` | `core/ogs.js`, `ui/live.js` |
+| `ogs` | OGS | `core/` без экрана: `session` вход и лампочка, `login`, `link` связь, `api`, `seek` поиск и вызов, `lists`, `OgsGame` партия по событиям, `clock`, `record`; `table/` стол: `LiveSession`, `GameSheet`, `OverSheet`, `status`; `lobby/` вкладка: `QuickGame`, `LoginCard`, `LiveNow` | `core/ogs.js`, `ui/live.js` |
 | `records` | Запись партии | `player` какой ход на доске, `ReplayScreen`, `replays` записи из истории, с сервера и из SGF в одном виде, `LinkedGameScreen` что лежит по адресу `#g/<номер>`, `SgfCard` открыть файл | `ui/live.js`, `ui/me.js` |
 | `book` | Книга | `Shelf`, `notes/`, `manual/`, `DiagramPlayer` проигрыватель ходов | `ui/book.js` |
 | `skills` | Навыки | `SkillsScreen` темы и ступени, `SkillsBrief` они же на обзоре аккаунта, `NextTopic` совет, `TopicDetails` подробности темы | `ui/skills.js` |

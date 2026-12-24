@@ -174,6 +174,10 @@ export class TableController {
     if (point === null) this.scene?.ghost(null)
     else if (color) this.scene?.ghost(this.stones.has(point) ? null : point, color)
   }
+  /** Полупрозрачный камень: ход отправлен, но ещё не принят. null убирает его. */
+  preview(point: Point | null, color?: Color): void {
+    this.scene?.ghost(point, color)
+  }
   /** Метка под стрелками. Возвращает пункт, чтобы его назвал диктор. */
   moveCursor(dx: number, dy: number): Point {
     const { x0, y0, x1, y1 } = this.view

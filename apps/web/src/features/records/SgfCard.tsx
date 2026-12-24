@@ -1,5 +1,5 @@
 import { useI18n } from '@tropa/i18n'
-import { ButtonLink, Card } from '@tropa/ui'
+import { ButtonLink, Card, FileButton } from '@tropa/ui'
 import { useState } from 'react'
 import { openSgf, sgfProblem } from './open-sgf.ts'
 import styles from './SgfCard.module.css'
@@ -23,29 +23,17 @@ export function SgfCard({ className }: { className?: string }) {
         {flaw && <p>{flaw}</p>}
       </div>
       <div className={styles['actions']}>
-        <OpenFile onFile={(file) => openSgf(file).catch((error) => setFlaw(sgfProblem(error)))} />
+        <FileButton
+          variant="primary"
+          accept=".sgf,.txt"
+          onFile={(file) => openSgf(file).catch((error) => setFlaw(sgfProblem(error)))}
+        >
+          {t('Открыть запись')}
+        </FileButton>
         <ButtonLink href="https://www.foxwq.com/soft.html" target="_blank" rel="noopener">
           {t('Скачать Fox')}
         </ButtonLink>
       </div>
     </Card>
-  )
-}
-
-function OpenFile({ onFile }: { onFile(file: File): void }) {
-  const { t } = useI18n()
-  return (
-    <label className={styles['file']}>
-      {t('Открыть запись')}
-      <input
-        type="file"
-        accept=".sgf,.txt"
-        onChange={({ target }) => {
-          const file = target.files?.[0]
-          if (file) onFile(file)
-          target.value = ''
-        }}
-      />
-    </label>
   )
 }

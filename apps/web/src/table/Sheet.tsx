@@ -84,9 +84,9 @@ export function PairSheet({ tall, className, ...rest }: SheetProps & { tall?: bo
 export function SheetText({ className, children }: { className?: string; children?: ReactNode }) {
   return <div className={cx(styles['say'], className)}>{children}</div>
 }
-/** Кнопки внизу листа. */
-export function SheetEnd({ children }: { children: ReactNode }) {
-  return <div className={styles['end']}>{children}</div>
+/** Кнопки внизу листа. row: в ряд, если помещаются. */
+export function SheetEnd({ row, children }: { row?: boolean; children: ReactNode }) {
+  return <div className={cx(styles['end'], row && styles['row'])}>{children}</div>
 }
 
 /** Лист занятия: рисует то, что написал сценарий. pair: лист партии с человеком. */

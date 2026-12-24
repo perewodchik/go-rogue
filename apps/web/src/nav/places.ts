@@ -64,5 +64,7 @@ export type Activity =
   | { kind: 'resume'; game: string }
   /** Партия по ссылке или запись из истории. back: куда вернуться. */
   | { kind: 'game'; id: string; back?: Route }
+  /** Партия на OGS: своя или чужая. */
+  | { kind: 'live'; id: number }
   /** back: куда вернуться. Без него на экран, с которого открыли. */
   | { kind: 'replay'; replay: Replay; back?: Route }

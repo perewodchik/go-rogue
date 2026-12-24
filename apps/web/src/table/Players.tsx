@@ -1,6 +1,6 @@
 import type { Color } from '@tropa/go'
 import { otherColor } from '@tropa/go'
-import { cx, StoneDot } from '@tropa/ui'
+import { Bubble, cx, StoneDot } from '@tropa/ui'
 import type { ReactNode } from 'react'
 import styles from './Players.module.css'
 
@@ -65,4 +65,16 @@ function Plate({
       {extra && <em>{extra}</em>}
     </div>
   )
+}
+
+/** Строка между игроками: чей ход и что происходит. */
+export function PlayersStatus({
+  className,
+  ...rest
+}: {
+  className?: string
+  role?: 'status'
+  children: ReactNode
+}) {
+  return <Bubble className={cx(styles['status'], className)} {...rest} />
 }

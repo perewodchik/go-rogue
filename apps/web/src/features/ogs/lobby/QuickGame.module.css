@@ -1,0 +1,138 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-6) var(--s-18);
+}
+
+.soft {
+  color: var(--soft);
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  font-weight: 800;
+}
+
+.leave {
+  margin-left: var(--s-4);
+}
+
+/* На связи ли мы. */
+.lamp {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--r-round);
+  background: var(--lamp-off);
+}
+
+.on {
+  background: var(--ok);
+}
+
+.wait {
+  background: var(--lamp-wait);
+}
+
+.lost {
+  background: var(--lamp-lost);
+}
+
+.game {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  padding: var(--s-12) var(--s-16);
+  border-radius: var(--r-6) var(--r-16) var(--r-16) var(--r-16);
+  background: var(--paper2);
+  line-height: 1.25;
+  text-align: left;
+}
+
+.game:hover {
+  background: var(--line);
+}
+
+.game span {
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+
+.line {
+  --segment-pad: var(--s-13);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-6) var(--s-14);
+  font-weight: 700;
+}
+
+.seek {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-16);
+  padding: var(--s-14) var(--s-14) var(--s-14) var(--s-20);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+}
+
+.seek span {
+  margin-left: var(--s-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.call {
+  display: grid;
+  gap: var(--s-8);
+  padding-top: var(--s-18);
+  border-top: 3px solid var(--line);
+}
+
+.call label {
+  font-weight: 700;
+}
+
+.call > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: stretch;
+  gap: var(--s-10);
+}
+
+.call input {
+  min-width: 0;
+}
+
+.call input::placeholder {
+  color: revert;
+  font-weight: inherit;
+}
+
+.bots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-8);
+}
+
+.bots > span {
+  color: var(--soft);
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+
+.bots small {
+  color: var(--soft);
+}
+
+@media (max-width: 760px) {
+  .line {
+    flex-wrap: wrap;
+  }
+}

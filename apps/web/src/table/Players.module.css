@@ -59,6 +59,16 @@
   color: var(--bad);
 }
 
+.status {
+  display: flex;
+  align-items: center;
+  min-height: 70px;
+}
+
+.status::before {
+  display: none;
+}
+
 @media (max-height: 800px) {
   .plate {
     min-height: 66px;
@@ -75,9 +85,20 @@
     grid-column: 1 / -1;
     order: 3;
   }
+
+  .status {
+    min-height: 54px;
+  }
 }
 
 @media (max-width: 760px), (max-height: 560px) {
+  .status.status {
+    min-height: 46px;
+    padding: var(--s-8) var(--s-14);
+    font-size: var(--t-ui);
+    line-height: 1.25;
+  }
+
   .players {
     gap: var(--s-8);
   }

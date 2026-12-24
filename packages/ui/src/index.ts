@@ -9,7 +9,13 @@ export { Mentor } from './patterns/Mentor.tsx'
 export { NoteBox, type NoteBoxProps } from './patterns/NoteBox.tsx'
 export { Page } from './patterns/Page.tsx'
 export { StepDots, type StepDotsProps } from './patterns/StepDots.tsx'
-export { Button, ButtonLink, type ButtonLinkProps, type ButtonProps } from './primitives/Button.tsx'
+export {
+  Button,
+  ButtonLink,
+  FileButton,
+  type ButtonLinkProps,
+  type ButtonProps,
+} from './primitives/Button.tsx'
 export { Card } from './primitives/Card.tsx'
 export { Field, type FieldProps, PasswordField, TextInput } from './primitives/Field.tsx'
 export { type Face, Portrait, SignPortrait } from './primitives/Portrait.tsx'
