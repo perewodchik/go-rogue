@@ -1,0 +1,9 @@
+.langs {
+  --segment-gap: var(--s-2);
+  --segment-min: 58px;
+  --segment-height: 42px;
+  --segment-pad: var(--s-12);
+  --segment-font: var(--t-ui);
+
+  color: var(--ink);
+}

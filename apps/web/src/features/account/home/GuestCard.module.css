@@ -1,0 +1,29 @@
+.guest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-18) var(--s-24);
+}
+
+.guest > :first-child {
+  flex: 1 1 280px;
+}
+
+.guest p {
+  margin-top: var(--s-6);
+  color: var(--soft);
+}
+
+.actions {
+  --primary-height: 48px;
+  --secondary-height: 48px;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-12);
+}
+
+.actions > :last-child {
+  margin-bottom: var(--s-5);
+}

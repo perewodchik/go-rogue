@@ -4,7 +4,7 @@ import { AccountScreen } from '../features/account/index.ts'
 import { BookScreen } from '../features/book/index.ts'
 import { DrillsScreen } from '../features/drills/index.ts'
 import { PlayScreen } from '../features/play/index.ts'
-import { SkillsScreen } from '../features/skills/index.ts'
+import { SkillsBrief, SkillsScreen } from '../features/skills/index.ts'
 import { StudioScreen } from '../features/studio/index.ts'
 import { TrailScreen } from '../features/trail/index.ts'
 import type { Route, ScreenName } from '../nav/index.ts'
@@ -15,7 +15,9 @@ const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) =
   drills: () => <DrillsScreen />,
   play: ({ section }) => <PlayScreen section={section} friend={null} live={null} />,
   studio: () => <StudioScreen />,
-  account: ({ tab }) => <AccountScreen tab={tab} skills={<SkillsScreen />} />,
+  account: ({ tab, kind }) => (
+    <AccountScreen tab={tab} kind={kind} skills={<SkillsScreen />} brief={<SkillsBrief />} />
+  ),
 }
 export const showPage = (route: Route): ReactNode =>
   (PAGES[route.screen] as (route: Route) => ReactNode)(route)

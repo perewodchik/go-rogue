@@ -1,6 +1,7 @@
-/* Можно подстроить: --segment-pad, --segment-pad-y, --segment-min. */
+/* Можно подстроить: --segment-pad, --segment-min, --segment-height, --segment-font, --segment-gap. */
 .segmented {
   display: inline-flex;
+  gap: var(--segment-gap, 0);
   padding: var(--s-4);
   border-radius: var(--r-16);
   background: var(--paper2);
@@ -8,10 +9,11 @@
 
 .segmented button {
   min-width: var(--segment-min, 44px);
-  min-height: 40px;
+  min-height: var(--segment-height, 40px);
   padding: var(--s-6) var(--segment-pad, var(--s-14));
   border-radius: var(--r-12);
   font-weight: 800;
+  font-size: var(--segment-font, inherit);
 }
 
 .segmented button[aria-checked='true'],

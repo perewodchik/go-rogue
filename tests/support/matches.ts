@@ -114,3 +114,74 @@ export const stateWith = (game: UnfinishedGame, beat: object = {}, steps = 10) =
 
 /** Кнопка «Продолжить партию» в колонке тропы. */
 export const RESUME = /Продолжить партию|Resume game|继续对局/
+
+const DAY = 864e5
+const record = (text: string, me: Color | null, more: object = {}) => ({
+  komi: 6.5,
+  me,
+  setup: { b: [], w: [] },
+  log: moves(text).map(({ c, p }) => [c, p]),
+  ...more,
+})
+const side = (all: number) => ({ land: all - 20, st: 20, komi: 0, all })
+/** Сыгранные партии всех видов: старые строки итога, удалённый аккаунт, запись без ходов, чужой сайт. */
+export const PLAYED = [
+  {
+    kind: 'bot',
+    foe: 'nao',
+    won: true,
+    sum: 'Вы 45, Нао 36',
+    n: 9,
+    rec: record('ee gc cc cg gg ge fe fd', 'B'),
+  },
+  { kind: 'bot', foe: 'goro', won: false, sum: { t: 'Вы сдались' }, n: 9, rec: record('ee gc', 'W') },
+  { kind: 'bot', foe: 'mika', won: true, sum: 'Первый камень снят, и он ваш', n: 9 },
+  {
+    kind: 'friend',
+    who: 'Очень длинное имя друга',
+    face: 'hero-c',
+    won: false,
+    me: 'B',
+    n: 13,
+    result: { winner: 'W', by: 'score', diff: 6.5, count: { B: side(81), W: side(87.5) } },
+    rec: record('dd jj dj jd gg', 'B'),
+  },
+  {
+    kind: 'guest',
+    who: '',
+    face: 'hero-d',
+    won: null,
+    me: 'W',
+    n: 9,
+    result: { winner: null, by: 'score', diff: 0, count: { B: side(40), W: side(40) } },
+    rec: record('ee cc', 'W'),
+  },
+  {
+    kind: 'friend',
+    who: 'Кто-то',
+    gone: true,
+    won: true,
+    me: 'B',
+    n: 9,
+    result: { winner: 'B', by: 'resign' },
+    rec: record('ee cc gg', 'B'),
+  },
+  {
+    kind: 'ogs',
+    who: 'someone',
+    won: true,
+    sum: 'Чёрные выиграли, соперник сдался',
+    n: 19,
+    me: 'B',
+    url: 'https://online-go.com/game/1',
+    rec: record('pd dp pp dd fq', 'B'),
+  },
+  {
+    kind: 'sgf',
+    who: 'Honinbo – Meijin',
+    won: null,
+    sum: 'Белые выиграли, разница 2,5',
+    n: 19,
+    rec: { ...record('pd dp', null), log: ['Bpd', 'Wdp', 'Bpp', 'W'] },
+  },
+].map((game, i) => ({ id: `played-${i}`, at: Date.UTC(2026, 2, 11, 9) - i * 3 * DAY, ...game }))

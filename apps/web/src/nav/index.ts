@@ -16,4 +16,4 @@ export {
   usePlace,
 } from './navigation.ts'
 export type * from './places.ts'
-export { formatRoute, gameHash, parseAddress } from './routes.ts'
+export { formatRoute, gameHash, gameUrl, parseAddress } from './routes.ts'

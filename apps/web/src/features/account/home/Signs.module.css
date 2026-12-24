@@ -1,0 +1,57 @@
+.signs p {
+  margin-top: var(--s-6);
+  color: var(--soft);
+}
+
+.signs ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s-12);
+  margin: var(--s-20) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.signs li {
+  display: grid;
+  justify-items: center;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.signs .face {
+  width: min(84px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+  margin-bottom: var(--s-10);
+}
+
+.signs small {
+  color: var(--soft);
+  font-size: var(--t-caption);
+}
+
+.signs li:not(.on) .face {
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.signs .on .face {
+  outline: 4px solid var(--ok);
+  outline-offset: 3px;
+}
+
+.signs .on small {
+  color: var(--ok);
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .signs ol {
+    gap: var(--s-8);
+  }
+
+  .signs b {
+    font-size: var(--t-small);
+  }
+}

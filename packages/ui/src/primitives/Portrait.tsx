@@ -14,3 +14,8 @@ export function Portrait({ color, image, className }: Face & { className?: strin
   const style = { '--face-color': color, '--face': `url("${image}")` } as CSSProperties
   return <i className={cx(styles['portrait'], className)} style={style} />
 }
+
+/** Круг без лица: партия с другого сайта или из файла. */
+export function SignPortrait({ sign, className }: { sign: string; className?: string }) {
+  return <i className={cx(styles['portrait'], styles['sign'], className)}>{sign}</i>
+}

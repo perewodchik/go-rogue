@@ -81,3 +81,6 @@ function partsOf(route: Route): [string, ...(string | undefined)[]] {
   }
 }
 export const gameHash = (id: string): string => `g/${encodeURIComponent(id)}`
+/** Адрес партии целиком: его отправляют другу. */
+export const gameUrl = (id: string): string =>
+  `${location.href.split(/[?#]/)[0]!.replace(/index\.html$/, '')}#${gameHash(id)}`

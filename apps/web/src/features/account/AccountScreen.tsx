@@ -4,16 +4,21 @@ import { Page, Tabs } from '@tropa/ui'
 import type { ReactNode } from 'react'
 import { type Route, turnTo } from '../../nav/index.ts'
 import styles from './AccountScreen.module.css'
+import { GamesLog } from './games/GamesLog.tsx'
+import { Home } from './home/Home.tsx'
 
-type AccountTab = Extract<Route, { screen: 'account' }>['tab']
+type AccountRoute = Extract<Route, { screen: 'account' }>
 type Section = 'home' | 'games' | 'skills'
 export interface AccountScreenProps {
-  tab: AccountTab
-  /** Навыки рисует другой экран. */
+  tab: AccountRoute['tab']
+  /** Какие партии показать на вкладке «Партии». */
+  kind: AccountRoute['kind']
+  /** Навыки рисует другой экран: целиком и коротко для обзора. */
   skills: ReactNode
+  brief: ReactNode
 }
 
-export function AccountScreen({ tab, skills }: AccountScreenProps) {
+export function AccountScreen({ tab, kind, skills, brief }: AccountScreenProps) {
   const { t } = useI18n()
   const active: Section = tab === 'games' || tab === 'skills' ? tab : 'home'
   const change = (next: Section) => {
@@ -33,6 +38,8 @@ export function AccountScreen({ tab, skills }: AccountScreenProps) {
         active={active}
         onChange={change}
       />
+      {active === 'home' && <Home toLogin={tab === 'login'} skills={brief} />}
+      {active === 'games' && <GamesLog kind={kind} />}
       {active === 'skills' && skills}
     </Page>
   )

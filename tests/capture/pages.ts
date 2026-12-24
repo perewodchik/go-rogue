@@ -4,7 +4,7 @@ import { mkdirSync } from 'node:fs'
 import { serveApp, type Target } from '../support/app.ts'
 import { closeOgs, keepFonts, NOW, openBrowser, prepare } from '../support/browser.ts'
 import { BOOK_PAGES } from '../support/book.ts'
-import { OPEN, savedGame } from '../support/matches.ts'
+import { OPEN, PLAYED, savedGame } from '../support/matches.ts'
 import { SIZES } from '../support/sizes.ts'
 import { progressAt, STATES } from '../support/states.ts'
 
@@ -64,6 +64,14 @@ const PAGES: {
   { name: 'skills-new', hash: 'me/skills', state: STATES[0]!.state },
   { name: 'skills-far', hash: 'me/skills', state: STATES[19]!.state },
   { name: 'skills-picked', hash: 'me/skills', state: mixed, press: [/^Лестница/] },
+  { name: 'me', hash: 'me', state: mixed, langs: ['ru', 'en', 'zh'] },
+  { name: 'me-new', hash: 'me', state: STATES[0]!.state },
+  { name: 'me-far', hash: 'me', state: { ...STATES[19]!.state, games: PLAYED } },
+  { name: 'me-edit', hash: 'me', state: mixed, press: [/^Изменить имя/] },
+  { name: 'me-wipe', hash: 'me', state: mixed, press: [/^Начать с нуля/] },
+  { name: 'me-games', hash: 'me/games', state: { ...mixed, games: PLAYED }, langs: ['ru', 'en', 'zh'] },
+  { name: 'me-games-none', hash: 'me/games', state: STATES[0]!.state },
+  { name: 'me-games-kind', hash: 'me/games/ogs', state: mixed },
   { name: 'studio', hash: 'studio', state: mixed, langs: ['ru', 'en', 'zh'] },
   { name: 'studio-real', hash: 'studio', state: mixed, real: true },
   { name: 'play', hash: 'play', state: waiting, langs: ['ru', 'en', 'zh'] },

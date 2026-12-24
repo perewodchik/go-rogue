@@ -28,7 +28,12 @@ export function Confirm({ title, text, children, yes, no, danger = true, busy, o
       {children}
       <div className={styles['actions']}>
         <Button onClick={onNo}>{no}</Button>
-        <Button type="submit" variant={danger ? 'danger' : 'primary'} disabled={busy}>
+        <Button
+          type="submit"
+          variant={danger ? 'danger' : 'primary'}
+          className={danger ? undefined : styles['main']}
+          disabled={busy}
+        >
           {yes}
         </Button>
       </div>

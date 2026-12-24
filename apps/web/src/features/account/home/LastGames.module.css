@@ -1,0 +1,15 @@
+.last header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-10) var(--s-18);
+}
+
+.said {
+  margin-top: var(--s-14);
+}
+
+.none {
+  color: var(--soft);
+}

@@ -9,6 +9,8 @@ export interface Option<Value> {
   disabled?: boolean
   /** Подпись для диктора, если надпись короче смысла. */
   hint?: string
+  /** Пояснение при наведении, если надпись читается и сама. */
+  title?: string
 }
 export interface SegmentedProps<Value> {
   label: string
@@ -47,7 +49,7 @@ export function Segmented<Value extends string | number | boolean>({
           aria-checked={tabs ? undefined : option.value === value}
           aria-selected={tabs ? option.value === value : undefined}
           aria-label={option.hint}
-          title={option.hint}
+          title={option.hint ?? option.title}
           disabled={option.disabled}
           onClick={() => onChange(option.value)}
         >

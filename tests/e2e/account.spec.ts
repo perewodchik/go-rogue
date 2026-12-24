@@ -1,8 +1,9 @@
 // Аккаунт: свой сервер с пустой базой, два устройства одного человека.
+import { readFileSync } from 'node:fs'
 import { expect, test, type Browser, type Page } from '@playwright/test'
 import { closeOgs, keepFonts, prepare } from '../support/browser.ts'
 import { startServer, type OwnServer } from '../support/server.ts'
-import { STATES } from '../support/states.ts'
+import { ROUTE, STATES } from '../support/states.ts'
 
 let server: OwnServer
 test.beforeAll(async ({}, info) => {
@@ -86,4 +87,146 @@ test('А-2 А-8 имя меняется на месте, пароль, выхо�
   await expect(home.getByRole('heading', { name: 'Новый аккаунт' })).toBeVisible()
   await login(phone, 'sveta-two', next)
   await expect(phone.getByText('Логин или пароль не подходят.')).toBeVisible()
+})
+
+const readPages = (page: Page) =>
+  page.evaluate(() => {
+    const state = JSON.parse(localStorage.getItem('tropa.v1') ?? '{}') as { read?: object }
+    return Object.keys(state.read ?? {}).sort()
+  })
+const sent = (page: Page) =>
+  page.waitForResponse((answer) => answer.url().endsWith('/api/state') && answer.status() === 200)
+const open = (page: Page, hash: string) => page.evaluate((next) => void (location.hash = next), hash)
+
+test('А-7 два устройства читали разное: ничего не потерялось', async ({ browser }) => {
+  const home = await device(browser)
+  await register(home, 'sveta-three')
+  const phone = await device(browser)
+  await login(phone, 'sveta-three')
+  await expect(phone.getByRole('heading', { name: 'Света' })).toBeVisible()
+
+  const first = sent(phone)
+  await open(phone, 'book/manual/r-before')
+  await first
+  // Дом о чтении на телефоне не знает: сервер ответит отказом и пришлёт ту версию.
+  await open(home, 'book/manual/r-pass')
+  await expect.poll(() => readPages(home)).toEqual(['manual/r-before', 'manual/r-pass'])
+  await expect
+    .poll(async () => {
+      await phone.reload()
+      return readPages(phone)
+    })
+    .toEqual(['manual/r-before', 'manual/r-pass'])
+})
+
+test('А-7 А-8 вышли везде: неотправленное ждёт следующего входа', async ({ browser }) => {
+  const home = await device(browser)
+  await register(home, 'sveta-four')
+  const phone = await device(browser)
+  await login(phone, 'sveta-four')
+  await expect(phone.getByRole('heading', { name: 'Света' })).toBeVisible()
+
+  await phone.context().route('**/api/state', (route) => route.abort())
+  await open(phone, 'book/manual/r-before')
+  await expect.poll(() => readPages(phone)).toEqual(['manual/r-before'])
+  await press(home, 'Выйти на всех устройствах')
+  await expect(home.getByText('Выйти везде?')).toBeVisible()
+  await press(home, 'Выйти везде')
+  await expect(home.getByText('Гость на тропе')).toBeVisible()
+
+  await phone.context().unroute('**/api/state')
+  await open(phone, 'me')
+  await phone.reload()
+  await expect(phone.getByText('Гость на тропе')).toBeVisible()
+  expect(await readPages(phone)).toEqual([])
+  const again = sent(phone)
+  await login(phone, 'sveta-four')
+  await expect(phone.getByRole('heading', { name: 'Света' })).toBeVisible()
+  await again
+  expect(await readPages(phone)).toEqual(['manual/r-before'])
+})
+
+test('А-6 прогресс гостя переносят после входа', async ({ browser }) => {
+  const home = await device(browser)
+  await register(home, 'sveta-five')
+  const phone = await device(browser, someProgress)
+  const guest = Object.keys((await savedState(phone)).done ?? {})
+  await login(phone, 'sveta-five')
+  await expect(phone.getByRole('heading', { name: 'Перенести прогресс гостя?' })).toBeVisible()
+  await expect(phone.getByText(/^До входа вы занимались здесь без аккаунта: \d+ урок/)).toBeVisible()
+  expect(Object.keys((await savedState(phone)).done ?? {})).toEqual([])
+  const moved = sent(phone)
+  await press(phone, 'Перенести')
+  await expect(phone.getByRole('heading', { name: 'Перенести прогресс гостя?' })).toBeHidden()
+  expect(Object.keys((await savedState(phone)).done ?? {}).sort()).toEqual([...guest].sort())
+  await moved
+})
+
+test('А-6 гость отказался переносить и после выхода возвращается', async ({ browser }) => {
+  const home = await device(browser)
+  await register(home, 'sveta-six')
+  const phone = await device(browser, someProgress)
+  const guest = Object.keys((await savedState(phone)).done ?? {}).length
+  await login(phone, 'sveta-six')
+  await press(phone, 'Не нужно')
+  await expect(phone.getByRole('heading', { name: 'Перенести прогресс гостя?' })).toBeHidden()
+  await press(phone, 'Выйти')
+  await expect(phone.getByText('Гость на тропе')).toBeVisible()
+  expect(Object.keys((await savedState(phone)).done ?? {})).toHaveLength(guest)
+})
+
+test('А-5 набранное переживает смену языка, пароль нет', async ({ browser }) => {
+  const page = await device(browser)
+  await page.getByLabel('Логин').fill('sveta')
+  await page.getByLabel('Пароль', { exact: true }).fill('что-то')
+  await page.getByRole('radio', { name: 'EN' }).first().click()
+  await expect(page.getByLabel('Username')).toHaveValue('sveta')
+  await expect(page.getByLabel('Password', { exact: true })).toHaveValue('')
+  await page.getByRole('button', { name: 'Show', exact: true }).click()
+  await expect(page.getByLabel('Password', { exact: true })).toHaveAttribute('type', 'text')
+})
+
+test('А-9 свои данные скачиваются файлом', async ({ browser }) => {
+  const home = await device(browser, someProgress)
+  const download = async () => {
+    const [file] = await Promise.all([home.waitForEvent('download'), press(home, 'Скачать мои данные')])
+    expect(file.suggestedFilename()).toBe('tropa-go.json')
+    return JSON.parse(readFileSync(await file.path(), 'utf8')) as Record<string, unknown>
+  }
+  expect(Object.keys(await download())).toEqual(['hero', 'state'])
+  await register(home, 'sveta-seven')
+  const own = await download()
+  expect(Object.keys(own).sort()).toEqual(['account', 'games', 'notes', 'progress'])
+  expect(own['account']).toMatchObject({ login: 'sveta-seven', name: 'Света' })
+})
+
+test('А-10 начать с нуля стирает прогресс и на другом устройстве', async ({ browser }) => {
+  const home = await device(browser, someProgress)
+  await register(home, 'sveta-eight')
+  const phone = await device(browser)
+  await login(phone, 'sveta-eight')
+  await expect.poll(async () => Object.keys((await savedState(phone)).done ?? {}).length).toBeGreaterThan(0)
+
+  await press(home, 'Начать с нуля')
+  await press(home, 'Отмена')
+  await expect(home.getByText('Стереть прогресс?')).toBeHidden()
+  await press(home, 'Начать с нуля')
+  const wiped = sent(home)
+  await press(home, 'Стереть')
+  await wiped
+  await expect(home).toHaveURL(/#trail$/)
+  expect(Object.keys((await savedState(home)).done ?? {})).toEqual([])
+  await phone.reload()
+  await expect.poll(async () => Object.keys((await savedState(phone)).done ?? {})).toEqual([])
+})
+
+test('А-10 кнопки для проверки', async ({ browser }) => {
+  const page = await device(browser)
+  await press(page, 'Открыть два района')
+  await expect(page).toHaveURL(/#trail$/)
+  expect(Object.keys((await savedState(page)).done ?? {})).toHaveLength(ROUTE.length)
+  await open(page, 'me')
+  await press(page, 'Вернуть пример')
+  await expect(page).toHaveURL(/#trail$/)
+  expect(Object.keys((await savedState(page)).done ?? {})).toHaveLength(6)
 })

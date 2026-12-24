@@ -17,6 +17,10 @@ export const hasServer = (): boolean =>
 /** Адрес страницы без своего раздела и файла: от него считаются запросы и ссылки на партии. */
 export const siteUrl = (): string => location.href.split(/[?#]/)[0]!.replace(/[^/]*$/, '')
 
+/** Страница открыта на этом же компьютере: ссылка на неё у других не откроется. */
+export const isLocalSite = (): boolean =>
+  /^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost)$/.test(location.hostname)
+
 /** Отказ сервера или связи. Слова подбирает errorText. */
 export class ServerError extends Error {
   readonly code: ErrorCode | 'offline'

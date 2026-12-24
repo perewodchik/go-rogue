@@ -17,18 +17,20 @@
   font-size: var(--t-title-l);
 }
 
-.small {
+.banner.small {
+  font-size: var(--t-small);
+  line-height: 1.4;
   flex-wrap: wrap;
   gap: var(--s-18) var(--s-28);
   padding: var(--s-22) var(--s-26) var(--s-26);
   box-shadow: none;
 }
 
-.small > :first-child {
+.banner.small > :first-child {
   flex: 1 1 260px;
 }
 
-.small h2 {
+.banner.small h2 {
   font-size: var(--t-25);
 }
 
@@ -40,7 +42,8 @@
     padding: var(--s-24) var(--s-22) var(--s-28);
   }
 
-  .banner > :first-child {
+  .banner > :first-child,
+  .banner.small > :first-child {
     flex: none;
   }
 

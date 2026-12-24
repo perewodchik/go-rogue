@@ -2,7 +2,7 @@ import { districts, people, type PersonId, type SkipLevel, stories, type StoryAn
 import { useI18n } from '@tropa/i18n'
 import { Button, cx } from '@tropa/ui'
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { artUrl, finishStep, getSaved, isDone, skipTo, useSaved } from '../../model/index.ts'
+import { artUrl, finishStep, getSaved, isDone, skipTo, usePlayerName } from '../../model/index.ts'
 import { close, markFresh, paintAs, useEscape } from '../../nav/index.ts'
 import { OptionList } from '../../table/index.ts'
 import { type Beat, nextBeat, startStory, type StoryState } from './story.ts'
@@ -63,12 +63,12 @@ function Cast({ cast, speaker }: { cast: PersonId[]; speaker: PersonId | null })
 function Speech({ beat, onNext }: { beat: Beat; onNext(answer?: StoryAnswer): void }) {
   const { t } = useI18n()
   const box = useRef<HTMLDivElement>(null)
-  const hero = useSaved((state) => state.hero.name)
+  const own = usePlayerName()
   useEffect(() => box.current!.querySelector('button')!.focus({ preventScroll: true }), [beat])
   if (beat.kind === 'question')
     return (
       <div ref={box} className={styles['speech']} aria-live="polite">
-        <b className={cx(styles['name'], styles['you'])}>{t(hero)}</b>
+        <b className={cx(styles['name'], styles['you'])}>{own}</b>
         <OptionList
           className={styles['options']}
           options={beat.answers.map((answer) => t(answer.say))}

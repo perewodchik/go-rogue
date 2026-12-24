@@ -1,4 +1,4 @@
-/* Размер можно задать с места: --portrait. */
+/* Можно подстроить: --portrait, --portrait-sign. */
 .portrait {
   display: block;
   flex: none;
@@ -6,4 +6,12 @@
   height: var(--portrait, 52px);
   border-radius: var(--r-round);
   background: var(--face-color, var(--ground2)) var(--face) 50% 100% / 108% no-repeat;
+}
+
+.sign {
+  display: grid;
+  place-items: center;
+  background: var(--sign);
+  color: white;
+  font: 800 var(--portrait-sign, var(--t-12)) / 1 var(--font-text);
 }

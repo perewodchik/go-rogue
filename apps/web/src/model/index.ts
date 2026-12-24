@@ -1,3 +1,4 @@
+export * from './account/index.ts'
 export { addGame, findGame, onGameAdded } from './archive.ts'
 export { artUrl, faceOf } from './art.ts'
 export { getEngine } from './engine.ts'
@@ -55,3 +56,5 @@ export {
 } from './trail.ts'
 export { chooseLang, hasChosenLang, startLang } from './language.ts'
 export { phraseText, sumText, wonBy } from './words.ts'
+export { resultMessage } from './game-result.ts'
+export { chosenName, heroIds, NO_NAME, playerName, setHero, usePlayerName } from './player.ts'

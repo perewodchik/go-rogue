@@ -35,6 +35,8 @@
 
 .field p {
   color: var(--soft);
+  font-size: var(--t-small);
+  line-height: 1.4;
 }
 
 .bad .input {
