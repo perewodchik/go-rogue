@@ -20,8 +20,11 @@ export interface Person {
   role: string
   /** Как играет. */
   style: string
-  /** Сила по замыслу, не измеренная: калибровка будет в игре. */
-  kyu: number
+  /**
+   * Сила в кю на каждой доске, где её измерили: слабые на большой доске ещё слабее. Число больше 30
+   * значит слабее любого новичка. Как мерили: docs/architecture/06-strength.md. Нао растёт вместе с игроком.
+   */
+  kyu?: Partial<Record<number, number>>
   color: string
   /** Хозяин доски: ставит подпись. */
   boss?: true

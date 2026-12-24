@@ -40,8 +40,9 @@ const oldDiagram = (d: Diagram) => ({
 })
 
 test('люди и портреты', () => {
-  const mine = Object.entries(people).map(([id, { name, role, style, kyu, color, boss }]) => {
-    return [id, { name, who: role, play: style, kyu, color, img: id, boss }]
+  // Кю в прототипе был замыслом, теперь это измеренное число для каждой доски.
+  const mine = Object.entries(people).map(([id, { name, role, style, color, boss }]) => {
+    return [id, { name, who: role, play: style, kyu: T.people[id].kyu, color, img: id, boss }]
   })
   expect(plain(Object.fromEntries(mine))).toEqual(T.people)
   expect(heroes).toEqual(T.faces)

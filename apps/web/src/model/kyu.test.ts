@@ -1,5 +1,6 @@
+import { districts, people, route } from '@tropa/content'
 import { expect, test } from 'vitest'
-import { kyuOf } from './kyu.ts'
+import { kyuByBoard, kyuOf, rivalKyu } from './kyu.ts'
 import type { Saved, SavedGame } from './saved/types.ts'
 
 const log = Array.from({ length: 40 }, () => ['B', 'cc'])
@@ -14,14 +15,48 @@ const game = (foe: string, won: boolean, more: object = {}) =>
     rec: { setup: { b: [], w: [] }, log },
     ...more,
   }) as unknown as SavedGame
-const kyu = (games: SavedGame[]) => kyuOf({ done: {}, games } as unknown as Saved)
+const state = (games: SavedGame[], done = {}) => ({ done, games }) as unknown as Saved
+const kyu = (games: SavedGame[]) => kyuOf(state(games))
 const times = (n: number, one: SavedGame) => Array.from({ length: n }, () => one)
+/** Пройдены все уроки до конца главы. */
+const doneBy = (chapter: string) => {
+  const last = districts.findIndex(({ id }) => id === chapter)
+  const done = route.filter(({ district }) => districts.indexOf(district) <= last)
+  return Object.fromEntries(done.map(({ id }) => [id, 1]))
+}
 
-test('без партий сила считается по урокам', () => expect(kyu([])).toBe(30))
+test('без партий сила считается по урокам: прошёл главу, значит сильнее её хозяина', () => {
+  expect(kyu([])).toBe(30)
+  const after = ['tea', 'market', 'temple', 'port', 'school'].map((id) => kyuOf(state([], doneBy(id))))
+  expect(after).toEqual([...after].sort((a, b) => b - a))
+  expect(after[1]).toBe(rivalKyu('fumi', 9)! - 1)
+  expect(after[3]).toBe(rivalKyu('soyun', 13)! - 1)
+})
 test('победы над сильным поднимают, поражения от слабого нет', () => {
   expect(kyu(times(10, game('fumi', true)))).toBeLessThan(24)
   expect(kyu(times(10, game('mika', false)))).toBe(30)
   expect(kyu(times(10, game('fumi', true)))).toBeLessThan(kyu(times(3, game('fumi', true))))
+})
+test('поровну с соперником, значит и сила такая же', () => {
+  const even = [...times(10, game('zheng', true)), ...times(10, game('zheng', false))]
+  const mine = kyuOf(state(even, doneBy('market')))
+  expect(Math.abs(mine - rivalKyu('zheng', 9)!)).toBeLessThanOrEqual(1)
+})
+test('та же победа на большой доске значит меньше: соперник там слабее', () => {
+  const on = (n: number) => kyu(times(10, game('fumi', true, { n })))
+  expect(on(13)).toBeGreaterThan(on(9))
+  for (const { kyu } of Object.values(people)) if (kyu) expect(kyu[13]).toBeGreaterThanOrEqual(kyu[9]!)
+})
+test('по доскам отдельно, когда партий там хватает', () => {
+  const games = [
+    ...times(5, game('fumi', true)),
+    ...times(5, game('kei', false, { n: 13 })),
+    ...times(2, game('kei', true, { n: 19 })),
+  ]
+  const boards = kyuByBoard(state(games))
+  expect(boards.map(({ size }) => size)).toEqual([9, 13])
+  expect(boards[0]!.kyu).toBeLessThan(boards[1]!.kyu)
+  expect(kyuByBoard(state([]))).toEqual([])
 })
 test('фора, готовая позиция, короткая партия и партия с человеком силу не меняют', () => {
   const setup = { b: ['cc'], w: [] }

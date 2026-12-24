@@ -8,7 +8,6 @@ import { seededRandom } from '../../../../../tests/support/random.ts'
 import { STATES } from '../../../../../tests/support/states.ts'
 import type { Saved } from '../saved/types.ts'
 import { currentStep, districtCount } from '../trail.ts'
-import { kyuOf } from '../kyu.ts'
 import { chooseMix, chooseTasks } from './choose.ts'
 import { withEvidence } from './evidence.ts'
 import { nextAdvice } from './next.ts'
@@ -22,7 +21,6 @@ interface Sample {
   tasks: ExerciseRef[][]
   ready: Saved['skill']
   current: string | null
-  kyu: number
   districts: [number, number][]
 }
 const samples = readGolden<Sample[]>('skills')
@@ -56,7 +54,6 @@ test.each(samples.map((sample, i) => ({ ...sample, i })))('навыки как �
   )
   // В прототипе тропа кончалась рынком, теперь за ним храм.
   expect(currentStep(state)?.id).toBe(sample.current ?? 'st-temple')
-  expect(kyuOf(state)).toBe(sample.kyu)
   const counts = districts.map((district) => districtCount(state, district))
   expect(counts.map(({ done, all }) => [done, all])).toEqual(sample.districts)
 })

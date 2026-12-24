@@ -2,7 +2,16 @@ import { heroes, route } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Card } from '@tropa/ui'
 import type { CSSProperties } from 'react'
-import { artUrl, isDone, kyuOf, useAccount, usePlayerName, useSaved } from '../../../model/index.ts'
+import { useShallow } from 'zustand/react/shallow'
+import {
+  artUrl,
+  isDone,
+  kyuByBoard,
+  kyuOf,
+  useAccount,
+  usePlayerName,
+  useSaved,
+} from '../../../model/index.ts'
 import { TrailLine } from './TrailLine.tsx'
 import styles from './WhoCard.module.css'
 
@@ -39,24 +48,30 @@ export function WhoCard({ games }: { games: number }) {
 function Facts({ games }: { games: number }) {
   const { t, date } = useI18n()
   const kyu = useSaved(kyuOf)
+  const boards = useSaved(
+    useShallow((state) => kyuByBoard(state).map(({ size, kyu }) => `${size}×${size}: ${kyu}`)),
+  )
   const lessons = useSaved(
     (state) => route.filter((step) => step.kind === 'lesson' && isDone(state, step.id)).length,
   )
   const own = useSaved((state) => state.since)
   const account = useAccount(({ user }) => user?.since)
   const since = Math.min(account || Infinity, own || Infinity)
-  const facts: [string, string | number][] = [
-    [t('Сила'), t('около {k} кю', { k: kyu })],
+  const facts: [name: string, value: string | number, more?: string][] = [
+    [t('Сила'), t('около {k} кю', { k: kyu }), boards.join(', ') || t('пока по урокам')],
     [t('Уроки'), lessons],
     [t('Партии'), games],
     [t('На тропе'), isFinite(since) ? t('с {d}', { d: date(since) }) : t('с сегодня')],
   ]
   return (
     <dl>
-      {facts.map(([name, value]) => (
+      {facts.map(([name, value, more]) => (
         <div key={name}>
           <dt>{name}</dt>
-          <dd>{value}</dd>
+          <dd>
+            {value}
+            {more && <small>{more}</small>}
+          </dd>
         </div>
       ))}
     </dl>

@@ -3,7 +3,7 @@ import { maxHandicap } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
 import { Bubble, Button, Chips, cx, type Option, Segmented } from '@tropa/ui'
 import type { CSSProperties } from 'react'
-import { artUrl, getSaved, kyuOf } from '../../model/index.ts'
+import { artUrl, getSaved, kyuOf, rivalKyu, WEAKEST_KYU } from '../../model/index.ts'
 import { open } from '../../nav/index.ts'
 import { setTerms, useChoice } from './choice.ts'
 import { handicapHint } from './handicap-hint.ts'
@@ -58,9 +58,11 @@ export function Versus() {
 
 function About() {
   const { t } = useI18n()
-  const rival = useChoice((choice) => choice.rival)
-  const { name, role, style, kyu } = people[rival]
+  const { rival, size } = useChoice()
+  const { name, role, style } = people[rival]
   const state = getSaved()
+  // Нао всегда чуть сильнее игрока, остальных измерили на каждой доске.
+  const kyu = rivalKyu(rival, size) ?? kyuOf(state) - 1
   const played = state.games.filter(({ foe, won }) => foe === rival && won !== null && won !== undefined)
   const wins = played.filter(({ won }) => won).length
   return (
@@ -71,7 +73,7 @@ function About() {
       <Chips
         className={styles['chips']}
         items={[
-          t('Около {k} кю', { k: kyu || kyuOf(state) - 1 }),
+          kyu > WEAKEST_KYU ? t('Слабее 30 кю') : t('Около {k} кю', { k: kyu }),
           played.length ? t('Ваших побед: {w} из {all}', { w: wins, all: played.length }) : '',
         ]}
       />

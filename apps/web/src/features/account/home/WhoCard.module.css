@@ -58,6 +58,12 @@
   font: 800 var(--t-title-s) / 1.25 var(--font-display);
 }
 
+.about dd small {
+  display: block;
+  color: var(--soft);
+  font: 600 var(--t-small) / 1.3 var(--font-text);
+}
+
 .trail {
   margin: 0 var(--s-16) var(--s-16);
 }
