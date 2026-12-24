@@ -1,6 +1,6 @@
 /*
  * Где стоит доска, решает экран: --board-inset, --board-width, --board-height,
- * --board-outline для рамки фокуса.
+ * --board-outline для рамки фокуса, --scene-at какую часть рисунка видно.
  */
 .scene {
   position: absolute;
@@ -11,7 +11,7 @@
 .background {
   position: absolute;
   inset: 0;
-  background: var(--ground2) 50% / cover no-repeat;
+  background: var(--ground2) var(--scene-at, 50%) / cover no-repeat;
   transition: left 0.4s;
 }
 

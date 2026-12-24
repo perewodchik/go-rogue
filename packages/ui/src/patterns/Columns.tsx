@@ -1,5 +1,6 @@
-import { type ReactNode, useLayoutEffect, useRef, useState } from 'react'
+import { type ReactNode, useRef } from 'react'
 import { cx } from '../cx.ts'
+import { useWidth } from '../use-width.ts'
 import styles from './Columns.module.css'
 
 export interface ColumnsProps {
@@ -12,14 +13,7 @@ export interface ColumnsProps {
 /** Карточки столбцами. Порядок сохраняется: первый столбец читают до конца, потом второй. */
 export function Columns({ widths, items, className }: ColumnsProps) {
   const box = useRef<HTMLDivElement>(null)
-  const [width, setWidth] = useState(0)
-  useLayoutEffect(() => {
-    const measure = () => setWidth(box.current!.clientWidth)
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(box.current!)
-    return () => observer.disconnect()
-  }, [])
+  const width = useWidth(box)
   const count = widths.find(([from]) => width >= from)?.[1] ?? 1
   const each = Math.floor(items.length / count)
   const columns = Array.from({ length: count }, (_, i) =>

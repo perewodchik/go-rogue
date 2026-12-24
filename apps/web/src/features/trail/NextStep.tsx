@@ -37,7 +37,7 @@ export function NextStep({ here, state, onTravel }: { here: District; state: Sav
 }
 
 function Waiting({ state }: { state: Saved }) {
-  const { t } = useI18n()
+  const { t, phrase } = useI18n()
   const [advice] = useState(() => nextAdvice(state, Date.now()))
   const [game] = openGames(state)
   const mistakes = state.fix.length
@@ -67,7 +67,7 @@ function Waiting({ state }: { state: Saved }) {
         <Row
           picture={<Sign icon="position" />}
           title={t(advice.topic.title)}
-          note={typeof advice.why === 'string' ? t(advice.why) : t(advice.why.t, advice.why.v)}
+          note={phrase(advice.why)}
           onClick={() => go({ screen: 'account', tab: 'skills' })}
         />
       )}

@@ -105,11 +105,16 @@ test('Т-16 новая ширина перекладывает дорогу', as
   await page.setViewportSize({ width: 1366, height: 800 })
   const now = stone(page, 'Мёртвые камни в конце партии. Следующий шаг')
   await expect(main(page).getByRole('button', { name: 'Начать урок' })).toBeVisible()
-  const wide = (await now.boundingBox())!
+  // Пока дорога перекладывается, камня на миг может не быть.
+  const settled = async (isRight: (width: number) => boolean) => {
+    let box: Awaited<ReturnType<typeof now.boundingBox>> = null
+    await expect.poll(async () => isRight((box = await now.boundingBox())?.width ?? NaN)).toBe(true)
+    return box!
+  }
+  const wide = await settled((width) => width > 0)
   await page.setViewportSize({ width: 390, height: 800 })
   await expect(main(page).getByRole('button', { name: 'Начать урок' })).toBeHidden()
-  await expect.poll(async () => (await now.boundingBox())?.width ?? 1e9).toBeLessThan(wide.width)
-  const box = (await now.boundingBox())!
+  const box = await settled((width) => width < wide.width)
   expect(box.x).toBeGreaterThan(0)
   expect(box.x + box.width).toBeLessThan(390)
 })

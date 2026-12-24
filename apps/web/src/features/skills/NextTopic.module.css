@@ -1,0 +1,13 @@
+.now .lead {
+  margin-bottom: var(--s-4);
+  font-weight: 800;
+}
+
+.now p:last-child {
+  max-width: 62ch;
+  margin-top: var(--s-8);
+}
+
+.now > button {
+  flex: none;
+}

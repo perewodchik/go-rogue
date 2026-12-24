@@ -1,0 +1,111 @@
+.main {
+  margin-top: var(--s-24);
+}
+
+.wide {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(360px, 1fr);
+  align-items: start;
+  gap: var(--s-24);
+}
+
+.main aside {
+  position: sticky;
+  top: 20px;
+  display: grid;
+  gap: var(--s-24);
+}
+
+.group,
+.legend {
+  border-radius: var(--r-24);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+}
+
+.group {
+  padding: var(--s-22) var(--s-14) var(--s-14);
+}
+
+.group h2 {
+  padding: 0 var(--s-12) var(--s-8);
+  font-size: var(--t-title-s);
+}
+
+.legend {
+  padding: var(--s-22) var(--s-26) var(--s-24);
+}
+
+.legend h2 {
+  margin-bottom: var(--s-14);
+  font-size: var(--t-title-s);
+}
+
+.legend > p {
+  margin-top: var(--s-14);
+  color: var(--soft);
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  width: 100%;
+  min-height: 48px;
+  padding: var(--s-7) var(--s-12);
+  border-radius: var(--r-12);
+  line-height: 1.25;
+  text-align: left;
+}
+
+.row span {
+  flex: 1;
+}
+
+.row span > b {
+  font-weight: 800;
+}
+
+.row small {
+  display: block;
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.row .due {
+  font-weight: 700;
+}
+
+.off span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-12);
+}
+
+.off span > b {
+  color: var(--soft);
+  font-weight: 600;
+}
+
+.off small {
+  flex: none;
+}
+
+.row:hover,
+.picked {
+  background: var(--paper2);
+}
+
+.picked span > b {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .main {
+    margin-top: var(--s-16);
+  }
+}

@@ -1,0 +1,128 @@
+/* Стол стоит на месте, листается только страница. */
+.studio {
+  --view: calc(100dvh - var(--top) - var(--foot));
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 520px;
+  align-items: start;
+  gap: var(--s-34);
+  max-width: 1760px;
+  margin: 0 auto;
+  padding: 0 var(--s-34);
+}
+
+.show {
+  --board-inset: 34px;
+  --scene-at: 0 50%;
+
+  position: sticky;
+  top: 18px;
+  height: calc(var(--view) - 46px);
+  margin-top: var(--s-18);
+  overflow: hidden;
+  border-radius: var(--r-28);
+  box-shadow: 0 var(--lift-7) 0 var(--edge);
+  cursor: pointer;
+}
+
+.racks {
+  --looks: repeat(3, 1fr);
+
+  display: grid;
+  align-content: start;
+  gap: var(--s-34);
+  padding: var(--s-26) 0 96px;
+}
+
+.racks h2 {
+  margin-bottom: var(--s-6);
+}
+
+.racks h2 + .note {
+  margin-top: var(--s-8);
+  color: var(--soft);
+}
+
+.racks [role='radiogroup'] {
+  grid-template-columns: var(--looks);
+  margin-top: var(--s-12);
+}
+
+.racks [role='radio'] {
+  background: var(--paper);
+}
+
+.slot {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-14);
+  padding: var(--s-16) var(--s-20);
+  border: 3px dashed var(--soft);
+  border-radius: var(--r-16);
+}
+
+.slot span {
+  font-size: var(--t-small);
+}
+
+@media (min-width: 1600px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr) 640px;
+  }
+
+  .racks {
+    --looks: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 1239px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: var(--s-24);
+    padding: 0 var(--s-24);
+  }
+
+  .show {
+    --board-inset: 22px;
+  }
+
+  .racks {
+    --looks: repeat(2, 1fr);
+  }
+}
+
+/* Доска сверху и остаётся на виду, пока выбирают. */
+@media (max-width: 960px) {
+  .studio {
+    display: block;
+    padding: 0 var(--s-28);
+  }
+
+  .show {
+    top: 12px;
+    z-index: var(--z-raised);
+    height: min(42vh, 520px);
+    margin-top: var(--s-12);
+  }
+
+  .racks {
+    --looks: repeat(auto-fill, minmax(150px, 1fr));
+
+    padding-top: var(--s-28);
+  }
+}
+
+@media (max-width: 760px) {
+  .studio {
+    padding: 0 var(--s-14);
+  }
+
+  .show {
+    --board-inset: 10px;
+
+    top: 8px;
+    height: 38vh;
+    margin-top: var(--s-14);
+    border-radius: var(--r-24);
+  }
+}

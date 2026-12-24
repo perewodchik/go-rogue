@@ -49,7 +49,7 @@ export const BOOK_PAGES = [
   page('link-try', 'book/manual/link', READER, ['ru'], [/Попробовать/]),
   page('ladder-try', 'book/manual/ladder', EMPTY, ['ru'], [/Попробовать/]),
   page('head-mistake', 'book/manual/head', READER, ['ru'], [/Частая ошибка/, /В конец/]),
-  page('ladder-moves', 'book/manual/ladder', READER, ['ru'], [/^2/, /В конец/]),
+  page('ladder-moves', 'book/manual/ladder', READER, ['ru'], [/^Дальше/, /В конец/]),
   page('link', 'book/manual/link', READER, ALL),
   ...['r-before', 'r-capture', 'r-groups', 'r-pass'].map((id) => page(id, `book/manual/${id}`, READER)),
 ]

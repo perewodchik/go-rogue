@@ -44,7 +44,14 @@ function useScene(table: TableController, home: string) {
   return { place, pick: (x: number, y: number) => scene.current?.pick(x, y) ?? null }
 }
 
-export function SceneHost({ table, home }: { table: TableController; home: string }) {
+export interface SceneHostProps {
+  table: TableController
+  /** Сцена района, если человек не выбрал свою. */
+  home: string
+  /** Сразу взять фокус: стол открылся поверх страницы. */
+  takesFocus?: boolean
+}
+export function SceneHost({ table, home, takesFocus }: SceneHostProps) {
   const { t } = useI18n()
   const { place, pick } = useScene(table, home)
   const [said, setSaid] = useState('')
@@ -54,9 +61,9 @@ export function SceneHost({ table, home }: { table: TableController; home: strin
       const { activeElement } = document
       if (!activeElement || activeElement === document.body) host.focus({ preventScroll: true })
     }
-    host.focus({ preventScroll: true })
+    if (takesFocus) host.focus({ preventScroll: true })
     table.onAsk = takeFocus
-  }, [table, place])
+  }, [table, place, takesFocus])
   const onKeyDown = (event: KeyboardEvent) => {
     const step = ARROWS[event.key]
     if (step) {

@@ -298,9 +298,9 @@ stateDiagram-v2
 | `ogs` | OGS | `ogs-client` вход и связь, `OgsSession`, `Lobby`, `LiveNow` | `core/ogs.js`, `ui/live.js` |
 | `records` | Запись партии | `ReplaySession`, открыть файл, открыть по номеру | `ui/live.js`, `ui/me.js` |
 | `book` | Книга | `Shelf`, `notes/`, `manual/`, `DiagramPlayer` проигрыватель ходов | `ui/book.js` |
-| `skills` | Навыки | `NextTopic`, `TopicList`, `TopicCard` | `ui/skills.js` |
+| `skills` | Навыки | `SkillsScreen` темы и ступени, `SkillsBrief` они же на обзоре аккаунта, `NextTopic` совет, `TopicDetails` подробности темы | `ui/skills.js` |
 | `account` | Аккаунт | `Profile`, `AuthForm`, `History`, `Signatures`, `Settings`, `LanguagePicker` | `ui/me.js` |
-| `studio` | Мастерская | `Showcase`, `Racks` | `ui/studio.js` |
+| `studio` | Мастерская | `StudioScreen` живой стол и образцы, общие с «Видом» | `ui/studio.js` |
 | `feedback` | Замечание | `FeedbackButton`, `FeedbackForm`, `ShotMarkup`, `outbox` очередь отправки | `ui/feedback.js` |
 
 Двум экранам нужно показать кусок третьего: на обзоре аккаунта видны навыки, на вкладке «Играть» раздел с другом. Импортировать друг друга им нельзя, поэтому `app` передаёт готовый кусок: `<AccountScreen skills={<SkillsBrief />} />`.

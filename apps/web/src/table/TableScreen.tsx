@@ -44,7 +44,7 @@ export function TableScreen({ desk, district, leaveLabel, onLeave, children }: T
           setChoosing(false)
         }}
       >
-        <SceneHost table={desk.table} home={district.scene} />
+        <SceneHost table={desk.table} home={district.scene} takesFocus />
       </div>
       <button type="button" className={styles['leave']} onClick={leave}>
         <Icon name="leave" />
