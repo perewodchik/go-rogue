@@ -85,9 +85,11 @@ test('З-5 позицию садятся доигрывать, соперник 
   await page.getByRole('button', { name: /Белый камень сбоку/ }).click()
   const table = new Table(page)
   await expect(table.button('Пас')).toBeEnabled({ timeout: 15_000 })
-  await table.tap('gg')
-  const moves = async () =>
-    ((await savedIn(page)) as unknown as { open: Record<string, { log: unknown[] }> }).open['pos-0']?.log
-      .length
-  await expect.poll(moves, { timeout: 15_000 }).toBeGreaterThanOrEqual(3)
+  const log = async () =>
+    ((await savedIn(page)) as unknown as { open: Record<string, { log: { p: string }[] }> }).open['pos-0']!
+      .log
+  // Первым ходит соперник, и иногда как раз сюда.
+  const [first] = await log()
+  await table.tap(first!.p === 'gg' ? 'cg' : 'gg')
+  await expect.poll(async () => (await log()).length, { timeout: 15_000 }).toBeGreaterThanOrEqual(3)
 })
