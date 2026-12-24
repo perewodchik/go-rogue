@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { createServer } from 'node:http'
 import type { ServerInfo } from '@tropa/protocol'
+import { findKatago } from './advice/places.ts'
 import { createApi } from './api.ts'
 import { createListener } from './http/listener.ts'
 import { networkAddresses } from './http/origin.ts'
@@ -33,6 +34,7 @@ server.on('error', (error: NodeJS.ErrnoException) => {
 server.listen(port, lan ? '0.0.0.0' : '127.0.0.1', () => {
   console.log(`Тропа го: ${home}`)
   console.log(lan ? networkHint() : LOCAL_HINT)
+  console.log(findKatago() ? 'Подсказки: KataGo' : 'Подсказки: свой движок. Сильнее: npm run katago')
   console.log(`Данные: ${data}\nОстановить: Ctrl+C`)
   if (open) openInBrowser(home)
 })

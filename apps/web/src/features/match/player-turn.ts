@@ -1,8 +1,8 @@
 // Ход человека: камень, пас или помощь.
-import { DEEP } from '@tropa/engine'
 import type { Point } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
-import { knock } from '../../model/index.ts'
+import { askCoach, knock } from '../../model/index.ts'
+import { advise } from './advice.ts'
 import { explainMove } from './explain-move.ts'
 import { urgentMove } from './first-capture.ts'
 import { lineOf } from './lines.ts'
@@ -18,7 +18,7 @@ export async function playerTurn(match: Match): Promise<void> {
     case 'sand':
       return takeBack(match)
     case 'tea':
-      return advise(match)
+      return serveTea(match)
     case 'fan':
       return estimate(match)
     case 'pass':
@@ -74,7 +74,7 @@ function takeBack(match: Match): void {
 }
 
 /** Чай: показать ход. */
-async function advise(match: Match): Promise<void> {
+async function serveTea(match: Match): Promise<void> {
   const { game, table } = match
   const { t } = i18n.now
   const key = game.board.grid.cells.join('')
@@ -82,7 +82,7 @@ async function advise(match: Match): Promise<void> {
     match.tip = t('Чай остывает. Думаем…')
     match.draw(true)
     const urgent = game.terms.first ? urgentMove(game.board, game.me) : null
-    const point = urgent ?? (await match.think(game.me, DEEP, 1700)).point
+    const point = urgent ?? (await advise(match, game.me, 1700)).point
     if (match.isOver) return
     game.help!.tea!--
     match.advice = { key, point, text: point ? explainMove(game.board, point, game.me) : '' }
@@ -104,13 +104,21 @@ async function estimate(match: Match): Promise<void> {
     return
   }
   game.help!.fan!--
-  const engine = await match.engine
-  const one = await engine.settle(game.board, 'B', 220, match.signal)
-  const two = await engine.settle(game.board, 'W', 220, match.signal)
-  match.signal.throwIfAborted()
-  const black = (one.black - one.white + two.black - two.white) / 2 - game.komi
-  match.tip = leadText(game.me === 'B' ? black : -black)
+  match.tip = leadText(await leadOf(match))
   game.save()
+}
+/** На сколько очков впереди человек. Сейчас его ход. */
+async function leadOf(match: Match): Promise<number> {
+  const { me, board, komi } = match.game
+  const seen = await askCoach([{ board, color: me, komi }], 300, match.signal)
+  match.signal.throwIfAborted()
+  if (seen) return seen[0]!.lead
+  const engine = await match.engine
+  const one = await engine.settle(board, 'B', 220, match.signal)
+  const two = await engine.settle(board, 'W', 220, match.signal)
+  match.signal.throwIfAborted()
+  const black = (one.black - one.white + two.black - two.white) / 2 - komi
+  return me === 'B' ? black : -black
 }
 function leadText(lead: number): string {
   const { t } = i18n.now

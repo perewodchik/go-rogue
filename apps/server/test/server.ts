@@ -15,7 +15,7 @@ export class TestServer {
   private child: ChildProcess | null = null
 
   /** old: сервер прототипа, чтобы сверить ответы или подготовить его базу. */
-  start(which: 'new' | 'old' = 'new'): Promise<void> {
+  start(which: 'new' | 'old' = 'new', env: Record<string, string> = {}): Promise<void> {
     const file =
       which === 'new' ? join(ROOT, 'apps/server/src/main.ts') : join(PROTOTYPE, 'server/server.mjs')
     // Раздаём прототип: сборки приложения может ещё не быть, а у него есть и закрытые папки.
@@ -23,6 +23,7 @@ export class TestServer {
     const child = fork(file, [String(this.port), '--data', this.data, ...site], {
       stdio: ['ignore', 'pipe', 'inherit', 'ipc'],
       execArgv: ['--disable-warning=ExperimentalWarning'],
+      env: { ...process.env, TROPA_KATAGO: 'off', ...env },
     })
     this.child = child
     return new Promise((ready, fail) => {

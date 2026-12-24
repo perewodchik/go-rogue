@@ -1,6 +1,7 @@
 export * from './account/index.ts'
 export { addGame, findGame, onGameAdded } from './archive.ts'
 export { artUrl, faceOf } from './art.ts'
+export { askCoach, type CoachMove, wakeCoach } from './coach.ts'
 export { getEngine, newEngine } from './engine.ts'
 export * from './lab.ts'
 export {

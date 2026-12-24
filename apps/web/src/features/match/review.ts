@@ -1,10 +1,10 @@
 // Разбор важных мест: найти ход лучше, посмотреть продолжение, сыграть отсюда.
-import { DEEP } from '@tropa/engine'
 import { type Board, otherColor, type Point } from '@tropa/go'
 import type { Mark } from '@tropa/board'
 import { i18n } from '@tropa/i18n'
 import { open } from '../../nav/index.ts'
 import type { SheetContent } from '../../table/index.ts'
+import { advise, lostBy } from './advice.ts'
 import { explainMove } from './explain-move.ts'
 import type { Match } from './match.ts'
 import type { Moment } from './moments.ts'
@@ -91,11 +91,13 @@ async function gradeOf(match: Match, moment: Moment, point: Point, title: string
   if (moment.others.includes(point)) return 'good'
   if (point === moment.played) return 'worse'
   match.desk.say({ title, body: i18n.now.t('Смотрим ваш вариант…') })
-  const answer = await match.think(match.game.rival, DEEP, 900, match.table.board)
-  return 1 - answer.win > moment.top - 0.07 ? 'good' : 'worse'
+  const answer = await advise(match, match.game.rival, 900, match.table.board)
+  return lostBy(moment.before, answer) < 0.07 ? 'good' : 'worse'
 }
 
 const CONTINUATION = 4
+/** Для примера хватает беглого взгляда. */
+const GLANCE = 100
 /** Лучший ход и что могло быть за ним, с номерами на камнях. */
 async function showContinuation(match: Match, { index, best }: Moment): Promise<void> {
   const { game, table, desk } = match
@@ -109,7 +111,7 @@ async function showContinuation(match: Match, { index, best }: Moment): Promise<
     table.marks(marks.filter((mark) => table.at(mark.point)))
     if (number === CONTINUATION) return
     color = otherColor(color)
-    point = (await match.think(color, DEEP, 600, table.board)).point
+    point = (await advise(match, color, 600, table.board, GLANCE)).point
     if (point) await desk.sleep(260)
   }
 }

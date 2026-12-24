@@ -3,7 +3,7 @@ import type { PersonId } from '@tropa/content'
 import type { Engine, Style } from '@tropa/engine'
 import type { Color, Point } from '@tropa/go'
 import { createStore } from 'zustand'
-import { getEngine } from '../../model/index.ts'
+import { getEngine, wakeCoach } from '../../model/index.ts'
 import type { Decision, Desk, PlayOptions } from '../../table/index.ts'
 import type { Game, Help, HelpKind } from './game.ts'
 import { styleOf } from './style.ts'
@@ -69,6 +69,7 @@ export class Match {
     this.desk = desk
     this.game = game
     this.style = styleOf(game.terms.rival)
+    wakeCoach()
     this.state = createStore<MatchState>(() => ({ card: null, under: goalOf(game), parting: '' }))
   }
 

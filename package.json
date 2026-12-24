@@ -15,6 +15,7 @@
     "build:file": "vite build --config apps/web/vite.config.ts --mode file",
     "start": "node apps/server/src/main.ts",
     "admin": "node apps/server/src/admin.ts",
+    "katago": "node apps/server/src/advice/install.ts",
     "ui": "vite --config apps/showcase/vite.config.ts",
     "ui:build": "vite build --config apps/showcase/vite.config.ts",
     "check": "node tests/tools/run-all.mjs check:types check:types-node check:layers check:lint check:css check:format i18n",

@@ -1,3 +1,4 @@
+export type * from './advice.ts'
 export * from './api.ts'
 export { ERROR_CODES, type ErrorBody, type ErrorCode } from './errors.ts'
 export type * from './feedback.ts'

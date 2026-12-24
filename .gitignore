@@ -9,3 +9,4 @@ test-results/
 playwright-report/
 storybook-static/
 apps/server/data/
+apps/server/katago/

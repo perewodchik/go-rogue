@@ -30,7 +30,9 @@ export async function startServer(
   mkdirSync(data, { recursive: true })
   const server = chosen ?? which
   const site = server === 'new' && which === 'old' ? ['--site', 'design/concepts/tropa'] : []
-  const child = spawn(process.execPath, [MAIN[server], String(port), '--data', data, ...site])
+  // Сильная программа отвечает каждый раз немного по-разному, поэтому в сценариях её нет.
+  const env = { ...process.env, TROPA_KATAGO: 'off' }
+  const child = spawn(process.execPath, [MAIN[server], String(port), '--data', data, ...site], { env })
   await new Promise<void>((ready, fail) => {
     let said = ''
     const hear = (chunk: Buffer) => {

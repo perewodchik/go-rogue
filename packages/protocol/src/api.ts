@@ -1,5 +1,6 @@
 // Все запросы приложения. Браузер и сервер берут типы отсюда, поэтому разойтись не могут.
 import type { Color } from '@tropa/go'
+import type { AdviceAnswer, AdviceRequest } from './advice.ts'
 import type { FeedbackItem, NewFeedback } from './feedback.ts'
 import type { GameAction, GameBrief, GameView, Introduction, NewGame } from './game.ts'
 import type { HistoryItem, HistoryKind, HistoryNote, OpenRecord } from './history.ts'
@@ -71,6 +72,9 @@ export interface Api {
 
   'GET /api/feedback': Route<null, { items: FeedbackItem[] }>
   'POST /api/feedback': Route<NewFeedback, { no: number }>
+
+  /** Подсказка сильной программы. */
+  'POST /api/advice': Route<AdviceRequest, AdviceAnswer>
 }
 export type Endpoint = keyof Api
 export type RequestOf<E extends Endpoint> = Api[E]['req']

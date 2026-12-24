@@ -1,6 +1,8 @@
 // Всё, что умеет сервер, без сети. Разделы получают отсюда только то, что им нужно.
 import { Accounts } from './accounts/accounts.ts'
 import { Guests } from './accounts/guests.ts'
+import { Advisor } from './advice/advisor.ts'
+import { findKatago } from './advice/places.ts'
 import { Feedback } from './feedback/feedback.ts'
 import { Games } from './games/games.ts'
 import { History } from './games/history.ts'
@@ -20,6 +22,7 @@ export interface Services {
   games: Games
   owners: Owners
   feedback: Feedback
+  advisor: Advisor
   limit: Limit
   stop(): void
 }
@@ -44,6 +47,7 @@ export function startServices(data: string): Services {
     }
   }, SWEEP_EVERY).unref()
   rooms.start()
+  const advisor = new Advisor(findKatago())
 
   return {
     store,
@@ -54,7 +58,11 @@ export function startServices(data: string): Services {
     games: new Games(rooms),
     owners: new Owners(rooms, history),
     feedback: new Feedback(data),
+    advisor,
     limit: createLimiter(),
-    stop: () => rooms.stop(),
+    stop: () => {
+      rooms.stop()
+      advisor.stop()
+    },
   }
 }
