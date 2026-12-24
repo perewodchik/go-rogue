@@ -1,10 +1,10 @@
 // Панель разработчика: управлять тропой, видеть партию изнутри, менять прогресс.
-// Пока не нажали F1, её не видно. Второе нажатие прячет.
-import { cx } from '@tropa/ui'
+// Пока не нажали F1, её не видно. Второе нажатие прячет. Лежит поверх игры, её таскают за шапку.
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { readJson, writeJson } from '../../platform/index.ts'
 import styles from './DebugPanel.module.css'
+import { dragging, placeAt, type Spot } from './drag.ts'
 import { Act } from './parts.tsx'
 import { ProgressTab } from './progress/ProgressTab.tsx'
 import { TableTab } from './table/TableTab.tsx'
@@ -12,14 +12,14 @@ import { TrailTab } from './trail/TrailTab.tsx'
 
 const TABS = { trail: 'Тропа', table: 'Стол', progress: 'Прогресс' }
 interface Look {
-  isRight: boolean
+  spot: Spot
   tab: keyof typeof TABS
 }
 const KEY = 'tropa.debug.look'
 
 export function DebugPanel() {
   const [look, setLook] = useState<Look>(() => ({
-    isRight: false,
+    spot: { x: 16, y: 16 },
     tab: 'trail',
     ...readJson<Partial<Look>>(KEY),
   }))
@@ -35,21 +35,22 @@ export function DebugPanel() {
     addEventListener('keydown', onKey)
     return () => removeEventListener('keydown', onKey)
   }, [])
-  const { isRight, tab } = look
-  useRoom(isOpen, isRight)
+  const { spot, tab } = look
   if (!isOpen) return null
   return createPortal(
-    <aside className={cx(styles['panel'], isRight && styles['right'])} aria-label="Отладка" data-own-escape>
-      <header className={styles['head']}>
+    <aside className={styles['panel']} style={placeAt(spot)} aria-label="Отладка" data-own-escape>
+      <header
+        className={styles['head']}
+        title="Перетащить"
+        onPointerDown={dragging((spot) => change({ spot }))}
+      >
+        <i aria-hidden>⠿</i>
         {Object.entries(TABS).map(([id, title]) => (
           <Act key={id} aria-pressed={id === tab} onClick={() => change({ tab: id as Look['tab'] })}>
             {title}
           </Act>
         ))}
         <span />
-        <Act title="Перенести на другую сторону" onClick={() => change({ isRight: !isRight })}>
-          {isRight ? '⇤' : '⇥'}
-        </Act>
         <Act title="Спрятать, F1" onClick={() => setOpen(false)}>
           ✕
         </Act>
@@ -62,17 +63,4 @@ export function DebugPanel() {
     </aside>,
     document.body,
   )
-}
-
-/** На широком окне игра сдвигается и вся видна рядом с панелью. На узком панель ложится поверх. */
-function useRoom(isOpen: boolean, isRight: boolean): void {
-  useEffect(() => {
-    if (!isOpen) return
-    document.body.dataset['debug'] = isRight ? 'right' : 'left'
-    dispatchEvent(new Event('resize'))
-    return () => {
-      delete document.body.dataset['debug']
-      dispatchEvent(new Event('resize'))
-    }
-  }, [isOpen, isRight])
 }

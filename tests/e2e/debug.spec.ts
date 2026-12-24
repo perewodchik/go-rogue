@@ -30,6 +30,35 @@ test('ОТ-1 панели не видно, пока не нажали F1, и в�
   await expect(panel).toHaveCount(0)
 })
 
+test('ОТ-6 панель лежит поверх игры, её таскают за шапку, место запоминается', async ({ open, page }) => {
+  const { panel } = await openPanel(open, page, '0.02')
+  const place = async () => (await panel.boundingBox())!
+  const game = await page.locator('#root').boundingBox()
+  expect(game).toMatchObject({ x: 0, width: page.viewportSize()!.width })
+  const drag = async (dx: number, dy: number) => {
+    const { x, y } = await place()
+    await page.mouse.move(x + 14, y + 22)
+    await page.mouse.down()
+    await page.mouse.move(x + 14 + dx, y + 22 + dy, { steps: 5 })
+    await page.mouse.up()
+  }
+  const start = await place()
+  await drag(300, 90)
+  await expect.poll(place).toMatchObject({ x: start.x + 300, y: start.y + 90 })
+  const moved = await place()
+  await page.mouse.move(5, 5)
+  expect(await place()).toEqual(moved)
+  await page.keyboard.press('F1')
+  await expect(panel).toHaveCount(0)
+  await page.keyboard.press('F1')
+  expect(await place()).toEqual(moved)
+  // За край целиком не утащить: шапка остаётся видна.
+  await page.setViewportSize({ width: 390, height: 400 })
+  const small = await place()
+  expect(small.x).toBeLessThanOrEqual(310)
+  expect(small.y).toBeLessThanOrEqual(352)
+})
+
 test('ОТ-2 тропа: встать на любой шаг, засчитать, отложить и вернуть прогресс', async ({ open, page }) => {
   const { panel, press } = await openPanel(open, page, '0.02')
   await press('Прогресс')
