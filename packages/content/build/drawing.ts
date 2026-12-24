@@ -1,17 +1,16 @@
 // Доска, нарисованная буквами: X чёрные, O белые, точка пусто, * метка, строчная буква это надпись на пункте.
 import { type Point, pointAt } from '@tropa/go'
-import type { Diagram, MoveText } from '../src/types.ts'
+import type { Diagram } from '../src/types.ts'
+import { collected } from './collection.ts'
+import type { Drawing } from './sources.ts'
 
-export interface Drawing {
-  text?: string
-  rows: string[]
-  moves?: MoveText[]
-  /** Показать территорию. */
-  territory?: true
-}
-
-export function readDrawing({ text = '', rows, moves = [], territory }: Drawing): Diagram {
-  const size = rows.length
+export function readDrawing(drawing: Drawing): Diagram {
+  const { text = '', problem, rows = [], size = rows.length, moves = [], territory } = drawing
+  if (problem) {
+    const { size, black, white } = collected(problem)
+    return { text, size, black, white, moves, labels: {}, marks: [] }
+  }
+  if (!size) throw new Error(`«${text}»: нет ни доски, ни размера`)
   const diagram: Diagram = { text, size, black: [], white: [], moves, labels: {}, marks: [] }
   if (territory) diagram.territory = true
   rows.forEach((row, y) => {

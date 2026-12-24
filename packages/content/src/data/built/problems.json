@@ -760,5 +760,171 @@
       "task": "Чёрные ходят. Дыханий мало, порядок важен",
       "source": "https://senseis.xmp.net/?CapturingRaceExercise17"
     }
+  ],
+  "3.04": [
+    {
+      "id": "kyuexercise77",
+      "size": 19,
+      "black": ["ca", "ab", "bb", "cb", "fb", "gb", "cc", "dc", "ec", "fd"],
+      "white": ["ha", "db", "eb", "hb", "bc", "fc", "gc", "hc", "bd", "cd", "ee", "fe", "ge"],
+      "line": ["Bfa"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Можно ли ещё спасти группу?",
+      "source": "https://senseis.xmp.net/?KyuExercise77"
+    }
+  ],
+  "3.05": [
+    {
+      "id": "beginnerexercise276",
+      "size": 19,
+      "black": ["ab", "cb", "db", "bc", "dc", "dd", "fd", "de", "df"],
+      "white": ["eb", "cc", "fc", "gc", "bd", "cd", "gd", "ce", "ge", "cf", "gf", "cg", "dg", "fg"],
+      "line": ["Wba"],
+      "alternatives": [],
+      "task": "Белые ходят. Заденьте жизненный пункт",
+      "source": "https://senseis.xmp.net/?BeginnerExercise276"
+    },
+    {
+      "id": "kyuexercise40",
+      "size": 19,
+      "black": ["ga", "ha", "fb", "gb", "ac", "bc", "ec", "fc", "cd", "dd", "ed"],
+      "white": ["ia", "cb", "hb", "ib", "gc", "hc", "ad", "bd", "fd", "gd", "ae", "ce", "ee", "bf", "cf", "ef"],
+      "line": ["Bcc"],
+      "alternatives": [],
+      "task": "Чёрные ходят и живут, не теряя территории",
+      "source": "https://senseis.xmp.net/?KyuExercise40"
+    }
+  ],
+  "3.09": [
+    {
+      "id": "beginnerexercise198",
+      "size": 19,
+      "black": ["ba", "bb", "bc", "dc", "ec", "ad", "bd", "cd"],
+      "white": ["ca", "ab", "cb", "fb", "cc", "fc", "dd", "fd", "be", "ce", "de"],
+      "line": ["Wea"],
+      "alternatives": [],
+      "task": "Белые ходят. Не дайте сделать второй глаз",
+      "source": "https://senseis.xmp.net/?BeginnerExercise198"
+    }
+  ],
+  "3.10": [
+    {
+      "id": "gokyoshumyosection6problem18",
+      "size": 19,
+      "black": ["bc", "cc", "hc", "ic", "dd", "ed"],
+      "white": ["cd", "fd", "hd", "ce", "de", "ee"],
+      "line": ["Bfb"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Соединитесь под белыми камнями",
+      "source": "https://senseis.xmp.net/?GokyoShumyoSection6Problem18"
+    },
+    {
+      "id": "gokyoshumyosection6problem10",
+      "size": 19,
+      "black": ["dc", "hc", "ic", "jc", "ed", "ge", "ie"],
+      "white": ["gb", "kb", "gc", "kc", "jd", "ce", "ke"],
+      "line": ["Wja"],
+      "alternatives": [],
+      "task": "Белые ходят. Дотянитесь до своих по краю",
+      "source": "https://senseis.xmp.net/?GokyoShumyoSection6Problem10"
+    }
+  ],
+  "3.13": [
+    {
+      "id": "beginnerexercise95",
+      "size": 19,
+      "black": ["ao", "bo", "co", "cp", "fp", "eq", "fr", "as", "bs", "cs", "ds", "fs"],
+      "white": ["ap", "bp", "cr", "dr", "er", "es"],
+      "line": ["Bbq"],
+      "alternatives": [],
+      "task": "Чёрные ходят и убивают. Не жалейте камня",
+      "source": "https://senseis.xmp.net/?BeginnerExercise95"
+    },
+    {
+      "id": "underthestonesproblem2",
+      "size": 19,
+      "black": ["bo", "do", "ap", "cp", "dp", "dq", "eq", "dr", "fr", "bs", "cs"],
+      "white": ["cn", "dn", "en", "co", "fo", "bp", "bq", "cq", "fq", "gq", "ar", "br", "cr", "hr"],
+      "line": ["Bbn"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Сыграйте под снятые камни",
+      "source": "https://senseis.xmp.net/?UnderTheStonesProblem2"
+    },
+    {
+      "id": "kyuexercise184",
+      "size": 19,
+      "black": ["ao", "bo", "cp", "dp", "ep", "fp", "gp", "cq", "hq", "hr", "hs"],
+      "white": ["bp", "bq", "fq", "cr", "dr", "gr"],
+      "line": ["Bbr"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Отдайте два камня с пользой",
+      "source": "https://senseis.xmp.net/?KyuExercise184"
+    }
+  ],
+  "3.14": [
+    {
+      "id": "beginnerexercise157",
+      "size": 19,
+      "black": ["ho", "io", "jo", "ko", "lo", "mo", "gp", "hp", "mp", "gq", "mq", "gr", "lr", "mr", "gs", "ls"],
+      "white": ["ip", "jp", "kp", "lp", "hq", "lq", "hr", "kr", "hs", "ks"],
+      "line": ["Bjr"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Белые не успеют защитить обе стороны",
+      "source": "https://senseis.xmp.net/?BeginnerExercise157"
+    }
+  ],
+  "3.15": [
+    {
+      "id": "kyuexercise25",
+      "size": 19,
+      "black": ["pb", "pc", "rc", "pd", "rd", "oe", "qe", "qf", "qg", "rg"],
+      "white": ["ob", "qb", "rb", "lc", "nc", "qc", "qd", "re", "rf"],
+      "line": ["Bra"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Приём найдите сами",
+      "source": "https://senseis.xmp.net/?KyuExercise25"
+    },
+    {
+      "id": "kyuexercise152",
+      "size": 19,
+      "black": ["an", "bn", "cn", "dn", "en", "eo", "ap", "eq", "gq", "br", "cr", "er", "ds"],
+      "white": ["ao", "bo", "co", "do", "bp", "dp", "cq", "dq", "dr"],
+      "line": ["Wbq"],
+      "alternatives": [],
+      "task": "Белые ходят. Приём найдите сами",
+      "source": "https://senseis.xmp.net/?KyuExercise152"
+    },
+    {
+      "id": "kyuexercise55",
+      "size": 19,
+      "black": ["db", "eb", "ec", "fc", "ic", "gd", "hd", "id"],
+      "white": ["bb", "fb", "gb", "cc", "dc", "gc", "hc", "ed", "fd", "de"],
+      "line": ["Bfa"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Приём найдите сами",
+      "source": "https://senseis.xmp.net/?KyuExercise55"
+    },
+    {
+      "id": "snapbackproblem7",
+      "size": 19,
+      "black": ["db", "ec", "fc", "gc", "hc", "ed", "fd", "id", "ee", "ge", "ff"],
+      "white": ["cb", "hb", "cc", "ic", "jc", "cd", "hd", "de", "he", "df", "ef", "gf", "fg"],
+      "line": ["Bhf"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Приём найдите сами",
+      "source": "https://senseis.xmp.net/?SnapbackProblem7"
+    }
+  ],
+  "3.26": [
+    {
+      "id": "beginnerexercise29",
+      "size": 19,
+      "black": ["cb", "db", "eb", "fc", "dd", "ed", "fd", "ae", "be", "ce", "de"],
+      "white": ["bb", "fb", "gb", "cc", "dc", "ec", "gc", "ad", "bd", "cd", "gd", "ge", "ef", "bg", "dg"],
+      "line": ["Bab"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Выиграйте гонку без ко",
+      "source": "https://senseis.xmp.net/?BeginnerExercise29"
+    }
   ]
 }

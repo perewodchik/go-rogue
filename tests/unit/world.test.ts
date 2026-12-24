@@ -18,7 +18,7 @@ import {
   topicGroups,
   topics,
 } from '../../packages/content/src/index.ts'
-import { isTemple } from '../support/temple.ts'
+import { ADDED_DISTRICTS, isAdded } from '../support/added.ts'
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- данные прототипа без типов */
 const T: any = { state: { done: {}, notes: [] }, on() {}, save() {} }
@@ -45,9 +45,9 @@ test('люди и портреты', () => {
   })
   expect(plain(Object.fromEntries(mine))).toEqual(T.people)
   expect(heroes).toEqual(T.faces)
-  const { ryoko, enso, ...lines } = rivalLines
+  const { ryoko, enso, zheng, soyun, ...lines } = rivalLines
   expect(lines).toEqual(box.TropaContent.lines)
-  expect(ryoko && enso).toBeTruthy()
+  expect(ryoko && enso && zheng && soyun).toBeTruthy()
 })
 
 test('районы, шаги и ветки', () => {
@@ -58,7 +58,7 @@ test('районы, шаги и ветки', () => {
   const mine = districts.map((district) => {
     const { id, name, stage, chapter, teacher, scene, picture, steps, branches } = district
     const old = { id, name, stage, chapter, people: district.people, teacher, scene, art: picture }
-    if (!steps.length || id === 'temple') return old
+    if (!steps.length || ADDED_DISTRICTS.includes(id)) return old
     return {
       ...old,
       steps: steps.map((step) => {
@@ -76,7 +76,7 @@ test('районы, шаги и ветки', () => {
     }
   })
   expect(plain(mine)).toEqual(T.districts)
-  const before = route.filter(({ district }) => district.id !== 'temple')
+  const before = route.filter(({ district }) => !ADDED_DISTRICTS.includes(district.id))
   expect(before.map(({ id, district }) => [id, district.id])).toEqual(T.route.map((s: any) => [s.id, s.d.id]))
 })
 
@@ -85,22 +85,21 @@ test('сюжет', () => {
     ask
       ? { who, ask: ask.map(({ say, reply, level, then }) => [say, reply, level ?? (then && line(then))]) }
       : { who, t: text }
-  const before = Object.entries(stories).filter(([, { place }]) => place !== 'temple')
+  const before = Object.entries(stories).filter(([, { place }]) => !ADDED_DISTRICTS.includes(place))
   const mine = before.map(([id, { place, lines }]) => [id, { place, lines: lines.map(line) }])
   const trim = (value: unknown) => JSON.parse(JSON.stringify(value).replaceAll(',null]', ']'))
   expect(trim(Object.fromEntries(mine))).toEqual(plain(T.stories))
 })
 
 test('темы', () => {
-  const old = (list: string[]) => list.filter((id) => !isTemple(id))
+  const old = (list: string[]) => list.filter((id) => !isAdded(id))
   const mine = topics.map(({ id, group, title, lessons, problems, positions, page, inGames }) => {
     const drills = old(problems)
     return { id, g: group, t: title, lessons: old(lessons), drills, pos: positions, page, game: inGames }
   })
   expect(plain(mine)).toEqual(T.topics.map(({ later: _, ...topic }: any) => topic))
-  // Храм готов, «позже» остаётся только у порта.
-  const later = topics.flatMap((topic) => topic.later ?? [])
-  expect([...new Set(later)]).toEqual(['port'])
+  // Храм и порт готовы, тем на потом не осталось.
+  expect(topics.flatMap((topic) => topic.later ?? [])).toEqual([])
   expect(topicGroups.map(({ id, title }) => ({ id, t: title }))).toEqual(T.topicGroups)
 })
 

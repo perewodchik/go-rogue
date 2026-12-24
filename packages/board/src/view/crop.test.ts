@@ -1,7 +1,7 @@
 import { lessons, lessonSteps } from '@tropa/content'
 import { expect, test } from 'vitest'
 import { readGolden } from '../../../../tests/support/golden.ts'
-import { asBefore } from '../../../../tests/support/temple.ts'
+import { asBefore } from '../../../../tests/support/added.ts'
 import { crop } from './crop.ts'
 
 test('кадр каждого шага каждого урока как в прототипе', () => {

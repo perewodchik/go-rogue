@@ -1,13 +1,15 @@
-// Храм: каждый урок проходится от начала до конца без ошибок, соперники садятся за доску.
+// Храм и порт: каждый урок проходится от начала до конца без ошибок, соперники садятся за доску.
 import { crop } from '../../packages/board/src/view/crop.ts'
 import { districts, lessons, type LessonStep, lessonSteps } from '../../packages/content/src/index.ts'
+import { ADDED_DISTRICTS } from '../support/added.ts'
 import { expect, test } from '../support/fixtures.ts'
 import type { LessonStep as OldStep } from '../support/lessons.ts'
 import { STATES } from '../support/states.ts'
 import { passStep, Table } from '../support/table.ts'
 
-const before = districts.slice(0, 2).flatMap(({ steps }) => steps.map(({ id }) => id))
-const temple = districts[2]!.steps
+const chapters = districts.filter(({ id }) => ADDED_DISTRICTS.includes(id))
+const road = districts.flatMap(({ steps }) => steps.map(({ id }) => id))
+const added = chapters.flatMap(({ steps }) => steps)
 
 /** Шаг в том виде, в каком его понимает помощник сценариев. */
 function asOld(step: LessonStep): OldStep {
@@ -19,17 +21,13 @@ function asOld(step: LessonStep): OldStep {
   return { kind: 'show', d }
 }
 
-/** Пройдено всё до шага храма. */
-function stateBefore(id: string) {
-  const own = temple.slice(
-    0,
-    temple.findIndex((step) => step.id === id),
-  )
-  const done = Object.fromEntries([...before, ...own.map((step) => step.id)].map((step) => [step, 1]))
-  return { ...STATES[0]!.state, done }
-}
+/** Пройдено всё до этого шага. */
+const stateBefore = (id: string) => ({
+  ...STATES[0]!.state,
+  done: Object.fromEntries(road.slice(0, road.indexOf(id)).map((step) => [step, 1])),
+})
 
-for (const { id } of temple.filter(({ kind }) => kind === 'lesson'))
+for (const { id } of added.filter(({ kind }) => kind === 'lesson'))
   test(`Х-1 урок ${id} от начала до конца`, async ({ open }) => {
     const page = await open({ state: stateBefore(id), hurry: 8 })
     await page
@@ -52,7 +50,7 @@ for (const { id } of temple.filter(({ kind }) => kind === 'lesson'))
     await expect(table.sheet.getByText('Всё с первого раза.')).toBeVisible()
   })
 
-for (const step of temple)
+for (const step of added)
   if (step.kind === 'duel')
     test(`Х-2 партия ${step.id} начинается`, async ({ open }) => {
       const page = await open({ state: stateBefore(step.id), hurry: 8 })
@@ -61,5 +59,5 @@ for (const step of temple)
         .first()
         .click()
       await page.getByRole('dialog').getByRole('button', { name: 'Сесть за доску' }).click()
-      await expect(new Table(page).sheet).toContainText(/Рёко|Нао|Энсё/)
+      await expect(new Table(page).sheet).toContainText(/Рёко|Нао|Энсё|Чжэн|Со Юн/)
     })

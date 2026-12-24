@@ -38,6 +38,8 @@ export interface DuelStop {
   title: string
   rival: PersonId
   komi?: number
+  /** Размер доски, если не 9×9. */
+  size?: number
   /** Играют до первого снятого камня. */
   first?: true
   boss?: true

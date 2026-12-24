@@ -12,7 +12,7 @@ import {
   program,
 } from '../../packages/content/src/index.ts'
 import { readGolden } from '../support/golden.ts'
-import { asBefore, isTemple } from '../support/temple.ts'
+import { asBefore, isAdded } from '../support/added.ts'
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- данные прототипа без типов */
 const box: any = {}
@@ -44,11 +44,11 @@ test('уроки', () => {
   })
   const known = new Set(old.lessons.map(({ id }: { id: string }) => id))
   expect(mine.filter(({ id }) => known.has(id))).toEqual(old.lessons)
-  expect(mine.filter(({ id }) => !known.has(id) && !isTemple(id))).toEqual([])
+  expect(mine.filter(({ id }) => !known.has(id) && !isAdded(id))).toEqual([])
 })
 
 test('задачи, позиции, программа', () => {
-  const before = Object.entries(problems).filter(([lesson]) => !isTemple(lesson))
+  const before = Object.entries(problems).filter(([lesson]) => !isAdded(lesson))
   const mine = before.map(([lesson, list]) => [
     lesson,
     list.map(({ id, size, black, white, line, alternatives, task, source }) => {
@@ -69,7 +69,7 @@ test('задачи, позиции, программа', () => {
       l: section.lessons.map(({ id, title, ready }) => [
         id,
         title,
-        ready && !(isTemple(id) && !wasReady.has(id)) ? 1 : 0,
+        ready && !(isAdded(id) && !wasReady.has(id)) ? 1 : 0,
       ]),
     })),
   }))

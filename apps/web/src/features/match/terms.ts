@@ -68,7 +68,7 @@ function readTerms(stored: StoredTerms): Terms {
 function duelTerms(id: string): Terms | null {
   const step = findStep(id)
   if (step?.kind !== 'duel') return null
-  const { rival, title, komi, first, boss, district } = step
+  const { rival, title, komi, size, first, boss, district } = step
   return readTerms({
     id,
     foe: rival,
@@ -76,6 +76,7 @@ function duelTerms(id: string): Terms | null {
     theme: district.id,
     t: title,
     ...(komi !== undefined && { komi }),
+    ...(size && { n: size }),
     ...(first && { first }),
     ...(boss && { boss }),
   })

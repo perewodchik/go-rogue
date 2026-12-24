@@ -2,6 +2,7 @@
 import { districts } from '@tropa/content'
 import { i18n } from '@tropa/i18n'
 import { readGolden } from '../../../../../tests/support/golden.ts'
+import { ADDED_DISTRICTS } from '../../../../../tests/support/added.ts'
 import { STATES } from '../../../../../tests/support/states.ts'
 import type { Saved } from '../../model/index.ts'
 import { frameOf, vistaOf } from './layout/frame.ts'
@@ -53,11 +54,11 @@ const state = STATES[5]!.state as Saved
 export const districtOf = (id: Sample['id']) => districts.find((one) => one.id === id)!
 
 /**
- * Дорога, которой в прототипе не было: телефонная с крупными подписями (находки 17 и 18) и весь храм.
+ * Дорога, которой в прототипе не было: телефонная с крупными подписями (находки 17 и 18) и все новые районы.
  * Её сверяем не с образцом, а с правилом.
  */
 export const isRelaid = ({ id, width }: Sample): boolean =>
-  !!districtOf(id).steps.length && (width <= 760 || id === 'temple')
+  !!districtOf(id).steps.length && (width <= 760 || ADDED_DISTRICTS.includes(id))
 
 /**
  * Конец дороги, как в прототипе. В приложении ворота нарочно стоят посередине страницы, замечание 7.

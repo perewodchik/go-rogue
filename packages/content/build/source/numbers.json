@@ -102,7 +102,15 @@
     "2.15": ["beginnerexercise8", "beginnerexercise309"],
     "2.16": ["beginnerexercise319", "beginnerexercise318"],
     "2.18": ["capturingraceexercise20"],
-    "2.20": ["beginnerexercise125", "beginnerexercise96", "capturingraceexercise17"]
+    "2.20": ["beginnerexercise125", "beginnerexercise96", "capturingraceexercise17"],
+    "3.04": ["kyuexercise77"],
+    "3.05": ["beginnerexercise276", "kyuexercise40"],
+    "3.09": ["beginnerexercise198"],
+    "3.10": ["gokyoshumyosection6problem18", "gokyoshumyosection6problem10"],
+    "3.13": ["beginnerexercise95", "underthestonesproblem2", "kyuexercise184"],
+    "3.14": ["beginnerexercise157"],
+    "3.15": ["kyuexercise25", "kyuexercise152", "kyuexercise55", "snapbackproblem7"],
+    "3.26": ["beginnerexercise29"]
   },
   "positions": [
     "Белый камень сбоку",

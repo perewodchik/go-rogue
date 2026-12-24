@@ -2,7 +2,6 @@
 import { readFileSync } from 'node:fs'
 import type { Color, Point } from '@tropa/go'
 import type { Check, Diagram, MoveText } from '../src/types.ts'
-import type { Drawing } from './drawing.ts'
 
 const ROOT = new URL('../../../', import.meta.url)
 const read = (path: string | URL) => readFileSync(new URL(path, ROOT), 'utf8')
@@ -41,6 +40,17 @@ export interface LessonEdits {
   /** Какие диаграммы лишние. */
   drop?: number[]
 }
+export interface Drawing {
+  text?: string
+  rows?: string[]
+  /** Пустая доска такого размера: партия с первого хода. */
+  size?: number
+  /** Позиция из собрания задач. */
+  problem?: string
+  moves?: MoveText[]
+  /** Показать территорию. */
+  territory?: true
+}
 export interface ExtraSource extends Partial<Omit<Diagram, 'territory' | 'fragment'>> {
   kind: 'show' | 'solve' | 'choice' | 'dead'
   /** Взять позицию из диаграммы этого или другого урока. */
@@ -48,6 +58,8 @@ export interface ExtraSource extends Partial<Omit<Diagram, 'territory' | 'fragme
   without?: Point[]
   /** Или нарисовать её. */
   rows?: string[]
+  /** Или взять из собрания задач. */
+  problem?: string
   alternatives?: MoveText[][]
   before?: MoveText[]
   answers?: Color

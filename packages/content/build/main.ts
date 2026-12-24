@@ -1,10 +1,11 @@
 // npm run content: собирает packages/content/src/data из curriculum/ и build/source.
+import { countTopics } from './collection.ts'
 import { saveData } from './json.ts'
 import { buildLessons } from './lessons.ts'
 import { buildManual } from './manual.ts'
 import { readNumbers, saveNumbers } from './numbers.ts'
 import { buildNotes } from './notes.ts'
-import { buildPositions, buildProblems, countTopics } from './problems.ts'
+import { buildPositions, buildProblems } from './problems.ts'
 import { buildProgram } from './program.ts'
 import { verifyDiagram, verifyLessons, verifyPositions, verifyProblems } from './verify.ts'
 

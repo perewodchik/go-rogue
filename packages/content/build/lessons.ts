@@ -92,7 +92,7 @@ function toExtra(step: ExtraSource, lesson: Lesson, lessons: Lesson[]): Extra {
 
 function positionOf(step: ExtraSource, lesson: Lesson, lessons: Lesson[]): Diagram {
   const { from, without = [], text = '', size = 9, black = [], white = [], labels = {}, moves = [] } = step
-  if (step.rows) return readDrawing({ text, rows: step.rows, moves })
+  if (step.rows || step.problem) return readDrawing({ text, rows: step.rows, problem: step.problem, moves })
   const own: Diagram = { text, size, black, white, moves, labels, marks: [] }
   if (!from) return own
   const { diagrams, trap } = from.lesson ? lessons.find(({ id }) => id === from.lesson)! : lesson

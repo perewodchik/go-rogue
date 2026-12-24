@@ -130,7 +130,7 @@ test('Т-8 ворота закрыты до подписи босса, пото�
 test('Т-8 с подписью ворота открыты, у последнего района ворот нет', async ({ open }) => {
   const page = await open({ state: at('st-market'), hash: 'trail/tea' })
   await expect(main(page).getByText('Подпись получена, ворота открыты.')).toBeVisible()
-  await page.goto(page.url().replace(/#.*/, '#trail/port'))
+  await page.goto(page.url().replace(/#.*/, '#trail/school'))
   await expect(main(page).getByText('Дорогу сюда ещё строят, но посмотреть уже можно.')).toBeVisible()
   await page.goto(page.url().replace(/#.*/, '#trail/salon'))
   await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('Столичный салон')

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { districts, lessons, problems, rivalLines, stories } from '../../packages/content/src/index.ts'
 import { loadDictionary } from '../../packages/i18n/src/index.ts'
-import { isTemple } from '../support/temple.ts'
+import { ADDED_DISTRICTS, isAdded } from '../support/added.ts'
 
 /** Строк, которых в прототипе не было: диктор называет пункт под меткой (Д-4). */
 const ADDED = [
@@ -89,14 +89,14 @@ const REMOVED = [
   'Впереди',
 ]
 
-/** Всё, что говорят в храме: его не было в прототипе. */
-const temple = JSON.stringify([
-  districts.find(({ id }) => id === 'temple'),
-  lessons.filter(({ id }) => isTemple(id)),
-  Object.entries(problems).filter(([id]) => isTemple(id)),
-  [rivalLines.ryoko, rivalLines.enso, stories],
+/** Всё, что говорят в новых районах: их не было в прототипе. */
+const added = JSON.stringify([
+  districts.filter(({ id }) => ADDED_DISTRICTS.includes(id)),
+  lessons.filter(({ id }) => isAdded(id)),
+  Object.entries(problems).filter(([id]) => isAdded(id)),
+  [rivalLines, stories],
 ])
-const isTempleWord = (key: string) => temple.includes(JSON.stringify(key))
+const isAddedWord = (key: string) => added.includes(JSON.stringify(key))
 
 test.each(['en', 'zh'] as const)('словарь %s совпадает с прототипом', async (lang) => {
   const old: Record<string, string> = {}
@@ -111,6 +111,6 @@ test.each(['en', 'zh'] as const)('словарь %s совпадает с про
     delete dictionary[key]
   }
   for (const key of REMOVED) delete old[key]
-  for (const key of Object.keys(dictionary)) if (!(key in old) && isTempleWord(key)) delete dictionary[key]
+  for (const key of Object.keys(dictionary)) if (!(key in old) && isAddedWord(key)) delete dictionary[key]
   expect(dictionary).toEqual(old)
 })
