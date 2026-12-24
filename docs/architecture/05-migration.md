@@ -99,10 +99,13 @@ flowchart LR
 | `npm run dev` | Приложение и сервер с обновлением на лету |
 | `npm run build` | Готовое приложение |
 | `npm run build:file` | Сборка, которая открывается двойным щелчком без сервера |
+| `npm start` | Готовое приложение и сервер, порт 8137 |
 | `npm run ui` | Витрина компонентов |
 | `npm run check` | Типы, слои, стили, переводы, контент |
 | `npm test` | Модули и сервер |
-| `npm run e2e` | Сценарии и снимки, разбиты на части и идут одновременно |
+| `npm run e2e` | Сценарии в браузере на готовой сборке |
+| `npm run e2e:old` | Те же сценарии на прототипе |
+| `node tests/capture/pages.ts new` | Снимки экранов. Затем то же с `old` и `node tests/tools/compare.ts pages-old pages-new` |
 
 `start.cmd` работает как раньше. Если приложение ещё не собрано, он соберёт его сам, один раз.
 
@@ -111,7 +114,7 @@ flowchart LR
 Из npm, в папку проекта, глобально ничего:
 
 - в приложение: `react`, `react-dom`, `zustand`;
-- для разработки: `typescript`, `vite`, `@vitejs/plugin-react`, `vitest`, `@playwright/test`, `storybook`, `eslint`, `typescript-eslint`, `stylelint`, `prettier`, `dependency-cruiser` и типы к ним.
+- для разработки: `typescript`, `vite`, `@vitejs/plugin-react`, `vitest`, `@playwright/test`, `eslint`, `typescript-eslint`, `stylelint`, `prettier`, `dependency-cruiser` и типы к ним.
 
 Версии закрепляются в `package-lock.json`. Браузер отдельно не скачиваем, берём установленный Edge.
 

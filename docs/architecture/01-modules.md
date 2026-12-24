@@ -1,6 +1,6 @@
 # Модули
 
-У каждого модуля четыре вещи: за что отвечает, что даёт другим, от чего зависит, откуда переносится. Подписи функций ниже это договор, а не готовый код: мелочи уточнятся при переносе.
+У каждого модуля четыре вещи: за что отвечает, что даёт другим, от чего зависит, откуда переносится. Подписи функций ниже это краткий пересказ, точные типы в коде.
 
 - [Пакеты](#пакеты): `go`, `engine`, `board`, `ui`, `content`, `i18n`, `protocol`
 - [Приложение](#приложение): `platform`, `model`, `table`, `app`
@@ -93,7 +93,7 @@ boardLooks, stoneLooks, scenes          // добавить вид = одна з
 Всё, что написано автором: уроки, задачи, книга, учебник, темы навыков, районы, шаги тропы, персонажи, реплики, сюжет.
 
 ```ts
-lessons: Lesson[]; problems: Record<LessonId, Problem[]>; positions: PlayPosition[]; program: Stage[]
+lessons: Lesson[]; problems: Record<string, Problem[]>; positions: PlayPosition[]; program: Stage[]
 lessonSteps(lesson): LessonStep[]; problemSteps(lesson)   // показать, решить, выбрать, снять мёртвых
 notes: Note[]; loadManual(): Promise<Manual>; manualIndex   // учебник загружается, когда его открыли
 districts; route; people; heroes; stories; rivalLines; topics; topicGroups
@@ -273,7 +273,7 @@ stateDiagram-v2
 | `friend` | Партия по ссылке | `pane/` вкладка: условия, приглашение, начатые партии, как запустить сервер; `table/` стол: `FriendSession` связь и действия, `BoardFollower` доска догоняет сервер, `news` и `status` что сказать, `GameSheet` лист от первого хода до итога, `HostCard` и `GuestCard` приглашение | `ui/friend.js` |
 | `ogs` | OGS | `core/` без экрана: `session` вход и лампочка, `login`, `link` связь, `api`, `seek` поиск и вызов, `lists`, `OgsGame` партия по событиям, `clock`, `record`; `table/` стол: `LiveSession`, `GameSheet`, `OverSheet`, `status`; `lobby/` вкладка: `QuickGame`, `LoginCard`, `LiveNow` | `core/ogs.js`, `ui/live.js` |
 | `records` | Запись партии | `player` какой ход на доске, `ReplayScreen`, `replays` записи из истории, с сервера и из SGF в одном виде, `LinkedGameScreen` что лежит по адресу `#g/<номер>`, `SgfCard` открыть файл | `ui/live.js`, `ui/me.js` |
-| `book` | Книга | `Shelf`, `notes/`, `manual/`, `DiagramPlayer` проигрыватель ходов | `ui/book.js` |
+| `book` | Книга | `shelf/` полка, `notes/` записки, `manual/` учебник, `player/` проигрыватель ходов | `ui/book.js` |
 | `skills` | Навыки | `SkillsScreen` темы и ступени, `SkillsBrief` они же на обзоре аккаунта, `NextTopic` совет, `TopicDetails` подробности темы | `ui/skills.js` |
 | `account` | Аккаунт | `home/` обзор: карточка, подписи, последние партии, настройки; `entry/` вход и регистрация; `games/` история партий | `ui/me.js` |
 | `studio` | Мастерская | `StudioScreen` живой стол и образцы, общие с «Видом» | `ui/studio.js` |
@@ -290,7 +290,7 @@ stateDiagram-v2
 | `theme.ts` | Чьи цвета на странице |
 | `Menu.tsx` | Полотна, название, плашка аккаунта |
 | `pages.tsx` | Какому адресу какой экран |
-| `Shell.tsx`, `NavBar.tsx` | Полотна на перекладине, плашка аккаунта, место под страницу |
+| `App.tsx`, `PageFrame.module.css` | Меню, страница, занятие поверх неё, замечание |
 | `shortcuts.ts` | Escape, F2, рамка фокуса |
 
 Когда занятие закончено, оно само говорит `nav`, что дальше: `markFresh(step)` кладёт камень на тропу, `close()` возвращает на прежний экран, `open()` начинает следующий шаг.

@@ -45,12 +45,12 @@ interface SavedState {
 | Поля | Хранилище | Кто пишет |
 |---|---|---|
 | `done`, `beat`, `notes`, `read`, `fix`, `open`, `book`, `skip` | `progress` | Занятия, через его функции |
-| `skill` | `skills` | Только `skills.record` |
-| `games` | `archive` | Только `archive.add` |
+| `skill` | `skills` | Только `record` из `model/skills` |
+| `games` | `archive` | Только `addGame` |
 | `set` | `settings` | Мастерская и «Вид» |
 | `hero`, `since`, `zero` | `account` | Профиль, «Начать с нуля» |
 
-Одно поле меняет одно хранилище. Сейчас `T.state` правят напрямую девять файлов.
+Одно поле меняет одно хранилище. В прототипе `T.state` правили напрямую девять файлов.
 
 ## Что ещё лежит в браузере
 
