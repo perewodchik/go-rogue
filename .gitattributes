@@ -1,0 +1,3 @@
+# cmd ищет метки goto по смещению, с переводами строк LF он может их не найти.
+/start.cmd text eol=crlf
+/start-lan.cmd text eol=crlf

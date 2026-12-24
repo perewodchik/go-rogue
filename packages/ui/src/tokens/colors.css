@@ -2,43 +2,43 @@
 @property --sky {
   syntax: '<color>';
   inherits: true;
-  initial-value: transparent;
+  initial-value: #fce3cf;
 }
 
 @property --ground {
   syntax: '<color>';
   inherits: true;
-  initial-value: transparent;
+  initial-value: #cfe2b7;
 }
 
 @property --ground2 {
   syntax: '<color>';
   inherits: true;
-  initial-value: transparent;
+  initial-value: #bbd7a2;
 }
 
 @property --cloth {
   syntax: '<color>';
   inherits: true;
-  initial-value: transparent;
+  initial-value: #2f4b9b;
 }
 
 @property --cloth2 {
   syntax: '<color>';
   inherits: true;
-  initial-value: transparent;
+  initial-value: #243b7d;
 }
 
 @property --accent {
   syntax: '<color>';
   inherits: true;
-  initial-value: transparent;
+  initial-value: #cf4319;
 }
 
 @property --accent-2 {
   syntax: '<color>';
   inherits: true;
-  initial-value: transparent;
+  initial-value: #ab3410;
 }
 
 :root {

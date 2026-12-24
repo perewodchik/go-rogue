@@ -97,7 +97,7 @@
   color: var(--soft);
 }
 
-.step i svg {
+.step > button i svg {
   width: 20px;
   height: 20px;
 }
