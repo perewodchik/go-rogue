@@ -37,7 +37,7 @@ export function appeal(grid: Grid, at: number, side: Side, style: Style): number
   if (foes >= 2 || (foes && foesAslant)) value += style.cut
   if (own && ownAslant) value += style.solid
   if (ownAslant && foes) value += 0.5
-  return value + edgeTaste(grid, at, own + foes > 0, foes > 0)
+  return value + edgeTaste(grid, at, own + foes > 0, foes > 0) + heightTaste(grid, at, style.height)
 }
 
 function edgeTaste(grid: Grid, at: number, touching: boolean, touchingFoe: boolean): number {
@@ -47,6 +47,15 @@ function edgeTaste(grid: Grid, at: number, touching: boolean, touchingFoe: boole
   else if (edge === 1 && grid.moves < 12 && !touchingFoe) value -= 1
   if (edge >= 2 && grid.moves < 8) value += 0.8
   return value
+}
+
+/** Центр или углы: 0 в углу до третьей линии, height в самом центре. */
+function heightTaste(grid: Grid, at: number, height = 0): number {
+  const { size, moves } = grid
+  if (!height || moves > size * 2) return 0
+  const [x, y] = grid.coords(at)
+  const inward = (Math.min(x, size - 1 - x) + Math.min(y, size - 1 - y)) / (size - 1)
+  return height * Math.max(0, inward * 2 - 1)
 }
 
 /** В начале партии незачем ходить на край без камней рядом, а на большой доске и вдали от всех. */

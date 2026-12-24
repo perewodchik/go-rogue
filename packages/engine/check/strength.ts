@@ -10,7 +10,8 @@ interface Task {
   games: number
   size: number
 }
-const WORKERS = Math.max(1, availableParallelism() - 1)
+/** Сколько процессов считают партии: STRENGTH_WORKERS=4 оставит место другим программам. */
+const WORKERS = Math.max(1, Number(process.env.STRENGTH_WORKERS) || availableParallelism() - 1)
 const KOMI = 6.5
 const world = { random: Math.random, now: () => 0, slice: Infinity, breathe: async () => {} }
 

@@ -1,7 +1,7 @@
 import { type Grid, NOWHERE, type Side } from '@tropa/go'
 import type { Random, Style } from '../types.ts'
 import { emptyCorner } from './taste.ts'
-import { expand, newNode, type TreeNode, visit } from './tree.ts'
+import { expand, newNode, type TreeNode, visit, wiseVisitor } from './tree.ts'
 
 /** Откуда движок берёт случайность и время. Проверки подставляют свои. */
 export interface Surroundings {
@@ -34,10 +34,12 @@ export async function think(
     return { move: corner, win: 0.5, visits: 0, candidates: [{ move: corner, visits: 1, win: 0.5 }] }
   const root = newNode(NOWHERE)
   expand(root, grid, side, style)
+  const rules = { komi, style, random }
+  const look = style.wise ? wiseVisitor(root, grid, side, rules) : () => visit(root, grid, side, rules)
   const start = now()
   let rested = start
   while (root.visits < style.visits && now() - start < ms) {
-    visit(root, grid, side, { komi, style, random })
+    look()
     if (now() - rested <= slice) continue
     await breathe()
     signal?.throwIfAborted()

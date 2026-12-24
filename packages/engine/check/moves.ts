@@ -2,11 +2,13 @@ import { Board, sideOf, type Color } from '@tropa/go'
 import { describe, expect, test } from 'vitest'
 import { readGolden } from '../../../tests/support/golden.ts'
 import { seededRandom } from '../../../tests/support/random.ts'
-import { think, type Style, type StyleId } from '../src/index.ts'
+import { think, type Style } from '../src/index.ts'
+
+type Early = 'mika' | 'goro' | 'toma' | 'fumi' | 'nao'
 
 interface Sample {
   size: number
-  style: StyleId
+  style: Early
   seed: number
   color: Color
   log: string
@@ -16,7 +18,7 @@ interface Sample {
 }
 /** Соперники прототипа. Сейчас числа другие, но сам перебор при тех же числах обязан ходить так же. */
 const explore = 0.28
-const OLD: Record<StyleId, Style> = {
+const OLD: Record<Early, Style> = {
   mika: { visits: 60, atari: 4, cut: 1, solid: 0, slack: 0.5, explore },
   goro: { visits: 420, atari: 0, cut: 0, solid: 2, slack: 0.12, explore },
   toma: { visits: 700, atari: 1, cut: 4, solid: -1, slack: 0.1, explore },

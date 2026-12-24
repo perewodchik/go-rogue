@@ -3,11 +3,14 @@
 import { BLACK, EMPTY, type Grid, lastLiberty, NOWHERE, otherSide, type Side, WHITE } from '@tropa/go'
 import type { Random } from '../types.ts'
 
+/** Что нужно знать о доске, чтобы увидеть глаз и посчитать площадь. */
+type Ground = Pick<Grid, 'cells' | 'around' | 'stride'>
+
 const OUTSIDE = 3
 const empties = new Int32Array(400)
 
 /** Свой глаз: туда случайные ходы не ставят. */
-export function isEye(grid: Grid, at: number, side: Side): boolean {
+export function isEye(grid: Ground, at: number, side: Side): boolean {
   const { cells, around, stride } = grid
   for (let k = 0; k < 4; k++) {
     const cell = cells[at + around[k]!]
@@ -78,7 +81,7 @@ function randomMove(grid: Grid, side: Side, random: Random): number {
 }
 
 /** Разница площади в пользу чёрных на заполненной доске. */
-export function lead(grid: Grid): number {
+export function lead(grid: Ground): number {
   const { cells, around, stride } = grid
   let sum = 0
   for (let at = stride; at < cells.length - stride; at++) {
