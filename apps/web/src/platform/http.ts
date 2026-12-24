@@ -59,6 +59,8 @@ export async function request<E extends Endpoint>(
 
 const FIRST_WAIT = 1000
 const LONGEST_WAIT = 15_000
+/** Облако само закрывает поток раз в пять минут. Успели подключиться снова: говорить не о чем. */
+const QUIET = 3000
 
 /** Живые обновления. После обрыва подключается сам. Возвращает функцию «закрыть». */
 export function listen<T>(
@@ -70,11 +72,14 @@ export function listen<T>(
   let source: EventSource
   let closed = false
   let timer: ReturnType<typeof setTimeout> | undefined
+  let silence: ReturnType<typeof setTimeout> | undefined
   let wait = FIRST_WAIT
   const open = () => {
     source = new EventSource(addressOf(endpoint.split(' ')[1]!, { id }))
     source.onopen = () => {
       wait = FIRST_WAIT
+      clearTimeout(silence)
+      silence = undefined
       onLink(true)
     }
     source.onmessage = (event) => {
@@ -83,7 +88,7 @@ export function listen<T>(
     }
     source.onerror = () => {
       if (closed) return
-      onLink(false)
+      silence ??= setTimeout(() => onLink(false), QUIET)
       // Обрыв браузер чинит сам, а после отказа сервера пробуем мы.
       if (source.readyState !== EventSource.CLOSED) return
       clearTimeout(timer)
@@ -95,6 +100,8 @@ export function listen<T>(
   // и соперник думал бы, что мы за доской.
   const hide = () => {
     clearTimeout(timer)
+    clearTimeout(silence)
+    silence = undefined
     source.close()
   }
   const show = (event: PageTransitionEvent) => {

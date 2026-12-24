@@ -125,7 +125,7 @@
 
 ## В облаке: Vercel и Neon
 
-Каждая отправка в `main` сама обновляет сайт. `npm run build:cloud` собирает `.vercel/output`: приложение раздаёт Vercel, а запросы к `/api` выполняет одна функция, внутри неё тот же сервер. Настройки лежат в `vercel.json` и `apps/server/build/cloud.ts`.
+Сайт: <https://go-rogue.vercel.app>. Каждая отправка в `main` сама его обновляет. `npm run build:cloud` собирает `.vercel/output`: приложение раздаёт Vercel, а запросы к `/api` выполняет одна функция, внутри неё тот же сервер. Настройки лежат в `vercel.json` и `apps/server/build/cloud.ts`.
 
 У функции нет своего диска, а копий её может работать несколько. Поэтому:
 
