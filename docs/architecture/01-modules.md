@@ -150,6 +150,7 @@ type ErrorCode = 'auth' | 'taken' | 'conflict' | 'slow' | …
 | `clipboard.ts`, `share.ts`, `download.ts` | Скопировать, поделиться, сохранить файл |
 | `page-shot/` | Снимок страницы для замечания: `shootPage`, запасной `shootScreen`, имена закрывает `hideNames`. Там же последние ошибки страницы, `watchErrors` |
 | `motion.ts` | Просит ли система меньше движения |
+| `offline.ts` | `keepOffline`: приложение открывается без сети. Список файлов складывает `apps/web/build/offline.ts` при сборке |
 
 *Откуда:* звук из `core/state.js`, связь из `core/api.js`, `core/shot.js`, помощники из `ui/friend.js`.
 

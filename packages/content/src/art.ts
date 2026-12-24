@@ -1,8 +1,12 @@
-/** Рисунки из растра. Остальные нарисованы линиями. */
-const PAINTED = new Set(['goro', 'mika', 'nao', 'place-tea', 'toma'])
+import painted from './painted.json' with { type: 'json' }
+
+/** Рисунки из растра, список пишет design/art/build.mjs. Остальные нарисованы линиями. */
+const PAINTED = new Set<string>(painted)
+/** Во всю ширину: уменьшенных у них нет. */
+const WIDE = /^(place|table)-/
 
 /** Где лежит рисунок. small уменьшенный, для круга рядом с именем: он есть только у растра. */
 export function artFile(name: string, size?: 'small'): string {
   if (!PAINTED.has(name)) return `art/${name}.svg`
-  return `art/${size && name !== 'place-tea' ? 'small/' : ''}${name}.webp`
+  return `art/${size && !WIDE.test(name) ? 'small/' : ''}${name}.webp`
 }
