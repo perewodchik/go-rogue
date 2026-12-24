@@ -65,9 +65,9 @@ test('Находка 37: сдаться можно, пока соперник д
   expect(Date.now() - start).toBeLessThan(900)
 })
 
-test('Находка 15: на телефоне в мастерскую ведёт строка аккаунта', async ({ open, page }) => {
+test('Находка 15: на телефоне в мастерскую ведёт строка настроек', async ({ open, page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await open({ hash: 'me' })
+  await open({ hash: 'me/settings' })
   await main(page).getByRole('button', { name: 'Мастерская' }).click()
   await expect(page).toHaveURL(/#studio$/)
 })

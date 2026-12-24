@@ -1,17 +1,8 @@
-// Всё остальное, что помнит приложение: записки, ошибки, незаконченные партии, запись целиком.
-import { type Note, notes, people, type PersonId } from '@tropa/content'
-import { useState } from 'react'
-import {
-  forgetMistakes,
-  giveAllNotes,
-  holdNote,
-  openGames,
-  saveOpenGame,
-  startOver,
-  useSaved,
-} from '../../../model/index.ts'
+// Всё остальное, что помнит приложение: ошибки, незаконченные партии, запись целиком.
+import { people, type PersonId } from '@tropa/content'
+import { forgetMistakes, openGames, saveOpenGame, startOver, useSaved } from '../../../model/index.ts'
 import { open } from '../../../nav/index.ts'
-import { Act, Flag, Group, Row, Soft } from '../parts.tsx'
+import { Act, Group, Row } from '../parts.tsx'
 import { apply } from '../redraw.ts'
 import { RawText } from './RawText.tsx'
 import { Slots } from './Slots.tsx'
@@ -41,7 +32,6 @@ export function ProgressTab() {
         </Row>
       </Group>
       <WaitingGames />
-      <Notes held={state.notes} />
       <RawText />
     </>
   )
@@ -60,30 +50,6 @@ function WaitingGames() {
           <Act onClick={() => apply(() => saveOpenGame(D.id, null))}>Убрать</Act>
         </Row>
       ))}
-    </Group>
-  )
-}
-
-function Notes({ held }: { held: readonly string[] }) {
-  const [isOpen, setOpen] = useState(false)
-  const written = notes.filter((note) => note.parts)
-  const isHeld = (note: Note) => held.includes(note.id)
-  const side = <Act onClick={() => setOpen(!isOpen)}>{isOpen ? 'Свернуть' : 'Список'}</Act>
-  return (
-    <Group title={`Записки: ${written.filter(isHeld).length} из ${written.length}`} side={side}>
-      <Row>
-        <Act onClick={() => apply(giveAllNotes)}>Собрать все</Act>
-        <Act onClick={() => apply(() => written.forEach((note) => holdNote(note, false)))}>Убрать все</Act>
-      </Row>
-      {isOpen &&
-        written.map((note) => (
-          <Flag key={note.page} on={isHeld(note)} onChange={(on) => apply(() => holdNote(note, on))}>
-            {note.title} ({note.giver})
-          </Flag>
-        ))}
-      {isOpen && notes.length > written.length && (
-        <Soft>Ещё не написано: {notes.length - written.length}</Soft>
-      )}
     </Group>
   )
 }

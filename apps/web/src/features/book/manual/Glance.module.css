@@ -1,25 +1,13 @@
-/* Памятка: все рисунки сразу, на одном развороте. */
+/* Памятка: все рисунки сразу, на одной странице. */
 .glance {
-  padding-bottom: var(--s-16);
-}
-
-.glance .sheet {
   padding: 0 var(--s-32) var(--s-12);
 }
 
 .root .cards {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--s-12);
   margin-top: var(--s-16);
-}
-
-.root .cards:is(.n1, .n2, .n4) {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-.root .cards:is(.n7, .n8) {
-  grid-template-columns: repeat(4, 1fr);
 }
 
 .cards li {
@@ -56,7 +44,12 @@
   color: var(--bad);
 }
 
-@media (min-width: 1240px) {
+/* Страница широкая: три в ряд, а пары «да и нет» одна под другой. */
+@container (min-width: 1060px) {
+  .root .cards:not(.n1, .n2, .n4) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   .root .cards.pairs.n6 {
     grid-auto-flow: column;
     grid-template-rows: auto auto;
@@ -111,11 +104,6 @@
 }
 
 @media (max-width: 980px) {
-  .root .cards,
-  .root .cards:is(.n1, .n2, .n4, .n7, .n8) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .glance .foot {
     position: static;
     border: 0;
@@ -125,16 +113,11 @@
 
 @media (max-width: 760px) {
   .glance {
-    padding-bottom: 0;
-  }
-
-  .glance .sheet {
     padding: 0 var(--s-16) var(--s-20);
     padding-bottom: 86px;
   }
 
-  .root .cards,
-  .root .cards:is(.n1, .n2, .n4, .n7, .n8) {
+  .root .cards {
     grid-template-columns: 1fr;
     gap: var(--s-10);
   }

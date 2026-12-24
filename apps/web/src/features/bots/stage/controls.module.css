@@ -1,0 +1,95 @@
+.controls {
+  display: grid;
+  gap: var(--s-14);
+}
+
+.row {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.row > span,
+.pick > span {
+  font-size: var(--t-small);
+  font-weight: 800;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-12);
+}
+
+.pick {
+  display: grid;
+  gap: var(--s-6);
+}
+
+.pick select {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--s-8) var(--s-12);
+  border: 3px solid var(--line);
+  border-radius: var(--r-16);
+  background: var(--paper);
+  color: inherit;
+  font: 700 var(--t-body) / 1.2 var(--font-text);
+}
+
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress span,
+.note {
+  color: var(--soft);
+}
+
+.note {
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+
+.controls progress {
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-6);
+  background: var(--line);
+}
+
+.controls progress::-webkit-progress-bar {
+  background: var(--line);
+}
+
+.controls progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+.controls progress::-moz-progress-bar {
+  background: var(--accent);
+}
+
+.reel {
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s-10);
+
+  --secondary-font: var(--t-title-m);
+  --secondary-line: 1;
+  --secondary-pad: 0;
+}

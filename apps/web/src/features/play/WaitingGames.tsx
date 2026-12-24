@@ -17,12 +17,17 @@ export function WaitingGames() {
         const n = Number(D['n'] ?? 9)
         return (
           <div key={D.id}>
-            <button type="button" onClick={() => open({ kind: 'resume', game: D.id })}>
+            <button
+              type="button"
+              className={styles['resume']}
+              onClick={() => open({ kind: 'resume', game: D.id })}
+            >
               <Portrait {...faceOf(rival)} />
               <span>
                 <b>{t('{foe} ждёт за доской', { foe: t(people[rival].name) })}</b>
                 {t('{size}, ход {k}. Продолжить', { size: `${n}×${n}`, k: log.length + 1 })}
               </span>
+              <Icon name="next" />
             </button>
             <button
               type="button"

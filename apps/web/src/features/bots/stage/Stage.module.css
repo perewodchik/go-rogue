@@ -1,0 +1,71 @@
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  align-items: center;
+  gap: var(--s-32);
+}
+
+.board {
+  justify-self: center;
+  width: 100%;
+  max-width: min(600px, calc(100dvh - 220px));
+  aspect-ratio: 1;
+}
+
+.side {
+  display: grid;
+  gap: var(--s-20);
+}
+
+.players {
+  --plate-mark: 52px;
+}
+
+.seat {
+  position: relative;
+  display: block;
+  width: 52px;
+}
+
+.stone {
+  --stone: 22px;
+
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+}
+
+@media (max-width: 1239px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: var(--s-24);
+  }
+}
+
+@media (max-width: 980px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-16);
+  }
+
+  .board {
+    max-width: min(520px, calc(100dvh - 260px));
+    min-width: min(100%, 300px);
+  }
+}
+
+@media (max-width: 760px) {
+  .players {
+    --plate-mark: 40px;
+  }
+
+  .seat {
+    --portrait: 40px;
+
+    width: 40px;
+  }
+
+  .stone {
+    --stone: 18px;
+  }
+}

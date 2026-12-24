@@ -8,13 +8,15 @@ export type BookPlace =
   /** at: номер записки или глава, например c1. */
   | { shelf: 'notes'; at?: string }
   | { shelf: 'manual'; page?: string }
+/** login и join: вход и регистрация, отдельная страница без вкладок. */
+export type AccountTab = 'games' | 'skills' | 'settings' | 'login' | 'join'
 export type Route =
   | { screen: 'trail'; district?: DistrictId }
   | { screen: 'book'; place: BookPlace }
   | { screen: 'drills' }
-  | { screen: 'play'; section?: 'friend' | 'live' }
+  | { screen: 'play'; section?: 'friend' | 'live' | 'bots' }
   | { screen: 'studio' }
-  | { screen: 'account'; tab?: 'games' | 'skills' | 'login'; kind?: HistoryKind }
+  | { screen: 'account'; tab?: AccountTab; kind?: HistoryKind }
 export type ScreenName = Route['screen']
 
 /** Место, с которого доигрывают: позиция из учебника, ход из разбора или из записи. */

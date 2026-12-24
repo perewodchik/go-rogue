@@ -1,0 +1,24 @@
+.bots {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-24);
+}
+
+.arena,
+.wide {
+  grid-column: 1 / -1;
+}
+
+/* Холст шире доски, на телефоне он вылез бы за край страницы. */
+.arena {
+  scroll-margin-top: calc(var(--top) + var(--s-12));
+  overflow: clip;
+}
+
+@media (max-width: 980px) {
+  .bots {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-20);
+  }
+}

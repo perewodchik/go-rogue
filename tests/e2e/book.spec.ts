@@ -50,19 +50,50 @@ test('К-3 источник записки спрятан, пока его не 
   expect((await savedIn(page))['read']).toHaveProperty([PICTURED.title])
 })
 
-test('К-4 оглавление: семь частей, 59 страниц и прежнее место прокрутки', async ({ open }) => {
+test('К-4 оглавление: семь закладок, в них 59 страниц, справа та, где закладка', async ({ open }) => {
   const page = await open({ hash: 'book/manual', state: READER })
-  await expect(main(page).getByRole('heading', { level: 2 })).toHaveCount(7)
-  await expect(main(page).getByRole('listitem').getByRole('link')).toHaveCount(59)
-  const top = () => main(page).evaluate((main) => main.scrollTop)
-  await link(page, /^Перед пасом/).scrollIntoViewIfNeeded()
-  await expect.poll(top).toBeGreaterThan(300)
-  const was = await top()
-  await link(page, /^Перед пасом/).click()
-  await expect(main(page).getByRole('heading', { level: 1, name: 'Перед пасом' })).toBeVisible()
-  await link(page, 'Оглавление').click()
+  const tabs = main(page).getByRole('navigation', { name: 'Части' }).getByRole('link')
+  const pages = main(page).getByRole('listitem').getByRole('link')
   await expect(main(page).getByRole('heading', { level: 1, name: 'Учебник' })).toBeVisible()
+  await expect(tabs).toHaveCount(7)
+  await expect(pages.and(page.locator('[aria-current]'))).toHaveText(/^Лестница/)
+  await expect(main(page).getByRole('article').getByRole('heading', { name: 'Лестница' })).toBeVisible()
+  let all = 0
+  for (const tab of await tabs.all()) {
+    await tab.click()
+    await expect(tab).toHaveAttribute('aria-current', 'true')
+    await expect(main(page).getByRole('heading', { level: 2, name: await tab.innerText() })).toBeVisible()
+    all += await pages.count()
+  }
+  expect(all).toBe(59)
+})
+
+test('К-4 со страницы в оглавление той же части, на прежнее место прокрутки', async ({ open }) => {
+  const page = await open({ hash: 'book/manual/c2', state: READER })
+  await page.setViewportSize({ width: 390, height: 700 })
+  const top = () => main(page).evaluate((main) => main.scrollTop)
+  await link(page, /^Слабое место группы/).scrollIntoViewIfNeeded()
+  await expect.poll(top).toBeGreaterThan(200)
+  const was = await top()
+  await link(page, /^Слабое место группы/).click()
+  await expect(main(page).getByRole('heading', { level: 1, name: 'Слабое место группы' })).toBeVisible()
+  await expect(main(page).getByText('Ближний бой 12 из 12')).toBeVisible()
+  await link(page, 'Оглавление').click()
+  await expect(page).toHaveURL(/#book\/manual\/c2$/)
+  await expect(main(page).getByRole('heading', { level: 2, name: 'Ближний бой' })).toBeVisible()
   await expect.poll(top).toBe(was)
+})
+
+test('К-4 оглавление стоит рядом со страницей, но не внутри неё', async ({ open }) => {
+  const page = await open({ hash: 'book/manual/ladder', state: READER })
+  await page.setViewportSize({ width: 1481, height: 866 })
+  const pages = main(page).getByRole('listitem').getByRole('link')
+  await expect(pages.and(page.locator('[aria-current="page"]'))).toHaveText(/^Лестница/)
+  await expect(main(page).getByRole('article').getByRole('link', { name: 'Оглавление' })).toHaveCount(0)
+  await link(page, /^Сеть/).first().click()
+  await expect(page).toHaveURL(/#book\/manual\/net$/)
+  await link(page, 'Конец партии').click()
+  await expect(page).toHaveURL(/#book\/manual\/c6$/)
 })
 
 test('К-6 доска: шаги, конец, начало и номера ходов', async ({ open }) => {

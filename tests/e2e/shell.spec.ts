@@ -10,13 +10,17 @@ interface RouteSample {
   heading: string
 }
 const state = STATES[5]!.state
+/** Вход теперь на своей странице, а не в карточке обзора. Без сервера на ней пояснение. */
+const MOVED: Record<string, string> = { 'me/login': 'Аккаунт' }
 
-for (const { hash, after, heading } of readGolden<RouteSample[]>('routes'))
+for (const { hash, after, heading: old } of readGolden<RouteSample[]>('routes')) {
+  const heading = (target === 'new' && MOVED[hash]) || old
   test(`О-4 О-5 адрес «${hash}» открывает «${heading}»`, async ({ open }) => {
     const page = await open({ state, hash })
     await expect(page.getByRole('main').locator('h1, h2').first()).toHaveText(heading)
     await expect.poll(() => new URL(page.url()).hash).toBe(after)
   })
+}
 
 test('О-1 О-4 вкладки меняют адрес, «Назад» и «Вперёд» работают', async ({ open }) => {
   const page = await open({ state })

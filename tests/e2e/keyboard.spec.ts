@@ -15,6 +15,8 @@ const HASHES = [
   'me',
   'me/skills',
   'me/games',
+  'me/settings',
+  'me/login',
 ]
 
 for (const hash of HASHES)

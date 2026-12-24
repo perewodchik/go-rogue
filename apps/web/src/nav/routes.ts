@@ -1,7 +1,7 @@
 // Адреса начинаются с #, а не с #/: старые ссылки вида #g/<партия> должны открываться.
 import { type DistrictId, districts } from '@tropa/content'
 import type { HistoryKind } from '@tropa/protocol'
-import type { BookPlace, Route } from './places.ts'
+import type { AccountTab, BookPlace, Route } from './places.ts'
 
 export interface Address {
   route: Route
@@ -10,6 +10,8 @@ export interface Address {
   /** Что останется в строке браузера. */
   hash: string
 }
+
+const ACCOUNT_TABS: readonly AccountTab[] = ['games', 'skills', 'settings', 'login', 'join']
 
 const decode = (text: string): string => {
   try {
@@ -39,9 +41,12 @@ function parseRoute(screen: string, [first, second]: string[]): Route | null {
     case 'studio':
       return { screen }
     case 'play':
-      return { screen, ...((first === 'friend' || first === 'live') && { section: first }) }
+      return {
+        screen,
+        ...((first === 'friend' || first === 'live' || first === 'bots') && { section: first }),
+      }
     case 'me': {
-      const tab = first === 'games' || first === 'skills' || first === 'login' ? first : undefined
+      const tab = ACCOUNT_TABS.find((known) => known === first)
       return {
         screen: 'account',
         ...(tab && { tab }),

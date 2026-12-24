@@ -1,12 +1,14 @@
 .who {
   display: grid;
-  grid-template-columns: minmax(200px, 38%) minmax(0, 1fr);
+  grid-template-columns: 230px minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   overflow: hidden;
 }
 
 .picture {
   position: relative;
-  min-height: 380px;
+  grid-row: 1 / 3;
+  min-height: 250px;
   background: var(--face-color, var(--ground2));
   overflow: hidden;
 }
@@ -16,32 +18,33 @@
   bottom: -14px;
   left: 50%;
   max-width: none;
-  height: min(360px, 96%);
+  height: 244px;
   transform: translateX(-50%);
 }
 
 .about {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: var(--s-28) var(--s-32) var(--s-28);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-16) var(--s-40);
+  padding: var(--s-24) var(--s-32) var(--s-20);
 }
 
-.about h1 {
-  font-size: var(--t-title-xl);
+.name h1 {
+  font-size: var(--t-hero);
   overflow-wrap: anywhere;
 }
 
-.soft {
+.name p {
   color: var(--soft);
 }
 
 .about dl {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-14) var(--s-16);
-  width: 100%;
-  margin: var(--s-20) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-12) var(--s-32);
+  margin: 0;
 }
 
 .about dt {
@@ -55,140 +58,69 @@
   font: 800 var(--t-title-s) / 1.25 var(--font-display);
 }
 
-.lang {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-8) var(--s-16);
-  width: 100%;
-  margin-top: auto;
-  padding-top: var(--s-16);
-  font-weight: 700;
-}
-
-.edit {
-  display: grid;
-  justify-items: start;
-  gap: var(--s-16);
-  width: 100%;
-  margin-top: var(--s-16);
-}
-
-.edit > :first-child {
-  width: 100%;
-}
-
-.faces {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-14);
-  padding: var(--s-4);
-}
-
-.faces button {
-  border-radius: var(--r-round);
-}
-
-.face {
-  --portrait: 60px;
-}
-
-.faces [aria-checked='true'] .face {
-  outline: 4px solid var(--accent);
-  outline-offset: 3px;
-}
-
-.faces button:hover .face {
-  transform: translateY(-2px);
-}
-
-@media (min-width: 1560px) and (min-height: 900px) {
-  .picture {
-    min-height: 430px;
-  }
-
-  .picture img {
-    height: min(420px, 98%);
-  }
-
-  .about {
-    padding: var(--s-32) var(--s-40) var(--s-32);
-  }
-
-  .about h1 {
-    font-size: var(--t-hero);
-  }
+.trail {
+  margin: 0 var(--s-16) var(--s-16);
 }
 
 @media (max-width: 1239px) {
   .who {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .picture {
-    height: 250px;
-    min-height: 0;
-  }
-
-  .picture img {
-    bottom: -22px;
-    height: 270px;
+    grid-template-columns: 190px minmax(0, 1fr);
   }
 
   .about {
-    padding: var(--s-20) var(--s-24) var(--s-24);
+    padding: var(--s-20) var(--s-24) var(--s-14);
   }
 
-  .about h1 {
-    font-size: var(--t-title-l);
-  }
-}
-
-@media (max-width: 980px) {
-  .who {
-    grid-template-columns: 250px minmax(0, 1fr);
+  .name h1 {
+    font-size: var(--t-title-xl);
   }
 
-  .picture {
-    height: auto;
-  }
-
-  .picture img {
-    bottom: -14px;
-    height: 300px;
+  .trail {
+    margin: 0 var(--s-8) var(--s-12);
   }
 }
 
 @media (max-width: 760px) {
   .who {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 112px minmax(0, 1fr);
   }
 
   .picture {
-    height: 156px;
+    grid-row: 1;
+    min-height: 132px;
   }
 
   .picture img {
-    top: 2px;
-    bottom: auto;
-    height: 196px;
+    bottom: -10px;
+    height: 128px;
   }
 
   .about {
-    padding: var(--s-16) var(--s-16) var(--s-20);
+    display: contents;
   }
 
-  .about h1 {
-    font-size: var(--t-title-m);
+  .name {
+    align-self: center;
+    padding: var(--s-16);
+  }
+
+  .name h1 {
+    font-size: var(--t-title-l);
   }
 
   .about dl {
-    gap: var(--s-10) var(--s-14);
-    margin: var(--s-14) 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-column: 1 / 3;
+    padding: var(--s-16) var(--s-16) var(--s-8);
   }
 
   .about dd {
     font-size: var(--t-lead);
+  }
+
+  .trail {
+    grid-column: 1 / 3;
+    margin: 0 var(--s-4) var(--s-8);
   }
 }

@@ -3,6 +3,7 @@
   container-type: inline-size;
   display: flex;
   flex-direction: column;
+  height: 100%;
   padding: var(--s-28) var(--s-40) var(--s-20);
 }
 

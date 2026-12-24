@@ -17,7 +17,7 @@ export interface LessonRefs {
 }
 
 /** Если весь текст помещается рядом с доской, показываем его сразу, без складывания. */
-export function useFlat({ sheet, side }: LessonRefs): void {
+export function useFlat({ sheet, side, end }: LessonRefs): void {
   useLayoutEffect(() => {
     let isHere = true
     const fit = () => {
@@ -25,7 +25,9 @@ export function useFlat({ sheet, side }: LessonRefs): void {
       if (!page || !isHere) return
       page.dataset['calm'] = ''
       page.dataset['flat'] = ''
-      const texts = [...page.children].filter((child) => child !== side.current) as HTMLElement[]
+      const texts = [...page.children]
+        .filter((child) => child !== side.current)
+        .flatMap((child) => (child === end.current ? [...child.children] : [child])) as HTMLElement[]
       const height = texts.reduce((sum, child) => sum + child.offsetHeight, 0)
       const isFlat = !!side.current && innerWidth > ONE_COLUMN && height <= side.current.offsetHeight
       if (!isFlat) delete page.dataset['flat']
@@ -39,7 +41,7 @@ export function useFlat({ sheet, side }: LessonRefs): void {
       isHere = false
       removeEventListener('resize', fit)
     }
-  }, [sheet, side])
+  }, [sheet, side, end])
 }
 
 /** Открытый шаг виден целиком: на узком экране над ним прилипает доска, под ним всегда кнопка «Дальше». */

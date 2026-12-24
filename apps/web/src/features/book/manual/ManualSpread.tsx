@@ -1,0 +1,100 @@
+// Учебник как книга: закладки это части, слева оглавление части, справа то, что дал экран.
+import type { Manual, ManualPage, ManualPart } from '@tropa/content'
+import { useI18n } from '@tropa/i18n'
+import { cx } from '@tropa/ui'
+import type { ReactNode } from 'react'
+import type { Saved } from '../../../model/index.ts'
+import { BackLink } from '../BackLink.tsx'
+import book from '../Book.module.css'
+import { toBook, toPage } from '../links.ts'
+import { BookTabs } from '../spread/BookTabs.tsx'
+import { Spread } from '../spread/Spread.tsx'
+import { useIsRoomy, useIsWide } from '../spread/use-is-wide.ts'
+import { PartList } from './PartList.tsx'
+import { isRead, pagesOf, partAddress, partOf } from './parts.ts'
+
+interface PageSpreadProps {
+  manual: Manual
+  page: ManualPage
+  state: Saved
+  className?: string | undefined
+  children: ReactNode
+}
+/** Открытая страница. Оглавление рядом с ней, пока хватает места, иначе в него ведёт ссылка сверху. */
+export function PageSpread({ manual, page, state, className, children }: PageSpreadProps) {
+  const { t } = useI18n()
+  const isWide = useIsWide()
+  const isRoomy = useIsRoomy()
+  const part = partOf(manual, page)
+  const pages = pagesOf(manual, part.pages)
+  const contents = toPage(partAddress(manual, part))
+  return (
+    <div className={cx(book['book'], className)}>
+      <Spread
+        book="manual"
+        bar={
+          <>
+            {isWide && <BackLink {...toBook({ shelf: 'all' })}>{t('Полка')}</BackLink>}
+            {isWide ? (
+              <a className={cx(book['back'], book['plain'])} {...contents}>
+                {t('Оглавление')}
+              </a>
+            ) : (
+              <BackLink {...contents}>{t('Оглавление')}</BackLink>
+            )}
+            <p className={book['where']}>
+              <b>{t(part.title)}</b> {t('{k} из {n}', { k: pages.indexOf(page) + 1, n: pages.length })}
+            </p>
+          </>
+        }
+        tabs={isWide && <PartTabs manual={manual} now={part} />}
+        left={isRoomy && <PartList manual={manual} part={part} state={state} shown={page} isBeside />}
+        right={children}
+      />
+    </div>
+  )
+}
+
+interface ContentsSpreadProps {
+  manual: Manual
+  part: ManualPart
+  left: ReactNode
+  right: ReactNode
+  state: Saved
+}
+/** Книга раскрыта на оглавлении части. */
+export function ContentsSpread({ manual, part, left, right, state }: ContentsSpreadProps) {
+  const { t } = useI18n()
+  const read = manual.pages.filter((page) => isRead(state, page)).length
+  return (
+    <Spread
+      book="manual"
+      bar={
+        <>
+          <BackLink {...toBook({ shelf: 'all' })}>{t('Полка')}</BackLink>
+          <h1 className={book['name']}>{t('Учебник')}</h1>
+          <p className={book['where']}>
+            {read
+              ? t('Прочитано {k} из {n} страницы|Прочитано {k} из {n} страниц|Прочитано {k} из {n} страниц', {
+                  k: read,
+                  n: manual.pages.length,
+                })
+              : t('Страницы можно открывать в любом порядке.')}
+          </p>
+        </>
+      }
+      tabs={<PartTabs manual={manual} now={part} />}
+      left={left}
+      right={right}
+    />
+  )
+}
+
+function PartTabs({ manual, now }: { manual: Manual; now: ManualPart }) {
+  const { t } = useI18n()
+  const tabs = manual.parts.map((part) => ({
+    name: t(part.title),
+    link: toPage(partAddress(manual, part)),
+  }))
+  return <BookTabs label={t('Части')} tabs={tabs} now={manual.parts.indexOf(now)} />
+}

@@ -42,7 +42,14 @@
     padding: var(--s-14) var(--s-14) 84px;
   }
 
-  .tabs {
+  /* Четыре вкладки в одну строку. */
+  .account .tabs {
+    grid-template-columns: repeat(4, auto);
+    gap: 0;
     margin-bottom: var(--s-12);
+  }
+
+  .account .tabs button {
+    padding-inline: var(--s-6);
   }
 }

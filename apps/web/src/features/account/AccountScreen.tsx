@@ -1,26 +1,37 @@
-// Аккаунт: обзор, партии и навыки.
+// Аккаунт: обзор, партии, навыки и настройки. Вход и регистрация на отдельной странице без вкладок.
 import { useI18n } from '@tropa/i18n'
 import { Page, Tabs } from '@tropa/ui'
 import type { ReactNode } from 'react'
-import { type Route, turnTo } from '../../nav/index.ts'
+import { type AccountTab, type Route, turnTo } from '../../nav/index.ts'
 import styles from './AccountScreen.module.css'
+import { EntryPage } from './entry/EntryPage.tsx'
 import { GamesLog } from './games/GamesLog.tsx'
 import { Home } from './home/Home.tsx'
+import { SettingsPage } from './settings/SettingsPage.tsx'
 
 type AccountRoute = Extract<Route, { screen: 'account' }>
-type Section = 'home' | 'games' | 'skills'
+type Section = 'home' | Exclude<AccountTab, 'login' | 'join'>
 export interface AccountScreenProps {
   tab: AccountRoute['tab']
   /** Какие партии показать на вкладке «Партии». */
   kind: AccountRoute['kind']
-  /** Навыки рисует другой экран: целиком и коротко для обзора. */
+  /** Навыки рисует другой экран: целиком, один совет и коротко для обзора. */
   skills: ReactNode
+  advice: ReactNode
   brief: ReactNode
+  /** Открыть форму замечания. */
+  onNote(): void
 }
 
-export function AccountScreen({ tab, kind, skills, brief }: AccountScreenProps) {
+export function AccountScreen({ tab, kind, skills, advice, brief, onNote }: AccountScreenProps) {
   const { t } = useI18n()
-  const active: Section = tab === 'games' || tab === 'skills' ? tab : 'home'
+  if (tab === 'login' || tab === 'join')
+    return (
+      <Page className={styles['account']}>
+        <EntryPage isNew={tab === 'join'} />
+      </Page>
+    )
+  const active: Section = tab ?? 'home'
   const change = (next: Section) => {
     turnTo({ screen: 'account', ...(next !== 'home' && { tab: next }) })
     document.querySelector('main')!.scrollTop = 0
@@ -34,13 +45,15 @@ export function AccountScreen({ tab, kind, skills, brief }: AccountScreenProps) 
           { id: 'home', label: t('Обзор') },
           { id: 'games', label: t('Партии') },
           { id: 'skills', label: t('Навыки') },
+          { id: 'settings', label: t('Настройки') },
         ]}
         active={active}
         onChange={change}
       />
-      {active === 'home' && <Home toLogin={tab === 'login'} skills={brief} />}
+      {active === 'home' && <Home advice={advice} skills={brief} />}
       {active === 'games' && <GamesLog kind={kind} />}
       {active === 'skills' && skills}
+      {active === 'settings' && <SettingsPage onNote={onNote} />}
     </Page>
   )
 }

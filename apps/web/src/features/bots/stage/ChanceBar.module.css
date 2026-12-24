@@ -1,0 +1,22 @@
+.chance p {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--s-6);
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+
+.chance b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Чёрная часть слева, белая справа, как чаши у доски. */
+.chance i {
+  display: block;
+  height: 16px;
+  border-radius: var(--r-12);
+  background: linear-gradient(90deg, var(--stone-flat-black) var(--share), var(--rival) 0);
+  box-shadow: inset 0 0 0 var(--ring-2) var(--line);
+
+  --stone-flat-black: var(--done-top);
+}

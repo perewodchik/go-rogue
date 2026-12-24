@@ -1,14 +1,13 @@
 import { useI18n } from '@tropa/i18n'
 import { type FormEvent, useRef, useState } from 'react'
 import { chosenName, login, register } from '../../../model/index.ts'
-import { goAfterLogin } from '../../../nav/index.ts'
 import { type Flaw, flawOf, useFlaw } from './use-flaw.ts'
 
 /** Набранное переживает смену языка. Пароль не запоминаем. */
-export const draft = { isNew: false, login: '', name: '' }
+const draft = { login: '', name: '' }
 type Name = 'login' | 'password'
 
-/** Что человек набрал и что будет по кнопке. */
+/** Что человек набрал и что будет по кнопке. После входа страница уходит сама. */
 export function useEntry(isNew: boolean) {
   const { t } = useI18n()
   const form = useRef<HTMLFormElement>(null)
@@ -29,7 +28,6 @@ export function useEntry(isNew: boolean) {
     try {
       await (isNew ? register({ ...who, name: name.trim() || who.login }) : login(who))
       Object.assign(draft, { login: '', name: '' })
-      goAfterLogin()
     } catch (reason) {
       setBusy(false)
       setFlaw(flawOf(reason))

@@ -1,27 +1,6 @@
 /* Общее у страницы и памятки: заголовок, «Попробовать», «Рядом», переход дальше. */
-.lead .top {
-  justify-content: space-between;
-  margin-bottom: var(--s-2);
-}
-
-.where {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s-10);
-  font-weight: 800;
-  font-size: var(--t-small);
-  color: var(--soft);
-  text-align: right;
-}
-
-.where small {
-  font-size: var(--t-caption);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 .lead {
-  padding-top: var(--s-12);
+  padding-top: var(--s-20);
 }
 
 .lead h1 {
@@ -192,7 +171,7 @@
 
 @media (max-width: 760px) {
   .lead {
-    padding-top: var(--s-8);
+    padding-top: var(--s-14);
   }
 
   .lead h1 {

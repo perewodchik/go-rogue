@@ -21,15 +21,12 @@ export interface Fonts {
 const property = (rule: string, name: string) =>
   rule.match(new RegExp(`${name}\\s*:\\s*([^;}]+)`))?.[1]?.trim()
 
+/** Сборщик пишет U+0000-00FF коротко: U+??. Вопрос заменяет любую цифру. */
 function covers(range: string | undefined, code: number): boolean {
   if (!range) return true
   return range.split(',').some((part) => {
-    const [from, to] = part
-      .trim()
-      .replace(/^U\+/i, '')
-      .split('-')
-      .map((hex) => parseInt(hex, 16))
-    return code >= from! && code <= (to ?? from!)
+    const [from, to = from] = part.trim().replace(/^U\+/i, '').split('-')
+    return code >= parseInt(from!.replace(/\?/g, '0'), 16) && code <= parseInt(to!.replace(/\?/g, 'F'), 16)
   })
 }
 

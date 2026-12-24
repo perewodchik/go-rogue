@@ -1,0 +1,133 @@
+.verdict {
+  margin-top: var(--s-12);
+}
+
+.checks {
+  display: grid;
+  gap: var(--s-6);
+  margin: var(--s-14) 0 var(--s-24);
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  align-items: start;
+  gap: var(--s-10);
+  line-height: 1.5;
+}
+
+.checks i {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--r-round);
+  background: var(--line);
+  font-style: normal;
+  font-weight: 800;
+}
+
+.checks [data-verdict='right'] i {
+  background: var(--ok);
+  color: var(--paper);
+}
+
+.checks [data-verdict='wrong'] i {
+  background: var(--bad);
+  color: var(--paper);
+}
+
+.checks [data-verdict='wrong'] span {
+  font-weight: 800;
+}
+
+.note {
+  margin-bottom: var(--s-12);
+  color: var(--soft);
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+
+.ladder {
+  display: grid;
+  gap: var(--s-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ladder li {
+  --portrait: 36px;
+
+  display: grid;
+  grid-template-columns: 36px 84px minmax(0, 1fr) 104px;
+  align-items: center;
+  gap: var(--s-10);
+}
+
+.ladder li > small {
+  grid-column: 3 / -1;
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.ladder output {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ladder output small {
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 600;
+}
+
+/* Посередине ноль: слабые уходят влево, сильные вправо. */
+.bar {
+  position: relative;
+  height: 28px;
+  border-radius: var(--r-6);
+  background: linear-gradient(var(--soft), var(--soft)) 50% 0 / 2px 100% no-repeat var(--paper2);
+}
+
+.value,
+.error {
+  position: absolute;
+}
+
+.value {
+  inset: 4px auto 4px var(--from);
+  width: calc(var(--to) - var(--from));
+  border-radius: var(--r-6);
+  background: var(--accent);
+}
+
+.error {
+  top: 50%;
+  left: var(--low);
+  width: calc(var(--high) - var(--low));
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .ladder li {
+    grid-template-columns: 36px 1fr auto;
+    gap: var(--s-4) var(--s-10);
+  }
+
+  .ladder output {
+    grid-row: 1;
+    grid-column: 3;
+  }
+
+  .bar {
+    grid-column: 1 / -1;
+    height: 20px;
+  }
+}

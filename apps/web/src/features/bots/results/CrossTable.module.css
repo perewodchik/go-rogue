@@ -1,0 +1,69 @@
+.note {
+  max-width: 75ch;
+  margin: var(--s-6) 0 var(--s-16);
+  color: var(--soft);
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.scroll table {
+  border-spacing: 4px;
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.scroll th {
+  font-weight: 800;
+}
+
+/* Имена остаются на месте, пока таблицу листают вбок. */
+.scroll tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: var(--z-raised);
+  padding-right: var(--s-12);
+  background: var(--paper);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.scroll thead th {
+  --portrait: 44px;
+
+  vertical-align: bottom;
+}
+
+.scroll thead i {
+  margin: 0 auto var(--s-4);
+}
+
+.scroll thead span {
+  font-size: var(--t-caption);
+  white-space: nowrap;
+}
+
+.scroll tbody td {
+  min-width: 62px;
+  height: 44px;
+  border-radius: var(--r-12);
+  background: color-mix(in srgb, var(--tint, var(--paper2)) var(--much, 0%), var(--paper2));
+  font-weight: 800;
+  text-align: center;
+}
+
+.scroll tbody .self {
+  background: repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 8px);
+}
+
+.scroll tbody .none {
+  color: var(--soft);
+}
+
+.reset {
+  max-width: 520px;
+  margin-top: var(--s-20);
+}

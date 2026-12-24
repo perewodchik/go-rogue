@@ -62,6 +62,7 @@ interface SavedState {
 | `tropa.guest` | Прогресс гостя, который был здесь до входа |
 | `tropa.left.<логин>` | Неотправленный прогресс, если вход закончился с другого устройства |
 | `tropa.ogs`, `tropa.pkce` | Вход в OGS |
+| `tropa.bots.v1` | Счёт турниров между ботами |
 | IndexedDB `tropa-feedback` | Черновик замечания, неотправленные, последние 60 снимков |
 
 Все имена остаются. Доступ к ним есть только у `platform/storage.ts` и модуля, которому ключ принадлежит.
@@ -73,11 +74,12 @@ interface SavedState {
 | пусто, `#trail`, `#trail/<район>` | Тропа |
 | `#book` | Полка |
 | `#book/notes`, `#book/notes/<n>`, `#book/notes/c<глава>` | Записки |
-| `#book/manual`, `#book/manual/<страница>` | Учебник |
+| `#book/manual`, `#book/manual/c<часть>`, `#book/manual/<страница>` | Учебник |
 | `#drills` | Задачи |
-| `#play`, `#play/friend`, `#play/live` | Играть |
+| `#play`, `#play/friend`, `#play/live`, `#play/bots` | Играть, последний это турниры ботов |
 | `#studio` | Мастерская |
-| `#me`, `#me/games`, `#me/games/<вид>`, `#me/skills`, `#me/login` | Аккаунт |
+| `#me`, `#me/games`, `#me/games/<вид>`, `#me/skills`, `#me/settings` | Аккаунт |
+| `#me/login`, `#me/join` | Вход и регистрация, отдельная страница |
 | `#g/<партия>` | Стол поверх вкладки «Играть»: партия по ссылке или запись |
 
 ```ts

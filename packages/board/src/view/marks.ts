@@ -2,7 +2,7 @@ import type { Color, Point } from '@tropa/go'
 import type { BoardLook } from '../looks/boards.ts'
 import { parseColor } from '../matter/math.ts'
 import { spot } from '../matter/shadow.ts'
-import { type Frame, seatOf, spotOf, type Spot } from './frame.ts'
+import type { Frame, Spot } from './frame.ts'
 
 export type Mark =
   | { point: Point; kind: 'dot' | 'last' | 'ring' | 'good' | 'cross'; color?: string }
@@ -22,6 +22,8 @@ export interface MarkScene {
   frame: Frame
   board: BoardLook
   colors: Accent
+  /** Середина того, на чём метка: камня, если он лежит, иначе пункта. */
+  placeOf(point: Point): Spot
   /** Камень, который уже лёг на пункт. */
   stoneAt(point: Point): Color | undefined
   /** Камень на пункте, даже если ещё летит. */
@@ -51,7 +53,7 @@ function circle(pen: Pen, { x, y }: Spot, radius: number): void {
   pen.arc(x, y, radius, 0, 7)
 }
 
-export function drawLast(scene: MarkScene, point: Point, at = seatOf(scene.frame, point)): void {
+export function drawLast(scene: MarkScene, point: Point, at = scene.placeOf(point)): void {
   const { pen, frame } = scene
   pen.strokeStyle = hue(scene, point)
   pen.lineWidth = Math.max(2, frame.cell * 0.06)
@@ -62,7 +64,7 @@ export function drawLast(scene: MarkScene, point: Point, at = seatOf(scene.frame
 export function drawMark(scene: MarkScene, mark: Mark): void {
   const { pen, frame, stoneAt } = scene
   const taken = !!stoneAt(mark.point)
-  const at = taken ? seatOf(frame, mark.point) : spotOf(frame, mark.point)
+  const at = scene.placeOf(mark.point)
   pen.lineWidth = Math.max(2, frame.cell * 0.07)
   pen.strokeStyle = pen.fillStyle = mark.color || ink(scene, mark.point)
   if (mark.kind === 'text') drawText(scene, mark.text, at, taken)

@@ -1,6 +1,6 @@
 import type { Note } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { ButtonLink, cx, Icon, Portrait } from '@tropa/ui'
+import { ButtonLink, Icon, Portrait } from '@tropa/ui'
 import { type CSSProperties, useEffect } from 'react'
 import { artUrl, faceOf, markRead, setBookmark } from '../../../model/index.ts'
 import { toNote } from '../links.ts'
@@ -10,10 +10,10 @@ import { NoteBody } from './NoteBody.tsx'
 import styles from './NoteText.module.css'
 
 /** Сама записка. Нет её: кто отдаст. */
-export function NoteText({ open, className }: { open: OpenNotes; className?: string | undefined }) {
+export function NoteText({ open }: { open: OpenNotes }) {
   const { shown, have } = open
   return (
-    <article className={cx(styles['text'], className)}>
+    <article className={styles['text']}>
       {shown ? <Read note={shown} next={have[have.indexOf(shown) + 1]} /> : <Missing open={open} />}
     </article>
   )

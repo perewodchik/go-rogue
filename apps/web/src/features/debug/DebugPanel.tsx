@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { readJson, writeJson } from '../../platform/index.ts'
+import { BookTab } from './book/BookTab.tsx'
 import styles from './DebugPanel.module.css'
 import { dragging, placeAt, type Spot } from './drag.ts'
 import { Act } from './parts.tsx'
@@ -10,7 +11,7 @@ import { ProgressTab } from './progress/ProgressTab.tsx'
 import { TableTab } from './table/TableTab.tsx'
 import { TrailTab } from './trail/TrailTab.tsx'
 
-const TABS = { trail: 'Тропа', table: 'Стол', progress: 'Прогресс' }
+const TABS = { trail: 'Тропа', book: 'Книга', table: 'Стол', progress: 'Прогресс' }
 interface Look {
   spot: Spot
   tab: keyof typeof TABS
@@ -57,6 +58,7 @@ export function DebugPanel() {
       </header>
       <div className={styles['body']}>
         {tab === 'trail' && <TrailTab />}
+        {tab === 'book' && <BookTab />}
         {tab === 'table' && <TableTab />}
         {tab === 'progress' && <ProgressTab />}
       </div>

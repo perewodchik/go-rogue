@@ -7,8 +7,9 @@ import type { Saved } from '../../model/index.ts'
 import { frameOf, vistaOf } from './layout/frame.ts'
 import type { Box } from './layout/geometry.ts'
 import { layPlain } from './layout/lay-plain.ts'
-import { layRoad } from './layout/lay-road.ts'
+import { layRoad, type Place } from './layout/lay-road.ts'
 import type { Ruler } from './layout/ruler.ts'
+import type { LayTail } from './layout/tail.ts'
 import { stopsOf } from './stops.ts'
 import { terrains } from './terrain.ts'
 
@@ -54,10 +55,34 @@ export const districtOf = (id: Sample['id']) => districts.find((one) => one.id =
 /** Телефонная дорога с подписями: она разложена не так, как в прототипе, находки 17 и 18. */
 export const isRelaid = ({ id, width }: Sample): boolean => width <= 760 && !!districtOf(id).steps.length
 
+/**
+ * Конец дороги, как в прототипе. В приложении ворота нарочно стоят посередине страницы, замечание 7.
+ * С этим концом сверяется всё остальное.
+ */
+export const oldTail: LayTail = (x, y, { phone, width }) => {
+  const narrow = width < 900
+  const turn = phone ? 74 : narrow ? 124 : 138
+  const side = -Math.sign(x) || 1
+  const bottom = y + (phone ? 262 : 268)
+  const points = [y, y + 60, bottom].map((down) => ({ x, y: down }))
+  for (let i = 1; i <= 26; i++) {
+    const angle = (Math.PI * i) / 26
+    points.push({ x: x + side * turn * (1 - Math.cos(angle)), y: bottom + Math.sin(angle) * turn * 1.04 })
+  }
+  const gate = { x: x + side * 2 * turn, y: bottom - 34, side, scale: phone ? 0.74 : narrow ? 0.94 : 1.08 }
+  points.push({ x: gate.x, y: gate.y - 8 })
+  return { points, gate, low: bottom + turn * 1.04 + 50 }
+}
+
 /** Раскладка для строки образца. */
-export function lay({ id, width, obstacles }: Sample) {
+export function lay({ id, width, obstacles }: Sample, tail?: LayTail) {
   const frame = frameOf(width)
-  const place = { frame, vista: vistaOf(frame, terrains[id]), terrain: terrains[id] }
+  const place: Place = {
+    frame,
+    vista: vistaOf(frame, terrains[id]),
+    terrain: terrains[id],
+    ...(tail && { tail }),
+  }
   const district = districtOf(id)
   return district.steps.length
     ? layRoad(stopsOf(state, district, i18n.now), place, ruler)

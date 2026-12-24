@@ -4,7 +4,6 @@ import { useI18n } from '@tropa/i18n'
 import { cx } from '@tropa/ui'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { getSaved, markRead, setBookmark } from '../../../model/index.ts'
-import book from '../Book.module.css'
 import { DiagramBoard } from '../player/DiagramBoard.tsx'
 import { MovePlayer } from '../player/MovePlayer.ts'
 import { PlayerBar } from '../player/PlayerBar.tsx'
@@ -12,6 +11,7 @@ import { useMoveKeys } from '../player/use-move-keys.ts'
 import styles from './Glance.module.css'
 import { Lead, type ManualPageProps, Near, NextPage } from './ManualParts.tsx'
 import parts from './ManualPage.module.css'
+import { PageSpread } from './ManualSpread.tsx'
 import { practiceOf } from './practice.ts'
 import { PracticeList } from './PracticeList.tsx'
 
@@ -24,21 +24,19 @@ export function GlancePage({ manual, page }: ManualPageProps) {
   }, [page])
   const tasks = practiceOf(page, state, i18n)
   return (
-    <div className={cx(book['book'], parts['root'], styles['root'], styles['glance'])}>
-      <div className={book['binding']}>
-        <div className={cx(book['sheet'], styles['sheet'])}>
-          <Lead manual={manual} page={page} />
-          <Cards page={page} />
-          <footer>
-            {tasks.length > 0 && <PracticeList tasks={tasks} className={styles['practice']} />}
-            <Near manual={manual} page={page} className={styles['near']} />
-            <div className={cx(parts['foot'], styles['foot'])}>
-              <NextPage manual={manual} page={page} className={styles['main']} />
-            </div>
-          </footer>
-        </div>
-      </div>
-    </div>
+    <PageSpread manual={manual} page={page} state={state}>
+      <article className={cx(parts['root'], styles['root'], styles['glance'])}>
+        <Lead page={page} />
+        <Cards page={page} />
+        <footer>
+          {tasks.length > 0 && <PracticeList tasks={tasks} className={styles['practice']} />}
+          <Near manual={manual} page={page} className={styles['near']} />
+          <div className={cx(parts['foot'], styles['foot'])}>
+            <NextPage manual={manual} page={page} className={styles['main']} />
+          </div>
+        </footer>
+      </article>
+    </PageSpread>
   )
 }
 

@@ -1,235 +1,37 @@
-/* Оглавление учебника. */
-.contents .sheet {
-  min-height: calc(var(--view) - 80px);
-  padding: var(--s-20) var(--s-40) var(--s-32);
-}
-
-.head {
+/* Правая страница оглавления: с чего продолжить. */
+.opening {
+  position: sticky; /* список слева бывает длиннее экрана, а начало страницы видно всегда */
+  top: 0;
   display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 0 var(--s-24);
+  align-content: center;
+  justify-items: center;
+  gap: var(--s-24);
+  height: calc(var(--view) - 136px - var(--ribbon, 0px));
+  padding: var(--s-28) var(--s-40);
 }
 
-.head .back {
-  grid-column: 1 / -1;
-  justify-self: start;
+.opening .board {
+  width: min(100%, 460px, calc(var(--view) - 390px - var(--ribbon, 0px)));
+  min-width: 220px;
 }
 
-.head h1 {
-  margin-top: var(--s-4);
+.opening > div:last-child {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-10);
+  max-width: 52ch;
+  text-align: center;
 }
 
-.head > p {
-  grid-column: 1;
-  margin-top: var(--s-6);
+.opening h2 {
+  font-size: var(--t-title-l);
 }
 
-.head .main {
-  grid-area: 2 / 2 / span 2;
+.go {
+  margin-top: var(--s-10);
 }
 
-.head .main svg {
-  width: 20px;
-  height: 20px;
-}
-
-.jump {
-  grid-column: 1 / -1;
-  display: none;
-  flex-wrap: wrap;
-  gap: var(--s-8);
+.go.wide {
+  width: 100%;
   margin-top: var(--s-16);
-}
-
-.jump button {
-  min-height: 44px;
-  padding: var(--s-6) var(--s-16) var(--s-8);
-  border-radius: var(--r-12);
-  background: var(--paper2);
-  font-weight: 800;
-}
-
-.jump button:hover {
-  background: var(--line);
-}
-
-.part {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: var(--s-8) var(--s-32);
-  margin-top: var(--s-24);
-  padding-top: var(--s-24);
-  border-top: 3px solid var(--line);
-  scroll-margin-top: calc(var(--top) - 12px);
-}
-
-.part header p {
-  margin-top: var(--s-6);
-  font-size: var(--t-small);
-  line-height: 1.4;
-  color: var(--soft);
-}
-
-.part .count {
-  display: flex;
-  align-items: center;
-  gap: var(--s-6);
-  font-weight: 800;
-}
-
-.count svg {
-  width: 20px;
-  height: 20px;
-  color: var(--ok);
-}
-
-.root .part ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-  gap: var(--s-4) var(--s-12);
-  align-content: start;
-  margin: calc(-1 * var(--s-8)) calc(-1 * var(--s-10)) 0;
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  gap: var(--s-14);
-  height: 100%;
-  min-height: 72px;
-  padding: var(--s-6) var(--s-12) var(--s-6) var(--s-6);
-  border-radius: var(--r-16);
-  line-height: 1.22;
-  transition: background var(--time-hover);
-}
-
-.row span {
-  flex: 1;
-}
-
-.row b {
-  font-weight: 800;
-}
-
-.row small {
-  display: block;
-  margin-top: var(--s-2);
-  font-size: var(--t-caption);
-  font-weight: 700;
-  color: var(--soft);
-}
-
-.row:hover {
-  background: var(--paper2);
-}
-
-.thumb {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  border-radius: var(--r-12);
-  background: var(--paper2);
-  transition: background var(--time-hover);
-}
-
-.thumb .board {
-  width: 56px;
-  height: 56px;
-}
-
-.row:hover .thumb {
-  background: var(--paper);
-}
-
-[data-tone='dark'] .row .thumb {
-  background: var(--leaf);
-  color: var(--leaf-ink);
-}
-
-.row em {
-  flex: none;
-  display: grid;
-  color: var(--ok);
-}
-
-.row em svg {
-  width: 22px;
-  height: 22px;
-}
-
-.row[aria-current] {
-  background: var(--cloth);
-  color: var(--cloth-ink);
-}
-
-.row[aria-current] .thumb {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.row[aria-current] :is(em, small) {
-  color: inherit;
-}
-
-@media (max-width: 1239px) {
-  .part {
-    grid-template-columns: 1fr;
-  }
-
-  .root .part ul {
-    margin-top: var(--s-4);
-  }
-}
-
-@media (max-width: 760px) {
-  .head h1 {
-    font-size: var(--t-title-l);
-  }
-
-  .contents .sheet {
-    padding: var(--s-10) var(--s-16) var(--s-32);
-    padding-bottom: 86px;
-  }
-
-  .head {
-    grid-template-columns: 1fr;
-  }
-
-  .head .main {
-    grid-area: auto;
-    margin-top: var(--s-16);
-  }
-
-  .root .part ul {
-    grid-template-columns: 1fr;
-    margin-inline: calc(-1 * var(--s-6));
-    gap: 0;
-  }
-
-  .row {
-    min-height: 60px;
-  }
-
-  .thumb {
-    width: 52px;
-    height: 52px;
-  }
-
-  .thumb .board {
-    width: 48px;
-    height: 48px;
-  }
-
-  .jump {
-    display: flex;
-    gap: var(--s-6);
-  }
-
-  .jump button {
-    padding-inline: var(--s-12);
-    font-size: var(--t-small);
-  }
 }

@@ -20,9 +20,18 @@ export function standAt(id: string | null): void {
   const passed = route.slice(0, end).map((step): [string, 1] => [step.id, 1])
   change({ done: Object.fromEntries([...others, ...passed]) })
 }
-export function holdNote({ id }: Note, isHeld: boolean): void {
-  const others = getSaved().notes.filter((known) => known !== id)
-  change({ notes: isHeld ? [...others, id] : others })
+/** Отдать записки или забрать обратно. */
+export function holdNotes(list: readonly Note[], isHeld: boolean): void {
+  const ids = list.map(({ id }) => id)
+  const others = getSaved().notes.filter((known) => !ids.includes(known))
+  change({ notes: isHeld ? [...others, ...ids] : others })
+}
+/** Отметить страницы учебника прочитанными или забыть. */
+export function holdPages(pages: readonly string[], isRead: boolean): void {
+  const ids = new Set(pages.map((page) => `manual/${page}`))
+  const others = Object.entries(getSaved().read).filter(([id]) => !ids.has(id))
+  const marks = isRead ? [...ids].map((id): [string, 1] => [id, 1]) : []
+  change({ read: Object.fromEntries([...others, ...marks]) })
 }
 export const forgetMistakes = (): void => change({ fix: [] })
 

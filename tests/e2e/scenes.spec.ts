@@ -1,4 +1,4 @@
-// Каждая сцена рядом со своей копией из прототипа: чаши, свет, полёт камней, листья и круги на воде.
+// Каждая сцена рядом со своей копией из прототипа: свет, полёт камней, листья и круги на воде.
 import { expect, test, type Page } from '@playwright/test'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -94,6 +94,10 @@ for (const id of SCENES)
     })
     await pages[1]!.addScriptTag({ content: code.script })
     await pages[1]!.addStyleTag({ content: code.styles })
+    // Камни в чашах нарисованы заново, замечание 11: их проверяет pile.test.ts. Здесь чаши прозрачны с обеих
+    // сторон, а место под них и полёт камня из чаши и в крышку сверяются по-прежнему.
+    for (const page of pages)
+      await page.addStyleTag({ content: 'canvas[class*="bowls"] { visibility: hidden; }' })
     const judge = await context.newPage()
     for (const light of [true, false]) {
       const [before, after] = [

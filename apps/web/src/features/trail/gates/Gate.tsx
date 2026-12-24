@@ -2,9 +2,8 @@ import { type District, people } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Button, cx, Portrait } from '@tropa/ui'
 import { faceOf, isDone, type Saved } from '../../../model/index.ts'
-import type { Frame } from '../layout/frame.ts'
 import type { RoadLayout } from '../layout/types.ts'
-import { isTicketBeside, ticketWidth } from '../page-height.ts'
+import { ticketWidth } from '../page-height.ts'
 import type { Travel } from '../travel.ts'
 import { Arch } from './Arch.tsx'
 import about from '../StepAbout.module.css'
@@ -46,21 +45,9 @@ export function Gate({ here, next, state, layout, onTravel }: GateProps) {
   )
 }
 
-/** Карточка сбоку от ворот, а где тесно, под ними. */
-function ticketPlace(layout: RoadLayout) {
-  const { gate, frame, low } = layout
-  const width = ticketWidth(frame)
-  const isBeside = isTicketBeside(layout)
-  const x = isBeside
-    ? gate.x + gate.side * (150 * gate.scale + 26 + width / 2)
-    : underGate(frame, frame.phone ? 0 : gate.x - gate.side * 60, width)
-  return {
-    left: `calc(var(--cx) + ${Math.round(x)}px)`,
-    top: Math.round(isBeside ? gate.y - 226 * gate.scale : low + 14),
-    width,
-  }
-}
-function underGate(frame: Frame, x: number, width: number): number {
-  const edge = frame.width / 2 - width / 2 - 16
-  return Math.max(-edge, Math.min(edge, x))
-}
+/** Карточка под воротами, на одной оси с ними. */
+const ticketPlace = ({ gate, frame, low }: RoadLayout) => ({
+  left: `calc(var(--cx) + ${Math.round(gate.x)}px)`,
+  top: Math.round(low + 14),
+  width: ticketWidth(frame),
+})

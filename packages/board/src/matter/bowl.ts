@@ -1,6 +1,7 @@
 import type { Color } from '@tropa/go'
 import type { StoneLook } from '../looks/stones.ts'
 import { grain } from './math.ts'
+import { heap, INSIDE, lidful, type Lying, STONE } from './pile.ts'
 import { drawShadow, spot } from './shadow.ts'
 import { stoneTexture } from './stone.ts'
 
@@ -16,7 +17,8 @@ export interface Bowl {
   /** Сколько снятых камней лежит в крышке. Без числа это полная чаша. */
   captured?: number
 }
-const MOST_IN_LID = 19
+/** Тёплая тень внутри дерева. */
+const SHADE = '24,9,6'
 
 /** Чаша с камнями или крышка для снятых. */
 export function drawBowl(pen: Pen, bowl: Bowl): void {
@@ -33,13 +35,13 @@ export function drawBowl(pen: Pen, bowl: Bowl): void {
   disc(pen, r, '#B4663F', '#5E2C1C')
   drawGrain(pen, r, random)
   disc(pen, r * 0.86, '#D08A5C', '#8A4A2E')
-  disc(pen, r * 0.81, full ? '#2E130C' : '#6A3422', full ? '#4A2115' : '#9A5636')
+  disc(pen, r * INSIDE, full ? '#2E130C' : '#6A3422', full ? '#4A2115' : '#9A5636')
   pen.save()
   pen.beginPath()
-  pen.arc(0, 0, r * 0.81, 0, 7)
+  pen.arc(0, 0, r * INSIDE, 0, 7)
   pen.clip()
-  drawPile(pen, bowl, full ? heap(r, random) : lidful(r, captured))
-  if (full) darken(pen, r)
+  drawPile(pen, bowl, full ? heap(random) : lidful(captured, random))
+  drawRimShadow(pen, r, full ? 0.6 : 0.5)
   pen.restore()
   pen.strokeStyle = 'rgba(255,226,196,.55)'
   pen.lineWidth = Math.max(1, r * 0.022)
@@ -75,41 +77,42 @@ function drawGrain(pen: Pen, r: number, random: (i: number) => number): void {
   pen.restore()
 }
 
-type Place = [x: number, y: number]
-function heap(r: number, random: (i: number) => number): Place[] {
-  const jitter = r * 0.25 * 0.5
-  return Array.from({ length: 30 }, (_, i) => {
-    const angle = i * 2.4
-    const far = Math.sqrt(i / 30) * r * 0.72
-    return [
-      Math.cos(angle) * far + (random(i) - 0.5) * jitter,
-      Math.sin(angle) * far + (random(i + 50) - 0.5) * jitter,
-    ]
-  })
+/** Слой за слоем: чем глубже камни, тем меньше до них доходит света. */
+function drawPile(pen: Pen, bowl: Bowl, lying: Lying[]): void {
+  const { r, color } = bowl
+  const top = Math.max(...lying.map(({ layer }) => layer), 0)
+  const deep = color === 'B' ? 0.2 : 0.11
+  for (let layer = 0; layer <= top; layer++) {
+    for (const stone of lying) if (stone.layer === layer) drawLying(pen, bowl, stone)
+    if (layer === top) continue
+    pen.fillStyle = `rgba(${SHADE},${deep * (top - layer)})`
+    pen.fillRect(-r, -r, r * 2, r * 2)
+  }
 }
-function lidful(r: number, count: number): Place[] {
-  return Array.from({ length: Math.min(count, MOST_IN_LID) }, (_, i) => {
-    const angle = i * 2.4 + 0.6
-    const far = i ? Math.sqrt(i / MOST_IN_LID) * r * 0.66 : 0
-    return [Math.cos(angle) * far, Math.sin(angle) * far]
-  })
+function drawLying(pen: Pen, bowl: Bowl, { x, y, squash, toward }: Lying): void {
+  const { r, stones, color, wood, density, captured } = bowl
+  const radius = r * (captured === undefined ? STONE.bowl : STONE.lid)
+  const texture = stoneTexture(stones, color, Math.round(radius * density), pickOf(x, y), wood)
+  const size = texture.width / density
+  drawShadow(pen, { x: x * r, y: y * r, r: radius, lift: 0.12, tint: SHADE, alpha: 1 })
+  pen.save()
+  pen.translate(x * r, y * r)
+  pen.rotate(toward)
+  pen.scale(squash, 1)
+  pen.rotate(-toward)
+  pen.drawImage(texture, -size / 2, -size / 2, size, size)
+  pen.restore()
 }
+/** Рисунок камня зависит от места, поэтому у лежащего он не меняется. */
+const pickOf = (x: number, y: number) => Math.abs(Math.round(x * 97 + y * 61)) % 6
 
-function drawPile(pen: Pen, { r, stones, color, wood, density }: Bowl, places: Place[]): void {
-  const radius = r * 0.25
-  places.forEach(([x, y], i) => {
-    drawShadow(pen, { x, y, r: radius, tint: '20,6,2', alpha: 0.9 })
-    const stone = stoneTexture(stones, color, Math.round(radius * density), i % 5, wood)
-    const size = stone.width / density
-    pen.drawImage(stone, x - size / 2, y - size / 2, size, size)
-  })
-}
-
-/** Стенки чаши закрывают свет. */
-function darken(pen: Pen, r: number): void {
-  const fill = pen.createRadialGradient(r * 0.1, r * 0.14, r * 0.45, 0, 0, r * 0.82)
-  fill.addColorStop(0, 'rgba(20,6,2,0)')
-  fill.addColorStop(1, 'rgba(20,6,2,.36)')
+/** Борт со стороны окна закрывает свет: тень полумесяцем ложится на стенку и крайние камни. */
+function drawRimShadow(pen: Pen, r: number, strength: number): void {
+  const inside = r * INSIDE
+  const fill = pen.createRadialGradient(r * 0.17, r * 0.2, inside * 0.68, r * 0.1, r * 0.12, inside * 1.16)
+  fill.addColorStop(0, `rgba(${SHADE},0)`)
+  fill.addColorStop(0.45, `rgba(${SHADE},${strength * 0.3})`)
+  fill.addColorStop(1, `rgba(${SHADE},${strength})`)
   pen.fillStyle = fill
   pen.fillRect(-r, -r, r * 2, r * 2)
 }

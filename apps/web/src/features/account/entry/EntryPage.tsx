@@ -1,56 +1,71 @@
-// Вход и регистрация: одна карточка, ошибка стоит у своего поля.
+// Вход и регистрация: отдельная страница, одна форма. Ошибка стоит у своего поля.
+import { heroes } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Button, Card, Field, NoteBox, Segmented } from '@tropa/ui'
-import { useEffect, useRef, useState } from 'react'
-import { useAccount } from '../../../model/index.ts'
+import { type CSSProperties, useEffect, useRef } from 'react'
+import { artUrl, useAccount, useSaved } from '../../../model/index.ts'
+import { goAfterLogin, turnTo } from '../../../nav/index.ts'
 import { LangPicker } from '../../../table/index.ts'
-import styles from './EntryCard.module.css'
+import styles from './EntryPage.module.css'
 import { SecretField } from './SecretField.tsx'
-import { draft, useEntry } from './use-entry.ts'
+import { useEntry } from './use-entry.ts'
 
-/** asked: пришли по ссылке «войти», курсор сразу в поле. */
-export function EntryCard({ asked }: { asked: boolean }) {
+export function EntryPage({ isNew }: { isNew: boolean }) {
   const { t } = useI18n()
   const server = useAccount((account) => account.server)
-  if (server === 'off')
-    return (
-      <Card className={styles['entry']}>
-        <h2>{t('Аккаунт')}</h2>
-        <p>{t('Прогресс и партии сохраняются в этом браузере.')}</p>
-        <p className={styles['soft']}>
-          {t(
-            'Аккаунты хранит свой сервер. Дважды щёлкните start.cmd в папке приложения, и здесь появится вход.',
-          )}
-        </p>
+  const isIn = useAccount((account) => !!account.user)
+  const face = useSaved((state) => state.hero.face)
+  // Вошёл сейчас или был внутри с прошлого раза: здесь больше нечего делать.
+  useEffect(() => {
+    if (isIn) goAfterLogin()
+  }, [isIn])
+  const style = { '--card-pad': 0, '--face-color': heroes[face] } as CSSProperties
+  return (
+    <div className={styles['entry']}>
+      <div className={styles['top']}>
+        <Button icon="prev" onClick={goAfterLogin}>
+          {t('Назад')}
+        </Button>
+        <LangPicker />
+      </div>
+      <Card className={styles['card']} style={style}>
+        <div className={styles['picture']}>
+          <img src={artUrl(face)} alt="" />
+        </div>
+        {server === 'off' ? <NoServer /> : <Entry isNew={isNew} />}
       </Card>
-    )
-  const isFocused = asked && server !== 'asking'
-  return <EntryForm key={String(isFocused)} focused={isFocused} />
+    </div>
+  )
 }
 
-function EntryForm({ focused }: { focused: boolean }) {
+function NoServer() {
   const { t } = useI18n()
-  const card = useRef<HTMLElement>(null)
-  const [isNew, setNew] = useState(() => (focused ? (draft.isNew = false) : draft.isNew))
-  useEffect(() => {
-    if (!focused) return
-    card.current!.querySelector('input')!.focus({ preventScroll: true })
-    card.current!.scrollIntoView({ block: 'center' })
-  }, [focused])
-  const choose = (next: boolean) => {
-    draft.isNew = next
-    setNew(next)
-  }
   return (
-    <Card ref={card} className={styles['entry']}>
-      <div className={styles['head']}>
-        <h2>{isNew ? t('Новый аккаунт') : t('Вход в аккаунт')}</h2>
-        <LangPicker className={styles['lang']} />
-      </div>
+    <div className={styles['body']}>
+      <h1>{t('Аккаунт')}</h1>
+      <p>{t('Прогресс и партии сохраняются в этом браузере.')}</p>
+      <p className={styles['soft']}>
+        {t(
+          'Аккаунты хранит свой сервер. Дважды щёлкните start.cmd в папке приложения, и здесь появится вход.',
+        )}
+      </p>
+    </div>
+  )
+}
+
+function Entry({ isNew }: { isNew: boolean }) {
+  const { t } = useI18n()
+  const body = useRef<HTMLDivElement>(null)
+  // Только при открытии: переключатель «Вход, Регистрация» курсор себе оставляет.
+  useEffect(() => body.current!.querySelector('input')!.focus({ preventScroll: true }), [])
+  return (
+    <div ref={body} className={styles['body']}>
+      <h1>{isNew ? t('Новый аккаунт') : t('Вход в аккаунт')}</h1>
       <p className={styles['soft']}>
         {t(
           'С аккаунтом прогресс и история партий доступны на всех ваших устройствах, а друзья видят ваше имя.',
-        )}
+        )}{' '}
+        {isNew && t('Всё, что вы уже прошли здесь, перейдёт в новый аккаунт.')}
       </p>
       <Segmented
         label={t('Вход или регистрация')}
@@ -60,10 +75,10 @@ function EntryForm({ focused }: { focused: boolean }) {
           { value: true, label: t('Регистрация') },
         ]}
         value={isNew}
-        onChange={choose}
+        onChange={(next) => turnTo({ screen: 'account', tab: next ? 'join' : 'login' }, { replace: true })}
       />
       <Fields key={String(isNew)} isNew={isNew} />
-    </Card>
+    </div>
   )
 }
 

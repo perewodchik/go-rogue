@@ -88,13 +88,18 @@ export class PageCopy {
       return true
     }
     const box = element.getBoundingClientRect()
-    const isWithin = (margin: number) =>
-      box.bottom > -margin && box.top < height + margin && box.right > -margin && box.left < width + margin
-    if (!isWithin(MARGIN) && display !== 'inline' && display !== 'contents') {
+    const isNear = ({ top, right, bottom, left }: DOMRect, margin: number) =>
+      bottom > -margin && top < height + margin && right > -margin && left < width + margin
+    // Содержимое бывает больше своей обёртки: у пейзажа тропы она высотой ноль, а рисунок в тысячи точек.
+    const isFar = () =>
+      !isNear(box, MARGIN) &&
+      ![...element.querySelectorAll('*')].some((inner) => isNear(inner.getBoundingClientRect(), MARGIN))
+    // Строчное (inline-flex) пустым не делаем: без текста внутри строка станет выше, и всё ниже съедет.
+    if (!/^(inline|contents)/.test(display) && isFar()) {
       copy.style.cssText += `;box-sizing:border-box;width:${px(box.width)};height:${px(box.height)};min-height:0;visibility:hidden`
       return true
     }
-    if (box.width && isWithin(0) && !element.closest('[inert]')) this.seen.push({ element, box })
+    if (box.width && isNear(box, 0) && !element.closest('[inert]')) this.seen.push({ element, box })
     return false
   }
 

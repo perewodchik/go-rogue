@@ -93,6 +93,8 @@
   --leaf: #fff8e8;
   --leaf-edge: #e2d5ba;
   --leaf-ink: #4a4030;
+  /* Тень у сгиба раскрытой книги. */
+  --fold-shade: rgb(20 16 50 / 13%);
 
   /* Имя персонажа на его цвете. */
   --name-ink: #241436;
@@ -129,6 +131,7 @@
   --ok: #5ed3a2;
   --bad: #ff9aa8;
   --edge: #241845;
+  --fold-shade: rgb(16 8 40 / 50%);
   --step-done: var(--cloth);
   --stone-flat: #e9ddf6;
 }

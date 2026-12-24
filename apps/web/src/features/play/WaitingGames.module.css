@@ -1,67 +1,103 @@
+/* Своя строка между вкладками и соперниками: одна партия во всю ширину, две рядом. */
 .waiting {
   --portrait: 44px;
 
-  display: flex;
-  flex: 1 1 270px;
-  flex-wrap: wrap;
-  gap: var(--s-10);
+  display: grid;
+  flex: 1 0 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: var(--s-10) var(--s-14);
 }
 
 /* Много партий не сдвигают соперников вниз: список листается. */
 .many {
-  max-height: 200px;
+  max-height: 166px;
   padding-bottom: var(--s-4);
   overflow: auto;
   scrollbar-width: thin;
 }
 
+/* Полоса одна, а нажимаются в ней две вещи: вся партия и крестик. */
 .waiting > div {
-  position: relative;
   display: flex;
-  flex: 1 1 270px;
+  align-items: center;
+  min-width: 0;
+  padding: var(--s-6);
+  border-radius: var(--r-16);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
 }
 
-.waiting button {
+.resume {
   display: flex;
   flex: 1;
   align-items: center;
   gap: var(--s-12);
-  padding: var(--s-6) 52px var(--s-6) var(--s-6);
-  border-radius: var(--r-16);
-  background: var(--paper);
+  min-width: 0;
+  padding-right: var(--s-10);
+  border-radius: var(--r-12);
   line-height: 1.25;
   text-align: left;
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
+  transition: background-color var(--time-hover);
 }
 
-.waiting button:hover {
+.resume:hover {
   background: var(--paper2);
 }
 
-.waiting span {
+.resume span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
   color: var(--soft);
   font-size: var(--t-small);
-  font-weight: 500;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.waiting b {
+.resume b {
   display: block;
+  overflow: hidden;
   color: var(--ink);
   font-size: var(--t-body);
+  text-overflow: ellipsis;
 }
 
-.waiting .drop {
-  position: absolute;
-  inset: 0 0 0 auto;
-  justify-content: center;
-  width: 48px;
-  padding: 0;
-  background: none;
-  color: var(--soft);
-  box-shadow: none;
-}
-
-.drop svg {
+.waiting svg {
+  flex: none;
   width: 20px;
   height: 20px;
+}
+
+.resume > svg {
+  transition: transform var(--time-hover);
+}
+
+.resume:hover > svg {
+  transform: translateX(3px);
+}
+
+.resume:active {
+  background: var(--line);
+}
+
+.drop {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: var(--s-6);
+  border-radius: var(--r-12);
+  color: var(--soft);
+  transition: background-color var(--time-hover);
+}
+
+.drop:hover {
+  background: var(--paper2);
+  color: var(--ink);
+}
+
+.drop:active {
+  background: var(--line);
 }

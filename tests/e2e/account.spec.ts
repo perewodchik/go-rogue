@@ -15,15 +15,17 @@ test.afterAll(() => server.stop())
 const PASSWORD = 'тихий пруд 81'
 const someProgress = STATES.at(-1)!.state
 
-async function device(browser: Browser, state: object | null = null): Promise<Page> {
+async function device(browser: Browser, state: object | null = null, hash = 'me/login'): Promise<Page> {
   const context = await browser.newContext({ reducedMotion: 'reduce', locale: 'ru-RU' })
   await keepFonts(context)
   await closeOgs(context)
   const page = await context.newPage()
   await prepare(page, { lang: 'ru', state })
-  await page.goto(`${server.url}#me`)
+  await page.goto(`${server.url}#${hash}`)
   return page
 }
+/** Имя, язык, данные и выход лежат на своей вкладке. */
+const toSettings = (page: Page) => page.getByRole('tab', { name: 'Настройки' }).click()
 const press = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click()
 
 async function register(page: Page, login: string): Promise<void> {
@@ -63,10 +65,10 @@ test('А-5 А-7 регистрация с прогрессом, вход на в
 test('А-2 А-8 имя меняется на месте, пароль, выход и удаление', async ({ browser }) => {
   const home = await device(browser)
   await register(home, 'sveta-two')
-  await press(home, 'Изменить имя и портрет')
+  await toSettings(home)
   await home.getByLabel('Имя', { exact: true }).fill('Светлана')
-  await press(home, 'Готово')
-  await expect(home.getByRole('heading', { name: 'Светлана' })).toBeVisible()
+  await home.keyboard.press('Enter')
+  await expect(home.getByRole('button', { name: 'Аккаунт', exact: true })).toContainText('Светлана')
 
   const phone = await device(browser)
   await login(phone, 'sveta-two')
@@ -79,13 +81,13 @@ test('А-2 А-8 имя меняется на месте, пароль, выхо�
   await press(home, 'Сменить')
   await expect(home.getByText(/^Пароль изменён\./)).toBeVisible()
   await phone.reload()
-  await expect(phone.getByRole('heading', { name: 'Вход в аккаунт' })).toBeVisible()
+  await expect(phone.getByText('Гость на тропе')).toBeVisible()
 
   await press(home, 'Удалить аккаунт')
   await home.getByLabel('Пароль', { exact: true }).fill(next)
   await press(home, 'Удалить')
-  // Форма помнит, что в последний раз здесь регистрировались.
-  await expect(home.getByRole('heading', { name: 'Новый аккаунт' })).toBeVisible()
+  await expect(home.getByText('Гость на тропе')).toBeVisible()
+  await open(phone, 'me/login')
   await login(phone, 'sveta-two', next)
   await expect(phone.getByText('Логин или пароль не подходят.')).toBeVisible()
 })
@@ -130,6 +132,7 @@ test('А-7 А-8 вышли везде: неотправленное ждёт с�
   await phone.context().route('**/api/state', (route) => route.abort())
   await open(phone, 'book/manual/r-before')
   await expect.poll(() => readPages(phone)).toEqual(['manual/r-before'])
+  await open(home, 'me/settings')
   await press(home, 'Выйти на всех устройствах')
   await expect(home.getByText('Выйти везде?')).toBeVisible()
   await press(home, 'Выйти везде')
@@ -141,6 +144,7 @@ test('А-7 А-8 вышли везде: неотправленное ждёт с�
   await expect(phone.getByText('Гость на тропе')).toBeVisible()
   expect(await readPages(phone)).toEqual([])
   const again = sent(phone)
+  await open(phone, 'me/login')
   await login(phone, 'sveta-four')
   await expect(phone.getByRole('heading', { name: 'Света' })).toBeVisible()
   await again
@@ -174,12 +178,16 @@ test('А-6 гость отказался переносить и после вы
   if (target === 'new') {
     // Находка 39: прототип забывал ответ после первого же сохранения.
     const saved = sent(phone)
+    await toSettings(phone)
     await phone.getByText('Координаты на доске').click()
     await saved
     await phone.reload()
     await expect(phone.getByRole('button', { name: 'Выйти', exact: true })).toBeVisible()
+    await open(phone, 'me')
+    await expect(phone.getByText('Логин: sveta-six')).toBeVisible()
     await expect(phone.getByRole('heading', { name: 'Перенести прогресс гостя?' })).toBeHidden()
   }
+  await toSettings(phone)
   await press(phone, 'Выйти')
   await expect(phone.getByText('Гость на тропе')).toBeVisible()
   expect(Object.keys((await savedState(phone)).done ?? {})).toHaveLength(guest)
@@ -197,14 +205,16 @@ test('А-5 набранное переживает смену языка, пар
 })
 
 test('А-9 свои данные скачиваются файлом', async ({ browser }) => {
-  const home = await device(browser, someProgress)
+  const home = await device(browser, someProgress, 'me/settings')
   const download = async () => {
     const [file] = await Promise.all([home.waitForEvent('download'), press(home, 'Скачать мои данные')])
     expect(file.suggestedFilename()).toBe('tropa-go.json')
     return JSON.parse(readFileSync(await file.path(), 'utf8')) as Record<string, unknown>
   }
   expect(Object.keys(await download())).toEqual(['hero', 'state'])
+  await open(home, 'me/login')
   await register(home, 'sveta-seven')
+  await toSettings(home)
   const own = await download()
   expect(Object.keys(own).sort()).toEqual(['account', 'games', 'notes', 'progress'])
   expect(own['account']).toMatchObject({ login: 'sveta-seven', name: 'Света' })
@@ -217,6 +227,7 @@ test('А-10 начать с нуля стирает прогресс и на д�
   await login(phone, 'sveta-eight')
   await expect.poll(async () => Object.keys((await savedState(phone)).done ?? {}).length).toBeGreaterThan(0)
 
+  await toSettings(home)
   await press(home, 'Начать с нуля')
   await press(home, 'Отмена')
   await expect(home.getByText('Стереть прогресс?')).toBeHidden()
@@ -232,6 +243,7 @@ test('А-10 начать с нуля стирает прогресс и на д�
 
 test('А-10 кнопок для проверки в готовом приложении нет', async ({ browser }) => {
   test.skip(target === 'old', 'находка 20: в прототипе они видны всем')
-  const page = await device(browser)
+  const page = await device(browser, null, 'me/settings')
+  await expect(page.getByRole('button', { name: 'Начать с нуля' })).toBeVisible()
   await expect(page.getByRole('button', { name: /Вернуть пример|Открыть два района/ })).toHaveCount(0)
 })

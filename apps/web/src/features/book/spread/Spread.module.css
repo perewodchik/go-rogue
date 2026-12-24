@@ -1,0 +1,286 @@
+/*
+ * Раскрытая книга. Обложка лежит снизу, на ней закладки, на них страницы:
+ * поэтому закладки торчат из-под страниц.
+ */
+.spread {
+  --fold: clamp(290px, 26%, 400px);
+  --tabs: 0px;
+  --rim: var(--s-12);
+  --tuck: 28px; /* сколько закладки спрятано под страницей */
+}
+
+.manual {
+  --cover: var(--cloth);
+  --cover-edge: var(--cloth2);
+  --tab: var(--cloth);
+  --tab-ink: var(--cloth-ink);
+}
+
+.notes {
+  --cover: var(--accent);
+  --cover-edge: var(--accent-2);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4) var(--s-16);
+  min-height: 44px;
+  margin: 0 var(--s-4) var(--s-8) var(--tabs);
+  color: var(--ink);
+}
+
+.volume {
+  position: relative;
+  display: grid;
+}
+
+.cover {
+  --rim-line: color-mix(in srgb, var(--cover-edge), black 35%);
+
+  position: relative;
+  grid-area: 2 / 1;
+  border-radius: var(--r-6);
+  background: var(--cover);
+  /* Тёмный кант: в храме обложка записок одной яркости с фоном. */
+  box-shadow:
+    0 0 0 var(--ring-2) var(--rim-line),
+    0 var(--lift-6) 0 var(--cover-edge),
+    0 var(--lift-6) 0 var(--ring-2) var(--rim-line);
+}
+
+.leaves {
+  position: relative;
+  grid-area: 2 / 1;
+  display: grid;
+  min-width: 0;
+  min-height: calc(var(--view) - 136px);
+  margin: var(--rim) var(--s-16) var(--s-20);
+}
+
+.tabbed .leaves {
+  min-height: calc(var(--view) - 136px - var(--ribbon, 0px));
+}
+
+/* Страница и край стопки под ней: стопка видна сбоку и снизу. */
+.leaf {
+  container-type: inline-size;
+  position: relative;
+  min-width: 0;
+  border-radius: var(--r-6);
+  background: var(--paper);
+  box-shadow:
+    2px 2px 0 var(--line),
+    4px 4px 0 var(--paper),
+    6px 6px 0 var(--line);
+}
+
+.open .leaves {
+  grid-template-columns: var(--fold) minmax(0, 1fr);
+}
+
+/* У сгиба углы круглее: в вырезах сверху и снизу виден корешок. */
+.open .left {
+  border-radius: var(--r-6) var(--r-12) var(--r-12) var(--r-6);
+  box-shadow:
+    -2px 2px 0 var(--line),
+    -4px 4px 0 var(--paper),
+    -6px 6px 0 var(--line);
+}
+
+.open .right {
+  border-radius: var(--r-12) var(--r-6) var(--r-6) var(--r-12);
+}
+
+/* Страница уходит в сгиб: мягкая тень с обеих сторон. */
+.open .left::after,
+.open .right::before {
+  content: '';
+  position: absolute;
+  z-index: var(--z-sheet);
+  inset-block: 0;
+  width: 36px;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.open .left::after {
+  right: 0;
+  background: linear-gradient(to left, var(--fold-shade), transparent);
+}
+
+.open .right::before {
+  left: 0;
+  background: linear-gradient(to right, var(--fold-shade), transparent);
+}
+
+/* Корешок: полоса обложки под сгибом. Поля те же, что у страниц, иначе проценты сгиба разойдутся. */
+.open .cover::before {
+  --spine: 16px;
+
+  content: '';
+  position: absolute;
+  inset: 0 var(--s-16) calc(-1 * var(--lift-6));
+  background: linear-gradient(
+    to right,
+    transparent calc(var(--fold) - var(--spine)),
+    var(--cover-edge) 0 calc(var(--fold) + var(--spine)),
+    transparent 0
+  );
+}
+
+.tabs {
+  position: relative;
+  display: grid;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  background: var(--tab);
+  color: var(--tab-ink);
+  font-size: var(--t-ui);
+  font-weight: 800;
+  line-height: 1.2;
+  /* Светлый кант отделяет закладку и от фона, и от обложки. */
+  box-shadow: 0 0 0 var(--ring-2) var(--leaf);
+}
+
+.manual .tab[aria-current] {
+  --tab: var(--accent);
+  --tab-ink: var(--accent-ink);
+}
+
+/* Глава закрыта: закладка бумажная, цвет района остаётся полоской по краю. */
+.tab.far {
+  background: var(--leaf);
+  color: var(--leaf-ink);
+  box-shadow: 0 0 0 var(--ring-2) var(--leaf-edge);
+}
+
+@media (min-width: 1240px) {
+  .tabbed {
+    --tabs: 156px;
+  }
+
+  .volume {
+    grid-template-columns: var(--tabs) minmax(0, 1fr);
+  }
+
+  .cover,
+  .leaves {
+    grid-column: 2;
+  }
+
+  .tabs {
+    grid-area: 2 / 1;
+    align-content: start;
+    gap: var(--s-10);
+    margin-right: calc(-1 * (var(--s-16) + var(--tuck)));
+    padding-top: var(--s-32);
+  }
+
+  .tab {
+    min-height: 52px;
+    margin-left: var(--s-16);
+    padding: var(--s-6) calc(var(--s-16) + var(--tuck) + var(--s-6)) var(--s-6) var(--s-14);
+    border-radius: var(--r-12) 0 0 var(--r-12);
+    transition: margin var(--time-move);
+  }
+
+  .tab:hover {
+    margin-left: var(--s-8);
+  }
+
+  .tab[aria-current] {
+    min-height: 60px;
+    margin-left: 0;
+  }
+
+  .tab.far {
+    border-left: 8px solid var(--tab);
+    padding-left: var(--s-8);
+  }
+}
+
+@media (max-width: 1239px) {
+  .tabbed {
+    --ribbon: 48px;
+  }
+
+  .tabs {
+    grid-area: 1 / 1;
+    grid-template-columns: repeat(7, 1fr);
+    align-items: end;
+    gap: var(--s-8);
+    margin: 0 var(--s-28) calc(-1 * (var(--rim) + var(--s-10)));
+  }
+
+  .tab {
+    justify-content: center;
+    min-height: 60px;
+    padding: var(--s-6) var(--s-6) calc(var(--rim) + var(--s-14));
+    border-radius: var(--r-12) var(--r-12) 0 0;
+    font-size: var(--t-caption);
+    text-align: center;
+  }
+
+  .tab[aria-current] {
+    min-height: 72px;
+  }
+
+  .tab.far {
+    border-top: 6px solid var(--tab);
+  }
+}
+
+/* Одна страница во всю ширину, закладки лентой: её листают пальцем. */
+@media (max-width: 980px) {
+  .tabs {
+    grid-template-columns: none;
+    grid-auto-columns: max-content;
+    grid-auto-flow: column;
+    overflow-x: auto;
+    padding: var(--s-4) var(--s-2) 0;
+    scrollbar-width: none;
+  }
+
+  .tab {
+    padding-inline: var(--s-14);
+  }
+}
+
+@media (max-width: 760px) {
+  .spread {
+    --rim: var(--s-8);
+  }
+
+  .bar {
+    margin: 0;
+    padding: var(--s-6) var(--s-16);
+  }
+
+  .cover {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .leaves {
+    min-height: calc(var(--view) - 64px);
+    margin: var(--rim) 0 0;
+  }
+
+  .tabbed .leaves {
+    min-height: calc(var(--view) - 126px);
+  }
+
+  .leaf {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .tabs {
+    margin-inline: 0;
+    padding-inline: var(--s-16);
+  }
+}

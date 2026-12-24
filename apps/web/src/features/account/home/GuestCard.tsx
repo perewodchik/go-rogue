@@ -1,11 +1,11 @@
 import { useI18n } from '@tropa/i18n'
-import { Button, Card, cx } from '@tropa/ui'
+import { Button } from '@tropa/ui'
 import { useState } from 'react'
 import { claimGuest, guestLeftover, leaveGuest, useAccount, useSaved } from '../../../model/index.ts'
-import styles from './GuestCard.module.css'
+import styles from './Home.module.css'
 
 /** До входа здесь занимались без аккаунта: предлагаем перенести. */
-export function GuestCard({ className, onMoved }: { className?: string; onMoved(): void }) {
+export function GuestCard({ onMoved }: { onMoved(): void }) {
   const { t } = useI18n()
   useAccount()
   const left = guestLeftover(useSaved())
@@ -23,7 +23,7 @@ export function GuestCard({ className, onMoved }: { className?: string; onMoved(
     onMoved()
   }
   return (
-    <Card className={cx(styles['guest'], className)}>
+    <section className={styles['strip']}>
       <div>
         <h2>{t('Перенести прогресс гостя?')}</h2>
         <p>
@@ -32,10 +32,10 @@ export function GuestCard({ className, onMoved }: { className?: string; onMoved(
       </div>
       <div className={styles['actions']}>
         <Button onClick={leaveGuest}>{t('Не нужно')}</Button>
-        <Button variant="primary" disabled={isBusy} onClick={() => void take()}>
+        <Button disabled={isBusy} onClick={() => void take()}>
           {t('Перенести')}
         </Button>
       </div>
-    </Card>
+    </section>
   )
 }

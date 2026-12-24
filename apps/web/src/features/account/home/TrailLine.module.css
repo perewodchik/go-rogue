@@ -1,0 +1,94 @@
+.line {
+  --portrait: 38px;
+
+  display: grid;
+  gap: var(--s-8);
+  padding: var(--s-12) var(--s-16) var(--s-14);
+  border-radius: var(--r-16);
+  text-align: left;
+}
+
+.line:hover {
+  background: var(--paper2);
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-16);
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.words b {
+  color: var(--ink);
+  font-size: var(--t-body);
+}
+
+.signs {
+  margin-left: auto;
+}
+
+.road {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+}
+
+.part {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--s-6);
+}
+
+/* Место под лицо сверх поровну поделённой дороги: полоски выходят одной длины. */
+.part:not(:last-child) {
+  flex-basis: calc(var(--portrait) + var(--s-6));
+}
+
+.part > i:first-child {
+  flex: 1;
+  height: 12px;
+  border-radius: var(--r-6);
+  background: linear-gradient(var(--cloth) 0 0) 0 0 / calc(var(--done) * 100%) 100% no-repeat var(--line);
+}
+
+.face {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.face.on {
+  outline: 3px solid var(--ok);
+  outline-offset: 1px;
+  filter: none;
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .line {
+    --portrait: 28px;
+
+    padding: var(--s-10) var(--s-12) var(--s-12);
+  }
+
+  .words {
+    gap: 0 var(--s-8);
+    font-size: var(--t-caption);
+  }
+
+  .words b {
+    flex-basis: 100%;
+  }
+
+  .road,
+  .part {
+    gap: var(--s-4);
+  }
+
+  .part > i:first-child {
+    height: 10px;
+  }
+}

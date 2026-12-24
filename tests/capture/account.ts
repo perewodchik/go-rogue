@@ -39,6 +39,8 @@ async function walk(page: Page, login: string, shoot: Shoot): Promise<void> {
   await shoot('register')
   await register(page, login)
   await shoot('in')
+  const settings = page.getByRole('tab', { name: 'Настройки' })
+  if (await settings.count()) await settings.click()
   await button(page, 'Сменить пароль')
   await shoot('password')
   await button(page, 'Сменить')
@@ -75,7 +77,7 @@ async function main(which: 'old' | 'new', filter: string): Promise<void> {
     page.on('pageerror', (error) => failed.push(`${width}: ${error.message}`))
     await page.clock.setFixedTime(NOW)
     await prepare(page, { state: guest, lang: 'ru', chance: 0.37 })
-    await page.goto(`${server.url}#me`)
+    await page.goto(`${server.url}#${which === 'new' ? 'me/login' : 'me'}`)
     await page.addStyleTag({ content: HIDE })
     await page.evaluate(() => document.fonts.ready)
     try {

@@ -183,6 +183,21 @@
   }
 }
 
+/* Рядом с оглавлением доска поменьше: место отдаём кнопкам ходов, у показа остаётся значок. */
+@media (min-width: 1240px) {
+  @container (max-width: 960px) {
+    .side .run {
+      width: 48px;
+      min-width: 0;
+      padding: var(--s-6);
+    }
+
+    .side .run b {
+      display: none;
+    }
+  }
+}
+
 @media (max-width: 980px) {
   .side {
     width: min(100%, max(calc(var(--b) * 0.94), 330px));

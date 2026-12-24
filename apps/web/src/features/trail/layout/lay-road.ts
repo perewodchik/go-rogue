@@ -8,21 +8,27 @@ import { layLabels } from './labels.ts'
 import type { Ruler } from './ruler.ts'
 import { laySigns } from './signs.ts'
 import { layStream } from './stream.ts'
-import { gateObstacle, layTail } from './tail.ts'
+import { gateObstacle, layTail, type LayTail } from './tail.ts'
 import type { Obstacle, PlacedStop, RoadLayout, Stop } from './types.ts'
 
 export interface Place {
   frame: Frame
   vista: Vista
   terrain: Terrain
+  /** Свой конец дороги: им сверяемся с прототипом. */
+  tail?: LayTail
 }
 
-export function layRoad(steps: Stop[], { frame, vista, terrain }: Place, ruler: Ruler): RoadLayout {
+export function layRoad(
+  steps: Stop[],
+  { frame, vista, terrain, tail: toGate = layTail }: Place,
+  ruler: Ruler,
+): RoadLayout {
   const sizes = sizesOf(frame)
   const crossing = crossingOf(steps, terrain)
   const { road, stops } = layArcs(steps, frame, sizes, vista, crossing)
   const last = stops.at(-1)!
-  const tail = layTail(last.x, last.y, frame)
+  const tail = toGate(last.x, last.y, frame, last.r)
   const whole = withLength([...road.filter((point) => point.l < last.l), ...tail.points])
   const soft = softOf(whole, sizes.road)
   const hard: Obstacle[] = [...stonesOf(stops), gateObstacle(tail.gate)]

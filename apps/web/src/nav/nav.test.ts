@@ -1,6 +1,6 @@
 import { beforeEach, expect, test, vi } from 'vitest'
 import { readGolden } from '../../../../tests/support/golden.ts'
-import { close, getPlace, go, markFresh, open } from './navigation.ts'
+import { close, getPlace, go, goAfterLogin, loginThenGame, markFresh, open } from './navigation.ts'
 import { formatRoute, parseAddress } from './routes.ts'
 
 const SCREEN = {
@@ -27,7 +27,10 @@ test.each([
   'book/manual/ladder',
   'me/games/bot',
   'me/login',
+  'me/join',
+  'me/settings',
   'play/live',
+  'play/bots',
   'drills',
 ])('адрес %s собирается обратно', (hash) => expect(formatRoute(parseAddress(hash).route)).toBe(hash))
 
@@ -54,4 +57,20 @@ test('занятие возвращает туда, откуда ушли, и п
   expect(getPlace()).toMatchObject({ origin: '0.05', fresh: null })
   close({ screen: 'trail' })
   expect(pushed).toEqual(['push #play', 'push #trail'])
+})
+
+test('после входа возвращаемся туда, откуда пришли', () => {
+  go({ screen: 'studio' })
+  go({ screen: 'account', tab: 'login' })
+  goAfterLogin()
+  expect(getPlace().route).toEqual({ screen: 'studio' })
+  // Передумали входить и ушли сами: прежнее место забыто.
+  loginThenGame('abc')
+  go({ screen: 'drills' })
+  go({ screen: 'account', tab: 'join' })
+  goAfterLogin()
+  expect(getPlace()).toMatchObject({ route: { screen: 'drills' }, activity: null })
+  loginThenGame('abc')
+  goAfterLogin()
+  expect(getPlace().activity).toMatchObject({ kind: 'game', id: 'abc' })
 })

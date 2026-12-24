@@ -9,7 +9,10 @@ import { Table } from '../support/table.ts'
 
 const state = progressAt(9, 1)
 /** Надписи, по которым виден чужой язык. Имена людей и портреты по-русски не считаем: их нет в списке. */
-const HASHES = ['trail', 'book', 'drills', 'play', 'studio', 'me', 'me/skills', 'play/friend', 'play/live']
+const HASHES = [
+  ...['trail', 'book', 'drills', 'play', 'studio', 'me', 'me/skills', 'me/settings', 'me/login'],
+  ...['play/friend', 'play/live'],
+]
 const openTable = async (page: Page) => {
   await page
     .getByRole('main')
@@ -36,12 +39,12 @@ for (const lang of ['en', 'zh'])
     }
   })
 
-test('О-8 О-11 язык меняют в аккаунте, экран перерисован на том же адресе', async ({ open }) => {
-  const page = await open({ state, hash: 'me' })
+test('О-8 О-11 язык меняют в настройках аккаунта, экран перерисован на том же адресе', async ({ open }) => {
+  const page = await open({ state, hash: 'me/settings' })
   await expect(page.getByRole('navigation').getByRole('radio')).toHaveCount(0)
   await page.getByRole('main').getByRole('radio', { name: 'EN' }).click()
   await expect(page.getByRole('navigation').getByRole('button').first()).toHaveText('Trail')
-  await expect(page).toHaveURL(/#me/)
+  await expect(page).toHaveURL(/#me\/settings$/)
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await page.getByRole('main').getByRole('radio', { name: '中文' }).click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN')

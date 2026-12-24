@@ -18,6 +18,8 @@ interface Scenario {
   colors?: { accent: string; ink: string }
   acts: Act[]
   wait?: number
+  /** Камень под указателем: теперь он ровно над пунктом, замечание 2. Сверяем всё, кроме его клетки. */
+  ghost?: string
 }
 const whole = (size: number) => ({ size, x0: 0, y0: 0, x1: size - 1, y1: size - 1 })
 const BLACK = ['cc', 'dc', 'ec', 'gg', 'ab']
@@ -58,8 +60,8 @@ const SCENARIOS: Scenario[] = [
   },
   { name: 'середина', acts: [['setView', { size: 19, x0: 5, y0: 6, x1: 11, y1: 12 }], set] },
   { name: 'территория', acts: [set, ['territory', { B: ['aa', 'ba', 'cc'], W: ['ie', 'if'] }]] },
-  { name: 'узкое место', width: 300, height: 640, acts: [set, ['ghost', 'ee', 'B']] },
-  { name: 'чужой призрак', acts: [set, ['ghost', 'ef', 'W']] },
+  { name: 'узкое место', width: 300, height: 640, acts: [set, ['ghost', 'ee', 'B']], ghost: 'ee' },
+  { name: 'чужой призрак', acts: [set, ['ghost', 'ef', 'W']], ghost: 'ef' },
   { name: 'падает', acts: [set, ['place', 'ed', 'B', {}]], wait: 90 },
   { name: 'соседи дрожат', acts: [set, ['place', 'ed', 'B', {}]], wait: 230 },
   { name: 'лежит', acts: [set, ['place', 'ed', 'B', {}]], wait: 600 },
@@ -112,6 +114,20 @@ async function run(page: Page, scenario: Scenario, old: boolean): Promise<string
   )
 }
 
+/** Стирает клетку на обоих холстах камней и возвращает, что осталось вокруг. */
+async function around(pages: Page[], point: string): Promise<string[]> {
+  const spot = await pages[1]!.evaluate((point) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    return (window as any).view.spotOf(point) as { x: number; y: number; r: number }
+  }, point)
+  const wipe = ({ x, y, r }: typeof spot) => {
+    const canvas = document.querySelectorAll<HTMLCanvasElement>('#case canvas')[1]!
+    canvas.getContext('2d')!.clearRect(x - r * 1.9, y - r * 1.9, r * 3.8, r * 3.8)
+    return canvas.toDataURL()
+  }
+  return Promise.all(pages.map((page) => page.evaluate(wipe, spot)))
+}
+
 test('доска рисует то же, что прототип', async ({ browser }) => {
   const [server, code] = [
     await servePrototype(),
@@ -131,7 +147,8 @@ test('доска рисует то же, что прототип', async ({ brow
     const [before, after] = [await run(pages[0]!, scenario, true), await run(pages[1]!, scenario, false)]
     expect.soft(before.length).toBe(2)
     expect.soft(after[0] === before[0], `${scenario.name}: дерево и линии`).toBe(true)
-    expect.soft(after[1] === before[1], `${scenario.name}: камни и метки`).toBe(true)
+    const [was, now] = scenario.ghost ? await around(pages, scenario.ghost) : [before[1], after[1]]
+    expect.soft(now === was, `${scenario.name}: камни и метки`).toBe(true)
   }
   const samples = (page: Page, code: string) => page.evaluate((code) => window.eval(code) as string[], code)
   const looks = `{ boards: Tropa.boards.all(), stones: Tropa.stones.all() }`
@@ -148,4 +165,60 @@ test('доска рисует то же, что прототип', async ({ brow
     ),
   )
   server.close()
+})
+
+test('Замечание 2: метка и камень под ней стоят на одной оси', async ({ browser }) => {
+  const code = await bundle(resolve('packages/board/src/index.ts'), 'board')
+  const page = await browser.newPage({ deviceScaleFactor: 2.2 })
+  await page.setContent('<div id="case" style="position:fixed;inset:60px;width:520px;height:540px"></div>')
+  await page.addScriptTag({ content: code.script })
+  const gaps = await page.evaluate(() => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const view = new (window as any).board.BoardView(document.querySelector('#case'), { calm: () => true })
+    type Center = [x: number, y: number]
+    let stones: Center[] = []
+    let rings: Center[] = []
+    let circle: Center = [0, 0]
+    const pen = CanvasRenderingContext2D.prototype
+    const { drawImage, arc, stroke } = pen
+    pen.drawImage = function (...args: unknown[]) {
+      const [, x, y, w, h] = args as number[]
+      stones.push([x! + w! / 2, y! + h! / 2])
+      return Reflect.apply(drawImage, this, args)
+    }
+    pen.arc = function (...args) {
+      circle = [args[0], args[1]]
+      return Reflect.apply(arc, this, args)
+    }
+    pen.stroke = function (...args: unknown[]) {
+      rings.push(circle)
+      return Reflect.apply(stroke, this, args)
+    }
+    /** Насколько круг метки ушёл от середины единственного камня. */
+    const gap = (draw: () => void) => {
+      stones = []
+      rings = []
+      draw()
+      const [stone, ring] = [stones.at(-1)!, rings.at(-1)!]
+      return Math.hypot(stone[0] - ring[0], stone[1] - ring[1])
+    }
+    const points = [...'abcdefghi'].flatMap((x) => [...'abcdefghi'].map((y) => x + y))
+    return points.flatMap((point) => {
+      view.setStones([], [])
+      view.marks([{ point, kind: 'ring' }])
+      const ghost = gap(() => view.ghost(point, 'B'))
+      view.ghost(null)
+      const marked = ['ring', 'last'].map((kind) => {
+        view.setStones([point], [])
+        return gap(() => view.marks([{ point, kind }]))
+      })
+      view.marks([])
+      view.setStones([], [])
+      const last = gap(() => void view.place(point, 'W'))
+      return [ghost, ...marked, last]
+    })
+  })
+  expect(gaps).toHaveLength(81 * 4)
+  expect(Math.max(...gaps)).toBeLessThan(0.01)
+  await page.close()
 })

@@ -1,34 +1,34 @@
 import { useI18n } from '@tropa/i18n'
 import { Card, NoteBox } from '@tropa/ui'
 import { useState } from 'react'
-import { getSaved, getUser, logout, useAccount } from '../../../model/index.ts'
+import { getSaved, getUser, logout } from '../../../model/index.ts'
 import { go } from '../../../nav/index.ts'
 import { downloadJson, errorText, request } from '../../../platform/index.ts'
-import { LookSwitches } from '../../../table/index.ts'
 import { PasswordForm } from './PasswordForm.tsx'
 import { LeaveEverywhere, StartOver } from './questions.tsx'
 import { RemoveForm } from './RemoveForm.tsx'
-import styles from './SettingsCard.module.css'
+import styles from './Settings.module.css'
 
 type Question = 'password' | 'everywhere' | 'fresh' | 'remove'
 
-/** Звук, координаты и всё, что можно сделать с аккаунтом. Вопрос раскрывается под своей кнопкой. */
-export function SettingsCard({ className }: { className?: string }) {
+/** Вход, пароль, данные и выход. Вопрос раскрывается под своей кнопкой. */
+export function AccountCard({ login }: { login: string | undefined }) {
   const { t } = useI18n()
-  const isIn = useAccount((account) => !!account.user)
-  const { question, told, isBusy, ask, close, save, leave, tellChanged } = useSettingsCard()
+  const isIn = !!login
+  const { question, told, isBusy, ask, close, save, leave, tellChanged } = useAccountCard()
   const item = (name: string, onClick: () => void, className?: string) => (
     <button type="button" className={className} onClick={onClick}>
       {name}
     </button>
   )
   return (
-    <Card className={className}>
-      <h2>{t('Настройки')}</h2>
-      <LookSwitches className={styles['switches']} only={['sound', 'coords']} />
+    <Card>
+      <h2>{t('Аккаунт')}</h2>
+      <p className={styles['soft']}>
+        {isIn ? t('Логин: {l}', { l: login }) : t('Прогресс и партии сохраняются в этом браузере.')}
+      </p>
       <div className={styles['list']}>
-        {/* На телефоне мастерской в меню нет: там пять вкладок не помещаются. */}
-        {item(t('Мастерская'), () => go({ screen: 'studio' }), styles['narrow'])}
+        {!isIn && item(t('Войти'), () => go({ screen: 'account', tab: 'login' }))}
         {isIn && item(t('Сменить пароль'), () => ask('password'))}
         {question === 'password' && <PasswordForm onDone={tellChanged} onCancel={close} />}
         {item(t('Скачать мои данные'), save)}
@@ -49,7 +49,7 @@ export function SettingsCard({ className }: { className?: string }) {
   )
 }
 
-function useSettingsCard() {
+function useAccountCard() {
   const { t } = useI18n()
   const [question, setQuestion] = useState<Question | null>(null)
   const [told, setTold] = useState('')

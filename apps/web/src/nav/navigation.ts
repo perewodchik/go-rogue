@@ -46,9 +46,21 @@ function writeHash(hash: string, replace: boolean): void {
   }
 }
 
+const isEntry = (route: Route) =>
+  route.screen === 'account' && (route.tab === 'login' || route.tab === 'join')
+/** Экран и партия, от которых ушли входить в аккаунт. После входа вернёмся туда. */
+let before: Route | null = null
+let awaiting: string | null = null
+function rememberEntry(next: Route): void {
+  const { visit, route } = getPlace()
+  if (!isEntry(next)) before = awaiting = null
+  else if (visit && !isEntry(route)) before = route
+}
+
 function enter({ route, hash, game }: Address, replace: boolean, back?: Route): void {
   const activity: Activity | null =
     game === undefined ? null : { kind: 'game', id: game, ...(back && { back }) }
+  rememberEntry(route)
   const wasTrail = getPlace().visit > 0 && getPlace().route.screen === 'trail'
   usePlace.setState(({ visit, sitting, route: old }) => ({
     route,
@@ -80,17 +92,14 @@ export function openGame(id: string, back?: Route): void {
   enter({ route: { screen: 'play' }, hash: gameHash(id), game: id }, false, back)
 }
 
-/** Партия, от которой ушли войти в аккаунт. После входа вернёмся к ней. */
-let awaiting: string | null = null
 export function loginThenGame(id: string): void {
   awaiting = id
   go({ screen: 'account', tab: 'login' })
 }
+/** Вошли или передумали: назад к партии или на тот экран, откуда пришли. */
 export function goAfterLogin(): void {
-  const id = awaiting
-  awaiting = null
-  if (id) openGame(id)
-  else go({ screen: 'account' }, { replace: true })
+  if (awaiting) openGame(awaiting)
+  else go(before ?? { screen: 'account' }, { replace: true })
 }
 
 /** Имя остановки, к которой вернётся взгляд. */

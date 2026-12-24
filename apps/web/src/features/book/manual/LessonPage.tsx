@@ -3,7 +3,6 @@ import { useI18n } from '@tropa/i18n'
 import { Button, cx, Icon } from '@tropa/ui'
 import { useMemo, useRef, useState } from 'react'
 import { getSaved } from '../../../model/index.ts'
-import book from '../Book.module.css'
 import { DiagramBoard } from '../player/DiagramBoard.tsx'
 import type { MovePlayer } from '../player/MovePlayer.ts'
 import { PlayerBar } from '../player/PlayerBar.tsx'
@@ -13,6 +12,7 @@ import styles from './LessonPage.module.css'
 import { LessonStep } from './LessonStep.tsx'
 import { Lead, type ManualPageProps, Near, NextPage } from './ManualParts.tsx'
 import parts from './ManualPage.module.css'
+import { PageSpread } from './ManualSpread.tsx'
 import { practiceOf } from './practice.ts'
 import { useLesson } from './use-lesson.ts'
 
@@ -28,12 +28,10 @@ export function LessonPage({ manual, page }: ManualPageProps) {
   const tasks = practiceOf(page, state, i18n)
   const isDone = current === items.length - 1
   return (
-    <div
-      className={cx(book['book'], parts['root'], styles['root'], styles['page'], isDone && styles['done'])}
-    >
-      <div className={book['binding']}>
-        <div ref={refs.sheet} className={cx(book['sheet'], player ? styles['duo'] : styles['solo'])}>
-          <Lead manual={manual} page={page} className={styles['lead']} />
+    <PageSpread manual={manual} page={page} state={state}>
+      <article className={cx(parts['root'], styles['root'], styles['page'], isDone && styles['done'])}>
+        <div ref={refs.sheet} className={player ? styles['duo'] : styles['solo']}>
+          <Lead page={page} className={styles['lead']} />
           {player && (
             <div ref={refs.side} className={styles['side']}>
               <Side player={player} items={items} shown={items[current]!} />
@@ -66,8 +64,8 @@ export function LessonPage({ manual, page }: ManualPageProps) {
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </article>
+    </PageSpread>
   )
 }
 

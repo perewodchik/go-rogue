@@ -1,6 +1,6 @@
 import { type District, districts, people, type PersonId } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { cx, findTheme } from '@tropa/ui'
+import { cx, findTheme, Icon } from '@tropa/ui'
 import type { CSSProperties, MouseEvent } from 'react'
 import { artUrl, getSaved, hasMet } from '../../model/index.ts'
 import { prefersCalm } from '../../platform/index.ts'
@@ -27,14 +27,16 @@ export function Crowd() {
   )
 }
 
+/** Знаков в одной строке карточки. Английская «Чайная у станции» длиннее: у неё есть короткое имя. */
+const LONGEST = 20
+
 function Neighbours({ district }: { district: District }) {
   const { t } = useI18n()
-  const { ground, ink } = findTheme(district.id).colors
-  const isAhead = !district.people.some((who) => hasMet(getSaved(), who))
+  const { colors, name: short } = findTheme(district.id)
+  const name = t(district.name)
   return (
-    <section style={{ '--g': ground, '--gi': ink } as CSSProperties}>
-      <h3>{t(district.name)}</h3>
-      {isAhead && <small>{t('ещё впереди')}</small>}
+    <section style={{ '--g': colors.ground, '--gi': colors.ink } as CSSProperties}>
+      <h3 title={name}>{name.length > LONGEST ? t(short) : name}</h3>
       <div>
         {district.people.map((who) => (
           <Seat key={who} who={who}>
@@ -69,7 +71,10 @@ function Seat({ who, className, children }: SeatProps) {
       style={{ '--c': people[who].color } as CSSProperties}
       onClick={choose}
     >
-      <img src={artUrl(who)} alt="" />
+      <span className={styles['face']}>
+        <img src={artUrl(who)} alt="" />
+        {!met && <Icon name="lock" />}
+      </span>
       {children}
     </button>
   )

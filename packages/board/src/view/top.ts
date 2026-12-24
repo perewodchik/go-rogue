@@ -35,7 +35,7 @@ export function drawTop(pen: Pen, layer: TopLayer): void {
   if (hint) drawShadow(pen, { ...hint.at, lift: hint.lift, tint, alpha: 0.7 })
   for (const { at } of resting) drawShadow(pen, { ...at, tint })
   for (const stone of resting) drawStone(pen, layer, stone)
-  if (hint) drawStone(pen, layer, hint)
+  if (hint) drawStone(pen, layer, hint, 0)
 
   const landed = (point: Point) =>
     !running.some((run) => run.kind === 'in' && run.point === point && now - run.start < run.ms)
@@ -44,6 +44,7 @@ export function drawTop(pen: Pen, layer: TopLayer): void {
     frame,
     board,
     colors: layer.colors,
+    placeOf: (point) => resting.find((stone) => stone.point === point)?.at ?? spotOf(frame, point),
     colorAt: (point) => stones.get(point),
     stoneAt: (point) => (landed(point) ? stones.get(point) : undefined),
   }
@@ -55,18 +56,20 @@ export function drawTop(pen: Pen, layer: TopLayer): void {
   for (const stone of flying) drawStone(pen, layer, stone)
 }
 
+/** Камень под указателем висит ровно над пунктом: метка пункта остаётся в его середине. */
 function hintStone({ frame, stones, hint }: TopLayer): Placed | null {
   if (!hint || stones.has(hint.point) || !isShown(frame, hint.point)) return null
   return { ...hint, at: spotOf(frame, hint.point), lift: 0.22, alpha: 0.72 }
 }
 
-function drawStone(pen: Pen, layer: TopLayer, { at, point, color, lift, alpha }: Placed): void {
+/** rise: насколько поднятый камень сдвинут вверх. */
+function drawStone(pen: Pen, layer: TopLayer, { at, point, color, lift, alpha }: Placed, rise = 0.4): void {
   const variant = Math.floor(scatter(point, 2) * 6)
   const radius = Math.round(at.r * layer.density)
   const stone = stoneTexture(layer.looks, color, radius, variant, layer.board.face)
   const size = (stone.width / layer.density) * (1 + lift * 0.16)
   pen.globalAlpha = alpha
-  pen.drawImage(stone, at.x - size / 2, at.y - size / 2 - lift * at.r * 0.4, size, size)
+  pen.drawImage(stone, at.x - size / 2, at.y - size / 2 - lift * at.r * rise, size, size)
   pen.globalAlpha = 1
 }
 

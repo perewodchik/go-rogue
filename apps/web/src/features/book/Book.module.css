@@ -1,4 +1,4 @@
-/* Общее для всех страниц книги: поля, переплёт, лист. */
+/* Общее для всех страниц книги: поля, навигация. */
 .book {
   --side: 42px;
   --view: calc(100dvh - var(--top) - var(--foot));
@@ -50,7 +50,7 @@
 }
 
 .back:hover {
-  background: var(--paper2);
+  background: var(--ground2);
   color: var(--ink);
 }
 
@@ -64,27 +64,27 @@
   color: var(--soft);
 }
 
-.binding {
-  padding: var(--s-12) var(--s-12) var(--s-20);
-  border-radius: var(--r-24);
-  background: var(--cloth);
-  box-shadow: 0 var(--lift-6) 0 var(--cloth2);
+/* Строка над обложкой: ссылка без стрелки, название книги, место в ней. */
+.plain {
+  margin-left: 0;
+  padding-inline: var(--s-12);
 }
 
-.sheet {
-  position: relative;
-  border-radius: var(--r-16);
-  background: var(--paper);
-  box-shadow:
-    0 var(--lift-3) 0 var(--line),
-    0 var(--lift-6) 0 var(--paper),
-    0 var(--lift-9) 0 var(--line);
+.name {
+  font: 800 var(--t-lead) / 1.2 var(--font-display);
 }
 
-.top {
-  display: flex;
-  align-items: center;
-  gap: var(--s-12);
+.where {
+  margin-left: auto;
+  font-size: var(--t-small);
+  font-weight: 700;
+  text-align: right;
+  text-wrap: balance;
+}
+
+.where b {
+  margin-right: var(--s-6);
+  font-weight: 800;
 }
 
 @media (max-width: 1239px) {
@@ -97,17 +97,5 @@
   .book {
     --side: 16px;
     padding: 0;
-  }
-
-  .binding {
-    padding: var(--s-8) 0 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  .sheet {
-    border-radius: 0;
-    box-shadow: none;
-    min-height: calc(var(--view) - 8px);
   }
 }

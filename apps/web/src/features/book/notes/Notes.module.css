@@ -1,33 +1,8 @@
-/* Записки: закладки глав и список слева. */
-.notes .binding {
-  background: var(--accent);
-  box-shadow: 0 var(--lift-6) 0 var(--accent-2);
-}
-
-.notes {
-  max-width: 1480px;
-}
-
-.chapters a {
-  background: var(--m);
-  color: var(--mi);
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.chapters i {
-  display: none;
-  font-style: normal;
-}
-
-.chapters .far {
-  background: color-mix(in srgb, var(--m) 26%, var(--ground));
-  color: var(--ink);
-}
-
+/* Записки: список главы на левой странице. */
 .list {
   display: flex;
   flex-direction: column;
+  height: 100%;
   padding: var(--s-28) var(--s-28) var(--s-24) var(--s-32);
 }
 
@@ -39,7 +14,7 @@
   margin-top: var(--s-6);
 }
 
-.root .have {
+.list .have {
   display: grid;
   gap: var(--s-6);
   margin: var(--s-20) calc(-1 * var(--s-12)) 0;
@@ -100,7 +75,7 @@
   background: var(--accent);
 }
 
-.root .rest {
+.list .rest {
   display: grid;
   gap: var(--s-10);
   margin-top: var(--s-20);
@@ -150,150 +125,14 @@
   height: 180px;
 }
 
-@media (min-width: 1240px) {
-  .notes {
-    display: grid;
-    grid-template-columns: 196px 1fr;
-    grid-template-rows: auto 1fr;
-  }
-
-  .notes .top {
-    grid-column: 1;
-    align-self: start;
-    min-height: 54px;
-  }
-
-  .notes .top b {
-    display: none;
-  }
-
-  .notes .back:hover {
-    background: var(--ground2);
-  }
-
-  .notes .binding {
-    grid-area: 1 / 2 / span 2;
-    min-height: calc(var(--view) - 46px);
-    display: grid;
-    z-index: var(--z-content);
-  }
-
-  .chapters {
-    display: grid;
-    align-content: start;
-    gap: var(--s-8);
-    padding-top: var(--s-8);
-  }
-
-  .chapters a {
-    display: flex;
-    align-items: center;
-    min-height: 54px;
-    padding: var(--s-8) var(--s-28) var(--s-8) var(--s-16);
-    border-radius: var(--r-16) 0 0 var(--r-16);
-    transform: translateX(14px);
-    transition: transform var(--time-move);
-  }
-
-  .chapters a:hover {
-    transform: translateX(6px);
-  }
-
-  .chapters a[aria-current] {
-    min-height: 64px;
-    transform: none;
-  }
-}
-
 @media (max-height: 800px) {
   .still {
     display: none;
   }
 }
 
-.two {
-  display: grid;
-  grid-template-columns: clamp(290px, 34%, 420px) 1fr;
-}
-
-.two .text {
-  border-left: 3px solid var(--line);
-}
-
-@media (max-width: 1239px) {
-  .notes .top {
-    justify-content: space-between;
-    margin-bottom: var(--s-12);
-    color: var(--soft);
-  }
-
-  .notes .back:hover {
-    background: var(--ground2);
-  }
-
-  .chapters {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: var(--s-6);
-    padding: 0 var(--s-16);
-    align-items: end;
-  }
-
-  .chapters a {
-    display: grid;
-    place-items: center;
-    min-height: 54px;
-    padding: var(--s-6) var(--s-6) var(--s-14);
-    margin-bottom: calc(-1 * var(--s-8));
-    border-radius: var(--r-12) var(--r-12) 0 0;
-    font-size: var(--t-caption);
-    text-align: center;
-  }
-
-  .chapters a[aria-current] {
-    min-height: 64px;
-  }
-
-  .notes .binding {
-    position: relative;
-  }
-}
-
 @media (max-width: 760px) {
-  .notes .binding {
-    padding: var(--s-8) 0 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
   .still {
-    display: none;
-  }
-
-  .list h1 {
-    font-size: var(--t-title-l);
-  }
-
-  .notes .top {
-    margin: 0;
-    padding: var(--s-10) var(--s-16) var(--s-6);
-  }
-
-  .chapters {
-    gap: var(--s-4);
-    padding: 0 var(--s-8);
-  }
-
-  .chapters a {
-    min-height: 48px;
-  }
-
-  .chapters i {
-    display: block;
-    font-size: var(--t-body);
-  }
-
-  .chapters span {
     display: none;
   }
 

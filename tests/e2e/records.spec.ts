@@ -35,7 +35,7 @@ const open = (page: Page, hash: string) => page.evaluate((to) => void (location.
 
 test('А-3 А-4 сорок партий приходят по 30, запись открывается у другого человека', async ({ browser }) => {
   const now = Date.now()
-  const page = await device(browser, 'me')
+  const page = await device(browser, 'me/login')
   await register(page, 'sveta-many')
   // Партии сыграны на другом устройстве: в этом браузере их нет, есть только на сервере.
   const sent = await page.evaluate(

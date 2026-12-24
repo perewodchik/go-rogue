@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { i18n, type Lang, LANGS } from '@tropa/i18n'
 import { describe, expect, it } from 'vitest'
 import { readGolden } from '../../../../../../tests/support/golden.ts'
-import { districtOf, isRelaid, lay, type Sample } from '../trail.samples.ts'
+import { districtOf, isRelaid, lay, oldTail, type Sample } from '../trail.samples.ts'
 import { drawLandscape } from './draw-landscape.ts'
 
 const print = (art: string) => ({
@@ -16,7 +16,7 @@ describe.each(Object.keys(LANGS) as Lang[])('Т-1 пейзаж совпадае�
     '%s',
     async (_, sample) => {
       await i18n.setLang(lang)
-      const art = drawLandscape(districtOf(sample.id), lay(sample), sample.height, '-N')
+      const art = drawLandscape(districtOf(sample.id), lay(sample, oldTail), sample.height, '-N')
       expect(print(art)).toEqual(sample.art)
     },
   )

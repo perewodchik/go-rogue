@@ -1,26 +1,19 @@
-/* Страница учебника. Слева доска, справа шаги. --b сторона доски. */
+/* Страница учебника. Доска, рядом шаги. --b сторона доски. */
 .page {
-  --b: min(calc(var(--view) - 164px), 50vw - 44px, 860px);
-  padding-bottom: var(--s-12);
+  --b: min(calc(var(--view) - 200px - var(--ribbon, 0px)), 53cqw - 44px, 860px);
+  height: 100%;
 }
 
 .duo {
   display: grid;
+  height: 100%;
   grid-template-columns: calc(var(--b) + 44px) 1fr;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto auto 1fr auto;
 }
 
 .duo > * {
   grid-column: 2;
   margin-inline: var(--s-32) var(--s-32);
-}
-
-.duo::before {
-  content: '';
-  grid-area: 1 / 1 / -1 / 2;
-  justify-self: end;
-  width: 3px;
-  background: var(--line);
 }
 
 .side {
@@ -170,12 +163,25 @@
   padding-top: var(--s-4);
 }
 
+/* Соседние страницы идут за шагами, а «Дальше» всегда внизу экрана. */
 .duo > .end {
+  display: contents;
+}
+
+.duo .near {
+  grid-area: 3 / 2;
+  align-self: start;
+  margin-inline: var(--s-32) var(--s-32);
+  padding: var(--s-8) 0 0;
+}
+
+.duo .foot {
+  grid-area: 4 / 2;
   position: sticky;
   bottom: 0;
   z-index: var(--z-content);
-  margin-left: var(--s-20);
-  padding-left: var(--s-12);
+  margin: 0 var(--s-24) 0 var(--s-20);
+  padding: var(--s-10) var(--s-20) var(--s-16) var(--s-12);
   background: var(--paper);
   border-top: 3px solid var(--line);
 }
@@ -209,34 +215,6 @@
   }
 }
 
-@media (max-width: 1239px) {
-  .duo {
-    grid-template-rows: auto auto 1fr auto;
-  }
-
-  .duo > .end {
-    display: contents;
-  }
-
-  .duo .near {
-    grid-area: 3 / 2;
-    align-self: start;
-    margin-inline: var(--s-32) var(--s-32);
-    padding: var(--s-8) 0 0;
-  }
-
-  .duo .foot {
-    grid-area: 4 / 2;
-    position: sticky;
-    bottom: 0;
-    z-index: var(--z-content);
-    margin: 0 44px 0 var(--s-20);
-    padding: var(--s-10) 0 var(--s-16) var(--s-12);
-    background: var(--paper);
-    border-top: 3px solid var(--line);
-  }
-}
-
 @media (max-width: 980px) {
   .page {
     --b: min(100%, calc(var(--view) * 0.56));
@@ -250,10 +228,6 @@
   .root .duo > *,
   .root .solo > * {
     margin-inline: 0;
-  }
-
-  .duo::before {
-    display: none;
   }
 
   .root .side {
@@ -321,10 +295,6 @@
 }
 
 @media (max-width: 760px) {
-  .page {
-    padding-bottom: 0;
-  }
-
   .duo {
     padding: 0 var(--s-16) var(--s-2);
   }

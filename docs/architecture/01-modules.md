@@ -271,12 +271,13 @@ stateDiagram-v2
 | `drills` | Вкладка «Задачи» | `choose-main` какое дело главное, `next-lesson` что добавит урок, `topic-tasks` счёт по теме, `TopicCard`, `MainBanner` | `ui/drills.js` |
 | `play` | Вкладка «Играть» | Соперники, условия, три раздела. Содержимое разделов дают `friend` и `ogs` через `app` | `ui/play.js` |
 | `match` | Партия с персонажем | `scenario` партия по порядку, `player-turn` ход и помощь, `rival-turn` ход соперника, `count` подсчёт и спор, `finish` что записать, `handicap-rule` авто-фора, `lines` реплики, `moments` и `review` разбор | `ui/match.js` |
+| `bots` | Турниры ботов, раздел вкладки «Играть» | `core/` расписание, партия, рейтинг Эло и вывод о порядке, `stage/` доска и управление, `results/` таблица и лестница | новое |
 | `friend` | Партия по ссылке | `pane/` вкладка: условия, приглашение, начатые партии, как запустить сервер; `table/` стол: `FriendSession` связь и действия, `BoardFollower` доска догоняет сервер, `news` и `status` что сказать, `GameSheet` лист от первого хода до итога, `HostCard` и `GuestCard` приглашение | `ui/friend.js` |
 | `ogs` | OGS | `core/` без экрана: `session` вход и лампочка, `login`, `link` связь, `api`, `seek` поиск и вызов, `lists`, `OgsGame` партия по событиям, `clock`, `record`; `table/` стол: `LiveSession`, `GameSheet`, `OverSheet`, `status`; `lobby/` вкладка: `QuickGame`, `LoginCard`, `LiveNow` | `core/ogs.js`, `ui/live.js` |
 | `records` | Запись партии | `player` какой ход на доске, `ReplayScreen`, `replays` записи из истории, с сервера и из SGF в одном виде, `LinkedGameScreen` что лежит по адресу `#g/<номер>`, `SgfCard` открыть файл | `ui/live.js`, `ui/me.js` |
-| `book` | Книга | `shelf/` полка, `notes/` записки, `manual/` учебник, `player/` проигрыватель ходов | `ui/book.js` |
+| `book` | Книга | `shelf/` полка, `spread/` разворот с закладками, общий для обеих книг, `notes/` записки, `manual/` учебник, `player/` проигрыватель ходов | `ui/book.js` |
 | `skills` | Навыки | `SkillsScreen` темы и ступени, `SkillsBrief` они же на обзоре аккаунта, `NextTopic` совет, `TopicDetails` подробности темы | `ui/skills.js` |
-| `account` | Аккаунт | `home/` обзор: карточка, подписи, последние партии, настройки; `entry/` вход и регистрация; `games/` история партий | `ui/me.js` |
+| `account` | Аккаунт | `home/` обзор: карточка с тропой, совет, навыки, последние партии; `settings/` настройки; `entry/` вход и регистрация; `games/` история партий | `ui/me.js` |
 | `studio` | Мастерская | `StudioScreen` живой стол и образцы, общие с «Видом» | `ui/studio.js` |
 | `feedback` | Замечание | `core/`: `draft` черновик, `box` хранилище браузера, `delivery` очередь отправки, `context` что было на экране, `marks` пометки, `save-file`; `form/`: `Feedback` кнопка и F2, `FeedbackForm`, `ShotPart` и `MarkPad` снимок и рисование, `BigShot`, `MyNotes` | `ui/feedback.js` |
 
@@ -313,6 +314,7 @@ stateDiagram-v2
 | `games/rooms.ts`, `room.ts` | Партии в памяти, кто за доской, живой поток, таймеры |
 | `games/games.ts`, `owners.ts` | Позвать, сесть, ещё раз; что происходит с партиями, когда человек меняет имя или удаляет аккаунт |
 | `games/history.ts`, `note.ts` | История и записи, присланные браузером |
+| `advice/` | Подсказки KataGo: процесс, вопросы и ответы, установка `npm run katago`. Приложение спрашивает через `model/coach.ts`, а без программы думает само |
 | `feedback/` | Замечания по файлам, `INDEX.md` |
 | `store/` | База, схема, переходы между версиями |
 
