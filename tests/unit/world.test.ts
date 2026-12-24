@@ -45,9 +45,9 @@ test('люди и портреты', () => {
   })
   expect(plain(Object.fromEntries(mine))).toEqual(T.people)
   expect(heroes).toEqual(T.faces)
-  const { ryoko, enso, zheng, soyun, ...lines } = rivalLines
+  const { ryoko, enso, zheng, soyun, kei, aoi, ...lines } = rivalLines
   expect(lines).toEqual(box.TropaContent.lines)
-  expect(ryoko && enso && zheng && soyun).toBeTruthy()
+  expect(ryoko && enso && zheng && soyun && kei && aoi).toBeTruthy()
 })
 
 test('районы, шаги и ветки', () => {
@@ -98,7 +98,7 @@ test('темы', () => {
     return { id, g: group, t: title, lessons: old(lessons), drills, pos: positions, page, game: inGames }
   })
   expect(plain(mine)).toEqual(T.topics.map(({ later: _, ...topic }: any) => topic))
-  // Храм и порт готовы, тем на потом не осталось.
+  // Храм, порт и школа готовы, тем на потом не осталось.
   expect(topics.flatMap((topic) => topic.later ?? [])).toEqual([])
   expect(topicGroups.map(({ id, title }) => ({ id, t: title }))).toEqual(T.topicGroups)
 })

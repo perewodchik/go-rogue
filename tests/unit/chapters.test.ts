@@ -1,4 +1,4 @@
-// Храм и порт: вся ступень на дороге, в каждом уроке игрок ходит сам, ветки ведут к настоящему.
+// Храм, порт и школа: вся ступень на дороге, в каждом уроке игрок ходит сам, ветки ведут к настоящему.
 import { describe, expect, test } from 'vitest'
 import {
   districts,
@@ -19,6 +19,7 @@ import { isAdded } from '../support/added.ts'
 const chapters = [
   { id: 'temple', count: 34, boss: 'enso' },
   { id: 'port', count: 38, boss: 'soyun' },
+  { id: 'school', count: 30, boss: 'aoi' },
 ] as const
 const lessonsOf = (stage: number) =>
   program
@@ -76,7 +77,7 @@ test('каждый урок и каждая задача новых районо
       .flatMap((topic) => topic.lessons)
       .filter(isAdded)
       .sort(),
-  ).toEqual([...lessonsOf(2), ...lessonsOf(3)])
+  ).toEqual([...lessonsOf(2), ...lessonsOf(3), ...lessonsOf(4)])
   const listed = topics.flatMap((topic) => topic.problems).filter(isAdded)
   expect(listed.sort()).toEqual(Object.keys(problems).filter(isAdded).sort())
 })

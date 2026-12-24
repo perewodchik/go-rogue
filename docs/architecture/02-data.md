@@ -165,7 +165,7 @@ interface Topic { id; g: TopicGroup; t; lessons; drills; pos; page: string; game
 interface District { id; name; stage; chapter; people; teacher; scene; art; steps?: TrailStep[] }
 ```
 
-Сейчас в данных: 119 уроков (46 написаны без статьи, их источник `packages/content/build/source/own-lessons.json`; доска там нарисована буквами, взята из задачи `problem` или пуста, `size`), из них 118 стоят на тропе; 68 записок, текст написан у 23; 59 страниц учебника в 7 частях; 10 позиций; 23 темы; 13 персонажей.
+Сейчас в данных: 149 уроков (76 написаны без статьи, их источник `packages/content/build/source/own-lessons.json`; доска там нарисована буквами, взята из задачи `problem` или пуста, `size`), из них 148 стоят на тропе; 68 записок, текст написан у 23; 59 страниц учебника в 7 частях; 10 позиций; 23 темы; 13 персонажей.
 
 Сборка останавливается с понятным сообщением, если:
 

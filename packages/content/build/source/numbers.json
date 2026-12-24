@@ -110,7 +110,10 @@
     "3.13": ["beginnerexercise95", "underthestonesproblem2", "kyuexercise184"],
     "3.14": ["beginnerexercise157"],
     "3.15": ["kyuexercise25", "kyuexercise152", "kyuexercise55", "snapbackproblem7"],
-    "3.26": ["beginnerexercise29"]
+    "3.26": ["beginnerexercise29"],
+    "4.24": ["endgameproblem2"],
+    "4.26": ["endgameproblem6"],
+    "4.28": ["endgameproblem26", "beginnersendgameexercise10"]
   },
   "positions": [
     "Белый камень сбоку",

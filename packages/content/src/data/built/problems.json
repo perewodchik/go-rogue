@@ -926,5 +926,51 @@
       "task": "Чёрные ходят. Выиграйте гонку без ко",
       "source": "https://senseis.xmp.net/?BeginnerExercise29"
     }
+  ],
+  "4.24": [
+    {
+      "id": "endgameproblem2",
+      "size": 19,
+      "black": ["fo", "go", "ho", "io", "ip", "iq", "gr", "ir", "hs", "is"],
+      "white": ["bn", "bp", "cp", "dp", "ep", "fp", "gp", "hp", "fq", "hq", "er", "hr", "gs"],
+      "line": ["Bes"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Сыграйте на первой линии там, где это дороже всего",
+      "source": "https://senseis.xmp.net/?EndgameProblem2"
+    }
+  ],
+  "4.26": [
+    {
+      "id": "endgameproblem6",
+      "size": 19,
+      "black": ["ga", "gb", "gc", "hc", "ic"],
+      "white": ["ha", "la", "ib", "lb", "jc", "kc", "lc"],
+      "line": ["Wjb"],
+      "alternatives": [["Wja"]],
+      "task": "Белые ходят. Уменьшите чёрную область с края",
+      "source": "https://senseis.xmp.net/?EndgameProblem6"
+    }
+  ],
+  "4.28": [
+    {
+      "id": "endgameproblem26",
+      "size": 19,
+      "black": ["ea", "eb", "ec", "ed", "de", "cf", "ef", "bg", "cg"],
+      "white": ["cc", "dc", "bd", "dd", "be", "ce", "bf"],
+      "line": ["Wca"],
+      "alternatives": [],
+      "task": "Белые ходят. Закройте границу, пока чёрные не вошли",
+      "source": "https://senseis.xmp.net/?EndgameProblem26"
+    },
+    {
+      "id": "beginnersendgameexercise10",
+      "size": 19,
+      "black": ["hh", "jh", "lh", "hi", "ii", "ji", "li", "ij", "kj", "lj", "ik", "lk", "ll"],
+      "white": ["gg", "hg", "ig", "jg", "kg", "lg", "gh", "ih", "gi", "gj", "gk", "kk", "gl", "hl", "il", "jl", "kl"],
+      "line": ["Wkh"],
+      "alternatives": [],
+      "task": "Белые ходят. Войдите там, где граница ещё открыта",
+      "source": "https://senseis.xmp.net/?BeginnersEndgameExercise10"
+    }
   ]
 }

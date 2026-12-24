@@ -1300,8 +1300,110 @@
     "teacher": "aoi",
     "scene": "school",
     "picture": "place-school",
-    "steps": [],
-    "branches": []
+    "steps": [
+      { "kind": "story", "id": "st-school", "title": "Снег на перевале" },
+      { "kind": "lesson", "id": "4.01" },
+      { "kind": "lesson", "id": "4.02" },
+      { "kind": "lesson", "id": "4.03" },
+      { "kind": "lesson", "id": "4.04" },
+      { "kind": "lesson", "id": "4.05" },
+      { "kind": "lesson", "id": "4.06" },
+      { "kind": "duel", "id": "kei", "title": "Глава первая: углы", "rival": "kei", "komi": 6.5, "size": 13 },
+      { "kind": "lesson", "id": "4.07" },
+      { "kind": "lesson", "id": "4.08" },
+      { "kind": "lesson", "id": "4.09" },
+      { "kind": "lesson", "id": "4.10" },
+      { "kind": "lesson", "id": "4.11" },
+      { "kind": "lesson", "id": "4.12" },
+      { "kind": "lesson", "id": "4.13" },
+      { "kind": "duel", "id": "nao5", "title": "Пятая встреча", "rival": "nao", "komi": 6.5, "size": 13 },
+      { "kind": "lesson", "id": "4.14" },
+      { "kind": "lesson", "id": "4.15" },
+      { "kind": "lesson", "id": "4.16" },
+      { "kind": "lesson", "id": "4.17" },
+      { "kind": "lesson", "id": "4.18" },
+      { "kind": "lesson", "id": "4.19" },
+      { "kind": "story", "id": "st-aoi", "title": "Вопрос на вопрос" },
+      { "kind": "lesson", "id": "4.20" },
+      { "kind": "lesson", "id": "4.21" },
+      { "kind": "lesson", "id": "4.22" },
+      { "kind": "lesson", "id": "4.23" },
+      { "kind": "duel", "id": "kei2", "title": "Полная доска", "rival": "kei", "komi": 6.5, "size": 19 },
+      { "kind": "lesson", "id": "4.24" },
+      { "kind": "lesson", "id": "4.25" },
+      { "kind": "lesson", "id": "4.26" },
+      { "kind": "lesson", "id": "4.27" },
+      { "kind": "lesson", "id": "4.28" },
+      { "kind": "lesson", "id": "4.29" },
+      { "kind": "lesson", "id": "4.30" },
+      {
+        "kind": "duel",
+        "id": "aoi",
+        "title": "Подпись Аои",
+        "rival": "aoi",
+        "komi": 6.5,
+        "size": 19,
+        "boss": true
+      }
+    ],
+    "branches": [
+      {
+        "at": "4.02",
+        "look": "scales",
+        "title": "Срочное или большое",
+        "stops": [{ "page": "urgent" }, { "page": "strong" }]
+      },
+      {
+        "at": "4.06",
+        "look": "sit",
+        "title": "Прежде чем уйти",
+        "stops": [{ "page": "groups" }, { "page": "r-before" }]
+      },
+      { "at": "4.07", "look": "net", "title": "Гость у вашего угла", "stops": [{ "page": "pincer" }] },
+      {
+        "at": "4.11",
+        "look": "tiles",
+        "title": "Два других угла",
+        "stops": [{ "page": "komoku" }, { "page": "sansan" }]
+      },
+      { "at": "4.14", "look": "bowls", "title": "Сила издалека", "stops": [{ "page": "wall" }] },
+      {
+        "at": "4.17",
+        "look": "masks",
+        "title": "Погоня с пользой",
+        "stops": [{ "page": "attack" }, { "page": "twice" }]
+      },
+      {
+        "at": "4.21",
+        "look": "pots",
+        "title": "Чужая сторона",
+        "stops": [{ "page": "invade" }, { "position": 9 }]
+      },
+      {
+        "at": "4.24",
+        "look": "scales",
+        "title": "Цена хода",
+        "stops": [{ "page": "price" }, { "problems": "4.24" }]
+      },
+      {
+        "at": "4.26",
+        "look": "count",
+        "title": "По самому краю",
+        "stops": [{ "page": "hane1" }, { "problems": "4.26" }]
+      },
+      {
+        "at": "4.28",
+        "look": "board",
+        "title": "Последний обход",
+        "stops": [{ "page": "monkey" }, { "problems": "4.28" }, { "page": "r-pass" }]
+      },
+      {
+        "at": "4.30",
+        "look": "ladder",
+        "title": "Перед партией с Аои",
+        "stops": [{ "page": "ahead" }, { "page": "r-shape" }]
+      }
+    ]
   },
   {
     "id": "salon",
