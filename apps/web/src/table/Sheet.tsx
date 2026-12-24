@@ -80,6 +80,10 @@ export function PairSheet({ tall, className, ...rest }: SheetProps & { tall?: bo
     <Sheet className={cx(styles['plain'], styles['pair'], tall && styles['tall'], className)} {...rest} />
   )
 }
+/** Заголовок и текст. */
+export function SheetText({ className, children }: { className?: string; children?: ReactNode }) {
+  return <div className={cx(styles['say'], className)}>{children}</div>
+}
 /** Кнопки внизу листа. */
 export function SheetEnd({ children }: { children: ReactNode }) {
   return <div className={styles['end']}>{children}</div>

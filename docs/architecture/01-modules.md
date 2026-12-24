@@ -293,7 +293,7 @@ stateDiagram-v2
 | `drills` | Вкладка «Задачи» | `choose-main` какое дело главное, `next-lesson` что добавит урок, `topic-tasks` счёт по теме, `TopicCard`, `MainBanner` | `ui/drills.js` |
 | `play` | Вкладка «Играть» | Соперники, условия, три раздела. Содержимое разделов дают `friend` и `ogs` через `app` | `ui/play.js` |
 | `match` | Партия с персонажем | `scenario` партия по порядку, `player-turn` ход и помощь, `rival-turn` ход соперника, `count` подсчёт и спор, `finish` что записать, `handicap-rule` авто-фора, `lines` реплики, `moments` и `review` разбор | `ui/match.js` |
-| `friend` | Партия по ссылке | `FriendSession`, `InviteForm`, `MyGames`, `Chat`, `GuestCard` | `ui/friend.js` |
+| `friend` | Партия по ссылке | `pane/` вкладка: условия, приглашение, начатые партии, как запустить сервер; `table/` стол: `FriendSession` связь и действия, `BoardFollower` доска догоняет сервер, `news` и `status` что сказать, `GameSheet` лист от первого хода до итога, `HostCard` и `GuestCard` приглашение | `ui/friend.js` |
 | `ogs` | OGS | `ogs-client` вход и связь, `OgsSession`, `Lobby`, `LiveNow` | `core/ogs.js`, `ui/live.js` |
 | `records` | Запись партии | `player` какой ход на доске, `ReplayScreen`, `replays` записи из истории, с сервера и из SGF в одном виде, `LinkedGameScreen` что лежит по адресу `#g/<номер>`, `SgfCard` открыть файл | `ui/live.js`, `ui/me.js` |
 | `book` | Книга | `Shelf`, `notes/`, `manual/`, `DiagramPlayer` проигрыватель ходов | `ui/book.js` |

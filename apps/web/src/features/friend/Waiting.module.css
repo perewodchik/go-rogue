@@ -1,0 +1,31 @@
+.waiting {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.waiting > :last-child {
+  margin-left: var(--s-8);
+}
+
+.stone {
+  animation: hop var(--time-hop) cubic-bezier(0.3, 0.6, 0.4, 1) infinite;
+}
+
+.second {
+  animation-delay: calc(var(--time-hop) / 2);
+}
+
+@keyframes hop {
+  0%,
+  50%,
+  100% {
+    transform: none;
+  }
+
+  22% {
+    transform: translateY(-9px);
+  }
+}

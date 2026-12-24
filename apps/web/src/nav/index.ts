@@ -5,6 +5,8 @@ export {
   followAddress,
   getPlace,
   go,
+  goAfterLogin,
+  loginThenGame,
   markFresh,
   open,
   openGame,

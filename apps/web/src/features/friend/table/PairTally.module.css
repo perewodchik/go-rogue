@@ -1,0 +1,53 @@
+.tally {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.tally :is(th, td) {
+  padding: var(--s-5) 0 var(--s-5) var(--s-8);
+  text-align: right;
+}
+
+.tally thead th {
+  max-width: 110px;
+  overflow: hidden;
+  color: var(--soft);
+  font-weight: 700;
+  font-size: var(--t-caption);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tally tbody th {
+  padding-left: 0;
+  font-weight: 800;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tally tbody tr {
+  border-top: 2px solid var(--line);
+}
+
+.tally td {
+  width: 84px;
+  font: 700 var(--t-body) / 1.2 var(--font-text);
+}
+
+.tally .all td {
+  font: 800 var(--t-20) / 1.2 var(--font-display);
+}
+
+@media (max-width: 1100px) {
+  .tally :is(th, td) {
+    padding-left: var(--s-6);
+  }
+}
+
+@media (max-width: 760px), (max-height: 560px) {
+  .tally tbody {
+    font-size: var(--t-ui);
+  }
+}

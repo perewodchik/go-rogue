@@ -1,0 +1,8 @@
+.both {
+  display: flex;
+  flex: none;
+}
+
+.both > * + * {
+  margin-left: calc(-1 * var(--s-10));
+}

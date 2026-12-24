@@ -1,0 +1,216 @@
+.hello,
+.host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s-16);
+}
+
+.hello {
+  position: relative;
+}
+
+/* Кто зовёт. */
+.foe {
+  position: relative;
+  flex: 1 1 200px;
+  min-height: 190px;
+  max-height: 420px;
+  margin: 0 calc(var(--pad) * -1);
+  overflow: hidden;
+  border-radius: var(--r-28) var(--r-28) 0 0;
+  background: var(--c);
+}
+
+.foe img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  max-width: none;
+  height: calc(100% - 78px);
+  transform: translateX(-50%);
+}
+
+.foe figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  min-height: 78px;
+  padding: var(--s-14) var(--pad) 0;
+  overflow: hidden;
+  background: var(--paper);
+  font: 800 var(--t-title-m) / 1.15 var(--font-display);
+  text-overflow: ellipsis;
+}
+
+.foe small {
+  display: block;
+  margin-top: var(--s-4);
+  color: var(--soft);
+  font: 700 var(--t-body) / 1.3 var(--font-text);
+}
+
+.langs {
+  position: absolute;
+  top: 18px;
+  right: 0;
+}
+
+.langs > * {
+  background: var(--paper);
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+}
+
+.color {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+}
+
+.name {
+  display: grid;
+  gap: var(--s-6);
+  font-weight: 700;
+}
+
+.hello > :has(> [type='submit']) {
+  padding-bottom: var(--s-5);
+}
+
+.hello > :has(> [type='submit']):last-child {
+  margin-bottom: var(--s-34);
+}
+
+.login {
+  padding-right: 46px;
+  color: var(--soft);
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+
+.login button {
+  display: inline;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.login button:hover {
+  color: var(--ink);
+}
+
+.host > :last-child {
+  padding-bottom: var(--s-38);
+}
+
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .hello {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    align-content: center;
+    gap: var(--s-12) var(--s-26);
+  }
+
+  .foe {
+    grid-row: 1 / 9;
+    max-height: none;
+    margin: 0 0 0 calc(var(--pad) * -1);
+    border-radius: var(--r-28) 0 0 var(--r-28);
+  }
+
+  .foe figcaption {
+    padding-bottom: var(--s-16);
+  }
+
+  .langs {
+    position: static;
+    justify-self: start;
+  }
+
+  .langs > * {
+    background: var(--paper2);
+    box-shadow: none;
+  }
+
+  .host {
+    display: grid;
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-columns: 1fr 1.35fr;
+    gap: var(--s-14) var(--s-28);
+  }
+
+  .host > :nth-child(4) {
+    grid-row: 1 / 5;
+    grid-column: 2;
+    align-content: center;
+  }
+
+  .host > :last-child {
+    align-self: end;
+    padding-bottom: var(--s-6);
+  }
+}
+
+@media (max-width: 760px) {
+  .hello,
+  .host {
+    gap: var(--s-12);
+  }
+
+  .foe {
+    flex: 0 0 122px;
+    min-height: 122px;
+    margin: 0 calc(-1 * var(--s-14));
+    border-radius: var(--r-24) var(--r-24) 0 0;
+  }
+
+  .foe img {
+    inset: 6px 4px auto auto;
+    height: 134px;
+    transform: none;
+  }
+
+  .foe figcaption {
+    inset: 0;
+    min-height: 0;
+    padding: var(--s-12) 120px 0 var(--s-14);
+    background: none;
+    color: var(--name-ink);
+    font-size: var(--t-title-s);
+  }
+
+  .foe small {
+    margin-top: var(--s-1);
+    color: inherit;
+    font-size: var(--t-ui);
+  }
+
+  .langs {
+    top: 66px;
+    right: auto;
+    left: 0;
+  }
+
+  .langs > * {
+    padding: var(--s-3);
+    box-shadow: none;
+
+    --segment-min: 50px;
+  }
+
+  .hello > :has(> [type='submit']) {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-content);
+    margin: auto calc(-1 * var(--s-14)) 0;
+    padding: var(--s-6) 74px var(--s-13) var(--s-14);
+    background: var(--paper);
+  }
+
+  .login {
+    padding: 0 60px var(--s-4) 0;
+  }
+
+  .host > :last-child {
+    padding: 0 0 58px;
+  }
+}

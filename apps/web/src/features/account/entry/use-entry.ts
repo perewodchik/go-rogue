@@ -1,7 +1,7 @@
 import { useI18n } from '@tropa/i18n'
 import { type FormEvent, useRef, useState } from 'react'
 import { chosenName, login, register } from '../../../model/index.ts'
-import { go } from '../../../nav/index.ts'
+import { goAfterLogin } from '../../../nav/index.ts'
 import { type Flaw, flawOf, useFlaw } from './use-flaw.ts'
 
 /** Набранное переживает смену языка. Пароль не запоминаем. */
@@ -29,7 +29,7 @@ export function useEntry(isNew: boolean) {
     try {
       await (isNew ? register({ ...who, name: name.trim() || who.login }) : login(who))
       Object.assign(draft, { login: '', name: '' })
-      go({ screen: 'account' }, { replace: true })
+      goAfterLogin()
     } catch (reason) {
       setBusy(false)
       setFlaw(flawOf(reason))

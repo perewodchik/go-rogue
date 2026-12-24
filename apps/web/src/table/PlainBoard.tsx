@@ -7,6 +7,8 @@ export interface PlainBoardProps {
   ref?: Ref<BoardView>
   className?: string
   coords?: boolean
+  /** Сколько тени и дерева видно за краем доски. */
+  pad?: number
 }
 /** Доска без сцены, с деревом и камнями из настроек человека. */
 export function PlainBoard({ coords = false, ...place }: PlainBoardProps) {

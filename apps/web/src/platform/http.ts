@@ -21,6 +21,9 @@ export const siteUrl = (): string => location.href.split(/[?#]/)[0]!.replace(/[^
 export const isLocalSite = (): boolean =>
   /^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost)$/.test(location.hostname)
 
+/** Страницу открыли по адресу домашней сети. */
+export const isHomeNetwork = (): boolean => /^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(location.hostname)
+
 /** Отказ сервера или связи. Слова подбирает errorText. */
 export class ServerError extends Error {
   readonly code: ErrorCode | 'offline'

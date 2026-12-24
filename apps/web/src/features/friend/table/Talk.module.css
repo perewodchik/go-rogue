@@ -1,0 +1,108 @@
+.talk {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--s-8);
+  min-height: 124px;
+}
+
+.talk ol {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--s-6);
+  min-height: 0;
+  margin: 0;
+  padding: var(--s-4) 0;
+  overflow: hidden auto;
+  list-style: none;
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
+}
+
+/* Первые реплики стоят внизу, у поля. */
+.talk ol > :first-child {
+  margin-top: auto;
+}
+
+.talk li {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: var(--s-8);
+  max-width: 92%;
+  font-size: var(--t-ui);
+  line-height: 1.35;
+
+  --stone: 16px;
+}
+
+.talk li > i {
+  margin-top: var(--s-9);
+}
+
+.talk li > span {
+  padding: var(--s-6) var(--s-13) var(--s-7);
+  border-radius: var(--r-4) var(--r-14) var(--r-14) var(--r-14);
+  background: var(--paper2);
+  overflow-wrap: anywhere;
+}
+
+.talk .mine {
+  flex-direction: row-reverse;
+  align-self: flex-end;
+}
+
+.talk .mine > span {
+  border-radius: var(--r-14) var(--r-4) var(--r-14) var(--r-14);
+  background: color-mix(in srgb, var(--cloth), var(--paper) 86%);
+}
+
+.talk .hints {
+  flex-wrap: wrap;
+  max-width: none;
+
+  --secondary-height: 40px;
+  --secondary-pad: var(--s-14);
+  --secondary-font: var(--t-small);
+}
+
+.talk .hints > button {
+  padding-block: var(--s-6) var(--s-7);
+}
+
+.talk form {
+  display: grid;
+  flex: none;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  gap: var(--s-8);
+}
+
+.talk form button {
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-16);
+  background: var(--paper2);
+}
+
+.talk form button:hover {
+  background: var(--line);
+}
+
+.talk form svg {
+  width: 24px;
+  height: 24px;
+}
+
+@media (max-width: 760px) {
+  .talk {
+    gap: var(--s-6);
+    min-height: 92px;
+  }
+
+  .talk form {
+    grid-template-columns: minmax(0, 1fr) 44px;
+
+    --input-height: 44px;
+  }
+}

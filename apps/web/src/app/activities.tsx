@@ -1,5 +1,6 @@
 // Какое занятие какой экран открывает. Новый вид занятия: строка в nav/places.ts и строка здесь.
 import type { ReactNode } from 'react'
+import { FriendScreen } from '../features/friend/index.ts'
 import { LessonScreen, type Studies } from '../features/lesson/index.ts'
 import { MatchScreen } from '../features/match/index.ts'
 import { LinkedGameScreen, ReplayScreen } from '../features/records/index.ts'
@@ -26,7 +27,13 @@ const SCREENS: Screens = {
   position: match,
   free: match,
   resume: match,
-  game: ({ id, back }) => <LinkedGameScreen key={id} id={id} back={back} table={() => null} />,
+  game: ({ id, back }) => (
+    <LinkedGameScreen
+      id={id}
+      back={back}
+      table={(game, back, look) => <FriendScreen game={game} back={back} onLook={look} />}
+    />
+  ),
   replay: ({ replay, back }) => <ReplayScreen replay={replay} back={back} />,
 }
 

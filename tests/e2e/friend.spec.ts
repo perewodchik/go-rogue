@@ -1,6 +1,6 @@
 // Партия по ссылке: два игрока и зритель в разных окнах, свой сервер с пустой базой.
-import { expect, test, type Browser, type Page } from '@playwright/test'
-import { closeOgs, keepFonts, prepare } from '../support/browser.ts'
+import { expect, test } from '@playwright/test'
+import { invite, sit, visitor } from '../support/friend.ts'
 import { portFor, startServer, type OwnServer } from '../support/server.ts'
 import { Table } from '../support/table.ts'
 
@@ -9,30 +9,6 @@ test.beforeAll(async ({}, info) => {
   server = await startServer(portFor(info))
 })
 test.afterAll(() => server.stop())
-
-async function visitor(browser: Browser, url: string): Promise<Page> {
-  const context = await browser.newContext({ reducedMotion: 'reduce', locale: 'ru-RU' })
-  await keepFonts(context)
-  await closeOgs(context)
-  const page = await context.newPage()
-  await prepare(page, { lang: 'ru' })
-  await page.goto(url)
-  return page
-}
-
-async function invite(host: Page, name: string): Promise<string> {
-  await host.getByRole('radio', { name: 'Чёрные' }).click()
-  await host.getByLabel('Ваше имя').fill(name)
-  await host.getByRole('button', { name: 'Создать ссылку' }).click()
-  await expect(host.getByRole('heading', { name: 'Отправьте ссылку другу' })).toBeVisible()
-  return (await host.getByText(/#g\//).innerText()).trim()
-}
-
-async function sit(guest: Page, name: string): Promise<void> {
-  await expect(guest.getByText('Вы играете белыми')).toBeVisible()
-  await guest.getByLabel('Как вас называть').fill(name)
-  await new Table(guest).button('Сесть за доску').click()
-}
 
 test('Л-1 Л-3 Л-4 Л-5 Л-7 Л-8 Л-9 Л-10 партия по ссылке от приглашения до реванша', async ({ browser }) => {
   const host = await visitor(browser, `${server.url}#play/friend`)
@@ -87,6 +63,7 @@ test('Л-5 сервер перезапустили посреди партии, 
   const guest = await visitor(browser, await invite(host, 'Аня'))
   await sit(guest, 'Боря')
   const [black, white] = [new Table(host), new Table(guest)]
+  await expect(black.sheet.getByText('Ваш ход.')).toBeVisible()
   await black.tap('ee')
   await expect(white.sheet.getByText('Ваш ход.')).toBeVisible()
   const port = Number(new URL(server.url).port)
@@ -105,4 +82,86 @@ test('Л-7 отмена приглашения и чужая ссылка', asyn
   await expect(host.getByRole('button', { name: 'Создать ссылку' })).toBeVisible()
   const guest = await visitor(browser, link)
   await expect(guest.getByRole('heading', { name: /Такой партии нет|Партии не было/ })).toBeVisible()
+})
+
+test('Л-2 Л-6 Л-11 Л-12 ссылка, список партий, часы и заголовок окна', async ({ browser }) => {
+  const host = await visitor(browser, `${server.url}#play/friend`)
+  await host.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await host.getByRole('radio', { name: '10 минут' }).click()
+  const link = await invite(host, 'Аня')
+  await host.getByRole('button', { name: 'Скопировать ссылку' }).click()
+  await expect(host.getByRole('button', { name: 'Скопировано' })).toBeVisible()
+  expect(await host.evaluate(() => navigator.clipboard.readText())).toBe(link)
+  await expect(host.getByText(/Эту ссылку откроет только ваш компьютер|в одной сети Wi-Fi/)).toBeVisible()
+
+  await host.reload()
+  await expect(host.getByRole('button', { name: /Приглашение.*Ждёт соперника/ })).toBeVisible()
+  const guest = await visitor(browser, link)
+  await sit(guest, 'Боря')
+  await expect(host.getByRole('button', { name: /Боря.*Ваш ход/ })).toBeVisible({ timeout: 9000 })
+  await host.getByRole('button', { name: /Боря.*Ваш ход/ }).click()
+
+  const [black, white] = [new Table(host), new Table(guest)]
+  await expect(black.sheet.getByText('Ваш ход.')).toBeVisible()
+  await expect(black.sheet.getByText('10:00')).toHaveCount(2)
+  const title = await host.title()
+  await host.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { get: () => true })
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+  await expect(host).toHaveTitle('● Ваш ход')
+  await black.tap('cc')
+  await expect(host).toHaveTitle(title)
+  await expect(white.sheet.getByText('Ваш ход.')).toBeVisible()
+  await expect(white.sheet.getByText('10:00')).toHaveCount(2) // часы стоят до второго хода
+  await white.tap('gg')
+  await expect(black.sheet.getByText('Ваш ход.')).toBeVisible()
+  await expect(black.sheet.getByText(/^9:5\d$/)).toBeVisible()
+
+  await black.button('Сдаться').click()
+  await expect(black.sheet.getByText('Сдаться? Партия закончится сразу.')).toBeVisible()
+  await black.button('Играть дальше').click()
+  await black.button('Сдаться').click()
+  await black.button('Сдаться').click()
+  await expect(white.sheet.getByRole('heading', { name: 'Победа' })).toBeVisible()
+  await white.button('Пролистать').click()
+  await expect(guest.getByRole('slider')).toBeVisible()
+})
+
+test('Л-3 вход в аккаунт по дороге на партию возвращает к приглашению', async ({ browser }) => {
+  const host = await visitor(browser, `${server.url}#play/friend`)
+  const guest = await visitor(browser, await invite(host, 'Аня'))
+  await new Table(guest).button('Войти').click()
+  await guest.getByRole('radio', { name: 'Регистрация' }).click()
+  await guest.getByLabel('Логин').fill('boris-one')
+  await guest.getByLabel('Имя', { exact: true }).fill('Боря')
+  await guest.getByLabel('Пароль', { exact: true }).fill('тихий пруд 81')
+  await guest.getByRole('button', { name: 'Создать аккаунт', exact: true }).click()
+  await expect(guest.getByText('Вы играете белыми')).toBeVisible()
+  await expect(guest.getByLabel('Как вас называть')).toHaveCount(0)
+  await new Table(guest).button('Сесть за доску').click()
+  const white = new Table(guest)
+  await expect(white.sheet.getByText('Ходит Аня.')).toBeVisible({ timeout: 9000 })
+  await expect(new Table(host).sheet.getByText('С аккаунтом')).toBeVisible()
+  await white.button('Отменить').click()
+  await white.button('Отменить партию').click()
+  await expect(new Table(host).sheet.getByRole('heading', { name: 'Партии не было' })).toBeVisible()
+})
+
+test('Л-5 связь пропала: об этом сказано', async ({ browser }) => {
+  const host = await visitor(browser, `${server.url}#play/friend`)
+  const guest = await visitor(browser, await invite(host, 'Аня'))
+  await sit(guest, 'Боря')
+  const black = new Table(host)
+  await expect(black.sheet.getByText('Ваш ход.')).toBeVisible()
+  await guest.context().close()
+  await expect(black.sheet.getByText('Боря сейчас не за доской. Партия ждёт.')).toBeVisible({
+    timeout: 15_000,
+  })
+  await expect(black.sheet.getByText('Не за доской', { exact: true })).toBeVisible()
+  const port = Number(new URL(server.url).port)
+  await server.stop()
+  await expect(black.sheet.getByText('Связь пропала. Подключаюсь снова…')).toBeVisible({ timeout: 9000 })
+  server = await startServer(port, { keep: true })
+  await expect(black.sheet.getByText('Ваш ход.')).toBeVisible({ timeout: 15_000 })
 })

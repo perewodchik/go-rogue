@@ -12,7 +12,7 @@ import { progressAt, STATES } from '../support/states.ts'
 const CHANCE = 0.37
 const TALL = 2900
 /** Меню и замечание снимает screens.ts, здесь важна только страница. */
-const HIDE = `header:has(nav), div:has(+ header nav), #nav, .brand, .plate, #fb, .fb { display: none !important }
+const HIDE = `header:has(nav), div:has(+ header nav), #nav, .brand, .plate, #fb, #fb-open { display: none !important }
 body::before { display: none !important }`
 
 const mixed = progressAt(24, 7, { skill: true, fix: 2 })
@@ -64,6 +64,7 @@ const PAGES: {
   { name: 'skills-new', hash: 'me/skills', state: STATES[0]!.state },
   { name: 'skills-far', hash: 'me/skills', state: STATES[19]!.state },
   { name: 'skills-picked', hash: 'me/skills', state: mixed, press: [/^Лестница/] },
+  { name: 'friend-off', hash: 'play/friend', state: mixed, langs: ['ru', 'en', 'zh'] },
   { name: 'me', hash: 'me', state: mixed, langs: ['ru', 'en', 'zh'] },
   { name: 'me-new', hash: 'me', state: STATES[0]!.state },
   { name: 'me-far', hash: 'me', state: { ...STATES[19]!.state, games: PLAYED } },

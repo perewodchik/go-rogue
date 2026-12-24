@@ -1,0 +1,8 @@
+.done {
+  background: var(--ok);
+  box-shadow: 0 var(--lift-5) 0 color-mix(in srgb, var(--ok), black 26%);
+}
+
+[data-tone='dark'] .done {
+  color: var(--ok-ink);
+}

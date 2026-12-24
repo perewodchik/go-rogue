@@ -79,6 +79,19 @@ export function openGame(id: string, back?: Route): void {
   enter({ route: { screen: 'play' }, hash: gameHash(id), game: id }, false, back)
 }
 
+/** Партия, от которой ушли войти в аккаунт. После входа вернёмся к ней. */
+let awaiting: string | null = null
+export function loginThenGame(id: string): void {
+  awaiting = id
+  go({ screen: 'account', tab: 'login' })
+}
+export function goAfterLogin(): void {
+  const id = awaiting
+  awaiting = null
+  if (id) openGame(id)
+  else go({ screen: 'account' }, { replace: true })
+}
+
 /** Имя остановки, к которой вернётся взгляд. */
 export const originOf = (activity: Activity): string | null => {
   if (activity.kind === 'step') return activity.step

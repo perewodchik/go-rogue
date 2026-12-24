@@ -2,6 +2,7 @@
 :root {
   --font-display: 'Rubik', 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
   --font-text: 'Nunito', 'Noto Sans SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --font-code: Consolas, 'Cascadia Mono', monospace;
 
   /* Размеры текста */
   --t-caption: 14px;
@@ -54,6 +55,7 @@
   --time-move: 220ms;
   --time-slide: 400ms;
   --time-theme: 700ms;
+  --time-hop: 1600ms;
 
   /* Слои внутри одной вещи */
   --z-under: -1;
