@@ -28,11 +28,15 @@ export async function readStyles({ lenient = false } = {}): Promise<StyleText[]>
   return all.filter((style) => style !== null)
 }
 
-/** Доли окна считаем от настоящего окна: у снимка своё, оно на полоску выше. */
+/**
+ * Доли окна считаем от настоящего окна: у снимка своё, оно на полоску выше.
+ * Внутрь url() не заходим: в коде картинки тоже встречается «5vh».
+ */
 export const fixUnits = (css: string): string =>
   css.replace(
-    /(?<![\w#])(-?\d*\.?\d+)[dsl]?v(h|w|min|max)\b/g,
-    (_, amount: string, side: string) => `calc(${amount} * var(--shot-v${side}))`,
+    /url\([^)]*\)|(?<![\w#])(-?\d*\.?\d+)[dsl]?v(h|w|min|max)\b/g,
+    (all: string, amount?: string, side?: string) =>
+      amount ? `calc(${amount} * var(--shot-v${side}))` : all,
   )
 /** И условия @media тоже. */
 const settleMedia = (css: string): string =>

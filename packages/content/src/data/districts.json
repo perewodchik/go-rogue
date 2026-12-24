@@ -268,6 +268,7 @@
         "title": "Жить и считать",
         "stops": [{ "problems": "2.15" }, { "problems": "2.16" }]
       },
+      { "at": "nao3", "look": "post", "title": "Записки Нао", "stops": [{ "notes": "nao" }] },
       {
         "at": "2.20",
         "look": "bike",
@@ -286,7 +287,6 @@
         "title": "Войти в чужое",
         "stops": [{ "position": 7 }, { "position": 8 }, { "page": "invade" }]
       },
-      { "at": "2.30", "look": "post", "title": "Записки Энсё", "stops": [{ "notes": "enso" }] },
       {
         "at": "2.33",
         "look": "spools",
