@@ -73,11 +73,25 @@ test('М-2 мастерская: выбор виден на столе сраз�
 test('М-1 камни ставятся по очереди', async ({ open }) => {
   const page = await open({ hash: 'studio', state: MIXED })
   const { board } = new Table(page)
-  const look = async () => (await board.screenshot()).toString('base64')
   await expect(board).toBeVisible()
-  const was = await look()
   const box = (await board.boundingBox())!
-  await board.click({ position: { x: box.width / 2, y: box.height / 2 } })
+  // Два пустых пункта в нижней части доски. Снимаем только середину пункта: остальная сцена живёт сама.
+  const [first, second] = [
+    { x: Math.round(box.width * 0.575), y: Math.round(box.height * 0.755) },
+    { x: Math.round(box.width * 0.355), y: Math.round(box.height * 0.755) },
+  ]
+  const look = async ({ x, y }: { x: number; y: number }) =>
+    (await page.screenshot({ clip: { x: box.x + x - 6, y: box.y + y - 6, width: 12, height: 12 } })).toString(
+      'base64',
+    )
+  const [wood, otherWood] = [await look(first), await look(second)]
+  await board.click({ position: first })
   await page.mouse.move(0, 0)
-  await expect.poll(look).not.toBe(was)
+  await expect.poll(() => look(first)).not.toBe(wood)
+  expect(await look(second)).toBe(otherWood)
+  await board.click({ position: second })
+  await page.mouse.move(0, 0)
+  await expect.poll(() => look(second)).not.toBe(otherWood)
+  await page.screenshot({ path: '.work/shots/studio-two.png' })
+  expect(await look(second)).not.toBe(await look(first))
 })

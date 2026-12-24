@@ -165,9 +165,19 @@ test('Т-14 на пройденный шаг ложится камень, взг
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await stone(page, 'Последняя станция. Следующий шаг').click()
   await card(page).getByRole('button', { name: 'Подойти' }).click()
+  // Анимация короткая, поэтому не ловим её, а записываем, у каких кнопок она началась.
+  await page.evaluate(() => {
+    const seen: string[] = ((window as unknown as { landed: string[] }).landed = [])
+    const animate = Element.prototype.animate
+    Element.prototype.animate = function (...how) {
+      seen.push(this.getAttribute('aria-label') ?? '')
+      return animate.apply(this, how)
+    }
+  })
   await page.getByRole('button', { name: 'Пропустить' }).click()
   const laid = stone(page, 'Последняя станция. Пройдено')
   await expect(laid).toBeVisible()
-  expect(await laid.evaluate((element) => element.getAnimations().length)).toBe(1)
+  const landed = () => page.evaluate(() => (window as unknown as { landed: string[] }).landed)
+  await expect.poll(landed).toContainEqual(expect.stringMatching(/^Последняя станция\. Пройдено/))
   await expect(stone(page, 'Доска, ходы и дыхания. Следующий шаг')).toBeInViewport()
 })

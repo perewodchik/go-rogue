@@ -71,6 +71,7 @@ test('В-6 страница открывается как файл, движок
 })
 
 test('npm run dev: страница и сервер вместе', async ({ page }) => {
+  test.slow() // один только запуск может занять до 30 секунд
   const dev = await start(8152, ['tests/tools/dev.mjs', '--port', '5182'])
   try {
     await expect(async () => {
@@ -87,6 +88,7 @@ test('npm run dev: страница и сервер вместе', async ({ page
 })
 
 test('npm run ui: витрина открывается и показывает истории', async ({ page }) => {
+  test.slow() // один только запуск может занять до 30 секунд
   const vite = ['node_modules/vite/bin/vite.js', '--config', 'apps/showcase/vite.config.ts', '--port', '5192']
   const ui = await start(8153, vite)
   try {
