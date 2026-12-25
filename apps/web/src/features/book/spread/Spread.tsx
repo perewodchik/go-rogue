@@ -72,9 +72,7 @@ export function Spread(props: SpreadProps) {
                   </span>
                 </>
               )}
-              <div className={styles['turning']} aria-hidden="true">
-                <div ref={sheet} />
-              </div>
+              <div ref={sheet} className={styles['turning']} aria-hidden="true" />
               {turns?.back && <Corner by={-1} turn={turns.back} />}
               {turns?.onward && <Corner by={1} turn={turns.onward} />}
             </>

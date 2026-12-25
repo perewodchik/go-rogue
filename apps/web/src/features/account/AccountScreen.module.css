@@ -25,6 +25,29 @@
   }
 }
 
+/* Разделы стоят слева и не уезжают, содержимое справа. Всё вместе держится середины экрана. */
+@media (min-width: 1240px) {
+  .split {
+    --page: 1240px;
+
+    display: grid;
+    grid-template-columns: 208px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--s-24);
+  }
+
+  .split .tabs {
+    position: sticky;
+    top: var(--s-20);
+    display: grid;
+    margin: 0;
+  }
+
+  .split .tabs button {
+    text-align: start;
+  }
+}
+
 @media (max-width: 1239px) {
   .account {
     padding: var(--s-20) var(--s-32) var(--s-40);

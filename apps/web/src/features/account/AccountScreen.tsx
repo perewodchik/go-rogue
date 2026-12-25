@@ -1,6 +1,6 @@
 // Аккаунт: обзор, партии, навыки, мастерская и настройки. У входа и регистрации своя страница без вкладок.
 import { useI18n } from '@tropa/i18n'
-import { Page, Tabs } from '@tropa/ui'
+import { cx, Page, Tabs } from '@tropa/ui'
 import type { ReactNode } from 'react'
 import { type AccountTab, type Route, turnTo } from '../../nav/index.ts'
 import styles from './AccountScreen.module.css'
@@ -44,7 +44,7 @@ export function AccountScreen(props: AccountScreenProps) {
     document.querySelector('main')!.scrollTop = 0
   }
   return (
-    <Page className={styles['account']}>
+    <Page className={cx(styles['account'], styles['split'])}>
       <Tabs
         className={styles['tabs']}
         label={t('Аккаунт')}
@@ -58,11 +58,13 @@ export function AccountScreen(props: AccountScreenProps) {
         active={active}
         onChange={change}
       />
-      {active === 'home' && <Home advice={advice} skills={brief} tools={tools} />}
-      {active === 'games' && <GamesLog kind={kind} sgf={sgf} />}
-      {active === 'skills' && skills}
-      {active === 'studio' && studio}
-      {active === 'settings' && <SettingsPage onNote={onNote} />}
+      <div>
+        {active === 'home' && <Home advice={advice} skills={brief} tools={tools} />}
+        {active === 'games' && <GamesLog kind={kind} sgf={sgf} />}
+        {active === 'skills' && skills}
+        {active === 'studio' && studio}
+        {active === 'settings' && <SettingsPage onNote={onNote} />}
+      </div>
     </Page>
   )
 }

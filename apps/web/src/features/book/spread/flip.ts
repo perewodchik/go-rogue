@@ -1,6 +1,9 @@
-// Лист книги переворачивается со словами: спереди страница, с которой уходят, на обороте соседняя.
+// Лист книги переворачивается со словами и гнётся, как бумага.
+// Спереди страница, с которой уходят, на обороте соседняя.
 import { flushSync } from 'react-dom'
 import { prefersCalm } from '../../../platform/index.ts'
+import { partFor } from './bend.ts'
+import { type By, Curl, make, type Piece } from './curl.ts'
 import styles from './Spread.module.css'
 import { withoutTurn } from './use-turn.ts'
 
@@ -10,9 +13,7 @@ export interface Turn {
   /** Показать его на копии книги. Нет: пока лист держат, оборот пустой. */
   peek?(copy: HTMLElement): void
 }
-type By = 1 | -1
 
-const TIME = 560
 /** Дотянули до этой доли пути: отпущенный лист падает вперёд. */
 const ENOUGH = 0.3
 
@@ -40,8 +41,7 @@ export function grab(corner: Element, by: By, turn: Turn, from: number) {
   const cancel = () => void sheet.fly(done, 0).then(() => sheet.remove())
   return {
     move(x: number) {
-      const reach = Math.max(-1, Math.min(1, (x - spine) / (from - spine)))
-      sheet.set((done = Math.acos(reach) / Math.PI))
+      sheet.set((done = partFor((x - spine) / (from - spine), sheet.tall)))
     },
     drop() {
       if (done < ENOUGH) return cancel()
@@ -66,22 +66,54 @@ async function land(leaves: HTMLElement, by: By, turn: Turn, from: number): Prom
   await nextFrame()
   if (!sheet.isHere) return
   sheet.turnOver(copyOf(now))
+  // Лист сначала рисуется целиком, а потом летит: первые кадры не пропадают.
+  await nextFrame()
+  await nextFrame()
   await sheet.fly(from, 1)
   sheet.remove()
 }
 
 function peekAt(leaves: HTMLElement, { peek }: Turn): HTMLElement {
   const copy = copyOf(leaves)
-  if (peek) peek(copy)
-  else copy.querySelectorAll('[data-page]').forEach((page) => page.replaceChildren())
+  if (peek) {
+    peek(copy)
+    // Соседний разворот приехал из-за края: меряем заново.
+    copy.style.cssText = 'position:absolute;grid-area:auto;inset:0;margin:0;visibility:hidden'
+    leaves.append(copy)
+    mark(copy, copy)
+    copy.remove()
+  } else copy.querySelectorAll('[data-page]').forEach((page) => page.replaceChildren())
   return copy
 }
-/** Копия книги вместе с нарисованными досками. */
-function copyOf(leaves: HTMLElement): HTMLElement {
+/** Куски главы и доски. Каждый стоит на своём месте сам: лишний убрали, и ничего не сдвинулось. */
+const PIECES = '[data-flow] > *, canvas'
+/** Запомнить в копии, где что стоит: слева, справа, сверху, снизу. */
+function mark(copy: HTMLElement, leaves: HTMLElement): void {
+  const book = leaves.getBoundingClientRect()
+  const pieces = copy.querySelectorAll<HTMLElement>(PIECES)
+  leaves.querySelectorAll(PIECES).forEach((piece, i) => {
+    const at = piece.getBoundingClientRect()
+    const place = [at.left - book.left, at.right - book.left, at.top - book.top, at.bottom - book.top]
+    pieces[i]!.dataset['place'] = place.join(' ')
+  })
+}
+/** Копия книги вместе с нарисованными досками. isSeen: что из неё видно, остального в копии нет. */
+function copyOf(leaves: HTMLElement, isSeen: (place: number[]) => boolean = () => true): HTMLElement {
   const copy = leaves.cloneNode(true) as HTMLElement
+  if (leaves.isConnected) mark(copy, leaves)
   const drawn = leaves.querySelectorAll('canvas')
+  const isExtra = ({ dataset }: HTMLElement) =>
+    !!dataset['place'] && !isSeen(dataset['place'].split(' ').map(Number))
   copy.querySelectorAll('canvas').forEach((canvas, i) => {
-    if (drawn[i]!.width && drawn[i]!.height) canvas.getContext('2d')!.drawImage(drawn[i]!, 0, 0)
+    const board = drawn[i]!
+    if (isExtra(canvas)) canvas.style.visibility = 'hidden'
+    else if (board.width && board.height) canvas.getContext('2d')!.drawImage(board, 0, 0)
+  })
+  copy.querySelectorAll<HTMLElement>('[data-flow] > *').forEach((piece) => isExtra(piece) && piece.remove())
+  const scrolled = leaves.querySelectorAll<HTMLElement>('[data-scroll]')
+  copy.querySelectorAll<HTMLElement>('[data-scroll]').forEach((node, i) => {
+    const top = scrolled[i]!.scrollTop || scrolled[i]!.dataset['top']
+    if (top) node.dataset['top'] = `${top}`
   })
   copy.querySelectorAll('[data-corner], [data-flip]').forEach((node) => node.remove())
   delete copy.dataset['leaves']
@@ -90,66 +122,55 @@ function copyOf(leaves: HTMLElement): HTMLElement {
 }
 
 /** Летящий лист и две неподвижные половины под ним: прежняя и та, что открывается. */
-class Sheet {
-  private readonly root = make('flip')
-  private readonly page = make('sheet')
-  private readonly half: number
+class Sheet extends Curl {
   private readonly full: { width: number; height: number }
-  private readonly by: By
+  private readonly to: By
+  private under: HTMLElement
 
   constructor(leaves: HTMLElement, by: By, before: HTMLElement, after?: HTMLElement) {
-    this.by = by
+    super(leaves, by)
+    this.to = by
     this.full = { width: leaves.clientWidth, height: leaves.clientHeight }
-    this.half = this.full.width / 2
     this.root.dataset['flip'] = ''
-    this.root.inert = true
-    this.page.style.cssText = `width:${this.half}px;left:${by > 0 ? this.half : 0}px;transform-origin:${by > 0 ? 0 : 100}% 50%`
     // Прежняя страница по другую сторону сгиба лежит, пока лист её не накроет.
-    this.root.append(this.side('still', before, by < 0), this.page)
-    this.page.append(this.side('front', copyOf(before), by > 0))
-    if (after) this.turnOver(after)
-    else this.root.prepend(this.side('still', copyOf(before), by > 0))
+    this.under = this.still(before, by > 0)
+    this.root.prepend(this.under, this.still(before, by < 0))
+    this.print('front', (face, piece) => this.put(face, before, piece))
     leaves.append(this.root)
-  }
-  get isHere(): boolean {
-    return this.root.isConnected
+    keepScroll(this.root)
+    if (after) this.turnOver(after)
   }
   /** Что на обороте и что под листом. */
   turnOver(after: HTMLElement): void {
-    if (this.root.childElementCount > 2) this.root.firstElementChild!.remove()
-    this.root.prepend(this.side('still', copyOf(after), this.by > 0))
-    this.page.append(this.side('reverse', after, this.by < 0))
+    const under = this.still(after, this.to > 0)
+    this.under.replaceWith(under)
+    this.under = under
+    this.print('reverse', (face, piece) => this.put(face, after, piece))
+    keepScroll(this.root)
   }
-  /** part: доля пути от 0 до 1. */
-  set(part: number): void {
-    this.page.style.transform = `rotateY(${-180 * part * this.by}deg)`
-    this.root.style.setProperty('--dim', `${Math.sin(Math.PI * part)}`)
-  }
-  async fly(from: number, to: number): Promise<void> {
-    const time = TIME * Math.max(0.35, Math.abs(to - from))
-    const start = performance.now()
-    let part = 0
-    while (part < 1 && this.isHere) {
-      part = Math.min(1, ((await nextFrame()) - start) / time)
-      const eased = part < 0.5 ? 2 * part * part : 1 - 2 * (1 - part) ** 2
-      this.set(from + (to - from) * Math.max(0, eased))
-    }
-  }
-  remove(): void {
-    this.root.remove()
-  }
-  /** Половина книги: правая или левая. */
-  private side(kind: 'still' | 'front' | 'reverse', copy: HTMLElement, isRight: boolean): HTMLElement {
-    const box = make(kind)
-    box.style.width = `${this.half}px`
-    if (kind === 'still') box.style.left = `${isRight ? this.half : 0}px`
-    copy.style.cssText = `width:${this.full.width}px;height:${this.full.height}px;margin:0 0 0 ${isRight ? -this.half : 0}px`
-    box.append(copy)
+  /** Неподвижная половина книги: правая или левая. */
+  private still(copy: HTMLElement, isRight: boolean): HTMLElement {
+    const box = make('still')
+    box.style.cssText = `width:${this.full.width / 2}px;left:${isRight ? this.full.width / 2 : 0}px`
+    this.put(box, copy, { isRight, x: 0, y: 0, sees: () => true })
     return box
   }
+  private put(box: HTMLElement, from: HTMLElement, { isRight, x, y, sees }: Omit<Piece, 'width'>): void {
+    const { width, height } = this.full
+    const start = x + (isRight ? width / 2 : 0)
+    const copy = copyOf(from, ([left = 0, right = 0, top = 0, bottom = 0]) => {
+      const [near, far] = isRight
+        ? [left - width / 2, right - width / 2]
+        : [width / 2 - right, width / 2 - left]
+      return far > 0 && near < width / 2 && sees(near, far, top, bottom)
+    })
+    copy.querySelector(`:scope > .${styles[isRight ? 'left' : 'right']!}`)?.replaceChildren()
+    copy.style.cssText = `width:${width}px;height:${height}px;margin:${-y}px 0 0 ${-start}px`
+    box.replaceChildren(copy)
+  }
 }
-function make(name: string): HTMLDivElement {
-  const node = document.createElement('div')
-  node.className = styles[name]!
-  return node
+/** Копия узла не помнит, докуда её прокрутили. */
+function keepScroll(root: HTMLElement): void {
+  for (const node of root.querySelectorAll<HTMLElement>('[data-top]'))
+    node.scrollTop = Number(node.dataset['top'])
 }

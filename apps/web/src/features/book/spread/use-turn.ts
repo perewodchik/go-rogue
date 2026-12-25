@@ -1,8 +1,9 @@
-// Перелистывание: поверх разворота на полсекунды ложится чистый лист и переворачивается через сгиб.
+// Перелистывание: поверх разворота ложится чистый лист, гнётся и переворачивается через сгиб.
 import { type RefObject, useLayoutEffect, useRef } from 'react'
 import { prefersCalm } from '../../../platform/index.ts'
+import { Curl } from './curl.ts'
+import styles from './Spread.module.css'
 
-const TIME = 520
 /** Книгу закрыли раньше: открытая заново, она не листается с прежнего места. */
 const FORGET = 300
 
@@ -25,7 +26,7 @@ export function useTurn(book: string, at: number): RefObject<HTMLDivElement | nu
     const was = last
     last = { book, at, left: Infinity }
     const isSameBook = was.book === book && performance.now() - was.left < FORGET
-    if (isSameBook && was.at !== at && !isQuiet && !prefersCalm()) turn(sheet.current, at > was.at)
+    if (isSameBook && was.at !== at && !isQuiet && !prefersCalm()) void turn(sheet.current, at > was.at)
     return () => {
       last = { book, at, left: performance.now() }
     }
@@ -33,14 +34,13 @@ export function useTurn(book: string, at: number): RefObject<HTMLDivElement | nu
   return sheet
 }
 
-function turn(sheet: HTMLElement | null, isOnward: boolean): void {
-  const [from, to] = isOnward ? ['0deg', '-180deg'] : ['-180deg', '0deg']
-  sheet?.animate(
-    [
-      { visibility: 'visible', opacity: 1, transform: `rotateY(${from})` },
-      { visibility: 'visible', opacity: 1, transform: `rotateY(${to})`, offset: 0.86 },
-      { visibility: 'visible', opacity: 0, transform: `rotateY(${to})` },
-    ],
-    { duration: TIME, easing: 'cubic-bezier(0.45, 0.05, 0.4, 1)' },
-  )
+async function turn(place: HTMLElement | null, isOnward: boolean): Promise<void> {
+  if (!place?.clientWidth) return
+  const sheet = new Curl(place, isOnward ? 1 : -1)
+  for (const side of ['front', 'reverse'] as const)
+    sheet.print(side, (face) => face.classList.add(styles['blank']!))
+  sheet.set(0)
+  place.replaceChildren(sheet.root)
+  await sheet.fly(0, 1)
+  sheet.remove()
 }

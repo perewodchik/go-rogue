@@ -47,7 +47,8 @@ export function Contents({ manual, at }: { manual: Manual; at: string | undefine
   }
   const pages = pagesOf(manual, part.pages)
   const next = !isWide || (bookmark && pages.includes(bookmark)) ? last : nextIn(state, pages)
-  const go = <Go page={next} isBookmark={next === bookmark} />
+  // На развороте глава и так рядом в списке: кнопка нужна, только чтобы продолжить с закладки.
+  const go = (!isWide || next === bookmark) && <Go page={next} isBookmark={next === bookmark} />
   return (
     <div ref={root} className={book['book']}>
       <Spread

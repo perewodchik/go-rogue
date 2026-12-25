@@ -1,13 +1,13 @@
 /* Стол стоит на месте, листается только страница. */
 .studio {
-  /* Над столом меню и вкладки аккаунта: он помещается под ними целиком. */
-  --tabs: 112px;
+  /* Над столом только поле страницы: вкладки аккаунта стоят слева. */
+  --tabs: 56px;
   --view: calc(100dvh - var(--top) - var(--foot) - var(--tabs));
 
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 520px;
+  grid-template-columns: minmax(0, 1fr) 420px;
   align-items: start;
-  gap: var(--s-32);
+  gap: var(--s-24);
 }
 
 .show {
@@ -24,7 +24,7 @@
 }
 
 .racks {
-  --looks: repeat(3, 1fr);
+  --looks: repeat(2, 1fr);
 
   display: grid;
   align-content: start;
@@ -48,7 +48,7 @@
 
 .rack h2 button {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) fit-content(50%) auto;
   align-items: center;
   gap: var(--s-16);
   width: 100%;
@@ -141,36 +141,22 @@
   font-size: var(--t-small);
 }
 
-@media (min-width: 1560px) {
-  .studio {
-    grid-template-columns: minmax(0, 1fr) 640px;
-  }
-
-  .racks {
-    --looks: repeat(4, 1fr);
-  }
-}
-
 @media (min-width: 1240px) and (max-height: 800px) {
   .studio {
-    --tabs: 82px;
+    --tabs: 28px;
   }
 }
 
+/* Вкладки снова над столом. */
 @media (max-width: 1239px) {
   .studio {
     --tabs: 92px;
 
     grid-template-columns: minmax(0, 1fr) 400px;
-    gap: var(--s-24);
   }
 
   .show {
     --board-inset: 22px;
-  }
-
-  .racks {
-    --looks: repeat(2, 1fr);
   }
 }
 

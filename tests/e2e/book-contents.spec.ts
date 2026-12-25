@@ -29,6 +29,7 @@ test('К-4 оглавление: семь частей, в них 59 стран�
     await expect(opened).toHaveCount(1)
     await expect(page).toHaveURL(i === 1 ? /#book\/manual(\/c2)?$/ : new RegExp(`#book/manual/c${i + 1}$`))
     all += await pages.count()
+    await expect(link(page, /^Открыть/)).toHaveCount(0)
   }
   expect(all).toBe(59)
 })

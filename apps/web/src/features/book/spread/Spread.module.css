@@ -14,6 +14,8 @@
   /* Низ обеих страниц: номер, полоса ходов и кнопка стоят на одной линии. */
   --band: 72px;
   --margin: var(--s-40);
+  /* Тень на гнущейся бумаге. */
+  --shade: black;
 }
 
 @media (min-width: 981px) {
@@ -127,38 +129,24 @@
   right: var(--margin);
 }
 
-/* Чистый лист, который переворачивается через сгиб. Без движения его не видно. */
+/* Место чистого листа, который переворачивается через сгиб. */
 .turning {
   position: absolute;
-  z-index: var(--z-raised);
-  inset: 0 0 0 50%;
-  perspective: 2600px;
-  perspective-origin: 0 40%;
+  z-index: var(--z-corner);
+  inset: 0;
   pointer-events: none;
 }
 
-.turning > div {
-  height: 100%;
-  border-radius: var(--r-12) var(--r-6) var(--r-6) var(--r-12);
-  background: linear-gradient(to right, var(--fold-shade), transparent 18%), var(--paper);
-  box-shadow: 0 0 0 1px var(--line);
-  transform-origin: 0 50%;
-  visibility: hidden;
-}
-
-/* Перелистывание: копии страниц лежат поверх книги, лист между ними поворачивается у сгиба. */
+/* Перелистывание: копии страниц лежат поверх книги, лист между ними гнётся и переворачивается у сгиба. */
 .flip {
   position: absolute;
   z-index: var(--z-corner);
   inset: 0;
-  perspective: 2600px;
-  perspective-origin: 50% 40%;
   pointer-events: none;
 }
 
 .still,
-.front,
-.reverse {
+.cast {
   position: absolute;
   inset-block: 0;
   overflow: hidden;
@@ -168,31 +156,60 @@
   isolation: isolate;
 }
 
+/* Тень листа на странице под ним. */
+.cast {
+  background: linear-gradient(to right, var(--fold-shade) 55%, transparent);
+  transform-origin: 0 50%;
+}
+
 .sheet {
   position: absolute;
   z-index: var(--z-content);
-  inset-block: 0;
-  transform-style: preserve-3d;
+  inset: 0;
+  perspective: 2200px;
+  perspective-origin: 50% 30%;
+}
+
+.front,
+.reverse,
+.print,
+.dim {
+  position: absolute;
+}
+
+.print,
+.dim {
+  inset: 0;
 }
 
 .front,
 .reverse {
+  --dim: color-mix(in srgb, var(--shade) 18%, transparent);
+
+  overflow: hidden;
   backface-visibility: hidden;
-  border-radius: var(--r-12);
+  /* Нарисовать один раз и дальше только двигать. */
+  will-change: transform;
+}
+
+.reverse,
+.blank {
   background: var(--paper);
 }
 
 .reverse {
-  transform: rotateY(180deg);
+  --dim: color-mix(in srgb, var(--shade) 26%, transparent);
 }
 
-.front::after,
-.reverse::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--fold-shade);
-  opacity: var(--dim, 0);
+/* Подвал страницы приподнят над текстом, а тень всё равно ложится поверх него. */
+.print {
+  isolation: isolate;
+}
+
+/* Бумага темнеет там, где стоит круче. Меняется только прозрачность: сама страница не перерисовывается. */
+.dim {
+  opacity: 0;
+  will-change: opacity;
 }
 
 /* Уголок: чуть загнут, под мышью загибается сильнее. За него лист тянут. */
