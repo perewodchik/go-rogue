@@ -12,18 +12,37 @@
   text-wrap: balance;
   border-radius: var(--r-16);
 }
-/* Стрелка стоит рядом с последним словом. */
-.menu h1 svg {
-  display: inline-block;
-  width: 0.56em;
-  height: 0.56em;
-  margin-left: 0.22em;
-  vertical-align: 0;
-  transform: rotate(90deg);
-  transition: transform var(--time-hover);
+/* Круглый значок рядом с последним словом: видно, что название открывает список. */
+.menu h1 i {
+  display: inline-grid;
+  place-items: center;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.24em;
+  border-radius: var(--r-round);
+  background: var(--paper);
+  color: var(--ink);
+  vertical-align: -0.04em;
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+  transition:
+    background var(--time-hover),
+    color var(--time-hover);
 }
-.menu h1 button:hover svg {
-  transform: translateY(3px) rotate(90deg);
+.menu h1 svg {
+  display: block;
+  width: 62%;
+  height: 62%;
+  transform: rotate(90deg);
+  transition: transform var(--time-move);
+}
+.menu h1 button:hover i,
+.menu.open h1 i {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 var(--lift-4) 0 var(--accent-2);
+}
+.menu h1 button:active i {
+  transform: translateY(2px);
 }
 .menu.open h1 svg {
   transform: rotate(-90deg);
@@ -34,7 +53,11 @@
   left: 50%;
   /* Под строкой с кю и уроками. */
   top: calc(100% + var(--s-40));
-  width: min(340px, calc(100vw - 24px));
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100dvh - var(--top) - 190px);
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
   transform: translateX(-50%);
   padding: var(--s-10);
   border-radius: var(--r-24);

@@ -9,10 +9,10 @@ import { Table } from '../support/table.ts'
 
 const main = (page: Page) => page.getByRole('main')
 const link = (page: Page, name: string | RegExp) => main(page).getByRole('link', { name })
-const bar = (page: Page) => main(page).getByRole('group', { name: 'Ходы на доске' })
+const bar = (page: Page) => main(page).getByRole('group', { name: 'Ходы на доске' }).first()
 const press = (page: Page, name: string) => bar(page).getByRole('button', { name, exact: true }).click()
-/** Название шага на странице учебника. */
-const step = (page: Page, name: RegExp) => main(page).getByRole('button', { name, expanded: true })
+/** Левая страница разворота, её номер в главе. */
+const number = (page: Page) => main(page).locator('[data-number]').first()
 
 test('К-1 полка: сколько собрано и прочитано', async ({ open }) => {
   const page = await open({ hash: 'book', state: READER })
@@ -33,7 +33,7 @@ test('К-2 чего нет в записках, видно по главам: у
   await expect(main(page).getByText('Глава откроется, когда вы дойдёте до этого района.')).toBeVisible()
   await page.goto(`${page.url().split('#')[0]}#book/notes/${numberOf(PICTURED.title)}`)
   await expect(
-    main(page).getByText('Этой записки у вас ещё нет. Её отдаст соперник после партии.'),
+    main(page).getByText('Этой записки у вас ещё нет. Её отдаст соперник за победу.'),
   ).toBeVisible()
   await page.goto(`${page.url().split('#')[0]}#book/notes/c1`)
   await link(page, 'К соперникам').click()
@@ -67,14 +67,14 @@ test('К-3 источник записки спрятан, пока его не 
   expect((await savedIn(page))['read']).toHaveProperty([PICTURED.title])
 })
 
-test('К-4 оглавление: семь закладок, в них 59 страниц, справа та, где закладка', async ({ open }) => {
+test('К-4 оглавление: семь закладок, в них 59 страниц, отмечена та, где закладка', async ({ open }) => {
   const page = await open({ hash: 'book/manual', state: READER })
   const tabs = main(page).getByRole('navigation', { name: 'Части' }).getByRole('link')
   const pages = main(page).getByRole('listitem').getByRole('link')
   await expect(main(page).getByRole('heading', { level: 1, name: 'Учебник' })).toBeVisible()
   await expect(tabs).toHaveCount(7)
   await expect(pages.and(page.locator('[aria-current]'))).toHaveText(/^Лестница/)
-  await expect(main(page).getByRole('article').getByRole('heading', { name: 'Лестница' })).toBeVisible()
+  await expect(link(page, /^Читать дальше/)).toContainText('Лестница')
   let all = 0
   for (const tab of await tabs.all()) {
     await tab.click()
@@ -101,13 +101,11 @@ test('К-4 со страницы в оглавление той же части,
   await expect.poll(top).toBe(was)
 })
 
-test('К-4 страница учебника занимает разворот: доска слева от сгиба, слова справа', async ({ open }) => {
+test('К-4 страница учебника занимает разворот, из неё есть дорога к соседним', async ({ open }) => {
   const page = await open({ hash: 'book/manual/ladder', state: READER })
   await page.setViewportSize({ width: 1481, height: 866 })
-  const board = (await main(page).getByRole('img').first().boundingBox())!
-  const title = (await main(page).getByRole('heading', { level: 1 }).boundingBox())!
-  expect(board.x + board.width).toBeLessThan(title.x)
   await expect(main(page).getByRole('article').getByRole('link', { name: 'Оглавление' })).toHaveCount(0)
+  await onLast(page)
   await link(page, /^Сеть/).first().click()
   await expect(page).toHaveURL(/#book\/manual\/net$/)
   await link(page, 'Конец партии').click()
@@ -135,18 +133,20 @@ test('К-6 доска: шаги, конец, начало и номера ход
   await expect(numbers).toHaveAttribute('aria-pressed', 'false')
 })
 
-test('К-6 стрелки листают ходы, а за последним ходом шаги страницы', async ({ open }) => {
+test('К-6 стрелки листают ходы всех досок разворота, а за последним ходом страницы', async ({ open }) => {
   const page = await open({ hash: 'book/manual/ladder', state: READER })
-  await expect(step(page, /^1/)).toBeVisible()
+  await expect(number(page)).toHaveText('1')
+  await expect(main(page).getByRole('button', { name: 'Дальше' })).toBeVisible()
   for (let i = 1; i <= 3; i++) {
     await page.keyboard.press('ArrowRight')
     await expect(bar(page).getByText(`Ход ${i} из 3`)).toBeVisible()
   }
-  await page.keyboard.press('ArrowRight')
-  await expect(step(page, /^2/)).toBeVisible()
-  await expect(bar(page).getByText('19 ходов')).toBeVisible()
+  await expect(number(page)).toHaveText('1')
+  for (let i = 0; i < 40 && (await number(page).innerText()) === '1'; i++)
+    await page.keyboard.press('ArrowRight')
+  await expect(number(page)).toHaveText('3')
   await page.keyboard.press('ArrowLeft')
-  await expect(step(page, /^1/)).toBeVisible()
+  await expect(number(page)).toHaveText('1')
   await expect(bar(page).getByText('Ход 3 из 3')).toBeVisible()
 })
 
@@ -167,14 +167,17 @@ test('К-6 страница сама показывает ходы, пауза �
   })
 })
 
-const openPractice = async (page: Page) =>
-  main(page)
-    .getByRole('button', { name: /Попробовать/ })
-    .click()
+/** До конца главы: там «Попробовать», соседние главы и следующая. */
+async function onLast(page: Page) {
+  const next = main(page).getByRole('button', { name: 'Дальше' })
+  await expect(next.or(link(page, /^Следующая страница/))).toBeVisible()
+  while (await next.isVisible()) await next.click()
+  await expect(link(page, /^Следующая страница/)).toBeVisible()
+}
 
 test('К-7 К-11 «Попробовать» ведёт за стол и обратно на ту же страницу', async ({ open }) => {
   const page = await open({ hash: 'book/manual/link', state: READER })
-  await openPractice(page)
+  await onLast(page)
   await main(page)
     .getByRole('button', { name: /^Урок «/ })
     .click()
@@ -184,7 +187,7 @@ test('К-7 К-11 «Попробовать» ведёт за стол и обра
   await expect(table.board).toBeHidden()
   await expect(page).toHaveURL(/#book\/manual\/link$/)
   await expect(main(page).getByRole('heading', { level: 1, name: 'Связано или разрезано' })).toBeVisible()
-  await openPractice(page)
+  await onLast(page)
   await main(page)
     .getByRole('button', { name: /^Задачи «/ })
     .click()
@@ -193,7 +196,7 @@ test('К-7 К-11 «Попробовать» ведёт за стол и обра
 
 test('К-7 закрытое задание говорит, где откроется', async ({ open }) => {
   const page = await open({ hash: 'book/manual/ladder', state: EMPTY })
-  await openPractice(page)
+  await onLast(page)
   await expect(main(page).getByText(/^откроется на тропе: Старый рынок, урок 1$/)).toBeVisible()
   await expect(
     main(page)
@@ -215,10 +218,8 @@ test('К-8 закладка: полка предлагает последнюю 
 test('К-9 страница прочитана, когда дошли до последнего шага', async ({ open }) => {
   const page = await open({ hash: 'book/manual/net', state: EMPTY })
   const name = await main(page).getByRole('heading', { level: 1 }).innerText()
-  const next = main(page).getByRole('button', { name: 'Дальше' })
   expect((await savedIn(page))['read']).toEqual({})
-  while (await next.isVisible()) await next.click()
-  await expect(link(page, /^Следующая страница/)).toBeVisible()
+  await onLast(page)
   expect((await savedIn(page))['read']).toEqual({ 'manual/net': 1 })
   await link(page, 'Оглавление').click()
   await expect(link(page, new RegExp(`^${name}.*Прочитано`))).toBeVisible()
@@ -226,8 +227,9 @@ test('К-9 страница прочитана, когда дошли до по�
 
 test('К-10 памятка: нажатие на рисунок показывает ходы', async ({ open }) => {
   const page = await open({ hash: 'book/manual/r-before', state: READER })
+  await onLast(page)
   await main(page).getByRole('img', { name: 'Ответ соперника' }).click()
-  await expect(bar(page).getByText('Ход 2 из 2')).toBeVisible()
+  await expect(main(page).getByText('Ход 2 из 2')).toBeVisible()
 })
 
 test('П-8 с итога партии записка открывается в книге', async ({ open }) => {

@@ -2,7 +2,7 @@ import { type District, districts, people } from '@tropa/content'
 import { type Translator, useI18n } from '@tropa/i18n'
 import { cx, findTheme, Icon } from '@tropa/ui'
 import type { CSSProperties } from 'react'
-import { currentDistrict, districtCount, type Saved } from '../../model/index.ts'
+import { artUrl, currentDistrict, districtCount, type Saved } from '../../model/index.ts'
 import { districtText, isSigned, lessonsText } from './texts.ts'
 import type { Travel } from './travel.ts'
 import styles from './DistrictList.module.css'
@@ -24,16 +24,29 @@ export function DistrictList({ here, state, onTravel }: { here: District; state:
             aria-current={district === here || undefined}
             onClick={() => onTravel(district)}
           >
-            <i>{isSigned(state, district) && <Icon name="passed" />}</i>
+            <i>
+              <img src={artUrl(district.picture)} alt="" />
+            </i>
             <span>
               {t(district.name)}
               <small>{about(state, district, i18n)}</small>
+              {isReached(state, district) && <Walked state={state} district={district} />}
             </span>
+            {isSigned(state, district) && (
+              <b>
+                <Icon name="passed" />
+              </b>
+            )}
           </button>
         </li>
       ))}
     </ol>
   )
+}
+/** Полоска: какая часть уроков района пройдена. */
+function Walked({ state, district }: { state: Saved; district: District }) {
+  const { done, all } = districtCount(state, district)
+  return <em style={{ '--walked': `${(done / all) * 100}%` } as CSSProperties} />
 }
 /** Сюда уже можно прийти по дороге. */
 function isReached(state: Saved, district: District): boolean {

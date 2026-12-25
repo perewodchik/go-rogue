@@ -157,7 +157,10 @@ test('Т-9 сквозь ворота вперёд, назад и через не
   await expect(main(page).getByRole('button', { name: 'Заглянуть вперёд' })).toBeInViewport()
 
   await page.setViewportSize({ width: 1600, height: 800 })
-  await main(page).getByRole('button', { name: /Порт/ }).click()
+  // Окно стало шире: тропа разложится заново, и справа появится следующий шаг.
+  await expect(main(page).getByText('Следующий шаг', { exact: true })).toBeVisible()
+  await title.getByRole('button').click()
+  await main(page).getByRole('dialog').getByRole('button', { name: /^Порт/ }).click()
   await expect(title).toHaveText('Порт')
   await expect(main(page)).toHaveJSProperty('inert', false)
 })

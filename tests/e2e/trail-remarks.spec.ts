@@ -114,7 +114,7 @@ test('19: записки соперника считаются под портр
   await expect(main(page).getByText('Записки Мики')).toHaveCount(0)
   await mika.click()
   const card = main(page).getByRole('dialog')
-  await expect(card).toContainText('Новую дают после каждой партии, даже проигранной.')
+  await expect(card).toContainText('Новую дают за победу.')
   await card.getByRole('button', { name: 'Чёрные и белые камни' }).click()
   await expect(page).toHaveURL(/#book\//)
 })

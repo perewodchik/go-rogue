@@ -92,8 +92,9 @@
 }
 
 @media (max-width: 760px), (max-height: 560px) {
+  /* Место на две строки есть всегда: вопрос длиннее ответа, а доска не прыгает. */
   .status.status {
-    min-height: 46px;
+    min-height: calc(2.5em + 2 * var(--s-8));
     padding: var(--s-8) var(--s-14);
     font-size: var(--t-ui);
     line-height: 1.25;

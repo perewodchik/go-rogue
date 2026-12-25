@@ -5,8 +5,8 @@ import styles from './Player.module.css'
 
 export interface PlayerBarProps {
   player: MovePlayer
-  /** Где стоит полоса: под доской учебника, рядом с рисунком записки, под карточкой памятки. */
-  place?: 'side' | 'figure' | 'tiny'
+  /** Под рисунком учебника, во всю доску черновика, рядом с рисунком записки, под карточкой памятки. */
+  place?: 'page' | 'side' | 'figure' | 'tiny'
 }
 /** Полоса под доской: по ходам вперёд и назад, показ, номера. */
 export function PlayerBar({ player, place }: PlayerBarProps) {

@@ -103,9 +103,6 @@ test('Ф-2 черновик переживает другой раздел и п
   await page.reload()
   await page.getByRole('main').waitFor()
   await expect(feedback.form).toBeHidden()
-  // Кнопка летает только над тропой.
-  await expect(feedback.opener).toHaveCount(0)
-  await page.getByRole('button', { name: 'Тропа', exact: true }).click()
   await feedback.opener.click()
   await expect(feedback.text).toHaveValue('Первая мысль')
   await expect(feedback.picture).toBeVisible()
@@ -156,7 +153,7 @@ test('Ф-5 за столом: занятие, шаг и позиция. Escape �
   await page.keyboard.press('Escape')
   await expect(feedback.form).toBeHidden()
   await expect(table.sheet).toBeVisible()
-  await expect(feedback.opener).toHaveCount(0)
+  await expect(feedback.opener).toBeVisible()
   await page.keyboard.press('F2')
   await feedback.button(/Отправить/).click()
   await expect(page.getByText('Записано, №1')).toBeVisible()
@@ -205,4 +202,64 @@ test('Ф-6 без сервера всё скачивается одним фай
   expect(JSON.parse(json)).toMatchObject([{ no: 1, text: 'Из файла <b>', page: at('book'), shot: '#shot-1' }])
   expect(html).toContain('<img id="shot-1" src="data:image/jpeg')
   expect(html).toContain('Из файла &lt;b&gt;')
+})
+
+test('кнопка на компьютере есть везде и не лежит на листе партии', async ({ page }) => {
+  test.skip(target === 'old', 'в прототипе кнопка в другом месте')
+  const feedback = await enter(page)
+  for (const size of [
+    { width: 1920, height: 911 },
+    { width: 1024, height: 768 },
+  ]) {
+    await page.setViewportSize(size)
+    for (const hash of ['trail', 'book', 'book/manual/side', 'drills', 'play', 'me', 'dev']) {
+      await page.goto(`${server.url}#${hash}`)
+      await expect(feedback.opener, hash).toBeInViewport({ ratio: 1 })
+    }
+  }
+  await page.goto(`${server.url}#play`)
+  await page.getByRole('main').getByRole('button', { name: 'Сесть за доску' }).click()
+  const table = new Table(page)
+  await expect(table.button('Пас')).toBeVisible()
+  const [key, sheet] = [(await feedback.opener.boundingBox())!, (await table.sheet.boundingBox())!]
+  expect(key.x + key.width).toBeLessThan(sheet.x)
+  const look = (await page.getByRole('button', { name: 'Вид' }).boundingBox())!
+  expect(key.y + key.height, 'не лежит на «Виде»').toBeLessThan(look.y)
+  await feedback.opener.click()
+  await expect(feedback.form).toBeVisible()
+})
+
+test.describe('телефон', () => {
+  test.use({ viewport: { width: 402, height: 690 }, hasTouch: true, isMobile: true })
+
+  test('форму открывает встряска, iPhone один раз просит разрешить', async ({ page }) => {
+    test.skip(target === 'old', 'в прототипе встряски нет')
+    await page.addInitScript(() => {
+      const asked = Object.assign(window, { asked: 0 })
+      Object.assign(DeviceMotionEvent, {
+        requestPermission: () => (asked.asked++, Promise.resolve('granted')),
+      })
+    })
+    const feedback = await enter(page, 'drills')
+    await expect(feedback.opener).toHaveCount(0)
+    const shake = () =>
+      page.evaluate(async () => {
+        for (const x of [20, -20, 20, -20]) {
+          dispatchEvent(new DeviceMotionEvent('devicemotion', { acceleration: { x, y: 0, z: 0 } }))
+          await new Promise((done) => setTimeout(done, 60))
+        }
+      })
+    await shake()
+    await expect(feedback.form).toBeVisible()
+    await feedback.button('Открывать, когда потрясу телефон').click()
+    await expect(feedback.button('Открывать, когда потрясу телефон')).toHaveCount(0)
+    await feedback.button('Закрыть').click()
+    // Открыли заново: разрешение возобновляет первое же нажатие, и вопроса в форме больше нет.
+    await page.reload()
+    await page.getByRole('button', { name: 'Книга' }).click()
+    expect(await page.evaluate(() => (window as unknown as { asked: number }).asked)).toBe(1)
+    await shake()
+    await expect(feedback.form).toBeVisible()
+    await expect(feedback.button('Открывать, когда потрясу телефон')).toHaveCount(0)
+  })
 })

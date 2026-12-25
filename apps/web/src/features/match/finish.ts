@@ -106,7 +106,7 @@ function handicapText({ better, handicap: n }: NonNullable<HandicapRule['changed
     : t('Три победы подряд: дальше без форы.')
 }
 
-/** Пройден ли шаг и что за это дают. */
+/** Пройден ли шаг и что за это дают. Записку соперник отдаёт только за победу. */
 function moveOn({ game: { terms }, rival }: Match, won: boolean) {
   const { id, start, free, boss } = terms
   const wins = duelRecord(getSaved(), id).w
@@ -116,7 +116,7 @@ function moveOn({ game: { terms }, rival }: Match, won: boolean) {
     finishStep(id)
     if (isNew) markFresh(id)
   }
-  const note = free || start ? undefined : nextNote(getSaved(), rival)
+  const note = !won || free || start ? undefined : nextNote(getSaved(), rival)
   if (note) giveNote(note)
   return { cleared, note, signed: boss && cleared && isNew }
 }

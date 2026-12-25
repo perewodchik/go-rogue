@@ -28,6 +28,7 @@ export function LiveScreen({ id }: { id: number }) {
       district={currentDistrict(getSaved())}
       leaveLabel={t('Выйти')}
       onLeave={() => close()}
+      low="sheet"
     >
       <LiveSheet session={session} onLeave={leave} />
     </TableScreen>

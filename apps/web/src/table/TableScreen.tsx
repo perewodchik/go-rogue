@@ -10,6 +10,8 @@ import type { Desk } from './desk.ts'
 import { LookTray } from './LookTray.tsx'
 import { SceneHost } from './SceneHost.tsx'
 import { OpenLook } from './open-look.ts'
+import { OverBoard } from './over-board.ts'
+import { useIsPhone } from './use-is-phone.ts'
 import styles from './TableScreen.module.css'
 
 export interface TableScreenProps {
@@ -23,7 +25,7 @@ export interface TableScreenProps {
   onKey?(event: KeyboardEvent): void
   /**
    * Доска внизу окна. strip: над ней полоса, «Вид» открывает сам экран через useOpenLook.
-   * sheet: над ней лист, доске остаётся остальное место, см. useRoomAbove.
+   * sheet: на телефоне над ней лист, доске остаётся остальное место, см. useRoomAbove.
    */
   low?: 'strip' | 'sheet' | undefined
   /** Лист. */
@@ -32,7 +34,9 @@ export interface TableScreenProps {
 
 /** Экран со столом: доска и лист рядом, на узком окне лист снизу. */
 export function TableScreen(props: TableScreenProps) {
-  const { desk, district, leaveLabel, onLeave, onKey, low, children } = props
+  const { desk, district, leaveLabel, onLeave, onKey, children } = props
+  const isPhone = useIsPhone()
+  const low = props.low === 'sheet' && !isPhone ? undefined : props.low
   const { t } = useI18n()
   const [choosing, setChoosing] = useState(false)
   const cheers = useStore(desk.state, (state) => state.cheers)
@@ -46,7 +50,7 @@ export function TableScreen(props: TableScreenProps) {
   useEscape(leave)
   useEscape(choosing ? () => setChoosing(false) : null)
   return (
-    <div className={cx(styles['stage'], low && !choosing && styles[low])} onKeyDownCapture={onKey}>
+    <div className={cx(styles['stage'], low && !choosing && styles[low])} data-stage onKeyDownCapture={onKey}>
       {/* Первый щелчок мимо панели закрывает её, а не ставит камень. */}
       <div
         onClickCapture={(event) => {
@@ -81,7 +85,7 @@ export function TableScreen(props: TableScreenProps) {
       <OpenLook value={() => setChoosing(true)}>
         {/* Выбирают вид: доска встаёт на обычное место над лотком, полоса на это время уходит. */}
         <div inert={choosing} hidden={!!low && choosing}>
-          {children}
+          <OverBoard value={low === 'sheet'}>{children}</OverBoard>
         </div>
       </OpenLook>
       {cheers > 0 && <Cheer key={cheers} />}

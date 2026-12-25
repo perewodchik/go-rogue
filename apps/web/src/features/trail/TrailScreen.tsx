@@ -16,7 +16,6 @@ import { arriveAt } from './arrival.ts'
 import { cross } from './gates/cross.ts'
 import { Gate } from './gates/Gate.tsx'
 import { lookAtNow } from './gaze.ts'
-import { Journey } from './Journey.tsx'
 import type { Frame } from './layout/frame.ts'
 import { vistaOf } from './layout/frame.ts'
 import { NextStep } from './NextStep.tsx'
@@ -118,7 +117,6 @@ function Land({ root, district, state, next: offer, frame, onTravel, onLaid }: L
         )}
       />
       {frame.right > 0 && offer && <NextStep here={district} next={offer} {...{ state, onTravel }} />}
-      {frame.left > 0 && <Journey here={district} state={state} onTravel={onTravel} />}
     </div>
   )
 }

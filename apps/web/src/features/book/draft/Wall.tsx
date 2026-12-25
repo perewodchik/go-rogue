@@ -40,9 +40,7 @@ export function Wall({ chapters, state }: { chapters: DraftChapter[]; state: Sav
         <p>
           {count
             ? t('Собрана {n} записка|Собрано {n} записки|Собрано {n} записок', { n: count })
-            : t(
-                'Здесь появятся записки. Их отдают соперники после партии, и после победы, и после поражения.',
-              )}
+            : t('Здесь появятся записки. Их отдают соперники, когда вы побеждаете.')}
         </p>
       </header>
       {near.map((chapter) => (
@@ -97,11 +95,7 @@ function Chapter({ chapter, state }: { chapter: DraftChapter; state: Saved }) {
                 n: all.length,
               })}
         </p>
-        {!isFull && (
-          <p className={cx(book['hint'], styles['how'])}>
-            {t('Записку отдают после партии, и после победы, и после поражения.')}
-          </p>
-        )}
+        {!isFull && <p className={cx(book['hint'], styles['how'])}>{t('Записку отдают за победу.')}</p>}
       </div>
       <Garland items={items} label={t(name)} />
     </Themed>

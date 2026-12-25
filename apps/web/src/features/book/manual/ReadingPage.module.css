@@ -1,0 +1,284 @@
+/* Глава на развороте: каждый кусок стоит на своей странице, место ему считает fill.ts. */
+.article {
+  height: 100%;
+}
+
+.window {
+  height: calc(100% - var(--band));
+  padding: var(--s-28) 0 var(--s-8);
+  overflow: clip;
+}
+
+.flow {
+  position: relative;
+  height: 100%;
+}
+
+.piece {
+  position: absolute;
+  top: var(--y, 0);
+  left: calc(var(--at, 0) * 50% + var(--margin));
+  display: flow-root;
+  width: calc(50% - 2 * var(--margin));
+  padding-bottom: var(--s-10);
+}
+
+.root .lead {
+  padding: 0;
+}
+
+.root .lead h1 {
+  font-size: var(--t-title-xl);
+  text-wrap: balance;
+}
+
+.root .lead h1 + p {
+  font-size: var(--t-body);
+}
+
+.piece h2 {
+  font-size: var(--t-title-s);
+  text-wrap: balance;
+}
+
+.mistake h2 {
+  color: var(--bad);
+}
+
+.piece h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-6);
+  font: 800 var(--t-lead) / 1.1 var(--font-display);
+}
+
+.piece .good {
+  color: var(--ok);
+}
+
+.piece .bad {
+  color: var(--bad);
+}
+
+.piece p {
+  margin-top: var(--s-8);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.piece .ask {
+  margin-top: var(--s-4);
+  color: var(--soft);
+}
+
+.piece figure {
+  margin: var(--s-10) 0 0;
+}
+
+.glued p,
+.piece figure:first-child,
+.piece h3:first-child {
+  margin-top: 0;
+}
+
+/* Без перехода: с «меньше движения» он есть у всех свойств, и раскладка мерила бы прошлый размер. */
+.piece,
+.piece figure,
+.board {
+  transition: none;
+}
+
+.board {
+  width: var(--board, 100%);
+  margin-inline: auto;
+}
+
+/* Памятка: доска слева, слова справа. */
+.card {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: var(--s-16);
+  align-items: center;
+}
+
+.card > :only-child {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: var(--s-14);
+}
+
+.card h2 {
+  font: 800 var(--t-ui) / 1.25 var(--font-text);
+}
+
+.card p {
+  margin-top: var(--s-4);
+  font-size: var(--t-ui);
+  line-height: 1.35;
+}
+
+.card > :only-child p {
+  margin: 0;
+  font-size: var(--t-body);
+  line-height: 1.45;
+}
+
+.card i {
+  font: 800 var(--t-title-s) / 1.2 var(--font-display);
+  color: var(--cloth);
+}
+
+.live {
+  cursor: pointer;
+}
+
+/* Подпись слева, кнопки ходов справа, под большим пальцем. */
+.piece figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-4) var(--s-12);
+  margin-top: var(--s-8);
+  font-size: var(--t-small);
+  line-height: 1.25;
+}
+
+.piece figcaption b {
+  flex: 1 1 110px;
+}
+
+.root .practice {
+  grid-template-columns: 1fr;
+  margin-top: var(--s-10);
+  padding: 0;
+}
+
+.root .practice button {
+  background: var(--paper2);
+  box-shadow: none;
+}
+
+.root .near {
+  margin: 0;
+  padding: 0;
+}
+
+/* Осталась целая страница: соседние главы стоят списком, с главной мыслью каждой. */
+.piece[data-alone] .near {
+  display: grid;
+  gap: var(--s-14);
+}
+
+.piece[data-alone] .near span {
+  font: 800 var(--t-title-s) / 1.2 var(--font-display);
+  color: var(--ink);
+}
+
+.piece[data-alone] .near a {
+  font-size: var(--t-body);
+}
+
+.piece[data-alone] .near small {
+  display: block;
+  margin-top: var(--s-4);
+  font-size: var(--t-ui);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--soft);
+}
+
+.back {
+  margin-right: auto;
+}
+
+.root .foot {
+  padding-left: calc(var(--margin) + 2ch + var(--s-20));
+}
+
+@media (max-width: 980px) {
+  .article {
+    height: auto;
+    padding: 0 var(--s-28);
+  }
+
+  .window {
+    height: auto;
+    padding: var(--s-20) 0 var(--s-8);
+    overflow: visible;
+  }
+
+  .flow {
+    height: auto;
+  }
+
+  .piece {
+    position: static;
+    width: auto;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .piece:not(.glued, :first-child) {
+    margin-top: var(--s-20);
+  }
+
+  .card {
+    grid-template-columns: 140px 1fr;
+  }
+
+  .board {
+    width: min(100%, 440px);
+  }
+
+  .root .foot {
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .article {
+    padding: 0 var(--s-16);
+  }
+
+  .window {
+    padding-top: var(--s-16);
+  }
+}
+
+/* Невысокое окно: страница ниже, поэтому буквы и поля поменьше. */
+@media (min-width: 981px) and (max-height: 800px) {
+  .window {
+    padding: var(--s-20) 0 var(--s-4);
+  }
+
+  .root .lead h1 {
+    font-size: var(--t-title-m);
+  }
+
+  .root .lead h1 + p,
+  .piece p {
+    font-size: var(--t-ui);
+    line-height: 1.4;
+  }
+
+  .root .practice {
+    gap: var(--s-2);
+    margin-top: var(--s-4);
+  }
+
+  .root .practice li > * {
+    min-height: 44px;
+    padding-block: var(--s-4);
+    font-size: var(--t-ui);
+  }
+
+  .card {
+    grid-template-columns: 104px 1fr;
+  }
+
+  .card p {
+    font-size: var(--t-small);
+  }
+}

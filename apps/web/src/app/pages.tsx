@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react'
 import { AccountScreen } from '../features/account/index.ts'
 import { BookScreen } from '../features/book/index.ts'
-import { DevScreen } from '../features/dev/index.ts'
+import { DevCard, DevScreen } from '../features/dev/index.ts'
 import { DrillsScreen } from '../features/drills/index.ts'
 import { openFeedback } from '../features/feedback/index.ts'
 import { FoxPane } from '../features/fox/index.ts'
@@ -33,6 +33,7 @@ const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) =
       brief={<SkillsBrief />}
       studio={<StudioScreen />}
       sgf={<SgfLine />}
+      tools={<DevCard tools={DEV_TOOLS} />}
       onNote={openFeedback}
     />
   ),

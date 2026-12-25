@@ -1,6 +1,6 @@
 /*
  * Доска книги и полоса ходов под ней.
- * side: на странице учебника, figure: рядом с рисунком записки, tiny: под карточкой памятки.
+ * page: под рисунком учебника, figure: рядом с рисунком записки, tiny: под карточкой памятки.
  */
 .board {
   position: relative;
@@ -114,7 +114,6 @@
   visibility: hidden;
 }
 
-/* Дерево доски уже холста на тень: полоса вровень с деревом. */
 .side {
   width: 94%;
   max-width: none;
@@ -156,6 +155,43 @@
   display: none;
 }
 
+/* В строку с подписью: у показа остаётся значок. */
+.page {
+  flex: none;
+  max-width: 100%;
+  border-radius: var(--r-12);
+}
+
+.page .reel {
+  min-width: 0;
+}
+
+.page .reel button {
+  flex: 0 1 34px;
+  min-width: 24px;
+}
+
+.page button,
+.page .run {
+  height: 36px;
+}
+
+.page .reel span {
+  min-width: 72px;
+  font-size: var(--t-caption);
+}
+
+.page .run,
+.page .numbers {
+  width: 40px;
+  min-width: 0;
+  padding: 0;
+}
+
+.page .run b {
+  display: none;
+}
+
 .figure {
   flex-wrap: wrap;
   max-width: 260px;
@@ -169,33 +205,7 @@
   flex: 1;
 }
 
-/* На узком развороте доска поменьше: место отдаём кнопкам ходов, у показа остаётся значок. */
-@media (min-width: 981px) {
-  @container (max-width: 1100px) {
-    .side .run {
-      width: 46px;
-      min-width: 0;
-      padding: 0;
-    }
-
-    .side .run b {
-      display: none;
-    }
-  }
-}
-
-@media (max-width: 980px) {
-  .side {
-    margin-top: var(--s-6);
-    width: min(100%, max(calc(var(--b) * 0.94), 330px));
-  }
-}
-
 @media (max-width: 760px) {
-  .side.empty {
-    display: none;
-  }
-
   .reel span {
     min-width: 74px;
     font-size: var(--t-caption);
@@ -209,5 +219,26 @@
 
   .run b {
     display: none;
+  }
+
+  .page {
+    flex: 1 1 100%;
+  }
+
+  .page .reel {
+    justify-content: flex-end;
+  }
+
+  .page button,
+  .page .run {
+    height: 44px;
+  }
+
+  .page .run {
+    width: 56px;
+  }
+
+  .page .reel button {
+    flex: 1 1 36px;
   }
 }

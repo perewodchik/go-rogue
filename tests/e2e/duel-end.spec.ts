@@ -1,5 +1,6 @@
 // Конец партии с персонажем: подсчёт, спор, подпись, фора, разбор.
 import type { Page } from '@playwright/test'
+import { target } from '../support/app.ts'
 import { expect, test } from '../support/fixtures.ts'
 import {
   BLUNDER,
@@ -151,4 +152,24 @@ test('П-10 разбор находит ошибку, показывает пр�
   await table.button('Сыграть отсюда').click({ timeout: 15_000 })
   await expect(table.sheet.getByText('Ход 19 из прошлой партии')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Выйти' })).toBeVisible()
+})
+
+test('Замечания 32 и 33: от «Сдаться» ничего не прыгает, а записку за поражение не дают', async ({
+  open,
+}) => {
+  test.skip(target === 'old', 'в прототипе лист прыгает')
+  const page = await open({ state: { ...stateWith(OPEN.nao1), notes: [] }, hurry: 8 })
+  await page.setViewportSize({ width: 1920, height: 911 })
+  const table = await resume(page)
+  const tops = async () => [
+    (await table.button('Сдаться').boundingBox())!.y,
+    (await table.sheet.boundingBox())!.height,
+  ]
+  const before = await tops()
+  await table.button('Сдаться').click()
+  await expect(table.button('Играть дальше')).toBeVisible()
+  expect(await tops()).toEqual(before)
+  await table.button('Сдаться').click()
+  await expect(heading(table, 'Не в этот раз')).toBeVisible()
+  expect((await savedOf(page)).notes).toEqual([])
 })

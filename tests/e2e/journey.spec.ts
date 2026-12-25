@@ -62,6 +62,23 @@ test('гость учится и листает книгу, хозяин по к
   await expect(main).not.toContainText('тайные')
   await owner.screenshot({ path: '.work/journey.png' })
 
+  // Телефон: в «Разработку» ведёт аккаунт, список людей и путь человека по очереди.
+  await owner.setViewportSize({ width: 402, height: 690 })
+  await expect(main.getByRole('heading', { name: 'Люди' })).toBeHidden()
+  await owner.screenshot({ path: '.work/journey-phone.png' })
+  await owner.goto(`${server.url}#me`)
+  await owner.screenshot({ path: '.work/me-phone.png' })
+  await main.getByRole('button', { name: 'Пути людей' }).click()
+  await owner.getByRole('button', { name }).first().click()
+
+  // Заход стирают с вопросом. Человек без заходов уходит из списка.
+  await main.getByRole('button', { name: 'Удалить заход' }).first().click()
+  await main.getByRole('button', { name: 'Оставить' }).click()
+  await main.getByRole('button', { name: 'Удалить заход' }).first().click()
+  await main.getByRole('button', { name: 'Удалить', exact: true }).click()
+  await expect(main.getByRole('heading', { name: 'Люди' })).toBeVisible()
+  await expect(owner.getByRole('button', { name })).toHaveCount(0)
+
   const other = await visit(browser, 'dev/journey')
   await expect(other.getByText('Их видит только хозяин сайта')).toBeVisible()
 })

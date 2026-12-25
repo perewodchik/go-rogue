@@ -100,6 +100,15 @@ const sent = (page: Page) =>
   page.waitForResponse((answer) => answer.url().endsWith('/api/state') && answer.status() === 200)
 const open = (page: Page, hash: string) => page.evaluate((next) => void (location.hash = next), hash)
 
+/** Глава прочитана, когда её долистали. */
+async function readThrough(page: Page, id: string) {
+  await open(page, `book/manual/${id}`)
+  const onward = page.getByRole('main').getByRole('button', { name: 'Дальше' })
+  const last = page.getByRole('main').getByRole('link', { name: /^Следующая страница/ })
+  await expect(onward.or(last)).toBeVisible()
+  while (await onward.isVisible()) await onward.click()
+}
+
 test('А-7 два устройства читали разное: ничего не потерялось', async ({ browser }) => {
   const home = await device(browser)
   await register(home, 'sveta-three')
@@ -108,10 +117,10 @@ test('А-7 два устройства читали разное: ничего �
   await expect(phone.getByRole('heading', { name: 'sveta-three' })).toBeVisible()
 
   const first = sent(phone)
-  await open(phone, 'book/manual/r-before')
+  await readThrough(phone, 'r-before')
   await first
   // Дом о чтении на телефоне не знает: сервер ответит отказом и пришлёт ту версию.
-  await open(home, 'book/manual/r-pass')
+  await readThrough(home, 'r-pass')
   await expect.poll(() => readPages(home)).toEqual(['manual/r-before', 'manual/r-pass'])
   await expect
     .poll(async () => {
@@ -129,7 +138,7 @@ test('А-7 А-8 вышли везде: неотправленное ждёт с�
   await expect(phone.getByRole('heading', { name: 'sveta-four' })).toBeVisible()
 
   await phone.context().route('**/api/state', (route) => route.abort())
-  await open(phone, 'book/manual/r-before')
+  await readThrough(phone, 'r-before')
   await expect.poll(() => readPages(phone)).toEqual(['manual/r-before'])
   await open(home, 'me/settings')
   await press(home, 'Выйти на всех устройствах')

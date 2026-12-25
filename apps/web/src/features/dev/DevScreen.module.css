@@ -1,3 +1,8 @@
+/* Полотно в меню есть на всех экранах, кроме телефона. */
+.card {
+  display: none;
+}
+
 /* Поля те же, что у «Партии». */
 .dev {
   padding: var(--s-28) 48px var(--s-32);
@@ -43,6 +48,17 @@
 }
 
 @media (max-width: 760px) {
+  .card {
+    display: block;
+  }
+
+  .card > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-10);
+    margin-top: var(--s-12);
+  }
+
   .dev {
     padding: var(--s-16) var(--s-14) var(--s-24);
   }

@@ -53,6 +53,11 @@
   background: var(--paper2);
 }
 
+.preface {
+  margin-top: var(--s-16);
+  line-height: 1.5;
+}
+
 .thumb {
   flex: none;
   display: grid;
@@ -120,7 +125,7 @@
 
 @media (max-width: 980px) {
   .list {
-    padding: var(--s-20) var(--s-16) 86px;
+    padding: var(--s-20) var(--s-16) var(--s-28);
   }
 
   .row {

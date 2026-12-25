@@ -48,18 +48,16 @@
   margin-top: 0;
 }
 
+/* Место под толщину есть всегда: спросили «Сдаться?», и лист не сдвинулся. */
 .end > * {
   flex: 1 1 128px;
   min-height: 52px;
+  margin-bottom: var(--s-6);
 }
 
 /* Рядом с главной кнопкой и обычная с такой же толщиной, и её видно: иначе кнопка кажется ниже. */
 .end:has(> [data-main]) {
   --secondary-lift: 0 var(--lift-5) 0 color-mix(in srgb, var(--line), black 16%);
-}
-
-.end:has(> [data-main]) > * {
-  margin-bottom: var(--s-6);
 }
 
 .extras {
@@ -296,14 +294,6 @@
     font-size: var(--t-small);
     line-height: 1.3;
   }
-}
-
-/* Телефон: лист стоит на доске, растёт вверх и доске меньше 220 не оставляет. Размеры задаёт стол. */
-.over.over {
-  top: auto;
-  bottom: calc(var(--under) + var(--side) * 1.036 + 10px);
-  max-height: calc(100dvh - var(--bar) - var(--under) - 246px);
-  padding-bottom: var(--s-12);
 }
 
 /* Кнопки под доской, под большим пальцем. */

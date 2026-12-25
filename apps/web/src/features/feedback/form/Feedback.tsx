@@ -1,9 +1,12 @@
 // Замечание со снимком страницы. F2 открывает форму, второй F2 снимает страницу,
-// Ctrl+Enter отправляет, Esc закрывает. Странице форма не мешает: её можно листать и перейти в другой раздел.
+// Ctrl+Enter отправляет, Esc закрывает.
+// Телефон достаточно потрясти. Странице форма не мешает: её можно листать и перейти в другой раздел.
 import { useI18n } from '@tropa/i18n'
 import { cx, Icon } from '@tropa/ui'
 import { useEffect } from 'react'
 import { usePlace } from '../../../nav/index.ts'
+import { useMedia } from '../../../platform/index.ts'
+import { onShake } from '../core/shake.ts'
 import { change, closeForm, openForm, shoot, useForm } from '../core/window.ts'
 import { BigShot } from './BigShot.tsx'
 import styles from './Feedback.module.css'
@@ -25,21 +28,24 @@ function onF2(event: KeyboardEvent): void {
 export function Feedback({ sectionName }: { sectionName(id: string): string | undefined }) {
   const { t } = useI18n()
   const isAtTable = usePlace(({ activity }) => !!activity)
-  /** Кнопка летает только над тропой. На других экранах форму открывает F2. */
   const isOnTrail = usePlace(({ activity, route }) => !activity && route.screen === 'trail')
+  /** На телефоне кнопка летает только над тропой, на остальных экранах его трясут. */
+  const isPhone = useMedia('(max-width: 760px)')
+  const hasOpener = isOnTrail || !isPhone
   const { isOpen, toast, enlarged } = useForm()
   useEffect(() => {
     addEventListener('keydown', onF2, true)
     return () => removeEventListener('keydown', onF2, true)
   }, [])
+  useEffect(() => onShake(openForm), [])
   return (
     <div
-      className={cx(styles['feedback'], isAtTable && styles['atTable'], !isOnTrail && styles['alone'])}
+      className={cx(styles['feedback'], isAtTable && styles['atTable'], !hasOpener && styles['alone'])}
       data-noshot
       data-own-escape
     >
       {isOpen && <FeedbackForm sectionName={sectionName} />}
-      {isOnTrail && (
+      {hasOpener && (
         <button
           type="button"
           className={styles['opener']}

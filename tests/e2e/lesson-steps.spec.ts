@@ -1,9 +1,11 @@
 // Урок: назад по шагам, повтор, счёт двумя способами, указатель над столом.
 import type { Page } from '@playwright/test'
+import { route } from '@tropa/content'
 import { target } from '../support/app.ts'
-import { expect, test } from '../support/fixtures.ts'
+import { expect, type Open, test } from '../support/fixtures.ts'
 import { lessonOf } from '../support/lessons.ts'
-import { passSteps, savedIn, startStep } from '../support/start.ts'
+import { passSteps, savedIn, startStep, stepStone } from '../support/start.ts'
+import { progressAt, ROUTE } from '../support/states.ts'
 import { Table } from '../support/table.ts'
 
 test.skip(target === 'old', 'в прототипе этого не было')
@@ -122,4 +124,32 @@ test('Замечание 23: рука только там, где можно н�
     const isHand = (await over(436 + column * 59, 90 + 6 * 59)) === 'pointer'
     expect(isHand, `${letter}g`).toBe(!taken.has(`${letter}g`))
   }
+})
+
+test.describe('Замечание 37: повторённый урок', () => {
+  const again = async (open: Open) => {
+    const state = progressAt(ROUTE.length, 1)
+    const done = Object.fromEntries(route.map(({ id }) => [id, 1]))
+    const page = await open({ state: { ...state, done }, hash: 'trail/temple', hurry: 8 })
+    await stepStone(page, '2.02').click()
+    await page.getByRole('dialog').first().getByRole('button').first().click()
+    const table = new Table(page)
+    await passSteps(table, '2.02', 0)
+    await expect(table.sheet.getByRole('heading', { name: 'Урок повторён' })).toBeVisible()
+    return { page, table }
+  }
+
+  test('ведёт дальше, на тропу кнопка одна', async ({ open }) => {
+    const { page, table } = await again(open)
+    await expect(page.getByRole('button', { name: 'На тропу' })).toHaveCount(1)
+    await table.sheet.locator('[data-main]').click()
+    await expect(table.sheet.getByRole('heading', { name: 'Урок повторён' })).toHaveCount(0)
+    await expect(at(table, 1)).toBeVisible()
+  })
+
+  test('вторая кнопка ведёт на ветку', async ({ open }) => {
+    const { table } = await again(open)
+    await table.button(/^На ветку/).click()
+    await expect(table.sheet.getByRole('heading', { name: 'Урок повторён' })).toHaveCount(0)
+  })
 })

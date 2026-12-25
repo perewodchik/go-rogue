@@ -15,8 +15,10 @@ export interface HomeProps {
   /** Один совет и навыки коротко: их рисует другой экран. */
   advice: ReactNode
   skills: ReactNode
+  /** Инструменты хозяина сайта. */
+  tools: ReactNode
 }
-export function Home({ advice, skills }: HomeProps) {
+export function Home({ advice, skills, tools }: HomeProps) {
   const { t } = useI18n()
   const own = useSaved((state) => state.games.length)
   const history = useHistory()
@@ -26,6 +28,7 @@ export function Home({ advice, skills }: HomeProps) {
       <Invite />
       <WhoCard games={Math.max(onServer, own)} />
       <GuestCard onMoved={() => void history.load()} />
+      {tools}
       {advice}
       <div className={styles['pair']}>
         <Card>

@@ -83,6 +83,8 @@ export interface Api {
   'GET /api/journey/visits': Route<null, { visits: Visit[] }>
   /** visits: номера заходов через запятую. */
   'GET /api/journey/steps': Route<null, { visits: VisitSteps[] }>
+  /** Стереть заходы вместе с событиями. Вернуть их нельзя. */
+  'POST /api/journey/remove': Route<{ visits: string[] }, Nothing>
 
   /** Поток: каждое событие это FoxView целиком. */
   'GET /api/fox/events': Route<null, never>

@@ -4,12 +4,14 @@ import {
   findLesson,
   lessonSteps,
   people,
+  route,
   topicOfLesson,
   type Topic,
   type TrailStep,
 } from '@tropa/content'
 import { i18n } from '@tropa/i18n'
 import {
+  branchStatus,
   chooseTasks,
   finishStep,
   getSaved,
@@ -48,10 +50,10 @@ export async function teachLesson(desk: Desk, stop: RouteStep): Promise<void> {
   finishStep(stop.id)
   record({ type: 'lesson', lesson: stop.id })
   if (fresh) markFresh(stop.id)
-  const next = fresh ? nextStop(getSaved()) : undefined
+  const next = fresh ? nextStop(getSaved()) : stepAfter(stop)
   if (fresh) desk.cheer()
   const { t } = i18n.now
-  const more = (next && pastBranch(next)) ?? (topic && secondWay(topic))
+  const more = (fresh ? next && pastBranch(next) : ontoBranch(stop)) ?? (topic && secondWay(topic))
   const answer = await desk.ask({
     top: <LaidStone number={lessonNumber(stop)} />,
     mentor: { who: teacher },
@@ -76,6 +78,24 @@ export async function teachLesson(desk: Desk, stop: RouteStep): Promise<void> {
   close({ screen: 'trail' })
   if (next.kind === 'branch') openStop(next.stop)
   else open({ kind: 'step', step: next.step.id })
+}
+
+/** Урок повторили: дальше по дороге, даже если там всё пройдено. */
+function stepAfter(stop: RouteStep): NextStop | undefined {
+  const step = route[route.indexOf(stop) + 1]
+  return step && { kind: 'step', district: step.district, step }
+}
+/** Урок повторили, а у него ветка: вторая кнопка ведёт на неё, на первое несделанное. */
+function ontoBranch({ id, district }: RouteStep) {
+  const branch = district.branches.find(({ at }) => at === id)
+  if (!branch) return undefined
+  const state = getSaved()
+  const stop = branch.stops.find((one) => branchStatus(state, one, id) === 'open') ?? branch.stops[0]!
+  const go = () => {
+    close({ screen: 'trail' })
+    openStop(stop)
+  }
+  return { label: i18n.now.t('На ветку: {s}', { s: i18n.now.t(branch.title) }), go, isQuiet: false }
 }
 
 /** У урока ветка: вторая кнопка пропускает её и ведёт дальше по дороге. */

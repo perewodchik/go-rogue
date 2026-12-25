@@ -1,19 +1,18 @@
-// Книга раскрыта на оглавлении: слева страницы части, справа выбранная. Сначала та, с которой продолжать.
-import type { Manual, ManualPage } from '@tropa/content'
+// Книга раскрыта на оглавлении: слева главы части, справа вступление и глава, с которой продолжать.
+import type { Manual, ManualPage, ManualPart } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { ButtonLink, cx, Icon } from '@tropa/ui'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { getSaved, setBookmark } from '../../../model/index.ts'
 import book from '../Book.module.css'
 import { toPage } from '../links.ts'
-import { DiagramBoard } from '../player/DiagramBoard.tsx'
-import { MovePlayer } from '../player/MovePlayer.ts'
 import { scrollerOf } from '../spread/scroller.ts'
 import { useIsWide } from '../spread/use-is-wide.ts'
 import styles from './Contents.module.css'
 import { ContentsSpread } from './ManualSpread.tsx'
 import { PartList } from './PartList.tsx'
 import { isRead, pagesOf, partAt, partOf } from './parts.ts'
+import { prefaces } from './prefaces.ts'
 
 /** Где остановились: оглавление той же части откроется на том же месте. */
 let last = { part: '', top: 0 }
@@ -37,10 +36,9 @@ export function Contents({ manual, at }: { manual: Manual; at: string | undefine
   const part = partAt(manual, at) ?? (bookmark ? partOf(manual, bookmark) : manual.parts[0]!)
   const place = useSameTop(part.id)
   const pages = pagesOf(manual, part.pages)
-  const hasBookmark = !!bookmark && pages.includes(bookmark)
-  const [picked, setPicked] = useState<ManualPage>()
-  const next = hasBookmark ? bookmark : (pages.find((page) => !isRead(state, page)) ?? pages[0]!)
-  const shown = isWide && picked && pages.includes(picked) ? picked : next
+  const here = bookmark && pages.includes(bookmark) ? bookmark : undefined
+  const next = here ?? pages.find((page) => !isRead(state, page)) ?? pages[0]!
+  const go = <Go page={next} isBookmark={!!here} />
   return (
     <div ref={place} className={book['book']}>
       <ContentsSpread
@@ -52,46 +50,46 @@ export function Contents({ manual, at }: { manual: Manual; at: string | undefine
             manual={manual}
             part={part}
             state={state}
-            shown={isWide || hasBookmark ? shown : undefined}
-            onShow={isWide ? setPicked : undefined}
+            bookmark={here}
+            preface={isWide ? [] : prefaces[part.id]!}
           >
-            {!isWide && <Go page={next} isBookmark={hasBookmark} className={styles['wide']} />}
+            {!isWide && go}
           </PartList>
         }
-        right={isWide && <Opening key={shown.id} page={shown} isBookmark={shown === bookmark} />}
+        right={
+          isWide && (
+            <Preface key={part.id} part={part}>
+              {go}
+            </Preface>
+          )
+        }
       />
     </div>
   )
 }
 
-interface OpeningProps {
-  page: ManualPage
-  isBookmark: boolean
-}
-/** Начало страницы: рисунок, название и главная мысль. */
-function Opening({ page, isBookmark }: OpeningProps) {
+/** Вступление части: с него начинают читать, дальше страница за страницей. */
+function Preface({ part, children }: { part: ManualPart; children: ReactNode }) {
   const { t } = useI18n()
-  const diagram = page.steps.find((step) => step.diagram)?.diagram
-  const [player] = useState(() => diagram && new MovePlayer(diagram))
   return (
-    <article className={styles['opening']}>
-      {player && diagram && <DiagramBoard player={player} diagram={diagram} className={styles['board']} />}
-      <div>
-        <h2>{t(page.title)}</h2>
-        <p>{t(page.lead)}</p>
-        {page.from && <p className={book['from']}>{t('для {k}', { k: t(page.from) })}</p>}
-        <Go page={page} isBookmark={isBookmark} />
-      </div>
+    <article className={cx(book['scroll'], book['above'], styles['preface'])}>
+      {prefaces[part.id]!.map((text) => (
+        <p key={text}>{t(text)}</p>
+      ))}
+      {children}
     </article>
   )
 }
 
-function Go({ page, isBookmark, className }: OpeningProps & { className?: string | undefined }) {
+function Go({ page, isBookmark }: { page: ManualPage; isBookmark: boolean }) {
   const { t } = useI18n()
   return (
-    <ButtonLink variant="primary" className={cx(styles['go'], className)} {...toPage(page.id)}>
+    <ButtonLink variant="primary" className={styles['go']} {...toPage(page.id)}>
       <Icon name={isBookmark ? 'bookmark' : 'book'} />
-      <span>{className ? t(page.title) : isBookmark ? t('Читать дальше') : t('Открыть')}</span>
+      <span>
+        <small>{isBookmark ? t('Читать дальше') : t('Открыть')}</small>
+        {t(page.title)}
+      </span>
     </ButtonLink>
   )
 }

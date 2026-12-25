@@ -32,7 +32,7 @@ export function JourneyScreen({ page }: { page?: string }) {
   if (!visits) return <p>Загружаем…</p>
   const chosen = people.find(({ key }) => key === page)
   return (
-    <div className={styles['journey']}>
+    <div className={cx(styles['journey'], chosen && styles['chosen'])}>
       <Card className={styles['people']}>
         <header>
           <h2>Люди</h2>
@@ -54,7 +54,16 @@ export function JourneyScreen({ page }: { page?: string }) {
           />
         ))}
       </Card>
-      {chosen ? <PersonPath key={chosen.key} person={chosen} /> : <OverviewCard visits={visits} />}
+      {chosen ? (
+        <PersonPath
+          key={chosen.key}
+          person={chosen}
+          onBack={() => open()}
+          onRemoved={() => setRound(round + 1)}
+        />
+      ) : (
+        <OverviewCard visits={visits} />
+      )}
     </div>
   )
 }

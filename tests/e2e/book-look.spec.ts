@@ -28,29 +28,24 @@ test('Замечание 10: на 1920×911 разворот помещаетс�
   }
 })
 
-test('Замечания 9 и 11: полоса во всю доску, номера и кнопка на одной линии', async ({ open }) => {
+test('Замечание 11: номера страниц и кнопка на одной линии', async ({ open }) => {
   const page = await open({ hash: 'book/manual/atari', state: READER })
   await page.setViewportSize(FULL)
-  const board = (await main(page).getByRole('img').first().boundingBox())!
-  const bar = (await main(page).getByRole('group', { name: 'Ходы на доске' }).boundingBox())!
-  expect(Math.abs(bar.width - board.width)).toBeLessThan(board.width * 0.08)
-  const left = await middle(main(page).getByText('6', { exact: true }).last())
-  const right = await middle(main(page).getByText('7', { exact: true }).last())
+  const left = await middle(main(page).locator('[data-number]').first())
+  const right = await middle(main(page).locator('[data-number]').last())
   expect(Math.abs(left - right)).toBeLessThan(1)
-  expect(Math.abs(bar.y + bar.height / 2 - left)).toBeLessThan(3)
   expect(Math.abs((await middle(button(page, 'Дальше'))) - left)).toBeLessThan(3)
 })
 
-test('Замечание 12: строка оглавления выбирает страницу, второе нажатие открывает', async ({ open }) => {
+test('Замечание 31: у книги книжные страницы, справа от оглавления вступление', async ({ open }) => {
   const page = await open({ hash: 'book/manual/c1', state: READER })
-  const shown = main(page).getByRole('article')
+  await page.setViewportSize(FULL)
+  const { width, height } = (await main(page).locator('[data-page]').first().boundingBox())!
+  expect(width / height).toBeGreaterThan(0.7)
+  expect(width / height).toBeLessThan(0.8)
+  await expect(main(page).getByRole('article')).toContainText('ходят по очереди')
   await link(page, /^Ко за две минуты/).click()
-  await expect(page).toHaveURL(/#book\/manual\/c1$/)
-  await expect(shown.getByRole('heading', { name: 'Ко за две минуты' })).toBeVisible()
-  await link(page, /^Зачем нужны/).click()
-  await expect(shown.getByRole('heading', { name: 'Зачем нужны два глаза' })).toBeVisible()
-  await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(/#book\/manual\/eyes$/)
+  await expect(title(page, 'Ко за две минуты')).toBeVisible()
 })
 
 test('Замечание 12: на телефоне строка открывает страницу сразу', async ({ open }) => {
@@ -60,22 +55,75 @@ test('Замечание 12: на телефоне строка открывае
   await expect(page).toHaveURL(/#book\/manual\/ko$/)
 })
 
-test('Замечание 15: статья листается разворотами, прочитана на последнем', async ({ open }) => {
+const number = (page: Page) => main(page).locator('[data-number]').first()
+
+test('Замечания 15 и 31: глава листается разворотами, прочитана на последнем', async ({ open }) => {
   const page = await open({ hash: 'book/manual/breath', state: EMPTY })
   await page.setViewportSize(FULL)
   const heading = main(page).getByRole('heading', { level: 2 })
   await expect(heading.getByText('Где камень дышит')).toBeInViewport()
   await expect(link(page, /^Следующая страница/)).toHaveCount(0)
   expect(await read(page)).toEqual([])
-  await page.keyboard.press('ArrowRight')
-  await expect(main(page).getByText('2 из 3', { exact: true })).toBeVisible()
-  await expect(heading.getByText('Где камень дышит')).not.toBeInViewport()
   await button(page, 'Дальше').click()
+  await expect(number(page)).toHaveText('3')
+  await expect(heading.getByText('Где камень дышит')).not.toBeInViewport()
+  while (await button(page, 'Дальше').isVisible()) await button(page, 'Дальше').click()
   await expect(heading.getByText('Попробовать')).toBeInViewport()
   await expect(link(page, /^Следующая страница/)).toBeVisible()
   expect(await read(page)).toEqual(['manual/breath'])
-  await button(page, 'Назад').click()
-  await expect(main(page).getByText('2 из 3', { exact: true })).toBeVisible()
+})
+
+for (const [lang, size] of [
+  ['ru', FULL],
+  ['en', { width: 1440, height: 900 }],
+  ['zh', { width: 1366, height: 768 }],
+] as const)
+  test(`Замечание 31: в главе ничего не вылезает за страницу, ${lang}`, async ({ open }) => {
+    const page = await open({ hash: 'book/manual/breath', state: READER, lang })
+    await page.setViewportSize(size)
+    for (const id of ['breath', 'atari', 'worth', 'wall', 'ahead', 'r-before', 'r-capture', 'r-loss']) {
+      await page.goto(page.url().replace(/#.*/, `#book/manual/${id}`))
+      await expect
+        .poll(
+          () =>
+            main(page)
+              .locator('[data-flow]')
+              .evaluate((flow) => {
+                const low = flow.getBoundingClientRect().bottom
+                return Math.max(
+                  ...[...flow.children].map((node) => node.getBoundingClientRect().bottom - low),
+                )
+              }),
+          id,
+        )
+        .toBeLessThan(12)
+    }
+  })
+
+test('Замечание 40: страницу листают за уголок', async ({ open }) => {
+  const page = await open({ hash: 'book/manual/side', state: READER })
+  await page.setViewportSize(FULL)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const corner = (to: string) => main(page).locator(`[data-corner=${to}]`)
+  const pull = async (by: number) => {
+    const { x, y } = (await corner('onward').boundingBox())!
+    await page.mouse.move(x + 30, y + 30)
+    await page.mouse.down()
+    await page.mouse.move(x + 30 + by, y, { steps: 6 })
+    await expect(main(page).locator('[data-flip]')).toHaveCount(1)
+    await page.mouse.up()
+    await expect(main(page).locator('[data-flip]')).toHaveCount(0)
+  }
+  await expect(number(page)).toHaveText('1')
+  await pull(-60)
+  await expect(number(page)).toHaveText('1')
+  await pull(-700)
+  await expect(number(page)).toHaveText('3')
+  await corner('back').click()
+  await expect(number(page)).toHaveText('1')
+  await expect(main(page).locator('[data-flip]')).toHaveCount(0)
+  await corner('back').click()
+  await expect(page).toHaveURL(/#book\/manual\/c2$/)
 })
 
 test('Замечание 15: на телефоне статья идёт лентой, прочитана в конце', async ({ open }) => {
@@ -88,21 +136,18 @@ test('Замечание 15: на телефоне статья идёт лен�
   await expect.poll(() => read(page)).toEqual(['manual/seki'])
 })
 
-test('Замечание 15: сравнение показывает верную и неверную доски рядом', async ({ open }) => {
+test('Замечание 31: вопросы сравнения стоят подзаголовками, у каждого ответа своя доска', async ({
+  open,
+}) => {
   const page = await open({ hash: 'book/manual/side', state: EMPTY })
-  await page.setViewportSize(FULL)
-  await button(page, 'У края').click()
-  const good = (await main(page).getByRole('img', { name: 'К краю: пойман' }).boundingBox())!
-  const bad = (await main(page).getByRole('img', { name: 'К центру: ушёл' }).boundingBox())!
-  expect(good.x + good.width).toBeLessThan(bad.x)
-  expect(Math.abs(good.width - bad.width)).toBeLessThan(1)
-  await expect(main(page).getByText('Не так', { exact: true })).toBeVisible()
-  expect(await read(page)).toEqual([])
-  await button(page, 'Дальше').click()
-  await expect(button(page, 'В центре')).toHaveAttribute('aria-pressed', 'true')
-  await expect.poll(() => read(page)).toEqual(['manual/side'])
-  await button(page, 'Дальше').click()
-  await expect(link(page, /^Следующая страница/)).toBeVisible()
+  await page.setViewportSize(PHONE)
+  const heading = (name: string) => main(page).getByRole('heading', { name, exact: true })
+  await expect(heading('У края')).toBeVisible()
+  await expect(heading('Не так')).toHaveCount(2)
+  await expect(main(page).getByRole('img', { name: /К краю|К центру/ })).toHaveCount(2)
+  const bar = main(page).getByRole('group', { name: 'Ходы на доске' }).first()
+  await bar.getByRole('button', { name: 'Ход вперёд' }).click()
+  await expect(bar).toContainText('Ход 1 из 5')
 })
 
 test('Замечание 22: «На тропу» возвращает на то же место и пропадает вне книги', async ({ open }) => {
@@ -111,6 +156,9 @@ test('Замечание 22: «На тропу» возвращает на то 
   const top = () => main(page).evaluate((node) => Math.round(node.scrollTop))
   /** Не там, куда тропа смотрит сама: у текущего шага. */
   const openPage = async (place: number) => {
+    // Догрузился шрифт, и тропа раскладывается заново: листаем, когда она успокоилась (находка 48).
+    await page.waitForLoadState('networkidle')
+    await expect.poll(top).toBeGreaterThan(0)
     await main(page).getByRole('button', { name: 'Захват. Пройдено' }).first().click()
     await main(page).evaluate((node, y) => node.scrollTo(0, y), place)
     await expect.poll(top).toBe(place)

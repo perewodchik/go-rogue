@@ -1,8 +1,8 @@
-// Место на странице: слева список районов, справа карточка шага, между ними дорога.
+// Место на странице: справа карточка шага, слева на широком окне такое же поле, между ними дорога.
 import type { Mouth, Terrain } from '../terrain.ts'
 
 export interface Frame {
-  /** Ширина страницы, левой и правой колонки, места под дорогу. */
+  /** Ширина страницы, поля слева, колонки справа, места под дорогу. */
   page: number
   left: number
   right: number
@@ -13,7 +13,7 @@ export interface Frame {
 }
 export function frameOf(page: number): Frame {
   const right = page >= 1240 ? 364 : 0
-  const left = page >= 1560 ? 312 : 0
+  const left = page >= 1560 ? right : 0
   const width = page - left - right
   return { page, left, right, width, center: Math.round(left + width / 2), phone: page <= 760 }
 }

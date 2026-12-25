@@ -66,15 +66,26 @@ function screenWords({ screen, ratio }: VisitInfo): string {
   return ratio === 1 ? `экран ${real}` : `экран ${real} (${screen}, плотность ${ratio})`
 }
 
-/** Откуда и с чего зашли, одной строкой. */
-export function visitWords({ ip, info }: Visit): string {
+/** С чего зашли, коротко. */
+export function deviceWords({ info }: Visit): string {
   const agent = String(info['browser'] ?? '')
-  const { country, size, lang, from, app, model, system } = info
+  const { model, system } = info
+  return [
+    [DEVICES[String(info['device'])], model].filter(Boolean).join(' '),
+    [find(BROWSERS, agent), system || find(SYSTEMS, agent)].filter(Boolean).join(', '),
+  ]
+    .filter(Boolean)
+    .join(' · ')
+}
+
+/** Откуда и с чего зашли, одной строкой. */
+export function visitWords(visit: Visit): string {
+  const { ip, info } = visit
+  const { country, size, lang, from, app } = info
   return [
     ip,
     country,
-    [DEVICES[String(info['device'])], model].filter(Boolean).join(' '),
-    [find(BROWSERS, agent), system || find(SYSTEMS, agent)].filter(Boolean).join(', '),
+    deviceWords(visit),
     screenWords(info),
     size && `окно ${size}`,
     lang,

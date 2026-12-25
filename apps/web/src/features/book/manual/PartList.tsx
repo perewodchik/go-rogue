@@ -3,7 +3,7 @@ import { MiniBoard } from '@tropa/board'
 import type { Manual, ManualPage, ManualPart } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx, Icon } from '@tropa/ui'
-import type { CSSProperties, MouseEvent, ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type { Saved } from '../../../model/index.ts'
 import book from '../Book.module.css'
 import { toPage } from '../links.ts'
@@ -14,13 +14,13 @@ interface PartListProps {
   manual: Manual
   part: ManualPart
   state: Saved
-  /** Страница, которая открыта справа. */
-  shown: ManualPage | undefined
-  /** Показать страницу справа. Нет: справа ничего нет, и нажатие сразу открывает. */
-  onShow: ((page: ManualPage) => void) | undefined
+  /** Глава с закладкой. */
+  bookmark: ManualPage | undefined
+  /** Вступление под списком: на развороте оно стоит на правой странице. */
+  preface: string[]
   children?: ReactNode
 }
-export function PartList({ manual, part, state, shown, onShow, children }: PartListProps) {
+export function PartList({ manual, part, state, bookmark, preface, children }: PartListProps) {
   const { t } = useI18n()
   const pages = pagesOf(manual, part.pages)
   // Если сила у всех страниц одна, пишем её один раз в заголовке.
@@ -45,12 +45,16 @@ export function PartList({ manual, part, state, shown, onShow, children }: PartL
               page={page}
               from={page.from === common ? undefined : page.from}
               isRead={isRead(state, page)}
-              isShown={page === shown}
-              onShow={onShow}
+              isHere={page === bookmark}
             />
           </li>
         ))}
       </ul>
+      {preface.map((text) => (
+        <p key={text} className={styles['preface']}>
+          {t(text)}
+        </p>
+      ))}
     </section>
   )
 }
@@ -59,22 +63,13 @@ interface RowProps {
   page: ManualPage
   from: string | undefined
   isRead: boolean
-  isShown: boolean
-  onShow: PartListProps['onShow']
+  isHere: boolean
 }
-/** Первое нажатие показывает страницу справа, второе открывает. Двойной щелчок это они же подряд. */
-function Row({ page, from, isRead, isShown, onShow }: RowProps) {
+function Row({ page, from, isRead, isHere }: RowProps) {
   const { t } = useI18n()
-  const { href, onClick } = toPage(page.id)
-  const press = (event: MouseEvent) => {
-    const isPlain = !event.ctrlKey && !event.metaKey && !event.shiftKey
-    if (!onShow || isShown || !isPlain) return onClick(event)
-    event.preventDefault()
-    onShow(page)
-  }
   const picture = page.steps.find((step) => step.diagram)?.diagram
   return (
-    <a className={styles['row']} href={href} onClick={press} aria-current={isShown ? 'page' : undefined}>
+    <a className={styles['row']} {...toPage(page.id)} aria-current={isHere || undefined}>
       <i className={styles['thumb']}>
         {picture ? (
           <MiniBoard position={picture} size={40} className={styles['board']} />

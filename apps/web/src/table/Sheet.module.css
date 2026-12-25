@@ -138,6 +138,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s-10);
+  padding-bottom: var(--s-6);
 }
 
 .row > * {
@@ -146,8 +147,6 @@
 
 /* Рядом с главной и обычная кнопка с толщиной: выбор равный. */
 .row:has(> [data-main]) {
-  padding-bottom: var(--s-6);
-
   --secondary-lift: 0 var(--lift-5) 0 color-mix(in srgb, var(--line), black 16%);
 }
 
@@ -428,4 +427,78 @@
 
 .tall > .say + .end {
   margin-top: 0;
+}
+
+/* Телефон: лист стоит на доске, растёт вверх и доске меньше 220 не оставляет. Размеры задаёт стол. */
+.over.over {
+  top: auto;
+  bottom: calc(var(--under) + var(--side) * 1.036 + 10px);
+  max-height: calc(100dvh - var(--bar) - var(--under) - 246px);
+  padding-bottom: var(--s-12);
+}
+
+/* Кнопки под доской, под большим пальцем: главная справа. */
+.over.over > .end.end.end {
+  position: fixed;
+  right: var(--gap);
+  bottom: 12px;
+  left: var(--gap);
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: stretch;
+  gap: var(--s-8);
+  margin: 0;
+  padding: 0;
+  background: none;
+
+  --secondary-paper: var(--paper);
+  --secondary-lift: 0 var(--lift-5) 0 color-mix(in srgb, var(--line), black 16%);
+}
+
+.over.over > .end.end.end > * {
+  flex: 1 1 0;
+  min-height: 48px;
+  max-height: 60px;
+  padding: var(--s-2) var(--s-8);
+  font-size: var(--t-ui);
+  line-height: 1.1;
+}
+
+/* Одна кнопка во всю ширину: слова крупнее. */
+.over.over > .end.end.end > :only-child {
+  font-size: var(--t-body);
+}
+
+/* Ждут хода, кнопок нет: на их месте стоит задание, а доске достаётся его место. */
+.over.plain:not(:has(> .end)) > .act.act {
+  position: fixed;
+  right: var(--gap);
+  bottom: 12px;
+  left: var(--gap);
+  min-height: 48px;
+  max-height: 60px;
+  background: var(--paper);
+  line-height: 1.15;
+}
+
+/* Низкий телефон: шаги урока встают в верхний ряд, между значками. */
+@media (max-height: 800px) {
+  .over.stepped > .steps.steps {
+    position: fixed;
+    top: 8px;
+    right: 60px;
+    left: 60px;
+    justify-content: center;
+    width: fit-content;
+    max-width: none;
+    height: 44px;
+    margin-inline: auto;
+    padding: 0 var(--s-14);
+    border-radius: var(--r-16);
+    background: var(--paper);
+  }
+
+  .over.stepped .back:disabled {
+    display: none;
+  }
 }

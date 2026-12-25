@@ -101,6 +101,10 @@ export class Journeys {
     }))
   }
 
+  /** Стереть выбранные заходы. */
+  drop(visits: string[]): Promise<unknown> {
+    return this.remove(`id IN (${places(visits.length)})`, ...visits)
+  }
   /** Человек удалил аккаунт: пути с этим логином больше нет. */
   forget(login: string): Promise<unknown> {
     return this.remove('login = ?', login)
@@ -108,10 +112,10 @@ export class Journeys {
   sweep(): Promise<unknown> {
     return this.remove('seen < ?', Date.now() - KEEP)
   }
-  private remove(which: string, value: Value): Promise<unknown> {
+  private remove(which: string, ...values: Value[]): Promise<unknown> {
     return this.run(
-      query(`DELETE FROM tropa_steps WHERE visit IN (SELECT id FROM tropa_visits WHERE ${which})`, value),
-      query(`DELETE FROM tropa_visits WHERE ${which}`, value),
+      query(`DELETE FROM tropa_steps WHERE visit IN (SELECT id FROM tropa_visits WHERE ${which})`, ...values),
+      query(`DELETE FROM tropa_visits WHERE ${which}`, ...values),
     )
   }
 }

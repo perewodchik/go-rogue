@@ -1,27 +1,17 @@
 .districts {
-  list-style: none;
+  display: grid;
+  gap: var(--s-4);
   margin: 0;
   padding: 0;
-  position: relative;
-}
-.districts::before {
-  content: '';
-  position: absolute;
-  left: 29px;
-  top: 26px;
-  bottom: 26px;
-  width: 4px;
-  border-radius: var(--r-6);
-  background: var(--line);
+  list-style: none;
 }
 .districts li button {
-  position: relative;
   width: 100%;
   display: flex;
   align-items: center;
   gap: var(--s-14);
-  min-height: 58px;
-  padding: var(--s-6) var(--s-12) var(--s-6) var(--s-16);
+  min-height: 60px;
+  padding: var(--s-6) var(--s-14) var(--s-6) var(--s-6);
   border-radius: var(--r-16);
   text-align: left;
   font-weight: 800;
@@ -32,26 +22,33 @@
 }
 .districts li button[aria-current] {
   background: var(--paper2);
+  box-shadow: inset 0 0 0 var(--ring-3) var(--district);
 }
-.districts li i {
-  color: white;
+.districts span {
+  flex: 1;
+  min-width: 0;
+}
+/* Окошко с рисунком места. */
+.districts i {
   flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: var(--r-round);
+  width: 84px;
+  height: 50px;
+  overflow: hidden;
+  border-radius: var(--r-12);
   background: var(--district);
-  box-shadow: 0 0 0 var(--ring-4) var(--paper);
-  display: grid;
-  place-items: center;
 }
-.districts li i svg {
-  width: 17px;
+.districts img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--time-move);
 }
-.districts .far i {
-  background: var(--paper);
-  box-shadow:
-    inset 0 0 0 var(--ring-4) var(--line),
-    0 0 0 var(--ring-4) var(--paper);
+.districts button:hover img {
+  transform: scale(1.08);
+}
+.districts .far img {
+  filter: grayscale(0.85) opacity(0.5);
 }
 .districts .far {
   color: var(--soft);
@@ -62,4 +59,25 @@
   font-size: var(--t-caption);
   font-weight: 700;
   color: var(--soft);
+}
+.districts em {
+  display: block;
+  height: 5px;
+  margin-top: var(--s-6);
+  border-radius: var(--r-6);
+  background: linear-gradient(var(--district) 0 0) 0 / var(--walked) 100% no-repeat var(--line);
+}
+/* Подпись хозяина района получена. */
+.districts b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-round);
+  background: var(--district);
+  color: white;
+}
+.districts b svg {
+  width: 16px;
 }

@@ -6,6 +6,17 @@ const TIME = 520
 /** Книгу закрыли раньше: открытая заново, она не листается с прежнего места. */
 const FORGET = 300
 
+/** Лист уже летит вместе со словами: пустой поверх него не нужен. */
+let isQuiet = false
+export function withoutTurn(act: () => void): void {
+  isQuiet = true
+  try {
+    act()
+  } finally {
+    isQuiet = false
+  }
+}
+
 let last = { book: '', at: 0, left: 0 }
 
 export function useTurn(book: string, at: number): RefObject<HTMLDivElement | null> {
@@ -14,7 +25,7 @@ export function useTurn(book: string, at: number): RefObject<HTMLDivElement | nu
     const was = last
     last = { book, at, left: Infinity }
     const isSameBook = was.book === book && performance.now() - was.left < FORGET
-    if (isSameBook && was.at !== at && !prefersCalm()) turn(sheet.current, at > was.at)
+    if (isSameBook && was.at !== at && !isQuiet && !prefersCalm()) turn(sheet.current, at > was.at)
     return () => {
       last = { book, at, left: performance.now() }
     }

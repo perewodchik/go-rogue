@@ -46,12 +46,24 @@ export function buildPath(steps: readonly JourneyStep[]): Stop[] {
     drafts.at(-1)!.steps.push(step)
     risen = step.name === 'rise' || (risen && !next)
   }
-  return drafts.map((draft, i) => {
+  return joinSame(drafts).map((draft, i, drafts) => {
     const last = draft.steps.at(-1)!
     // Встал из-за стола: дальше он уже не здесь.
     const end = last.name === 'rise' ? last.at : (drafts[i + 1]?.at ?? last.at)
     return { ...draft, ms: Math.max(0, end - draft.at - hiddenIn(draft.steps, end)), ...sumUp(draft) }
   })
+}
+
+/** Обновил страницу или вернулся туда же: это одна остановка. */
+function joinSame(drafts: Draft[]): Draft[] {
+  const joined: Draft[] = []
+  for (const draft of drafts) {
+    const last = joined.at(-1)
+    const isSame = last?.kind === 'page' && draft.kind === 'page' && last.title === draft.title
+    if (isSame) last.steps.push(...draft.steps)
+    else joined.push(draft)
+  }
+  return joined
 }
 
 function hiddenIn(steps: readonly JourneyStep[], end: number): number {

@@ -4,13 +4,13 @@
   z-index: var(--z-popover);
   width: min(340px, calc(100vw - 24px));
   transform: translateX(-50%);
-  padding: var(--s-20) var(--s-20) var(--s-24);
+  padding: var(--s-16) var(--s-16) var(--s-20);
   border-radius: var(--r-24);
   background: var(--paper);
   color: var(--ink);
   box-shadow: 0 var(--lift-7) 0 var(--edge);
   display: grid;
-  gap: var(--s-12);
+  gap: var(--s-8);
   animation: appear var(--time-move) cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 .card::before {
@@ -24,21 +24,30 @@
   transform: translateX(-50%) rotate(45deg);
   border-radius: var(--r-6);
 }
+/* Тихие ссылки в строку: карточка невысокая и не закрывает дорогу. */
 .links {
-  display: grid;
-  gap: var(--s-4);
-  margin-top: var(--s-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-6);
+  margin-top: var(--s-6);
 }
 .links button {
-  min-height: 42px;
-  padding: var(--s-6) var(--s-12);
+  min-height: 34px;
+  padding: var(--s-4) var(--s-12);
   border-radius: var(--r-12);
   text-align: left;
+  font-size: var(--t-small);
   font-weight: 700;
+  line-height: 1.2;
   background: var(--paper2);
 }
 .links button:hover {
   background: var(--line);
+}
+@media (max-width: 760px) {
+  .links button {
+    min-height: 44px;
+  }
 }
 @keyframes appear {
   from {

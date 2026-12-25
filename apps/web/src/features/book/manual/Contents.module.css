@@ -1,35 +1,50 @@
-/* Правая страница оглавления: с чего продолжить. */
-.opening {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: var(--s-24);
-  height: 100%;
-  padding: var(--s-28) var(--s-40);
+/* Правая страница оглавления: вступление, как в начале печатной главы. */
+.preface {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s-14);
+  padding: var(--s-28) var(--margin) 0;
+  font-size: var(--t-lead);
+  line-height: 1.55;
 }
 
-.opening .board {
-  width: min(100%, 460px, calc(var(--page) - 254px));
-  min-width: 220px;
+.preface p {
+  text-wrap: pretty;
 }
 
-.opening > div:last-child {
-  display: grid;
-  justify-items: center;
-  gap: var(--s-10);
-  max-width: 52ch;
-  text-align: center;
+.preface p:first-child::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font: 800 3.1em / 0.8 var(--font-display);
+  color: var(--cloth);
 }
 
-.opening h2 {
-  font-size: var(--t-title-l);
+[data-tone='dark'] .preface p:first-child::first-letter {
+  color: inherit;
 }
 
 .go {
   margin-top: var(--s-10);
+  text-align: left;
+  line-height: 1.2;
 }
 
-.go.wide {
-  width: 100%;
-  margin-top: var(--s-16);
+.go small {
+  display: block;
+  font-size: var(--t-caption);
+  font-weight: 700;
+}
+
+@media (max-width: 980px) {
+  .go {
+    width: 100%;
+    margin-top: var(--s-16);
+  }
+}
+
+@media (max-height: 800px) {
+  .preface {
+    font-size: var(--t-body);
+  }
 }

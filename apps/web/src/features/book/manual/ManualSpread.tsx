@@ -8,19 +8,21 @@ import { BackLink } from '../BackLink.tsx'
 import book from '../Book.module.css'
 import { toBook, toPage } from '../links.ts'
 import { BookTabs } from '../spread/BookTabs.tsx'
-import { Spread } from '../spread/Spread.tsx'
+import { Spread, type Turns } from '../spread/Spread.tsx'
 import { useIsWide } from '../spread/use-is-wide.ts'
 import { isRead, pagesOf, partAddress, partOf, spreadOf } from './parts.ts'
+import { contentsTurn } from './chapter-turn.ts'
 
 interface PageSpreadProps {
   manual: Manual
   page: ManualPage
   /** Который разворот самой страницы: длинная статья занимает их несколько. */
   leaf?: number
+  turns?: Turns | undefined
   children: ReactNode
 }
 /** Открытая страница на весь разворот. В оглавление ведут закладки и ссылка сверху. */
-export function PageSpread({ manual, page, leaf = 0, children }: PageSpreadProps) {
+export function PageSpread({ manual, page, leaf = 0, turns, children }: PageSpreadProps) {
   const { t } = useI18n()
   const isWide = useIsWide()
   const part = partOf(manual, page)
@@ -32,6 +34,8 @@ export function PageSpread({ manual, page, leaf = 0, children }: PageSpreadProps
         book="manual"
         at={spreadOf(manual, part, page)}
         leaf={leaf}
+        numbers={[leaf * 2 + 1, leaf * 2 + 2]}
+        turns={turns}
         bar={
           <>
             {isWide && <BackLink {...toBook({ shelf: 'all' })}>{t('Полка')}</BackLink>}
@@ -87,6 +91,8 @@ export function ContentsSpread({ manual, part, left, right, state }: ContentsSpr
       tabs={<PartTabs manual={manual} now={part} />}
       left={left}
       right={right}
+      numbers={false}
+      turns={{ onward: contentsTurn(manual, part, 1), back: contentsTurn(manual, part, -1) }}
     />
   )
 }

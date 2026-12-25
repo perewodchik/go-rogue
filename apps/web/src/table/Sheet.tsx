@@ -2,17 +2,28 @@ import { people } from '@tropa/content'
 import type { Color } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
 import { Button, cx, Icon, Mentor, NoteBox, StepDots, StoneDot } from '@tropa/ui'
-import { type ReactNode, useEffect, useRef } from 'react'
+import { type ReactNode, useEffect, useImperativeHandle, useRef } from 'react'
 import { useStore } from 'zustand'
 import { faceOf } from '../model/index.ts'
 import type { Choice, Desk, SheetContent } from './desk.ts'
 import { OptionList } from './OptionList.tsx'
+import { useOverBoard } from './over-board.ts'
+import { useRoomAbove } from './use-room-above.ts'
 import styles from './Sheet.module.css'
 
-/** Лист рядом с доской, на узком окне под ней. */
-export function Sheet({ className, ref, children }: SheetProps) {
+/** Лист рядом с доской, на узком окне под ней или над ней, см. OverBoard. */
+export function Sheet({ className, ref, talk, children }: SheetProps) {
+  const isOver = useOverBoard()
+  const sheet = useRef<HTMLElement>(null)
+  useImperativeHandle(ref, () => sheet.current!)
+  useRoomAbove(sheet, isOver, talk)
   return (
-    <aside ref={ref} className={cx(styles['sheet'], className)} aria-live="polite" data-sheet>
+    <aside
+      ref={sheet}
+      className={cx(styles['sheet'], className, isOver && styles['over'])}
+      aria-live="polite"
+      data-sheet
+    >
       {children}
     </aside>
   )
@@ -20,6 +31,8 @@ export function Sheet({ className, ref, children }: SheetProps) {
 export interface SheetProps {
   className?: string
   ref?: React.Ref<HTMLElement>
+  /** Меняется, когда на листе другой разговор: лист над доской занимает место заново. */
+  talk?: unknown
   children: ReactNode
 }
 
@@ -153,7 +166,7 @@ export function DeskSheet({ desk, pair }: { desk: Desk; pair?: boolean }) {
     <Mentor face={faceOf(mentor.who)} name={t(people[mentor.who].name)} warning={mentor.warning} />
   )
   return (
-    <Sheet ref={sheet} className={look}>
+    <Sheet ref={sheet} className={look} talk={steps?.at}>
       {steps && <Steps desk={desk} steps={steps} />}
       {top ? (
         <div className={styles['top']}>

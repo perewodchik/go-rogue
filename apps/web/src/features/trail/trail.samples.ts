@@ -88,7 +88,11 @@ export function lay({ id, width, obstacles }: Sample, tail?: LayTail) {
     : layPlain(place, obstacles.hard[1]!.h)
 }
 const placeOf = (id: Sample['id'], width: number): Place => {
-  const frame = frameOf(width)
+  // В прототипе слева стояла колонка районов, в приложении она ушла в список под названием, замечание 30.
+  const now = frameOf(width)
+  const left = width >= 1560 ? 312 : 0
+  const road = width - left - now.right
+  const frame = { ...now, left, width: road, center: Math.round(left + road / 2) }
   return { frame, vista: vistaOf(frame, terrains[id]), terrain: terrains[id] }
 }
 

@@ -2,10 +2,13 @@
 import type { Manual, ManualPage } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { ButtonLink, cx, Icon } from '@tropa/ui'
+import type { MouseEvent } from 'react'
 import book from '../Book.module.css'
 import { toPage } from '../links.ts'
+import { flipFrom } from '../spread/flip.ts'
 import styles from './ManualPage.module.css'
 import { pagesOf } from './parts.ts'
+import { chapterTurn, nextOf } from './chapter-turn.ts'
 
 export interface ManualPageProps {
   manual: Manual
@@ -31,9 +34,10 @@ export function Near({ manual, page, className }: ManualPageProps & { className?
   return (
     <div className={cx(styles['near'], className)}>
       {near.length > 0 && <span>{t('Рядом:')}</span>}
-      {near.map(({ id, title }) => (
+      {near.map(({ id, title, lead }) => (
         <a key={id} {...toPage(id)}>
           {t(title)}
+          <small>{t(lead)}</small>
         </a>
       ))}
     </div>
@@ -43,16 +47,19 @@ export function Near({ manual, page, className }: ManualPageProps & { className?
 /** К следующей странице, а с последней к оглавлению. */
 export function NextPage({ manual, page, className }: ManualPageProps & { className?: string }) {
   const { t } = useI18n()
-  const all = pagesOf(
-    manual,
-    manual.parts.flatMap(({ pages }) => pages),
-  )
-  const next = all[all.indexOf(page) + 1]
+  const next = nextOf(manual, page)
+  const { href } = toPage(next?.id)
+  const turn = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    flipFrom(event.currentTarget, 1, chapterTurn(manual, page, 1))
+  }
   return (
     <ButtonLink
       variant="primary"
       className={cx(styles['main'], styles['next'], className)}
-      {...toPage(next?.id)}
+      href={href}
+      onClick={turn}
     >
       {next ? (
         <span>

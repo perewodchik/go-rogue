@@ -23,11 +23,14 @@ export interface AccountScreenProps {
   studio: ReactNode
   /** Открыть файл записи: строка под списком партий. */
   sgf: ReactNode
+  /** Инструменты хозяина сайта, на обзоре. */
+  tools: ReactNode
   /** Открыть форму замечания. */
   onNote(): void
 }
 
-export function AccountScreen({ tab, kind, skills, advice, brief, studio, sgf, onNote }: AccountScreenProps) {
+export function AccountScreen(props: AccountScreenProps) {
+  const { tab, kind, skills, advice, brief, studio, sgf, tools, onNote } = props
   const { t } = useI18n()
   if (tab === 'login' || tab === 'join')
     return (
@@ -55,7 +58,7 @@ export function AccountScreen({ tab, kind, skills, advice, brief, studio, sgf, o
         active={active}
         onChange={change}
       />
-      {active === 'home' && <Home advice={advice} skills={brief} />}
+      {active === 'home' && <Home advice={advice} skills={brief} tools={tools} />}
       {active === 'games' && <GamesLog kind={kind} sgf={sgf} />}
       {active === 'skills' && skills}
       {active === 'studio' && studio}

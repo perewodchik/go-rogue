@@ -1,4 +1,4 @@
-/* Кнопка летает над тропой в правом нижнем углу, форма и «Записано» над ней, снимок во весь экран. */
+/* Кнопка летает в правом нижнем углу, на телефоне только над тропой, форма и «Записано» над ней, снимок во весь экран. */
 .feedback {
   --side: 24px;
   --bottom: calc(var(--foot) + 20px);
@@ -347,6 +347,26 @@
 
 .bar button:not([data-main]) {
   color: var(--ink);
+}
+
+/* За столом справа лист, поэтому кнопка слева, над «Видом». На высоком окне лист занял весь низ: кнопки нет. */
+@media (min-width: 761px) {
+  .feedback.atTable {
+    --bottom: 24px;
+    --above: var(--bottom);
+  }
+
+  .atTable .opener {
+    bottom: 92px;
+    right: auto;
+    left: var(--side);
+  }
+}
+
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .atTable .opener {
+    display: none;
+  }
 }
 
 @media (hover: none) {

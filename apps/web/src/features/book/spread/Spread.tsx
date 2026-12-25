@@ -2,6 +2,8 @@
 import { cx } from '@tropa/ui'
 import type { ReactNode } from 'react'
 import { TrailBack } from '../TrailBack.tsx'
+import { Corner } from './Corner.tsx'
+import type { Turn } from './flip.ts'
 import styles from './Spread.module.css'
 import { useTurn } from './use-turn.ts'
 
@@ -19,8 +21,18 @@ interface SpreadProps {
   right?: ReactNode
   /** Лежит сразу на обеих страницах. Сгиб посередине, раскладка обходит его сама. */
   across?: ReactNode
+  /** Свои номера страниц. false: номеров нет, как у оглавления. */
+  numbers?: readonly [number, number] | false
+  /** Куда ведут уголки страниц. */
+  turns?: Turns | undefined
 }
-export function Spread({ book, at, leaf = 0, bar, tabs, left, right, across }: SpreadProps) {
+export interface Turns {
+  onward?: Turn | undefined
+  back?: Turn | undefined
+}
+export function Spread(props: SpreadProps) {
+  const { book, at, leaf = 0, bar, tabs, left, right, across, turns } = props
+  const { numbers = [at * 2 + 2, at * 2 + 3] } = props
   const sheet = useTurn(book, at + leaf / 100)
   const isOpen = !!across || (!!left && !!right)
   return (
@@ -32,21 +44,39 @@ export function Spread({ book, at, leaf = 0, bar, tabs, left, right, across }: S
       <div className={styles['volume']}>
         <div className={styles['cover']} />
         {tabs}
-        <div className={styles['leaves']}>
-          {(left || across) && <div className={cx(styles['leaf'], styles['left'])}>{left}</div>}
-          {(right || across) && <div className={cx(styles['leaf'], styles['right'])}>{right}</div>}
-          {across && <div className={styles['across']}>{across}</div>}
+        <div className={styles['leaves']} data-leaves>
+          {(left || across) && (
+            <div className={cx(styles['leaf'], styles['left'])} data-page>
+              {left}
+            </div>
+          )}
+          {(right || across) && (
+            <div className={cx(styles['leaf'], styles['right'])} data-page>
+              {right}
+            </div>
+          )}
+          {across && (
+            <div className={styles['across']} data-page>
+              {across}
+            </div>
+          )}
           {isOpen && (
             <>
-              <span className={cx(styles['number'], styles['even'])} aria-hidden="true">
-                {at * 2 + 2}
-              </span>
-              <span className={cx(styles['number'], styles['odd'])} aria-hidden="true">
-                {at * 2 + 3}
-              </span>
+              {numbers && (
+                <>
+                  <span className={cx(styles['number'], styles['even'])} data-number aria-hidden="true">
+                    {numbers[0]}
+                  </span>
+                  <span className={cx(styles['number'], styles['odd'])} data-number aria-hidden="true">
+                    {numbers[1]}
+                  </span>
+                </>
+              )}
               <div className={styles['turning']} aria-hidden="true">
                 <div ref={sheet} />
               </div>
+              {turns?.back && <Corner by={-1} turn={turns.back} />}
+              {turns?.onward && <Corner by={1} turn={turns.onward} />}
             </>
           )}
         </div>

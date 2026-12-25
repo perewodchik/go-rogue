@@ -8,10 +8,19 @@
   --rim: var(--s-12);
   --tuck: 28px; /* сколько закладки спрятано под страницей */
   /* Высота страницы: разворот всегда на экране целиком, длинное прокручивается внутри него. */
-  --page: max(480px, calc(var(--view) - 136px - var(--ribbon, 0px)));
+  --page: max(480px, min(calc(var(--view) - 136px - var(--ribbon, 0px)), 66vw));
+  /* Страница книги выше, чем шире. */
+  --sheet: calc(var(--page) * 0.76);
   /* Низ обеих страниц: номер, полоса ходов и кнопка стоят на одной линии. */
   --band: 72px;
   --margin: var(--s-40);
+}
+
+@media (min-width: 981px) {
+  .spread {
+    max-width: calc(2 * var(--sheet) + var(--tabs) + 2 * var(--s-16));
+    margin-inline: auto;
+  }
 }
 
 .manual {
@@ -135,6 +144,107 @@
   box-shadow: 0 0 0 1px var(--line);
   transform-origin: 0 50%;
   visibility: hidden;
+}
+
+/* Перелистывание: копии страниц лежат поверх книги, лист между ними поворачивается у сгиба. */
+.flip {
+  position: absolute;
+  z-index: var(--z-corner);
+  inset: 0;
+  perspective: 2600px;
+  perspective-origin: 50% 40%;
+  pointer-events: none;
+}
+
+.still,
+.front,
+.reverse {
+  position: absolute;
+  inset-block: 0;
+  overflow: hidden;
+}
+
+.still {
+  isolation: isolate;
+}
+
+.sheet {
+  position: absolute;
+  z-index: var(--z-content);
+  inset-block: 0;
+  transform-style: preserve-3d;
+}
+
+.front,
+.reverse {
+  backface-visibility: hidden;
+  border-radius: var(--r-12);
+  background: var(--paper);
+}
+
+.reverse {
+  transform: rotateY(180deg);
+}
+
+.front::after,
+.reverse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--fold-shade);
+  opacity: var(--dim, 0);
+}
+
+/* Уголок: чуть загнут, под мышью загибается сильнее. За него лист тянут. */
+.corner {
+  --fold-size: 18px;
+
+  position: absolute;
+  z-index: var(--z-sheet);
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.corner:active {
+  cursor: grabbing;
+}
+
+.ahead {
+  right: 0;
+}
+
+.behind {
+  left: 0;
+}
+
+.corner::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: var(--fold-size);
+  height: var(--fold-size);
+  transition:
+    width var(--time-move),
+    height var(--time-move);
+}
+
+.corner:hover::after {
+  --fold-size: 40px;
+}
+
+.ahead::after {
+  right: 0;
+  background: linear-gradient(135deg, var(--paper2) 30%, var(--line) 50%, var(--cover) 50%);
+  border-top-left-radius: var(--r-6);
+}
+
+.behind::after {
+  left: 0;
+  background: linear-gradient(225deg, var(--paper2) 30%, var(--line) 50%, var(--cover) 50%);
+  border-top-right-radius: var(--r-6);
 }
 
 /* У сгиба углы круглее: в вырезах сверху и снизу виден корешок. */

@@ -1,43 +1,46 @@
 // Дорога и поляны веток: сначала толщина, потом полотно.
+import { bezier } from '../layout/geometry.ts'
 import type { PlacedBranch, RoadLayout } from '../layout/types.ts'
-import { type Art, round } from './drawings/brush.ts'
-import { roadOutline } from './road-band.ts'
+import { melt, outline, strip } from './contour.ts'
+import type { Art } from './drawings/brush.ts'
+import { roadOutline, widthAt } from './road-band.ts'
 
 /** id: имя заливки, если у рисунка дорога другого цвета. */
 export function drawRoad(layout: RoadLayout, id: string): Art {
   const way = roadOutline(layout)
+  const glades = layout.branches.map((branch) => gladeOutline(branch, layout)).join('')
   return (
-    `<g>${glades(layout, 'road2', 7)}<path d="${way}" fill="var(--road2)" transform="translate(0 7)"/>` +
-    `${glades(layout, 'road', 0)}<path d="${way}" fill="${layout.vista.mouth ? `url(#road${id})` : 'var(--road)'}"/></g>`
+    `<g><path d="${glades}" fill="var(--road2)" transform="translate(0 7)"/>` +
+    `<path d="${way}" fill="var(--road2)" transform="translate(0 7)"/><path d="${glades}" fill="var(--road)"/>` +
+    `<path d="${way}" fill="${layout.vista.mouth ? `url(#road${id})` : 'var(--road)'}"/></g>`
   )
 }
-function glades({ branches, sizes, frame }: RoadLayout, color: 'road' | 'road2', dy: number): Art {
-  const height = sizes.branch + (frame.phone ? 15 : 24)
-  const move = `transform="translate(0 ${dy})"`
-  const wide = frame.phone ? 26 : 38
-  return branches
-    .map(
-      (branch) =>
-        `<path d="${pathTo(branch)}" ${move} fill="none" stroke="var(--${color})" stroke-width="${wide}"/>` +
-        `<path d="${gladeOutline(branch, height)}" ${move} fill="var(--${color})"/>`,
-    )
-    .join('')
-}
-/** Тропинка от шага к поляне. */
-function pathTo({ from, near, side, y }: PlacedBranch): string {
-  const bend = `${round(from.x + side * (from.r + 34))} ${from.y} ${round(near - side * 24)} ${y}`
-  return `M${from.x} ${from.y}C${bend} ${round(near + side * 34)} ${y}`
-}
-/** Неровное пятно поляны. h: половина высоты. */
-function gladeOutline({ x: middle, y, wide: w }: PlacedBranch, h: number): string {
-  const x = middle - w / 2
-  const curve = (...points: [x: number, y: number][]) =>
-    `C${points.map(([px, py]) => `${round(px)} ${round(py)}`).join(' ')}`
-  return (
-    `M${round(x + h)} ${round(y - h)}` +
-    curve([x + w * 0.4, y - h - 7], [x + w * 0.7, y - h + 5], [x + w - h, y - h]) +
-    curve([x + w + h * 0.3, y - h * 0.9], [x + w + h * 0.24, y + h * 0.8], [x + w - h, y + h]) +
-    curve([x + w * 0.66, y + h + 7], [x + w * 0.36, y + h - 5], [x + h, y + h]) +
-    `${curve([x - h * 0.3, y + h * 0.86], [x - h * 0.26, y - h * 0.86], [x + h, y - h])}Z`
-  )
+
+/** Поляна, тропинка к ней и кусок дороги, от которого она отходит: одно пятно без углов на стыках. */
+function gladeOutline(branch: PlacedBranch, { road, sizes, frame, vista }: RoadLayout): string {
+  const { from, near, side, x, y, wide } = branch
+  const half = sizes.branch + (frame.phone ? 15 : 24)
+  const soft = frame.phone ? 44 : 64
+  const reach = 240
+  const way = road
+    .filter((point) => Math.abs(point.y - from.y) < reach)
+    .map((point) => ({ ...point, half: widthAt(point.l, vista, sizes, frame) / 2 - 1 }))
+  const glade = strip([
+    { x: x - wide / 2 + half, y, half },
+    { x: x + wide / 2 - half, y, half },
+  ])
+  const end = near + side * half
+  const bend = (end - from.x) * 0.5
+  const path = bezier([from.x, from.y], [from.x + bend, from.y], [end - bend, y], [end, y], 14)
+  const lane = strip(path.map((point) => ({ ...point, half: half * 0.36 })))
+  const top = Math.min(from.y, y) - 130
+  const low = Math.max(from.y, y) + 130
+  const left = Math.min(from.x - sizes.road, x - wide / 2) - 12
+  const right = Math.max(from.x + sizes.road, x + wide / 2) + 12
+  return outline(melt(melt(strip(way), lane, soft), glade, soft), {
+    x: left,
+    y: top,
+    w: right - left,
+    h: low - top,
+  })
 }

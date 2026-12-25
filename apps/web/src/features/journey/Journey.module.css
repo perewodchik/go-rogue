@@ -60,24 +60,68 @@
   font-weight: 600;
 }
 
+/* Заход: строка, под ней путь. */
+.visit,
+.profile {
+  margin-top: var(--s-8);
+  padding: var(--s-8) var(--s-12);
+  border-radius: var(--r-12);
+  background: var(--paper2);
+}
+
+.path summary {
+  cursor: pointer;
+}
+
+.visit > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-12);
+  list-style: none;
+}
+
+.visit > summary::before {
+  align-self: center;
+  border: 5px solid transparent;
+  border-inline: 7px solid currentColor;
+  border-inline-end-width: 0;
+  content: '';
+  transition: rotate var(--time-hover);
+}
+
+.visit[open] > summary::before {
+  rotate: 90deg;
+}
+
+.visit > summary small,
+.visit > summary span {
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.visit > summary small {
+  margin-inline-start: auto;
+}
+
 .path ol {
-  margin: var(--s-12) 0 0;
+  margin: var(--s-8) 0;
   padding: 0;
   list-style: none;
 }
 
-/* Остановки висят на одной нитке, как станции. */
+/* Остановки висят на одной нитке, как станции. Каждая в одну строку, целиком она видна, когда её открыли. */
 .path ol > li {
   position: relative;
-  padding: 0 0 var(--s-12) var(--s-24);
-  border-inline-start: 2px solid var(--paper2);
+  padding: 0 0 var(--s-4) var(--s-20);
+  border-inline-start: 2px solid var(--line);
 }
 
 .path ol > li::before {
   position: absolute;
-  inset: var(--s-6) auto auto -7px;
-  width: 12px;
-  height: 12px;
+  inset: var(--s-6) auto auto -6px;
+  width: 10px;
+  height: 10px;
   border-radius: var(--r-round);
   background: var(--soft);
   content: '';
@@ -95,18 +139,28 @@
   background: var(--bad);
 }
 
-.path summary {
+.path li summary {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--s-2) var(--s-12);
-  cursor: pointer;
+  grid-template-columns: 7ch minmax(0, 1fr) auto;
+  gap: var(--s-10);
+  align-items: baseline;
+  list-style: none;
 }
 
-.path summary small {
-  grid-column: 1 / -1;
+.path li summary > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.path li details[open] > summary > span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.path li small {
   color: var(--soft);
   font-size: var(--t-small);
-  overflow-wrap: anywhere;
 }
 
 .path time {
@@ -116,11 +170,32 @@
 }
 
 .path ul {
-  margin: var(--s-8) 0 0;
+  margin: var(--s-4) 0 var(--s-8);
   padding: 0;
   font-size: var(--t-small);
   list-style: none;
   overflow-wrap: anywhere;
+}
+
+.path .remove {
+  --secondary-paper: var(--paper);
+
+  margin-top: var(--s-4);
+  color: var(--bad);
+}
+
+.path > .remove {
+  --secondary-paper: var(--paper2);
+
+  margin-top: var(--s-16);
+}
+
+.ask {
+  margin-top: var(--s-8);
+}
+
+.back {
+  display: none;
 }
 
 .overview ol {
@@ -137,6 +212,24 @@
   gap: var(--s-16);
 }
 
+/* Снимок профиля. */
+.profile dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-10) var(--s-24);
+  margin: var(--s-16) 0 0;
+}
+
+.profile dt {
+  color: var(--soft);
+  font-size: var(--t-caption);
+}
+
+.profile dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
 @media (max-width: 980px) {
   .journey {
     grid-template-columns: minmax(0, 1fr);
@@ -144,20 +237,23 @@
   }
 }
 
-/* Снимок профиля. */
-.path dl {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: var(--s-10) var(--s-24);
-  margin: var(--s-16) 0 0;
-}
+/* Телефон: либо список людей, либо путь одного. */
+@media (max-width: 760px) {
+  .chosen .people {
+    display: none;
+  }
 
-.path dt {
-  color: var(--soft);
-  font-size: var(--t-caption);
-}
+  .path .back {
+    display: inline-flex;
+    margin-bottom: var(--s-12);
+  }
 
-.path dd {
-  margin: 0;
-  overflow-wrap: anywhere;
+  .path li summary {
+    gap: var(--s-6);
+  }
+
+  .visit > summary small {
+    flex-basis: 100%;
+    margin-inline-start: var(--s-20);
+  }
 }

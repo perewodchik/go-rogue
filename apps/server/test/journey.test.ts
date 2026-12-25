@@ -22,6 +22,7 @@ const batch = (visit: string, device: string, ...steps: object[]) => ({
 })
 const press = (at: number) => ({ at, name: 'press', page: 'trail', data: { label: 'Книга' } })
 
+let owner: Person
 async function join(start: string): Promise<Person> {
   const person = new Person(server)
   await person.post('/api/auth/register', { login: newLogin(start), password: newPassword() })
@@ -29,7 +30,8 @@ async function join(start: string): Promise<Person> {
 }
 
 test('хозяином становятся по ключу, и ключ срабатывает один раз', async () => {
-  const [owner, other] = [await join('owner'), await join('other')]
+  const other = await join('other')
+  owner = await join('owner')
   expect((await new Person(server).post('/api/auth/admin', { key })).error).toBe('auth')
   expect((await other.post('/api/auth/admin', { key: 'x' })).error).toBe('admin_key')
   expect((await other.get('/api/journey/visits')).error).toBe('none')
@@ -58,6 +60,20 @@ test('хозяином становятся по ключу, и ключ сра�
   expect((await owner.get('/api/journey/visits'))['visits'][0].login).toBe(login)
   await guest.post('/api/auth/delete', { password })
   expect((await owner.get('/api/journey/visits'))['visits']).toEqual([])
+})
+
+test('хозяин стирает выбранные заходы, остальные на месте', async () => {
+  const guest = new Person(server)
+  const [first, second, third] = [id(), id(), id()]
+  for (const visit of [first, second, third]) await guest.post('/api/journey', batch(visit, id(), press(1)))
+  expect((await guest.post('/api/journey/remove', { visits: [first] })).error).toBe('none')
+  for (const visits of [undefined, [], 'x', [1]])
+    expect((await owner.post('/api/journey/remove', { visits })).error).toBe('type')
+  expect((await owner.post('/api/journey/remove', { visits: [first, second] })).status).toBe(200)
+  const left = (await owner.get('/api/journey/visits'))['visits'] as { id: string }[]
+  expect(left.map((visit) => visit.id)).toEqual([third])
+  const { visits: paths } = await owner.get(`/api/journey/steps?visits=${first},${third}`)
+  expect(paths.map(({ steps }: { steps: object[] }) => steps.length)).toEqual([0, 1])
 })
 
 test('чужое и лишнее в событиях не проходит', async () => {

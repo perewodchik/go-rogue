@@ -2,12 +2,15 @@ import { createHash } from 'node:crypto'
 import { i18n, type Lang, LANGS } from '@tropa/i18n'
 import { describe, expect, it, vi } from 'vitest'
 import { readGolden } from '../../../../../../tests/support/golden.ts'
+import { drawRoad as drawOldRoad } from '../../../../../../tests/support/old-glades.ts'
 import { oldGoban, oldScenes } from '../../../../../../tests/support/old-trail.ts'
 import { districtOf, isRelaid, layAsBefore, type Sample } from '../trail.samples.ts'
 import { drawLandscape } from './draw-landscape.ts'
 
 // Доска и забор с дырой нарисованы заново по замечанию 6, чемодан ушёл вместе с веткой записок.
 // Возвращаем их рисунки из прототипа: остальной пейзаж обязан совпасть до знака.
+// Поляны веток сглажены по замечанию 34, их прежний контур тоже возвращаем.
+vi.mock('./road.ts', () => ({ drawRoad: drawOldRoad }))
 vi.mock('./drawings/goban.ts', () => ({ goban: oldGoban }))
 vi.mock('./drawings/scenes.ts', async (original) => {
   const { scenes } = await original<{ scenes: typeof oldScenes }>()

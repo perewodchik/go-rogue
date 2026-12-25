@@ -73,7 +73,7 @@ export function Remaining({ open: { all, have, chapter, reached } }: { open: Ope
       </ul>
       {chapter <= reached && (
         <div className={styles['how']}>
-          <p>{t('Записку отдают после партии, и после победы, и после поражения.')}</p>
+          <p>{t('Записку отдают за победу.')}</p>
           <ButtonLink {...linkTo({ screen: 'play' })}>{t('К соперникам')}</ButtonLink>
         </div>
       )}

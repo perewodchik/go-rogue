@@ -7,7 +7,7 @@ import { type RefObject, useLayoutEffect } from 'react'
 export function useRoomAbove(sheet: RefObject<HTMLElement | null>, isOn: boolean, key: unknown): void {
   useLayoutEffect(() => {
     if (!isOn) return
-    const { style } = sheet.current!.parentElement!.parentElement!
+    const { style } = sheet.current!.closest<HTMLElement>('[data-stage]')!
     let most = 0
     let width = 0
     const measure = () => {

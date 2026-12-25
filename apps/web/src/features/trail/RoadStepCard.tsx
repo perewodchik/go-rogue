@@ -41,7 +41,7 @@ function NotesAbout({ have, all, text }: NonNullable<TaggedStop['notes']>) {
   return (
     <p className={styles['small']}>
       {text}
-      {have < all && `. ${t('Новую дают после каждой партии, даже проигранной.')}`}
+      {have < all && `. ${t('Новую дают за победу.')}`}
     </p>
   )
 }

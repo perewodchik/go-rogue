@@ -108,7 +108,7 @@
 .node.duel.lock .face {
   filter: grayscale(1) opacity(0.45);
 }
-/* Записки соперника: дуги по краю портрета. */
+/* Записки соперника: кольцо по самому краю портрета. Жёлоб закрывает край камня, иначе он рябит. */
 .notesRing {
   position: absolute;
   inset: 0;
@@ -116,17 +116,44 @@
   height: 100%;
   overflow: visible;
   fill: none;
-  stroke: var(--rival-edge);
-  stroke-linecap: round;
+  stroke: color-mix(in srgb, var(--rival-edge) 34%, var(--road));
+}
+.notesRing .groove {
+  stroke: var(--road);
 }
 .notesRing .collected {
   stroke: var(--ok);
+  animation: fill var(--time-slide) ease-out backwards;
+  animation-delay: calc(var(--turn) * var(--time-hover));
 }
 .now:not(.waiting) .notesRing {
-  stroke: color-mix(in srgb, var(--accent-ink) 45%, var(--accent));
+  stroke: color-mix(in srgb, var(--accent) 34%, var(--road));
 }
 .now:not(.waiting) .notesRing .collected {
-  stroke: var(--accent-ink);
+  stroke: var(--accent);
+}
+.node .whole.whole .collected {
+  stroke: var(--lamp-on);
+}
+.notesRing .glint {
+  stroke: white;
+  opacity: 0.7;
+  animation: glint var(--time-2400) linear infinite;
+}
+@keyframes fill {
+  from {
+    stroke-dasharray: 0 360;
+  }
+}
+@keyframes glint {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notesRing .glint {
+    display: none;
+  }
 }
 .node.story .stone {
   border-radius: var(--r-24) var(--r-24) var(--r-24) var(--r-12);

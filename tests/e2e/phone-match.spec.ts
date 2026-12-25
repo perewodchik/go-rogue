@@ -3,26 +3,11 @@ import type { Locator } from '@playwright/test'
 import { target } from '../support/app.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { OPEN, RESUME, stateWith } from '../support/matches.ts'
+import { boxOf, settle } from '../support/phone.ts'
 import { Table } from '../support/table.ts'
 
 test.skip(target === 'old', 'в прототипе лист под доской')
 
-const boxOf = async (part: Locator) => (await part.boundingBox())!
-/** Окно сузилось, но стол перестраивается не сразу: ждём, пока лист встанет над доской и всё замрёт. */
-async function settle(sheet: Locator, board: Locator): Promise<void> {
-  let last = ''
-  await expect
-    .poll(
-      async () => {
-        const places = [await boxOf(sheet), await boxOf(board)] as const
-        const isStill = last === JSON.stringify(places)
-        last = JSON.stringify(places)
-        return isStill && places[0].y + places[0].height <= places[1].y
-      },
-      { intervals: [300], timeout: 10_000 },
-    )
-    .toBe(true)
-}
 const PHONES = [
   { width: 402, height: 690, board: 320 },
   { width: 390, height: 844, board: 340 },

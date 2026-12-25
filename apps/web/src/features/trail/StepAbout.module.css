@@ -8,12 +8,12 @@
 }
 .row {
   display: flex;
-  gap: var(--s-14);
+  gap: var(--s-12);
   align-items: center;
 }
 .row .face {
-  width: 62px;
-  height: 62px;
+  width: 52px;
+  height: 52px;
 }
 .row svg {
   flex: none;

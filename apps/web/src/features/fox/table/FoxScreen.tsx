@@ -26,7 +26,13 @@ export function FoxScreen() {
     back()
   }
   return (
-    <TableScreen desk={desk} district={currentDistrict(getSaved())} leaveLabel={t('Выйти')} onLeave={back}>
+    <TableScreen
+      desk={desk}
+      district={currentDistrict(getSaved())}
+      leaveLabel={t('Выйти')}
+      onLeave={back}
+      low="sheet"
+    >
       <FoxSheet table={table} onLeave={leave} />
     </TableScreen>
   )

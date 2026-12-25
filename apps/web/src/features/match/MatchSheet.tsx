@@ -1,4 +1,4 @@
-import { Act, GoButton, Sheet, useRoomAbove } from '../../table/index.ts'
+import { Act, GoButton, Sheet, useOverBoard } from '../../table/index.ts'
 import { Bubble, Button, cx, NoteBox } from '@tropa/ui'
 import { useEffect, useRef } from 'react'
 import { useStore } from 'zustand'
@@ -7,19 +7,23 @@ import styles from './MatchSheet.module.css'
 import { PlayCard } from './PlayCard.tsx'
 import { RivalHead } from './RivalHead.tsx'
 
-/** Лист партии: соперник сверху, под ним ход игры или разговор после неё. isOver: лист над доской. */
-export function MatchSheet({ match, isOver }: { match: Match; isOver: boolean }) {
+/** Лист партии: соперник сверху, под ним ход игры или разговор после неё. */
+export function MatchSheet({ match }: { match: Match }) {
   const { card, under, parting } = useStore(match.state)
   const content = useStore(match.desk.state, (state) => state.content)
   const sheet = useRef<HTMLElement>(null)
-  useRoomAbove(sheet, isOver, card ? 'play' : content)
+  const isOver = useOverBoard()
   useEffect(() => {
     if (match.state.getState().card) return
     sheet.current!.scrollTop = 0
     sheet.current!.querySelector<HTMLElement>('[data-main]')?.focus({ preventScroll: true })
   }, [match, content])
   return (
-    <Sheet ref={sheet} className={cx(styles['duel'], isOver && styles['over'])}>
+    <Sheet
+      ref={sheet}
+      className={cx(styles['duel'], isOver && styles['over'])}
+      talk={card ? 'play' : content}
+    >
       <RivalHead rival={match.rival} under={under} />
       {/* Новая надпись это новый лист: нажатая кнопка отдаёт фокус доске. */}
       {card ? (

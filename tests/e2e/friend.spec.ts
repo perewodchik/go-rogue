@@ -56,7 +56,8 @@ test('Л-1 Л-3 Л-4 Л-5 Л-7 Л-8 Л-9 Л-10 партия по ссылке о
   await black.button('Ещё раз').click()
   await expect(white.sheet.getByText('Аня зовёт сыграть ещё раз.')).toBeVisible()
   await white.button('Сесть за доску').click()
-  await expect(white.sheet.getByText('Ваш ход.')).toBeVisible() // цвета поменялись
+  // Цвета поменялись. Сказать об этом словами может помешать «Аня снова за доской.»
+  await expect(white.button('Пас')).toBeEnabled()
 })
 
 test('Л-5 сервер перезапустили посреди партии, она продолжилась', async ({ browser }) => {

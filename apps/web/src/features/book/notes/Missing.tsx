@@ -12,7 +12,7 @@ export function Missing({ note }: { note: Note }) {
     <div className={styles['missing']}>
       <Portrait {...faceOf(giverOf(note))} />
       <h2>{t(note.title)}</h2>
-      <p>{t('Этой записки у вас ещё нет. Её отдаст соперник после партии.')}</p>
+      <p>{t('Этой записки у вас ещё нет. Её отдаст соперник за победу.')}</p>
     </div>
   )
 }

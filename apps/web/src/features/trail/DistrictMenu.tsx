@@ -52,7 +52,7 @@ export function DistrictMenu({ here, state, onTravel }: { here: District; state:
           onClick={() => setIsOpen(!isOpen)}
         >
           {t(here.name)}
-          <Icon name="next" />
+          <Chevron />
         </button>
       </h1>
       {isOpen && (
@@ -69,6 +69,11 @@ export function DistrictMenu({ here, state, onTravel }: { here: District; state:
     </div>
   )
 }
+const Chevron = () => (
+  <i>
+    <Icon name="next" />
+  </i>
+)
 const OUTSIDE = ['pointerdown', 'focusin'] as const
 
 /** iPhone на касание названия отдаёт фокус всей странице. Это не уход: иначе нажатие откроет список снова. */
