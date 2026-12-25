@@ -1,101 +1,136 @@
-// Черновик: оглавление учебника деревом. Части раскрываются на месте, у каждой видно, сколько прочитано.
-// Живёт во вкладке «Разработка», настоящее оглавление о нём не знает. Понравится, займёт его место.
+// Черновик: оглавление учебника деревом на странице самой книги. Слева части, раскрытая показывает главы,
+// справа её вступление. Живёт во вкладке «Разработка», настоящее оглавление о нём не знает.
 import { loadManual, type Manual, type ManualPage, type ManualPart } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { ButtonLink, cx, Icon } from '@tropa/ui'
-import { type CSSProperties, use, useLayoutEffect, useRef, useState } from 'react'
+import { cx, Icon } from '@tropa/ui'
+import { type CSSProperties, type ReactNode, use, useLayoutEffect, useRef, useState } from 'react'
 import { getSaved, type Saved } from '../../../model/index.ts'
-import { toPage } from '../links.ts'
-import { isRead, pagesOf, partOf } from '../manual/parts.ts'
+import { BackLink } from '../BackLink.tsx'
+import book from '../Book.module.css'
+import { toBook, toPage } from '../links.ts'
+import { contentsTurn } from '../manual/chapter-turn.ts'
+import { Go } from '../manual/Contents.tsx'
 import { PageRow } from '../manual/PartList.tsx'
+import { isRead, pagesOf, partOf } from '../manual/parts.ts'
+import { prefaces } from '../manual/prefaces.ts'
+import { scrollerOf } from '../spread/scroller.ts'
+import { Spread } from '../spread/Spread.tsx'
+import { useIsWide } from '../spread/use-is-wide.ts'
 import styles from './ContentsDraft.module.css'
 
 export default function ContentsDraft() {
   const manual = use(loadManual())
   const [state] = useState(getSaved)
-  const place = placeOf(manual, state)
-  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set([place.part.id]))
-  const root = useShownPlace()
-  const toggle = (id: string) => {
-    const next = new Set(open)
-    if (!next.delete(id)) next.add(id)
-    setOpen(next)
+  const isWide = useIsWide()
+  const bookmark = manual.pages.find(({ id }) => id === state.book?.page)
+  const last = bookmark ?? nextIn(state, inOrder(manual))
+  const [part, setPart] = useState(() => partOf(manual, last))
+  const [isOpen, setIsOpen] = useState(true)
+  const { root, hold } = useSteadyPlace(isOpen && part.id)
+  const toggle = (chosen: ManualPart, button: HTMLElement) => {
+    hold(button)
+    setIsOpen(chosen !== part || !isOpen)
+    setPart(chosen)
   }
-  const read = manual.pages.filter((page) => isRead(state, page)).length
+  const pages = pagesOf(manual, part.pages)
+  const next = !isWide || (bookmark && pages.includes(bookmark)) ? last : nextIn(state, pages)
+  const go = <Go page={next} isBookmark={next === bookmark} />
   return (
     <div ref={root} className={styles['draft']}>
       <p className={styles['about']}>
-        Черновик оглавления, сама «Книга» не тронута. <a {...toPage()}>Сравнить с нынешним</a>
+        Черновик, сама «Книга» не тронута. <a {...toPage()}>Сравнить с нынешним</a>
       </p>
-      <Heading read={read} all={manual.pages.length} place={place} />
-      <ul className={styles['tree']}>
-        {manual.parts.map((part) => (
-          <Part
-            key={part.id}
-            part={part}
-            pages={pagesOf(manual, part.pages)}
-            state={state}
-            bookmark={place.bookmark}
-            isOpen={open.has(part.id)}
-            onToggle={() => toggle(part.id)}
-          />
-        ))}
-      </ul>
+      <div className={cx(book['book'], styles['book'])}>
+        <Spread
+          book="manual"
+          at={0}
+          numbers={false}
+          bar={
+            <Bar read={manual.pages.filter((page) => isRead(state, page)).length} all={manual.pages.length} />
+          }
+          left={
+            <Tree {...{ manual, state, bookmark }} open={isOpen ? part : null} onToggle={toggle}>
+              {!isWide && go}
+            </Tree>
+          }
+          right={isWide && <Intro part={part}>{go}</Intro>}
+          turns={{ onward: contentsTurn(manual, part, 1), back: contentsTurn(manual, part, -1) }}
+        />
+      </div>
     </div>
   )
 }
 
-interface Place {
-  part: ManualPart
-  /** Глава, которую читали последней. */
-  bookmark: ManualPage | undefined
-  /** С какой продолжать: с неё же, а без закладки с первой непрочитанной. */
-  next: ManualPage
-}
-function placeOf(manual: Manual, state: Saved): Place {
-  const bookmark = manual.pages.find(({ id }) => id === state.book?.page)
-  const ordered = manual.parts.flatMap(({ pages }) => pagesOf(manual, pages))
-  const next = bookmark ?? ordered.find((page) => !isRead(state, page)) ?? ordered[0]!
-  return { part: partOf(manual, next), bookmark, next }
-}
+const inOrder = (manual: Manual): ManualPage[] => manual.parts.flatMap(({ pages }) => pagesOf(manual, pages))
+const nextIn = (state: Saved, pages: ManualPage[]): ManualPage =>
+  pages.find((page) => !isRead(state, page)) ?? pages[0]!
 
-/** Глава с закладкой может стоять ниже экрана: тогда открываем сразу на ней. */
-function useShownPlace() {
+/**
+ * Глава с закладкой сразу на виду. А когда выше сворачивается другая часть, нажатая остаётся под пальцем.
+ */
+function useSteadyPlace(open: string | false) {
   const root = useRef<HTMLDivElement>(null)
+  const held = useRef<{ button: HTMLElement; top: number } | null>(null)
   useLayoutEffect(() => {
-    const row = root.current!.querySelector('[aria-current]')
-    if (row && row.getBoundingClientRect().bottom > innerHeight * 0.85)
-      row.scrollIntoView({ block: 'center' })
-  }, [])
-  return root
+    if (held.current) {
+      const { button, top } = held.current
+      scrollerOf(button).scrollTop += button.getBoundingClientRect().top - top
+      return
+    }
+    const row = root.current!.querySelector<HTMLElement>('[aria-current]')
+    if (!row) return
+    const scroller = scrollerOf(row)
+    const [page, { top, bottom }] = [scroller.getBoundingClientRect(), row.getBoundingClientRect()]
+    if (bottom > page.bottom - 90) scroller.scrollTop += top - page.top - page.height / 2
+  }, [open])
+  const hold = (button: HTMLElement) => (held.current = { button, top: button.getBoundingClientRect().top })
+  return { root, hold }
 }
 
-function Heading({ read, all, place }: { read: number; all: number; place: Place }) {
+function Bar({ read, all }: { read: number; all: number }) {
   const { t } = useI18n()
-  const { next, bookmark } = place
   return (
-    <header className={styles['head']}>
-      <h1>{t('Учебник')}</h1>
-      <div className={styles['total']}>
-        <p>
-          Прочитано <b>{read}</b> из {all}
-        </p>
-        <Bar read={read} all={all} />
-      </div>
-      <ButtonLink variant="primary" wide className={styles['go']} {...toPage(next.id)}>
-        <Icon name={bookmark ? 'bookmark' : 'book'} />
-        <span>
-          <small>{bookmark ? t('Читать дальше') : t('Открыть')}</small>
-          {t(next.title)}
-        </span>
-      </ButtonLink>
-    </header>
+    <>
+      <BackLink {...toBook({ shelf: 'all' })}>{t('Полка')}</BackLink>
+      <h1 className={book['name']}>{t('Учебник')}</h1>
+      <p className={book['where']}>
+        {t('Прочитано {k} из {n} страницы|Прочитано {k} из {n} страниц|Прочитано {k} из {n} страниц', {
+          k: read,
+          n: all,
+        })}
+      </p>
+    </>
   )
 }
 
-const Bar = ({ read, all }: { read: number; all: number }) => (
-  <i className={styles['bar']} style={{ '--part': read / all } as CSSProperties} />
-)
+interface TreeProps {
+  manual: Manual
+  state: Saved
+  bookmark: ManualPage | undefined
+  open: ManualPart | null
+  onToggle(part: ManualPart, button: HTMLElement): void
+  children: ReactNode
+}
+function Tree({ manual, state, bookmark, open, onToggle, children }: TreeProps) {
+  const { t } = useI18n()
+  return (
+    <section className={cx(book['scroll'], book['above'], styles['contents'])} data-scroll>
+      <h2>{t('Оглавление')}</h2>
+      {children}
+      <ul className={styles['tree']}>
+        {manual.parts.map((part) => (
+          <Part
+            key={part.id}
+            {...{ part, state, bookmark }}
+            pages={pagesOf(manual, part.pages)}
+            isOpen={part === open}
+            onToggle={(button) => onToggle(part, button)}
+          />
+        ))}
+      </ul>
+    </section>
+  )
+}
 
 interface PartProps {
   part: ManualPart
@@ -103,7 +138,7 @@ interface PartProps {
   state: Saved
   bookmark: ManualPage | undefined
   isOpen: boolean
-  onToggle(): void
+  onToggle(button: HTMLElement): void
 }
 function Part({ part, pages, state, bookmark, isOpen, onToggle }: PartProps) {
   const { t } = useI18n()
@@ -111,20 +146,23 @@ function Part({ part, pages, state, bookmark, isOpen, onToggle }: PartProps) {
   const isDone = read === pages.length
   const list = `part-${part.id}`
   return (
-    <li className={cx(styles['part'], isOpen && styles['open'])}>
-      <h2>
-        <button type="button" aria-expanded={isOpen} aria-controls={list} onClick={onToggle}>
+    <li className={cx(isOpen && styles['open'])} style={{ '--rows': pages.length } as CSSProperties}>
+      <h3>
+        <button
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls={list}
+          onClick={(event) => onToggle(event.currentTarget)}
+        >
           <Icon name="next" />
-          <span className={styles['name']}>
-            {t(part.title)}
-            <Bar read={read} all={pages.length} />
-          </span>
-          <span className={cx(styles['count'], isDone && styles['done'])}>
+          <span>{t(part.title)}</span>
+          <i />
+          <em className={cx(isDone && styles['done'])}>
             {isDone && <Icon name="tick" />}
             {read} из {pages.length}
-          </span>
+          </em>
         </button>
-      </h2>
+      </h3>
       <ul id={list} hidden={!isOpen}>
         {isOpen &&
           pages.map((page) => (
@@ -134,5 +172,22 @@ function Part({ part, pages, state, bookmark, isOpen, onToggle }: PartProps) {
           ))}
       </ul>
     </li>
+  )
+}
+
+/** Правая страница: о чём раскрытая часть и с какой главы её читать. */
+function Intro({ part, children }: { part: ManualPart; children: ReactNode }) {
+  const { t } = useI18n()
+  return (
+    <article key={part.id} className={cx(book['scroll'], book['above'], styles['intro'])}>
+      <header>
+        <h2>{t(part.title)}</h2>
+        <p>{t(part.about)}</p>
+      </header>
+      {children}
+      {prefaces[part.id]!.map((text) => (
+        <p key={text}>{t(text)}</p>
+      ))}
+    </article>
   )
 }

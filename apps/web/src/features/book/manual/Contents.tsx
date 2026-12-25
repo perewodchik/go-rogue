@@ -81,7 +81,8 @@ function Preface({ part, children }: { part: ManualPart; children: ReactNode }) 
   )
 }
 
-function Go({ page, isBookmark }: { page: ManualPage; isBookmark: boolean }) {
+/** Кнопка к главе: с закладки или с первой непрочитанной. */
+export function Go({ page, isBookmark }: { page: ManualPage; isBookmark: boolean }) {
   const { t } = useI18n()
   return (
     <ButtonLink variant="primary" className={styles['go']} {...toPage(page.id)}>
