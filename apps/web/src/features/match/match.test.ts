@@ -27,24 +27,21 @@ const boardOf = ({ moves }: Sample): Board => {
   return board
 }
 
-test.each(samples.map((sample, i) => [i, sample] as const))(
-  'о каждом ходе говорим то же, что прототип: позиция %i',
-  (_, sample) => {
-    const board = boardOf(sample)
-    for (const color of ['B', 'W'] as const) {
-      const expected = sample[color].split(' ').map((entry) => {
-        const [, point, phrase, n] = /^(..)(\d+)(?::(\d+))?$/.exec(entry)!
-        return `${point} ${i18n.now.t(SHORTER[phrases[Number(phrase)]!] ?? phrases[Number(phrase)]!, n ? { n: Number(n) } : undefined)}`
-      })
-      const said = board.points().flatMap((point) => {
-        const text = board.at(point) ? '' : explainMove(board, point, color)
-        return text ? [`${point} ${text}`] : []
-      })
-      expect(said).toEqual(expected)
-    }
-    expect([urgentMove(board, 'B'), urgentMove(board, 'W')]).toEqual(sample.urgent)
-  },
-)
+test.each(samples.map((sample, i) => [i, sample] as const))('что говорим о ходе: позиция %i', (_, sample) => {
+  const board = boardOf(sample)
+  for (const color of ['B', 'W'] as const) {
+    const expected = sample[color].split(' ').map((entry) => {
+      const [, point, phrase, n] = /^(..)(\d+)(?::(\d+))?$/.exec(entry)!
+      return `${point} ${i18n.now.t(SHORTER[phrases[Number(phrase)]!] ?? phrases[Number(phrase)]!, n ? { n: Number(n) } : undefined)}`
+    })
+    const said = board.points().flatMap((point) => {
+      const text = board.at(point) ? '' : explainMove(board, point, color)
+      return text ? [`${point} ${text}`] : []
+    })
+    expect(said).toEqual(expected)
+  }
+  expect([urgentMove(board, 'B'), urgentMove(board, 'W')]).toEqual(sample.urgent)
+})
 
 describe('П-9 авто-фора', () => {
   const after = (record: Partial<DuelRecord>, won: boolean, size = 9, komi = 6.5) =>

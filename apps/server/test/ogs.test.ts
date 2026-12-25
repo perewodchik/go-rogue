@@ -16,7 +16,7 @@ let ogs: FakeOgsSite
 let person: Person
 beforeAll(async () => {
   ogs = await FakeOgsSite.open()
-  await server.start('new', { TROPA_OGS: ogs.address })
+  await server.start({ TROPA_OGS: ogs.address })
 })
 afterAll(async () => {
   await server.stop()

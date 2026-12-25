@@ -24,14 +24,6 @@ npm start -- --open
 
 Без сервера: `npm run build:file`, затем откройте `apps/web/dist/file/index.html`. Прогресс останется в этом браузере, позвать друга нельзя.
 
-### Перейти с прототипа
-
-Прототип [«Тропа»](design/concepts/tropa/README.md) остаётся в `design/concepts/tropa` как образец. Порт у приложения тот же, поэтому прогресс гостя и вход в OGS на этом компьютере сохранятся, но одновременно они не запустятся.
-
-1. Остановите прототип.
-2. Чтобы перенести аккаунты и партии, скопируйте папку `design/concepts/tropa/server/data` в `apps/server/data`. База открывается без переделки.
-3. Запустите приложение.
-
 ## Разработка
 
 | Команда | Что делает |
@@ -88,42 +80,14 @@ npm start -- --open
 - [Экраны и интерфейс](docs/02-screens.md): что нужно на каждом экране, размеры, правила против нейрослопа
 - [Задачи, уроки, модели](docs/03-content-and-models.md): источники, лицензии, калибровка соперников
 - [Сервер](docs/04-server.md): аккаунты, партии по ссылке, замечания
-- **[Архитектура](docs/architecture/README.md)**: модули и связи, дизайн-система, список для сверки, [находки](docs/architecture/FINDINGS.md)
-
-## Выбор стиля
-
-Раздел остался от поиска стиля до «Тропы».
-
-1. Откройте [пробу стилей](design/prompts/0-style-test.md): 5 стилей по 3 экрана.
-2. Вставьте промпт в Gemini с Nano Banana 3. Если под заголовком указана доска, приложите эту картинку.
-3. Выберите стиль. Смотрите на читаемость доски, лица и то, приятно ли провести здесь час.
-4. Откройте файл выбранного стиля. Сделайте листы персонажей R1 и R2, затем остальные экраны. К каждому прикладывайте одну удачную картинку из пробы и добавляйте строку: `Match the visual style of the attached approved screen.`
-
-| Стиль | Все 27 экранов |
-|---|---|
-| A. Вечернее аниме | [A-anime.md](design/prompts/A-anime.md) |
-| B. Ночная гравюра | [B-hanga.md](design/prompts/B-hanga.md) |
-| C. Бумажная диорама | [C-diorama.md](design/prompts/C-diorama.md) |
-| D. Пиксельная ночь | [D-pixel.md](design/prompts/D-pixel.md) |
-| E. Манга с одной краской | [E-manga.md](design/prompts/E-manga.md) |
-
-Если картинка почти удалась, правьте её следующим сообщением, а не генерируйте заново: `Keep everything unchanged. Only …`
-
-Генератор всё равно может сдвинуть камни или исказить буквы. Для выбора стиля это не страшно: в игре доску и текст рисует код.
-
-## Как менять промпты
-
-Стили лежат в [styles.mjs](design/tools/styles.mjs), экраны в [screens.mjs](design/tools/screens.mjs). После правки: `node design/tools/build-prompts.mjs`.
+- **[Архитектура](docs/architecture/README.md)**: модули и связи, дизайн-система, список функций, [находки](docs/architecture/FINDINGS.md)
 
 ## Источники досок
 
-- `board-9x9-match`: Го Сэйгэн — Миямото Наоки, 1968, [архив партий](https://homepages.cwi.nl/~aeb/go/games/index.html), общественное достояние
-- `board-19x19-match`: Ясуда Сюсаку — Иноуэ Гэннан Инсэки, 1846, «ход покрасневших ушей», тот же архив
-- `board-9x9-final`: партия из [go-ai](https://github.com/perewodchik/go-ai)
-- `board-puzzle-corner`: задача [Go Game Guru](https://github.com/gogameguru/go-problems), [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). SGF без изменений, картинка угла распространяется под той же лицензией
-- `board-lesson-liberties`: учебная схема
+Картинки в `design/boards`, они стоят в документах об обучении.
+
 - `board-joseki-33`: вторжение 3-3 под хоси, метки ходов сверены со [словарём OGS](https://online-go.com/joseki)
-- `board-19x19-choice`: та же партия Сюсаку перед 127-м ходом, буквы поставлены для примера
+- `board-19x19-choice`: Ясуда Сюсаку — Иноуэ Гэннан Инсэки, 1846, перед 127-м ходом, буквы поставлены для примера. [Архив партий](https://homepages.cwi.nl/~aeb/go/games/index.html), общественное достояние
 
 ## Как менять программу
 

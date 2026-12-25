@@ -1,10 +1,6 @@
 // Вкладка «Разработка»: кто её видит, адреса инструментов, каталог дизайн-системы на всех окнах.
 import type { Page } from '@playwright/test'
-import { target } from '../support/app.ts'
 import { expect, test } from '../support/fixtures.ts'
-import { SIZES } from '../support/sizes.ts'
-
-test.skip(target === 'old', 'в прототипе вкладки нет')
 
 const PAGES = [
   'Цвет',
@@ -106,7 +102,13 @@ test('камни доезжают до края дорожки, каждый з�
   await expect.poll(async () => (await gaps()).at(-1)).toBe(4)
 })
 
-for (const [width, height] of SIZES)
+for (const [width, height] of [
+  [1920, 1080],
+  [1366, 768],
+  [1071, 800],
+  [820, 1180],
+  [390, 844],
+] as const)
   test(`каталог помещается в окно ${width}×${height}`, async ({ open, page }) => {
     await page.setViewportSize({ width, height })
     await open({ hash: 'dev' })

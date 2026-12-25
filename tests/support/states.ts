@@ -1,6 +1,6 @@
 // Двадцать разных прогрессов: от пустого до законченного второго района.
 // Построены по правилам, а не списаны с людей.
-import { readFileSync } from 'node:fs'
+import { notes as book, problems, topics } from '../../packages/content/src/index.ts'
 import { NOW } from './browser.ts'
 import { seededRandom } from './random.ts'
 
@@ -42,20 +42,12 @@ const SET = {
   light: true,
 }
 
-const content = () => {
-  const window: { TropaContent?: { pick: Record<string, unknown[]>; book: { t: string; who: string }[] } } =
-    {}
-  new Function('window', readFileSync('design/concepts/tropa/js/data/content.js', 'utf8'))(window)
-  return window.TropaContent!
-}
-
 export function progressAt(steps: number, seed: number, options: { skill?: boolean; fix?: number } = {}) {
   const random = seededRandom(seed)
-  const { pick, book } = content()
   const walked = ROUTE.slice(0, steps)
   const lessons = walked.filter((id) => /^\d/.test(id))
   const done: Record<string, 1> = Object.fromEntries(walked.map((id) => [id, 1]))
-  const drills = lessons.filter((id) => pick[id] && random() < 0.5)
+  const drills = lessons.filter((id) => problems[id] && random() < 0.5)
   drills.forEach((id) => (done[`drill-${id}`] = 1))
   if (steps > 22 && random() < 0.7) done['pos-0'] = 1
   const fix = drills.slice(0, options.fix ?? 0).map((lesson) => ({ lesson, i: Math.floor(random() * 3) }))
@@ -64,7 +56,7 @@ export function progressAt(steps: number, seed: number, options: { skill?: boole
       .filter((id) => !/^(\d|st-)/.test(id))
       .map((id) => [id, { w: 2, l: Math.floor(random() * 3), s: 1, h: 0 }]),
   )
-  const notes = book.slice(0, Math.floor(steps / 6)).map((note) => note.t)
+  const notes = book.slice(0, Math.floor(steps / 6)).map((note) => note.title)
   const base = {
     hero: { name: 'Вы', face: 'hero-b' },
     done,
@@ -78,24 +70,18 @@ export function progressAt(steps: number, seed: number, options: { skill?: boole
     since: NOW - 40 * DAY,
   }
   if (!options.skill) return { ...base, skill: {} }
-  return { ...base, skill: evidence(lessons, pick, random) }
+  return { ...base, skill: evidence(lessons, random) }
 }
 
-const topicsOf = () => {
-  const window = { Tropa: {} as { topics?: { id: string; lessons: string[]; drills: string[] }[] } }
-  new Function('window', readFileSync('design/concepts/tropa/js/data/topics.js', 'utf8'))(window)
-  return window.Tropa.topics!
-}
-
-function evidence(lessons: string[], pick: Record<string, unknown[]>, random: () => number) {
+function evidence(lessons: string[], random: () => number) {
   const skill: Record<string, unknown> = { $: { v: 1, read: [] } }
-  for (const topic of topicsOf()) {
+  for (const topic of topics) {
     const seen = topic.lessons.filter((id) => lessons.includes(id))
     if (!seen.length || random() < 0.15) continue
     const last = NOW - Math.floor(random() * 30) * DAY
     const ok: Record<string, number> = {}
-    for (const id of topic.drills.filter((id) => seen.includes(id)))
-      pick[id]!.forEach((_, i) => random() < 0.7 && (ok[`${id}/${i}`] = last - i * 1000))
+    for (const id of topic.problems.filter((id) => seen.includes(id)))
+      problems[id]!.forEach((_, i) => random() < 0.7 && (ok[`${id}/${i}`] = last - i * 1000))
     const mix = Array.from({ length: Math.floor(random() * 4) }, (_, i) => [last + i, +(random() < 0.7)])
     skill[topic.id] = {
       seen: Object.fromEntries(seen.map((id) => [id, last - DAY])),

@@ -1,26 +1,36 @@
 // Свой сервер с пустой временной папкой данных: настоящие данные проверки не трогают.
 import { type ChildProcess, fork } from 'node:child_process'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterAll, beforeAll } from 'vitest'
 
 const ROOT = resolve(import.meta.dirname, '../../..')
-const PROTOTYPE = join(ROOT, 'design/concepts/tropa')
+const MAIN = join(ROOT, 'apps/server/src/main.ts')
+
+/** Сборки может ещё не быть, поэтому раздаём маленькую страницу. Файл рядом с ней закрыт. */
+function writeSite(folder: string): string {
+  const site = join(folder, 'site')
+  mkdirSync(join(site, 'assets'), { recursive: true })
+  mkdirSync(join(site, '.git'))
+  writeFileSync(join(site, 'index.html'), '<head></head>')
+  writeFileSync(join(site, 'assets/app.js'), '1')
+  writeFileSync(join(site, 'start.cmd'), 'rem')
+  writeFileSync(join(site, '.git/config.js'), '1')
+  writeFileSync(join(folder, 'secret.js'), '1')
+  return site
+}
 
 export class TestServer {
   readonly data = mkdtempSync(join(tmpdir(), 'tropa-test-'))
+  private readonly outside = mkdtempSync(join(tmpdir(), 'tropa-site-'))
+  private readonly site = writeSite(this.outside)
   readonly port = 20000 + Number(process.env['VITEST_POOL_ID'] ?? 0) * 500 + Math.floor(Math.random() * 500)
   readonly url = `http://127.0.0.1:${this.port}`
   private child: ChildProcess | null = null
 
-  /** old: сервер прототипа, чтобы сверить ответы или подготовить его базу. */
-  start(which: 'new' | 'old' = 'new', env: Record<string, string> = {}): Promise<void> {
-    const file =
-      which === 'new' ? join(ROOT, 'apps/server/src/main.ts') : join(PROTOTYPE, 'server/server.mjs')
-    // Раздаём прототип: сборки приложения может ещё не быть, а у него есть и закрытые папки.
-    const site = which === 'new' ? ['--site', PROTOTYPE] : []
-    const child = fork(file, [String(this.port), '--data', this.data, ...site], {
+  start(env: Record<string, string> = {}): Promise<void> {
+    const child = fork(MAIN, [String(this.port), '--data', this.data, '--site', this.site], {
       stdio: ['ignore', 'pipe', 'inherit', 'ipc'],
       execArgv: ['--disable-warning=ExperimentalWarning'],
       env: { ...process.env, TROPA_KATAGO: 'off', TROPA_FOX: 'off', ...env },
@@ -44,7 +54,7 @@ export class TestServer {
     })
   }
   clean(): void {
-    rmSync(this.data, { recursive: true, force: true })
+    for (const folder of [this.data, this.outside]) rmSync(folder, { recursive: true, force: true })
   }
 }
 

@@ -1,11 +1,9 @@
-// Замечания хозяина 24.12.2026. Здесь приложение нарочно выглядит не так, как прототип.
+// Замечания хозяина 24.12.2026.
 import type { Locator, Page } from '@playwright/test'
-import { target } from '../support/app.ts'
 import { expect, type Open, test } from '../support/fixtures.ts'
 import { OPEN, savedGame } from '../support/matches.ts'
 import { progressAt } from '../support/states.ts'
 
-test.skip(target === 'old', 'в прототипе этого нет')
 const main = (page: Page) => page.getByRole('main')
 const FAR = progressAt(30, 1)
 const WIDTHS = [1920, 1481, 1300, 1071, 820, 390]

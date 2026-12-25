@@ -1,9 +1,5 @@
-// Какое приложение проверяем: прототип или новое. Сценарии и снимки одинаковые для обоих.
+// Готовая сборка приложения: на ней идут сценарии в браузере.
 import { resolve } from 'node:path'
 import { serveFolder } from './files.ts'
 
-export type Target = 'old' | 'new'
-export const target: Target = process.env['TROPA_APP'] === 'old' ? 'old' : 'new'
-
-export const serveApp = (which: Target = target) =>
-  serveFolder(resolve(which === 'old' ? 'design/concepts/tropa' : 'apps/web/dist/site'))
+export const serveApp = () => serveFolder(resolve('apps/web/dist/site'))

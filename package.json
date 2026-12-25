@@ -34,8 +34,7 @@
     "i18n:move": "node packages/i18n/check/move.ts",
     "strength": "node packages/engine/check/strength.ts",
     "rank": "node packages/engine/check/rank.ts",
-    "e2e": "playwright test",
-    "e2e:old": "node tests/tools/e2e-old.mjs"
+    "e2e": "playwright test"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

@@ -13,7 +13,7 @@ let server: TestServer
 
 async function visitor(env: Record<string, string>): Promise<Person> {
   server = new TestServer()
-  await server.start('new', env)
+  await server.start(env)
   return new Person(server)
 }
 afterEach(async () => {
@@ -62,7 +62,7 @@ test('программа упала или её нет: советов нет, �
   // Следующий вопрос запускает её заново.
   expect((await ask(6.5)).advice).toHaveLength(1)
   await server.stop()
-  await server.start('new')
+  await server.start()
   expect((await ask(6.5)).advice).toBeNull()
 })
 

@@ -1,5 +1,4 @@
 // Партия с соперником на тропе.
-import { target } from '../support/app.ts'
 import { boardOf, openGame, strongMove } from '../support/bot.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { stepStone } from '../support/start.ts'
@@ -29,7 +28,7 @@ test('П-2 первая партия с Микой: выигрывает тот,
       await expect(lost).toBeHidden()
     }
     const game = await openGame(page, 'mika-first')
-    await table.tap((await strongMove(game, 1))!)
+    await table.tap((await strongMove(game, 'B'))!)
     await expect(async () => {
       const now = await openGame(page, 'mika-first')
       const isOver = (await won.isVisible()) || (await lost.isVisible())
@@ -81,7 +80,7 @@ test('П-5 П-6 сдача с подтверждением, поражение �
   const table = new Table(page)
   await table.button('Сдаться').click()
   await expect(table.sheet.getByText('Сдаться? Партия запишется как поражение.')).toBeVisible()
-  if (target === 'new') await table.expectTwins('Играть дальше', 'Сдаться')
+  await table.expectTwins('Играть дальше', 'Сдаться')
   await table.button('Играть дальше').click()
   await table.button('Сдаться').click()
   await table.button('Сдаться').click()

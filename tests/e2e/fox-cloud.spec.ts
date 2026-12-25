@@ -44,7 +44,7 @@ test('партия на Fox идёт через обрывы, и человек 
   const ledger = new MemoryLedger()
   const copies = [await openCopy(ledger, options), await openCopy(ledger, options)]
   const port = portFor(info)
-  const site = await startServer(port, { which: 'new' })
+  const site = await startServer(port)
   const place = await openPlace(
     site.url,
     copies.map(({ url }) => url),

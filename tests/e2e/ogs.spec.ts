@@ -164,7 +164,7 @@ test('Л-15 чужая партия: живая доска в списке и п
 test('Л-14 вход логином и паролем, свои партии и выход', async ({ browser }, info) => {
   const ogs = new FakeOgs()
   const far = await FakeOgsSite.open((path) => ogs.answer(path))
-  const server = await startServer(portFor(info), { which: 'new', env: { TROPA_OGS: far.address } })
+  const server = await startServer(portFor(info), { env: { TROPA_OGS: far.address } })
   const context = await browser.newContext({ reducedMotion: 'reduce', locale: 'ru-RU' })
   try {
     await keepFonts(context)

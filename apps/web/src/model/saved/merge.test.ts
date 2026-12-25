@@ -11,7 +11,7 @@ interface Sample {
 }
 const samples = readGolden<Sample[]>('merge')
 
-test('слияние двух версий как в прототипе', () => {
+test('слияние двух версий на сохранённых примерах', () => {
   for (const { a, b, fresher, merged } of samples) {
     const before = JSON.stringify([a, b])
     expect(mergeSaved(a, b, fresher)).toEqual(merged)

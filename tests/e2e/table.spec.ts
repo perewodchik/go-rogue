@@ -1,5 +1,4 @@
 // За столом: ошибки, повтор показа, уход, вид, сцены сюжета.
-import { target } from '../support/app.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { lessonOf } from '../support/lessons.ts'
 import { passSteps, savedIn, startStep } from '../support/start.ts'
@@ -21,15 +20,12 @@ test('У-4 У-6 неверный ход: видно почему, со втор�
 test('У-2 вариант мимо: остаётся вопрос и появляется пояснение', async ({ open }) => {
   const page = await startStep(open, '0.06')
   const table = new Table(page)
-  if (target === 'new') {
-    // Пока идёт показ, кнопки на месте, только не нажимаются.
-    await expect(table.button('Дальше')).toBeDisabled()
-    await expect(table.button('Показать ещё раз')).toBeDisabled()
-    await expect(table.button('Показать ещё раз')).toBeEnabled()
-  } else await expect(table.button('Показать ещё раз')).toBeVisible()
+  // Пока идёт показ, кнопки на месте, только не нажимаются.
+  await expect(table.button('Дальше')).toBeDisabled()
+  await expect(table.button('Показать ещё раз')).toBeDisabled()
+  await expect(table.button('Показать ещё раз')).toBeEnabled()
   await table.button('Показать ещё раз').click() // У-5
-  if (target === 'new') await expect(table.button('Показать ещё раз')).toBeDisabled()
-  else await expect(table.button('Показать ещё раз')).toBeHidden()
+  await expect(table.button('Показать ещё раз')).toBeDisabled()
   await passSteps(table, '0.06', 0, 2)
   const { opts, right } = lessonOf('0.06').steps[2]!
   await table.button(opts![right ? 0 : 1]!).click()
@@ -43,7 +39,7 @@ test('У-7 итог урока ведёт сразу к следующему ш�
   const table = new Table(page)
   await passSteps(table, '0.02', 0)
   await table.button(/^Дальше: /).click()
-  await expect(table.sheet.getByRole(target === 'new' ? 'group' : 'img', { name: /^Шаг 1 из/ })).toBeVisible()
+  await expect(table.sheet.getByRole('group', { name: /^Шаг 1 из/ })).toBeVisible()
   await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeHidden()
 })
 
@@ -83,7 +79,6 @@ test('Д-2 Д-7 вид меняется посреди урока, урок ид
 })
 
 test('Д-4 диктор называет пункт и камень на нём', async ({ open }) => {
-  test.skip(target === 'old', 'в прототипе диктор слышал только название доски')
   const page = await startStep(open, '0.02')
   const table = new Table(page)
   await table.myTurn()

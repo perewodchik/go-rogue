@@ -13,7 +13,7 @@ const key = randomBytes(32).toString('base64url')
 const PIXEL =
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
 const server = new TestServer()
-beforeAll(() => server.start('new', { TROPA_ADMIN: createHash('sha256').update(key).digest('hex') }))
+beforeAll(() => server.start({ TROPA_ADMIN: createHash('sha256').update(key).digest('hex') }))
 afterAll(async () => {
   await server.stop()
   server.clean()

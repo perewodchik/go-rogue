@@ -1,5 +1,5 @@
 // Доигрывание партии случайными ходами до конца. Порядок обращений к random менять нельзя:
-// с одинаковым началом новый движок ходит как прототип.
+// с одинаковым началом движок обязан ходить одинаково.
 import { BLACK, EMPTY, type Grid, lastLiberty, NOWHERE, otherSide, type Side, WHITE } from '@tropa/go'
 import type { Random } from '../types.ts'
 

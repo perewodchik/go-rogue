@@ -3,7 +3,7 @@
  * Готовые переходы не меняйте: чтобы изменить базу, допишите новый в конец.
  */
 export const MIGRATIONS: readonly string[] = [
-  // 1. Таблицы прототипа. У его базы номера нет, поэтому здесь IF NOT EXISTS.
+  // 1. Первые таблицы. У самых старых баз номера нет, поэтому здесь IF NOT EXISTS.
   `
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY, login TEXT NOT NULL, key TEXT NOT NULL UNIQUE, name TEXT NOT NULL,

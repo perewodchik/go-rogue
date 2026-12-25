@@ -43,7 +43,7 @@ export const Толщина = () => (
 export function Исключения() {
   return (
     <>
-      <p>Всё, что в прототипе не легло на шкалу. Рядом названы его стили, где величина встречается.</p>
+      <p>Всё, что не легло на шкалу. Рядом названы стили, где величина встречается.</p>
       <Sizes list={exceptions('t')} />
       {(['s', 'r', 'lift', 'time'] as const).map((group) => (
         <Bars key={group} list={exceptions(group)} />

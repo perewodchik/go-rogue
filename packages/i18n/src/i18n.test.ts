@@ -15,7 +15,7 @@ interface Sample {
   html: string
 }
 
-test.each(readGolden<Sample[]>('languages'))('язык $lang говорит как в прототипе', async (sample) => {
+test.each(readGolden<Sample[]>('languages'))('язык $lang на сохранённых примерах', async (sample) => {
   const translator = new Translator(sample.lang, await loadDictionary(sample.lang))
   const { t, num, date } = translator
   for (const [n, text] of sample.plural) expect(t('{n} задача|{n} задачи|{n} задач', { n })).toBe(text)

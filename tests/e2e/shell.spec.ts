@@ -1,5 +1,4 @@
 // Оболочка: адреса, вкладки, сюжет, пропуск сцены.
-import { target } from '../support/app.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { readGolden } from '../support/golden.ts'
 import { STATES } from '../support/states.ts'
@@ -13,14 +12,14 @@ const state = STATES[5]!.state
 /** Вход теперь на своей странице, а не в карточке обзора. Без сервера на ней пояснение. */
 const MOVED: Record<string, string> = { 'me/login': 'Аккаунт' }
 /** Мастерская переехала в аккаунт. */
-const placeOf = (after: string) => (target === 'new' && after === '#studio' ? '#me/studio' : after)
+const placeOf = (after: string) => (after === '#studio' ? '#me/studio' : after)
 
 for (const { hash, after, heading: old } of readGolden<RouteSample[]>('routes')) {
-  const heading = (target === 'new' && MOVED[hash]) || old
+  const heading = MOVED[hash] ?? old
   test(`О-4 О-5 адрес «${hash}» открывает «${heading}»`, async ({ open }) => {
     const page = await open({ state, hash })
     // В мастерской на строке раздела стоит ещё и то, что в нём выбрано.
-    const shown = target === 'new' && after === '#studio' ? new RegExp(`^${heading}`) : heading
+    const shown = after === '#studio' ? new RegExp(`^${heading}`) : heading
     await expect(page.getByRole('main').locator('h1, h2').first()).toHaveText(shown)
     await expect.poll(() => new URL(page.url()).hash).toBe(placeOf(after))
   })
@@ -40,10 +39,8 @@ test('О-1 О-4 вкладки меняют адрес, «Назад» и «Вп
   }
   // Прототип затирал предыдущую вкладку тропой, находка 31.
   await page.goBack()
-  if (target === 'new') {
-    await expect(page).toHaveURL(/#play$/)
-    await page.goBack()
-  }
+  await expect(page).toHaveURL(/#play$/)
+  await page.goBack()
   await expect(page).toHaveURL(/#drills$/)
   await page.goForward()
   await expect(page).toHaveURL(/#play$/)

@@ -1,29 +1,12 @@
 // Задачи тем: по ним сценарий знает решение.
-import { readFileSync } from 'node:fs'
-import { crop } from '../../packages/board/src/view/crop.ts'
 import { problemSteps } from '../../packages/content/src/index.ts'
-import { type Target, target } from './app.ts'
-import { asOld, type Diagram } from './lessons.ts'
+import { asShown } from './lessons.ts'
 import { progressAt } from './states.ts'
 import { passStep, type Table } from './table.ts'
 
-const problemsOf = (lesson: string): Diagram[] => {
-  const window: { TropaContent?: { pick: Record<string, Diagram[]> } } = {}
-  new Function('window', readFileSync('design/concepts/tropa/js/data/content.js', 'utf8'))(window)
-  return window.TropaContent!.pick[lesson]!
-}
-
-export async function passProblem(
-  table: Table,
-  lesson: string,
-  index: number,
-  which: Target = target,
-): Promise<void> {
-  // В приложении задача стоит на целой доске, в прототипе виден её кусок.
-  if (which === 'new') return passStep(table, asOld(problemSteps(lesson)[index]!), { x0: 0, y0: 0 })
-  const d = problemsOf(lesson)[index]!
-  await passStep(table, { kind: 'solve', d }, crop({ size: d.n ?? 9, black: d.b, white: d.w, moves: d.v }))
-}
+/** Задача стоит на целой доске. */
+export const passProblem = (table: Table, lesson: string, index: number): Promise<void> =>
+  passStep(table, asShown(problemSteps(lesson)[index]!), { x0: 0, y0: 0 })
 
 /** Начатая смесь из трёх вопросов: две темы, одна из них дважды. Вопросы с вариантами не поворачиваются. */
 export const QUESTIONS = [

@@ -19,19 +19,17 @@ export interface Tail {
   /** Что здесь нельзя накрывать: подписи и сценки это обходят. */
   hard: Obstacle[]
 }
+/** Середина страницы: под ней стоят название района, меню и ворота. */
+export const middleOf = ({ page, center }: Frame): number => page / 2 - center
+
 /** last: радиус последнего камня. Нет камня: 0. heading: куда дорога смотрит у этого камня. */
-export type LayTail = (
+export function layTail(
   x: number,
   y: number,
   frame: Frame,
   last: number,
-  heading?: Pick<Heading, 'tx' | 'ty'>,
-) => Tail
-
-/** Середина страницы: под ней стоят название района, меню и ворота. */
-export const middleOf = ({ page, center }: Frame): number => page / 2 - center
-
-export const layTail: LayTail = (x, y, frame, last, { tx, ty } = { tx: 0, ty: 1 }) => {
+  { tx, ty }: Pick<Heading, 'tx' | 'ty'> = { tx: 0, ty: 1 },
+): Tail {
   const { phone, width } = frame
   const narrow = width < 900
   const scale = phone ? 0.74 : narrow ? 0.94 : 1.08

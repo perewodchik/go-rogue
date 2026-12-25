@@ -4,14 +4,12 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { chromium, type Browser, type BrowserContext, type Page } from '@playwright/test'
 import { channel } from '../../playwright.config.ts'
-import { serveFolder } from './files.ts'
 
 /** 12 марта 2026, 10:00 по Гринвичу. */
 export const NOW = Date.UTC(2026, 2, 12, 10)
 const FONTS = resolve('.work/fonts')
 
 export const openBrowser = (): Promise<Browser> => chromium.launch({ channel })
-export const servePrototype = () => serveFolder(resolve('design/concepts/tropa'))
 
 /** Шрифты скачиваются один раз: снимки не зависят от сети. */
 export async function keepFonts(context: BrowserContext): Promise<void> {

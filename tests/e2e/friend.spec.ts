@@ -1,6 +1,5 @@
 // Партия по ссылке: два игрока и зритель в разных окнах, свой сервер с пустой базой.
 import { expect, test } from '@playwright/test'
-import { target } from '../support/app.ts'
 import { invite, sit, visitor } from '../support/friend.ts'
 import { portFor, startServer, type OwnServer } from '../support/server.ts'
 import { Table } from '../support/table.ts'
@@ -122,9 +121,7 @@ test('Л-2 Л-6 Л-11 Л-12 ссылка, список партий, часы и
 
   await black.button('Сдаться').click()
   await expect(black.sheet.getByText('Сдаться? Партия закончится сразу.')).toBeVisible()
-  if (target === 'new') {
-    await black.expectTwins('Играть дальше', 'Сдаться')
-  }
+  await black.expectTwins('Играть дальше', 'Сдаться')
   await black.button('Играть дальше').click()
   await black.button('Сдаться').click()
   await black.button('Сдаться').click()

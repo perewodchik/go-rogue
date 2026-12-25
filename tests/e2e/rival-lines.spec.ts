@@ -2,12 +2,9 @@
 import { readFileSync } from 'node:fs'
 import { people, rivalLines } from '../../packages/content/src/index.ts'
 import { type Dictionary, loadDictionary } from '../../packages/i18n/src/index.ts'
-import { target } from '../support/app.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { OPEN, RESUME, stateWith } from '../support/matches.ts'
 import { Table } from '../support/table.ts'
-
-test.skip(target === 'old', 'в прототипе лист прыгал')
 
 const read = (file: string) => readFileSync(`apps/web/src/features/match/${file}.ts`, 'utf8')
 const phrasesIn = (file: string) => [...read(file).matchAll(/t\(\s*'([^']+)'/g)].map(([, text]) => text!)

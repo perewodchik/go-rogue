@@ -22,7 +22,7 @@ async function figures(): Promise<Map<string, Diagram>> {
   return new Map([...inNotes, ...inManual])
 }
 
-test('камни и метки после каждого хода те же, что в прототипе', async () => {
+test('камни и метки после каждого хода', async () => {
   const all = await figures()
   expect(golden.length).toBeGreaterThan(50)
   for (const { name, frames } of golden) {

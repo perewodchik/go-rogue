@@ -1,7 +1,6 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { Page } from '@playwright/test'
-import { target } from '../support/app.ts'
 import { closeOgs, keepFonts, prepare } from '../support/browser.ts'
 import { answerNote, FeedbackForm, writtenNotes } from '../support/feedback.ts'
 import { expect, test } from '../support/fixtures.ts'
@@ -27,7 +26,7 @@ const spyOnShot = (page: Page) =>
     }
   })
 /** Прототип записывал место со знаком «#». */
-const at = (path: string) => (target === 'new' ? '/' : '#') + path
+const at = (path: string) => `/${path}`
 
 async function enter(page: Page, hash = '', name = 'Аграфена'): Promise<FeedbackForm> {
   await keepFonts(page.context())
@@ -191,8 +190,7 @@ test('Ф-6 без сервера всё скачивается одним фай
   await expect(
     feedback.form.getByText('Замечания лежат в этом браузере. Скачайте файл и передайте разработчику.'),
   ).toBeVisible()
-  // В прототипе кнопка ничего не скачивает: ссылка создана в чужом документе. FINDINGS, 42.
-  test.skip(target === 'old', 'в прототипе файл не скачивается')
+  // Находка 42: ссылка должна быть создана в своём документе, иначе файл не скачается.
   const download = page.waitForEvent('download')
   await feedback.button('Скачать все').click()
   const file = await download
@@ -205,7 +203,6 @@ test('Ф-6 без сервера всё скачивается одним фай
 })
 
 test('кнопка на компьютере есть везде и не лежит на листе партии', async ({ page }) => {
-  test.skip(target === 'old', 'в прототипе кнопка в другом месте')
   const feedback = await enter(page)
   for (const size of [
     { width: 1920, height: 911 },
@@ -233,7 +230,6 @@ test.describe('телефон', () => {
   test.use({ viewport: { width: 402, height: 690 }, hasTouch: true, isMobile: true })
 
   test('форму открывает встряска, разрешения на движение не просим', async ({ page }) => {
-    test.skip(target === 'old', 'в прототипе встряски нет')
     await page.addInitScript(() => {
       // Разрешили в прежней версии: переспрашивать всё равно нельзя.
       localStorage.setItem('tropa.shake', '1')

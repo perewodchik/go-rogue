@@ -29,7 +29,7 @@ const stateOf = (i: number) => withEvidence(structuredClone(STATES[i]!.state) as
 beforeAll(() => vi.useFakeTimers({ now: NOW }))
 afterAll(() => vi.useRealTimers())
 
-test.each(samples.map((sample, i) => ({ ...sample, i })))('навыки как в прототипе: $name', (sample) => {
+test.each(samples.map((sample, i) => ({ ...sample, i })))('навыки: $name', (sample) => {
   const state = stateOf(sample.i)
   const { phrase, t } = i18n.now
   // Прототип заводил пустую запись темы уже от того, что в неё заглянули.
@@ -55,7 +55,7 @@ test.each(samples.map((sample, i) => ({ ...sample, i })))('навыки как �
   expect({ topic: advice.topic?.id ?? null, why: phrase(advice.why), act: t(advice.label) }).toEqual(
     sample.next,
   )
-  // В прототипе тропа кончалась рынком, теперь за ним храм.
+  // За рынком стоит храм.
   expect(currentStep(state)?.id).toBe(sample.current ?? 'st-temple')
   const counts = districts.map((district) => districtCount(state, district))
   expect(counts.map(({ done, all }) => [done, all])).toEqual(sample.districts)

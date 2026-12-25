@@ -1,6 +1,5 @@
 // То, что касается всего приложения сразу: язык, движение, первый запуск, работа без сервера.
 import type { Page } from '@playwright/test'
-import { target } from '../support/app.ts'
 import { closeOgs, keepFonts, prepare } from '../support/browser.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { portFor, startServer } from '../support/server.ts'
@@ -74,7 +73,6 @@ test('О-10 просили меньше движения: ничего не дв
 })
 
 test('О-12 В-5 без сервера можно заниматься с первой сцены', async ({ open }) => {
-  test.skip(target === 'old', 'находка 21: прототип без сервера показывал середину района')
   const page = await open({ state: null })
   const main = page.getByRole('main')
   await expect(main.getByRole('button', { name: /\. Следующий шаг$/ })).toHaveCount(1)

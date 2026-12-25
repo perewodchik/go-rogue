@@ -8,7 +8,7 @@ const server = new TestServer()
 let web: FakeFoxWeb
 beforeAll(async () => {
   web = await FakeFoxWeb.open()
-  await server.start('new', { TROPA_FOX_WEB: web.url })
+  await server.start({ TROPA_FOX_WEB: web.url })
 })
 afterAll(async () => {
   await server.stop()

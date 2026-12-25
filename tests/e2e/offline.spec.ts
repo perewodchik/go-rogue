@@ -1,10 +1,8 @@
 // Без сети: приложение один раз открыли, и дальше оно запускается само.
 import { expect, test } from '@playwright/test'
-import { target } from '../support/app.ts'
 import { closeOgs, prepare } from '../support/browser.ts'
 import { portFor, startServer } from '../support/server.ts'
 
-test.skip(target === 'old', 'прототип без сети не открывается')
 test.use({ serviceWorkers: 'allow' })
 
 test('Находки 27 и 28: сервер выключен, а приложение открывается, шрифты свои, урок идёт', async ({

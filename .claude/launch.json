@@ -1,6 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "tropa", "runtimeExecutable": "node", "runtimeArgs": ["design/concepts/tropa/server/server.mjs", "8137"], "port": 8137 }
+    { "name": "tropa", "runtimeExecutable": "node", "runtimeArgs": ["apps/server/src/main.ts", "8137"], "port": 8137 }
   ]
 }

@@ -1,6 +1,5 @@
 // Храм, порт и школа: каждый урок проходится от начала до конца без ошибок, соперники садятся за доску.
 import { districts } from '../../packages/content/src/index.ts'
-import { ADDED_DISTRICTS } from '../support/added.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { lessonOf } from '../support/lessons.ts'
 import { RESUME } from '../support/matches.ts'
@@ -8,7 +7,7 @@ import { stepStone } from '../support/start.ts'
 import { STATES } from '../support/states.ts'
 import { passStep, Table } from '../support/table.ts'
 
-const chapters = districts.filter(({ id }) => ADDED_DISTRICTS.includes(id))
+const chapters = districts.filter(({ id }) => ['temple', 'port', 'school'].includes(id))
 const road = districts.flatMap(({ steps }) => steps.map(({ id }) => id))
 const added = chapters.flatMap(({ steps }) => steps)
 

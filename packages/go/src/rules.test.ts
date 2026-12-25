@@ -13,7 +13,7 @@ const signs = (cells: Int8Array, board: Board) =>
     .map((at) => '.XO'[cells[at]!])
     .join('')
 
-describe('правила совпадают с прототипом', () => {
+describe('правила на сохранённых партиях', () => {
   test.each(readGolden<GameSample[]>('rules').map((game, i) => ({ i, ...game })))(
     'случайная партия $i на доске $size',
     ({ size, log, checks }) => {

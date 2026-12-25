@@ -10,7 +10,7 @@ Generate the images listed below for "Тропа" (The Trail), an app that teach
 - Save every image to `design/art/raw/` with exactly the file name given below. Skip an image if its file is already there.
 - Do not edit, create or delete any other file in the project. Do not commit, push or switch branches: another agent is working in this folder right now.
 - One image per entry. No collages, no variants.
-- Look at these first and attach them as style references to every image: `design/concepts/tropa/art/raw/toma.png`, `probe-nao.png`, `probe-goro.png`, `mika.png` (people) and `probe-tea.png` (places) from the same folder. Match their style exactly.
+- Look at these first and attach them as style references to every image: `design/art/style/toma.png`, `probe-nao.png`, `probe-goro.png`, `mika.png` (people) and `probe-tea.png` (places) from the same folder. Match their style exactly.
 - Build each prompt from the entry + its block (PORTRAIT, PLACE, TABLE or COVER) + STYLE.
 - Look at every result. If it has text, letters, a frame, outlines, or a background that is not flat in a portrait, generate it once more.
 - Work in the order given. If you hit a usage limit, stop and list what is left. Do not substitute anything for the missing images.

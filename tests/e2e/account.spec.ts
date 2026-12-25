@@ -1,7 +1,6 @@
 // Аккаунт: свой сервер с пустой базой, два устройства одного человека.
 import { readFileSync } from 'node:fs'
 import { expect, test, type Browser, type Page } from '@playwright/test'
-import { target } from '../support/app.ts'
 import { closeOgs, keepFonts, prepare } from '../support/browser.ts'
 import { portFor, startServer, type OwnServer } from '../support/server.ts'
 import { STATES } from '../support/states.ts'
@@ -183,18 +182,16 @@ test('А-6 гость отказался переносить и после вы
   await login(phone, 'sveta-six')
   await press(phone, 'Не нужно')
   await expect(phone.getByRole('heading', { name: 'Перенести прогресс гостя?' })).toBeHidden()
-  if (target === 'new') {
-    // Находка 39: прототип забывал ответ после первого же сохранения.
-    const saved = sent(phone)
-    await toSettings(phone)
-    await phone.getByText('Координаты на доске').click()
-    await saved
-    await phone.reload()
-    await expect(phone.getByRole('button', { name: 'Выйти', exact: true })).toBeVisible()
-    await open(phone, 'me')
-    await expect(phone.getByRole('heading', { name: 'sveta-six' })).toBeVisible()
-    await expect(phone.getByRole('heading', { name: 'Перенести прогресс гостя?' })).toBeHidden()
-  }
+  // Находка 39: ответ не забывается после первого же сохранения.
+  const saved = sent(phone)
+  await toSettings(phone)
+  await phone.getByText('Координаты на доске').click()
+  await saved
+  await phone.reload()
+  await expect(phone.getByRole('button', { name: 'Выйти', exact: true })).toBeVisible()
+  await open(phone, 'me')
+  await expect(phone.getByRole('heading', { name: 'sveta-six' })).toBeVisible()
+  await expect(phone.getByRole('heading', { name: 'Перенести прогресс гостя?' })).toBeHidden()
   await toSettings(phone)
   await press(phone, 'Выйти')
   await expect(phone.getByText('Гость на тропе')).toBeVisible()
@@ -250,7 +247,6 @@ test('А-10 начать с нуля стирает прогресс и на д�
 })
 
 test('А-10 кнопок для проверки в готовом приложении нет', async ({ browser }) => {
-  test.skip(target === 'old', 'находка 20: в прототипе они видны всем')
   const page = await device(browser, null, 'me/settings')
   await expect(page.getByRole('button', { name: 'Начать с нуля' })).toBeVisible()
   await expect(page.getByRole('button', { name: /Вернуть пример|Открыть два района/ })).toHaveCount(0)

@@ -10,7 +10,7 @@ export const server = new TestServer()
 export let fox: FakeFox
 export let tab: Tab
 
-export const startServer = (): Promise<void> => server.start('new', { TROPA_FOX: fox.address })
+export const startServer = (): Promise<void> => server.start({ TROPA_FOX: fox.address })
 
 /** Браузер на вкладке Fox. */
 export class Tab {

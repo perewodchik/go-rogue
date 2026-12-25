@@ -1,10 +1,7 @@
 // Адреса без «#»: их отдаёт свой сервер. Прежние ссылки и закладки ведут туда же.
 import { expect, test, type Page } from '@playwright/test'
-import { target } from '../support/app.ts'
 import { closeOgs, keepFonts, prepare } from '../support/browser.ts'
 import { type OwnServer, portFor, startServer } from '../support/server.ts'
-
-test.skip(target === 'old', 'у прототипа адреса только с «#»')
 
 let server: OwnServer
 test.beforeAll(async ({}, info) => {

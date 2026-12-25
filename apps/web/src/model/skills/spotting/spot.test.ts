@@ -11,7 +11,7 @@ interface Sample {
   cases: Cases
 }
 
-test.each(readGolden<Sample[]>('skill-cases'))('случаи в партии $game.id как в прототипе', async (sample) => {
+test.each(readGolden<Sample[]>('skill-cases'))('случаи в партии $game.id', async (sample) => {
   const { n, rec } = sample.game
   const engine = createInlineEngine({ random: seededRandom(3) })
   const request = { size: n, me: rec.me as Color, record: rec }

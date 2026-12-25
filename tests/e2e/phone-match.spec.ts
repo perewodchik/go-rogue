@@ -1,12 +1,9 @@
 // Партия с персонажем на телефоне: лист сверху, доска под пальцами, под ней кнопки.
 import type { Locator } from '@playwright/test'
-import { target } from '../support/app.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { OPEN, RESUME, stateWith } from '../support/matches.ts'
 import { boxOf, settle } from '../support/phone.ts'
 import { Table } from '../support/table.ts'
-
-test.skip(target === 'old', 'в прототипе лист под доской')
 
 const PHONES = [
   { width: 402, height: 690, board: 320 },

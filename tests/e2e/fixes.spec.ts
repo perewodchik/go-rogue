@@ -1,12 +1,10 @@
-// Исправленные находки: здесь приложение нарочно ведёт себя не так, как прототип.
+// Исправленные находки.
 import type { Page } from '@playwright/test'
-import { target } from '../support/app.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { savedIn } from '../support/start.ts'
 import { progressAt, ROUTE } from '../support/states.ts'
 import { Table } from '../support/table.ts'
 
-test.skip(target === 'old', 'в прототипе эти находки не исправлены')
 const main = (page: Page) => page.getByRole('main')
 const openGames = async (page: Page) =>
   Object.values(((await savedIn(page))['open'] ?? {}) as Record<string, { log: unknown[] }>)

@@ -19,7 +19,7 @@ interface ScoreSample {
   count: Record<Color, object>
 }
 
-test('счёт совпадает с сервером прототипа', () => {
+test('счёт сохранённых партий', () => {
   for (const { size, moves, game, dead, count } of readGolden<ScoreSample[]>('score')) {
     const board = replay({ size, black: [], white: [] }, games[game]!.slice(0, moves))
     const { B, W, territory } = score(board, dead, 6.5)
@@ -28,7 +28,7 @@ test('счёт совпадает с сервером прототипа', () =>
   }
 })
 
-test('территория диаграмм совпадает со столом прототипа', () => {
+test('территория диаграмм', () => {
   const samples =
     readGolden<{ n: number; b: string[]; w: string[]; land: Record<Color, string[]> }[]>('lands')
   for (const { n, b, w, land } of samples)

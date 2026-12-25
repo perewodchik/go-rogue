@@ -1,5 +1,4 @@
 // Стол глазами сценария: доска управляется клавишами, лист кнопками.
-// Работает и в прототипе, и в новом приложении.
 import { expect, type Page } from '@playwright/test'
 import type { LessonStep, View } from './lessons.ts'
 

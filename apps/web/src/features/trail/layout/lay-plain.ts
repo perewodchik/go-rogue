@@ -20,7 +20,7 @@ export function roomForStory(frame: Frame, vista: Pick<Vista, 'x' | 'wide' | 'mo
 }
 
 /** bottom: где кончается рассказ. */
-export function layPlain({ frame, vista, tail: toGate = layTail }: Place, bottom: number): RoadLayout {
+export function layPlain({ frame, vista }: Place, bottom: number): RoadLayout {
   const { phone, width } = frame
   const sizes = sizesOf(frame)
   const { x } = roomForStory(frame, vista)
@@ -36,7 +36,7 @@ export function layPlain({ frame, vista, tail: toGate = layTail }: Place, bottom
       start.push(...sweep(odd ? x + 26 : x, y, parts === 1 || odd ? x : x + 26, height).slice(1))
       y += height
     }
-  const tail = toGate(x, far, frame, 0)
+  const tail = layTail(x, far, frame, 0)
   const road = withLength([...start, ...tail.points.slice(1)])
   return {
     frame,

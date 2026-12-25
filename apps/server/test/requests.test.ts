@@ -56,7 +56,7 @@ test('кривые запросы', async () => {
 })
 
 test('файлы: приложение открыто', async () => {
-  for (const path of ['/', '/index.html', '/js/core/go.js', '/css/base.css', '/art/mika.webp']) {
+  for (const path of ['/', '/index.html', '/assets/app.js']) {
     const answer = await raw(path)
     expect(statusOf(answer), path).toBe(200)
     expect(answer).toMatch(/X-Content-Type-Options: nosniff/i)
@@ -67,31 +67,21 @@ test('файлы: приложение открыто', async () => {
 
 test('файлы: остальное закрыто', async () => {
   for (const path of [
-    '/server/server.mjs',
-    '/SERVER/server.mjs',
-    '/server/data/tropa.db',
-    '/Server./server.mjs',
-    '/server%2Fserver.mjs',
-    '/js/../server/server.mjs',
-    '/js/%2e%2e/server/server.mjs',
-    '/..%2f..%2fREADME.md',
-    '/..%5c..%5cREADME.md',
-    '/../../../docs/04-server.md',
-    '/js/..\\server\\server.mjs',
-    '/server/server.mjs::$DATA',
-    '/SERVER~1/server.mjs',
-    '/tools/i18n.mjs',
-    '/art/raw/mika.png',
-    '/art/RAW/mika.png',
-    '/review/player.md',
-    '/.git/config',
-    '/server/.gitignore',
-    '/js/',
-    '/js',
-    '/README.md',
+    '/../secret.js',
+    '/assets/../../secret.js',
+    '/%2e%2e/secret.js',
+    '/..%2fsecret.js',
+    '/..%5csecret.js',
+    '/assets/..\\..\\secret.js',
+    '/assets/app.js::$DATA',
+    '/ASSETS~1/app.js',
+    '/assets./app.js',
+    '/.git/config.js',
+    '/assets/',
+    '/assets',
     '/index.html%00.js',
     '/%',
-    '//server/server.mjs',
+    '//assets/app.js',
     '/C:/Windows/win.ini',
     '/start.cmd',
   ])

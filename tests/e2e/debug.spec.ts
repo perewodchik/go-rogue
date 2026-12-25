@@ -1,11 +1,8 @@
-// Панель разработчика: тропа, партия изнутри, прогресс. В прототипе её нет.
+// Панель разработчика: тропа, партия изнутри, прогресс.
 import type { Page } from '@playwright/test'
-import { target } from '../support/app.ts'
 import { openGame } from '../support/bot.ts'
 import { expect, type Open, test } from '../support/fixtures.ts'
 import { progressAt, ROUTE } from '../support/states.ts'
-
-test.skip(target === 'old', 'в прототипе панели нет')
 
 const savedOf = (page: Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem('tropa.v1') ?? '{}') as { done: Record<string, 1> })

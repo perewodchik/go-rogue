@@ -46,7 +46,7 @@ const repeatLabel = (n: number) =>
 
 function mixThing(state: Saved, now: number): MainThing | null {
   const { t } = i18n.now
-  // Новую смесь выбираем и тогда, когда старая не закончена: счёт случайных чисел как в прототипе.
+  // Новую смесь выбираем и тогда, когда старая не закончена: от этого зависит счёт случайных чисел.
   const left = openMix(state)?.items
   const fresh = chooseMix(state, now)
   if (left)

@@ -24,9 +24,6 @@ const TYPES: Record<string, string> = {
   '.wasm': 'application/wasm',
 }
 
-/** Папки прототипа, которые не отдаём: новый сервер умеет показывать и его. */
-const CLOSED = [/^server(\/|$)/, /^tools(\/|$)/, /^review(\/|$)/, /^art\/raw(\/|$)/, /^node_modules(\/|$)/]
-
 const FORBIDDEN_CHARS = /[\\:%~\u0000-\u001f<>"|?*]/
 const MARK = `<meta name="${SERVER_MARK}" content="${PATHS_MARK}">\n</head>`
 
@@ -58,9 +55,8 @@ function findFile(base: string, path: string): Found | null {
   const rel = relative(base, real).split(sep).join('/')
   const outside = !rel || rel.startsWith('..') || /^[a-z]:/i.test(rel)
   if (outside || rel.split('/').some((part) => part.startsWith('.'))) return null
-  // Сверяем настоящее имя, поэтому SERVER и ссылки не помогут.
   const type = TYPES[extname(rel).toLowerCase()]
-  if (!type || CLOSED.some((closed) => closed.test(rel.toLowerCase()))) return null
+  if (!type) return null
   const stats = statSync(real)
   return stats.isFile() ? { real, rel, type, stats } : null
 }

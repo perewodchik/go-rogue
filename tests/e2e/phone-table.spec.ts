@@ -1,6 +1,5 @@
 // Телефон. Урок и задачи: доска сверху, лист под ней. OGS и Fox: доска внизу, лист над ней, кнопки под ней.
 import { mkdirSync } from 'node:fs'
-import { target } from '../support/app.ts'
 import { FakeFox, FOX_LOGIN } from '../support/fake-fox.ts'
 import { FakeOgs, LOGGED } from '../support/fake-ogs.ts'
 import { expect, test } from '../support/fixtures.ts'
@@ -13,8 +12,6 @@ import { boxOf, expectHighBoard, expectLowBoard } from '../support/phone.ts'
 import { portFor, startServer } from '../support/server.ts'
 import { startStep } from '../support/start.ts'
 import { passStep, Table } from '../support/table.ts'
-
-test.skip(target === 'old', 'в прототипе лист под доской')
 
 /** TROPA_SNAP=1: оставить снимки, чтобы посмотреть глазами. */
 async function snap({ page }: Table, name: string): Promise<void> {

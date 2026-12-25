@@ -3,17 +3,6 @@ import { loadDictionary } from '../src/dictionaries.ts'
 import { flaw } from './rules.ts'
 import { collectQuoted, collectSources } from './sources.ts'
 
-/**
- * Есть в словарях прототипа, но показать их он не может: учебник и вкладка друга загружены всегда,
- * а у совета всегда есть причина.
- */
-const UNREACHABLE = new Set([
-  'Страницы ещё пишутся',
-  'Страницы ещё пишутся. Загляните позже.',
-  'Скоро',
-  'Здесь можно будет позвать друга по ссылке.',
-  'Стоит освежить',
-])
 const full = process.argv.includes('--list')
 const sources = collectSources()
 const quoted = collectQuoted()
@@ -27,9 +16,7 @@ function report(title: string, lines: string[]) {
 for (const lang of ['en', 'zh'] as const) {
   const dictionary = await loadDictionary(lang)
   const missing = [...sources].filter((key) => !Object.hasOwn(dictionary, key))
-  const extra = Object.keys(dictionary).filter(
-    (key) => !sources.has(key) && !quoted.has(key) && !UNREACHABLE.has(key),
-  )
+  const extra = Object.keys(dictionary).filter((key) => !sources.has(key) && !quoted.has(key))
   const flaws = Object.entries(dictionary).flatMap(([key, translation]) => {
     const why = flaw(lang, key, translation)
     return why ? [`${why}: ${key} → ${translation}`] : []

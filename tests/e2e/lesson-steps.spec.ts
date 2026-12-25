@@ -1,14 +1,12 @@
 // Урок: по кружкам к пройденным шагам, повтор, счёт двумя способами, указатель над столом.
 import type { Page } from '@playwright/test'
 import { route } from '@tropa/content'
-import { target } from '../support/app.ts'
 import { expect, type Open, test } from '../support/fixtures.ts'
 import { lessonOf } from '../support/lessons.ts'
 import { passSteps, savedIn, startStep, stepStone } from '../support/start.ts'
 import { progressAt, ROUTE } from '../support/states.ts'
 import { Table } from '../support/table.ts'
 
-test.skip(target === 'old', 'в прототипе этого не было')
 const at = (table: Table, i: number) => table.sheet.getByRole('group', { name: new RegExp(`^Шаг ${i} из`) })
 const dot = (table: Table, i: number) => table.button(new RegExp(`^Шаг ${i} из`))
 const ONWARD = { name: 'Дальше', exact: true }

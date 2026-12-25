@@ -2,7 +2,7 @@
 // Источник: curriculum/textbook/<номер>-<часть>.mjs. Содержание и правила: docs/learning/13-textbook.md
 //
 // export default { id, t, about, pages: [{
-//   id, t, lead, topic?, from?,             // topic: тема из js/data/topics.js; from: «14 кю и сильнее», если рано новичку
+//   id, t, lead, topic?, from?,             // topic: тема из packages/content/src/data/topics.ts; from: «14 кю и сильнее», если рано новичку
 //   view?: 'article' | 'compare',           // другой вид страницы, без него разбор по шагам
 //   steps: [{ say, d?, t?, more? }],        // 2–5 шагов. У статьи t подзаголовок, more ещё абзацы и диаграммы
 //   pairs?: [{ title, ask, good, bad }],    // у сравнения: вопрос и номера шагов от нуля, верный и неверный
@@ -22,11 +22,13 @@
 //     atari: ['cd'], libs: { cd: 3 }   дыхания цепочки в конце; libs0: то же до ходов
 //     status: 'жива' | 'мертва' | 'решает ход' | 'ко' вместе с rows: ['XXXXO', ...] для tools/life-status.mjs, key: [[x, y]] ход, который убивает
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { lessons, positions, problems, program, topics } from '../packages/content/src/index.ts'
+import { Board } from '../packages/go/src/index.ts'
 import { status } from '../tools/life-status.mjs'
 
-const here = new URL('.', import.meta.url), tropa = new URL('../design/concepts/tropa/', here), args = process.argv.slice(2), opt = k => args.includes(k) ? args[args.indexOf(k) + 1] : null
-globalThis.window = { Tropa: {} }; for (const f of ['js/data/content.js', 'js/core/go.js', 'js/data/topics.js']) new Function('window', readFileSync(new URL(f, tropa), 'utf8'))(globalThis.window)
-const { TropaContent: C, Go, Tropa: T } = globalThis.window, V = { B: 1, W: 2 }, L = 'abcdefghijklmnopqrs', pt = (x, y) => L[x] + L[y], xy = p => [L.indexOf(p[0]), L.indexOf(p[1])], errs = [], warn = []
+const here = new URL('.', import.meta.url), args = process.argv.slice(2), opt = k => args.includes(k) ? args[args.indexOf(k) + 1] : null
+const L = 'abcdefghijklmnopqrs', pt = (x, y) => L[x] + L[y], xy = p => [L.indexOf(p[0]), L.indexOf(p[1])], errs = [], warn = []
+const titles = new Map([...program.flatMap(q => q.sections).flatMap(s => s.lessons), ...lessons].map(x => [x.id, x.title]))
 const words = s => (s || '').split(/\s+/).filter(x => /[\p{L}\d]/u.test(x)).length
 
 export function diagram(d, where) {
@@ -34,14 +36,14 @@ export function diagram(d, where) {
   if (!d.t) bad('нет подписи t'); if (rows.some(r => r.length !== w)) bad(`строки разной длины: ${rows.map(r => r.length)}`); if (ax + w > n || ay + h > n) bad('карта не помещается на доске')
   rows.forEach((r, y) => r.forEach((c, x) => { const p = pt(ax + x, ay + y); if (c === 'X') o.b.push(p); else if (c === 'O') o.w.push(p); else if (/^[1-9]$/.test(c)) nums[+c] = p; else if (/^[a-h]$/.test(c)) o.l.push(`${p}:${c}`); else if (c === '*') o.m.push(p); else if (c !== '.') bad(`непонятный знак ${c}`) }))
   let turn = d.turn || 'B'; nums.slice(1).forEach((p, i) => { if (!p) return bad(`нет хода ${i + 1}`); o.v.push(turn + p); turn = turn === 'B' ? 'W' : 'B' }); o.v.push(...(d.v || [])); for (const [p, c] of Object.entries(d.on || {})) o.l.push(`${p}:${c}`)
-  const b = new Go.Board(n), i = p => b.i(...xy(p)); o.b.forEach(p => { b.a[i(p)] = 1 }); o.w.forEach(p => { b.a[i(p)] = 2 })
-  const free = p => b.group(i(p)).lib.size; for (const p of [...o.b, ...o.w]) if (!free(p)) { bad(`камень ${p} без дыханий`); break }
-  const is = d.is || {}, libs = (want, when) => Object.entries(want || {}).forEach(([p, k]) => { if (b.a[i(p)] === 0) bad(`${when}: в ${p} нет камня`); else if (free(p) !== k) bad(`${when}: у ${p} дыханий ${free(p)}, обещано ${k}`) }); libs(is.libs0, 'до ходов')
-  o.v.forEach((m, k) => { if (m.slice(1) === '--') return b.play(-1, V[m[0]]); if (b.play(i(m.slice(1)), V[m[0]]) < 0) bad(`ход ${k + 1} ${m} не по правилам`) })
-  libs(is.libs, 'после ходов'); libs(Object.fromEntries((is.atari || []).map(p => [p, 1])), 'атари'); if (is.takes) for (const c of ['B', 'W']) if ((is.takes[c] || 0) !== b.cap[V[c]]) bad(`${c} снял ${b.cap[V[c]]}, обещано ${is.takes[c] || 0}`)
-  for (const p of is.gone || []) if (b.a[i(p)]) bad(`${p} должен быть пуст`); for (const p of is.stays || []) if (!b.a[i(p)]) bad(`${p} должен стоять`)
+  const b = Board.from({ size: n, black: o.b, white: o.w })
+  const free = p => b.liberties(p).length; for (const p of [...o.b, ...o.w]) if (!free(p)) { bad(`камень ${p} без дыханий`); break }
+  const is = d.is || {}, libs = (want, when) => Object.entries(want || {}).forEach(([p, k]) => { if (!b.at(p)) bad(`${when}: в ${p} нет камня`); else if (free(p) !== k) bad(`${when}: у ${p} дыханий ${free(p)}, обещано ${k}`) }); libs(is.libs0, 'до ходов')
+  o.v.forEach((m, k) => { const point = m.slice(1) === '--' ? null : m.slice(1); if (!b.play({ color: m[0], point }).ok) bad(`ход ${k + 1} ${m} не по правилам`) })
+  libs(is.libs, 'после ходов'); libs(Object.fromEntries((is.atari || []).map(p => [p, 1])), 'атари'); if (is.takes) for (const c of ['B', 'W']) if ((is.takes[c] || 0) !== b.capturedBy(c)) bad(`${c} снял ${b.capturedBy(c)}, обещано ${is.takes[c] || 0}`)
+  for (const p of is.gone || []) if (b.at(p)) bad(`${p} должен быть пуст`); for (const p of is.stays || []) if (!b.at(p)) bad(`${p} должен стоять`)
   if (is.status) { if (!is.rows) bad('у status нужны rows'); else { const s = status(is.rows); if (s.name !== is.status) bad(`статус «${s.name}», обещано «${is.status}»`); if (is.key && JSON.stringify(s.kills.map(String).sort()) !== JSON.stringify(is.key.map(String).sort())) bad(`убивает ${JSON.stringify(s.kills)}, обещано ${JSON.stringify(is.key)}`) } }
-  if (o.v.length && b.cap[1] + b.cap[2] && !is.takes) warn.push(`${where} «${d.t}»: ходы снимают камни (B ${b.cap[1]}, W ${b.cap[2]}), а is.takes нет`)
+  if (o.v.length && b.capturedBy('B') + b.capturedBy('W') && !is.takes) warn.push(`${where} «${d.t}»: ходы снимают камни (B ${b.capturedBy('B')}, W ${b.capturedBy('W')}), а is.takes нет`)
   return o
 }
 const show = o => { // карта для документа: ходы цифрами
@@ -56,8 +58,8 @@ const ids = new Map(); for (const p of parts) for (const g of p.pages) { if (ids
 const out = { parts: parts.map(p => ({ id: p.id, t: p.t, about: p.about, pages: p.pages.map(g => g.id) })), pages: [] }
 for (const p of parts) for (const g of p.pages) {
   const w = `${p.id}/${g.id}`, say = (s, max, what) => { if (!s) errs.push(`${w}: пусто: ${what}`); else if (words(s) > max) warn.push(`${w}: ${what}, слов ${words(s)} из ${max}`); return s }
-  if (g.topic && !T.topic(g.topic)) errs.push(`${w}: нет темы ${g.topic}`); const tr = { lessons: [], drills: [], pos: [], ...g.try }
-  tr.lessons.forEach(l => { if (!C.lessons.some(x => x.id === l) && !C.program.some(q => q.sections.some(s => s.l.some(x => x[0] === l)))) errs.push(`${w}: нет урока ${l}`) }); tr.drills.forEach(l => { if (!C.pick[l]) errs.push(`${w}: нет задач ${l}`) }); tr.pos.forEach(i => { if (!C.drills[i]) errs.push(`${w}: нет позиции ${i}`) })
+  if (g.topic && !topics.some(x => x.id === g.topic)) errs.push(`${w}: нет темы ${g.topic}`); const tr = { lessons: [], drills: [], pos: [], ...g.try }
+  tr.lessons.forEach(l => { if (!titles.has(l)) errs.push(`${w}: нет урока ${l}`) }); tr.drills.forEach(l => { if (!problems[l]) errs.push(`${w}: нет задач ${l}`) }); tr.pos.forEach(i => { if (!positions[i]) errs.push(`${w}: нет позиции ${i}`) })
   if (!only) (g.see || []).forEach(s => { if (!ids.has(s)) errs.push(`${w}: нет соседней страницы ${s}`) }); if (g.steps.length < 1 || g.steps.length > 8) errs.push(`${w}: шагов ${g.steps.length}`)
   const step = (s, i, what) => { const o = { say: s.say ? say(s.say, 50, what) : '' }; if (!s.say && !s.d) errs.push(`${w}: пустой ${what}`); if (s.d) o.d = diagram(s.d, `${w} ${what}`); return o }
   out.pages.push({ id: g.id, part: p.id, t: say(g.t, 6, 'название'), lead: say(g.lead, 22, 'главная мысль'), ...(g.topic && { topic: g.topic }), ...(g.from && { from: g.from }), steps: g.steps.map((s, i) => step(s, i, `шаг ${i + 1}`)), ...(g.miss && { miss: step(g.miss, 0, 'ошибка') }), try: tr, see: g.see || [] })
@@ -67,9 +69,8 @@ warn.forEach(m => console.log('  ?', m)); errs.forEach(m => console.log('  !!', 
 console.log(`${errs.length ? `Ошибок: ${errs.length}. Файлы не записаны.` : 'Ошибок нет.'} Частей ${parts.length}, страниц ${out.pages.length}, диаграмм ${dn}`)
 if (errs.length) process.exit(1)
 if (!only) {
-  writeFileSync(new URL('js/data/manual.js', tropa), `// Собран: curriculum/build-textbook.mjs\nwindow.TropaManual = ${JSON.stringify(out).replaceAll('},{"id"', '},\n{"id"')};\n`)
-  const slug = t => t.toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, '').replace(/ /g, '-'), name = id => ids.get(id)?.t || id, les = l => C.lessons.find(x => x.id === l)?.t || C.program.flatMap(q => q.sections).flatMap(s => s.l).find(x => x[0] === l)?.[1]
+  const slug = t => t.toLowerCase().replace(/[^\p{L}\p{N} _-]/gu, '').replace(/ /g, '-'), name = id => ids.get(id)?.t || id, les = l => titles.get(l)
   const md = ['<!-- Файл собран: node curriculum/build-textbook.mjs -->', '# Учебник: готовые страницы', '', `Страниц ${out.pages.length}, диаграмм ${dn}. Содержание и правила: [13-textbook.md](13-textbook.md). \`X\` чёрные, \`O\` белые, цифры это ходы по порядку.`, '', ...parts.map(p => `- [${p.t}](#${slug(p.t)}): ${p.pages.map(g => `[${g.t}](#${slug(g.t)})`).join(', ')}`), '']
-  for (const p of parts) { md.push(`## ${p.t}`, '', p.about, ''); for (const g of p.pages) { const o = out.pages.find(x => x.id === g.id), d = s => s.d ? ['', `*${s.d.t}*`, '', '```text', show(s.d), '```'] : []; md.push(`### ${g.t}`, '', `**${g.lead}**${g.from ? ` (${g.from})` : ''}`, ''); o.steps.forEach(s => md.push(s.say, ...d(s), '')); if (o.miss) md.push(`**Частая ошибка.** ${o.miss.say}`, ...d(o.miss), ''); const t = o.try, l = [...t.lessons.map(x => `урок «${les(x)}»`), ...t.drills.map(x => `задачи «${les(x)}», ${C.pick[x].length}`), ...t.pos.map(i => `позиция «${C.drills[i].title}»`)]; md.push(`Попробовать: ${l.join('; ') || 'задач пока нет'}.${o.see.length ? ` Рядом: ${o.see.map(name).join(', ')}.` : ''}`, '') } }
+  for (const p of parts) { md.push(`## ${p.t}`, '', p.about, ''); for (const g of p.pages) { const o = out.pages.find(x => x.id === g.id), d = s => s.d ? ['', `*${s.d.t}*`, '', '```text', show(s.d), '```'] : []; md.push(`### ${g.t}`, '', `**${g.lead}**${g.from ? ` (${g.from})` : ''}`, ''); o.steps.forEach(s => md.push(s.say, ...d(s), '')); if (o.miss) md.push(`**Частая ошибка.** ${o.miss.say}`, ...d(o.miss), ''); const t = o.try, l = [...t.lessons.map(x => `урок «${les(x)}»`), ...t.drills.map(x => `задачи «${les(x)}», ${problems[x].length}`), ...t.pos.map(i => `позиция «${positions[i].title}»`)]; md.push(`Попробовать: ${l.join('; ') || 'задач пока нет'}.${o.see.length ? ` Рядом: ${o.see.map(name).join(', ')}.` : ''}`, '') } }
   writeFileSync(new URL('../docs/learning/14-textbook-pages.md', here), md.join('\n'))
 }

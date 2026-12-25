@@ -3,13 +3,10 @@ import { createHash } from 'node:crypto'
 import { join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { type Browser, expect, type Page, test } from '@playwright/test'
-import { target } from '../support/app.ts'
 import { closeOgs, keepFonts, prepare } from '../support/browser.ts'
 import { type OwnServer, portFor, startServer } from '../support/server.ts'
 import { progressAt, ROUTE } from '../support/states.ts'
 import { Table } from '../support/table.ts'
-
-test.skip(target === 'old', 'в прототипе событий нет')
 
 const KEY = 'proverochnyy-klyuch-dlya-stsenariya'
 const PASSWORD = 'тихий пруд 81'

@@ -32,7 +32,7 @@ class Grid                             // та же доска числами, �
 
 Внутри доска остаётся массивом чисел: движку нужна скорость. Наружу выходят буквы и цвета, поэтому перевод `1 → 'B'`, который сейчас повторён в шести файлах, живёт в одном месте. `score` заменяет четыре одинаковых подсчёта: в партии с персонажем, с другом, на OGS и на сервере.
 
-*Зависит от:* ничего. *Откуда:* `core/go.js` (доска, фора), `core/sgf.js`, `server/lib/rules.mjs` (подсчёт).
+*Зависит от:* ничего.
 
 ### `packages/engine`
 
@@ -53,7 +53,7 @@ createInlineEngine({ random? }): Engine   // проверки, сервер, с�
 
 `random` передаётся снаружи: с одинаковым началом движок делает одинаковые ходы, и новый код можно сверить со старым ход в ход.
 
-*Зависит от:* `go`. *Откуда:* `core/go.js` (вторая половина), `T.engine` из `ui/match.js`.
+*Зависит от:* `go`.
 
 ### `packages/board`
 
@@ -80,13 +80,13 @@ boardLooks, stoneLooks, scenes          // добавить вид = одна з
 
 Настройки игрока, звук и рисунки приходят снаружи: `setLook`, `onKnock`, `image`. Место доски на сцене задаёт экран переменной `--board-inset`. Тяжёлая сцена, например трёхмерная, может загрузить свою библиотеку внутри `mount`.
 
-*Зависит от:* `go`. *Откуда:* `core/board.js`, `core/matter.js`, `core/scene.js`, `scenes/tables.js`, `themes/boards.js`, `themes/stones.js`.
+*Зависит от:* `go`.
 
 ### `packages/ui`
 
 Дизайн-система: переменные, темы, компоненты. Описана в [03-design-system.md](03-design-system.md). Не знает про го и про прогресс: компоненту передают готовые тексты.
 
-*Зависит от:* React. *Откуда:* `css/base.css`, общие куски остальных стилей, `themes/districts.js`, значки из всех экранов.
+*Зависит от:* React.
 
 ### `packages/content`
 
@@ -103,7 +103,7 @@ districts; route; people; heroes; stories; rivalLines; topics; topicGroups
 
 Данные в JSON, типы рядом. Сборка из `curriculum/` проверяет каждую позицию доской из `go`: ход возможен, камень стоит на пустом месте, задача решается. Сейчас это делают два отдельных скрипта.
 
-*Зависит от:* `go`. *Откуда:* `data/content.js`, `data/manual.js`, `data/topics.js`, `data/world.js` (кроме функций прогресса), `tools/build-data.mjs`, `curriculum/build-textbook.mjs`.
+*Зависит от:* `go`.
 
 ### `packages/i18n`
 
@@ -119,7 +119,7 @@ type Message = string | { t: string; v?: Record<string, unknown> }   // фраз
 
 Проверка `npm run i18n` находит непереведённое, лишнее, сломанные подстановки и неверное число форм.
 
-*Зависит от:* ничего. *Откуда:* `core/i18n.js`, `i18n/`, `tools/i18n.mjs`.
+*Зависит от:* ничего.
 
 ### `packages/protocol`
 
@@ -134,7 +134,7 @@ interface Api {
 type ErrorCode = 'auth' | 'taken' | 'conflict' | 'slow' | …
 ```
 
-*Зависит от:* `go` (только типы). *Откуда:* `docs/04-server.md`, `server/server.mjs`, `core/api.js`.
+*Зависит от:* `go` (только типы).
 
 ## Приложение
 
@@ -153,7 +153,7 @@ type ErrorCode = 'auth' | 'taken' | 'conflict' | 'slow' | …
 | `motion.ts` | Просит ли система меньше движения |
 | `offline.ts` | `keepOffline`: приложение открывается без сети. Список файлов складывает `apps/web/build/offline.ts` при сборке |
 
-*Откуда:* звук из `core/state.js`, связь из `core/api.js`, `core/shot.js`, помощники из `ui/friend.js`.
+
 
 ### `model`
 
@@ -171,16 +171,9 @@ type ErrorCode = 'auth' | 'taken' | 'conflict' | 'slow' | …
 | `player`, `friend-game` | Имя и портрет человека, запись партии с человеком | `playerName`, `setHero`, `rememberGame` |
 | `trail` | Вычисления по пути: текущий шаг, состояние шага, район, уровень | чистые функции от `progress` |
 
-Событий с именами-строками больше нет. Кому нужно, тот подписан на хранилище. Что было раньше и чем стало:
+Событий с именами-строками нет. Кому нужно, тот подписан на хранилище.
 
-| Событие прототипа | Теперь |
-|---|---|
-| `state`, `set:*`, `theme`, `lang`, `user` | Подписка на `progress`, `settings`, `i18n`, `account` |
-| `lesson`, `answer`, `pos` | `record(…)` |
-| `game` | `addGame(…)`, от него узнают `skills` и `sync` |
-| `scene` | Внутреннее дело `table` |
-
-*Зависит от:* `content`, `engine`, `platform`, `protocol`. *Откуда:* `core/state.js`, `core/skills.js`, `core/api.js`, функции прогресса из `data/world.js`.
+*Зависит от:* `content`, `engine`, `platform`, `protocol`.
 
 ### `nav`
 
@@ -194,7 +187,7 @@ type ErrorCode = 'auth' | 'taken' | 'conflict' | 'slow' | …
 | `navigation.ts` | `go`, `open`, `openGame`, `close`, `settle` (экран уточнил, что показывает), кнопка «Назад», куда вернуться (`origin`) и какой шаг только что пройден (`fresh`) |
 | `escape.ts` | `useEscape`: Escape закрывает то, что открыли последним |
 
-*Зависит от:* ничего, кроме типов `content` и `protocol`. *Откуда:* `T.go`, `T.from`, `T.justDone` из `ui/shell.js`.
+*Зависит от:* ничего, кроме типов `content` и `protocol`.
 
 ### `table`
 
@@ -228,7 +221,7 @@ class Desk {                           // одно занятие: доска, �
 
 Доской можно управлять с клавиатуры, диктор читает пункт под меткой.
 
-*Зависит от:* `board`, `ui`, `model`, `nav`. *Откуда:* `ui/table.js`, повторы из `match.js`, `friend.js`, `live.js`.
+*Зависит от:* `board`, `ui`, `model`, `nav`.
 
 ### Партия
 
@@ -302,7 +295,7 @@ stateDiagram-v2
 
 Когда занятие закончено, оно само говорит `nav`, что дальше: `markFresh(step)` кладёт камень на тропу, `close()` возвращает на прежний экран, `open()` начинает следующий шаг.
 
-*Откуда:* `ui/shell.js`, `index.html`.
+
 
 ## Сервер
 
@@ -328,7 +321,7 @@ stateDiagram-v2
 
 Зависимостей по-прежнему нет, поэтому серверу нужен только Node. База та же, прежний файл открывается без переделки.
 
-*Зависит от:* `protocol`, `engine` (подсказка мёртвых камней), `go`. *Откуда:* `server/`.
+*Зависит от:* `protocol`, `engine` (подсказка мёртвых камней), `go`.
 
 ## Панель разработчика
 

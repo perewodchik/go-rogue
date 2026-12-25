@@ -2,7 +2,7 @@ import { expect, test } from 'vitest'
 import { readGolden } from '../../../tests/support/golden.ts'
 import { parseSgf, SgfError, type Rank, type SgfRecord } from './index.ts'
 
-/** Как прототип говорит то же самое словами. */
+/** То же самое словами, как в сохранённых примерах. */
 const PROBLEMS = {
   'not-sgf': 'Это не похоже на запись SGF',
   size: 'Доска такого размера не поддерживается',
