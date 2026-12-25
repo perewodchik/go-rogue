@@ -2,6 +2,7 @@
 import { useI18n } from '@tropa/i18n'
 import type { HistoryKind } from '@tropa/protocol'
 import { Button, Card, NoteBox } from '@tropa/ui'
+import type { ReactNode } from 'react'
 import { useSaved } from '../../../model/index.ts'
 import { go, turnTo } from '../../../nav/index.ts'
 import { type GameEntry, joinGames } from './entry.ts'
@@ -11,7 +12,7 @@ import { KINDS, kindsName } from './kinds.ts'
 import { useCopyLink } from './use-copy-link.ts'
 import { useHistory } from './use-history.ts'
 
-export function GamesLog({ kind: asked }: { kind?: HistoryKind }) {
+export function GamesLog({ kind: asked, sgf }: { kind?: HistoryKind; sgf: ReactNode }) {
   const { t } = useI18n()
   const kind = asked && KINDS.includes(asked) ? asked : undefined
   const own = useSaved((state) => state.games)
@@ -45,6 +46,7 @@ export function GamesLog({ kind: asked }: { kind?: HistoryKind }) {
           )}
         </div>
       )}
+      {sgf}
     </Card>
   )
 }

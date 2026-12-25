@@ -5,10 +5,12 @@ import type { Untrusted } from '../http/messages.ts'
 import { enterFox, FoxRefusal, type Login } from './enter.ts'
 import { FoxTable } from './FoxTable.ts'
 import type { Gate, Letter } from './Gate.ts'
-import { countPeople, readHalls } from './halls.ts'
+import { countPeople, enterHalls } from './halls.ts'
 import type { Address } from './Link.ts'
 import { GAME, GATE, HALLS, SERVICE } from './names.ts'
+import { type FoxCarry, Past } from './Past.ts'
 import { isSameRoom, type Opening, readSnapshot, readStart, type Room, roomFields } from './opening.ts'
+import { playAt } from './play.ts'
 import { Search } from './Search.ts'
 import type { Fields, Message } from './wire.ts'
 
@@ -35,6 +37,7 @@ export class FoxSession {
   private user: FoxPlayer | null = null
   private halls: FoxHall[] = []
   private table: FoxTable | null = null
+  private readonly past = new Past()
   private login: Login | null = null
   private gate: Gate | null = null
   private life = new AbortController()
@@ -44,6 +47,8 @@ export class FoxSession {
   private countedAt = 0
   private asks = 0
   private askedAt = 0
+  /** Партию объявили, а за доску Fox ещё не позвал. */
+  private isSitting = false
   private readonly search = new Search((id, fields) => this.gate?.send(SERVICE.halls, id, fields))
   private readonly entry: Address
   private readonly listener: FoxListener
@@ -54,7 +59,7 @@ export class FoxSession {
   }
 
   view(): Omit<FoxView, 'saved'> {
-    const { status, step, flaw, user, halls, search, table } = this
+    const { status, step, flaw, user, halls, search, table, past } = this
     return {
       now: Date.now(),
       status,
@@ -62,13 +67,17 @@ export class FoxSession {
       flaw,
       user,
       halls,
-      search: search.view,
+      search: search.view ?? past.search,
       missed: search.missed,
-      game: table?.game ?? null,
+      game: table?.game ?? past.game,
     }
   }
   get isOff(): boolean {
     return this.status === 'off'
+  }
+  /** Разговор на полуслове: рвать связь сейчас не стоит. */
+  get isBusy(): boolean {
+    return this.isSitting || !!this.table?.game.busy
   }
   private onChange(): void {
     this.listener.onChange()
@@ -82,8 +91,23 @@ export class FoxSession {
     this.status = 'enter'
     this.connect()
   }
+  /** Сеанс начала другая копия сервера. Для человека это тот же сеанс, на миг потерявший связь. */
+  resume({ login, user, halls, ...past }: FoxCarry): void {
+    this.leave()
+    Object.assign(this, { login, user, halls, status: user ? 'lost' : 'enter' })
+    this.past.take(past)
+    this.connect()
+  }
+  /** С чем сеанс продолжит другая копия. null: продолжать нечего. */
+  carry(): FoxCarry | null {
+    const { login, user, halls, table } = this
+    if (!login) return null
+    const { search, game } = this.view()
+    return { login, user, halls, search, game, room: table?.room ?? this.past.room }
+  }
   leave(flaw: FoxFlaw | null = null): void {
     this.cut()
+    this.past.forget()
     this.login = this.user = this.table = this.step = null
     this.halls = []
     this.status = 'off'
@@ -93,6 +117,7 @@ export class FoxSession {
   }
   private cut(): void {
     clearTimeout(this.retry)
+    this.isSitting = false
     this.life.abort()
     this.gate = null
     this.search.forget()
@@ -121,26 +146,16 @@ export class FoxSession {
     gate.onLetter = (letter) => this.take(letter)
     gate.onLost = () => !signal.aborted && this.lose('silent')
     gate.onBeat = () => this.beat()
-    gate.send(SERVICE.halls, HALLS.login, { 1: true })
-    const hello = await gate.wait(SERVICE.halls, HALLS.login, STAGE)
-    if (hello.signed(1)) throw new FoxRefusal('refused')
-    gate.startBeating()
-    const ask = (id: number) => {
-      gate.send(SERVICE.halls, id)
-      return gate.wait(SERVICE.halls, id, STAGE)
-    }
-    const [halls, people, unfinished] = await Promise.all([
-      ask(HALLS.list),
-      ask(HALLS.people),
-      ask(HALLS.unfinished),
-    ])
-    this.halls = countPeople(readHalls(halls), people)
+    const { halls, unfinished } = await enterHalls(gate)
+    this.halls = halls
     this.countedAt = Date.now()
     await this.bringBack(gate, unfinished)
     signal.throwIfAborted()
     this.status = 'on'
     this.step = this.flaw = null
     this.tries = this.lostAt = 0
+    const hall = this.past.settle(!!this.table)
+    if (hall !== null) this.search.want(hall)
     this.onChange()
   }
   /** Осталась начатая партия: садимся за неё снова. */
@@ -190,11 +205,15 @@ export class FoxSession {
     else if (id === HALLS.entered) {
       if (message.signed(1)) return
       this.search.forget()
+      this.isSitting = false
       this.gate!.send(SERVICE.game, GAME.ready, {}, message.number(3))
     } else this.search.take(id, message)
   }
   private takeGame(id: number, server: number, message: Message): void {
-    if (id === GAME.start) return this.sit(readStart(message))
+    if (id === GAME.start) {
+      this.isSitting = true
+      return this.sit(readStart(message))
+    }
     if (id === GAME.snapshot) return message.signed(1) ? undefined : this.takeSnapshot(message, this.asks > 0)
     if (this.table && server === this.table.room.server) this.table.take(id, message)
   }
@@ -210,6 +229,7 @@ export class FoxSession {
     this.search.forget()
     this.asks = 0
     this.table = new FoxTable(opening, this.gate!.uid, this.sendTo(opening.room))
+    this.past.adopt(this.table)
   }
   private sendTo({ server }: Room) {
     return (id: number, fields: Fields) => this.gate?.send(SERVICE.game, id, fields, server)
@@ -249,23 +269,14 @@ export class FoxSession {
     need(this.status === 'on', 'fox_lost', 409)
     if (action.type === 'find') this.find(action.hall)
     else if (action.type === 'stop') this.search.want(null)
-    else this.play(action)
+    else playAt(this.table, action)
     this.onChange()
   }
   private find(hall: unknown): void {
     need(!this.table || this.table.isOver, 'phase', 409)
     need(typeof hall === 'number' && this.halls.some(({ id }) => id === hall), 'terms')
     this.table = null
+    this.past.forget()
     this.search.want(hall)
-  }
-  private play({ type, k, p, yes }: Untrusted<FoxAction>): void {
-    const { table } = this
-    need(table && !table.isOver, 'phase', 409)
-    if (type === 'move') table.move(k, p)
-    else if (type === 'pass') table.pass(k)
-    else if (type === 'count') table.askCount(k)
-    else if (type === 'answer') table.answer(yes === true)
-    else if (type === 'resign') table.resign()
-    else need(false, 'type')
   }
 }

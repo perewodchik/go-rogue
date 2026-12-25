@@ -9,6 +9,7 @@ import { gameRoutes } from './games/routes.ts'
 import { sendJson } from './http/messages.ts'
 import type { Request } from './http/request.ts'
 import { checkSameSite, findRoute, readBody, type Routes } from './http/router.ts'
+import { ogsRoutes } from './ogs/routes.ts'
 import { infoRoutes } from './info.ts'
 import type { Services } from './services.ts'
 import type { Settings } from './settings.ts'
@@ -21,6 +22,7 @@ export function createApi(services: Services, settings: Settings) {
     ...gameRoutes(services),
     ...feedbackRoutes(services),
     ...foxRoutes(services),
+    ...ogsRoutes(services),
     ...adviceRoutes(services),
   }
 

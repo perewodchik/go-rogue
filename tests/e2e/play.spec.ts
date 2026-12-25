@@ -69,10 +69,13 @@ test('разделы меняют адрес, «Назад» возвращае�
   await main(page).getByRole('tab', { name: 'С другом' }).click()
   await expect(page).toHaveURL(/#play\/friend$/)
   await expect(main(page).getByRole('tab', { name: 'С другом' })).toHaveAttribute('aria-selected', 'true')
-  await main(page).getByRole('tab', { name: 'OGS и записи' }).click()
+  await main(page).getByRole('tab', { name: 'OGS', exact: true }).click()
   await expect(page).toHaveURL(/#play\/live$/)
   await main(page).getByRole('tab', { name: 'Соперники' }).click()
   await expect(page).toHaveURL(/#play$/)
   await page.goBack()
-  await expect(main(page).getByRole('tab', { name: 'OGS и записи' })).toHaveAttribute('aria-selected', 'true')
+  await expect(main(page).getByRole('tab', { name: 'OGS', exact: true })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  )
 })

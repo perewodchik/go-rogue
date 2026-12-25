@@ -11,10 +11,6 @@
   font-size: var(--t-title-l);
 }
 
-.records {
-  grid-column: 1 / -1;
-}
-
 .card {
   display: grid;
   gap: var(--s-16);

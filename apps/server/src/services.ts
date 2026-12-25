@@ -5,6 +5,7 @@ import { Advisor } from './advice/advisor.ts'
 import { findKatago } from './advice/places.ts'
 import { Feedback } from './feedback/feedback.ts'
 import type { Remarks } from './feedback/remarks.ts'
+import type { FoxDesk } from './fox/desk.ts'
 import { Foxes } from './fox/Foxes.ts'
 import { FoxLogins } from './fox/FoxLogins.ts'
 import { readFoxAddress } from './fox/settings.ts'
@@ -28,7 +29,7 @@ export interface Services {
   owners: Owners
   feedback: Remarks
   advisor: Advisor
-  foxes: Foxes
+  foxes: FoxDesk
   limit: Limit
   /** Убирает устаревшее. */
   sweep(): void
@@ -50,7 +51,13 @@ export function startServices({ data, proxy }: Settings): Services {
   return services
 }
 
-export function createServices(store: Store, feedback: Remarks, proxy: boolean): Services {
+/** makeFoxes: в облаке сеансы Fox устроены иначе. */
+export function createServices(
+  store: Store,
+  feedback: Remarks,
+  proxy: boolean,
+  makeFoxes?: (logins: FoxLogins) => FoxDesk,
+): Services {
   const accounts = new Accounts(store)
   const guests = new Guests(store)
   const history = new History(store)
@@ -58,7 +65,8 @@ export function createServices(store: Store, feedback: Remarks, proxy: boolean):
   const foxLogins = new FoxLogins(store)
 
   const advisor = new Advisor(findKatago())
-  const foxes = new Foxes(readFoxAddress(process.env['TROPA_FOX'], proxy), foxLogins)
+  const foxes =
+    makeFoxes?.(foxLogins) ?? new Foxes(readFoxAddress(process.env['TROPA_FOX'], proxy), foxLogins)
 
   return {
     store,

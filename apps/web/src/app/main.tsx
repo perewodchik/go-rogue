@@ -1,7 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { startFeedback } from '../features/feedback/index.ts'
-import { finishLogin, isLoginAnswer } from '../features/ogs/index.ts'
 import { startAccount, startLang, watchGames } from '../model/index.ts'
 import { followAddress, getPlace, go } from '../nav/index.ts'
 import { keepOffline, pinSite, watchErrors } from '../platform/index.ts'
@@ -16,7 +15,6 @@ async function start(root: HTMLElement): Promise<void> {
   await startLang()
   listenKeys()
   followAddress()
-  if (isLoginAnswer()) void finishLogin().then(() => go({ screen: 'play', section: 'live' }))
   watchGames()
   startAccount({
     isAtTable: () => !!getPlace().activity,

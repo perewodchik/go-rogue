@@ -1,5 +1,8 @@
 // Залы Fox: на какой доске, с каким временем и сколько там людей.
 import type { FoxHall } from '@tropa/protocol'
+import { FoxRefusal } from './enter.ts'
+import type { Gate } from './Gate.ts'
+import { HALLS, SERVICE } from './names.ts'
 import type { Message } from './wire.ts'
 
 /** Обычная партия: без захвата, магии и ставок. */
@@ -7,7 +10,26 @@ const PLAIN_GAME = 1
 const PLAIN_RULES = 0
 const SIZES = [9, 13, 19]
 
-export function readHalls(answer: Message): FoxHall[] {
+const STAGE = 15e3
+/** Входит в залы. unfinished: не осталось ли начатой партии. */
+export async function enterHalls(gate: Gate): Promise<{ halls: FoxHall[]; unfinished: Message }> {
+  gate.send(SERVICE.halls, HALLS.login, { 1: true })
+  const hello = await gate.wait(SERVICE.halls, HALLS.login, STAGE)
+  if (hello.signed(1)) throw new FoxRefusal('refused')
+  gate.startBeating()
+  const ask = (id: number) => {
+    gate.send(SERVICE.halls, id)
+    return gate.wait(SERVICE.halls, id, STAGE)
+  }
+  const [list, people, unfinished] = await Promise.all([
+    ask(HALLS.list),
+    ask(HALLS.people),
+    ask(HALLS.unfinished),
+  ])
+  return { halls: countPeople(readHalls(list), people), unfinished }
+}
+
+function readHalls(answer: Message): FoxHall[] {
   const halls = new Map<number, FoxHall>()
   for (const one of answer.all(1)) {
     const id = one.number(1)

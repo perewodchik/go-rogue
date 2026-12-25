@@ -1,24 +1,26 @@
 // Что помним об аккаунте OGS и что видно экранам: на связи ли мы и кто вошёл.
 import { create } from 'zustand'
-import { readJson, siteUrl, writeJson } from '../../../platform/index.ts'
+import { readJson, request, writeJson } from '../../../platform/index.ts'
 import type { OgsBot, OgsUser } from './types.ts'
 
 declare global {
   interface Window {
-    /** Для выпуска: код приложения кладут в страницу до скриптов. */
-    TropaKeys?: { ogsClient?: string; ogsHost?: string }
+    TropaKeys?: { ogsHost?: string }
   }
 }
 
 const KEY = 'tropa.ogs'
 interface Kept {
+  /** Вошли логином и паролем: сам вход лежит в cookie, страница его не видит. */
+  isSite?: boolean
+  /** Прежний вход, через приложение OGS. Кто так вошёл, у того он работает и дальше. */
   token?: string
   /** Ключ, по которому выдают новый token. */
   fresh?: string
   /** До какого времени он действует. */
   till?: number
   user?: OgsUser
-  /** Код приложения, который ввёл сам человек. */
+  /** Код приложения для прежнего входа. */
   client?: string
 }
 let kept: Kept = readJson<Kept>(KEY) ?? {}
@@ -34,28 +36,25 @@ interface OgsState {
   status: LinkStatus
   isLogged: boolean
   user: OgsUser | null
-  client: string
-  /** Почему не вышло войти. */
+  /** Почему OGS не узнал аккаунт. */
   fault: string
   bots: Record<string, OgsBot>
 }
-const clientCode = () => window.TropaKeys?.ogsClient || kept.client || ''
+const isKept = () => !!(kept.token || kept.isSite)
 export const useOgs = create<OgsState>()(() => ({
   status: 'off',
-  isLogged: !!kept.token,
+  isLogged: isKept(),
   user: kept.user ?? null,
-  client: clientCode(),
   fault: '',
   bots: {},
 }))
 
 export const OGS = (window.TropaKeys?.ogsHost || 'https://online-go.com').replace(/\/$/, '')
-/** Этот адрес указывают при регистрации приложения. */
-export const returnAddress = siteUrl
 
-export function setClient(client: string): void {
-  save({ ...kept, client: client.trim() })
-  useOgs.setState({ client: clientCode(), fault: '' })
+/** Вошли паролем. */
+export function keepSite(user: OgsUser): void {
+  save({ isSite: true, user })
+  useOgs.setState({ isLogged: true, user, fault: '' })
 }
 export function keepToken(token: Required<Pick<Kept, 'token' | 'till'>> & Pick<Kept, 'fresh'>): void {
   save({ ...kept, ...token })
@@ -65,8 +64,9 @@ export function keepUser(user: OgsUser): void {
   save({ ...kept, user })
   useOgs.setState({ user })
 }
-/** Код приложения остаётся: вводить его второй раз незачем. */
 export function logout(): void {
-  save(kept.client ? { client: kept.client } : {})
+  // Сервер закроет вход и на самом OGS.
+  if (kept.isSite) request('POST /api/ogs/logout').catch(() => {})
+  save({})
   useOgs.setState({ isLogged: false, user: null })
 }

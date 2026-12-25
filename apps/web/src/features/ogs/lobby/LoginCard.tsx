@@ -1,20 +1,15 @@
 import { useI18n } from '@tropa/i18n'
-import { Button, ButtonLink, Card, TextInput } from '@tropa/ui'
-import { type ReactNode, useRef, useState } from 'react'
-import { copyText } from '../../../platform/index.ts'
-import { canLogin, isFramed, login } from '../core/login.ts'
-import { OGS, returnAddress, setClient, useOgs } from '../core/session.ts'
+import { Button, ButtonLink, Card, Field, NoteBox, PasswordField } from '@tropa/ui'
+import { type FormEvent, type ReactNode, useRef, useState } from 'react'
+import { errorText, ServerError } from '../../../platform/index.ts'
+import { canLogin, isFramed, isSafeSite, login } from '../core/login.ts'
+import { OGS, useOgs } from '../core/session.ts'
 import styles from './LoginCard.module.css'
 import pane from './OgsPane.module.css'
 
 /** Предложение войти. Без аккаунта на OGS можно только смотреть. */
 export function LoginCard() {
   const { t } = useI18n()
-  const { client, fault } = useOgs()
-  const [isSetup, setSetup] = useState(false)
-  const [flaw, setFlaw] = useState('')
-  const enter = () => login().catch((error: Error) => setFlaw(error.message))
-  const warning = flaw || fault
   const ways = () => {
     if (isFramed())
       return (
@@ -36,99 +31,78 @@ export function LoginCard() {
           </Marked>
         </p>
       )
-    if (!client || isSetup) return <Setup onDone={() => setSetup(false)} />
-    return (
-      <>
-        <Button variant="primary" wide onClick={() => void enter()}>
-          {t('Войти через OGS')}
-        </Button>
-        <button
-          type="button"
-          className={pane['link']}
-          onClick={() => {
-            setSetup(true)
-            setFlaw('')
-          }}
-        >
-          {t('Сменить код приложения')}
-        </button>
-      </>
-    )
+    if (!isSafeSite())
+      return <p>{t('Сайт открыт без шифрования, пароль здесь вводить нельзя. Нужен адрес с https.')}</p>
+    return <LoginForm />
   }
   return (
     <Card className={pane['card']}>
       <h1>{t('Партия с живым человеком')}</h1>
-      <p>
-        {t(
-          'Играем через OGS, это бесплатный сервер online-go.com. Пароль вы вводите у них, сюда он не попадает.',
-        )}
-      </p>
-      {warning && <p>{warning}</p>}
+      <p>{t('Играем через OGS, это бесплатный сервер online-go.com. Войдите логином и паролем OGS.')}</p>
       {ways()}
     </Card>
   )
 }
 
-/** Один раз: завести приложение на сайте OGS и вставить его код. */
-function Setup({ onDone }: { onDone(): void }) {
+function LoginForm() {
   const { t } = useI18n()
-  const [code, setCode] = useState(useOgs.getState().client)
-  const field = useRef<HTMLInputElement>(null)
-  const save = () => {
-    if (!code.trim()) return field.current!.focus()
-    setClient(code)
-    onDone()
+  const fault = useOgs((state) => state.fault)
+  const [name, setName] = useState('')
+  const [password, setPassword] = useState('')
+  const [isAsking, setAsking] = useState(false)
+  const [error, setError] = useState<unknown>(null)
+  const form = useRef<HTMLFormElement>(null)
+  const isWrong = error instanceof ServerError && error.code === 'login_bad'
+  const warning = error ? (isWrong ? '' : errorText(error)) : fault
+  const submit = async (event: FormEvent) => {
+    event.preventDefault()
+    const empty = !name.trim() ? 'name' : !password.trim() ? 'password' : null
+    if (empty) return form.current!.querySelector<HTMLInputElement>(`[name=${empty}]`)!.focus()
+    setError(null)
+    setAsking(true)
+    // Вошли: вместо этой карточки сразу появится быстрая партия.
+    await login({ name: name.trim(), password }).catch((flaw: unknown) => {
+      setError(flaw)
+      setAsking(false)
+    })
   }
   return (
-    <ol className={styles['steps']}>
-      <li>
-        <span>{t('Откройте страницу приложений OGS и создайте новое. Это делают один раз.')}</span>
-        <ButtonLink href={`${OGS}/oauth2/applications/`} target="_blank" rel="noopener">
-          {t('Приложения OGS')}
-        </ButtonLink>
-      </li>
-      <li>
-        <span>
-          <Marked words={['Public', 'Authorization code']}>
-            {t('Тип клиента Public, вид доступа Authorization code, адрес возврата:')}
-          </Marked>
-        </span>
-        <ReturnAddress />
-      </li>
-      <li>
-        <label htmlFor="ogs-client">{t('Вставьте сюда Client id, он не секретный')}</label>
-        <span className={styles['copy']}>
-          <TextInput
-            ref={field}
-            id="ogs-client"
-            autoComplete="off"
-            spellCheck={false}
-            value={code}
-            onChange={(event) => setCode(event.target.value)}
-            onKeyDown={(event) => event.key === 'Enter' && save()}
-          />
-          <Button variant="primary" onClick={save}>
-            {t('Дальше')}
-          </Button>
-        </span>
-      </li>
-    </ol>
-  )
-}
-
-function ReturnAddress() {
-  const { t } = useI18n()
-  const [isCopied, setCopied] = useState(false)
-  const address = useRef<HTMLElement>(null)
-  const copy = async () => {
-    if (await copyText(returnAddress())) setCopied(true)
-    else getSelection()!.selectAllChildren(address.current!)
-  }
-  return (
-    <span className={styles['copy']}>
-      <code ref={address}>{returnAddress()}</code>
-      <Button onClick={() => void copy()}>{isCopied ? t('Готово') : t('Скопировать')}</Button>
-    </span>
+    <form ref={form} className={pane['card']} noValidate onSubmit={(event) => void submit(event)}>
+      {warning && (
+        <NoteBox small tone="bad" role="alert">
+          {warning}
+        </NoteBox>
+      )}
+      <Field
+        label={t('Логин OGS')}
+        name="name"
+        maxLength={100}
+        spellCheck={false}
+        autoCapitalize="none"
+        value={name}
+        onChange={(event) => setName(event.target.value)}
+      />
+      {/* new-password: чтобы браузер не подставил сюда пароль от аккаунта «Тропы». */}
+      <PasswordField
+        label={t('Пароль OGS')}
+        name="password"
+        autoComplete="new-password"
+        show={t('Показать')}
+        hide={t('Скрыть')}
+        error={isWrong ? errorText(error) : null}
+        value={password}
+        onChange={(event) => setPassword(event.target.value)}
+      />
+      <p className={styles['small']}>
+        {t('Пароль уходит на OGS через наш сервер. Мы его не храним и никуда не записываем.')}
+      </p>
+      <Button type="submit" variant="primary" wide disabled={isAsking}>
+        {isAsking ? t('Входим…') : t('Войти в OGS')}
+      </Button>
+      <ButtonLink href={`${OGS}/register`} target="_blank" rel="noopener" wide>
+        {t('Завести аккаунт на сайте OGS')}
+      </ButtonLink>
+    </form>
   )
 }
 

@@ -5,11 +5,14 @@ import { join } from 'node:path'
 import { Readable } from 'node:stream'
 import { createApi } from '../api.ts'
 import type { Remarks } from '../feedback/remarks.ts'
+import type { FoxLogins } from '../fox/FoxLogins.ts'
 import { createListener } from '../http/listener.ts'
 import { sendError } from '../http/messages.ts'
 import { createServices } from '../services.ts'
 import type { Settings } from '../settings.ts'
-import { type CopyParts, LostCopy, openCopy } from './Copy.ts'
+import { type Copy, type CopyParts, LostCopy, openCopy } from './Copy.ts'
+import { CloudFoxes, type CloudFoxesParts } from './fox/CloudFoxes.ts'
+import type { KeptLogins } from './fox/CloudGuest.ts'
 import { HeldResponse } from './HeldResponse.ts'
 
 /** Площадка обрывает ответ на пятой минуте. Закрываем поток сами чуть раньше, браузер откроет новый. */
@@ -17,15 +20,32 @@ const STREAM_LIFE = 280e3
 
 export type CloudListener = (req: IncomingMessage, res: ServerResponse) => Promise<void>
 
-export async function openCloud(parts: CopyParts & { remarks: Remarks }): Promise<CloudListener> {
-  const { folder, remarks } = parts
+/**
+ * Эти запросы ждут чужих серверов, а база им почти не нужна: очередь к журналу они не занимают.
+ * Обработчики здесь сами обязаны писать в базу через copy.change.
+ */
+const APART = /^\/api\/(fox|ogs)\//
+
+export interface CloudParts extends CopyParts {
+  remarks: Remarks
+  fox: Pick<CloudFoxesParts, 'entry' | 'mail'>
+  streamLife?: number
+}
+
+export async function openCloud(parts: CloudParts): Promise<CloudListener> {
+  const { folder, remarks, fox, streamLife = STREAM_LIFE } = parts
   // Приложение отдаёт сама площадка, поэтому папка сайта пустая.
   const site = join(folder, 'site')
   mkdirSync(site, { recursive: true })
   const settings: Settings = { port: 443, lan: false, proxy: true, open: false, data: folder, site }
 
   const copy = await openCopy(parts)
-  const services = createServices(copy.store, remarks, true)
+  const services = createServices(
+    copy.store,
+    remarks,
+    true,
+    (logins) => new CloudFoxes({ ...fox, streamLife, logins: throughJournal(copy, logins) }),
+  )
   copy.attach(services.rooms)
   await copy.change(() => {
     services.sweep()
@@ -37,6 +57,7 @@ export async function openCloud(parts: CopyParts & { remarks: Remarks }): Promis
     let held: HeldResponse | undefined
     try {
       const body = await readAll(req)
+      if (APART.test(req.url ?? '')) return await listener(repeat(req, body), res)
       await copy.change(
         () => {
           held = new HeldResponse(res, copy.gate)
@@ -45,7 +66,7 @@ export async function openCloud(parts: CopyParts & { remarks: Remarks }): Promis
         () => held?.abandon(),
       )
       if (held?.isStream) {
-        const life = setTimeout(() => res.end(), STREAM_LIFE)
+        const life = setTimeout(() => res.end(), streamLife)
         res.on('close', () => clearTimeout(life))
       }
     } catch (error) {
@@ -56,6 +77,20 @@ export async function openCloud(parts: CopyParts & { remarks: Remarks }): Promis
       }
       sendError(res, error, `${req.method} ${(req.url ?? '').split('?')[0]}`)
     }
+  }
+}
+
+/** Запомненные входы лежат в общей базе: меняет их только запись в журнал. */
+function throughJournal(copy: Copy, logins: FoxLogins): KeptLogins {
+  const change = async <T>(work: () => T): Promise<T> => {
+    let result: T
+    await copy.change(() => void (result = work()))
+    return result!
+  }
+  return {
+    read: (key) => change(() => logins.read(key)),
+    keep: (key, login) => change(() => logins.keep(key, login)),
+    forget: (key) => change(() => logins.forget(key)),
   }
 }
 

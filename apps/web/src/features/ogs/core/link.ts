@@ -2,7 +2,7 @@
 // Сообщения это [имя, данные, номер]. На сообщение с номером приходит [номер, ответ, ошибка].
 import { i18n } from '@tropa/i18n'
 import { api } from './api.ts'
-import { getKept, keepUser, type LinkStatus, OGS, useOgs } from './session.ts'
+import { getKept, keepUser, type LinkStatus, logout, OGS, useOgs } from './session.ts'
 import type { OgsBot, OgsUser } from './types.ts'
 
 type Listener = (data: never) => void
@@ -114,9 +114,9 @@ function open(): void {
     reopening = setTimeout(open, Math.min(LONGEST_WAIT, FIRST_WAIT * 2 ** tries++))
   }
 }
-/** Вышли из аккаунта: дальше смотрим как гость, для этого нужно новое соединение. */
+/** Вошли или вышли: кто мы, OGS спрашивает в начале, поэтому нужно новое соединение. */
 useOgs.subscribe(({ isLogged }, was) => {
-  if (isLogged || !was.isLogged) return
+  if (isLogged === was.isLogged) return
   drop()
   if (holders) open()
 })
@@ -127,9 +127,12 @@ interface Config {
 }
 /** Ключ для соединения. Гостю он не нужен. */
 async function accountKey(): Promise<string> {
-  if (!getKept().token) return ''
+  const { token, isSite } = getKept()
+  if (!token && !isSite) return ''
   try {
     const { user_jwt = '', user } = await api<Config>('ui/config')
+    // OGS закрыл вход: дальше только смотреть, пока не войдут снова.
+    if (isSite && user?.anonymous) logout()
     if (user && !user.anonymous) keepUser({ id: user.id, name: user.username, rank: user.ranking })
     return user_jwt
   } catch (error) {

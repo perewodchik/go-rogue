@@ -15,7 +15,7 @@ const SHOTS: { name: string; hash: string; at?: number; file?: string; langs?: s
   { name: 'friend', hash: 'g/played-3', at: 5 },
   { name: 'ogs', hash: 'g/played-6', at: 2 },
   { name: 'sgf-old', hash: 'g/played-7', at: 4 },
-  { name: 'sgf', hash: 'play/live', at: 5, file: SGF, langs: ['ru', 'en', 'zh'] },
+  { name: 'sgf', hash: 'me/games', at: 5, file: SGF, langs: ['ru', 'en', 'zh'] },
   { name: 'no-server', hash: 'g/abcdefgh', langs: ['ru', 'en', 'zh'] },
 ]
 /** Телефон лёжа и низкий телефон: у листа записи там свои правила. */

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { createServer, type Server, type Socket } from 'node:net'
 import { type Frame, FrameReader, packFrame } from '../../apps/server/src/fox/frames.ts'
 import { ENTRY, GAME, GATE, HALLS, LETTER, SERVICE } from '../../apps/server/src/fox/names.ts'
+import { HALL_LIST } from './fox-halls.ts'
 import { encode, type Fields, Message } from '../../apps/server/src/fox/wire.ts'
 
 export const FOX_LOGIN = { name: 'tester', password: 'fox-test-1' }
@@ -24,20 +25,11 @@ const many = (field: number, list: readonly Fields[]): Buffer =>
 const join = (...parts: (Fields | Buffer)[]): Buffer =>
   Buffer.concat(parts.map((part) => (Buffer.isBuffer(part) ? part : encode(part))))
 
-/** Залы как у настоящего Fox. Последние три приложение показывать не должно. */
-const HALL_LIST: Fields[] = [
-  { 1: 100, 2: 19, 3: 300, 4: 3, 5: 30, 12: 1 },
-  { 1: 101, 2: 19, 3: 1200, 4: 3, 5: 60, 12: 1 },
-  { 1: 103, 2: 9, 3: 60, 4: 3, 5: 20, 12: 1 },
-  { 1: 104, 2: 13, 3: 60, 4: 3, 5: 20, 12: 1 },
-  { 1: 102, 2: 19, 3: -60, 4: -1, 5: -1, 12: 1 },
-  { 1: 105, 2: 9, 3: 60, 4: 3, 5: 20, 7: 2, 12: 1 },
-  { 1: 110, 2: 11, 3: 60, 4: 3, 5: 20, 7: 3, 12: 7 },
-]
-
 export class FakeFox {
   readonly seen: Seen[] = []
   logins = 0
+  /** Сколько раз человек оказывался на игровом сервере дважды: настоящий Fox выбрасывает первого. */
+  doubles = 0
   /** Какой пароль подходит. */
   password = FOX_LOGIN.password
   /** Какой код ответить на следующее сообщение с таким номером. */
@@ -50,6 +42,8 @@ export class FakeFox {
   moves: Stone[] = []
   step = 0
   private gate: Socket | null = null
+  /** Кто сейчас на игровом сервере. */
+  readonly online = new Set<Socket>()
   private readonly sockets = new Set<Socket>()
   private readonly server: Server
 
@@ -58,7 +52,10 @@ export class FakeFox {
       const reader = new FrameReader()
       this.sockets.add(socket)
       socket.on('error', () => {})
-      socket.on('close', () => this.sockets.delete(socket))
+      socket.on('close', () => {
+        this.sockets.delete(socket)
+        this.online.delete(socket)
+      })
       socket.on('data', (chunk) => reader.push(chunk).forEach((frame) => this.hear(socket, frame)))
     })
   }
@@ -157,6 +154,8 @@ export class FakeFox {
     const message = new Message(body.subarray(2 + size))
     const [service, id] = [head.number(7), head.number(1)]
     this.gate = socket
+    this.online.add(socket)
+    if (id === GATE.login && service === SERVICE.gate && this.online.size > 1) this.doubles++
     this.seen.push({ service, id, server: head.number(8), message })
     if (this.ignore.has(id)) return
     const code = this.refuse.get(id)
