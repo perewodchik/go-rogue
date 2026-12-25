@@ -3,15 +3,20 @@ import { cx, Icon } from '@tropa/ui'
 import { formatRoute, hrefOf, returnToTrail, usePlace } from '../../nav/index.ts'
 import styles from './Book.module.css'
 
+interface TrailBackProps {
+  className?: string | undefined
+  /** На телефоне за чтением нет меню, поэтому там кнопка есть, откуда бы ни пришли. */
+  always?: boolean
+}
 /** Пришли в книгу с тропы: дорога обратно видна на каждой странице, сколько бы ни листали. */
-export function TrailBack({ className }: { className?: string | undefined }) {
+export function TrailBack({ className, always }: TrailBackProps) {
   const { t } = useI18n()
   const trail = usePlace((place) => place.trail)
-  if (!trail) return null
+  if (!trail && !always) return null
   return (
     <a
-      className={cx(styles['trail'], className)}
-      href={hrefOf(formatRoute(trail))}
+      className={cx(styles['trail'], !trail && styles['phone'], className)}
+      href={hrefOf(formatRoute(trail ?? { screen: 'trail' }))}
       onClick={(event) => {
         if (event.ctrlKey || event.metaKey || event.shiftKey) return
         event.preventDefault()

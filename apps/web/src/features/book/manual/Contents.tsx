@@ -112,14 +112,18 @@ function Bar({ read, all }: { read: number; all: number }) {
   const { t } = useI18n()
   return (
     <>
-      <BackLink {...toBook({ shelf: 'all' })}>{t('Полка')}</BackLink>
-      <h1 className={book['name']}>{t('Учебник')}</h1>
-      <p className={book['where']}>
-        {t('Прочитано {k} из {n} страницы|Прочитано {k} из {n} страниц|Прочитано {k} из {n} страниц', {
-          k: read,
-          n: all,
-        })}
-      </p>
+      <BackLink className={book['arrow']} {...toBook({ shelf: 'all' })}>
+        {t('Полка')}
+      </BackLink>
+      <div className={book['title']}>
+        <h1 className={book['name']}>{t('Учебник')}</h1>
+        <p className={book['where']}>
+          {t('Прочитано {k} из {n} страницы|Прочитано {k} из {n} страниц|Прочитано {k} из {n} страниц', {
+            k: read,
+            n: all,
+          })}
+        </p>
+      </div>
     </>
   )
 }

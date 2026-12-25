@@ -39,7 +39,7 @@ export function Spread(props: SpreadProps) {
     <div className={cx(styles['spread'], styles[book], !!tabs && styles['tabbed'], isOpen && styles['open'])}>
       <div className={styles['bar']}>
         {bar}
-        <TrailBack />
+        <TrailBack always />
       </div>
       <div className={styles['volume']}>
         <div className={styles['cover']} />

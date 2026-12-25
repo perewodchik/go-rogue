@@ -56,10 +56,15 @@ export function NotesPage({ at }: { at: string | undefined }) {
         at={open.at}
         bar={
           <>
-            <BackLink {...(asked ? toNote(`c${open.chapter + 1}`) : toBook({ shelf: 'all' }))}>
+            <BackLink
+              className={asked ? undefined : book['arrow']}
+              {...(asked ? toNote(`c${open.chapter + 1}`) : toBook({ shelf: 'all' }))}
+            >
               {asked ? t(chapter.name) : t('Полка')}
             </BackLink>
-            <b className={book['name']}>{t('Записки')}</b>
+            <div className={asked ? book['aside'] : book['title']}>
+              <b className={book['name']}>{t('Записки')}</b>
+            </div>
           </>
         }
         tabs={(isWide || !asked) && <Chapters now={open.chapter} reached={open.reached} />}

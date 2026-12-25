@@ -3,7 +3,7 @@ import styles from './Book.module.css'
 import type { linkTo } from './links.ts'
 
 interface BackLinkProps extends ReturnType<typeof linkTo> {
-  className?: string
+  className?: string | undefined
   children: string
 }
 export function BackLink({ className, children, ...link }: BackLinkProps) {

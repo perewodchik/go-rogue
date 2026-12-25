@@ -90,7 +90,8 @@
   margin-left: auto;
 }
 
-.where ~ .trail {
+.where ~ .trail,
+.title:has(.where) ~ .trail {
   margin-left: 0;
 }
 
@@ -131,6 +132,18 @@
   font-weight: 800;
 }
 
+/* Название книги и место в ней: на телефоне стоят в середине строки друг под другом. */
+.title,
+.aside {
+  display: contents;
+}
+
+@media (min-width: 761px) {
+  .phone {
+    display: none;
+  }
+}
+
 @media (max-width: 1239px) {
   .book {
     --side: 24px;
@@ -154,14 +167,42 @@
     text-overflow: ellipsis;
   }
 
-  /* Рядом с «На тропу» название книги и части не помещаются: они есть и на самой странице. */
-  .back:has(~ .trail) {
-    padding-right: 0;
+  /* Обратно на тропу: один значок. */
+  .back ~ .trail {
+    justify-content: center;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
   }
 
-  .name:has(~ .trail),
-  .name ~ .where:has(~ .trail),
-  .where:has(~ .trail) b {
+  /* Одна стрелка. Она такой же ширины, что и значок тропы с полем, поэтому текст ровно посередине. */
+  .arrow {
+    flex: none;
+    width: 52px;
+    min-height: 44px;
+  }
+
+  .title {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    margin-inline: calc(-1 * var(--s-20)); /* на самом узком телефоне нужна вся ширина между значками */
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .title .where {
+    margin: 0;
+    font-size: var(--t-caption);
+    text-align: center;
+  }
+
+  /* Название книги и части есть и на самой странице, а здесь им нет места. */
+  .aside,
+  .where b,
+  .arrow > span,
+  .back ~ .trail > span {
+    display: block;
     position: absolute;
     width: 1px;
     height: 1px;
@@ -170,11 +211,7 @@
     white-space: nowrap;
   }
 
-  .name ~ .where ~ .trail {
-    margin-left: auto;
-  }
-
-  .where:has(~ .trail) {
+  .where {
     flex: none;
     white-space: nowrap;
   }

@@ -211,9 +211,9 @@
     font-size: var(--t-title-m);
   }
 
+  /* С описанием слова становятся выше книги. */
   .tag > p {
-    font-size: var(--t-small);
-    line-height: 1.35;
+    display: none;
   }
 
   .tag ul {
@@ -223,12 +223,5 @@
 
   .bookmark a {
     min-height: 44px;
-  }
-}
-
-/* Узкий телефон: описания уходят, слова остаются не выше книги. */
-@media (max-width: 480px) {
-  .tag > p {
-    display: none;
   }
 }
