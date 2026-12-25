@@ -57,7 +57,8 @@ export class Journeys {
         `INSERT INTO tropa_visits (id, device, who, login, ip, info, started, seen)
           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
           ON CONFLICT (id) DO UPDATE SET who = COALESCE(excluded.who, tropa_visits.who),
-            login = COALESCE(excluded.login, tropa_visits.login), ip = excluded.ip, seen = excluded.seen`,
+            login = COALESCE(excluded.login, tropa_visits.login), ip = excluded.ip,
+            info = excluded.info, seen = excluded.seen`,
         ...[visit, device, who, login, ip, JSON.stringify(info), now, now],
       ),
       query(

@@ -1,6 +1,6 @@
 // Заходы складываем в людей: по логину, а гостей по браузеру.
 // Кто вошёл позже, забирает и то, что делал гостем.
-import type { Visit } from '@tropa/protocol'
+import type { Visit, VisitInfo } from '@tropa/protocol'
 
 export interface Person {
   key: string
@@ -56,15 +56,27 @@ const SYSTEMS: [RegExp, string][] = [
 ]
 const find = (list: [RegExp, string][], text: string) => list.find(([shape]) => shape.test(text))?.[1]
 
+const DEVICES: Record<string, string> = { phone: 'телефон', tablet: 'планшет', computer: 'компьютер' }
+
+/** Экран в настоящих пикселях, а в скобках то, что видит страница. */
+function screenWords({ screen, ratio }: VisitInfo): string {
+  const sides = String(screen ?? '').split('×')
+  if (sides.length < 2) return ''
+  const real = sides.map((side) => Math.round(Number(side) * Number(ratio ?? 1))).join('×')
+  return ratio === 1 ? `экран ${real}` : `экран ${real} (${screen}, плотность ${ratio})`
+}
+
 /** Откуда и с чего зашли, одной строкой. */
 export function visitWords({ ip, info }: Visit): string {
   const agent = String(info['browser'] ?? '')
-  const { country, size, lang, from, app } = info
+  const { country, size, lang, from, app, model, system } = info
   return [
     ip,
     country,
-    [find(BROWSERS, agent), find(SYSTEMS, agent)].filter(Boolean).join(', '),
-    size,
+    [DEVICES[String(info['device'])], model].filter(Boolean).join(' '),
+    [find(BROWSERS, agent), system || find(SYSTEMS, agent)].filter(Boolean).join(', '),
+    screenWords(info),
+    size && `окно ${size}`,
     lang,
     from && `пришёл с ${from}`,
     app && 'как приложение',

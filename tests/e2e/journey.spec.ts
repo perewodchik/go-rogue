@@ -66,6 +66,12 @@ test('гость учится и листает книгу, хозяин по к
   await expect(other.getByText('Их видит только хозяин сайта')).toBeVisible()
 })
 
+const infoOf = (device: string): unknown => {
+  const db = new DatabaseSync(join(server.data, 'journey.db'), { readOnly: true })
+  const row = db.prepare('SELECT info FROM tropa_visits WHERE device = ?').get(device)
+  db.close()
+  return JSON.parse(String(row!['info']))
+}
 /** Что записал сервер, по порядку. */
 function written(device: string): { name: string; data: Record<string, unknown> }[] {
   const db = new DatabaseSync(join(server.data, 'journey.db'), { readOnly: true })
@@ -100,6 +106,7 @@ test('партия: против кого, каждый камень и чем �
 
   await expect.poll(() => written(device).map(({ name }) => name)).toContain('game')
   const steps = written(device)
+  expect(infoOf(device)).toMatchObject({ device: 'computer', screen: expect.stringMatching(/^\d+×\d+$/) })
   const of = (name: string) => steps.filter((step) => step.name === name).map(({ data }) => data)
   expect(of('match')).toEqual([expect.objectContaining({ foe: 'mika', size: 9, me: 'B', moves: 0 })])
   expect(of('stone')).toEqual([{ point: 'ee', color: 'B' }])

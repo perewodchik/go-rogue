@@ -5,6 +5,7 @@ import { chosenName, findStep, stepTitle, useAccount } from '../model/index.ts'
 import { type Activity, formatRoute, getPlace, usePlace } from '../nav/index.ts'
 import { note, startJourney, watchRequests } from '../platform/index.ts'
 import { watchDesk } from '../table/index.ts'
+import { askDevice, deviceNow } from './device.ts'
 import { followProfile } from './profile.ts'
 
 const PRESSABLE =
@@ -102,6 +103,7 @@ function watchSteps(): void {
 }
 
 const info = () => ({
+  ...deviceNow(),
   lang: i18n.now.lang,
   size: `${innerWidth}×${innerHeight}`,
   touch: matchMedia('(pointer: coarse)').matches,
@@ -114,6 +116,7 @@ const info = () => ({
 
 /** Зовём раньше, чем открылся первый экран: иначе первый переход останется без причины. */
 export function followJourney(): void {
+  void askDevice()
   startJourney({ page: pathNow, info })
   note('start', { path: location.pathname + location.hash })
   because('start')

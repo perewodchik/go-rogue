@@ -10,10 +10,10 @@ export const nowStone = (page: HTMLElement): HTMLElement | null =>
 export function scrollFor(page: HTMLElement, stone: HTMLElement): number {
   const y = stone.getBoundingClientRect().top - page.getBoundingClientRect().top + page.scrollTop
   const isFirst = stone === page.querySelector('[data-step], [data-branch]')
-  return Math.max(
-    0,
-    isFirst ? y + stone.offsetHeight + 110 - page.clientHeight : y - page.clientHeight * 0.46,
-  )
+  if (!isFirst) return Math.max(0, y - page.clientHeight * 0.46)
+  const down = y + stone.offsetHeight + 110 - page.clientHeight
+  // Камень и так виден: не сдвигаем, иначе название района уйдёт под меню.
+  return down < 80 ? 0 : down
 }
 
 export function lookAtNow(page: HTMLElement): void {

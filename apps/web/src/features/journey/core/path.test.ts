@@ -2,7 +2,7 @@ import type { JourneyStep, StepData, Visit } from '@tropa/protocol'
 import { expect, test } from 'vitest'
 import { overviewOf } from './overview.ts'
 import { buildPath } from './path.ts'
-import { groupPeople } from './people.ts'
+import { groupPeople, visitWords } from './people.ts'
 
 let at = 0
 const step = (name: string, data: StepData = {}, page = 'trail', pause = 1000): JourneyStep => {
@@ -50,6 +50,14 @@ test('пути вместе: переходы, где закончили, где
   expect(moves[0]!.count).toBe(2)
   expect(ends).toEqual([{ name: 'Книга', count: 2 }])
   expect(hard).toEqual([{ name: expect.stringMatching(/^Урок/), count: 2 }])
+})
+
+test('устройство и экран одной строкой', () => {
+  const info = { device: 'phone', model: 'Pixel 9', system: 'Android 16', browser: 'Chrome/140' }
+  const visit = { ip: '10.0.0.1', info: { ...info, screen: '412×915', ratio: 2.625, size: '412×780' } }
+  expect(visitWords(visit as unknown as Visit)).toBe(
+    '10.0.0.1 · телефон Pixel 9 · Chrome, Android 16 · экран 1082×2402 (412×915, плотность 2.625) · окно 412×780',
+  )
 })
 
 test('гость, который вошёл, это тот же человек', () => {
