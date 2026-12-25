@@ -3,6 +3,7 @@ import { useI18n } from '@tropa/i18n'
 import { Button, cx, Icon } from '@tropa/ui'
 import { useMemo, useRef, useState } from 'react'
 import { getSaved } from '../../../model/index.ts'
+import book from '../Book.module.css'
 import { DiagramBoard } from '../player/DiagramBoard.tsx'
 import type { MovePlayer } from '../player/MovePlayer.ts'
 import { PlayerBar } from '../player/PlayerBar.tsx'
@@ -26,10 +27,18 @@ export function LessonPage({ manual, page }: ManualPageProps) {
   useFlat(refs)
   useShownStep(current, refs)
   const tasks = practiceOf(page, state, i18n)
-  const isDone = current === items.length - 1
   return (
     <PageSpread manual={manual} page={page}>
-      <article className={cx(parts['root'], styles['root'], styles['page'], isDone && styles['done'])}>
+      <article
+        className={cx(
+          book['scroll'],
+          parts['root'],
+          styles['root'],
+          styles['page'],
+          current === items.length - 1 && styles['done'],
+        )}
+        data-scroll
+      >
         <div ref={refs.sheet} className={player ? styles['duo'] : styles['solo']}>
           <Lead page={page} className={styles['lead']} />
           {player && (
@@ -49,7 +58,7 @@ export function LessonPage({ manual, page }: ManualPageProps) {
               />
             ))}
           </ol>
-          <div ref={refs.end} className={cx(parts['end'], styles['end'])}>
+          <div className={cx(parts['end'], styles['end'])}>
             <Near manual={manual} page={page} className={styles['near']} />
             <div ref={refs.foot} className={cx(parts['foot'], styles['foot'])}>
               <Button
@@ -72,10 +81,9 @@ export function LessonPage({ manual, page }: ManualPageProps) {
 function useLessonRefs(): LessonRefs {
   const sheet = useRef<HTMLDivElement>(null)
   const side = useRef<HTMLDivElement>(null)
-  const end = useRef<HTMLDivElement>(null)
   const foot = useRef<HTMLDivElement>(null)
   const row = useRef<HTMLLIElement>(null)
-  return useMemo(() => ({ sheet, side, end, foot, row }), [])
+  return useMemo(() => ({ sheet, side, foot, row }), [])
 }
 
 function Side({ player, items, shown }: { player: MovePlayer; items: LessonItem[]; shown: LessonItem }) {

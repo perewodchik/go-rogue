@@ -20,6 +20,17 @@
   box-shadow: 0 var(--lift-5) 0 var(--edge);
 }
 
+/* Над книгами есть место для дороги на тропу. */
+.shelf:has(.trail) {
+  padding-top: 64px;
+}
+
+.shelf .trail {
+  position: absolute;
+  top: calc(var(--top) + var(--s-14));
+  left: var(--side);
+}
+
 .one + .one {
   grid-column: 4;
 }
@@ -151,6 +162,15 @@
     align-content: space-evenly;
     gap: var(--s-16);
     padding: var(--s-16) var(--s-16) 82px;
+  }
+
+  .shelf.shelf:has(.trail) {
+    --tall: clamp(150px, calc((var(--view) - 246px) / 2), 330px);
+  }
+
+  .shelf .trail {
+    position: static;
+    justify-self: start;
   }
 
   .shelf::before,

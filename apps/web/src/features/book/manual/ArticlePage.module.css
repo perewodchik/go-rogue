@@ -1,0 +1,151 @@
+/* Статья на развороте: ряды блоков переносятся в новую колонку, колонка это страница, просвет приходится на сгиб.
+   Не columns: в них браузер не рисует холсты досок дальше первой колонки. */
+.article {
+  --gutter: calc(2 * var(--margin));
+
+  height: 100%;
+}
+
+.window {
+  height: calc(100% - var(--band));
+  overflow: clip;
+}
+
+.flow {
+  --column: calc(50% - var(--margin));
+
+  display: flex;
+  flex-flow: column wrap;
+  align-content: flex-start;
+  column-gap: var(--gutter);
+  height: 100%;
+  padding: var(--s-24) var(--margin) var(--s-16);
+}
+
+.flow > section:not(.try) {
+  display: contents;
+}
+
+.flow :is(.lead, .block, .try) {
+  flex: none;
+  width: var(--column);
+}
+
+.root .lead {
+  padding: 0 0 var(--s-10);
+}
+
+.block {
+  display: flow-root;
+  padding-top: var(--s-14);
+}
+
+.flow h2 {
+  font-size: var(--t-title-s);
+}
+
+.mistake h2 {
+  color: var(--bad);
+}
+
+.flow p {
+  margin-top: var(--s-8);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Рисунок стоит справа, слова обтекают его. */
+.flow figure {
+  float: right;
+  clear: right;
+  width: min(33%, calc(var(--page) * 0.25));
+  margin: var(--s-6) 0 var(--s-10) var(--s-24);
+}
+
+.live {
+  cursor: pointer;
+}
+
+/* Подпись и кнопка в одну строку: так на страницу помещаются два рисунка. */
+.flow figcaption {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  margin-top: var(--s-6);
+  font-size: var(--t-small);
+  line-height: 1.2;
+}
+
+.flow figcaption > div {
+  flex: none;
+  margin-top: 0;
+}
+
+.flow figcaption span {
+  display: none;
+}
+
+.flow .try {
+  padding-top: var(--s-14);
+}
+
+.root .try .practice {
+  margin-top: var(--s-8);
+  padding: 0;
+}
+
+.root .try .near {
+  margin: 0;
+  padding: var(--s-14) 0 0;
+}
+
+/* Метка конца: у неё есть размер, иначе браузер не скажет, на какой она странице. */
+.end {
+  height: 1px;
+}
+
+.place {
+  margin-right: auto;
+  padding-left: calc(2ch + var(--s-20));
+  font-size: var(--t-small);
+  font-weight: 700;
+  color: var(--soft);
+}
+
+@media (min-width: 1240px) and (min-height: 900px) {
+  .flow p {
+    font-size: var(--t-body);
+  }
+}
+
+@media (max-width: 980px) {
+  .article {
+    height: auto;
+    padding: 0 var(--s-28);
+  }
+
+  .window {
+    height: auto;
+    overflow: visible;
+  }
+
+  .flow {
+    --column: 100%;
+
+    height: auto;
+    padding: var(--s-20) 0 var(--s-24);
+    display: block;
+  }
+}
+
+@media (max-width: 760px) {
+  .article {
+    padding: 0 var(--s-16);
+  }
+
+  .flow figure {
+    float: none;
+    width: min(100%, 320px);
+    margin: var(--s-10) auto;
+  }
+}

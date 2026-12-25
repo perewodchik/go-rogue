@@ -37,42 +37,39 @@ export function sectionName(address: string): string | undefined {
   return name && i18n.now.t(name)
 }
 
-/** hidden: человек за столом, меню уехало за край. */
+/** Полотна висят поверх страницы без подложки. hidden: человек за столом, меню уехало за край. */
 export function Menu({ hidden }: { hidden: boolean }) {
   const { t } = useI18n()
   const screen = usePlace((place) => place.route.screen)
   const isHere = (name: Route['screen']) => (name === screen ? 'page' : undefined)
   return (
-    <>
-      <div className={cx(styles['veil'], hidden && styles['gone'])} />
-      <header className={cx(styles['menu'], hidden && styles['away'])} inert={hidden}>
-        <button
-          type="button"
-          className={styles['brand']}
-          aria-label={t('Тропа го')}
-          onClick={() => go({ screen: 'trail' })}
-        >
-          <Logo />
-          <b>{t('Тропа го')}</b>
-        </button>
-        <nav className={styles['tabs']} aria-label={t('Разделы')}>
-          {TABS.map(({ route, icon, name, isDev }) => (
-            <button
-              key={icon}
-              type="button"
-              className={cx(isDev && styles['dev'])}
-              aria-label={t(name)}
-              aria-current={isHere(route.screen)}
-              onClick={() => go(route)}
-            >
-              <Icon name={icon} />
-              <span>{t(name)}</span>
-            </button>
-          ))}
-        </nav>
-        <AccountPlate current={isHere('account')} />
-      </header>
-    </>
+    <header className={cx(styles['menu'], hidden && styles['away'])} inert={hidden}>
+      <button
+        type="button"
+        className={styles['brand']}
+        aria-label={t('Тропа го')}
+        onClick={() => go({ screen: 'trail' })}
+      >
+        <Logo />
+        <b>{t('Тропа го')}</b>
+      </button>
+      <nav className={styles['tabs']} aria-label={t('Разделы')}>
+        {TABS.map(({ route, icon, name, isDev }) => (
+          <button
+            key={icon}
+            type="button"
+            className={cx(isDev && styles['dev'])}
+            aria-label={t(name)}
+            aria-current={isHere(route.screen)}
+            onClick={() => go(route)}
+          >
+            <Icon name={icon} />
+            <span>{t(name)}</span>
+          </button>
+        ))}
+      </nav>
+      <AccountPlate current={isHere('account')} />
+    </header>
   )
 }
 

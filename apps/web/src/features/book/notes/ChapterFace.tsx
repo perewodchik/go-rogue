@@ -26,7 +26,7 @@ export function ChapterFace({ open, children }: { open: OpenNotes; children: Rea
     return t('{k} из {n} записки|{k} из {n} записок|{k} из {n} записок', count)
   }
   return (
-    <section className={cx(styles['face'], isFar && styles['far'])}>
+    <section className={cx(book['scroll'], styles['face'], isFar && styles['far'])} data-scroll>
       <img className={styles['picture']} src={artUrl(district.picture)} alt="" />
       <div className={styles['about']}>
         <h1>{t(name)}</h1>

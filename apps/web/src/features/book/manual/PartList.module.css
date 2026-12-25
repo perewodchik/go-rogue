@@ -1,6 +1,6 @@
 /* Левая страница учебника: оглавление части. */
 .list {
-  padding: var(--s-28) var(--s-32) 56px var(--s-40);
+  padding: var(--s-24) var(--margin) 0;
 }
 
 .list header p {
@@ -98,20 +98,23 @@
   color: inherit;
 }
 
-/* Места по высоте много: строки свободнее. */
-@media (min-width: 981px) and (min-height: 900px) {
+/* Разворот: строки делят высоту страницы. Даже длинная часть видна целиком, если экран не совсем низкий. */
+@media (min-width: 981px) {
   .row {
-    min-height: 52px;
+    --tall: clamp(40px, calc((var(--page) - 184px) / var(--rows) - 2px), 52px);
+
+    min-height: var(--tall);
+    padding-block: 0;
   }
 
   .thumb {
-    width: 44px;
-    height: 44px;
+    width: calc(var(--tall) - 6px);
+    height: calc(var(--tall) - 6px);
   }
 
   .thumb .board {
-    width: 40px;
-    height: 40px;
+    width: calc(var(--tall) - 10px);
+    height: calc(var(--tall) - 10px);
   }
 }
 

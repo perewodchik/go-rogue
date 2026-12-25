@@ -1,6 +1,7 @@
 // Размеры страницы учебника: что помещается рядом с доской и как докрутить до открытого шага.
 import { type RefObject, useEffect, useLayoutEffect, useRef } from 'react'
 import { prefersCalm } from '../../../platform/index.ts'
+import { scrollerOf } from '../spread/scroller.ts'
 
 const ONE_COLUMN = 980
 const GAP = 8
@@ -10,14 +11,13 @@ const OPENING = 240
 export interface LessonRefs {
   sheet: RefObject<HTMLDivElement | null>
   side: RefObject<HTMLDivElement | null>
-  end: RefObject<HTMLDivElement | null>
   foot: RefObject<HTMLDivElement | null>
   /** Открытый шаг. */
   row: RefObject<HTMLLIElement | null>
 }
 
-/** Если весь текст помещается рядом с доской, показываем его сразу, без складывания. */
-export function useFlat({ sheet, side, end }: LessonRefs): void {
+/** Если весь текст помещается на странице рядом с доской, показываем его сразу, без складывания. */
+export function useFlat({ sheet, side }: LessonRefs): void {
   useLayoutEffect(() => {
     let isHere = true
     const fit = () => {
@@ -25,11 +25,8 @@ export function useFlat({ sheet, side, end }: LessonRefs): void {
       if (!page || !isHere) return
       page.dataset['calm'] = ''
       page.dataset['flat'] = ''
-      const texts = [...page.children]
-        .filter((child) => child !== side.current)
-        .flatMap((child) => (child === end.current ? [...child.children] : [child])) as HTMLElement[]
-      const height = texts.reduce((sum, child) => sum + child.offsetHeight, 0)
-      const isFlat = !!side.current && innerWidth > ONE_COLUMN && height <= side.current.offsetHeight
+      const isFlat =
+        !!side.current && innerWidth > ONE_COLUMN && page.offsetHeight <= side.current.offsetHeight
       if (!isFlat) delete page.dataset['flat']
       void page.offsetHeight
       delete page.dataset['calm']
@@ -41,7 +38,7 @@ export function useFlat({ sheet, side, end }: LessonRefs): void {
       isHere = false
       removeEventListener('resize', fit)
     }
-  }, [sheet, side, end])
+  }, [sheet, side])
 }
 
 /** Открытый шаг виден целиком: на узком экране над ним прилипает доска, под ним всегда кнопка «Дальше». */
@@ -55,15 +52,15 @@ export function useShownStep(current: number, refs: LessonRefs): void {
     return () => clearTimeout(timer)
   }, [current, refs])
 }
-function showStep({ side, end, foot, row }: LessonRefs): void {
+function showStep({ side, foot, row }: LessonRefs): void {
   const step = row.current!.getBoundingClientRect()
-  const page = row.current!.closest('main')!
+  const page = scrollerOf(row.current!)
   const isStuck =
     innerWidth <= ONE_COLUMN && side.current && getComputedStyle(side.current).position === 'sticky'
   const lid =
     (parseFloat(getComputedStyle(page).paddingTop) || 0) + (isStuck ? side.current!.offsetHeight : 0)
-  const below = Math.max(end.current!.offsetHeight, foot.current!.offsetHeight) + GAP
-  const above = step.top - lid - 6
+  const below = foot.current!.offsetHeight + GAP
+  const above = step.top - Math.max(0, page.getBoundingClientRect().top) - lid - 6
   const under = step.bottom - page.getBoundingClientRect().bottom + below
   const by = above < 0 ? above : Math.min(above, Math.max(0, under))
   if (by) page.scrollBy({ top: by, behavior: prefersCalm() ? 'auto' : 'smooth' })

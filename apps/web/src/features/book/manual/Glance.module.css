@@ -1,16 +1,18 @@
 /* Памятка: все рисунки сразу, поровну на двух страницах. Между столбцами проходит сгиб. */
 .glance {
-  --gutter: 72px;
+  --gutter: calc(2 * var(--margin));
 
   display: flex;
   flex-direction: column;
-  height: 100%;
-  padding: 0 var(--s-32) 44px;
+}
+
+.glance > :not(footer) {
+  margin-inline: var(--margin);
 }
 
 /* Заголовок остаётся на левой странице, через сгиб не идёт. */
 .glance > header {
-  max-width: calc(50% - var(--gutter) / 2);
+  max-width: calc(50% - var(--gutter));
 }
 
 .root .cards {
@@ -66,23 +68,23 @@
 }
 
 .glance footer {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: var(--s-10) var(--gutter);
-  margin-top: auto;
-  padding: var(--s-16) var(--s-24) 0 0;
+  display: contents;
 }
 
+/* Памятка идёт через сгиб, линия под ней на обеих страницах. */
 .glance .foot {
-  grid-area: 1 / 2 / span 2;
-  padding: 0;
+  flex: none;
+  margin-top: auto;
 }
 
-.root.glance .practice,
-.glance .near {
-  grid-column: 1;
-  padding: 0;
+.root.glance :is(.practice, .near) {
+  max-width: calc(50% - var(--gutter));
+  margin-inline: var(--margin);
+  padding: var(--s-16) 0 0;
+}
+
+.root.glance .near {
+  padding-bottom: var(--s-16);
 }
 
 .glance .near:empty {
@@ -102,17 +104,24 @@
 }
 
 @media (max-width: 980px) {
-  .glance .foot {
-    position: static;
-    border: 0;
-    box-shadow: none;
+  .glance {
+    --margin: var(--s-28);
+    --gutter: var(--s-16);
+  }
+
+  .root.glance > header,
+  .root.glance :is(.practice, .near) {
+    max-width: none;
+  }
+
+  .root.glance .foot {
+    margin-inline: var(--margin);
   }
 }
 
 @media (max-width: 760px) {
   .glance {
-    padding: 0 var(--s-16) var(--s-20);
-    padding-bottom: 86px;
+    --margin: var(--s-16);
   }
 
   .root .cards {
@@ -123,18 +132,6 @@
   .cards li {
     grid-template-columns: 150px 1fr;
     padding: var(--s-10) var(--s-14) var(--s-10) var(--s-10);
-  }
-
-  .glance footer {
-    grid-template-columns: 1fr;
-  }
-
-  .glance .foot {
-    grid-area: auto;
-  }
-
-  .glance .foot .main {
-    flex: 1;
   }
 }
 

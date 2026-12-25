@@ -20,6 +20,18 @@ export interface Note {
 export interface ManualStep {
   text: string
   diagram?: Diagram
+  /** Подзаголовок и продолжение: абзацы и ещё рисунки. Только у статьи. */
+  title?: string
+  more?: (string | Diagram)[]
+}
+/** Один вопрос страницы-сравнения. Числа это шаги страницы, номер после последнего шага это частая ошибка. */
+export interface ManualPair {
+  title: string
+  ask: string
+  good?: number
+  bad?: number
+  /** Сравнивать не с чем: одна доска на весь разворот. */
+  only?: number
 }
 export interface ManualPage {
   id: string
@@ -30,6 +42,9 @@ export interface ManualPage {
   topic?: string
   /** «14 кю и сильнее»: новичку рано. */
   from?: string
+  /** Нет: разбор по шагам. article: длинный текст с рисунками по ходу, compare: две доски рядом. */
+  view?: 'article' | 'compare'
+  pairs?: ManualPair[]
   steps: ManualStep[]
   mistake?: ManualStep
   practice: { lessons: string[]; problems: string[]; positions: number[] }

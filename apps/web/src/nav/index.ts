@@ -14,6 +14,7 @@ export {
   originOf,
   paintAs,
   type Place,
+  returnToTrail,
   settle,
   turnTo,
   usePlace,

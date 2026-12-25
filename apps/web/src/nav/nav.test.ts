@@ -1,6 +1,16 @@
 import { beforeEach, expect, test, vi } from 'vitest'
 import { readGolden } from '../../../../tests/support/golden.ts'
-import { close, getPlace, go, goAfterLogin, loginThenGame, markFresh, open } from './navigation.ts'
+import {
+  arrive,
+  close,
+  getPlace,
+  go,
+  goAfterLogin,
+  loginThenGame,
+  markFresh,
+  open,
+  returnToTrail,
+} from './navigation.ts'
 import { formatRoute, parseAddress } from './routes.ts'
 
 const SCREEN = {
@@ -65,6 +75,30 @@ test('занятие возвращает туда, откуда ушли, и п
   expect(getPlace()).toMatchObject({ origin: '0.05', fresh: null })
   close({ screen: 'trail' })
   expect(pushed).toEqual(['push #play', 'push #trail'])
+})
+
+test('с тропы на страницу книги: дорога обратно помнится, пока листают книгу', () => {
+  const trail = { screen: 'trail', district: 'port' } as const
+  go(trail)
+  go({ screen: 'book', place: { shelf: 'manual', page: 'ko' } })
+  go({ screen: 'book', place: { shelf: 'manual', page: 'eyes' } })
+  go({ screen: 'book', place: { shelf: 'all' } })
+  expect(getPlace()).toMatchObject({ trail, isReturn: false })
+  returnToTrail()
+  expect(getPlace()).toMatchObject({ route: trail, trail: null, isReturn: true })
+  arrive()
+  expect(getPlace().isReturn).toBe(false)
+})
+
+test('дороги на тропу нет, если пришли из меню или уходили в другой раздел', () => {
+  go({ screen: 'trail' })
+  go({ screen: 'book', place: { shelf: 'all' } })
+  expect(getPlace().trail).toBeNull()
+  go({ screen: 'trail' })
+  go({ screen: 'book', place: { shelf: 'manual', page: 'ko' } })
+  go({ screen: 'drills' })
+  go({ screen: 'book', place: { shelf: 'manual', page: 'ko' } })
+  expect(getPlace().trail).toBeNull()
 })
 
 test('после входа возвращаемся туда, откуда пришли', () => {
