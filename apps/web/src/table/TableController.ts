@@ -2,6 +2,7 @@
 // окно с доской можно заменить посреди партии, и ничего не потеряется.
 import { crop, type Mark, type Scene, type Territory, type View, wholeBoard } from '@tropa/board'
 import type { Diagram } from '@tropa/content'
+import { note } from '../platform/index.ts'
 import { Board, type Color, coordsOf, enclosedLand, otherColor, type Point, pointAt } from '@tropa/go'
 
 interface Waiting {
@@ -197,6 +198,7 @@ export class TableController {
     if (!point || !waiting) return
     this.waiting = null
     this.scene?.ghost(null)
+    note('stone', { point, color: waiting.color })
     waiting.resolve(point)
   }
   hover(point: Point | null): void {

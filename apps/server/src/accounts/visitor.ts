@@ -52,6 +52,12 @@ export class Visitor {
     return this.user
   }
 
+  /** Дальше только хозяину сайта. Остальным этого адреса будто нет. */
+  admin(): UserRow {
+    if (!this.user?.admin) throw new Fault('none', 404)
+    return this.user
+  }
+
   /** Место за доской. Аккаунт садится под своим именем, гость называется сам. */
   asPlayer(introduction: Untrusted<{ name: string; face: string }>, limit: Limit): Player {
     if (this.user) return { who: userKey(this.user.id), name: this.user.name, face: this.user.face }

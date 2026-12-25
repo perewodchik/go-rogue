@@ -18,7 +18,7 @@ test('каждая ошибка сервера прототипа есть в д
   const named = [...texts.matchAll(/([a-z_]+):\s*'/g)].map((match) => match[1])
   expect(thrown.length).toBeGreaterThan(20)
   for (const [, code] of thrown) expect(ERROR_CODES).toContain(code)
-  // Fox в прототипе не было.
-  const known = ERROR_CODES.filter((code) => !code.startsWith('fox_'))
+  // Fox и хозяина сайта в прототипе не было.
+  const known = ERROR_CODES.filter((code) => !code.startsWith('fox_') && code !== 'admin_key')
   expect(known.sort()).toEqual(named.sort())
 })

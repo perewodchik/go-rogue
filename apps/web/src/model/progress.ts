@@ -1,5 +1,6 @@
 // Что человек прошёл, с кем играл, что прочитал и где ошибся.
 import { type ExerciseRef, type Note, notes, route, type SkipLevel } from '@tropa/content'
+import { note as tell } from '../platform/index.ts'
 import { changeSaved, getSaved, replaceSaved } from './saved/store.ts'
 import type { Bookmark, DuelRecord, OpenGame, Saved } from './saved/types.ts'
 import { blank, sample } from './saved/v1.ts'
@@ -12,12 +13,16 @@ const mark = (record: Record<string, 1>, ids: string[]): Record<string, 1> => ({
 })
 
 /** Шаг тропы, задачи урока (drill-0.09) или позиция (pos-3). */
-export const finishStep = (...ids: string[]): void => changeSaved(({ done }) => ({ done: mark(done, ids) }))
+export function finishStep(...ids: string[]): void {
+  tell('done', { id: ids.join(' '), again: ids.every((id) => getSaved().done[id]) })
+  changeSaved(({ done }) => ({ done: mark(done, ids) }))
+}
 
 /** Кто уже играет, начинает не с первого шага: открываем тропу до его уровня. */
 export function skipTo(level: SkipLevel): void {
   const end = route.findIndex((step) => step.id === SKIP_TO[level])
   const ids = route.slice(0, end).map((step) => step.id)
+  tell('skip', { level, steps: ids.length })
   changeSaved(({ done }) => ({ done: mark(done, ids), skip: level }))
 }
 
@@ -27,12 +32,17 @@ export const addMistake = (ref: ExerciseRef): void =>
 export const dropMistake = (ref: ExerciseRef): void =>
   changeSaved(({ fix }) => ({ fix: fix.filter((known) => !sameRef(known, ref)) }))
 
-export const giveNote = (note: Note): void => changeSaved((state) => ({ notes: [...state.notes, note.id] }))
+export function giveNote(note: Note): void {
+  tell('gift', { id: String(note.id) })
+  changeSaved((state) => ({ notes: [...state.notes, note.id] }))
+}
 export const giveAllNotes = (): void =>
   changeSaved(() => ({ notes: notes.filter((note) => note.parts).map((note) => note.id) }))
 
-export const markRead = (page: string): void =>
+export function markRead(page: string): void {
+  if (!getSaved().read[page]) tell('read', { id: page })
   changeSaved(({ read }) => (read[page] ? {} : { read: mark(read, [page]) }))
+}
 export const setBookmark = (place: Bookmark): void =>
   changeSaved(({ book }) => {
     const isSame = Object.entries(place).every(([key, value]) => book?.[key as keyof Bookmark] === value)
@@ -66,6 +76,7 @@ export function saveOpenGame(id: string, game: OpenGame | null): void {
 
 /** Начать с нуля или с образца. Другие устройства узнают об этом по zero и не вернут старое. */
 export function startOver(mode: 'blank' | 'sample', { keepHero = false } = {}): void {
+  tell('reset', { mode })
   const { set, hero } = getSaved()
   const fresh = mode === 'sample' ? sample() : blank()
   replaceSaved({ ...fresh, set, zero: Date.now(), ...(keepHero && { hero }) })

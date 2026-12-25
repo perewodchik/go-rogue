@@ -3,7 +3,7 @@ import { mkdtempSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { makeTables, neonAsk, neonLedger } from './neon.ts'
+import { makeTables, neonAsk, neonLedger, neonRun } from './neon.ts'
 import { NeonRemarks } from './NeonRemarks.ts'
 import { type CloudListener, openCloud } from './server.ts'
 
@@ -13,7 +13,7 @@ async function start(): Promise<CloudListener> {
   const ask = neonAsk(connection)
   await makeTables(ask)
   const folder = mkdtempSync(join(tmpdir(), 'tropa-'))
-  return openCloud({ folder, ledger: neonLedger(ask), remarks: new NeonRemarks(ask) })
+  return openCloud({ folder, ledger: neonLedger(ask), remarks: new NeonRemarks(ask), journey: neonRun(ask) })
 }
 
 let server: Promise<CloudListener> | undefined

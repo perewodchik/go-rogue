@@ -1,4 +1,5 @@
 // Последние партии: с персонажами, с друзьями, с OGS, из файлов.
+import { note } from '../platform/index.ts'
 import { changeSaved } from './saved/store.ts'
 import type { Saved, SavedGame } from './saved/types.ts'
 import { newId } from './saved/v1.ts'
@@ -24,8 +25,15 @@ export function addGame(record: NewGameRecord): SavedGame {
       : [game, ...games]
     return { games: list.slice(0, MOST_GAMES) }
   })
+  tellGame(game)
   for (const listener of listeners) listener(game)
   return game
+}
+function tellGame({ kind, foe, won, sum, n, me, rec }: SavedGame): void {
+  const moves = rec?.log.map(([color, point]) => `${color}${point ?? '--'}`)
+  const result =
+    typeof sum === 'object' ? sum?.t.replace(/\{(\w+)\}/g, (_, key: string) => String(sum.v?.[key])) : sum
+  note('game', { kind, foe, won, result, size: n, me, count: moves?.length, moves: moves?.join(' ') })
 }
 export const findGame = (state: Saved, id: string): SavedGame | undefined =>
   state.games.find((game) => game.id === id)

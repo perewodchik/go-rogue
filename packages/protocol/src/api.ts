@@ -5,6 +5,7 @@ import type { FeedbackItem, NewFeedback } from './feedback.ts'
 import type { FoxAction, FoxLogin } from './fox.ts'
 import type { GameAction, GameBrief, GameView, Introduction, NewGame } from './game.ts'
 import type { HistoryItem, HistoryKind, HistoryNote, OpenRecord } from './history.ts'
+import type { NewSteps, Visit, VisitSteps } from './journey.ts'
 import type { Guest, Registration, StoredState, User } from './people.ts'
 import type { SavedState } from './state.ts'
 
@@ -52,6 +53,8 @@ export interface Api {
   'POST /api/auth/delete': Route<{ password: string }, Nothing>
   /** Забрать партии, сыгранные здесь гостем. */
   'POST /api/auth/claim': Route<Nothing, Nothing>
+  /** Стать хозяином сайта по одноразовому ключу. */
+  'POST /api/auth/admin': Route<{ key: string }, { me: User }>
 
   'PATCH /api/me': Route<Partial<Pick<User, 'name' | 'face' | 'lang'>>, { me: User }>
   /** При ошибке conflict тело ошибки это StoredState с сервера. */
@@ -73,6 +76,12 @@ export interface Api {
 
   'GET /api/feedback': Route<null, { items: FeedbackItem[] }>
   'POST /api/feedback': Route<NewFeedback, { no: number }>
+
+  /** Что человек делает в приложении. Читает это только хозяин сайта. */
+  'POST /api/journey': Route<NewSteps, Nothing>
+  'GET /api/journey/visits': Route<null, { visits: Visit[] }>
+  /** visits: номера заходов через запятую. */
+  'GET /api/journey/steps': Route<null, { visits: VisitSteps[] }>
 
   /** Поток: каждое событие это FoxView целиком. */
   'GET /api/fox/events': Route<null, never>

@@ -8,8 +8,9 @@ import { progressOf } from './progress.ts'
 import { guestKey, userKey } from './player.ts'
 import { type Visitor } from './visitor.ts'
 
-type AuthEndpoint = Extract<Endpoint, `POST /api/auth/${string}`>
-type ProfileEndpoint = 'GET /api/me' | 'PATCH /api/me' | 'PUT /api/state' | 'GET /api/export'
+type AuthEndpoint = Exclude<Extract<Endpoint, `POST /api/auth/${string}`>, 'POST /api/auth/admin'>
+type ProfileEndpoint =
+  'GET /api/me' | 'PATCH /api/me' | 'PUT /api/state' | 'GET /api/export' | 'POST /api/auth/admin'
 
 const KB = 1024
 const MB = 1024 * KB
@@ -29,7 +30,7 @@ async function moveGuest(
 }
 
 export function authRoutes(services: Services): Routes<AuthEndpoint> {
-  const { store, accounts, owners, feedback, limit } = services
+  const { store, accounts, owners, feedback, journeys, limit } = services
   const progress = progressOf(services)
   return {
     'POST /api/auth/register': async (call) => {
@@ -73,6 +74,7 @@ export function authRoutes(services: Services): Routes<AuthEndpoint> {
         accounts.remove(user.id)
       })
       await feedback.reassign(who, { key: 'x', name: '' })
+      await journeys.forget(user.login)
       visitor.leave()
       return {}
     },
@@ -86,7 +88,7 @@ export function authRoutes(services: Services): Routes<AuthEndpoint> {
 }
 
 export function profileRoutes(services: Services): Routes<ProfileEndpoint> {
-  const { accounts, owners, history, feedback, limit } = services
+  const { accounts, admins, owners, history, feedback, limit } = services
   const progress = progressOf(services)
   return {
     'GET /api/me': ({ visitor }) => {
@@ -109,6 +111,12 @@ export function profileRoutes(services: Services): Routes<ProfileEndpoint> {
       limit(`state:${id}`, 90, 60)
       const { state, rev } = await body(3 * MB)
       return { rev: progress.replace(id, state, rev) }
+    },
+    'POST /api/auth/admin': async ({ visitor, body, ip }) => {
+      const { id } = visitor.member()
+      limit(`admin:${ip}`, 10, 3600)
+      admins.claim(id, (await body(KB)).key)
+      return { me: showUser(accounts.byId(id)!) }
     },
     'GET /api/export': async ({ visitor }) => {
       const { user, owner } = visitor

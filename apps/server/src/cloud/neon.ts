@@ -1,5 +1,6 @@
 // Postgres в Neon через их адрес для запросов: обычный fetch, без драйвера и без постоянного соединения.
 import { gunzipSync, gzipSync } from 'node:zlib'
+import { JOURNEY_TABLES, type Run } from '../journey/Journeys.ts'
 import type { Change, Ledger, Look } from './ledger.ts'
 
 type Value = string | number | null
@@ -47,6 +48,7 @@ const TABLES = [
     no bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(),
     owner text NOT NULL, note text NOT NULL, shot text, done text)`,
   'CREATE INDEX IF NOT EXISTS tropa_remarks_owner ON tropa_remarks (owner)',
+  ...JOURNEY_TABLES,
 ]
 
 export const makeTables = async (ask: Ask): Promise<void> => {
@@ -54,6 +56,20 @@ export const makeTables = async (ask: Ask): Promise<void> => {
   // Две копии могли создавать таблицы одновременно: второй раз они уже есть.
   await make().catch(make)
 }
+
+/** Postgres ждёт номера вместо знаков вопроса. */
+export const neonRun =
+  (ask: Ask): Run =>
+  (...queries) =>
+    ask(
+      ...queries.map(({ text, values }) => {
+        let at = 0
+        return sql(
+          text.replace(/\?/g, () => `$${++at}`),
+          ...values,
+        )
+      }),
+    )
 
 export function neonLedger(ask: Ask): Ledger {
   return {

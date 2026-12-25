@@ -3,7 +3,7 @@ import { i18n, useI18n } from '@tropa/i18n'
 import { cx, Icon, type IconName, Portrait } from '@tropa/ui'
 import { faceOf, kyuOf, useAccount, usePlayerName, useSaved } from '../model/index.ts'
 import { go, type Route, usePlace } from '../nav/index.ts'
-import { isDebug } from '../platform/index.ts'
+import { useDebug } from '../platform/index.ts'
 import { Logo } from './Logo.tsx'
 import styles from './Menu.module.css'
 
@@ -19,9 +19,9 @@ const TABS: Tab[] = [
   { route: { screen: 'book', place: { shelf: 'all' } }, icon: 'book', name: 'Книга' },
   { route: { screen: 'drills' }, icon: 'drills', name: 'Задачи' },
   { route: { screen: 'play' }, icon: 'match', name: 'Партия' },
-  // Полотно видит только разработчик: на своём компьютере или с ?debug в адресе.
-  ...(isDebug() ? [{ route: { screen: 'dev' }, icon: 'dev', name: 'Разработка', isDev: true } as const] : []),
 ]
+/** Полотно видит только разработчик: на своём компьютере, с ?debug в адресе или хозяин сайта. */
+const DEV_TAB: Tab = { route: { screen: 'dev' }, icon: 'dev', name: 'Разработка', isDev: true }
 
 /** Чего в меню нет. studio: прежний адрес мастерской, он остался в старых замечаниях. */
 const OTHERS: Record<string, string> = {
@@ -33,7 +33,8 @@ const OTHERS: Record<string, string> = {
 /** Как раздел из адреса называется в меню. */
 export function sectionName(address: string): string | undefined {
   const id = address.split('/')[0]!
-  const name = OTHERS[address] ?? OTHERS[id] ?? TABS.find(({ route }) => route.screen === id)?.name
+  const name =
+    OTHERS[address] ?? OTHERS[id] ?? [...TABS, DEV_TAB].find(({ route }) => route.screen === id)?.name
   return name && i18n.now.t(name)
 }
 
@@ -41,6 +42,7 @@ export function sectionName(address: string): string | undefined {
 export function Menu({ hidden }: { hidden: boolean }) {
   const { t } = useI18n()
   const screen = usePlace((place) => place.route.screen)
+  const tabs = useDebug() ? [...TABS, DEV_TAB] : TABS
   const isHere = (name: Route['screen']) => (name === screen ? 'page' : undefined)
   return (
     <>
@@ -56,7 +58,7 @@ export function Menu({ hidden }: { hidden: boolean }) {
           <b>{t('Тропа го')}</b>
         </button>
         <nav className={styles['tabs']} aria-label={t('Разделы')}>
-          {TABS.map(({ route, icon, name, isDev }) => (
+          {tabs.map(({ route, icon, name, isDev }) => (
             <button
               key={icon}
               type="button"

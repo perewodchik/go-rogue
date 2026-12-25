@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import type { GameView } from '@tropa/protocol'
 import { afterEach, expect, test } from 'vitest'
 import { openCloud } from '../../apps/server/src/cloud/server.ts'
+import { localRun } from '../../apps/server/src/journey/local.ts'
 import type { Remarks } from '../../apps/server/src/feedback/remarks.ts'
 import { MemoryLedger } from '../support/memory-ledger.ts'
 
@@ -18,12 +19,14 @@ afterEach(() => {
 
 async function startCopy(ledger: MemoryLedger): Promise<string> {
   const folder = mkdtempSync(join(tmpdir(), 'tropa-test-'))
-  const listener = await openCloud({ ledger, folder, remarks, snapshotEvery: 5 })
+  const journey = localRun(folder)
+  const listener = await openCloud({ ledger, folder, remarks, journey: journey.run, snapshotEvery: 5 })
   const server: Server = createServer((req, res) => void listener(req, res))
   await new Promise<void>((ready) => server.listen(0, '127.0.0.1', ready))
   cleanups.push(() => {
     server.closeAllConnections()
     server.close()
+    journey.close()
     // Базу держит открытой сама копия, поэтому на Windows папка может остаться во временных.
     try {
       rmSync(folder, { recursive: true, force: true })

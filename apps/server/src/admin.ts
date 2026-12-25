@@ -3,6 +3,7 @@ import { randomInt } from 'node:crypto'
 import { cpSync, existsSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline/promises'
+import { Admins } from './accounts/admins.ts'
 import { Accounts, type UserRow } from './accounts/accounts.ts'
 import { Fault } from './fault.ts'
 import { Feedback } from './feedback/feedback.ts'
@@ -13,6 +14,7 @@ import { openStore, type Store } from './store/store.ts'
 
 const HELP = `npm run admin -- users                          кто зарегистрирован
 npm run admin -- password <логин>                задать новый пароль (Enter: придумать)
+npm run admin -- owner <логин> [off]             дать или забрать права хозяина сайта
 npm run admin -- feedback list                   открытые замечания
 npm run admin -- feedback done <номер> "ответ"   отметить сделанным, автор увидит ответ
 npm run admin -- feedback open <номер>           вернуть в открытые
@@ -89,6 +91,15 @@ async function changePassword(store: Store, login: string): Promise<void> {
   console.log('На всех устройствах нужно войти заново.')
 }
 
+function changeOwner(store: Store, login: string, off: boolean): void {
+  const user = new Accounts(store).byLogin(login)
+  if (!user) return fail('Такого логина нет.')
+  const admins = new Admins(store)
+  if (off) admins.revoke(user.id)
+  else admins.grant(user.id)
+  console.log(off ? `${user.login} больше не хозяин сайта.` : `${user.login} теперь хозяин сайта.`)
+}
+
 function backup(store: Store): void {
   const folder = join(data, 'backup', new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-'))
   mkdirSync(folder, { recursive: true })
@@ -105,6 +116,7 @@ async function run([command, ...rest]: string[]): Promise<void> {
   const store = openStore(data)
   if (command === 'users') listUsers(store)
   else if (command === 'password' && rest[0]) await changePassword(store, rest[0])
+  else if (command === 'owner' && rest[0]) changeOwner(store, rest[0], rest[1] === 'off')
   else if (command === 'backup') backup(store)
   else {
     fail('Не понял команду.')

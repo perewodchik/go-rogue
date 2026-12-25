@@ -17,6 +17,7 @@ export const ERROR_TEXTS: Record<ErrorCode, string> = {
   password_long: 'Пароль длиннее 200 знаков.',
   password_weak: 'Такой пароль подбирают первым.',
   password_bad: 'Пароль не подходит.',
+  admin_key: 'Ключ не подходит или уже сработал.',
   point: 'Такого пункта на доске нет.',
   turn: 'Сейчас не ваш ход.',
   stale: 'На доске уже другое.',

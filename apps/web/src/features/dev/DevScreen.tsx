@@ -1,5 +1,5 @@
 // Вкладка «Разработка»: инструменты для своих. Сами инструменты даёт app, здесь только их список.
-import { Page, Tabs } from '@tropa/ui'
+import { Button, Page, Tabs } from '@tropa/ui'
 import { type ReactNode, Suspense } from 'react'
 import { turnTo } from '../../nav/index.ts'
 import styles from './DevScreen.module.css'
@@ -17,6 +17,9 @@ export interface DevScreenProps {
   page?: string
 }
 
+/** На телефоне клавиш нет: кнопка нажимает F1 за человека. */
+const openDebug = () => dispatchEvent(new KeyboardEvent('keydown', { key: 'F1' }))
+
 export function DevScreen({ tools, tool, page }: DevScreenProps) {
   const chosen = tools.find(({ id }) => id === tool) ?? tools[0]!
   return (
@@ -29,7 +32,7 @@ export function DevScreen({ tools, tool, page }: DevScreenProps) {
           onChange={(id) => id !== chosen.id && turnTo({ screen: 'dev', tool: id })}
         />
         <p>
-          <kbd>F1</kbd> отладка поверх любой страницы
+          <Button onClick={openDebug}>Отладка</Button> <kbd>F1</kbd> поверх любой страницы
         </p>
       </header>
       {/* key: прежний инструмент уходит сразу, а не когда загрузится новый. */}

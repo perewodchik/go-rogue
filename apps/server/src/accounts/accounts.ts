@@ -19,6 +19,8 @@ export interface UserRow {
   state: string | null
   rev: number
   state_at: number
+  /** Хозяин сайта: 1 или 0. */
+  admin: number
 }
 export interface Session {
   user: UserRow
@@ -34,10 +36,12 @@ export interface Entry {
 type Credentials = Untrusted<{ login: string; password: string }>
 type Profile = Untrusted<Pick<User, 'name' | 'face' | 'lang'>>
 
+const USER = 'SELECT users.*, id IN (SELECT user FROM admins) AS admin FROM users'
+
 const text = (value: unknown, max: number) => (typeof value === 'string' ? value.slice(0, max) : '')
 
-export const showUser = ({ login, name, face, lang, created }: UserRow): User => {
-  return { login, name, face, lang, since: created }
+export const showUser = ({ login, name, face, lang, created, admin }: UserRow): User => {
+  return { login, name, face, lang, since: created, ...(admin && { admin: true as const }) }
 }
 export const showState = ({ state, rev, state_at }: UserRow): StoredState => {
   return { state: state ? (JSON.parse(state) as SavedState) : null, rev, at: state_at }
@@ -54,11 +58,11 @@ export class Accounts {
   }
 
   byId(id: number): UserRow | undefined {
-    return this.store.one<UserRow>('SELECT * FROM users WHERE id = ?', id)
+    return this.store.one<UserRow>(`${USER} WHERE id = ?`, id)
   }
   byLogin(login: string): UserRow | undefined {
     const key = loginKey(login.normalize('NFKC').trim())
-    return this.store.one<UserRow>('SELECT * FROM users WHERE key = ?', key)
+    return this.store.one<UserRow>(`${USER} WHERE key = ?`, key)
   }
 
   async register(form: Credentials & Profile): Promise<Entry> {

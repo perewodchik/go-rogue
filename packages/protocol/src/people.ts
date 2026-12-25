@@ -9,6 +9,8 @@ export interface User {
   lang: Lang
   /** Когда завёл аккаунт. */
   since: number
+  /** Хозяин сайта: ему открыта «Разработка». У остальных поля нет. */
+  admin?: true
 }
 export interface Guest {
   name: string

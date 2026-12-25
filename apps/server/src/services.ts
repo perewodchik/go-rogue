@@ -1,5 +1,6 @@
 // Всё, что умеет сервер, без сети. Разделы получают отсюда только то, что им нужно.
 import { Accounts } from './accounts/accounts.ts'
+import { Admins } from './accounts/admins.ts'
 import { Guests } from './accounts/guests.ts'
 import { Advisor } from './advice/advisor.ts'
 import { findKatago } from './advice/places.ts'
@@ -13,6 +14,8 @@ import { History } from './games/history.ts'
 import { Owners } from './games/owners.ts'
 import { Rooms } from './games/rooms.ts'
 import { createLimiter, type Limit } from './http/limiter.ts'
+import { Journeys, type Run } from './journey/Journeys.ts'
+import { localRun } from './journey/local.ts'
 import type { Settings } from './settings.ts'
 import { openStore, type Store } from './store/store.ts'
 
@@ -21,12 +24,14 @@ const SWEEP_EVERY = 6 * 3600e3
 export interface Services {
   store: Store
   accounts: Accounts
+  admins: Admins
   guests: Guests
   history: History
   rooms: Rooms
   games: Games
   owners: Owners
   feedback: Remarks
+  journeys: Journeys
   advisor: Advisor
   foxes: Foxes
   limit: Limit
@@ -37,7 +42,9 @@ export interface Services {
 
 /** Сервер на одном компьютере: база и замечания лежат в папке. */
 export function startServices({ data, proxy }: Settings): Services {
-  const services = createServices(openStore(data), new Feedback(data), proxy)
+  const journey = localRun(data)
+  const parts = { store: openStore(data), feedback: new Feedback(data), journey: journey.run }
+  const services = createServices(parts, proxy)
   services.sweep()
   setInterval(() => {
     try {
@@ -50,9 +57,16 @@ export function startServices({ data, proxy }: Settings): Services {
   return services
 }
 
-export function createServices(store: Store, feedback: Remarks, proxy: boolean): Services {
+/** Чем облако отличается от одного компьютера: где что лежит. */
+export interface ServiceParts {
+  store: Store
+  feedback: Remarks
+  journey: Run
+}
+export function createServices({ store, feedback, journey }: ServiceParts, proxy: boolean): Services {
   const accounts = new Accounts(store)
   const guests = new Guests(store)
+  const journeys = new Journeys(journey)
   const history = new History(store)
   const rooms = new Rooms(store, history)
   const foxLogins = new FoxLogins(store)
@@ -63,12 +77,14 @@ export function createServices(store: Store, feedback: Remarks, proxy: boolean):
   return {
     store,
     accounts,
+    admins: new Admins(store),
     guests,
     history,
     rooms,
     games: new Games(rooms),
     owners: new Owners(rooms, history),
     feedback,
+    journeys,
     advisor,
     foxes,
     limit: createLimiter(),
@@ -76,6 +92,7 @@ export function createServices(store: Store, feedback: Remarks, proxy: boolean):
       accounts.sweep()
       guests.sweep()
       foxLogins.sweep()
+      journeys.sweep().catch(console.error)
     },
     stop: () => {
       rooms.stop()

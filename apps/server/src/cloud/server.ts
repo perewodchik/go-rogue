@@ -8,6 +8,7 @@ import type { Remarks } from '../feedback/remarks.ts'
 import { createListener } from '../http/listener.ts'
 import { sendError } from '../http/messages.ts'
 import { createServices } from '../services.ts'
+import type { Run } from '../journey/Journeys.ts'
 import type { Settings } from '../settings.ts'
 import { type CopyParts, LostCopy, openCopy } from './Copy.ts'
 import { HeldResponse } from './HeldResponse.ts'
@@ -17,15 +18,17 @@ const STREAM_LIFE = 280e3
 
 export type CloudListener = (req: IncomingMessage, res: ServerResponse) => Promise<void>
 
-export async function openCloud(parts: CopyParts & { remarks: Remarks }): Promise<CloudListener> {
-  const { folder, remarks } = parts
+export async function openCloud(
+  parts: CopyParts & { remarks: Remarks; journey: Run },
+): Promise<CloudListener> {
+  const { folder, remarks: feedback, journey } = parts
   // Приложение отдаёт сама площадка, поэтому папка сайта пустая.
   const site = join(folder, 'site')
   mkdirSync(site, { recursive: true })
   const settings: Settings = { port: 443, lan: false, proxy: true, open: false, data: folder, site }
 
   const copy = await openCopy(parts)
-  const services = createServices(copy.store, remarks, true)
+  const services = createServices({ store: copy.store, feedback, journey }, true)
   copy.attach(services.rooms)
   await copy.change(() => {
     services.sweep()

@@ -47,7 +47,7 @@
     padding: var(--s-16) var(--s-14) 96px;
   }
 
-  .head p {
+  .head kbd {
     display: none;
   }
 }

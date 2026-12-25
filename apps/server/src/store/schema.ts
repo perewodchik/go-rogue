@@ -43,4 +43,11 @@ export const MIGRATIONS: readonly string[] = [
   `
   CREATE TABLE fox_logins (hash TEXT PRIMARY KEY, box BLOB NOT NULL, seen INTEGER NOT NULL) STRICT;
   `,
+  // 3. Хозяева сайта и уже сработавшие ключи. Своя таблица: старые копии в облаке её просто не заметят.
+  `
+  CREATE TABLE admins (
+    user INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, since INTEGER NOT NULL
+  ) STRICT;
+  CREATE TABLE admin_keys (hash TEXT PRIMARY KEY) STRICT;
+  `,
 ]

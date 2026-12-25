@@ -8,6 +8,9 @@ export interface PageError {
 }
 const MOST = 10
 const errors: PageError[] = []
+let onError: (error: PageError) => void = () => {}
+/** Счётчик посещений режут блокировщики рекламы. Это не наша ошибка. */
+const isCounter = (file: string | null) => !!file?.startsWith('/_vercel/')
 
 function add(message: unknown, at = ''): void {
   const msg = String(message).slice(0, 400)
@@ -17,6 +20,7 @@ function add(message: unknown, at = ''): void {
     return
   }
   errors.push({ time: new Date().toISOString(), msg, at })
+  onError(errors.at(-1)!)
   if (errors.length > MOST) errors.shift()
 }
 
@@ -28,13 +32,15 @@ const callsOf = (error: unknown): string =>
     .map((line) => line.trim().replace(/https?:\/\/[^/]+\//g, ''))
     .join(' < ')
 
-export function watchErrors(): void {
+export function watchErrors(listener = onError): void {
+  onError = listener
   addEventListener(
     'error',
     (event) => {
       const { target } = event
       if (target instanceof Element) {
         const file = target.getAttribute('src') ?? target.getAttribute('href')
+        if (isCounter(file)) return
         return add('Не загрузился файл', file?.slice(0, 200))
       }
       add(event.message, callsOf(event.error) || `${event.filename}:${event.lineno}`)

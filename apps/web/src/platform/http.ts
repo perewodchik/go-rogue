@@ -27,7 +27,23 @@ interface Extra {
   /** Чем заменить :id в адресе. */
   id?: string
   query?: Record<string, string | number | undefined>
+  /** Дойдёт, даже если страницу уже закрывают. */
+  keepalive?: boolean
 }
+
+/** code: чем ответил отказ. type: вид действия, если он назван. */
+type RequestListener = (endpoint: Endpoint, code: string | undefined, type: string | undefined) => void
+let onRequest: RequestListener = () => {}
+/** Рассказывает о каждом действии на сервере. Чтение, прогресс и сам рассказ не считаются. */
+export function watchRequests(listener: RequestListener): void {
+  onRequest = listener
+}
+const QUIET_ONES: readonly Endpoint[] = [
+  'PUT /api/state',
+  'POST /api/journey',
+  'POST /api/history',
+  'POST /api/advice',
+]
 
 function addressOf(path: string, { id = '', query = {} }: Extra): string {
   const url = new URL(path.slice(1).replace(':id', encodeURIComponent(id)), siteUrl())
@@ -41,9 +57,29 @@ export async function request<E extends Endpoint>(
   body?: NoBody<E>,
   extra: Extra = {},
 ): Promise<ResponseOf<E>> {
+  try {
+    const answer = await send(endpoint, body, extra)
+    tell(endpoint, body)
+    return answer
+  } catch (error) {
+    tell(endpoint, body, error instanceof ServerError ? error.code : 'error')
+    throw error
+  }
+}
+function tell(endpoint: Endpoint, body: unknown, code?: string): void {
+  if (endpoint.startsWith('GET') || QUIET_ONES.includes(endpoint)) return
+  const { type } = (body ?? {}) as { type?: unknown }
+  onRequest(endpoint, code, typeof type === 'string' ? type : undefined)
+}
+
+async function send<E extends Endpoint>(
+  endpoint: E,
+  body: NoBody<E> | undefined,
+  extra: Extra,
+): Promise<ResponseOf<E>> {
   if (!hasServer()) throw new ServerError('offline')
   const [method, path] = endpoint.split(' ') as [string, string]
-  const options: RequestInit = { method, credentials: 'same-origin' }
+  const options: RequestInit = { method, credentials: 'same-origin', keepalive: !!extra.keepalive }
   if (method !== 'GET')
     Object.assign(options, {
       headers: { 'Content-Type': 'application/json' },

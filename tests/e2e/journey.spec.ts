@@ -1,0 +1,106 @@
+// Путь человека: гость ходит по приложению, хозяин сайта видит это по порядку. Набранного в пути нет.
+import { createHash } from 'node:crypto'
+import { join } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
+import { type Browser, expect, type Page, test } from '@playwright/test'
+import { target } from '../support/app.ts'
+import { closeOgs, keepFonts, prepare } from '../support/browser.ts'
+import { type OwnServer, portFor, startServer } from '../support/server.ts'
+import { progressAt, ROUTE } from '../support/states.ts'
+import { Table } from '../support/table.ts'
+
+test.skip(target === 'old', 'в прототипе событий нет')
+
+const KEY = 'proverochnyy-klyuch-dlya-stsenariya'
+const PASSWORD = 'тихий пруд 81'
+let server: OwnServer
+test.beforeAll(async ({}, info) => {
+  const env = { TROPA_ADMIN: createHash('sha256').update(KEY).digest('hex') }
+  server = await startServer(portFor(info), { env })
+})
+test.afterAll(() => server.stop())
+
+async function visit(browser: Browser, address: string, state: object | null = null): Promise<Page> {
+  const context = await browser.newContext({ reducedMotion: 'reduce', locale: 'ru-RU' })
+  await keepFonts(context)
+  await closeOgs(context)
+  const page = await context.newPage()
+  await prepare(page, { lang: 'ru', state })
+  await page.goto(server.url + address)
+  return page
+}
+
+test('гость учится и листает книгу, хозяин по ключу видит весь его путь', async ({ browser }) => {
+  const guest = await visit(browser, 'trail', progressAt(ROUTE.indexOf('0.05'), 1))
+  await guest
+    .getByRole('button', { name: /Следующий шаг/ })
+    .first()
+    .click()
+  await guest.getByRole('dialog').first().getByRole('button').first().click()
+  await guest.getByRole('button', { name: 'Дальше' }).click()
+  await guest.getByRole('button', { name: 'На тропу' }).first().click()
+  await guest.getByRole('navigation', { name: 'Разделы' }).getByRole('button', { name: 'Книга' }).click()
+  await guest.getByRole('button', { name: 'Замечание' }).click()
+  await guest.getByRole('textbox').first().fill('тайные слова')
+  // Ушёл со страницы: остаток уходит вслед.
+  await guest.goto('about:blank')
+
+  const owner = await visit(browser, `trail?admin=${KEY}`)
+  await expect(owner.getByRole('heading', { name: 'Новый аккаунт' })).toBeVisible()
+  expect(owner.url(), 'ключ в адресе не остаётся').not.toContain(KEY)
+  await owner.getByLabel('Логин').fill('hozyain')
+  await owner.getByLabel('Пароль', { exact: true }).fill(PASSWORD)
+  await owner.getByRole('button', { name: 'Создать аккаунт', exact: true }).click()
+  await expect(owner.getByRole('tab', { name: 'Пути людей' })).toHaveAttribute('aria-selected', 'true')
+
+  await owner.getByRole('button', { name: /^Гость/ }).click()
+  const main = owner.getByRole('main')
+  await expect(main.locator('summary', { hasText: 'Урок «' }).first()).toBeVisible()
+  await expect(main.locator('summary', { hasText: 'Книга' }).first()).toContainText('нажатие «Книга»')
+  await expect(main).toContainText('дошёл до шага 2 из')
+  await expect(main).not.toContainText('тайные')
+  await owner.screenshot({ path: '.work/journey.png' })
+
+  const other = await visit(browser, 'dev/journey')
+  await expect(other.getByText('Их видит только хозяин сайта')).toBeVisible()
+})
+
+/** Что записал сервер, по порядку. */
+function written(device: string): { name: string; data: Record<string, unknown> }[] {
+  const db = new DatabaseSync(join(server.data, 'journey.db'), { readOnly: true })
+  const rows = db
+    .prepare(
+      `SELECT s.name, s.data FROM tropa_steps s JOIN tropa_visits v ON v.id = s.visit
+        WHERE v.device = ? ORDER BY s.at`,
+    )
+    .all(device) as { name: string; data: string }[]
+  db.close()
+  return rows.map(({ name, data }) => ({ name, data: JSON.parse(data) as Record<string, unknown> }))
+}
+
+test('партия: против кого, каждый камень и чем кончилось', async ({ browser }) => {
+  const page = await visit(browser, 'trail', progressAt(ROUTE.indexOf('mika-first'), 1))
+  await page
+    .getByRole('button', { name: /Следующий шаг/ })
+    .first()
+    .click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Сесть за доску' }).click()
+  const table = new Table(page)
+  await expect(table.button(/Чай/)).toBeVisible()
+  await table.tap('ee')
+  await expect(table.button('Пас')).toBeEnabled({ timeout: 10_000 })
+  await table.button('Сдаться').click()
+  await table.sheet.getByRole('button', { name: 'Сдаться' }).click()
+  await expect(table.sheet.getByRole('heading', { name: 'Не в этот раз' })).toBeVisible()
+  const device = await page.evaluate(() => localStorage.getItem('tropa.device')!)
+  await page.goto('about:blank')
+
+  await expect.poll(() => written(device).map(({ name }) => name)).toContain('game')
+  const steps = written(device)
+  const of = (name: string) => steps.filter((step) => step.name === name).map(({ data }) => data)
+  expect(of('match')).toEqual([expect.objectContaining({ foe: 'mika', size: 9, me: 'B', moves: 0 })])
+  expect(of('stone')).toEqual([{ point: 'ee', color: 'B' }])
+  expect(of('game')).toEqual([expect.objectContaining({ kind: 'bot', foe: 'mika', won: false, me: 'B' })])
+  expect(of('game')[0]!['moves']).toMatch(/^Bee W/)
+  expect(of('press').map(({ label }) => label)).toContain('Сесть за доску')
+})

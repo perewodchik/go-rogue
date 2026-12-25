@@ -5,7 +5,7 @@ const RUSSIAN = /[А-Яа-яЁё]/
 const CODE = ['apps/web/src/**/*.{ts,tsx}', 'packages/{ui,board,content}/src/**/*.{ts,tsx}']
 /** Инструменты разработчика не переводим: игрок их не видит. */
 const SKIP =
-  /\.(test|stories)\.tsx?$|features[\\/](debug|dev|design)[\\/]|draft[\\/]NotesDraft\.tsx$|app[\\/]dev-tools\.tsx$|model[\\/]lab\.ts$/
+  /\.(test|stories)\.tsx?$|features[\\/](debug|dev|design|journey)[\\/]|draft[\\/]NotesDraft\.tsx$|app[\\/]dev-tools\.tsx$|model[\\/]lab\.ts$/
 
 /** t('…'), i18n.now.t('…'), msg('…') и готовые фразы { t: '…' }. */
 const CALLS = /(?:\b(?:t|msg)\(\s*|\bt:\s*)(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|`((?:[^`\\$]|\\.)*)`)/g

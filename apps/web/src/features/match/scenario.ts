@@ -3,6 +3,7 @@ import { wholeBoard } from '@tropa/board'
 import type { Score } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import { duelRecord, getSaved, saveOpenGame, setDuelRecord } from '../../model/index.ts'
+import { note } from '../../platform/index.ts'
 import { handTurn, selfTurn } from './control.ts'
 import { countTogether } from './count.tsx'
 import { finishMatch } from './finish.ts'
@@ -15,10 +16,16 @@ import { rivalTurn } from './rival-turn.ts'
 export async function playMatch(match: Match): Promise<void> {
   const { id } = match.game.terms
   setDuelRecord(id, duelRecord(getSaved(), id))
+  tellStart(match)
   sitDown(match)
   const score = await play(match)
   saveOpenGame(match.game.terms.seat, null)
   await showResult(match, finishMatch(match, score))
+}
+
+function tellStart({ rival, game }: Match): void {
+  const { terms, me, komi, handicap, board, log } = game
+  note('match', { foe: rival, id: terms.id, size: board.size, me, komi, handicap, moves: log.length })
 }
 
 function sitDown(match: Match): void {

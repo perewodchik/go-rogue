@@ -18,6 +18,7 @@ export const ERROR_CODES = [
   'password_weak',
   'password_bad',
   'conflict',
+  'admin_key',
   // партия
   'point',
   'turn',
