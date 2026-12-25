@@ -79,6 +79,7 @@
     {
       "kind": "choice",
       "from": { "diagram": 0 },
+      "count": { "prisoners": { "B": 4, "W": 4 }, "komi": 5.5 },
       "question": "По территории у чёрных 23, у белых 17. Коми 5,5. Кто выиграл?",
       "options": ["Чёрные", "Белые"],
       "right": 0,
@@ -87,6 +88,7 @@
     {
       "kind": "choice",
       "from": { "diagram": 0 },
+      "count": { "prisoners": { "B": 4, "W": 4 }, "komi": 7.5 },
       "question": "Та же доска, но коми 7,5. Кто выиграл?",
       "options": ["Чёрные", "Белые"],
       "right": 1,

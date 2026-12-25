@@ -22,10 +22,12 @@ export const marksOf = ({ labels, marks }: Pick<Diagram, 'labels' | 'marks'>): M
 
 export class TableController {
   board = new Board(9)
-  /** За стол больше никого не ждут: всё, что ещё идёт, прерывается. */
-  readonly signal: AbortSignal
+  /** За стол больше никого не ждут: всё, что ещё идёт, прерывается. Шаг урока ставит сюда свой. */
+  signal: AbortSignal
   /** Сцене пора взять фокус, если он ни на чём. */
   onAsk?: () => void
+  /** Можно ли нажать на пункт под указателем. Меняется и тогда, когда мышь стоит. */
+  onAim?: (can: boolean) => void
   private scene: Scene | null = null
   private swapped = () => {}
   private stones = new Map<Point, Color>()
@@ -40,6 +42,7 @@ export class TableController {
   private seated: Color | null = null
   private waiting: Waiting | null = null
   private cursor: Point | null = null
+  private pointer: Point | null = null
 
   constructor(signal: AbortSignal) {
     this.signal = signal
@@ -59,8 +62,9 @@ export class TableController {
   }
   /** Ждёт, пока камень ляжет. Сцену заменили: ждать больше некого. */
   private async settle(motion?: Promise<void>): Promise<void> {
+    const { signal } = this
     await Promise.race([motion, new Promise<void>((done) => (this.swapped = done))])
-    this.signal.throwIfAborted()
+    signal.throwIfAborted()
   }
   private sync(): void {
     const of = (color: Color) => [...this.stones].filter(([, own]) => own === color).map(([point]) => point)
@@ -88,9 +92,9 @@ export class TableController {
     this.view = view
     this.scene?.setView(view)
   }
-  /** Показывает диаграмму урока. line: ходы решения, для них на доске нужно место. */
-  lay(diagram: Diagram, line: Diagram['moves'] = diagram.moves): void {
-    this.setView(crop({ ...diagram, moves: line }))
+  /** Показывает диаграмму урока. */
+  lay(diagram: Diagram): void {
+    this.setView(diagram.part ? crop(diagram) : wholeBoard(diagram.size))
     this.show(Board.from(diagram))
     if (diagram.territory) this.territory(enclosedLand(this.board))
     this.marks(marksOf(diagram))
@@ -176,6 +180,7 @@ export class TableController {
     return new Promise((resolve, reject) => {
       const give = () => {
         if (this.waiting === asked) this.waiting = null
+        this.aim()
         this.scene?.ghost(null)
         reject(stop.reason as Error)
       }
@@ -189,6 +194,7 @@ export class TableController {
       if (stop.aborted) return give()
       stop.addEventListener('abort', give, { once: true })
       this.waiting = asked
+      this.aim()
       this.onAsk?.()
     })
   }
@@ -196,10 +202,20 @@ export class TableController {
     const { waiting } = this
     if (!point || !waiting) return
     this.waiting = null
+    this.aim()
     this.scene?.ghost(null)
     waiting.resolve(point)
   }
+  /** Ждут ход: можно туда, куда пускают правила. Ждут выбора: можно на камень. */
+  private aim(): void {
+    const { waiting, pointer, board } = this
+    const color = waiting?.color
+    const can = !!waiting && !!pointer && (color ? !board.refusal(color, pointer) : this.stones.has(pointer))
+    this.onAim?.(can)
+  }
   hover(point: Point | null): void {
+    this.pointer = point
+    this.aim()
     const color = this.waiting?.color
     if (point === null) this.scene?.ghost(null)
     else if (color) this.scene?.ghost(this.stones.has(point) ? null : point, color)

@@ -1,0 +1,124 @@
+// Урок: назад по шагам, повтор, счёт двумя способами, указатель над столом.
+import type { Page } from '@playwright/test'
+import { target } from '../support/app.ts'
+import { expect, test } from '../support/fixtures.ts'
+import { lessonOf } from '../support/lessons.ts'
+import { passSteps, savedIn, startStep } from '../support/start.ts'
+import { Table } from '../support/table.ts'
+
+test.skip(target === 'old', 'в прототипе этого не было')
+const at = (table: Table, i: number) => table.sheet.getByRole('img', { name: new RegExp(`^Шаг ${i} из`) })
+const ONWARD = { name: 'Дальше', exact: true }
+
+test('Замечание 21: назад можно с каждого шага, кроме первого, решённое не пропадает', async ({ open }) => {
+  const page = await startStep(open, '0.02')
+  const table = new Table(page)
+  const back = table.button('Назад')
+  await expect(at(table, 1)).toBeVisible()
+  await expect(back).toBeHidden()
+  await passSteps(table, '0.02', 0, 4)
+  await expect(at(table, 5)).toBeVisible()
+  await back.click()
+  // Решённый шаг: видно ответ, можно идти дальше или решить снова.
+  await expect(at(table, 4)).toBeVisible()
+  await expect(table.sheet.getByText('Этот шаг вы уже решили.')).toBeVisible()
+  await table.button('Решить ещё раз').click()
+  await table.myTurn()
+  await table.tap('aa')
+  await expect(table.sheet.getByText('Задача пока не решена. Посмотрите ещё раз.')).toBeVisible()
+  await back.click()
+  await expect(at(table, 3)).toBeVisible()
+  await table.sheet.getByRole('button', ONWARD).click()
+  await table.sheet.getByRole('button', ONWARD).click()
+  await passSteps(table, '0.02', 4)
+  // Ошибка при повторе ничего не испортила.
+  await expect(table.sheet.getByText('Всё с первого раза.')).toBeVisible()
+  expect((await savedIn(page))['fix'] ?? []).toEqual([])
+})
+
+test('Замечание 21: уход назад посреди ошибки её не стирает', async ({ open }) => {
+  const page = await startStep(open, '0.02')
+  const table = new Table(page)
+  await passSteps(table, '0.02', 0, 3)
+  await table.myTurn()
+  await table.tap('aa')
+  await expect(table.sheet.getByText('Задача пока не решена. Посмотрите ещё раз.')).toBeVisible()
+  await page.keyboard.press('Backspace')
+  await expect(at(table, 3)).toBeVisible()
+  await table.sheet.getByRole('button', ONWARD).click()
+  await passSteps(table, '0.02', 3)
+  await expect(table.sheet.getByText('Ошибки ждут на вкладке «Задачи».')).toBeVisible()
+  expect((await savedIn(page))['fix']).toContainEqual({ lesson: '0.02', step: 3 })
+})
+
+test('Замечания 18 и 21: после урока его можно пройти заново, учебник не спорит с «Дальше»', async ({
+  open,
+}) => {
+  const page = await startStep(open, '0.08')
+  const table = new Table(page)
+  await passSteps(table, '0.08', 0)
+  await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()
+  const height = async (name: string | RegExp) => (await table.button(name).boundingBox())!.height
+  expect(await height('Страница учебника')).toBeLessThan(await height(/^Дальше: /))
+  await expect(table.button(/^Дальше: /).locator('svg')).toBeVisible()
+  await table.button('Пройти заново').click()
+  await expect(at(table, 1)).toBeVisible()
+  await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toHaveCount(0)
+  expect((await savedIn(page))['done']).toHaveProperty(['0.08'])
+})
+
+test('Замечание 21: на телефоне «Назад» под пальцем', async ({ open, page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await startStep(open, '0.02')
+  const table = new Table(page)
+  await passSteps(table, '0.02', 0, 1)
+  await expect(at(table, 2)).toBeVisible()
+  const box = (await table.button('Назад').boundingBox())!
+  expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44)
+  await table.button('Назад').click()
+  await expect(at(table, 1)).toBeVisible()
+})
+
+test('Замечание 24: счёт по территории и по площади складывается из видимых чисел', async ({ open }) => {
+  const page = await startStep(open, '0.08')
+  const table = new Table(page)
+  const row = (i: number) => table.sheet.getByRole('row').nth(i)
+  await expect(row(1)).toHaveText(/Чёрные\s*19\s*4\s*23$/)
+  await expect(row(2)).toHaveText(/Белые\s*13\s*4\s*17$/)
+  await table.sheet.getByRole('radio', { name: 'Площадь' }).click()
+  await expect(row(1)).toHaveText(/Чёрные\s*19\s*25\s*44$/)
+  await expect(row(2)).toHaveText(/Белые\s*13\s*24\s*37$/)
+  await table.sheet.getByRole('button', ONWARD).click()
+  // Пока спрашивают, кто выиграл, итог не подсказан.
+  await expect(row(2)).toHaveText(/Белые\s*13\s*4\s*5,5\s*\?$/)
+  const { opts, right } = lessonOf('0.08').steps[1]!
+  await table.button(opts![right!]!).click()
+  await expect(row(2)).toHaveText(/22,5$/)
+})
+
+const cursorAt = (page: Page, x: number, y: number) =>
+  page.evaluate(([x, y]) => getComputedStyle(document.elementFromPoint(x!, y!)!).cursor, [x, y])
+
+test('Замечание 23: рука только там, где можно нажать', async ({ open, page }) => {
+  await page.setViewportSize({ width: 1920, height: 911 })
+  await startStep(open, '0.04')
+  const table = new Table(page)
+  await table.myTurn()
+  const sheet = (await table.sheet.boundingBox())!
+  const over = async (x: number, y: number) => {
+    await page.mouse.move(x, y)
+    return cursorAt(page, x, y)
+  }
+  // Над листом, под листом и на скатерти нажимать не на что.
+  expect(await over(sheet.x + sheet.width / 2, sheet.y / 2)).not.toBe('pointer')
+  expect(await over(sheet.x + sheet.width / 2, sheet.y + sheet.height + 60)).not.toBe('pointer')
+  expect(await over(250, 450)).not.toBe('pointer')
+  // На доске рука есть у пустых пунктов, у занятых её нет.
+  const { b, w } = lessonOf('0.04').steps[0]!.d
+  const taken = new Set([...b, ...w])
+  // Доска 13×13 на этом экране: первые линии в 436 и 90 пикселях, шаг 59.
+  for (const [column, letter] of [...'abcdefghijklm'].entries()) {
+    const isHand = (await over(436 + column * 59, 90 + 6 * 59)) === 'pointer'
+    expect(isHand, `${letter}g`).toBe(!taken.has(`${letter}g`))
+  }
+})

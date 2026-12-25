@@ -11,6 +11,19 @@
   box-shadow: inset 0 0 0 var(--ring-3) var(--line);
 }
 
+/* Итог урока: тема одной строкой, без карточки. Главное здесь кнопка «Дальше». */
+.brief {
+  padding: 0;
+  box-shadow: none;
+}
+
+.brief p {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-8);
+  font-size: var(--t-ui);
+}
+
 .told b,
 .mixed b {
   font-weight: 800;
@@ -105,7 +118,7 @@
     box-shadow: none;
   }
 
-  .told {
+  .told:not(.brief) {
     padding: var(--s-8) var(--s-14);
   }
 

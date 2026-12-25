@@ -63,6 +63,7 @@ export function SceneHost({ table, home, takesFocus }: SceneHostProps) {
     }
     if (takesFocus) host.focus({ preventScroll: true })
     table.onAsk = takeFocus
+    table.onAim = (can) => host.toggleAttribute('data-can', can)
   }, [table, place, takesFocus])
   const onKeyDown = (event: KeyboardEvent) => {
     const step = ARROWS[event.key]

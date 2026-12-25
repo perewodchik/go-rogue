@@ -2,7 +2,7 @@
 import { type Point, score, type Score } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import { knock } from '../../model/index.ts'
-import type { SheetContent } from '../../table/index.ts'
+import { countedLand, type SheetContent } from '../../table/index.ts'
 import type { Match } from './match.ts'
 import { MatchTally } from './MatchTally.tsx'
 import { nameOf } from './texts.ts'
@@ -28,7 +28,7 @@ export async function countTogether(match: Match): Promise<Score | null> {
     } else if (answer === 'alt' && disagrees) {
       dead = new Set(found)
     } else if (answer === 'go' && !disagrees) {
-      await clear(match, dead, result)
+      await clear(match, dead)
       return result
     } else {
       match.hasArgued ||= disagrees
@@ -56,10 +56,10 @@ function showCount({ table }: Match, dead: Set<Point>, { territory }: Score): vo
   table.territory({ B: empty(territory.B), W: empty(territory.W) })
 }
 
-async function clear({ table }: Match, dead: Set<Point>, { territory }: Score): Promise<void> {
+async function clear({ table }: Match, dead: Set<Point>): Promise<void> {
   table.marks([])
   if (dead.size) await table.lift([...dead])
-  table.territory(territory)
+  table.territory(countedLand(table.board, 'territory'))
 }
 
 function sheetOf(match: Match, result: Score, dead: number, disagrees: boolean): SheetContent {

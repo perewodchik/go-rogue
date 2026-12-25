@@ -3,6 +3,14 @@ import type { Color, Point } from '@tropa/go'
 /** Ход одной строкой: 'Bcd' чёрные в cd, 'W--' белые пасуют. */
 export type MoveText = `${Color}${string}`
 
+/** Чего на доске не видно, а для счёта нужно. */
+export interface Reckoning {
+  /** Сколько чужих камней снял каждый. */
+  prisoners: Record<Color, number>
+  /** Нет: о коми ещё не спрашивают. */
+  komi?: number
+}
+
 export interface Diagram {
   text: string
   size: number
@@ -16,6 +24,10 @@ export interface Diagram {
   fragment?: true
   /** Показать территорию цветом. */
   territory?: true
+  /** Показать только кусок доски вокруг камней, а не всю. */
+  part?: true
+  /** Показать счёт: сколько в каждом куске и что вышло. */
+  count?: Reckoning
 }
 
 /** Проверка себя: диаграмма урока, отражённая и с другими цветами. */
@@ -100,3 +112,27 @@ export interface Stage {
   kyu: string
   sections: { title: string; lessons: { id: string; title: string; ready: boolean }[] }[]
 }
+
+/** Где искать решённое неверно: задача урока или его шаг. В таком виде ошибка лежит в прогрессе. */
+export type ExerciseRef = { lesson: string; i: number } | { lesson: string; step: number }
+
+interface StepBase {
+  position: Diagram
+  /** Нет у шагов, где только показывают. */
+  ref?: ExerciseRef
+}
+export interface SolveStep extends StepBase {
+  kind: 'solve'
+  /** Верный ход за ходом. Чужие ходы доска делает сама. */
+  line: MoveText[]
+  alternatives: MoveText[][]
+  answers: Color
+  /** Условие. У проверки себя вместо него goal: одна цель без слов о том, чей ход. */
+  task?: string
+  goal?: string
+}
+export type LessonStep =
+  | (StepBase & { kind: 'show'; trap?: true })
+  | SolveStep
+  | (StepBase & Omit<Extract<Extra, { kind: 'choice' }>, 'position'>)
+  | (StepBase & Omit<Extract<Extra, { kind: 'dead' }>, 'position'>)

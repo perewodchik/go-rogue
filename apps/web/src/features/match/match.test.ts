@@ -14,6 +14,12 @@ interface Sample {
   urgent: [string | null, string | null]
 }
 const { phrases, samples } = readGolden<{ phrases: string[]; samples: Sample[] }>('match-moves')
+/** Эти три фразы стали короче: в реплике соперника они умещаются в две строки. */
+const SHORTER: Record<string, string> = {
+  'Если сюда пойдёт соперник, он снимет ваши камни.': 'Иначе соперник снимет ваши камни.',
+  'Если сюда пойдёт соперник, ваши камни попадут в атари.': 'Иначе ваши камни попадут в атари.',
+  'Этот ход прижимает чужие камни и закрывает границу.': 'Этот ход закрывает границу.',
+}
 const boardOf = ({ moves }: Sample): Board => {
   const board = new Board(9)
   for (const move of moves.split(' ').filter(Boolean))
@@ -28,7 +34,7 @@ test.each(samples.map((sample, i) => [i, sample] as const))(
     for (const color of ['B', 'W'] as const) {
       const expected = sample[color].split(' ').map((entry) => {
         const [, point, phrase, n] = /^(..)(\d+)(?::(\d+))?$/.exec(entry)!
-        return `${point} ${i18n.now.t(phrases[Number(phrase)]!, n ? { n: Number(n) } : undefined)}`
+        return `${point} ${i18n.now.t(SHORTER[phrases[Number(phrase)]!] ?? phrases[Number(phrase)]!, n ? { n: Number(n) } : undefined)}`
       })
       const said = board.points().flatMap((point) => {
         const text = board.at(point) ? '' : explainMove(board, point, color)

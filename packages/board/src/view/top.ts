@@ -5,11 +5,10 @@ import type { StoneLook } from '../looks/stones.ts'
 import { drawShadow } from '../matter/shadow.ts'
 import { stoneTexture } from '../matter/stone.ts'
 import { type Frame, isShown, scatter, spotOf } from './frame.ts'
+import { drawLand, drawSums, type Territory } from './land.ts'
 import { type Accent, drawLast, drawMark, type Mark, type MarkScene } from './marks.ts'
 import { arrange, type Placed, type Running } from './motion.ts'
-import { type Pen, roundRect } from './plank.ts'
-
-export type Territory = Record<Color, readonly Point[]>
+import type { Pen } from './plank.ts'
 
 export interface TopLayer {
   frame: Frame
@@ -51,6 +50,7 @@ export function drawTop(pen: Pen, layer: TopLayer): void {
   const covered = marks.some((mark) => mark.point === last)
   if (last && isShown(frame, last) && scene.stoneAt(last) && !covered) drawLast(scene, last)
   for (const mark of marks) if (isShown(frame, mark.point)) drawMark(scene, mark)
+  if (layer.land?.sums) drawSums(pen, frame, layer.land.sums)
 
   for (const { at, lift, alpha } of flying) drawShadow(pen, { ...at, lift, tint, alpha })
   for (const stone of flying) drawStone(pen, layer, stone)
@@ -71,21 +71,4 @@ function drawStone(pen: Pen, layer: TopLayer, { at, point, color, lift, alpha }:
   pen.globalAlpha = alpha
   pen.drawImage(stone, at.x - size / 2, at.y - size / 2 - lift * at.r * rise, size, size)
   pen.globalAlpha = 1
-}
-
-function drawLand(pen: Pen, { frame, density, board, stones }: TopLayer, land: Territory): void {
-  const size = frame.cell * 0.3
-  for (const color of ['B', 'W'] as const)
-    for (const point of land[color]) {
-      if (!isShown(frame, point) || stones.has(point)) continue
-      const { x, y } = spotOf(frame, point)
-      pen.save()
-      pen.shadowColor = `rgba(${board.shade},.35)`
-      pen.shadowBlur = frame.cell * 0.06 * density
-      pen.shadowOffsetY = frame.cell * 0.03 * density
-      pen.fillStyle = color === 'B' ? '#20243a' : '#fffdf6'
-      roundRect(pen, x - size / 2, y - size / 2, size, size, size * 0.3)
-      pen.fill()
-      pen.restore()
-    }
 }

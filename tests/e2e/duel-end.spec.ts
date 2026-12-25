@@ -59,6 +59,8 @@ test('П-6 П-8 отметки меняются и возвращаются, с�
   await table.button('Всё верно').click()
   await expect(heading(table, 'Победа')).toBeVisible()
   await expect(table.sheet.getByText('Больше на 8,5 очка')).toBeVisible()
+  // Записку только что получили: на ней ярлык, замечание 28.
+  await expect(table.button(/Записка для книги/)).toContainText('Новая записка')
   const saved = await savedOf(page)
   expect(saved.open).toEqual({})
   expect(saved.games[0].sum).toEqual({ t: 'Вы {a}, {foe} {b}', v: { a: 45, foe: 'Нао', b: 36.5 } })

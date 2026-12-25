@@ -1,16 +1,9 @@
 // У-1, У-2: каждый урок тропы проходится от начала до конца без ошибок.
 import { expect, test } from '../support/fixtures.ts'
 import { lessonOf } from '../support/lessons.ts'
-import { readGolden } from '../support/golden.ts'
 import { progressAt, ROUTE } from '../support/states.ts'
 import { passStep, Table } from '../support/table.ts'
 
-const CROPS = Object.fromEntries(
-  readGolden<{ id: string; views: { x0: number; y0: number; x1: number }[] }[]>('lesson-steps').map((x) => [
-    x.id,
-    x.views,
-  ]),
-)
 const steps = ROUTE.map((id, index) => ({ id, index })).filter(({ id }) => /^\d/.test(id))
 
 for (const { id, index } of steps)
@@ -27,7 +20,7 @@ for (const { id, index } of steps)
       await expect(
         table.sheet.getByRole('img', { name: `Шаг ${i + 1} из ${lesson.steps.length}` }),
       ).toBeVisible()
-      await passStep(table, step, CROPS[id]![i]!)
+      await passStep(table, step, lesson.views[i]!)
     }
     await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()
     if (lesson.steps.some((step) => step.kind !== 'show'))

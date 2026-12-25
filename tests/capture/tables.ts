@@ -5,13 +5,13 @@ import type { Page } from '@playwright/test'
 import { serveApp, type Target } from '../support/app.ts'
 import { closeOgs, keepFonts, NOW, openBrowser, prepare } from '../support/browser.ts'
 import { mixState, passProblem, QUESTIONS } from '../support/drills.ts'
-import { readGolden } from '../support/golden.ts'
 import { lessonOf } from '../support/lessons.ts'
 import { progressAt, ROUTE } from '../support/states.ts'
 import { passStep, Table } from '../support/table.ts'
 import { SIZES } from '../support/sizes.ts'
 
-const VIEWS = readGolden<{ id: string; views: { x0: number; y0: number }[] }[]>('lesson-steps')
+const [which, filter = ''] = process.argv.slice(2)
+const app: Target = which === 'new' ? 'new' : 'old'
 type Snap = (name: string) => Promise<void>
 interface Visit {
   page: Page
@@ -20,8 +20,8 @@ interface Visit {
 }
 
 async function pass(table: Table, id: string, from: number, to: number) {
-  const views = VIEWS.find((lesson) => lesson.id === id)!.views
-  for (let i = from; i < to; i++) await passStep(table, lessonOf(id).steps[i]!, views[i]!)
+  const { steps, views } = lessonOf(id, app)
+  for (let i = from; i < to; i++) await passStep(table, steps[i]!, views[i]!)
 }
 const TOURS: Record<string, (visit: Visit) => Promise<void>> = {
   async '0.02'({ table, snap }) {
@@ -102,8 +102,8 @@ const DRILLS: Record<string, { state: object; go: string; tour: (visit: Visit) =
     go: 'Решать задачи',
     async tour({ table, snap }) {
       await snap('problem')
-      await passProblem(table, '0.02', 0)
-      await passProblem(table, '0.02', 1)
+      await passProblem(table, '0.02', 0, app)
+      await passProblem(table, '0.02', 1, app)
       await snap('summary')
     },
   },
@@ -168,5 +168,4 @@ async function main(which: Target, filter: string) {
   console.log(`${which}: снимков ${count}, не вышло ${failed.length}\n${failed.join('\n')}`)
   process.exitCode = failed.length ? 1 : 0
 }
-const [which, filter = ''] = process.argv.slice(2)
-await main(which === 'new' ? 'new' : 'old', filter)
+await main(app, filter)

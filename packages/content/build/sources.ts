@@ -1,7 +1,7 @@
 // Чтение исходников: curriculum/ с материалами Sensei's Library и ручные данные рядом.
 import { readFileSync } from 'node:fs'
 import type { Color, Point } from '@tropa/go'
-import type { Check, Diagram, MoveText } from '../src/types.ts'
+import type { Check, Diagram, MoveText, Reckoning } from '../src/types.ts'
 
 const ROOT = new URL('../../../', import.meta.url)
 const read = (path: string | URL) => readFileSync(new URL(path, ROOT), 'utf8')
@@ -37,6 +37,8 @@ export interface LessonEdits {
   unmark?: PerDiagram<Point[]>
   /** Где показать территорию. */
   territory?: number[]
+  /** Где показать счёт. */
+  count?: PerDiagram<Reckoning>
   /** Какие диаграммы лишние. */
   drop?: number[]
 }

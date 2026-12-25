@@ -75,3 +75,31 @@
     padding-block: var(--s-4);
   }
 }
+
+/* Счёт в уроке: сверху способ, под ним таблица. */
+.count {
+  display: grid;
+  gap: var(--s-14);
+}
+
+/* Лист под доской невысокий: счёт поджимается, чтобы обе строки было видно сразу. */
+@media (max-width: 760px), (max-aspect-ratio: 1/1), (max-height: 560px) {
+  .count {
+    --segment-height: 36px;
+
+    gap: var(--s-6);
+  }
+
+  .count :is(th, td) {
+    padding-block: var(--s-2);
+  }
+}
+
+/* На планшете места в ширину хватает: способ слева, таблица справа. */
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .count {
+    grid-template-columns: 1fr 1.4fr;
+    align-items: center;
+    gap: var(--s-20);
+  }
+}

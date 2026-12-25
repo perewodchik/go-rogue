@@ -25,9 +25,7 @@ export function explainMove(board: Board, point: Point, color: Color): string {
   if (groupsAmong(board, own) > 1) return t('Этот ход соединяет ваши камни.')
   if (groupsAmong(board, alien) > 1) return t('Этот ход разрезает чужие камни.')
   if (isLonely(board, point)) return t('Здесь больше всего свободного места.')
-  return alien.length
-    ? t('Этот ход прижимает чужие камни и закрывает границу.')
-    : t('Этот ход расширяет ваше место.')
+  return alien.length ? t('Этот ход закрывает границу.') : t('Этот ход расширяет ваше место.')
 }
 
 /** Что будет, если сюда первым пойдёт соперник. */
@@ -36,8 +34,8 @@ function threatOf(board: Board, point: Point, color: Color): string | null {
   const after = board.copy()
   const played = after.play({ color: otherColor(color), point })
   if (!played.ok) return null
-  if (played.captured.length) return t('Если сюда пойдёт соперник, он снимет ваши камни.')
-  if (threatens(after, point, color)) return t('Если сюда пойдёт соперник, ваши камни попадут в атари.')
+  if (played.captured.length) return t('Иначе соперник снимет ваши камни.')
+  if (threatens(after, point, color)) return t('Иначе ваши камни попадут в атари.')
   return null
 }
 

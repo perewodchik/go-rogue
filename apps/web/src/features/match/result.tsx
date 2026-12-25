@@ -4,7 +4,7 @@ import { i18n } from '@tropa/i18n'
 import { Button } from '@tropa/ui'
 import { duelRecord, getSaved, phraseText } from '../../model/index.ts'
 import { close, go, open } from '../../nav/index.ts'
-import type { Choice, SheetContent } from '../../table/index.ts'
+import { type Choice, countedLand, type SheetContent } from '../../table/index.ts'
 import type { Outcome } from './finish.ts'
 import { lineOf } from './lines.ts'
 import type { Match } from './match.ts'
@@ -39,7 +39,7 @@ export async function showResult(match: Match, outcome: Outcome): Promise<void> 
       if ((await review(match, moments!)) === 'again') return
       showUnder()
       table.show(end, game.lastPoint && end.at(game.lastPoint) ? game.lastPoint : null)
-      if (outcome.score) table.territory(outcome.score.territory)
+      if (outcome.score) table.territory(countedLand(table.board, 'territory'))
     } else return leave(match, (choice === 'alt') !== goesOn)
   }
 }
@@ -80,6 +80,7 @@ function sheetOf(match: Match, outcome: Outcome, moments: Moment[] | null, goesO
       </>
     ),
     go: goesOn ? again : main,
+    onward: cleared && !goesOn,
     alt: goesOn ? home : again,
   }
 }
@@ -113,6 +114,7 @@ function Extras({ note, moments, choose }: ExtrasProps) {
     <div className={styles['extras']}>
       {note && (
         <button type="button" className={styles['slip']} onClick={() => choose('note')}>
+          <i>{t('Новая записка')}</i>
           <b>{t(note.title)}</b>
           <span>{t('Записка для книги. Прочитать')}</span>
         </button>

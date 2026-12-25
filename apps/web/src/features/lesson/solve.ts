@@ -3,12 +3,12 @@ import { i18n } from '@tropa/i18n'
 import type { SheetContent } from '../../table/index.ts'
 import { finishQuestion } from './finish-question.tsx'
 import { refute } from './refute.ts'
-import { type Step, type StepContext, tellAnswer } from './teaching.ts'
+import { type Answered, type Step, type StepContext, tellAnswer } from './teaching.ts'
 import { taskText, turnText, withoutDot } from './texts.ts'
 
-type SolveStep = Step & { kind: 'solve' }
+export type SolveStep = Step & { kind: 'solve' }
 
-function words({ aim, task, goal, answers }: SolveStep): Pick<SheetContent, 'title' | 'body'> {
+export function wordsOf({ aim, task, goal, answers }: SolveStep): Pick<SheetContent, 'title' | 'body'> {
   const { t } = i18n.now
   if (aim) return { title: aim, body: t('Тему назовём после ответа.') }
   if (task) return { title: taskText(task) }
@@ -20,15 +20,14 @@ function words({ aim, task, goal, answers }: SolveStep): Pick<SheetContent, 'tit
 }
 
 /** Задача: верный ход за ходом, чужие ходы доска делает сама. */
-export async function solve(step: SolveStep, context: StepContext): Promise<'clean' | 'miss'> {
-  const { desk, mentor, steps } = context
+export async function solve(step: SolveStep, context: StepContext): Promise<Answered> {
+  const { desk, mentor, steps, tries, again } = context
   const { table } = desk
   const { t } = i18n.now
   const { answers: me } = step
-  const sheet = words(step)
+  const sheet = wordsOf(step)
   const card = (note?: string, tone?: 'ok' | 'bad') =>
     desk.say({ mentor: { who: mentor }, steps, ...sheet, note, tone, act: turnText(me), stone: me })
-  let misses = 0
   let lines = [step.line, ...step.alternatives]
   card()
   for (let at = 0; lines.some((line) => line[at]);) {
@@ -55,13 +54,13 @@ export async function solve(step: SolveStep, context: StepContext): Promise<'cle
       if (lines.some((line) => line[at])) card(t('Верно. Продолжайте.'), 'ok')
       continue
     }
-    misses++
-    tellAnswer(step, context, false, misses)
+    tellAnswer(step, context, false)
+    const isHard = tries.misses > 1
     const key = lines[0]![at]!.slice(1)
-    const why = await refute(desk, { point, color: me, key: misses > 1 ? key : null })
-    table.marks(misses > 1 ? [{ point: key, kind: 'ring' }] : [{ point, kind: 'cross' }])
+    const why = await refute(desk, { point, color: me, key: isHard ? key : null })
+    table.marks(isHard ? [{ point: key, kind: 'ring' }] : [{ point, kind: 'cross' }])
     card(why, 'bad')
   }
-  const note = misses ? t('Верно. Эта задача ждёт на вкладке «Задачи».') : t('Верно!')
-  return finishQuestion(step, context, misses, { ...sheet, ...(step.aim && { body: '' }), note })
+  const note = tries.misses && !again ? t('Верно. Эта задача ждёт на вкладке «Задачи».') : t('Верно!')
+  return finishQuestion(step, context, { ...sheet, ...(step.aim && { body: '' }), note })
 }

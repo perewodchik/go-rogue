@@ -5,7 +5,7 @@ export { type BoardOptions, type BoardSettings, BoardView, type PlaceOptions } f
 export { crop, type Cropped, type View, wholeBoard } from './view/crop.ts'
 export type { Spot } from './view/frame.ts'
 export type { Mark } from './view/marks.ts'
-export type { Territory } from './view/top.ts'
+export type { Territory } from './view/land.ts'
 export { findScene, scenes } from './scenes/scenes.ts'
 export type { Bowls, Scene, SceneContext, SceneDef, SceneSettings } from './scenes/types.ts'
 export { BoardCanvas, type BoardCanvasProps } from './react/BoardCanvas.tsx'

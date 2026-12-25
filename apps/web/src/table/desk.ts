@@ -2,6 +2,7 @@
 // Человек ушёл: всё, что ждало хода, кнопки или паузы, прерывается, и сценарий занятия дальше не идёт.
 import type { PersonId } from '@tropa/content'
 import type { Color, Point } from '@tropa/go'
+import type { IconName } from '@tropa/ui'
 import type { ReactNode } from 'react'
 import { createStore } from 'zustand'
 import { chime, knock } from '../model/index.ts'
@@ -30,6 +31,10 @@ export interface SheetContent {
   foot?: (choose: (choice: Choice) => void) => ReactNode
   alt?: string
   go?: string
+  /** Главная кнопка ведёт дальше: на ней стрелка. */
+  onward?: boolean
+  /** Негромкие ссылки над кнопками. */
+  links?: readonly { choice: string; label: string; icon: IconName }[]
   /** Кнопки видны всегда, даже если лист прокручен. Со строкой шагов это и так. */
   pinned?: boolean
 }
@@ -38,6 +43,8 @@ interface DeskState {
   /** Сколько раз качнуть строку с заданием и поздравить. */
   shakes: number
   cheers: number
+  /** Вернуться к прошлому шагу. null: некуда. Нет поля: здесь не возвращаются. */
+  back?: (() => void) | null
 }
 
 /** Верный ответ на то, о чём сейчас спрашивают. Видит его только панель разработчика. */
@@ -48,7 +55,7 @@ export interface RightAnswer {
 
 export class Desk {
   readonly table: TableController
-  readonly signal: AbortSignal
+  signal: AbortSignal
   readonly state = createStore<DeskState>(() => ({ content: {}, shakes: 0, cheers: 0 }))
   right: RightAnswer | null = null
   /** Партия изнутри. Есть, только пока играют с персонажем. */
@@ -65,11 +72,25 @@ export class Desk {
     try {
       await scenario(this)
     } catch (error) {
-      if (!this.signal.aborted) throw error
+      if (!this.stop.signal.aborted) throw error
     }
   }
   leave(): void {
     this.stop.abort()
+  }
+  /** Часть занятия, которую можно бросить, не вставая из-за стола. null: бросили. */
+  async within<T>(drop: AbortSignal, run: () => Promise<T>): Promise<T | null> {
+    const whole = this.stop.signal
+    this.signal = this.table.signal = AbortSignal.any([whole, drop])
+    try {
+      return await run()
+    } catch (error) {
+      whole.throwIfAborted()
+      if (!drop.aborted) throw error
+      return null
+    } finally {
+      this.signal = this.table.signal = whole
+    }
   }
 
   /** Пишет на листе и не ждёт ответа. */

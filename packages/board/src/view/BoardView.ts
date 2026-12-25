@@ -5,10 +5,11 @@ import { findStones, type StoneLook } from '../looks/stones.ts'
 import { woodTexture } from '../matter/wood.ts'
 import { type View, wholeBoard } from './crop.ts'
 import { type Frame, frameFor, pointUnder, spotOf, type Spot } from './frame.ts'
+import type { Territory } from './land.ts'
 import type { Mark } from './marks.ts'
 import { entering, leaving, lengthOf, type Motion, type Running } from './motion.ts'
 import { drawPlank } from './plank.ts'
-import { drawTop, type Territory } from './top.ts'
+import { drawTop } from './top.ts'
 
 /** То, что игрок выбирает в настройках. */
 export interface BoardSettings {

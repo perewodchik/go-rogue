@@ -4,7 +4,7 @@ import { type Activity, close } from '../../nav/index.ts'
 import { type Desk, DeskSheet, TableScreen, useDesk } from '../../table/index.ts'
 import { findTopic } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { useState } from 'react'
+import { type KeyboardEvent, useState } from 'react'
 import { homeOf } from './exercises.ts'
 import { teachLesson } from './lesson.tsx'
 import { prepareMix, solveMix } from './mix.tsx'
@@ -54,8 +54,17 @@ export function LessonScreen({ activity }: { activity: Studies }) {
   const [plan] = useState(() => planOf(activity))
   const desk = useDesk(async (opened) => (plan ? plan.run(opened) : close()))
   if (!desk || !plan) return null
+  const { district, isLesson } = plan
+  const onKey = (event: KeyboardEvent) => {
+    if (event.key === 'Backspace') desk.state.getState().back?.()
+  }
   return (
-    <TableScreen desk={desk} district={plan.district} leaveLabel={plan.isLesson ? undefined : t('Закончить')}>
+    <TableScreen
+      desk={desk}
+      district={district}
+      leaveLabel={isLesson ? undefined : t('Закончить')}
+      onKey={onKey}
+    >
       <DeskSheet desk={desk} />
     </TableScreen>
   )
