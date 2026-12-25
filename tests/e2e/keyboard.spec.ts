@@ -13,6 +13,7 @@ const HASHES = [
   'play/friend',
   'dev',
   'dev/design/controls',
+  'dev/contents',
   'dev/bots',
   'me',
   'me/skills',

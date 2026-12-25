@@ -1,0 +1,165 @@
+.draft {
+  display: grid;
+  gap: var(--s-16);
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.about {
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.about a {
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-14) var(--s-24);
+}
+
+.head h1 {
+  font-size: var(--t-title-l);
+}
+
+.total {
+  display: grid;
+  gap: var(--s-6);
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+
+.go {
+  grid-column: 1 / -1;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.go small {
+  display: block;
+  font-size: var(--t-caption);
+  font-weight: 700;
+}
+
+/* Сколько прочитано. */
+.bar {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 6px;
+  border-radius: var(--r-6);
+  background: var(--line);
+}
+
+.bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--ok);
+  transform: scaleX(var(--part));
+  transform-origin: left;
+}
+
+.tree {
+  display: grid;
+  gap: var(--s-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tree a {
+  text-decoration: none;
+}
+
+.part {
+  border-radius: var(--r-20);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+}
+
+.part h2 {
+  font: inherit;
+}
+
+.part h2 button {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  width: 100%;
+  min-height: 60px;
+  padding: var(--s-10) var(--s-16) var(--s-10) var(--s-12);
+  border-radius: var(--r-20);
+  text-align: left;
+}
+
+.part h2 button:hover {
+  background: var(--paper2);
+}
+
+.part h2 button > svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  transition: transform var(--time-move);
+}
+
+.open h2 button > svg {
+  transform: rotate(90deg);
+}
+
+.name {
+  flex: 1;
+  display: grid;
+  gap: var(--s-6);
+  font: 800 var(--t-lead) / 1.2 var(--font-display);
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.done {
+  color: var(--ok);
+}
+
+.count svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Главы висят на линии, которая идёт от стрелки части. */
+.part ul:not([hidden]) {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0 var(--s-10) 0 var(--s-20);
+  padding: 0 0 var(--s-12) var(--s-10);
+  border-left: 2px solid var(--line);
+  list-style: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .part h2 button > svg {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .head h1 {
+    font-size: var(--t-title-m);
+  }
+}

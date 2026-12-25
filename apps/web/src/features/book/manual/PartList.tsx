@@ -41,7 +41,7 @@ export function PartList({ manual, part, state, bookmark, preface, children }: P
       <ul>
         {pages.map((page) => (
           <li key={page.id}>
-            <Row
+            <PageRow
               page={page}
               from={page.from === common ? undefined : page.from}
               isRead={isRead(state, page)}
@@ -65,7 +65,8 @@ interface RowProps {
   isRead: boolean
   isHere: boolean
 }
-function Row({ page, from, isRead, isHere }: RowProps) {
+/** Страница в оглавлении: рисунок, название, отметка о прочитанном. */
+export function PageRow({ page, from, isRead, isHere }: RowProps) {
   const { t } = useI18n()
   const picture = page.steps.find((step) => step.diagram)?.diagram
   return (

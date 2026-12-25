@@ -1,7 +1,7 @@
 // Инструменты вкладки «Разработка». Чтобы добавить новый, сделайте ему папку в features и строку здесь:
 // вкладка и адрес #dev/<id> появятся сами. Загружаются, когда их открыли.
 import { lazy } from 'react'
-import { NotesDraft } from '../features/book/index.ts'
+import { ContentsDraft, NotesDraft } from '../features/book/index.ts'
 import type { DevTool } from '../features/dev/index.ts'
 
 const DesignScreen = lazy(() => import('../features/design/index.ts'))
@@ -12,6 +12,7 @@ const BotsScreen = lazy(() => import('../features/bots/index.ts'))
 export const DEV_TOOLS: readonly DevTool[] = [
   { id: 'design', name: 'Дизайн', show: (page) => <DesignScreen page={page} /> },
   { id: 'notes', name: 'Записки', show: (page) => <NotesDraft {...(page && { page })} /> },
+  { id: 'contents', name: 'Главы', show: () => <ContentsDraft /> },
   { id: 'journey', name: 'Люди', show: (page) => <JourneyScreen {...(page && { page })} /> },
   { id: 'remarks', name: 'Замечания', show: () => <RemarksScreen /> },
   { id: 'bots', name: 'Боты', show: () => <BotsScreen /> },
