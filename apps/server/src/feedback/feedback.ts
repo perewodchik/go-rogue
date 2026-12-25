@@ -78,10 +78,18 @@ export class Feedback implements Remarks {
 
   /** reply: что ответить автору. null возвращает замечание в открытые. */
   mark(no: number, reply: string | null): FeedbackNote | null {
+    return this.change(no, {
+      done: reply === null ? null : { at: Date.now(), reply: cleanText(reply, 2000) },
+    })
+  }
+  edit(no: number, text: string): FeedbackNote | null {
+    return this.change(no, { text })
+  }
+  private change(no: number, news: Partial<FeedbackNote>): FeedbackNote | null {
     const file = this.names().find((name) => parseInt(name) === no)
-    const note = file ? this.read(file) : null
-    if (!file || !note) return null
-    note.done = reply === null ? null : { at: Date.now(), reply: cleanText(reply, 2000) }
+    const old = file ? this.read(file) : null
+    if (!file || !old) return null
+    const note = { ...old, ...news }
     this.write(file, note)
     this.writeIndex()
     return note

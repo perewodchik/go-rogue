@@ -1,0 +1,54 @@
+.legend {
+  margin-bottom: var(--s-20);
+  color: var(--soft);
+  font-size: var(--t-small);
+  line-height: 1.35;
+}
+
+.legend ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: var(--s-10) var(--s-24);
+  margin: var(--s-12) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-12);
+}
+
+.legend i {
+  display: flex;
+  flex: none;
+  gap: var(--s-4);
+  padding-top: var(--s-2);
+}
+
+.legend i b {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--r-round);
+  box-shadow: inset 0 0 0 var(--ring-2) color-mix(in srgb, var(--soft), transparent 50%);
+}
+
+.legend [data-on] {
+  background: var(--stone-black);
+  box-shadow: none;
+}
+
+.legend li:last-child [data-on]:last-child {
+  background: var(--stone-accent);
+}
+
+[data-tone='dark'] .legend li [data-on]:not(:last-child) {
+  background: var(--stone-pale);
+}
+
+.legend strong {
+  display: block;
+  color: var(--ink);
+  font-weight: 800;
+}

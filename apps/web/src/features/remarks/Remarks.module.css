@@ -90,6 +90,32 @@
   overflow-wrap: anywhere;
 }
 
+.edit {
+  display: grid;
+  gap: var(--s-10);
+  margin: var(--s-8) 0;
+}
+
+.edit textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: var(--s-10) var(--s-14);
+  border: 2px solid var(--line);
+  border-radius: var(--r-12);
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+  line-height: 1.45;
+  resize: vertical;
+  field-sizing: content;
+}
+
+.edit div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8);
+}
+
 .list small {
   color: var(--soft);
   font-size: var(--t-caption);

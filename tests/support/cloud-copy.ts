@@ -18,6 +18,7 @@ const remarks: Remarks = {
   list: () => [],
   more: () => null,
   mark: () => null,
+  edit: () => null,
   reassign: () => {},
 }
 

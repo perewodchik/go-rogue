@@ -297,7 +297,7 @@
 @media (max-width: 380px) {
   .crowd h3 {
     font-size: var(--t-caption);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.035em;
   }
 
   .crowd section {

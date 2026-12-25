@@ -162,3 +162,38 @@ test.describe('Замечание 37: повторённый урок', () => {
     await expect(table.button('Страница учебника')).toBeVisible()
   })
 })
+
+test('Замечание 68: из итога урока возвращаются к шагам, и урок засчитан один раз', async ({ open }) => {
+  const page = await startStep(open, '0.03')
+  const table = new Table(page)
+  const count = lessonOf('0.03').steps.length
+  const end = table.sheet.getByRole('heading', { name: 'Урок пройден' })
+  await passSteps(table, '0.03', 0)
+  await expect(end).toBeVisible()
+  await expect(table.button(/^Шаг/)).toHaveCount(count)
+  await dot(table, 1).click()
+  await expect(at(table, 1)).toBeVisible()
+  // С любого шага можно сразу вернуться к последнему, а с него к итогу.
+  await dot(table, count).click()
+  await expect(at(table, count)).toBeVisible()
+  await page.keyboard.press('Backspace')
+  await expect(at(table, count - 1)).toBeVisible()
+  await dot(table, count).click()
+  await table.sheet.locator('[data-main]').click()
+  await expect(end).toBeVisible()
+})
+
+test('Замечание 53: у способов счёта подписаны японские и китайские правила', async ({ open }) => {
+  const page = await startStep(open, '0.08')
+  const ways = new Table(page).sheet.getByRole('radiogroup', { name: 'Как считать' })
+  await expect(ways.getByRole('radio', { name: 'Территория Японские правила' })).toBeChecked()
+  await ways.getByRole('radio', { name: 'Площадь Китайские правила' }).click()
+  await expect(ways.getByRole('radio', { name: 'Площадь Китайские правила' })).toBeChecked()
+})
+
+test('Замечание 54: подсветку территории выключают в «Виде», в уроке такого выбора нет', async ({ open }) => {
+  const page = await startStep(open, '0.08')
+  await page.getByRole('button', { name: 'Вид', exact: true }).click()
+  await expect(page.getByRole('checkbox', { name: 'Стук камней' })).toBeVisible()
+  await expect(page.getByRole('checkbox', { name: 'Подсветка территории' })).toHaveCount(0)
+})

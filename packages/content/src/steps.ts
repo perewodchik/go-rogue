@@ -28,11 +28,20 @@ export function sourceSteps(lesson: Lesson): LessonStep[] {
   steps.push(...lesson.extras.map(extraStep))
   // В каждом уроке есть хотя бы один свой ход.
   const [problem] = problems[lesson.id] ?? []
-  if (!lesson.checks.length && problem) steps.push(problemStep(problem, { lesson: lesson.id, i: 0 }))
+  if (!lesson.checks.length && problem) {
+    const last = problemStep(problem, { lesson: lesson.id, i: 0 })
+    // Урок может поставить задачу раньше сам, чтобы потом её продолжить.
+    const at = steps.findIndex((step) => isSame(step, last))
+    if (at < 0) steps.push(last)
+    else steps[at] = last
+  }
   return steps.map((step, i) =>
     step.kind === 'show' || step.ref ? step : { ...step, ref: { lesson: lesson.id, step: i } },
   )
 }
+
+const isSame = (step: LessonStep, { position, line }: SolveStep): boolean =>
+  step.kind === 'solve' && String([step.position.black, step.line]) === String([position.black, line])
 
 export const problemSteps = (lesson: string): SolveStep[] =>
   sourceProblems(lesson).map((step) => onWholeBoard(step, '', 0))

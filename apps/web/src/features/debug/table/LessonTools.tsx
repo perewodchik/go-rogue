@@ -22,7 +22,7 @@ export function LessonTools({ desk }: { desk: Desk }) {
   const isPoint = right && /^[a-s]{2}$/.test(right.text)
   const answer = right && (isPoint ? nameOf(right.text, table.board.size) : right.text)
   return (
-    <Group title={steps ? `Шаг ${steps.at + 1} из ${steps.count}` : 'Занятие'}>
+    <Group title={steps && steps.at < steps.count ? `Шаг ${steps.at + 1} из ${steps.count}` : 'Занятие'}>
       <Soft>{answer ? `Верный ответ: ${answer}` : 'Сейчас ни о чём не спрашивают.'}</Soft>
       <Row>
         <Act main disabled={!right && !go} onClick={() => step(desk)}>

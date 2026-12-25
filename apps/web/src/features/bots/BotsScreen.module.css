@@ -10,6 +10,11 @@
   grid-column: 1 / -1;
 }
 
+.bots > header p {
+  margin-top: var(--s-4);
+  color: var(--soft);
+}
+
 /* Холст шире доски, на телефоне он вылез бы за край страницы. */
 .arena {
   scroll-margin-top: calc(var(--top) + var(--s-12));

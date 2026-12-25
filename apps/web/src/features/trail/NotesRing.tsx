@@ -8,7 +8,7 @@ const GAP = 4
 
 /**
  * Кольцо вокруг портрета: дуга на каждую записку соперника. Собранные закрашены и ложатся по очереди,
- * полное кольцо становится золотым, и по нему пробегает блик.
+ * полное кольцо становится золотым и стоит на месте.
  */
 export function NotesRing({ have, all, r }: { have: number; all: number; r: number }) {
   const radius = r - WIDTH / 2
@@ -32,7 +32,6 @@ export function NotesRing({ have, all, r }: { have: number; all: number; r: numb
           style={{ '--arc': part - gap, '--turn': i } as CSSProperties}
         />
       ))}
-      {have === all && <circle {...arc(34)} className={styles['glint']} />}
     </svg>
   )
 }

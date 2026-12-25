@@ -104,6 +104,12 @@ test('гость учится и листает книгу, хозяин по к
   await remark.getByRole('button', { name: 'Снимок' }).click()
   await expect(remark.getByRole('img')).toBeVisible()
   await owner.screenshot({ path: '.work/remarks-phone.png' })
+  // Слова замечания можно исправить на месте.
+  await remark.getByRole('button', { name: 'Исправить текст' }).click()
+  await remark.getByRole('textbox', { name: 'Текст замечания 1' }).fill('Кнопка уехала вниз')
+  await remark.getByRole('button', { name: 'Сохранить' }).click()
+  await expect(remark.getByText('Кнопка уехала вниз')).toBeVisible()
+  await expect(remark.getByRole('textbox')).toHaveCount(0)
   await remark.getByRole('button', { name: 'Сделано' }).click()
   await expect(remark).toHaveCount(0)
   await main.getByRole('radio', { name: 'Сделанные 1' }).click()

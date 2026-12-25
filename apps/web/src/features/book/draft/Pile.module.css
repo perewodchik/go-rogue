@@ -1,0 +1,36 @@
+.pile {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), var(--step));
+  row-gap: var(--s-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pile li {
+  position: relative;
+  width: var(--card);
+  rotate: var(--tilt, 0deg);
+  transition:
+    rotate var(--time-slide) cubic-bezier(0.3, 1.6, 0.4, 1),
+    translate var(--time-slide) cubic-bezier(0.3, 1.6, 0.4, 1);
+}
+
+/* Карточки кладут руками, поэтому ровно ни одна не лежит. */
+.pile li:nth-child(3n + 1) {
+  --tilt: -1.6deg;
+}
+
+.pile li:nth-child(3n + 2) {
+  --tilt: 1.1deg;
+}
+
+.pile li:nth-child(4n) {
+  --tilt: 2deg;
+}
+
+.pile li:is(:hover, :focus-within) {
+  z-index: var(--z-raised);
+  rotate: 0deg;
+  translate: 0 -8px;
+}

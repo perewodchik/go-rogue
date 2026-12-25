@@ -1,4 +1,4 @@
-// Записка, снятая с верёвки. Слева то, на что смотрят, справа то, что читают.
+// Записка как верхний лист стопки: следующая лежит под ней и выглядывает справа.
 import type { Diagram, Note } from '@tropa/content'
 import { MiniBoard } from '@tropa/board'
 import { useI18n } from '@tropa/i18n'
@@ -14,6 +14,7 @@ import { PlayerBar } from '../player/PlayerBar.tsx'
 import { useMoveKeys } from '../player/use-move-keys.ts'
 import { type DraftPlace, toDraft } from './draft-chapters.ts'
 import styles from './Reader.module.css'
+import { type Leaf, useLeafing } from './leafing.ts'
 import { Themed } from './Themed.tsx'
 
 export function Reader({ chapter, note }: DraftPlace) {
@@ -26,8 +27,9 @@ export function Reader({ chapter, note }: DraftPlace) {
   useEffect(() => {
     if (collected(getSaved()).includes(note)) markRead(note.id)
   }, [note])
-  const desk = useDesk(note)
   const at = chapter.have.indexOf(note)
+  const [before, after] = [chapter.have[at - 1], chapter.have[at + 1]]
+  const { stack, turn } = useLeafing()
   return (
     <div ref={place}>
       <Themed district={chapter.district} className={styles['room']}>
@@ -37,23 +39,41 @@ export function Reader({ chapter, note }: DraftPlace) {
             <b>{t(chapter.name)}</b> {t('{k} из {n}', { k: at + 1, n: chapter.have.length })}
           </p>
         </div>
-        <article className={styles['sheet']} style={{ '--c': colorOf(note) } as CSSProperties}>
-          <div className={styles['side']}>
-            {desk.shown ? <Table {...desk} shown={desk.shown} /> : <Giver note={note} />}
+        <div ref={stack} className={styles['stack']}>
+          {chapter.have[at + 2] && <div className={styles['deep']} />}
+          {after && (
+            <div className={styles['under']} data-under aria-hidden="true" inert>
+              <NoteSheet note={after} isUnder />
+            </div>
+          )}
+          <div className={styles['upper']} data-upper>
+            <NoteSheet note={note} />
           </div>
-          <NoteBody note={note} desk={desk} />
-        </article>
-        <nav className={styles['near']} aria-label={t('Записки')}>
-          <Neighbour note={chapter.have[at - 1]} />
-          <Neighbour note={chapter.have[at + 1]} isNext />
-        </nav>
+          <nav aria-label={t('Записки')}>
+            <Neighbour note={before} leaf="back" onTurn={turn} />
+            <Neighbour note={after} leaf="next" onTurn={turn} />
+          </nav>
+        </div>
       </Themed>
     </div>
   )
 }
 
+/** isUnder: лист лежит под верхним, его пока не листают. */
+function NoteSheet({ note, isUnder }: { note: Note; isUnder?: boolean }) {
+  const desk = useDesk(note, isUnder)
+  return (
+    <article className={styles['sheet']} style={{ '--c': colorOf(note) } as CSSProperties}>
+      <div className={styles['side']}>
+        {desk.shown ? <Table {...desk} shown={desk.shown} /> : <Giver note={note} />}
+      </div>
+      <NoteBody note={note} desk={desk} />
+    </article>
+  )
+}
+
 /** Доска записки: какой рисунок на ней стоит. Записка без рисунков обходится без доски. */
-function useDesk(note: Note) {
+function useDesk(note: Note, isIdle = false) {
   const [diagrams] = useState(() => note.parts!.filter((part) => typeof part !== 'string'))
   const [player] = useState(() => new MovePlayer(diagrams[0]))
   const [shown, setShown] = useState(diagrams[0])
@@ -63,9 +83,9 @@ function useDesk(note: Note) {
     player.show(diagram)
   }
   useMoveKeys(
-    () => (shown ? player : null),
+    () => (shown && !isIdle ? player : null),
     (by) => {
-      const next = shown && diagrams[diagrams.indexOf(shown) + by]
+      const next = !isIdle && shown && diagrams[diagrams.indexOf(shown) + by]
       if (next) show(next)
     },
   )
@@ -135,13 +155,18 @@ function Giver({ note }: { note: Note }) {
   )
 }
 
-function Neighbour({ note, isNext }: { note: Note | undefined; isNext?: boolean }) {
+interface NeighbourProps {
+  note: Note | undefined
+  leaf: Leaf
+  onTurn(leaf: Leaf): Promise<unknown>
+}
+/** Край соседнего листа: нажали, и стопку перелистнули. На телефоне это кнопка под листом. */
+function Neighbour({ note, leaf, onTurn }: NeighbourProps) {
   const { t } = useI18n()
   if (!note) return null
   return (
-    <a className={cx(styles['neighbour'], isNext && styles['next'])} {...toDraft(note)}>
-      <Icon name={isNext ? 'stepForward' : 'stepBack'} />
-      <Portrait {...faceOf(giverOf(note))} />
+    <a className={cx(styles['neighbour'], styles[leaf])} {...toDraft(note, () => onTurn(leaf))}>
+      <Icon name={leaf === 'next' ? 'stepForward' : 'stepBack'} />
       <b>{t(note.title)}</b>
     </a>
   )

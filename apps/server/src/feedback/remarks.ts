@@ -20,6 +20,8 @@ export interface Remarks {
   more(no: number): Soon<RemarkMore | null>
   /** reply: что ответить автору. null возвращает замечание в открытые. Нет такого номера: false или null. */
   mark(no: number, reply: string | null): Soon<unknown>
+  /** Меняет слова. Нет такого номера: false или null. */
+  edit(no: number, text: string): Soon<unknown>
   /** Замечания переходят к другому автору: гость завёл аккаунт или аккаунт удалили. */
   reassign(from: PlayerKey, by: Author): Soon<void>
 }
@@ -30,10 +32,15 @@ export const PLAIN_REPLY = 'Сделано'
 
 export const nameOf = ({ login, name }: Author): string => login ?? (name || 'гость')
 
-/** Присланное снаружи проверяем и подрезаем. */
-export function readRemark({ text, shot, page, ctx }: Untrusted<NewFeedback>) {
+export function readWords(text: unknown): string {
   const words = cleanText(text, 4000)
   need(words.length >= 2, 'empty')
+  return words
+}
+
+/** Присланное снаружи проверяем и подрезаем. */
+export function readRemark({ text, shot, page, ctx }: Untrusted<NewFeedback>) {
+  const words = readWords(text)
   const picture: Picture | null = shot ? readPicture(typeof shot === 'string' ? shot : '') : null
   return { text: words, page: cleanLine(page, 200), ctx: readContext(ctx), picture }
 }

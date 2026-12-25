@@ -1,8 +1,9 @@
 // Турнир: соперники с тропы играют друг с другом, а мы смотрим и сверяем их силу с порядком тропы.
 import { useI18n } from '@tropa/i18n'
-import { Card } from '@tropa/ui'
+import { Card, cx } from '@tropa/ui'
 import { useState } from 'react'
 import { prefersCalm } from '../../platform/index.ts'
+import { HowTheyThink } from './about/HowTheyThink.tsx'
 import styles from './BotsScreen.module.css'
 import type { Arena } from './core/arena.ts'
 import { type BotGame, useLedger } from './core/ledger.ts'
@@ -38,6 +39,14 @@ function Tournament({ arena }: { arena: Arena }) {
   }
   return (
     <div className={styles['bots']}>
+      <header className={styles['wide']}>
+        <h1>{t('Турнир ботов')}</h1>
+        <p>
+          {t(
+            'Соперники с тропы играют друг с другом. Выберите, кто сядет за доску, и смотрите, кто сильнее.',
+          )}
+        </p>
+      </header>
       <Card id={STAGE} className={styles['arena']} aria-label={t('Партия')}>
         <Stage scene={opened ? fromRecord(opened.game, opened.at) : fromLive(state)}>
           {opened ? (
@@ -54,15 +63,22 @@ function Tournament({ arena }: { arena: Arena }) {
           )}
         </Stage>
       </Card>
-      <Card>
-        <Ladder games={games} />
-      </Card>
-      <Card>
+      {games.length > 0 && (
+        <Card>
+          <Ladder games={games} />
+        </Card>
+      )}
+      <Card className={cx(!games.length && styles['wide'])}>
         <GameList games={games} opened={opened?.game.at} onOpen={openGame} />
       </Card>
+      {games.length > 0 && (
+        <Card className={styles['wide']}>
+          <CrossTable games={games} />
+          <Reset onReset={() => setOpened(null)} arena={arena} />
+        </Card>
+      )}
       <Card className={styles['wide']}>
-        <CrossTable games={games} />
-        {games.length > 0 && <Reset onReset={() => setOpened(null)} arena={arena} />}
+        <HowTheyThink />
       </Card>
     </div>
   )

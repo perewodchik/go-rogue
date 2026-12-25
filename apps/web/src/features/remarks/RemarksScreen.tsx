@@ -3,6 +3,7 @@ import type { Remark } from '@tropa/protocol'
 import { Button, Card, cx, Segmented } from '@tropa/ui'
 import { useEffect, useState } from 'react'
 import { errorText, request } from '../../platform/index.ts'
+import { EditText } from './EditText.tsx'
 import { ScriptKey } from './ScriptKey.tsx'
 import styles from './Remarks.module.css'
 
@@ -68,6 +69,7 @@ export function RemarksScreen() {
 function RemarkRow({ item, onChanged }: { item: Remark; onChanged(): Promise<void> }) {
   const { no, text, at, page, by, done, reply, shot } = item
   const [isBusy, setBusy] = useState(false)
+  const [isEditing, setEditing] = useState(false)
   const [error, setError] = useState('')
   const mark = () => {
     setBusy(true)
@@ -83,7 +85,11 @@ function RemarkRow({ item, onChanged }: { item: Remark; onChanged(): Promise<voi
         <span className={cx(done && styles['done'])}>{done ? 'сделано' : 'ждёт'}</span>
         <time>{when(at)}</time>
       </p>
-      <p className={styles['text']}>{text}</p>
+      {isEditing ? (
+        <EditText no={no} text={text} onSaved={onChanged} onClose={() => setEditing(false)} />
+      ) : (
+        <p className={styles['text']}>{text}</p>
+      )}
       <small>
         {page || '/'} · {by}
       </small>
@@ -91,6 +97,7 @@ function RemarkRow({ item, onChanged }: { item: Remark; onChanged(): Promise<voi
       {error && <p role="alert">{error}</p>}
       <div className={styles['actions']}>
         {shot && <Shot no={no} />}
+        {!isEditing && <Button onClick={() => setEditing(true)}>Исправить текст</Button>}
         <Button disabled={isBusy} onClick={mark}>
           {done ? 'Вернуть в открытые' : 'Сделано'}
         </Button>

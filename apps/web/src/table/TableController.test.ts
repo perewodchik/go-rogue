@@ -52,6 +52,21 @@ describe('стол', () => {
       ]),
     )
   })
+  it('территорию можно спрятать и показать снова, а панель разработчика видит свою всегда', () => {
+    const { table: desk } = table()
+    const { scene, asScene } = fakeScene()
+    desk.attach(asScene)
+    const land = { B: ['aa'], W: ['ss'] }
+    desk.territory(land)
+    desk.setLandShown(false)
+    expect(scene.territory).toHaveBeenLastCalledWith(null)
+    desk.overlay({ marks: [], land })
+    expect(scene.territory).toHaveBeenLastCalledWith(land)
+    desk.overlay(null)
+    expect(scene.territory).toHaveBeenLastCalledWith(null)
+    desk.setLandShown(true)
+    expect(scene.territory).toHaveBeenLastCalledWith(land)
+  })
   it('сцену заменили, пока камень летел: партия идёт дальше', async () => {
     const { table: desk } = table()
     const detach = desk.attach(fakeScene(true).asScene)

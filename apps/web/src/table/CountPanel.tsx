@@ -33,8 +33,8 @@ export function CountPanel({ table, known, isAsking }: CountPanelProps) {
         value={counting}
         onChange={setCounting}
         options={[
-          { value: 'territory', label: t('Территория'), title: t('Японские правила') },
-          { value: 'area', label: t('Площадь'), title: t('Китайские правила') },
+          { value: 'territory', label: <Way name={t('Территория')} rules={t('Японские правила')} /> },
+          { value: 'area', label: <Way name={t('Площадь')} rules={t('Китайские правила')} /> },
         ]}
       />
       <SumTable
@@ -56,3 +56,10 @@ export function CountPanel({ table, known, isAsking }: CountPanelProps) {
     </div>
   )
 }
+
+/** Способ счёта и страна, чьи это правила. */
+const Way = ({ name, rules }: { name: string; rules: string }) => (
+  <span className={styles['way']}>
+    {name} <small>{rules}</small>
+  </span>
+)

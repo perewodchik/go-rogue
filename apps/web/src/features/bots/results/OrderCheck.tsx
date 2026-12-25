@@ -13,20 +13,24 @@ export function OrderCheck({ checks }: { checks: readonly StepCheck[] }) {
   const count = (verdict: Verdict) => checks.filter((check) => check.verdict === verdict).length
   const right = count('right')
   const wrong = count('wrong')
+  // Пока пара не играла, сказать о ней нечего.
+  const played = checks.filter(({ verdict }) => verdict !== 'none')
   const tone = wrong ? 'bad' : right === checks.length ? 'ok' : 'plain'
   return (
     <>
       <NoteBox tone={tone} role="status" className={styles['verdict']}>
         {summary(right, wrong, checks.length, t)}
       </NoteBox>
-      <ul className={styles['checks']} aria-label={t('Соседи по тропе')}>
-        {checks.map((check) => (
-          <li key={check.upper} data-verdict={check.verdict}>
-            <i aria-hidden="true">{SIGNS[check.verdict]}</i>
-            <span>{checkText(check, t)}</span>
-          </li>
-        ))}
-      </ul>
+      {played.length > 0 && (
+        <ul className={styles['checks']} aria-label={t('Соседи по тропе')}>
+          {played.map((check) => (
+            <li key={check.upper} data-verdict={check.verdict}>
+              <i aria-hidden="true">{SIGNS[check.verdict]}</i>
+              <span>{checkText(check, t)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </>
   )
 }

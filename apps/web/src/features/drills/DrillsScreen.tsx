@@ -7,6 +7,7 @@ import { getSaved, isDone, lessonOfPosition, type Saved } from '../../model/inde
 import { chooseMain } from './choose-main.ts'
 import { MainBanner, NextLessonCard } from './MainBanner.tsx'
 import { nextLesson } from './next-lesson.ts'
+import { StonesLegend } from './StonesLegend.tsx'
 import { PositionCard, TopicCard } from './TopicCard.tsx'
 import styles from './DrillsScreen.module.css'
 
@@ -40,6 +41,7 @@ export function DrillsScreen() {
         {next && <NextLessonCard lesson={next} />}
       </div>
       <h2>{t('По темам')}</h2>
+      <StonesLegend />
       <Columns widths={COLUMNS} items={groups} />
       <h2>{t('Доиграть позицию')}</h2>
       <Positions state={state} />

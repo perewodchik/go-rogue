@@ -39,21 +39,45 @@ export async function teachLesson(desk: Desk, stop: RouteStep): Promise<void> {
   const was = topic && levelOf(topic)
   const steps: Step[] = lessonSteps(lesson)
   if (!steps.length) steps.push({ kind: 'show', position: EMPTY })
-  await runSteps(steps, { desk, mentor: teacher, lesson })
+  let end: Ending | undefined
+  await runSteps(steps, { desk, mentor: teacher, lesson }, () => {
+    // К шагам вернулись и снова дошли до конца: урок засчитан один раз.
+    end ??= finishLesson(desk, stop)
+    return showEnding(desk, stop, { ...end, topic, was, count: steps.length })
+  })
+}
 
+interface Ending {
+  /** Урок пройден впервые. */
+  fresh: boolean
+  next: TrailStep | null | undefined
+}
+function finishLesson(desk: Desk, stop: RouteStep): Ending {
   const fresh = !isDone(getSaved(), stop.id)
   finishStep(stop.id)
   record({ type: 'lesson', lesson: stop.id })
   if (fresh) markFresh(stop.id)
-  // Повторили: дальше по дороге, даже если там всё пройдено.
-  const next = fresh ? currentStep(getSaved()) : route[route.indexOf(stop) + 1]
   if (fresh) desk.cheer()
+  // Повторили: дальше по дороге, даже если там всё пройдено.
+  return { fresh, next: fresh ? currentStep(getSaved()) : route[route.indexOf(stop) + 1] }
+}
+
+interface EndingProps extends Ending {
+  topic: Topic | undefined
+  /** Ступень темы до урока. */
+  was: number | undefined
+  count: number
+}
+async function showEnding(desk: Desk, stop: RouteStep, props: EndingProps): Promise<void> {
+  const { fresh, next, topic, was, count } = props
   const { t } = i18n.now
   const answer = await desk.ask({
     top: <LaidStone number={lessonNumber(stop)} />,
-    mentor: { who: teacher },
+    mentor: { who: stop.district.teacher },
+    // Все шаги пройдены, по кружкам к ним возвращаются.
+    steps: { at: count, count },
     title: fresh ? t('Урок пройден') : t('Урок повторён'),
-    body: withDot(t(lesson.skill)),
+    body: withDot(t(findLesson(stop.id)!.skill)),
     foot: topic && (() => <RankedTopic brief topic={topic} from={was!} />),
     links: [
       { choice: 'again', label: t('Пройти заново'), icon: 'again' },

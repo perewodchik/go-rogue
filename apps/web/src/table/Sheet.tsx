@@ -123,7 +123,7 @@ function Steps({ desk, steps }: { desk: Desk; steps: NonNullable<SheetContent['s
   return (
     <div className={styles['steps']}>
       <StepDots
-        label={labelOf(steps.at)}
+        label={steps.at < steps.count ? labelOf(steps.at) : t('Все шаги пройдены')}
         at={steps.at}
         count={steps.count}
         walk={walk && { ...walk, labelOf }}

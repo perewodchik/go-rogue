@@ -2,6 +2,7 @@
 // Пока не нажали F1, её не видно. Второе нажатие прячет. Лежит поверх игры, её таскают за шапку.
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { Icon } from '@tropa/ui'
 import { readJson, writeJson } from '../../platform/index.ts'
 import { BookTab } from './book/BookTab.tsx'
 import styles from './DebugPanel.module.css'
@@ -46,16 +47,24 @@ export function DebugPanel() {
         onPointerDown={dragging((spot) => change({ spot }))}
       >
         <i aria-hidden>⠿</i>
-        {Object.entries(TABS).map(([id, title]) => (
-          <Act key={id} aria-pressed={id === tab} onClick={() => change({ tab: id as Look['tab'] })}>
-            {title}
-          </Act>
-        ))}
-        <span />
-        <Act title="Спрятать, F1" onClick={() => setOpen(false)}>
-          ✕
+        <b>Отладка</b>
+        <kbd>F1</kbd>
+        <Act title="Спрятать, F1" aria-label="Спрятать" onClick={() => setOpen(false)}>
+          <Icon name="close" />
         </Act>
       </header>
+      <nav className={styles['tabs']} aria-label="Разделы отладки">
+        {Object.entries(TABS).map(([id, title]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={id === tab}
+            onClick={() => change({ tab: id as Look['tab'] })}
+          >
+            {title}
+          </button>
+        ))}
+      </nav>
       <div className={styles['body']}>
         {tab === 'trail' && <TrailTab />}
         {tab === 'book' && <BookTab />}

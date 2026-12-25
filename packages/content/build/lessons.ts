@@ -60,9 +60,15 @@ function toLesson({ id, idea, diagrams, trap, sources = [] }: OwnLesson): Lesson
 
 function applyEdits(
   lesson: Lesson,
-  { moves = {}, texts = {}, unmark = {}, territory = [], count = {} }: LessonEdits,
+  { idea, draw = {}, moves = {}, texts = {}, unmark = {}, territory = [], count = {} }: LessonEdits,
 ) {
+  if (idea) lesson.idea = idea
   const at = (key: string): Diagram => (key === 'trap' ? lesson.trap : lesson.diagrams[Number(key)])!
+  for (const [key, drawing] of Object.entries(draw)) {
+    const drawn = readDrawing({ ...drawing, text: at(key).text })
+    if (key === 'trap') lesson.trap = drawn
+    else lesson.diagrams[Number(key)] = drawn
+  }
   for (const [key, line] of Object.entries(moves)) at(key).moves = line
   for (const [key, text] of Object.entries(texts)) at(key).text = text
   for (const [key, points] of Object.entries(unmark))

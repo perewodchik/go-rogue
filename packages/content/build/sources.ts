@@ -32,6 +32,9 @@ export interface SenseisLesson {
 /** К чему относится правка: номер диаграммы или «trap», частая ошибка. */
 type PerDiagram<T> = Record<string, T>
 export interface LessonEdits {
+  idea?: string
+  /** Нарисовать диаграмму заново. Подпись остаётся прежней. */
+  draw?: PerDiagram<Drawing>
   moves?: PerDiagram<MoveText[]>
   texts?: PerDiagram<string>
   unmark?: PerDiagram<Point[]>

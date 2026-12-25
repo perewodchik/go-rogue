@@ -158,7 +158,7 @@ test('Ф-5 за столом: занятие, шаг и позиция. Escape �
   await expect(page.getByText('Записано, №1')).toBeVisible()
   const { page: where, ctx } = writtenNotes(server.data)[0]!
   expect(where).toContain(' · ')
-  expect(ctx.table).toMatchObject({ id: '0.20', step: '1/1', board: 9, turn: 'B' })
+  expect(ctx.table).toMatchObject({ id: '0.20', step: '1/6', board: 9, turn: 'B' })
 })
 
 test('Ф-6 сервер не принял: замечание ждёт и уходит, когда связь вернулась', async ({ page }) => {

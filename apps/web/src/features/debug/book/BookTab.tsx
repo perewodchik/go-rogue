@@ -118,19 +118,19 @@ function Folder(props: { title: string; give: Change; take: Change; children: Re
   const { title, give, take, children } = props
   const [isOpen, setOpen] = useState(false)
   const side = (
-    <Act aria-expanded={isOpen} onClick={() => setOpen(!isOpen)}>
-      {isOpen ? 'Свернуть' : 'Список'}
-    </Act>
+    <Row>
+      {[give, take].map(([name, change]) => (
+        <Act key={name} aria-label={`${name}: ${title.split(' · ')[0]}`} onClick={() => apply(change)}>
+          {name}
+        </Act>
+      ))}
+      <Act aria-expanded={isOpen} onClick={() => setOpen(!isOpen)}>
+        {isOpen ? 'Свернуть' : 'Список'}
+      </Act>
+    </Row>
   )
   return (
     <Group title={title} side={side}>
-      <Row>
-        {[give, take].map(([name, change]) => (
-          <Act key={name} aria-label={`${name}: ${title.split(' · ')[0]}`} onClick={() => apply(change)}>
-            {name}
-          </Act>
-        ))}
-      </Row>
       {isOpen && children}
     </Group>
   )

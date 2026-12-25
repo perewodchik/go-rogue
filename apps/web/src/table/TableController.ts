@@ -34,6 +34,7 @@ export class TableController {
   private stones = new Map<Point, Color>()
   private shownMarks: readonly Mark[] = []
   private land: Territory | null = null
+  private showsLand = true
   /** Что поверх всего рисует панель разработчика. */
   private over: Overlay | null = null
   private view: View = wholeBoard(9)
@@ -72,7 +73,10 @@ export class TableController {
     this.scene?.setStones(of('B'), of('W'))
     this.ring = this.last && this.stones.has(this.last) ? this.last : null
     this.paint()
-    this.scene?.territory(this.over?.land ?? this.land)
+    this.paintLand()
+  }
+  private paintLand(): void {
+    this.scene?.territory(this.over?.land ?? (this.showsLand ? this.land : null))
   }
   private paint(): void {
     const { ring, over } = this
@@ -119,12 +123,17 @@ export class TableController {
   }
   territory(land: Territory | null): void {
     this.land = land
-    this.scene?.territory(this.over?.land ?? land)
+    this.paintLand()
+  }
+  /** Закрашивать ли территорию: это выбирают в «Виде». */
+  setLandShown(shown: boolean): void {
+    this.showsLand = shown
+    this.paintLand()
   }
   overlay(over: Overlay | null): void {
     this.over = over
     this.paint()
-    this.scene?.territory(over?.land ?? this.land)
+    this.paintLand()
   }
   at(point: Point): Color | undefined {
     return this.stones.get(point)

@@ -135,24 +135,9 @@
 .node .whole.whole .collected {
   stroke: var(--lamp-on);
 }
-.notesRing .glint {
-  stroke: white;
-  opacity: 0.7;
-  animation: glint var(--time-2400) linear infinite;
-}
 @keyframes fill {
   from {
     stroke-dasharray: 0 360;
-  }
-}
-@keyframes glint {
-  to {
-    transform: rotate(360deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .notesRing .glint {
-    display: none;
   }
 }
 .node.story .stone {

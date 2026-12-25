@@ -3,11 +3,15 @@ import { cx } from '@tropa/ui'
 import { type ButtonHTMLAttributes, type ReactNode, useEffect, useState } from 'react'
 import styles from './parts.module.css'
 
+/** После « · » в заголовке стоит счёт: он встаёт под именем раздела. */
 export function Group({ title, side, children }: { title: string; side?: ReactNode; children: ReactNode }) {
+  const [name, count] = title.split(' · ')
   return (
     <section className={styles['group']}>
       <header>
-        <h3>{title}</h3>
+        <h3>
+          {name} {count && <small>{count}</small>}
+        </h3>
         {side}
       </header>
       {children}

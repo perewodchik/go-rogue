@@ -75,6 +75,16 @@ export class NeonRemarks implements Remarks {
     )
     return rows!.length > 0
   }
+  async edit(no: number, text: string): Promise<boolean> {
+    const [rows] = await this.ask(
+      sql(
+        `UPDATE tropa_remarks SET note = jsonb_set(note::jsonb, '{text}', $2::jsonb)::text WHERE no = $1 RETURNING no`,
+        no,
+        JSON.stringify(text),
+      ),
+    )
+    return rows!.length > 0
+  }
 
   async reassign(from: PlayerKey, by: Author): Promise<void> {
     await this.ask(

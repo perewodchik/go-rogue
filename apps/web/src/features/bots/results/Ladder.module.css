@@ -44,6 +44,7 @@
 }
 
 .note {
+  margin-top: var(--s-12);
   margin-bottom: var(--s-12);
   color: var(--soft);
   font-size: var(--t-small);

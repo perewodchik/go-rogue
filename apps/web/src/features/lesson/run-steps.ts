@@ -30,12 +30,16 @@ async function runAgain(step: Step, context: StepContext): Promise<void> {
   await runStep(step, { ...context, again: true, tries: { misses: 0 }, solved: () => {} })
 }
 
-export async function runSteps(steps: Step[], teaching: Teaching): Promise<Outcome> {
+/** finale: итог после последнего шага. С него тоже возвращаются к шагам. */
+export async function runSteps(
+  steps: Step[],
+  teaching: Teaching,
+  finale?: () => Promise<void>,
+): Promise<Outcome> {
   const { desk, before = 0, lesson } = teaching
   const memories = steps.map((): Memory => ({ result: null, tries: { misses: 0 } }))
   let reach = 0
-  for (let i = 0; i < steps.length;) {
-    const [step, memory] = [steps[i]!, memories[i]!]
+  for (let i = 0; i < steps.length + (finale ? 1 : 0);) {
     const away = new AbortController()
     let next = i + 1
     reach = Math.max(reach, i)
@@ -46,6 +50,12 @@ export async function runSteps(steps: Step[], teaching: Teaching): Promise<Outco
       away.abort()
     }
     if (lesson) desk.state.setState({ walk: { reach, go } })
+    const [step, memory] = [steps[i], memories[i]]
+    if (!step || !memory) {
+      await desk.within(away.signal, finale!)
+      i = next
+      continue
+    }
     desk.table.lay(step.position)
     const context: StepContext = {
       ...teaching,

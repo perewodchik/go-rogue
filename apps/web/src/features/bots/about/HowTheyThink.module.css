@@ -1,0 +1,98 @@
+.lead {
+  max-width: 74ch;
+  margin-top: var(--s-8);
+  line-height: 1.5;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: var(--s-14);
+  margin: var(--s-20) 0 var(--s-24);
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  padding: var(--s-16) var(--s-20);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  counter-increment: step;
+}
+
+.steps b {
+  font-weight: 800;
+}
+
+.steps b::before {
+  content: counter(step) '. ';
+  color: var(--accent);
+}
+
+.steps p {
+  margin-top: var(--s-4);
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.scroll table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: var(--t-small);
+}
+
+.scroll :is(th, td) {
+  padding: var(--s-6) var(--s-14) var(--s-6) 0;
+  text-align: left;
+}
+
+.scroll thead th {
+  color: var(--soft);
+  font-weight: 700;
+}
+
+.scroll tbody tr {
+  border-top: 2px solid var(--line);
+}
+
+.scroll th > span {
+  --portrait: 32px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--s-10);
+  font-weight: 800;
+}
+
+.visits {
+  position: relative;
+  display: block;
+  width: 160px;
+  padding-bottom: var(--s-8);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.visits::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  border-radius: var(--r-6);
+  background: linear-gradient(90deg, var(--cloth) var(--share), var(--line) 0);
+}
+
+.note {
+  margin-top: var(--s-16);
+  color: var(--soft);
+  font-size: var(--t-small);
+  line-height: 1.45;
+}

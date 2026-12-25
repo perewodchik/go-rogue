@@ -1,14 +1,12 @@
-// Все записки на одной странице: глава это район, у района своя верёвка и свои цвета.
-import { personByName, people } from '@tropa/content'
+// Все записки на одной странице: глава это район, его рисунок лежит под карточками.
 import { useI18n } from '@tropa/i18n'
 import { cx, Icon } from '@tropa/ui'
 import { useLayoutEffect, useRef } from 'react'
 import { artUrl, type Saved } from '../../../model/index.ts'
-import book from '../Book.module.css'
-import { collected, colorOf, isFresh } from '../notes/collected.ts'
+import { collected, isFresh } from '../notes/collected.ts'
 import type { DraftChapter } from './draft-chapters.ts'
-import { Garland, type Hung } from './Garland.tsx'
 import { EmptyCard, NoteCard } from './NoteCard.tsx'
+import { Pile } from './Pile.tsx'
 import { Themed } from './Themed.tsx'
 import styles from './Wall.module.css'
 
@@ -21,7 +19,7 @@ export function Wall({ chapters, state }: { chapters: DraftChapter[]; state: Sav
   const place = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const page = place.current!.closest('main')!
-    // Верёвки меряют свою ширину и вешают листки сразу после этого.
+    // Стопка меряет свою ширину и раскладывает карточки сразу после этого.
     const frame = requestAnimationFrame(() => (page.scrollTop = lastTop))
     const remember = () => (lastTop = page.scrollTop)
     page.addEventListener('scroll', remember)
@@ -68,23 +66,21 @@ export function Wall({ chapters, state }: { chapters: DraftChapter[]; state: Sav
 function Chapter({ chapter, state }: { chapter: DraftChapter; state: Saved }) {
   const { t } = useI18n()
   const { name, district, all, have } = chapter
-  const items: Hung[] = [
+  const items = [
     ...have.map((note) => ({
       key: note.id,
-      color: colorOf(note),
       sheet: <NoteCard note={note} isFresh={isFresh(state, note)} />,
     })),
     ...waiting(chapter).map(([who, count]) => ({
       key: who,
-      color: people[personByName(who)!].color,
       sheet: <EmptyCard who={who} count={count} />,
     })),
   ]
   const isFull = have.length === all.length
   return (
     <Themed district={district} className={styles['chapter']} aria-label={t(name)}>
-      <div className={styles['place']}>
-        <img src={artUrl(district.picture)} alt="" />
+      <img src={artUrl(district.picture)} alt="" />
+      <header>
         <h2>{t(name)}</h2>
         <p className={cx(isFull && styles['full'])}>
           {isFull && <Icon name="tick" />}
@@ -95,9 +91,8 @@ function Chapter({ chapter, state }: { chapter: DraftChapter; state: Saved }) {
                 n: all.length,
               })}
         </p>
-        {!isFull && <p className={cx(book['hint'], styles['how'])}>{t('Записку отдают за победу.')}</p>}
-      </div>
-      <Garland items={items} label={t(name)} />
+      </header>
+      <Pile items={items} label={t(name)} />
     </Themed>
   )
 }

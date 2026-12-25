@@ -132,6 +132,15 @@ test('все замечания видит хозяин и его скрипт �
   expect((await owner.get('/api/remarks/more?no=99')).error).toBe('none')
   expect((await owner.post('/api/remarks/mark', { no: 'x', reply: '' })).error).toBe('type')
 
+  // Слова правит только хозяин, пустыми их не сделать.
+  const edited = { no, text: 'Кнопка уехала вниз' }
+  expect((await guest.post('/api/remarks/edit', edited)).error).toBe('none')
+  expect((await owner.post('/api/remarks/edit', { no, text: ' ' })).error).toBe('empty')
+  expect((await owner.post('/api/remarks/edit', { no: 99, text: 'Нет такого' })).error).toBe('none')
+  expect((await owner.post('/api/remarks/edit', edited)).error).toBeUndefined()
+  expect((await owner.get('/api/remarks'))['items']).toMatchObject([{ no, text: 'Кнопка уехала вниз' }])
+  expect(await owner.get(`/api/remarks/more?no=${no}`)).toMatchObject({ shot, ctx: { size: [1, 2] } })
+
   expect(await script([])).toContain('Ключа ещё нет')
   expect(await script(['key'], 'чужой\n')).not.toContain('запомнил')
   const { key: old } = await owner.post('/api/remarks/key')
@@ -148,6 +157,7 @@ test('все замечания видит хозяин и его скрипт �
   const bearer = { Authorization: `Bearer ${old}` }
   expect((await guest.ask('GET', '/api/journey/visits', undefined, bearer)).error).toBe('none')
   expect((await guest.post('/api/remarks/key', {}, bearer)).error).toBe('none')
+  expect((await guest.post('/api/remarks/edit', edited, bearer)).error).toBe('none')
   await owner.post('/api/remarks/key')
   expect(await script([])).toContain('Ключ не подошёл')
 })
@@ -171,4 +181,6 @@ test('замечания в облаке: список, снимок, ответ
   expect(await remarks.more(7)).toEqual({ shot: 't', ctx: 1 })
   expect(await remarks.mark(7, 'Готово')).toBe(true)
   expect(seen.at(-1)).toMatch(/^UPDATE tropa_remarks SET done = \$2 WHERE no = \$1/)
+  expect(await remarks.edit(7, 'Пока')).toBe(true)
+  expect(seen.at(-1)).toContain("jsonb_set(note::jsonb, '{text}', $2::jsonb)")
 })

@@ -83,6 +83,8 @@ export interface Api {
   'GET /api/remarks/more': Route<null, RemarkMore>
   /** reply: ответ автору. null возвращает замечание в открытые. */
   'POST /api/remarks/mark': Route<{ no: number; reply: string | null }, Nothing>
+  /** Исправить слова замечания. Только хозяин в своём аккаунте, ключом нельзя. */
+  'POST /api/remarks/edit': Route<{ no: number; text: string }, Nothing>
   /** Новый ключ для скрипта. Прежний сразу перестаёт работать. */
   'POST /api/remarks/key': Route<Nothing, { key: string }>
 

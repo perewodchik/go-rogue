@@ -30,6 +30,8 @@ export interface TableScreenProps {
    * sheet: на телефоне над ней лист, доске остаётся остальное место, см. useRoomAbove.
    */
   low?: 'strip' | 'sheet' | undefined
+  /** Урок и задачи: территория видна, даже если в партиях её прячут. */
+  teaches?: boolean
   /** Лист. */
   children: ReactNode
 }
@@ -41,15 +43,21 @@ function usePaint({ id, scene: home }: TableScreenProps['district']): void {
   useLayoutEffect(() => paintAs(id, top), [id, top])
 }
 
+function useLandShown({ table }: Desk, teaches = false): void {
+  const { land } = useSettings()
+  useEffect(() => table.setLandShown(teaches || land), [table, teaches, land])
+}
+
 /** Экран со столом: доска и лист рядом, на узком окне лист снизу. */
 export function TableScreen(props: TableScreenProps) {
-  const { desk, district, leaveLabel, onLeave, onKey, children } = props
+  const { desk, district, leaveLabel, onLeave, onKey, teaches, children } = props
   const isPhone = useIsPhone()
   const low = props.low === 'sheet' && !isPhone ? undefined : props.low
   const { t } = useI18n()
   const [choosing, setChoosing] = useState(false)
   const cheers = useStore(desk.state, (state) => state.cheers)
   usePaint(district)
+  useLandShown(desk, teaches)
   useEffect(() => sitAt(desk), [desk])
   const leave = () => {
     desk.leave()
@@ -88,7 +96,7 @@ export function TableScreen(props: TableScreenProps) {
       {/* В «Виде» стрелки выбирают образец. */}
       {choosing && (
         <div data-tray>
-          <LookTray onClose={() => setChoosing(false)} />
+          <LookTray teaches={teaches} onClose={() => setChoosing(false)} />
         </div>
       )}
       <OpenLook value={() => setChoosing(true)}>

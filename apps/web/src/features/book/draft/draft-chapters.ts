@@ -39,15 +39,23 @@ export function chapterAt(chapters: DraftChapter[], page: string | undefined): D
   return null
 }
 
+const routeOf = (note?: Note): Route => ({
+  screen: 'dev',
+  tool: 'notes',
+  ...(note && { page: String(numberOf(note)) }),
+})
+
 /** Ссылка внутри черновика: адрес новый, а вкладка не открывается заново. */
-export function toDraft(note?: Note) {
-  const route: Route = { screen: 'dev', tool: 'notes', ...(note && { page: String(numberOf(note)) }) }
+/** before: что показать перед переходом, например как лист уходит из стопки. */
+export function toDraft(note?: Note, before?: () => Promise<unknown>) {
+  const route = routeOf(note)
   return {
     href: hrefOf(formatRoute(route)),
     onClick(event: MouseEvent) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.button) return
       event.preventDefault()
-      turnTo(route)
+      if (before) void before().then(() => turnTo(route))
+      else turnTo(route)
     },
   }
 }

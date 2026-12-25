@@ -44,7 +44,7 @@ export function StudioScreen() {
         <Rack kind="theme" title={t('Цвета приложения')} note={t('На тропе цвет всегда задаёт район.')} />
         <section className={styles['comfort']}>
           <h2>{t('Удобство')}</h2>
-          <LookSwitches only={['coords', 'light', 'sound']} />
+          <LookSwitches only={['coords', 'light', 'land', 'sound']} />
         </section>
       </div>
     </div>

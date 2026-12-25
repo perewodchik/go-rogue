@@ -8,24 +8,33 @@ import { useLedger } from '../core/ledger.ts'
 import { everyPair, schedule } from '../core/schedule.ts'
 import { useArenaState } from '../use-arena.ts'
 import styles from './controls.module.css'
+import { Roster } from './Roster.tsx'
 import { SpeedChoice } from './SpeedChoice.tsx'
 
 interface Choice {
   mode: 'all' | 'pair'
+  /** Кто играет в турнире. */
+  chosen: PersonId[]
   one: PersonId
   two: PersonId
   each: number
 }
 /** Помнится, пока открыто приложение. */
-const useChoice = create<Choice>()(() => ({ mode: 'pair', one: ladder[0]!, two: ladder[1]!, each: 10 }))
+const useChoice = create<Choice>()(() => ({
+  mode: 'pair',
+  chosen: [...bots],
+  one: ladder[0]!,
+  two: ladder[1]!,
+  each: 10,
+}))
 const EACH = [2, 10, 20, 50].map((value) => ({ value, label: `${value}` }))
 
 /** Кого с кем посадить и сколько партий сыграть. */
 export function Setup({ arena, onStart }: { arena: Arena; onStart(): void }) {
   const { t } = useI18n()
-  const { mode, one, two, each } = useChoice()
+  const { mode, chosen, one, two, each } = useChoice()
   const { hasFailed } = useArenaState(arena)
-  const pairs = mode === 'all' ? everyPair(bots) : [[one, two] as const]
+  const pairs = mode === 'all' ? everyPair(chosen) : [[one, two] as const]
   const start = () => {
     void arena.start(schedule(pairs, each, useLedger.getState().games))
     onStart()
@@ -39,10 +48,12 @@ export function Setup({ arena, onStart }: { arena: Arena; onStart(): void }) {
         onChange={(mode) => useChoice.setState({ mode })}
         options={[
           { value: 'pair', label: t('Одна пара') },
-          { value: 'all', label: t('Все по кругу') },
+          { value: 'all', label: t('Турнир') },
         ]}
       />
-      {mode === 'pair' && (
+      {mode === 'all' ? (
+        <Roster chosen={chosen} onChange={(chosen) => useChoice.setState({ chosen })} />
+      ) : (
         <div className={styles['pair']}>
           <Pick label={t('Первый')} value={one} not={two} onPick={(one) => useChoice.setState({ one })} />
           <Pick label={t('Второй')} value={two} not={one} onPick={(two) => useChoice.setState({ two })} />
@@ -60,8 +71,10 @@ export function Setup({ arena, onStart }: { arena: Arena; onStart(): void }) {
       </div>
       <SpeedChoice arena={arena} />
       {hasFailed && <NoteBox tone="bad">{t('Счёт прервался. Попробуйте начать ещё раз.')}</NoteBox>}
-      <Button variant="primary" wide onClick={start}>
-        {t('Начать: {n} партия|Начать: {n} партии|Начать: {n} партий', { n: pairs.length * each })}
+      <Button variant="primary" wide disabled={!pairs.length} onClick={start}>
+        {pairs.length
+          ? t('Начать: {n} партия|Начать: {n} партии|Начать: {n} партий', { n: pairs.length * each })
+          : t('Выберите хотя бы двух')}
       </Button>
     </div>
   )

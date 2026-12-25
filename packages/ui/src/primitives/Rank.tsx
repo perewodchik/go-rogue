@@ -17,7 +17,12 @@ export interface RankProps {
 
 export function Rank({ label, level, max, part = 0, from }: RankProps) {
   return (
-    <i className={cx(styles['rank'], max <= OWN && styles['short'])} role="img" aria-label={label}>
+    <i
+      className={cx(styles['rank'], max <= OWN && styles['short'])}
+      role="img"
+      aria-label={label}
+      title={label}
+    >
       {Array.from({ length: max }, (_, i) => {
         const on = i < level
         const partial = i === level && part > 0

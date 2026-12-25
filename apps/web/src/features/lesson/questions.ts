@@ -7,9 +7,11 @@ import { type Answered, type Step, type StepContext, tellAnswer } from './teachi
 
 /** Вопрос с вариантами. */
 export async function choose(step: Step & { kind: 'choice' }, context: StepContext): Promise<Answered> {
-  const { desk, mentor, steps } = context
+  const { desk, lesson, mentor, steps } = context
   const { t } = i18n.now
   const title = t(step.question)
+  // Урок начинается с вопроса: мысль урока говорим вместе с ним.
+  const body = lesson && steps.at === 0 ? t(lesson.idea) : ''
   const why = t(step.explanation)
   for (const move of step.before) {
     await desk.sleep(420)
@@ -18,7 +20,7 @@ export async function choose(step: Step & { kind: 'choice' }, context: StepConte
   const count = (isAsking: boolean) => countFoot(step, desk, isAsking)
   const options = step.options.map((option) => t(option))
   const ask = (note?: string) =>
-    desk.ask({ mentor: { who: mentor }, title, note, tone: 'bad', options, steps, foot: count(true) })
+    desk.ask({ mentor: { who: mentor }, title, body, note, tone: 'bad', options, steps, foot: count(true) })
   let isWrong = false
   const right = { text: options[step.right]!, give: () => desk.choose(step.right) }
   while ((await desk.expecting(right, ask(isWrong ? why : undefined))) !== step.right) {

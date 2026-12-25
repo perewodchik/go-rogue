@@ -29,10 +29,10 @@
   font-weight: 800;
 }
 
-/* Комната в цветах района, листок висит в ней на двух верёвках. */
+/* Комната в цветах района, в ней лежит стопка листов. */
 .room {
   overflow: clip;
-  padding: var(--s-14) var(--s-40) var(--s-32);
+  padding: var(--s-14) var(--s-20) var(--s-40);
   border-radius: var(--r-28);
   background: var(--ground);
   color: var(--ink);
@@ -43,22 +43,48 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--s-40);
-  max-width: 1240px;
-  margin: 0 auto;
+  min-height: 100%;
   padding: var(--s-28);
   border-radius: var(--r-28);
   background: var(--paper);
   box-shadow: 0 var(--lift-7) 0 var(--edge);
 }
 
-.sheet::before {
-  content: '';
+/* Слева и справа место для соседних листов: у них виден только край. */
+.stack {
+  --peek: 68px;
+
+  position: relative;
+  isolation: isolate;
+  max-width: 1376px;
+  margin: 0 auto;
+  padding: 0 var(--peek);
+}
+
+.upper {
+  position: relative;
+  z-index: var(--z-content);
+  border-radius: var(--r-28);
+  box-shadow: 6px 0 22px rgb(0 0 0 / 16%);
+}
+
+.under,
+.deep {
   position: absolute;
-  right: 25%;
-  bottom: 100%;
-  left: 25%;
-  height: 70px;
-  background: linear-gradient(90deg, var(--rope) 3px, transparent 0 calc(100% - 3px), var(--rope) 0);
+  inset: 0 var(--peek);
+  border-radius: var(--r-28);
+  transform: translate(54px, 10px) rotate(0.9deg);
+}
+
+/* Нижний лист может быть длиннее верхнего: лишнее не показываем. */
+.under {
+  overflow: clip;
+  overflow-clip-margin: 8px;
+}
+
+.deep {
+  background: color-mix(in srgb, var(--paper), var(--edge) 40%);
+  transform: translate(62px, 20px) rotate(1.9deg);
 }
 
 .side {
@@ -81,7 +107,7 @@
 .text {
   display: flex;
   flex-direction: column;
-  padding: var(--s-12) var(--s-12) 0 0;
+  padding: var(--s-12) var(--s-32) 0 0;
 }
 
 .quote {
@@ -192,48 +218,57 @@
   width: min(86%, 380px);
 }
 
-.near {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--s-12);
-  max-width: 1240px;
-  margin: var(--s-28) auto 0;
-}
-
 .neighbour {
-  --portrait: 40px;
-
+  position: absolute;
+  z-index: var(--z-raised);
+  top: 0;
+  bottom: 0;
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: var(--s-12);
-  min-height: 56px;
-  padding: var(--s-8) var(--s-20) var(--s-8) var(--s-12);
-  border-radius: var(--r-16);
-  background: var(--paper);
+  width: 54px;
+  padding: var(--s-28) 0;
+  color: var(--ink);
   text-decoration: none;
-  line-height: 1.25;
-  box-shadow: 0 var(--lift-5) 0 var(--edge);
-  transition: background var(--time-hover);
-}
-
-.neighbour:hover {
-  background: var(--paper2);
-}
-
-.neighbour b {
-  font-weight: 800;
 }
 
 .neighbour svg {
-  width: 24px;
-  height: 24px;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  transition: translate var(--time-hover);
+}
+
+.neighbour b {
+  overflow: hidden;
+  font-size: var(--t-ui);
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
 }
 
 .next {
-  flex-direction: row-reverse;
-  margin-left: auto;
-  padding: var(--s-8) var(--s-12) var(--s-8) var(--s-20);
+  right: 6px;
+}
+
+.next:hover svg {
+  translate: 4px 0;
+}
+
+/* Прочитанные листы сложены слева: от них только край. */
+.back {
+  left: 6px;
+}
+
+.back:hover svg {
+  translate: -4px 0;
+}
+
+.back b {
+  color: var(--soft);
+  rotate: 180deg;
 }
 
 /* Одна колонка: сначала доска, под ней текст. */
@@ -272,14 +307,61 @@
     padding: var(--s-10) var(--s-8) var(--s-20);
   }
 
+  /* Краям листов на телефоне места нет: нижний чуть виден, а листают кнопками под стопкой. */
+  .stack {
+    --peek: 0;
+
+    padding-right: var(--s-12);
+  }
+
+  .under,
+  .deep {
+    inset: 0 var(--s-12) 72px 0;
+  }
+
+  .under {
+    transform: translate(8px, 8px) rotate(0.7deg);
+  }
+
+  .deep {
+    transform: translate(10px, 14px) rotate(1.4deg);
+  }
+
+  .stack nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-10);
+    margin-top: var(--s-28);
+  }
+
+  .neighbour {
+    position: static;
+    flex-direction: row;
+    width: auto;
+    min-height: 56px;
+    padding: var(--s-6) var(--s-10);
+    border-radius: var(--r-16);
+    background: var(--paper);
+    line-height: 1.2;
+    box-shadow: 0 var(--lift-4) 0 var(--edge);
+  }
+
+  .neighbour b {
+    font-size: var(--t-small);
+    rotate: none;
+    white-space: normal;
+    writing-mode: horizontal-tb;
+  }
+
+  .next {
+    flex-direction: row-reverse;
+    grid-column: 2;
+    text-align: right;
+  }
+
   .sheet {
     padding: var(--s-12);
     border-radius: var(--r-24);
-  }
-
-  /* Строка над листком занята надписями: от верёвок виден только конец. */
-  .sheet::before {
-    height: var(--s-16);
   }
 
   .text {
@@ -288,9 +370,5 @@
 
   .text h1 {
     font-size: var(--t-title-m);
-  }
-
-  .neighbour {
-    width: 100%;
   }
 }

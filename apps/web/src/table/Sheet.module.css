@@ -31,6 +31,13 @@
   margin: calc(var(--s-6) * -1) 0;
 }
 
+/* В итоге урока справа лежит камень-награда: шаги встают своей строкой над ним. */
+.stepped:has(> .top) > .steps {
+  position: static;
+  justify-content: flex-start;
+  max-width: none;
+}
+
 /* Дополнительные дороги после урока. Главная кнопка ниже и заметнее. */
 .links {
   display: flex;

@@ -1,0 +1,125 @@
+// Как устроены боты: общий порядок решения и чем один отличается от другого. Числа берём из самого движка.
+import { people, type PersonId } from '@tropa/content'
+import type { Style } from '@tropa/engine'
+import { useI18n } from '@tropa/i18n'
+import { Portrait } from '@tropa/ui'
+import type { CSSProperties } from 'react'
+import { faceOf } from '../../../model/index.ts'
+import { bots, styleOf } from '../core/bots.ts'
+import styles from './HowTheyThink.module.css'
+
+type Translate = ReturnType<typeof useI18n>['t']
+
+export function HowTheyThink() {
+  const { t } = useI18n()
+  const steps = [
+    [t('Пустой угол'), t('Пока на доске есть свободный угол, бот занимает его сразу, без раздумий.')],
+    [
+      t('Перебор вариантов'),
+      t(
+        'Потом он пробует ходы и каждый вариант мысленно доигрывает до конца. Это поиск Монте-Карло. Ходы, которые чаще ведут к победе, он проверяет чаще.',
+      ),
+    ],
+    [
+      t('Характер'),
+      t(
+        'Ещё до перебора одни ходы нравятся ему больше других: дать атари, разрезать, соединиться. Поэтому боты играют по-разному.',
+      ),
+    ],
+    [
+      t('Выбор'),
+      t(
+        'Бот играет ход, который проверил больше всего раз. Слабые боты иногда нарочно берут второй или третий.',
+      ),
+    ],
+  ]
+  return (
+    <>
+      <h2>{t('Как думают боты')}</h2>
+      <p className={styles['lead']}>
+        {t(
+          'У всех один движок, он работает прямо в браузере. Нейросети в нём нет. Силу задаёт число вариантов на ход, а не время: на медленном устройстве бот думает дольше, но играет так же.',
+        )}
+      </p>
+      <ol className={styles['steps']}>
+        {steps.map(([title, text]) => (
+          <li key={title}>
+            <b>{title}</b>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+      <BotTable />
+      <p className={styles['note']}>
+        {t(
+          'Партия идёт на доске 9×9. Коми 6,5. После 36-го хода бот сдаётся, если видит меньше пяти шансов из ста.',
+        )}
+      </p>
+    </>
+  )
+}
+
+function BotTable() {
+  const { t } = useI18n()
+  return (
+    <div className={styles['scroll']} tabIndex={0} role="group" aria-label={t('Чем боты отличаются')}>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">{t('Бот')}</th>
+            <th scope="col">{t('Вариантов на ход')}</th>
+            <th scope="col">{t('Как доигрывает')}</th>
+            <th scope="col">{t('Берёт не лучший ход')}</th>
+            <th scope="col">{t('К чему тянется')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {bots.map((id) => (
+            <BotRow key={id} id={id} />
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+const MOST = Math.max(...bots.map((id) => styleOf(id).visits))
+
+function BotRow({ id }: { id: PersonId }) {
+  const { t, num } = useI18n()
+  const style = styleOf(id)
+  const { visits, wise, slack } = style
+  // Числа отличаются в сотни раз: полоска растёт по порядку величины.
+  const share = Math.log(visits) / Math.log(MOST)
+  return (
+    <tr>
+      <th scope="row">
+        <span>
+          <Portrait {...faceOf(id)} />
+          {t(people[id].name)}
+        </span>
+      </th>
+      <td>
+        <span className={styles['visits']} style={{ '--share': `${share * 100}%` } as CSSProperties}>
+          {num(visits)}
+        </span>
+      </td>
+      <td>{wise ? t('Разумными ходами') : t('Случайными ходами')}</td>
+      <td>{slack ? t('В {n}% случаев', { n: Math.round(slack * 100) }) : t('Никогда')}</td>
+      <td>{tastesOf(style, t).join(', ')}</td>
+    </tr>
+  )
+}
+
+/** Вкусы, которые заметны на доске. */
+function tastesOf({ atari, cut, solid, height = 0 }: Style, t: Translate): string[] {
+  const tastes = [
+    atari >= 2 && t('давать атари'),
+    cut >= 2 && t('резать'),
+    solid >= 1 && t('соединять свои камни'),
+    solid < 0 && t('ставить камни врозь'),
+    height > 0 && t('играть к центру'),
+    height < 0 && t('играть в углы'),
+  ].filter((taste) => taste !== false)
+  return tastes.length ? tastes : [t('ни к чему особенно')]
+}

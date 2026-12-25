@@ -82,6 +82,17 @@
   gap: var(--s-14);
 }
 
+.way {
+  display: grid;
+  line-height: 1.2;
+}
+
+.way small {
+  font-size: var(--t-caption);
+  font-weight: 700;
+  opacity: 0.8;
+}
+
 /* Лист под доской невысокий: счёт поджимается, чтобы обе строки было видно сразу. */
 @media (max-width: 760px), (max-aspect-ratio: 1/1), (max-height: 560px) {
   .count {

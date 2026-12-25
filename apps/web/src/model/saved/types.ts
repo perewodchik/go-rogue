@@ -62,6 +62,8 @@ export interface Settings {
   coords: boolean
   sound: boolean
   light: boolean
+  /** Закрашивать территорию в партиях. В уроках она видна всегда. */
+  land: boolean
 }
 /** Где человек остановился в книге. */
 export interface Bookmark {

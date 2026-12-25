@@ -1,6 +1,6 @@
 // Черновик курса: список занятий и одно занятие целиком. В игре его пока нет.
 import { Banner, Button, cx, NoteBox } from '@tropa/ui'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Section } from '../parts/Section.tsx'
 import styles from './course.module.css'
 import { FigureBoard } from './FigureBoard.tsx'
@@ -13,6 +13,13 @@ const SHOWN = 2
 
 export function CoursePage() {
   const lesson = useRef<HTMLDivElement>(null)
+  const list = useRef<HTMLDivElement>(null)
+  const [picked, pick] = useState(SHOWN)
+  const next = LESSONS[SHOWN + 1]!
+  const goNext = () => {
+    pick(SHOWN + 1)
+    list.current!.scrollIntoView({ block: 'start' })
+  }
   return (
     <>
       <Banner>
@@ -24,9 +31,11 @@ export function CoursePage() {
           {`Открыть занятие ${SHOWN + 1}`}
         </Button>
       </Banner>
-      <Section name="Занятия курса" about="Проходят по порядку. Третье нарисовано ниже целиком.">
-        <Lessons />
-      </Section>
+      <div ref={list} className={styles['lesson']}>
+        <Section name="Занятия курса" about="Проходят по порядку. Третье нарисовано ниже целиком.">
+          <Lessons picked={picked} onPick={pick} />
+        </Section>
+      </div>
       <div ref={lesson} className={styles['lesson']}>
         <Section name={LESSONS[SHOWN]!.title} about={LEAD}>
           <Theory />
@@ -45,16 +54,36 @@ export function CoursePage() {
           ))}
         </ol>
       </Section>
+      <Banner>
+        <div>
+          <h2>{`Дальше: ${next.title}`}</h2>
+          <p>{next.about}</p>
+        </div>
+        <Button variant="primary" onClick={goNext}>
+          {`К занятию ${SHOWN + 2}`}
+        </Button>
+      </Banner>
     </>
   )
 }
 
-const Lessons = () => (
+/** Занятия карточками. На телефоне видны только номера, а слова одного, которое выбрали. */
+const Lessons = ({ picked, onPick }: { picked: number; onPick(lesson: number): void }) => (
   <ol className={styles['lessons']}>
     {LESSONS.map(({ title, about }, i) => (
-      <li key={title} className={cx(i < SHOWN && styles['done'], i === SHOWN && styles['now'])}>
-        <h3>{title}</h3>
-        <p>{about}</p>
+      <li key={title} className={cx(i < SHOWN && styles['done'], i === picked && styles['now'])}>
+        <button
+          type="button"
+          aria-pressed={i === picked}
+          aria-label={`Занятие ${i + 1}: ${title}`}
+          onClick={() => onPick(i)}
+        >
+          {i + 1}
+        </button>
+        <div>
+          <h3>{title}</h3>
+          <p>{about}</p>
+        </div>
       </li>
     ))}
   </ol>

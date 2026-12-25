@@ -63,3 +63,23 @@ test('пауза держит партию, уход с вкладки её пр
   await expect(button(page, /^Начать: /)).toBeVisible()
   expect(await saved(page)).toBe(0)
 })
+
+test('Замечание 77: в турнире играют только те, кого выбрали, а ниже сказано, как боты думают', async ({
+  open,
+}) => {
+  const page = await open({ hash: 'dev/bots' })
+  await choose(page, 'Кого с кем', 'Турнир').click()
+  await choose(page, 'Партий', '2').click()
+  const roster = main(page).getByRole('group', { name: 'Кто участвует' })
+  await expect(roster.getByRole('button', { pressed: true })).toHaveCount(13)
+  await button(page, 'Снять всех').click()
+  await expect(button(page, 'Выберите хотя бы двух')).toBeDisabled()
+  for (const name of ['Мика', 'Горо', 'Тома']) await roster.getByRole('button', { name }).click()
+  await expect(main(page).getByText('Участвуют: 3 из 13')).toBeVisible()
+  // Три пары по две партии.
+  await expect(button(page, 'Начать: 6 партий')).toBeEnabled()
+  await roster.getByRole('button', { name: 'Тома' }).click()
+  await expect(button(page, 'Начать: 2 партии')).toBeEnabled()
+  const table = main(page).getByRole('group', { name: 'Чем боты отличаются' })
+  await expect(table.getByRole('row', { name: /^Мика 45 / })).toContainText('В 50% случаев')
+})

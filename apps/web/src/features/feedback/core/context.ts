@@ -54,7 +54,7 @@ export function describeScreen() {
   const { route } = getPlace()
   const [tab, ...args] = formatRoute(route).split('/')
   const saved = getSaved()
-  const { theme, scene, board, stones, coords, light, sound } = saved.set
+  const { theme, scene, board, stones, coords, light, land, sound } = saved.set
   const main = document.querySelector('main')
   return {
     tab,
@@ -69,7 +69,7 @@ export function describeScreen() {
     lang: i18n.now.lang,
     theme: document.documentElement.dataset['theme'],
     tone: document.documentElement.dataset['tone'],
-    set: { theme, scene, board, stones, coords, light, sound },
+    set: { theme, scene, board, stones, coords, light, land, sound },
     calm: prefersCalm(),
     browser: navigator.userAgent,
     server: isOnline(),
