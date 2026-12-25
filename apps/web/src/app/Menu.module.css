@@ -275,6 +275,15 @@
     background: linear-gradient(var(--cloth2) 5px, transparent 0), var(--cloth);
   }
 
+  /* Ткань продолжается ниже края: пока браузер двигает свои панели, под меню не видно просвета. */
+  .menu::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 120px;
+    background: var(--cloth);
+  }
+
   .away {
     transform: translateY(110%);
   }

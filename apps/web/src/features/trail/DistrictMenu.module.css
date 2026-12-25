@@ -1,6 +1,7 @@
 .menu {
   position: relative;
-  grid-column: 2;
+  /* По ширине названия: нажатие рядом с ним закрывает список. */
+  justify-self: center;
 }
 .menu h1 button {
   position: relative;

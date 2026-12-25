@@ -1,6 +1,7 @@
 .vista {
   --gutter: 42px;
-  --hop: 44px;
+  /* Поля и зазоры вокруг названия рядом с карточкой шага. */
+  --around: 94px;
 
   position: relative;
   background: var(--sky);
@@ -35,16 +36,6 @@
     0 0 5px var(--sky),
     0 0 12px var(--sky);
 }
-.title > div {
-  display: grid;
-  /* Место под стрелку есть с обеих сторон, даже если район крайний: название не сдвигается. */
-  grid-template-columns: minmax(var(--hop), 1fr) auto minmax(var(--hop), 1fr);
-  align-items: center;
-  gap: var(--s-16);
-}
-.title .hop:first-child {
-  justify-self: end;
-}
 .vista h1 {
   font-size: clamp(var(--t-title-l), 3.7vw, var(--t-60));
   text-wrap: balance;
@@ -63,25 +54,6 @@
   background: currentColor;
   opacity: 0.45;
 }
-.hop {
-  flex: none;
-  text-shadow: none;
-  width: var(--hop);
-  height: var(--hop);
-  display: grid;
-  place-items: center;
-  border-radius: var(--r-round);
-  background: var(--paper);
-  box-shadow: 0 var(--lift-3) 0 var(--edge);
-}
-.hop:hover {
-  background: var(--paper2);
-}
-.hop svg {
-  width: 18px;
-  height: 18px;
-}
-
 .flying {
   background: none;
 }
@@ -98,7 +70,7 @@
   }
   /* Справа карточка шага: самое длинное русское название со стрелкой помещается между полями в одну строку. */
   .vista h1 {
-    font-size: clamp(var(--t-title-l), min(3.7vw, 0.9 * (10.7vw - 2 * var(--hop) - var(--s-6))), var(--t-60));
+    font-size: clamp(var(--t-title-l), min(3.7vw, 0.9 * (10.7vw - var(--around))), var(--t-60));
   }
 }
 @media (max-width: 1239px) {
@@ -109,16 +81,12 @@
 @media (max-width: 760px) {
   .vista {
     --gutter: 16px;
-    --hop: 40px;
   }
   .title {
     top: 18px;
   }
   .vista h1 {
     font-size: var(--t-title-m);
-  }
-  .title > div {
-    gap: var(--s-4);
   }
   .vista p {
     font-size: var(--t-small);

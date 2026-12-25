@@ -26,8 +26,8 @@ export function DistrictMenu({ here, state, onTravel }: { here: District; state:
   useEffect(() => {
     if (!isOpen) return
     root.current!.querySelector<HTMLElement>('[aria-current]')?.focus({ preventScroll: true })
-    const onOutside = ({ target }: Event) => {
-      if (!root.current!.contains(target as Node)) setIsOpen(false)
+    const onOutside = (event: Event) => {
+      if (isAway(event, root.current!)) setIsOpen(false)
     }
     // И щелчок мимо, и Tab за край списка.
     for (const event of OUTSIDE) document.addEventListener(event, onOutside)
@@ -70,6 +70,12 @@ export function DistrictMenu({ here, state, onTravel }: { here: District; state:
   )
 }
 const OUTSIDE = ['pointerdown', 'focusin'] as const
+
+/** iPhone на касание названия отдаёт фокус всей странице. Это не уход: иначе нажатие откроет список снова. */
+function isAway({ type, target }: Event, menu: HTMLElement): boolean {
+  const place = target as Node
+  return !menu.contains(place) && !(type === 'focusin' && place.contains(menu))
+}
 
 /** Стрелки ходят по списку, но не выбирают: выбор уводит на другую страницу. */
 function walk(event: KeyboardEvent<HTMLElement>): void {

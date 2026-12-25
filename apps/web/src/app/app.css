@@ -1,8 +1,10 @@
 @import url('@tropa/ui/styles.css');
 
 /* Прокручиваются сами экраны, а не окно. */
+html,
 body {
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 /* Место под меню сверху, на телефоне под полосу снизу. */
@@ -15,5 +17,10 @@ body {
   :root {
     --top: 0px;
     --foot: 70px;
+  }
+
+  /* iPhone красит этим цветом полосу под страницей. Она продолжает меню, а не висит под ним отдельно. */
+  html {
+    background: var(--cloth);
   }
 }

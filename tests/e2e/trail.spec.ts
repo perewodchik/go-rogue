@@ -147,7 +147,11 @@ test('Т-9 сквозь ворота вперёд, назад и через не
   await expect(main(page)).toHaveJSProperty('inert', false)
   expect(await main(page).evaluate((element) => element.scrollTop)).toBe(0)
 
-  await main(page).getByRole('button', { name: 'Чайная у станции', exact: true }).click()
+  await title.getByRole('button').click()
+  await main(page)
+    .getByRole('dialog')
+    .getByRole('button', { name: /^Чайная у станции/ })
+    .click()
   await expect(title).toHaveText('Чайная у станции')
   await expect(main(page)).toHaveJSProperty('inert', false)
   await expect(main(page).getByRole('button', { name: 'Заглянуть вперёд' })).toBeInViewport()

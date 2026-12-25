@@ -1,6 +1,6 @@
-import { type District, districts } from '@tropa/content'
+import type { District } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { cx, Icon } from '@tropa/ui'
+import { cx } from '@tropa/ui'
 import type { CSSProperties } from 'react'
 import { artUrl, type Saved, stagesOf } from '../../model/index.ts'
 import type { Frame, Vista as Seat } from './layout/frame.ts'
@@ -28,9 +28,6 @@ export function Vista(props: {
     '--right': `${frame.right}px`,
     height: seat.low,
   } as CSSProperties
-  const hop = (to: District | undefined, icon: 'prev' | 'next') =>
-    !!to && !frame.left && <Hop to={to} icon={icon} onTravel={onTravel} />
-  const at = districts.indexOf(district)
   return (
     <header className={cx(styles['vista'], isFlying && styles['flying'])} style={place}>
       <div className={styles['window']}>
@@ -43,11 +40,7 @@ export function Vista(props: {
         />
       </div>
       <div className={styles['title']} data-title>
-        <div>
-          {hop(districts[at - 1], 'prev')}
-          <DistrictMenu here={district} state={state} onTravel={(to) => onTravel?.(to)} />
-          {hop(districts[at + 1], 'next')}
-        </div>
+        <DistrictMenu here={district} state={state} onTravel={(to) => onTravel?.(to)} />
         <p>
           {t('{k} кю', { k: kyuRange(district) })}
           <i />
@@ -75,19 +68,3 @@ const Mirrors = ({ district, seat }: { district: District; seat: Seat }) =>
   ))
 const kyuRange = (district: District): string =>
   district.id === 'salon' ? '6–2' : stagesOf(district)[0]!.kyu.replace(/\s*кю$/, '')
-
-function Hop({ to, icon, onTravel }: { to: District; icon: 'prev' | 'next'; onTravel?: Travel }) {
-  const { t } = useI18n()
-  const name = t(to.name)
-  return (
-    <button
-      type="button"
-      className={styles['hop']}
-      aria-label={name}
-      title={name}
-      onClick={() => onTravel?.(to)}
-    >
-      <Icon name={icon} />
-    </button>
-  )
-}
