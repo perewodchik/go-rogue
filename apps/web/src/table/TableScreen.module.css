@@ -24,8 +24,12 @@
 .desk {
   position: absolute;
   inset: 0;
-  cursor: pointer;
   touch-action: manipulation;
+}
+
+/* Рука только там, где нажатие что-то сделает: стол занимает весь экран, и под листом тоже он. */
+.desk[data-can] {
+  cursor: pointer;
 }
 
 .desk:focus {

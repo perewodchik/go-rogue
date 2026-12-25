@@ -1,33 +1,27 @@
 // Из чего состоит урок: диаграммы, частая ошибка, проверка себя, шаги для приложения.
 import { type Color, coordsOf, otherColor, type Point, pointAt } from '@tropa/go'
 import { problems } from './lessons.ts'
-import type { Check, Diagram, Extra, Lesson, MoveText, Problem } from './types.ts'
+import type {
+  Check,
+  Diagram,
+  ExerciseRef,
+  Extra,
+  Lesson,
+  LessonStep,
+  MoveText,
+  Problem,
+  SolveStep,
+} from './types.ts'
+import { onWholeBoard } from './whole-board.ts'
 
-/** Где искать решённое неверно: задача урока или его шаг. В таком виде ошибка лежит в прогрессе. */
-export type ExerciseRef = { lesson: string; i: number } | { lesson: string; step: number }
+export type { ExerciseRef, LessonStep, SolveStep }
 
-interface StepBase {
-  position: Diagram
-  /** Нет у шагов, где только показывают. */
-  ref?: ExerciseRef
-}
-export interface SolveStep extends StepBase {
-  kind: 'solve'
-  /** Верный ход за ходом. Чужие ходы доска делает сама. */
-  line: MoveText[]
-  alternatives: MoveText[][]
-  answers: Color
-  /** Условие. У проверки себя вместо него goal: одна цель без слов о том, чей ход. */
-  task?: string
-  goal?: string
-}
-export type LessonStep =
-  | (StepBase & { kind: 'show'; trap?: true })
-  | SolveStep
-  | (StepBase & Omit<Extract<Extra, { kind: 'choice' }>, 'position'>)
-  | (StepBase & Omit<Extract<Extra, { kind: 'dead' }>, 'position'>)
+/** Шаги для урока: позиции стоят на целой доске. */
+export const lessonSteps = (lesson: Lesson): LessonStep[] =>
+  sourceSteps(lesson).map((step, i) => onWholeBoard(step, lesson.id, i))
 
-export function lessonSteps(lesson: Lesson): LessonStep[] {
+/** Те же шаги на досках, как в материалах. */
+export function sourceSteps(lesson: Lesson): LessonStep[] {
   const steps: LessonStep[] = lesson.diagrams.map((position) => ({ kind: 'show', position }))
   if (lesson.trap) steps.push({ kind: 'show', position: lesson.trap, trap: true })
   steps.push(...lesson.checks.map((check, i) => checkStep(lesson, check, i)))
@@ -41,6 +35,9 @@ export function lessonSteps(lesson: Lesson): LessonStep[] {
 }
 
 export const problemSteps = (lesson: string): SolveStep[] =>
+  sourceProblems(lesson).map((step) => onWholeBoard(step, '', 0))
+
+export const sourceProblems = (lesson: string): SolveStep[] =>
   (problems[lesson] ?? []).map((problem, i) => problemStep(problem, { lesson, i }))
 
 function problemStep({ size, black, white, line, alternatives, task }: Problem, ref: ExerciseRef): SolveStep {

@@ -59,10 +59,19 @@ export async function teachLesson(desk: Desk, stop: RouteStep): Promise<void> {
     body: withDot(t(lesson.skill)),
     note: outcomeText(outcome),
     foot: topic && (() => <RankedTopic brief topic={topic} from={was!} />),
-    alt: more?.label,
+    alt: more?.isQuiet ? undefined : more?.label,
+    links: [
+      { choice: 'again', label: t('Пройти заново'), icon: 'again' },
+      ...(more?.isQuiet ? [{ choice: 'alt', label: more.label, icon: 'page' } as const] : []),
+    ],
     go: next ? nextLabel(next) : t('На тропу'),
+    onward: !!next,
   })
   if (answer === 'alt') return more!.go()
+  if (answer === 'again') {
+    close()
+    return open({ kind: 'step', step: stop.id })
+  }
   if (!next) return close()
   close({ screen: 'trail' })
   if (next.kind === 'branch') openStop(next.stop)
@@ -78,17 +87,17 @@ function pastBranch(next: NextStop) {
     close({ screen: 'trail' })
     open({ kind: 'step', step: onward.id })
   }
-  return { label: i18n.now.t('Пропустить и идти дальше'), go }
+  return { label: i18n.now.t('Пропустить и идти дальше'), go, isQuiet: false }
 }
 
-/** Второй, негромкий выход: закрепить тему задачами, а если они решены, прочитать страницу учебника. */
+/** Второй выход: закрепить тему задачами, а если они решены, прочитать страницу учебника. Она негромкая. */
 function secondWay(topic: Topic) {
   const { t } = i18n.now
   const state = getSaved()
   const left = chooseTasks(state, topic).some((ref) => !isSolved(state, topic.id, ref))
   return left
-    ? { label: t('Задачи по теме'), go: () => open({ kind: 'topic', topic: topic.id }) }
-    : { label: t('Страница учебника'), go: () => close(manualPage(topic)) }
+    ? { label: t('Задачи по теме'), go: () => open({ kind: 'topic', topic: topic.id }), isQuiet: false }
+    : { label: t('Страница учебника'), go: () => close(manualPage(topic)), isQuiet: true }
 }
 
 function nextLabel(ahead: NextStop): string {

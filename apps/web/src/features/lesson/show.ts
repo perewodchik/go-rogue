@@ -1,9 +1,14 @@
 import type { Diagram } from '@tropa/content'
 import type { Color, Point } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
-import { marksOf, type SheetContent } from '../../table/index.ts'
+import type { Mark } from '@tropa/board'
+import { type Desk, marksOf, type SheetContent } from '../../table/index.ts'
+import { countFoot } from './count-foot.tsx'
+import { standAfter } from './stand-after.ts'
 import type { Step, StepContext } from './teaching.ts'
 import { nextText, withDot } from './texts.ts'
+
+type ShowStep = Step & { kind: 'show' }
 
 /** Столько ходов человек ставит сам. Длиннее: показываем. */
 const BY_HAND = 3
@@ -11,29 +16,46 @@ const BY_HAND = 3
 const colorOf = (move: string) => move[0] as Color
 const pointOf = (move: string): Point => move.slice(1)
 
-/** Объяснение: диаграмма и слова учителя. */
-export async function show(step: Step & { kind: 'show' }, context: StepContext): Promise<'shown'> {
-  const { desk, lesson, steps, mentor } = context
+/** Слова учителя к диаграмме. */
+function sheetOf(step: ShowStep, { desk, lesson, steps, mentor }: StepContext): SheetContent {
   const { t } = i18n.now
-  const { position } = step
-  const text = withDot(t(position.text))
+  const { count, text: about } = step.position
+  // Числа теперь стоят на доске и в таблице: повторять их словами незачем.
+  const text = count ? '' : withDot(t(about))
   const opening = lesson && steps.at === 0
-  const sheet: SheetContent = {
+  return {
     mentor: { who: mentor, warning: step.trap && t('Осторожно') },
     title: lesson && t(lesson.title),
     body: opening ? t(lesson.idea) : text,
     note: opening ? text : '',
+    foot: countFoot(step, desk),
     steps,
   }
+}
+
+/** Объяснение: диаграмма и слова учителя. isSeen: сюда вернулись, ходы уже на доске. */
+export async function show(step: ShowStep, context: StepContext, isSeen = false): Promise<'shown'> {
+  const { desk, last } = context
+  const { position } = step
+  const sheet = sheetOf(step, context)
   const long = position.moves.length > BY_HAND
-  for (;;) {
-    if (long) await playAll(position, sheet, context)
+  const canRepeat = long || (isSeen && !!position.moves.length)
+  for (let isPlayed = isSeen; ; isPlayed = false) {
+    if (isPlayed) standPlayed(position, long, context)
+    else if (long) await playAll(position, sheet, context)
     else await playByHand(position, sheet, context)
-    const alt = long ? t('Показать ещё раз') : undefined
-    const answer = await desk.ask({ ...sheet, go: nextText(context.last), alt })
+    const alt = canRepeat ? i18n.now.t('Показать ещё раз') : undefined
+    const answer = await desk.ask({ ...sheet, go: nextText(last), onward: !last, alt })
     if (answer !== 'alt') return 'shown'
     desk.table.lay(position)
   }
+}
+
+/** Диаграмма, на которой ходы уже сделаны. */
+function standPlayed(position: Diagram, isNumbered: boolean, { desk }: StepContext): void {
+  if (!position.moves.length) return
+  standAfter(desk, position, position.moves)
+  desk.table.marks(isNumbered ? numbered(desk, position, position.moves.length) : marksOf(position))
 }
 
 async function playByHand(position: Diagram, sheet: SheetContent, { desk }: StepContext): Promise<void> {
@@ -65,11 +87,16 @@ async function playAll(position: Diagram, sheet: SheetContent, { desk }: StepCon
   await desk.sleep(600)
   for (const [i, move] of position.moves.entries()) {
     await table.put(pointOf(move), colorOf(move))
-    const numbers = position.moves
-      .slice(0, i + 1)
-      .map((played, k) => ({ point: pointOf(played), kind: 'text', text: String(k + 1) }) as const)
-      .filter(({ point }) => table.at(point))
-    table.marks([...marksOf(position), ...numbers])
+    table.marks(numbered(desk, position, i + 1))
     await desk.sleep(430)
   }
+}
+
+/** Метки диаграммы и номера первых count ходов. Снятым камням номер не нужен. */
+function numbered({ table }: Desk, position: Diagram, count: number): Mark[] {
+  const numbers = position.moves
+    .slice(0, count)
+    .map((played, k) => ({ point: pointOf(played), kind: 'text', text: String(k + 1) }) as const)
+    .filter(({ point }) => table.at(point))
+  return [...marksOf(position), ...numbers]
 }

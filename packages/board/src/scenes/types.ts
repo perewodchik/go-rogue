@@ -3,7 +3,7 @@ import type { BoardOptions, BoardSettings, PlaceOptions } from '../view/BoardVie
 import type { View } from '../view/crop.ts'
 import type { Spot } from '../view/frame.ts'
 import type { Mark } from '../view/marks.ts'
-import type { Territory } from '../view/top.ts'
+import type { Territory } from '../view/land.ts'
 
 /** Чьи чаши стоят у доски и сколько камней каждый снял. */
 export interface Bowls {

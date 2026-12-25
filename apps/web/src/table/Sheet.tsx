@@ -1,7 +1,7 @@
 import { people } from '@tropa/content'
 import type { Color } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
-import { Button, cx, Mentor, NoteBox, StepDots, StoneDot } from '@tropa/ui'
+import { Button, cx, Icon, Mentor, NoteBox, StepDots, StoneDot } from '@tropa/ui'
 import { type ReactNode, useEffect, useRef } from 'react'
 import { useStore } from 'zustand'
 import { faceOf } from '../model/index.ts'
@@ -60,15 +60,58 @@ function Words({ title, body, note, tone }: SheetContent) {
   )
 }
 
-function Buttons({ alt, go, choose }: SheetContent & { choose(choice: Choice): void }) {
+type Choose = (choice: Choice) => void
+
+/** Главная кнопка. Если она ведёт дальше, на ней стрелка. */
+export function GoButton({ go, onward, choose }: Pick<SheetContent, 'go' | 'onward'> & { choose: Choose }) {
+  return (
+    <Button variant="primary" wide onClick={() => choose('go')} data-main>
+      {go}
+      {onward && <Icon name="forward" />}
+    </Button>
+  )
+}
+
+function Buttons({ alt, go, onward, choose }: SheetContent & { choose: Choose }) {
   if (!alt && !go) return null
   return (
     <div className={styles['end']}>
       {alt && <Button onClick={() => choose('alt')}>{alt}</Button>}
-      {go && (
-        <Button variant="primary" wide onClick={() => choose('go')} data-main>
-          {go}
-        </Button>
+      {go && <GoButton go={go} onward={onward} choose={choose} />}
+    </div>
+  )
+}
+
+function Links({ links, choose }: SheetContent & { choose: Choose }) {
+  if (!links?.length) return null
+  return (
+    <div className={styles['links']}>
+      {links.map(({ choice, label, icon }) => (
+        <button key={choice} type="button" onClick={() => choose(choice)}>
+          <Icon name={icon} />
+          {label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** Какой идёт шаг и дорога к прошлому. На первом шаге кнопки не видно, но место за ней остаётся. */
+function Steps({ desk, steps }: { desk: Desk; steps: NonNullable<SheetContent['steps']> }) {
+  const { t } = useI18n()
+  const back = useStore(desk.state, (state) => state.back)
+  return (
+    <div className={styles['steps']}>
+      <StepDots
+        label={t('Шаг {i} из {n}', { i: steps.at + 1, n: steps.count })}
+        at={steps.at}
+        count={steps.count}
+      />
+      {back !== undefined && (
+        <button type="button" className={styles['back']} disabled={!back} onClick={() => back?.()}>
+          <Icon name="leave" />
+          <span>{t('Назад')}</span>
+        </button>
       )}
     </div>
   )
@@ -111,14 +154,7 @@ export function DeskSheet({ desk, pair }: { desk: Desk; pair?: boolean }) {
   )
   return (
     <Sheet ref={sheet} className={look}>
-      {steps && (
-        <StepDots
-          className={styles['steps']}
-          label={t('Шаг {i} из {n}', { i: steps.at + 1, n: steps.count })}
-          at={steps.at}
-          count={steps.count}
-        />
-      )}
+      {steps && <Steps desk={desk} steps={steps} />}
       {top ? (
         <div className={styles['top']}>
           {top}
@@ -135,6 +171,7 @@ export function DeskSheet({ desk, pair }: { desk: Desk; pair?: boolean }) {
       )}
       {options && <OptionList className={styles['options']} options={options} onChoose={desk.choose} />}
       {foot?.(desk.choose)}
+      <Links {...content} choose={desk.choose} />
       <Buttons {...content} choose={desk.choose} />
     </Sheet>
   )

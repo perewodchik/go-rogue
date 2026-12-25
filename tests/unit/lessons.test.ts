@@ -5,19 +5,20 @@ import {
   type Diagram,
   lessons,
   type LessonStep,
-  lessonSteps,
   positions,
   problemCounts,
   problems,
   program,
+  sourceSteps,
 } from '../../packages/content/src/index.ts'
 import { readGolden } from '../support/golden.ts'
-import { asBefore, isAdded } from '../support/added.ts'
+import { asBefore, isAdded, textNow } from '../support/added.ts'
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- данные прототипа без типов */
 const box: any = {}
 new Function('window', readFileSync('design/concepts/tropa/js/data/content.js', 'utf8'))(box)
 const old = box.TropaContent
+for (const { d } of old.lessons) for (const diagram of d) diagram.t = textNow(diagram.t)
 
 const oldDiagram = (d: Diagram) => ({
   t: d.text,
@@ -93,7 +94,7 @@ function essence(step: LessonStep) {
 function oldEssence(s: any) {
   const { kind, d, fix: ref } = s
   const common = { kind, n: d.n, b: d.b, w: d.w, l: d.l, m: d.m, ref }
-  if (kind === 'show') return { ...common, text: s.text, v: d.v, trap: !!s.trap }
+  if (kind === 'show') return { ...common, text: textNow(s.text), v: d.v, trap: !!s.trap }
   if (kind === 'solve')
     return { ...common, v: d.v, alt: s.alt ?? [], who: d.who || d.v[0][0], task: s.task, goal: d.goal }
   if (kind === 'dead') return { ...common, dead: s.dead, ask: s.ask, why: s.why }
@@ -102,5 +103,5 @@ function oldEssence(s: any) {
 
 test.each(readGolden<{ id: string; steps: any[] }[]>('lesson-steps'))('шаги урока $id', ({ id, steps }) => {
   const lesson = lessons.find((one) => one.id === id)!
-  expect(asBefore(id, lessonSteps(lesson), steps).map(essence)).toEqual(steps.map(oldEssence))
+  expect(asBefore(id, sourceSteps(lesson), steps).map(essence)).toEqual(steps.map(oldEssence))
 })

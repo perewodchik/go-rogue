@@ -8,10 +8,14 @@
   padding-bottom: var(--s-20);
 }
 
+/* Место всегда на две строки: реплика короче или длиннее, а кнопки под ней стоят. */
 .bubble {
+  --bubble-pad: var(--s-12);
+
   display: flex;
   align-items: center;
-  min-height: 70px;
+  min-height: calc(2lh + var(--bubble-pad) * 2);
+  padding: var(--bubble-pad) var(--s-14);
 }
 
 .say {
@@ -64,6 +68,7 @@
 }
 
 .slip {
+  position: relative;
   display: grid;
   gap: var(--s-2);
   padding: var(--s-12) var(--s-16);
@@ -83,6 +88,20 @@
   color: var(--soft);
   font-size: var(--t-small);
   font-weight: 500;
+}
+
+/* Записку только что получили: ярлык лежит на её углу. */
+.slip i {
+  position: absolute;
+  top: -12px;
+  right: 10px;
+  padding: var(--s-2) var(--s-10);
+  border-radius: var(--r-12);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--t-caption);
+  font-style: normal;
+  font-weight: 800;
 }
 
 @media (max-height: 800px) and (min-width: 761px) {
@@ -160,8 +179,8 @@
   }
 
   .bubble {
-    min-height: 52px;
-    padding: var(--s-8) var(--s-14);
+    --bubble-pad: var(--s-8);
+
     font-size: var(--t-ui);
     line-height: 1.25;
   }
@@ -223,6 +242,11 @@
     transform: none;
   }
 
+  .slip i {
+    top: -14px;
+    right: 0;
+  }
+
   .slip span {
     font-size: var(--t-caption);
   }
@@ -241,18 +265,13 @@
   }
 
   .bubble {
-    min-height: 44px;
-    padding-block: var(--s-6);
+    --bubble-pad: var(--s-4);
   }
 }
 
 @media (max-width: 760px) and (min-height: 801px) {
   .duel {
     gap: var(--s-12);
-  }
-
-  .bubble {
-    min-height: 58px;
   }
 }
 
@@ -264,7 +283,7 @@
   }
 
   .bubble {
-    min-height: 46px;
+    --bubble-pad: var(--s-6);
   }
 
   .bubble::before {

@@ -58,13 +58,17 @@ function toLesson({ id, idea, diagrams, trap }: OwnLesson): Lesson {
   }
 }
 
-function applyEdits(lesson: Lesson, { moves = {}, texts = {}, unmark = {}, territory = [] }: LessonEdits) {
+function applyEdits(
+  lesson: Lesson,
+  { moves = {}, texts = {}, unmark = {}, territory = [], count = {} }: LessonEdits,
+) {
   const at = (key: string): Diagram => (key === 'trap' ? lesson.trap : lesson.diagrams[Number(key)])!
   for (const [key, line] of Object.entries(moves)) at(key).moves = line
   for (const [key, text] of Object.entries(texts)) at(key).text = text
   for (const [key, points] of Object.entries(unmark))
     at(key).marks = at(key).marks.filter((point) => !points.includes(point))
   for (const i of territory) lesson.diagrams[i]!.territory = true
+  for (const [key, known] of Object.entries(count)) at(key).count = known
 }
 
 function toExtra(step: ExtraSource, lesson: Lesson, lessons: Lesson[]): Extra {
@@ -91,7 +95,17 @@ function toExtra(step: ExtraSource, lesson: Lesson, lessons: Lesson[]): Extra {
 }
 
 function positionOf(step: ExtraSource, lesson: Lesson, lessons: Lesson[]): Diagram {
-  const { from, without = [], text = '', size = 9, black = [], white = [], labels = {}, moves = [] } = step
+  const {
+    from,
+    without = [],
+    text = '',
+    size = 9,
+    black = [],
+    white = [],
+    labels = {},
+    moves = [],
+    count,
+  } = step
   if (step.rows || step.problem) return readDrawing({ text, rows: step.rows, problem: step.problem, moves })
   const own: Diagram = { text, size, black, white, moves, labels, marks: [] }
   if (!from) return own
@@ -105,5 +119,6 @@ function positionOf(step: ExtraSource, lesson: Lesson, lessons: Lesson[]): Diagr
     ...(base.fragment && { fragment: true }),
     black: keep(base.black),
     white: keep(base.white),
+    ...(count && { count }),
   }
 }

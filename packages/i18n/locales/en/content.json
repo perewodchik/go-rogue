@@ -257,7 +257,7 @@
   "Личный список слабых мест": "Your own list of weak spots",
   "Находишь дыхания камня и группы": "You can find the liberties of a stone or group",
   "Камни ставят на пересечения линий и больше не двигают. Пустые соседние пункты по линиям называются дыханиями. Соседние камни одного цвета дышат вместе. По диагонали камни не соседи.": "Stones go on the intersections and never move again. The empty points next to them along the lines are called liberties. Neighboring stones of the same color share their liberties. Diagonal stones are not neighbors.",
-  "У камня в углу два дыхания, у края три, в центре четыре. Это угол большой доски: справа и снизу она продолжается": "A stone in the corner has two liberties, on the edge three, in the center four. This is the corner of a big board: it goes on to the right and below",
+  "У камня в углу два дыхания, у края три, в центре четыре": "A stone in the corner has two liberties, on the edge three, in the center four",
   "Два камня вместе: шесть дыханий": "Two stones together: six liberties",
   "У цепочки из четырёх камней девять дыханий. Верхний камень соединён с ней по линии": "A chain of four stones has nine liberties. The top stone is joined to it along a line",
   "Снимаешь камни в один ход": "You can capture stones in one move",

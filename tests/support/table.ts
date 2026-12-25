@@ -1,7 +1,7 @@
 // Стол глазами сценария: доска управляется клавишами, лист кнопками.
 // Работает и в прототипе, и в новом приложении.
 import { expect, type Page } from '@playwright/test'
-import type { LessonStep } from './lessons.ts'
+import type { LessonStep, View } from './lessons.ts'
 
 const LETTERS = 'abcdefghijklmnopqrs'
 const at = (point: string) => [LETTERS.indexOf(point[0]!), LETTERS.indexOf(point[1]!)] as const
@@ -50,11 +50,6 @@ export class Table {
       this.sheet.getByText(/^(Ход (чёрных|белых)|Поставьте (чёрный|белый) камень.*)$/),
     ).toBeVisible()
   }
-}
-
-interface View {
-  x0: number
-  y0: number
 }
 
 /** Проходит один шаг урока без ошибок и нажимает «Дальше» или «Готово». */

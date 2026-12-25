@@ -1,4 +1,4 @@
-import { Act, Sheet } from '../../table/index.ts'
+import { Act, GoButton, Sheet } from '../../table/index.ts'
 import { Bubble, Button, NoteBox } from '@tropa/ui'
 import { useEffect, useRef } from 'react'
 import { useStore } from 'zustand'
@@ -31,7 +31,8 @@ export function MatchSheet({ match }: { match: Match }) {
 }
 
 function Talk({ match: { desk }, parting }: { match: Match; parting: string }) {
-  const { title, body, note, act, stone, foot, go, alt } = useStore(desk.state, (state) => state.content)
+  const content = useStore(desk.state, (state) => state.content)
+  const { title, body, note, act, stone, foot, go, onward, alt } = content
   return (
     <>
       {parting && <Bubble className={`${styles['bubble']} ${styles['parting']}`}>{parting}</Bubble>}
@@ -45,11 +46,7 @@ function Talk({ match: { desk }, parting }: { match: Match; parting: string }) {
       {(go || alt) && (
         <div className={styles['end']}>
           {alt && <Button onClick={() => desk.choose('alt')}>{alt}</Button>}
-          {go && (
-            <Button variant="primary" wide onClick={() => desk.choose('go')} data-main>
-              {go}
-            </Button>
-          )}
+          {go && <GoButton go={go} onward={onward} choose={desk.choose} />}
         </div>
       )}
     </>

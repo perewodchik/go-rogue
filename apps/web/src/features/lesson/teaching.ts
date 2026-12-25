@@ -22,9 +22,16 @@ export type Step = LessonStep & {
 export interface StepContext extends Teaching {
   steps: NonNullable<SheetContent['steps']>
   last: boolean
+  /** Сколько раз ошиблись. Уходили назад и вернулись: счёт прежний. */
+  tries: { misses: number }
+  /** Шаг уже решён, его решают ещё раз. В прогресс это не идёт. */
+  again: boolean
+  /** Ответ принят. Дальше можно уйти и назад, шаг останется решённым. */
+  solved(result: Answered): void
 }
+export type Answered = 'clean' | 'miss'
 /** Показали, решено с первого раза или с ошибками. */
-export type StepResult = 'shown' | 'clean' | 'miss'
+export type StepResult = 'shown' | Answered
 
 export const manualPage = (topic: Topic): Route => ({
   screen: 'book',
@@ -39,9 +46,11 @@ export function leaveFor(desk: Desk, route: Route): never {
   throw desk.signal.reason
 }
 
-/** Запоминает каждый ответ. misses: сколько раз уже ошиблись, вместе с этим. */
-export function tellAnswer({ ref }: Step, { mix }: Teaching, ok: boolean, misses: number): void {
-  if (!ref) return
+/** Запоминает каждый ответ. */
+export function tellAnswer({ ref }: Step, { mix, again, tries }: StepContext, ok: boolean): void {
+  if (!ok) tries.misses++
+  const { misses } = tries
+  if (!ref || again) return
   if (!ok) addMistake(ref)
   const first = ok ? !misses : misses === 1
   record({ type: 'answer', ref, ok, first, hint: ok && misses > 1, mix: !!mix })
