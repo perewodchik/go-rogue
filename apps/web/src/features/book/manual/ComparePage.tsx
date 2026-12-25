@@ -76,8 +76,16 @@ function Questions({ pairs, current, onPick }: QuestionsProps) {
   return (
     <div className={styles['questions']}>
       {[...pairs.map(({ title }) => title), 'Попробовать'].map((title, i) => (
-        <button key={title} type="button" aria-pressed={i === current} onClick={() => onPick(i)}>
-          {t(title)}
+        <button
+          key={title}
+          type="button"
+          aria-label={t(title)}
+          title={t(title)}
+          aria-pressed={i === current}
+          onClick={() => onPick(i)}
+        >
+          <i>{i + 1}</i>
+          <span>{t(title)}</span>
         </button>
       ))}
     </div>

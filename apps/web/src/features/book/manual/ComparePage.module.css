@@ -119,8 +119,12 @@
 /* Переключатель вопросов в одном лотке, как полоса ходов под доской. */
 .questions {
   display: flex;
-  gap: var(--s-4);
+  gap: var(--s-2);
+  /* Остаётся на левой странице: дальше сгиб. */
+  max-width: calc(50cqw - 2 * var(--margin) - 2ch - var(--s-20));
   margin: 0 auto 0 calc(2ch + var(--s-20));
+  overflow-x: auto;
+  scrollbar-width: none;
   padding: var(--s-4);
   border-radius: var(--r-16);
   background: var(--paper2);
@@ -129,12 +133,22 @@
 
 .questions button {
   min-height: 40px;
-  padding: 0 var(--s-14);
+  padding: 0 var(--s-8);
   border-radius: var(--r-12);
   font-size: var(--t-small);
   font-weight: 800;
   white-space: nowrap;
   transition: background var(--time-hover);
+}
+
+.questions i {
+  font-style: normal;
+}
+
+@media (min-width: 1560px) {
+  .questions i {
+    display: none;
+  }
 }
 
 .questions button:hover {
@@ -146,10 +160,15 @@
   color: var(--cloth-ink);
 }
 
+/* Все названия на левую страницу не помещаются: у остальных вопросов остаётся номер. */
 @media (max-width: 1559px) {
-  .questions button {
-    padding-inline: var(--s-10);
-    font-size: var(--t-caption);
+  .questions button:not([aria-pressed='true']) {
+    min-width: 40px;
+  }
+
+  .questions button[aria-pressed='true'] > i,
+  .questions button:not([aria-pressed='true']) > span {
+    display: none;
   }
 }
 
