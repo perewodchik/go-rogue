@@ -114,6 +114,8 @@ test('Замечание 22: «На тропу» возвращает на то 
     await main(page).getByRole('button', { name: 'Захват. Пройдено' }).first().click()
     await main(page).evaluate((node, y) => node.scrollTo(0, y), place)
     await expect.poll(top).toBe(place)
+    // Место запоминается по событию прокрутки, а оно приходит со следующим кадром.
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
     await button(page, 'Страница учебника').dispatchEvent('click')
     await expect(back).toBeVisible()
   }

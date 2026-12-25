@@ -10,8 +10,10 @@ export const stepStone = (page: Page, id: string) =>
   page.locator(`[data-step="${id}"]`).getByRole('button').first()
 
 /** Открывает шаг тропы так, как это делает человек. */
-export async function startStep(open: Open, id: string, hurry = 8): Promise<Page> {
-  const page = await open({ state: progressAt(ROUTE.indexOf(id), 1), hurry })
+export async function startStep(open: Open, id: string, hurry = 8, more: string[] = []): Promise<Page> {
+  const state = progressAt(ROUTE.indexOf(id), 1)
+  const done = { ...state.done, ...Object.fromEntries(more.map((mark) => [mark, 1])) }
+  const page = await open({ state: { ...state, done }, hurry })
   await stepStone(page, id).click()
   await page.getByRole('dialog').first().getByRole('button').first().click()
   return page

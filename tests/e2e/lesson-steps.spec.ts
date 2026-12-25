@@ -54,9 +54,10 @@ test('Замечание 21: уход назад посреди ошибки е�
 test('Замечания 18 и 21: после урока его можно пройти заново, учебник не спорит с «Дальше»', async ({
   open,
 }) => {
-  const page = await startStep(open, '0.08')
+  // У урока с веткой вторая кнопка пропускает её, поэтому берём урок без ветки.
+  const page = await startStep(open, '0.03')
   const table = new Table(page)
-  await passSteps(table, '0.08', 0)
+  await passSteps(table, '0.03', 0)
   await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()
   const height = async (name: string | RegExp) => (await table.button(name).boundingBox())!.height
   expect(await height('Страница учебника')).toBeLessThan(await height(/^Дальше: /))
@@ -64,7 +65,7 @@ test('Замечания 18 и 21: после урока его можно пр�
   await table.button('Пройти заново').click()
   await expect(at(table, 1)).toBeVisible()
   await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toHaveCount(0)
-  expect((await savedIn(page))['done']).toHaveProperty(['0.08'])
+  expect((await savedIn(page))['done']).toHaveProperty(['0.03'])
 })
 
 test('Замечание 21: на телефоне «Назад» под пальцем', async ({ open, page }) => {

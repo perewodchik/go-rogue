@@ -248,7 +248,8 @@ test('П-8 с итога партии записка открывается в �
 const notes = (saved: Record<string, unknown>) => saved['notes'] as string[]
 
 test('У-7 с итога урока к задачам темы, оттуда на страницу учебника', async ({ open }) => {
-  const page = await startStep(open, '0.02')
+  // Ветку урока уже пропустили, иначе сначала предложат её.
+  const page = await startStep(open, '0.02', 8, ['skip-0.02'])
   const table = new Table(page)
   await passSteps(table, '0.02', 0)
   await expect(table.sheet.getByText('Всё с первого раза.')).toBeVisible()
