@@ -4,13 +4,16 @@ import { changeSaved, getSaved } from '../saved/store.ts'
 import type { OpenMix, Saved } from '../saved/types.ts'
 import { evidenceOf, metaOf, type NewEvidence, recordEvidence } from './evidence.ts'
 import { keyOf } from './exercises.ts'
+import { tellLevels } from './tell-levels.ts'
 
 export function record(news: NewEvidence): void {
   if (news.type === 'answer') {
     const { ref, ok, first, hint, mix } = news
     note('answer', { id: keyOf(ref), lesson: ref.lesson, ok, first, hint, mix })
   }
+  const before = getSaved()
   changeSaved((state) => recordEvidence(state, news, Date.now()))
+  tellLevels(before, getSaved())
 }
 
 /** Решён ли вопрос с первого раза. */

@@ -2,6 +2,7 @@
 import type { Point } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import { askCoach, knock } from '../../model/index.ts'
+import { note } from '../../platform/index.ts'
 import { advise } from './advice.ts'
 import { explainMove } from './explain-move.ts'
 import { urgentMove } from './first-capture.ts'
@@ -34,6 +35,7 @@ function hush(match: Match): void {
 
 function pass(match: Match): void {
   const { game } = match
+  note('pass')
   game.pass(game.me)
   match.showBoard()
   hush(match)
@@ -45,6 +47,7 @@ async function place(match: Match, point: Point): Promise<void> {
   const { t } = i18n.now
   const refusal = game.board.refusal(game.me, point)
   if (refusal) {
+    note('refuse', { point, why: refusal })
     match.tip =
       refusal === 'ko'
         ? t('Это ко: сразу брать обратно нельзя. Сходите в другое место.')
@@ -67,6 +70,7 @@ function takeBack(match: Match): void {
   const { game } = match
   game.takeBack()
   game.help!.sand!--
+  note('help', { kind: 'sand', left: game.help!.sand })
   match.showBoard()
   hush(match)
   match.say = lineOf(match.rival, 'undo')
@@ -85,6 +89,7 @@ async function serveTea(match: Match): Promise<void> {
     const point = urgent ?? (await advise(match, game.me, 1700)).point
     if (match.isOver) return
     game.help!.tea!--
+    note('help', { kind: 'tea', left: game.help!.tea, point })
     match.advice = { key, point, text: point ? explainMove(game.board, point, game.me) : '' }
     game.save()
   }
@@ -104,7 +109,9 @@ async function estimate(match: Match): Promise<void> {
     return
   }
   game.help!.fan!--
-  match.tip = leadText(await leadOf(match))
+  const lead = await leadOf(match)
+  note('help', { kind: 'fan', left: game.help!.fan, lead: Math.round(lead) })
+  match.tip = leadText(lead)
   game.save()
 }
 /** На сколько очков впереди человек. Сейчас его ход. */

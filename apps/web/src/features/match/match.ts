@@ -4,6 +4,7 @@ import type { Engine, Style } from '@tropa/engine'
 import type { Color, Point } from '@tropa/go'
 import { createStore } from 'zustand'
 import { getEngine, wakeCoach } from '../../model/index.ts'
+import { note } from '../../platform/index.ts'
 import type { Decision, Desk, PlayOptions } from '../../table/index.ts'
 import type { Game, Help, HelpKind } from './game.ts'
 import { styleOf } from './style.ts'
@@ -114,6 +115,7 @@ export class Match {
       this.resigning = button === 'resign'
       this.draw()
     } else if (button === 'flag') {
+      note('resign', { count: this.game.log.length })
       this.ending = 'flag'
       this.turn?.abort()
     } else if (this.game.turn === this.game.me) {

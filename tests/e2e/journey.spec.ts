@@ -42,6 +42,7 @@ test('гость учится и листает книгу, хозяин по к
   await guest.getByRole('navigation', { name: 'Разделы' }).getByRole('button', { name: 'Книга' }).click()
   await guest.getByRole('button', { name: 'Замечание' }).click()
   await guest.getByRole('textbox').first().fill('тайные слова')
+  const name = `Гость ${(await guest.evaluate(() => localStorage.getItem('tropa.device')!)).slice(0, 5)}`
   // Ушёл со страницы: остаток уходит вслед.
   await guest.goto('about:blank')
 
@@ -53,7 +54,7 @@ test('гость учится и листает книгу, хозяин по к
   await owner.getByRole('button', { name: 'Создать аккаунт', exact: true }).click()
   await expect(owner.getByRole('tab', { name: 'Пути людей' })).toHaveAttribute('aria-selected', 'true')
 
-  await owner.getByRole('button', { name: /^Гость/ }).click()
+  await owner.getByRole('button', { name }).first().click()
   const main = owner.getByRole('main')
   await expect(main.locator('summary', { hasText: 'Урок «' }).first()).toBeVisible()
   await expect(main.locator('summary', { hasText: 'Книга' }).first()).toContainText('нажатие «Книга»')
@@ -89,6 +90,8 @@ test('партия: против кого, каждый камень и чем �
   await expect(table.button(/Чай/)).toBeVisible()
   await table.tap('ee')
   await expect(table.button('Пас')).toBeEnabled({ timeout: 10_000 })
+  await table.button(/Чай/).click()
+  await expect(table.sheet.getByText(/Попробуйте сюда/)).toBeVisible({ timeout: 10_000 })
   await table.button('Сдаться').click()
   await table.sheet.getByRole('button', { name: 'Сдаться' }).click()
   await expect(table.sheet.getByRole('heading', { name: 'Не в этот раз' })).toBeVisible()
@@ -102,5 +105,10 @@ test('партия: против кого, каждый камень и чем �
   expect(of('stone')).toEqual([{ point: 'ee', color: 'B' }])
   expect(of('game')).toEqual([expect.objectContaining({ kind: 'bot', foe: 'mika', won: false, me: 'B' })])
   expect(of('game')[0]!['moves']).toMatch(/^Bee W/)
+  expect(of('reply')).toEqual([expect.objectContaining({ color: 'W' })])
+  expect(of('help')).toEqual([expect.objectContaining({ kind: 'tea' })])
+  expect(of('resign')).toEqual([{ count: 2 }])
+  expect(of('leave')).toEqual([])
+  expect(of('profile')[0]).toMatchObject({ games: 0, won: 0, kyu: expect.any(Number) })
   expect(of('press').map(({ label }) => label)).toContain('Сесть за доску')
 })

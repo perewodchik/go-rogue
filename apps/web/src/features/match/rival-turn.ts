@@ -2,6 +2,7 @@
 import type { LineEvent } from '@tropa/content'
 import type { Board, Point } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
+import { note } from '../../platform/index.ts'
 import { decide } from './decide.ts'
 import { lineOf } from './lines.ts'
 import type { Match } from './match.ts'
@@ -13,6 +14,8 @@ export async function rivalTurn(match: Match): Promise<void> {
   const { doubt, ...decision } = await decide(match, match.game.rival, match.style)
   await match.tell(decision)
   const { why, point, win } = decision
+  const { rival: color } = match.game
+  note('reply', { point, color, resign: why === 'resign' || undefined })
   if (why === 'resign') match.ending = 'resign'
   else if (point) await place(match, point, win, doubt)
   else pass(match)

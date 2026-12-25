@@ -5,7 +5,7 @@ import { changeSaved, getSaved, replaceSaved } from './saved/store.ts'
 import type { Bookmark, DuelRecord, OpenGame, Saved } from './saved/types.ts'
 import { blank, sample } from './saved/v1.ts'
 import { SKIP_TO } from './skills/evidence.ts'
-import { sameRef } from './skills/exercises.ts'
+import { keyOf, sameRef } from './skills/exercises.ts'
 
 const mark = (record: Record<string, 1>, ids: string[]): Record<string, 1> => ({
   ...record,
@@ -29,8 +29,10 @@ export function skipTo(level: SkipLevel): void {
 /** Ошибка вернётся на повторение, пока её не решат с первого раза. */
 export const addMistake = (ref: ExerciseRef): void =>
   changeSaved(({ fix }) => (fix.some((known) => sameRef(known, ref)) ? {} : { fix: [...fix, ref] }))
-export const dropMistake = (ref: ExerciseRef): void =>
+export function dropMistake(ref: ExerciseRef): void {
+  if (getSaved().fix.some((known) => sameRef(known, ref))) tell('fixed', { id: keyOf(ref) })
   changeSaved(({ fix }) => ({ fix: fix.filter((known) => !sameRef(known, ref)) }))
+}
 
 export function giveNote(note: Note): void {
   tell('gift', { id: String(note.id) })

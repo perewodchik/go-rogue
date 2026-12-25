@@ -1,12 +1,12 @@
 // Партия по ссылке глазами одного человека. Правила и часы ведёт сервер: он присылает партию целиком,
 // а мы отправляем действия и показываем, что изменилось.
-import type { Color, Point } from '@tropa/go'
+import { type Color, otherColor, type Point } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import type { GameAction, GameErrorBody, GameView, Introduction } from '@tropa/protocol'
 import { createStore } from 'zustand'
-import { knock, rememberGame } from '../../../model/index.ts'
+import { knock, rememberGame, seatName } from '../../../model/index.ts'
 import { errorText, listen, request, ServerError } from '../../../platform/index.ts'
-import { boardOf, type Desk, type MoveFollower } from '../../../table/index.ts'
+import { boardOf, type Desk, gameTeller, type MoveFollower } from '../../../table/index.ts'
 import { followGame } from './BoardFollower.ts'
 import { newsOf } from './news.ts'
 import type { SessionState } from './session-state.ts'
@@ -23,6 +23,7 @@ export class FriendSession {
   readonly state
   private readonly desk: Desk
   private readonly board: MoveFollower<GameView>
+  private readonly told
   private asking = new AbortController()
   private closeStream: (() => void) | null = null
   private flashTimer?: ReturnType<typeof setTimeout>
@@ -32,6 +33,7 @@ export class FriendSession {
     this.id = game.id
     this.desk = desk
     this.board = followGame(desk.table)
+    this.told = gameTeller(desk.signal)
     this.state = createStore<SessionState>(() => ({
       game,
       isBusy: false,
@@ -84,9 +86,16 @@ export class FriendSession {
     if (game.result?.by === 'cancel') this.disconnect()
   }
   private show(game: GameView): void {
+    this.note(game)
     if (game.phase === 'end') rememberGame(game)
     this.board.follow(game)
     this.askMove()
+  }
+  private note({ you: me, phase, n: size, komi, handicap, moves, players }: GameView): void {
+    if (!me || phase === 'wait') return
+    const who = seatName(players[otherColor(me)])
+    const line = moves.map(({ c, p }) => ({ color: c, point: p }))
+    this.told({ kind: 'friend', who, size, me, komi, handicap, moves: line, isOver: phase === 'end' })
   }
   private tell(was: GameView, game: GameView): void {
     if (was.phase === 'wait' && game.phase === 'play') knock()

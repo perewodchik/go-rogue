@@ -1,4 +1,7 @@
+import { note } from './journey.ts'
+
 export function downloadFile(name: string, text: string, type: string): void {
+  note('share', { how: 'file', name })
   const link = document.createElement('a')
   link.hidden = true
   link.href = URL.createObjectURL(new Blob([text], { type }))

@@ -143,3 +143,21 @@
     gap: var(--s-20);
   }
 }
+
+/* Снимок профиля. */
+.path dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--s-10) var(--s-24);
+  margin: var(--s-16) 0 0;
+}
+
+.path dt {
+  color: var(--soft);
+  font-size: var(--t-caption);
+}
+
+.path dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

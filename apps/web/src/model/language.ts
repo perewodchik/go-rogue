@@ -1,5 +1,5 @@
 import { type AnyLang, i18n, isLang, type Lang } from '@tropa/i18n'
-import { readText, writeText } from '../platform/index.ts'
+import { note, readText, writeText } from '../platform/index.ts'
 
 const KEY = 'tropa.lang'
 /** Язык из адреса главнее сохранённого. xx это проверочный язык: переведённое стоит в ⟦скобках⟧. */
@@ -10,6 +10,7 @@ export async function startLang(): Promise<void> {
 }
 /** Человек выбрал язык сам. */
 export async function chooseLang(lang: Lang): Promise<void> {
+  note('lang', { lang, was: i18n.now.lang })
   writeText(KEY, lang)
   await load(lang)
 }

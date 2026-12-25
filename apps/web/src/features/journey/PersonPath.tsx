@@ -4,6 +4,7 @@ import { Card, cx } from '@tropa/ui'
 import { useMemo } from 'react'
 import { buildPath, type Stop } from './core/path.ts'
 import { type Person, visitWords } from './core/people.ts'
+import { lastProfile, profileRows } from './core/profile.ts'
 import { durationWords, stepWords } from './core/words.ts'
 import styles from './Journey.module.css'
 import { useSteps } from './use-journey.ts'
@@ -20,6 +21,7 @@ const clock = (time: number) => new Date(time).toLocaleTimeString('ru-RU')
 export function PersonPath({ person }: { person: Person }) {
   const { name, login, visits, first } = person
   const { data, error } = useSteps(visits)
+  const profile = useMemo(() => data && lastProfile(data), [data])
   return (
     <Card className={styles['path']}>
       <h2>{name}</h2>
@@ -28,6 +30,16 @@ export function PersonPath({ person }: { person: Person }) {
         впервые {day(first)}
       </p>
       {!data && <p>{error || 'Загружаем…'}</p>}
+      {profile && (
+        <dl>
+          {profileRows(profile).map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {data?.map(({ visit, steps }) => (
         <VisitPath key={visit} visit={visits.find(({ id }) => id === visit)!} steps={steps} />
       ))}

@@ -1,5 +1,9 @@
+import { note } from './journey.ts'
+
 /** Возвращает, получилось ли. По сети без https буфер обмена закрыт, поэтому есть запасной путь. */
 export async function copyText(text: string): Promise<boolean> {
+  // Что скопировали, не записываем: ссылка на партию сама открывает её.
+  note('share', { how: 'copy' })
   try {
     await navigator.clipboard.writeText(text)
     return true

@@ -1,11 +1,11 @@
 // Партия на Fox за столом. Ход сделан, только когда Fox его вернул: до этого на доске прозрачный камень.
-import { type Color, type Point } from '@tropa/go'
+import { type Color, otherColor, type Point } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import type { FoxAction, FoxGame } from '@tropa/protocol'
 import { createStore } from 'zustand'
 import { knock } from '../../../model/index.ts'
 import { errorText } from '../../../platform/index.ts'
-import { boardOf, type Desk, MoveFollower, type TableController } from '../../../table/index.ts'
+import { boardOf, type Desk, gameTeller, MoveFollower, type TableController } from '../../../table/index.ts'
 import { act, hold, useFox } from '../core/session.ts'
 import { isMyTurn } from './status.ts'
 import type { TableState } from './table-state.ts'
@@ -25,11 +25,13 @@ export class FoxTable {
   }))
   private readonly desk: Desk
   private readonly board: MoveFollower<FoxGame>
+  private readonly told
   private asking = new AbortController()
   private flashTimer?: ReturnType<typeof setTimeout>
 
   constructor(desk: Desk) {
     this.desk = desk
+    this.told = gameTeller(desk.signal)
     this.board = new MoveFollower(desk.table, (game) => decorate(desk.table, game))
     const release = hold()
     const forget = useFox.subscribe(() => this.take())
@@ -53,10 +55,16 @@ export class FoxTable {
     if (!game) return void (view.status === 'off' && this.state.setState({ game: null }))
     if (was && JSON.stringify(was) === JSON.stringify(game)) return
     this.state.setState({ game })
+    this.note(game)
     if (was?.id === game.id) this.tell(was, game)
     if (!game.busy || game.moves.length !== was?.moves.length) this.desk.table.preview(null)
     this.board.follow(game)
     this.askMove()
+  }
+  private note({ me, phase, n: size, komi, handicap, moves, players }: FoxGame): void {
+    const who = players[otherColor(me)].name
+    const line = moves.map(({ c, p }) => ({ color: c, point: p }))
+    this.told({ kind: 'fox', who, size, me, komi, handicap, moves: line, isOver: phase === 'end' })
   }
   private tell(was: FoxGame, game: FoxGame): void {
     const { t } = i18n.now

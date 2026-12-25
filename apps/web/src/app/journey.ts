@@ -5,6 +5,7 @@ import { chosenName, findStep, stepTitle, useAccount } from '../model/index.ts'
 import { type Activity, formatRoute, getPlace, usePlace } from '../nav/index.ts'
 import { note, startJourney, watchRequests } from '../platform/index.ts'
 import { watchDesk } from '../table/index.ts'
+import { followProfile } from './profile.ts'
 
 const PRESSABLE =
   'button, a, summary, select, [role=button], [role=tab], [role=radio], [role=switch], [role=option]'
@@ -119,6 +120,10 @@ export function followJourney(): void {
   watchPresses()
   watchPlaces()
   watchSteps()
+  followProfile()
+  addEventListener('online', () => note('online'))
+  addEventListener('offline', () => note('offline'))
+  addEventListener('appinstalled', () => note('install'))
   // Тело запроса не записываем: там бывают пароли и письма.
   watchRequests((what, code, type) => note('ask', { what, ok: !code, code, type }))
   useAccount.subscribe(({ user }, { user: before }) => {

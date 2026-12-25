@@ -14,6 +14,7 @@ export { Act, DeskSheet, PairSheet, Sheet, SheetEnd, SheetText } from './Sheet.t
 export { useOpenLook } from './open-look.ts'
 export { useIsPhone } from './use-is-phone.ts'
 export { marksOf, type Overlay, TableController } from './TableController.ts'
+export { gameTeller } from './tell-game.ts'
 export { Tally } from './Tally.tsx'
 export { TableScreen, type TableScreenProps } from './TableScreen.tsx'
 export { useDesk } from './use-desk.ts'

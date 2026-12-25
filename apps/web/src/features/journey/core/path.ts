@@ -37,7 +37,11 @@ export function buildPath(steps: readonly JourneyStep[]): Stop[] {
     const next: Draft | null = isSilent && drafts.length ? null : openStop(step, drafts.at(-1), risen)
     if (next) drafts.push(next)
     // Открыл сайт и увидел первый экран: это одна остановка.
-    if (next && drafts.length === 2 && drafts[0]!.steps.every(({ name }) => name === 'start'))
+    if (
+      next &&
+      drafts.length === 2 &&
+      drafts[0]!.steps.every(({ name }) => name === 'start' || name === 'profile')
+    )
       next.steps.push(...drafts.shift()!.steps)
     drafts.at(-1)!.steps.push(step)
     risen = step.name === 'rise' || (risen && !next)
@@ -77,10 +81,13 @@ function sumUp({ steps }: Draft): Pick<Stop, 'facts' | 'tone'> {
     answers.length && `верно ${right}, ошибок ${wrong}`,
     !answers.length && of('stone').length && `камней ${of('stone').length}`,
     ...games.map(({ data }) => gameWords(data!)),
+    of('help').length && `помощь ${of('help').length}`,
     of('done').length && 'пройдено',
     ...of('read').map(stepWords),
     ...of('gift').map(stepWords),
-    ...['login', 'logout', 'skip', 'reset'].flatMap(of).map(stepWords),
+    ...['login', 'logout', 'skip', 'reset', 'hero', 'lang', 'level', 'resign', 'leave', 'install']
+      .flatMap(of)
+      .map(stepWords),
     ...of('ask').flatMap((ask) => (ask.data!['ok'] ? [stepWords(ask)] : [])),
     ...failed.map(stepWords),
     presses && `нажатий ${presses}`,

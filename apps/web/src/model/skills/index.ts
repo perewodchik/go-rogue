@@ -1,7 +1,7 @@
 import type { Message } from '@tropa/i18n'
 
 export { chooseMix, chooseTasks } from './choose.ts'
-export type { NewEvidence } from './evidence.ts'
+export { evidenceOf, type NewEvidence } from './evidence.ts'
 export { type Advice, type AdviceAction, nextAdvice, openPositions } from './next.ts'
 export { nextOfTopic, topicSoon } from './opening.ts'
 export { rankOf } from './rank.ts'

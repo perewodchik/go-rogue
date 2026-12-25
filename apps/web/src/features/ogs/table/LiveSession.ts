@@ -4,10 +4,11 @@ import { wholeBoard } from '@tropa/board'
 import { type Color, type Move, otherColor, type Point } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import { createStore } from 'zustand'
-import type { Desk } from '../../../table/index.ts'
+import { type Desk, gameTeller } from '../../../table/index.ts'
 import { type GameShot, OgsGame } from '../core/OgsGame.ts'
 import { forgetOwnGame, setOwnGame } from '../core/own-game.ts'
 import { isCounted, nameOf, rememberOgsGame, winnerOf } from '../core/record.ts'
+import { tellShot } from '../core/tell-shot.ts'
 import { showCount } from './count.ts'
 
 export interface SessionState {
@@ -37,6 +38,7 @@ export class LiveSession {
   }))
   private readonly desk: Desk
   private readonly game: OgsGame
+  private readonly told
   private queue = Promise.resolve()
   private asking = new AbortController()
   private isOver = false
@@ -46,6 +48,7 @@ export class LiveSession {
   constructor(desk: Desk, id: number) {
     this.id = id
     this.desk = desk
+    this.told = gameTeller(desk.signal)
     this.game = new OgsGame(id, {
       onData: () => this.refresh(),
       onMove: (move) => this.receive(move),
@@ -67,6 +70,7 @@ export class LiveSession {
   /** Законченную партию лист показывает только вместе с итогом. */
   private publish(): void {
     const { shot } = this.game
+    if (shot) tellShot(this.told, shot)
     if (shot && shot.phase !== 'finished') this.state.setState({ stage: 'game', shot })
   }
   private then(step: () => Promise<void> | void): void {
@@ -143,6 +147,7 @@ export class LiveSession {
   private finish(shot: GameShot): void {
     if (this.isOver || !shot.data.outcome) return
     this.isOver = true
+    tellShot(this.told, shot)
     this.asking.abort()
     if (isCounted(shot.data)) this.count()
     forgetOwnGame(this.id)

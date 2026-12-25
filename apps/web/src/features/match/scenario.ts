@@ -23,9 +23,13 @@ export async function playMatch(match: Match): Promise<void> {
   await showResult(match, finishMatch(match, score))
 }
 
-function tellStart({ rival, game }: Match): void {
+function tellStart(match: Match): void {
+  const { rival, game } = match
   const { terms, me, komi, handicap, board, log } = game
   note('match', { foe: rival, id: terms.id, size: board.size, me, komi, handicap, moves: log.length })
+  match.desk.signal.addEventListener('abort', () => {
+    if (!match.ending) note('leave', { foe: rival, count: log.length })
+  })
 }
 
 function sitDown(match: Match): void {
@@ -62,6 +66,7 @@ async function nextTurn(match: Match): Promise<Score | null> {
 function playOn(match: Match): void {
   match.game.board.grid.passes = 0
   match.game.turn = match.game.me
+  note('resume')
   match.tip = i18n.now.t('Играем дальше. Ваш ход.')
   match.say = ''
 }

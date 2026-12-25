@@ -11,6 +11,7 @@ const step = (name: string, data: StepData = {}, page = 'trail', pause = 1000): 
 }
 const lesson = () => [
   step('start', { path: '/' }),
+  step('profile', { kyu: 30 }),
   step('page', { to: 'trail', from: 'trail', how: 'start' }),
   step('press', { label: 'Начать урок', area: 'страница' }),
   step('sit', { kind: 'step', id: '0.05', what: 'lesson', how: 'press', by: 'Начать урок' }),

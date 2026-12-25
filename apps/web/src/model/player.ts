@@ -1,6 +1,7 @@
 // Имя и портрет человека. У вошедшего имя берём из аккаунта, у гостя из прогресса.
 import { heroes, type HeroId } from '@tropa/content'
 import { i18n } from '@tropa/i18n'
+import { note } from '../platform/index.ts'
 import { getUser, useAccount } from './account/index.ts'
 import { changeSaved, getSaved, useSaved } from './saved/store.ts'
 import type { Hero } from './saved/types.ts'
@@ -9,8 +10,10 @@ import type { Hero } from './saved/types.ts'
 export const NO_NAME = 'Вы'
 export const heroIds = Object.keys(heroes) as HeroId[]
 
-export const setHero = (part: Partial<Hero>): void =>
+export function setHero(part: Partial<Hero>): void {
+  note('hero', part)
   changeSaved(({ hero }) => ({ hero: { ...hero, ...part } }))
+}
 
 /** Как человека зовут на экране. */
 export const playerName = (): string => getUser()?.name || i18n.now.t(getSaved().hero.name)
