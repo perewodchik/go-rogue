@@ -27,6 +27,8 @@ export interface Place {
   isReturn: boolean
   /** Район, чьи цвета просит занятие или каталог дизайн-системы. */
   paint: DistrictId | null
+  /** Цвет верхнего края занятия: имя из темы или сам цвет. null: занятие ещё не показалось. */
+  top: string | null
 }
 
 export const usePlace = create<Place>()(() => ({
@@ -41,6 +43,7 @@ export const usePlace = create<Place>()(() => ({
   trail: null,
   isReturn: false,
   paint: null,
+  top: null,
 }))
 export const getPlace = (): Place => usePlace.getState()
 
@@ -78,6 +81,7 @@ function enter({ route, path, game }: Address, replace: boolean, back?: Route): 
     visit: visit + 1,
     sitting: sitting + 1,
     paint: null,
+    top: null,
   }))
   // Районы тропы листают, как страницу: каждый в историю не пишем.
   writeAddress(path, replace || (wasTrail && route.screen === 'trail'))
@@ -129,6 +133,7 @@ export function open(activity: Activity, from = originOf(activity)): void {
     origin: from ?? origin,
     fresh: activity.kind === 'step' ? null : fresh,
     paint: null,
+    top: null,
   }))
 }
 /** Остановка на ветке тропы. Книга это отдельный экран, задачи и позиция занятия. */
@@ -141,7 +146,8 @@ export function openStop(stop: BranchStop): void {
 export const close = (to?: Route): void => go(to ?? getPlace().route)
 
 export const markFresh = (step: string): void => usePlace.setState({ fresh: step })
-export const paintAs = (paint: DistrictId): void => usePlace.setState({ paint })
+export const paintAs = (paint: DistrictId, top: string | null = null): void =>
+  usePlace.setState({ paint, top })
 /** Тропа показала, куда вернулись, и забывает об этом. */
 export const arrive = (): void => usePlace.setState({ origin: null, fresh: null, isReturn: false })
 

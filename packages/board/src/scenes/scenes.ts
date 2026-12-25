@@ -30,6 +30,7 @@ export const scenes: readonly SceneDef[] = [
     note: 'Циновка, чайник, тихое утро',
     image: 'table-tea',
     color: '#DDE8B9',
+    top: ['#CEDBA8', '#D3E0AB'],
     light: 'leaf',
   }),
   flatScene({
@@ -38,6 +39,7 @@ export const scenes: readonly SceneDef[] = [
     note: 'Красная скатерть Фуми',
     image: 'table-market',
     color: '#D9506A',
+    top: ['#C94560', '#C94560'],
   }),
   flatScene({
     id: 'temple',
@@ -45,6 +47,7 @@ export const scenes: readonly SceneDef[] = [
     note: 'Песок, мох, падают листья бамбука',
     image: 'table-temple',
     color: '#E6EBDD',
+    top: ['#DFE4D6', '#E3E9DA'],
     light: 'bamboo',
     effect: drift('#5FA77F', 7, 'leaf'),
   }),
@@ -54,6 +57,7 @@ export const scenes: readonly SceneDef[] = [
     note: 'Доски пирса и канат',
     image: 'table-port',
     color: '#BFDCE6',
+    top: ['#B5C8C5', '#B5D5E1'],
     light: 'dusk',
   }),
   flatScene({
@@ -62,6 +66,7 @@ export const scenes: readonly SceneDef[] = [
     note: 'Синие сумерки, падает снег',
     sample: [...snow, '#BFBAE7'].join(','),
     color: '#BFBAE7',
+    top: ['#BFBAE7', '#BFBAE7'],
     effect: drift('#FFFFFF', 34, 'flake'),
   }),
   flatScene({
@@ -70,6 +75,7 @@ export const scenes: readonly SceneDef[] = [
     note: 'Бархат и одна лампа',
     image: 'table-night',
     color: '#3A2A66',
+    top: ['#402A6B', '#513C87'],
     light: 'lamp',
   }),
   flatScene({
@@ -79,6 +85,7 @@ export const scenes: readonly SceneDef[] = [
     sketch: true,
     image: 'table-pond',
     color: '#6CC5C1',
+    top: ['#6CC5C1', '#6CC5C1'],
     effect: ripples,
   }),
   flatScene({

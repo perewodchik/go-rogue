@@ -1,4 +1,12 @@
-import { districts, people, type PersonId, type SkipLevel, stories, type StoryAnswer } from '@tropa/content'
+import {
+  type DistrictId,
+  districts,
+  people,
+  type PersonId,
+  type SkipLevel,
+  stories,
+  type StoryAnswer,
+} from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Button, cx } from '@tropa/ui'
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -7,6 +15,16 @@ import { close, markFresh, paintAs, useEscape } from '../../nav/index.ts'
 import { OptionList } from '../../table/index.ts'
 import { type Beat, nextBeat, startStory, type StoryState } from './story.ts'
 import styles from './StoryScreen.module.css'
+
+/** Верхний край рисунка места: в этот цвет красится строка с часами. */
+const SKY: Record<DistrictId, string> = {
+  tea: '#FCE3CB',
+  market: '#C0E3EC',
+  temple: '#C8E3D3',
+  port: '#FCD2B1',
+  school: '#CECBE7',
+  salon: '#1D1841',
+}
 
 /** Сцену дошли до конца или пропустили. level: игрок сказал, что уже умеет. */
 function finish(step: string, level: SkipLevel | null): void {
@@ -22,7 +40,7 @@ export function StoryScreen({ step }: { step: string }) {
   const story = stories[step]!
   const [state, setState] = useState<StoryState>(() => startStory(story))
   const { beat, cast, speaker } = state
-  useLayoutEffect(() => paintAs(story.place), [story])
+  useLayoutEffect(() => paintAs(story.place, SKY[story.place]), [story])
   // Escape закрывает сцену, но пройденной её не считает.
   useEscape(() => close({ screen: 'trail' }))
   const go = (answer?: StoryAnswer) => {

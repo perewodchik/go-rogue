@@ -246,12 +246,20 @@
     gap: var(--s-10);
   }
 
+  /* Доска над листом: шаги справа, в одной строке с учителем. */
+  .stepped > .steps {
+    position: absolute;
+    top: var(--s-20);
+    right: var(--pad);
+    justify-content: flex-end;
+    min-height: var(--mentor, 46px);
+    margin: 0;
+  }
+
   .pinned > .end,
   .pinned > .end:last-child {
     bottom: -14px;
     display: flex;
-    flex-direction: row-reverse;
-    justify-content: flex-end;
     margin: auto calc(var(--pad) * -1) calc(-1 * var(--s-14));
     padding: var(--s-10) var(--pad) var(--s-14);
   }
@@ -332,8 +340,9 @@
     background: var(--paper2);
   }
 
+  /* Главная справа, под большим пальцем. */
   .stepped.pinned > .end {
-    flex-direction: row-reverse;
+    flex-direction: row;
   }
 
   .stepped.pinned > .end > * {

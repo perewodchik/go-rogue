@@ -86,6 +86,14 @@
   transition: background var(--time-hover);
 }
 
+.back ~ .trail {
+  margin-left: auto;
+}
+
+.where ~ .trail {
+  margin-left: 0;
+}
+
 .trail:hover {
   background: var(--cloth2);
 }
@@ -133,5 +141,41 @@
   .book {
     --side: 16px;
     padding: 0;
+  }
+
+  /* Строка над страницей узкая: всё в одну строку, длинное имя главы обрывается. */
+  .back {
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .back > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Рядом с «На тропу» название книги и части не помещаются: они есть и на самой странице. */
+  .back:has(~ .trail) {
+    padding-right: 0;
+  }
+
+  .name:has(~ .trail),
+  .name ~ .where:has(~ .trail),
+  .where:has(~ .trail) b {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .name ~ .where ~ .trail {
+    margin-left: auto;
+  }
+
+  .where:has(~ .trail) {
+    flex: none;
+    white-space: nowrap;
   }
 }

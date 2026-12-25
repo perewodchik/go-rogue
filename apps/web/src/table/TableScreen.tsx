@@ -1,8 +1,10 @@
+import { findScene } from '@tropa/board'
 import type { District } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx, Icon } from '@tropa/ui'
 import { type KeyboardEvent, type ReactNode, useEffect, useLayoutEffect, useState } from 'react'
 import { useStore } from 'zustand'
+import { useSettings } from '../model/index.ts'
 import { close, paintAs, useEscape } from '../nav/index.ts'
 import { Cheer } from './Cheer.tsx'
 import { sitAt } from './current.ts'
@@ -32,6 +34,13 @@ export interface TableScreenProps {
   children: ReactNode
 }
 
+/** Цвета района, а строка с часами цвета верхнего края стола. */
+function usePaint({ id, scene: home }: TableScreenProps['district']): void {
+  const { scene, light } = useSettings()
+  const top = findScene(scene === 'auto' ? home : scene).top?.[light ? 0 : 1] ?? 'ground2'
+  useLayoutEffect(() => paintAs(id, top), [id, top])
+}
+
 /** Экран со столом: доска и лист рядом, на узком окне лист снизу. */
 export function TableScreen(props: TableScreenProps) {
   const { desk, district, leaveLabel, onLeave, onKey, children } = props
@@ -40,7 +49,7 @@ export function TableScreen(props: TableScreenProps) {
   const { t } = useI18n()
   const [choosing, setChoosing] = useState(false)
   const cheers = useStore(desk.state, (state) => state.cheers)
-  useLayoutEffect(() => paintAs(district.id), [district.id])
+  usePaint(district)
   useEffect(() => sitAt(desk), [desk])
   const leave = () => {
     desk.leave()

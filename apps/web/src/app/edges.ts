@@ -7,17 +7,18 @@ export const isReading = (route: Route): boolean => route.screen === 'book' && r
 
 /** Края экрана телефона: строка с часами цвета страницы под ней, снизу за чтением нет меню. */
 export function useScreenEdges(): void {
-  const { route, activity, visit } = usePlace()
+  const { route, activity, visit, top } = usePlace()
   const reading = !activity && isReading(route)
   // Раньше прокрутки на прежнее место: от меню зависит высота страницы.
   useInsertionEffect(() => {
     document.documentElement.toggleAttribute('data-reading', reading)
   }, [reading])
   const isTrail = !activity && route.screen === 'trail'
-  const top = !activity ? 'ground' : 'ground2'
   // Без списка: район и цвета меняются и без перехода. Тот же цвет второй раз не ставится.
   useEffect(() => {
-    if (!isTrail) return paintStatusBar(top)
+    // Под занятием не страница, а стол или место: их цвет называют они сами.
+    if (activity) return top ? paintStatusBar(top) : undefined
+    if (!isTrail) return paintStatusBar('ground')
     const page = document.querySelector('main')!
     const look = () => {
       const sky = page.querySelector('[data-land] > header')
@@ -36,9 +37,10 @@ let painted = ''
  * iOS с 26-й версии не читает theme-color. Цвет строки с часами она берёт у закреплённой непрозрачной полосы
  * у верхнего края и только тогда, когда такая полоса появилась или исчезла. Поэтому кладём её на два кадра.
  */
-function paintStatusBar(name: 'sky' | 'ground' | 'ground2'): void {
+function paintStatusBar(name: string): void {
   // Не со страницы: там цвета района сменяются плавно, и попался бы промежуточный.
-  const color = findTheme(document.documentElement.dataset['theme']!).colors[name]
+  const { colors } = findTheme(document.documentElement.dataset['theme']!)
+  const color = name in colors ? colors[name as keyof typeof colors] : name
   if (color === painted) return
   painted = color
   document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content = color

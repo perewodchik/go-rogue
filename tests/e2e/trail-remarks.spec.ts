@@ -128,3 +128,26 @@ test('5 и 7: на тропе ничего не выделяется, совет
   await expect(board).toHaveCSS('user-select', 'none')
   await expect(board).toHaveCSS('cursor', 'default')
 })
+
+test('стрелка к текущему шагу видна, только когда его не видно, и смотрит в его сторону', async ({
+  open,
+}) => {
+  const page = await open({ state: before('0.12') })
+  await page.setViewportSize({ width: 402, height: 780 })
+  const stone = next(page)
+  const arrow = main(page).locator('button[title]').filter({ hasNotText: /./ })
+  const scroll = (y: number) => main(page).evaluate((node, to) => node.scrollTo(0, to), y)
+  const turned = () => arrow.locator('svg').evaluate((icon) => getComputedStyle(icon).transform)
+  await expect(stone).toBeVisible()
+  await scroll(0)
+  await expect(arrow).toBeVisible()
+  await expect.poll(turned).toBe('none')
+  await scroll(99999)
+  await expect(arrow).toBeVisible()
+  await expect.poll(turned).toContain('-1')
+  await arrow.click()
+  await expect(stone).toBeInViewport()
+  await expect(arrow).toHaveAttribute('hidden', '')
+  const box = (await arrow.boundingBox())!
+  expect([box.width, box.height]).toEqual([50, 50])
+})

@@ -53,6 +53,8 @@ export interface SceneDef {
   image?: string
   /** Образец, если рисунка нет: значение background. */
   sample?: string
+  /** Верхний край с живым светом и без него: в этот цвет красится строка с часами. Нет: цвет из темы. */
+  top?: readonly [lit: string, plain: string]
   /** Рисунок ещё не готов: рядом с названием стоит «эскиз». */
   sketch?: boolean
   mount(host: HTMLElement, context: SceneContext): Scene
