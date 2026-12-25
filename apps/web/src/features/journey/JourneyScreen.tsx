@@ -3,6 +3,7 @@ import type { Visit } from '@tropa/protocol'
 import { Card, cx } from '@tropa/ui'
 import { useMemo, useState } from 'react'
 import { turnTo } from '../../nav/index.ts'
+import { isCheck } from './core/checks.ts'
 import { type Filter, filterPeople, NO_FILTER } from './core/filter.ts'
 import { groupPeople } from './core/people.ts'
 import styles from './Journey.module.css'
@@ -21,7 +22,13 @@ export function JourneyScreen({ page }: { page?: string }) {
   // Стёртые уходят из списка сразу, а место прокрутки не теряется.
   const [gone, setGone] = useState<ReadonlySet<string>>(new Set())
   const { data, error } = useVisits(round)
-  const people = useMemo(() => groupPeople((data ?? []).filter(({ id }) => !gone.has(id))), [data, gone])
+  const left = useMemo(() => (data ?? []).filter(({ id }) => !gone.has(id)), [data, gone])
+  const checks = useMemo(() => left.filter(isCheck), [left])
+  const isChecks = filter.who === 'checks'
+  const people = useMemo(
+    () => groupPeople(isChecks ? checks : left.filter((visit) => !isCheck(visit))),
+    [left, checks, isChecks],
+  )
   const shown = useMemo(() => filterPeople(people, filter), [people, filter])
   const visits = useMemo(() => shown.flatMap(({ visits }) => visits).sort((a, b) => b.seen - a.seen), [shown])
   const open = (key?: string) => turnTo({ screen: 'dev', tool: 'journey', ...(key && { page: key }) })
@@ -39,6 +46,7 @@ export function JourneyScreen({ page }: { page?: string }) {
     <div className={cx(styles['journey'], chosen && styles['chosen'])}>
       <PeopleCard
         {...{ people, shown, chosen, filter }}
+        checks={checks.length}
         onFilter={pick}
         onOpen={open}
         onRefresh={() => setRound(round + 1)}

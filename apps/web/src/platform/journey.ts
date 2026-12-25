@@ -9,6 +9,7 @@ const PAUSE = 5000
 const IDLE = 30 * 60e3
 const VISIT = 'tropa.visit'
 const DEVICE = 'tropa.device'
+const QUIET = 'tropa.quiet'
 /** Сколько сервер берёт за раз и сколько держим, пока нет связи. */
 const BATCH = 100
 const MOST = 1000
@@ -99,9 +100,20 @@ async function send(): Promise<void> {
   if (waiting.length && !isOff) timer ??= setTimeout(() => void send(), PAUSE)
 }
 
+/**
+ * Проверки сайта в путь людей не попадают: браузером управляет программа, или страницу открыли с ?quiet.
+ * Браузер запомнит ?quiet, а ?quiet=0 включит запись даже под программой.
+ */
+function isQuiet(): boolean {
+  const asked = new URLSearchParams(location.search).get('quiet')
+  if (asked !== null) writeText(QUIET, asked === '0' ? '0' : '1')
+  const known = asked ?? readText(QUIET)
+  return known === null ? navigator.webdriver || /Headless/.test(navigator.userAgent) : known !== '0'
+}
+
 /** Начать запись. С этого места note() работает. */
 export function startJourney(place: Around): void {
-  if (!hasServer()) return
+  if (!hasServer() || isQuiet()) return
   around = place
   deviceId()
   document.addEventListener('visibilitychange', () => {

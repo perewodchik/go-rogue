@@ -29,6 +29,8 @@ export const JOURNEY_TABLES = [
 
 const KEEP = 180 * 864e5
 const MOST_VISITS = 1000
+/** Так называет себя браузер без окна: за ним программа, а не человек. */
+const CHECK = '%HeadlessChrome/%'
 
 const query = (text: string, ...values: Value[]): Query => ({ text, values })
 const places = (count: number, one = '?') => Array.from({ length: count }, () => one).join(', ')
@@ -109,8 +111,9 @@ export class Journeys {
   forget(login: string): Promise<unknown> {
     return this.remove('login = ?', login)
   }
+  /** Старое и проверки сайта: новые приложение не шлёт, а прежние здесь стираются. */
   sweep(): Promise<unknown> {
-    return this.remove('seen < ?', Date.now() - KEEP)
+    return this.remove('seen < ? OR info LIKE ?', Date.now() - KEEP, CHECK)
   }
   private remove(which: string, ...values: Value[]): Promise<unknown> {
     return this.run(

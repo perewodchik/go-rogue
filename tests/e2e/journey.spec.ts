@@ -9,6 +9,9 @@ import { progressAt, ROUTE } from '../support/states.ts'
 import { Table } from '../support/table.ts'
 
 const KEY = 'proverochnyy-klyuch-dlya-stsenariya'
+// Браузер без окна «Люди» принимают за проверку, поэтому он называет себя обычным.
+const PERSON = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/149.0.0.0 Safari/537.36'
+test.use({ launchOptions: { args: [`--user-agent=${PERSON}`] } })
 const PASSWORD = 'тихий пруд 81'
 let server: OwnServer
 test.beforeAll(async ({}, info) => {
@@ -17,12 +20,19 @@ test.beforeAll(async ({}, info) => {
 })
 test.afterAll(() => server.stop())
 
-async function visit(browser: Browser, address: string, state: object | null = null): Promise<Page> {
+async function visit(
+  browser: Browser,
+  address: string,
+  state: object | null = null,
+  isPerson = true,
+): Promise<Page> {
   const context = await browser.newContext({ reducedMotion: 'reduce', locale: 'ru-RU' })
   await keepFonts(context)
   await closeOgs(context)
   const page = await context.newPage()
   await prepare(page, { lang: 'ru', state })
+  // Под программой запись выключена, а здесь проверяем её саму.
+  if (isPerson) await page.addInitScript(() => localStorage.setItem('tropa.quiet', '0'))
   await page.goto(server.url + address)
   return page
 }
@@ -78,6 +88,23 @@ test('гость учится и листает книгу, хозяин по к
   await main.getByLabel('Кто').selectOption('Гости')
   await expect(main.getByRole('button', { name: /^hozyain/ })).toHaveCount(0)
   await owner.screenshot({ path: '.work/journey-list.png' })
+  // Похожее на проверку людьми не считается и лежит отдельно.
+  const headless = { browser: 'HeadlessChrome/149.0.0.0', device: 'computer' }
+  const steps = [{ at: 1, name: 'press', page: 'trail' }]
+  const data = { visit: 'proverka1', device: 'proverka1', info: headless, steps }
+  const sent = owner.evaluate(async (body) => {
+    const headers = { 'Content-Type': 'application/json' }
+    return (await fetch('/api/journey', { method: 'POST', credentials: 'omit', headers, body })).status
+  }, JSON.stringify(data))
+  expect(await sent).toBe(200)
+  await main.getByRole('button', { name: 'Обновить' }).click()
+  await expect(main.getByText('Похоже на проверки, отдельно: 1')).toBeVisible()
+  await expect(main.getByRole('button', { name: /^Гость prove/ })).toHaveCount(0)
+  await owner.screenshot({ path: '.work/journey-people.png' })
+  await main.getByLabel('Кто').selectOption('Похоже на проверки')
+  await expect(main.getByRole('button', { name: /^Гость prove/ })).toBeVisible()
+  await expect(owner.getByRole('button', { name })).toHaveCount(0)
+  await main.getByLabel('Кто').selectOption('Гости')
   await owner.getByRole('button', { name }).first().click()
 
   // Заход стирают с вопросом, а человека целиком прямо из списка, не открывая. Отбор за это время не сбился.
@@ -119,6 +146,31 @@ test('гость учится и листает книгу, хозяин по к
 
   const other = await visit(browser, 'dev/journey')
   await expect(other.getByText('Их видит только хозяин сайта')).toBeVisible()
+})
+
+/** Сколько всего заходов записал сервер. */
+function visitCount(): number {
+  const db = new DatabaseSync(join(server.data, 'journey.db'), { readOnly: true })
+  const row = db.prepare('SELECT count(*) AS count FROM tropa_visits').get()
+  db.close()
+  return Number(row!['count'])
+}
+
+test('проверка сайта из-под программы и страница с ?quiet в «Людей» не попадают', async ({ browser }) => {
+  const before = visitCount()
+  const walk = async (page: Page) => {
+    await page.getByRole('navigation', { name: 'Разделы' }).getByRole('button', { name: 'Книга' }).click()
+    // Ушёл со страницы: всё записанное уходит вслед.
+    await page.goto('about:blank')
+  }
+  await walk(await visit(browser, 'trail', null, false))
+  // Человек с ?quiet: молчит только из-за адреса.
+  await walk(await visit(browser, 'trail?quiet'))
+  await walk(await visit(browser, 'trail'))
+  await expect.poll(visitCount).toBe(before + 1)
+  // Опоздавшие отправки успели бы дойти.
+  await new Promise((done) => setTimeout(done, 1000))
+  expect(visitCount()).toBe(before + 1)
 })
 
 const infoOf = (device: string): unknown => {
