@@ -1,7 +1,7 @@
 // Партия на Fox за столом. Ход сделан, только когда Fox его вернул: до этого на доске прозрачный камень.
 import { type Color, otherColor, type Point } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
-import type { FoxAction, FoxGame } from '@tropa/protocol'
+import type { FoxAction, FoxGame, FoxPlea } from '@tropa/protocol'
 import { createStore } from 'zustand'
 import { knock } from '../../../model/index.ts'
 import { errorText } from '../../../platform/index.ts'
@@ -70,7 +70,7 @@ export class FoxTable {
     const { t } = i18n.now
     const isNewMove = game.moves.length > was.moves.length
     // Новое важнее того, что ещё написано.
-    if (isNewMove || game.count?.stage !== was.count?.stage) this.say('')
+    if (isNewMove || game.count?.stage !== was.count?.stage || (game.plea && !was.plea)) this.say('')
     if (isNewMove) this.state.setState({ isResigning: false })
     if (game.phase === 'end') {
       const isWon = was.phase !== 'end' && game.result?.winner === game.me
@@ -81,7 +81,15 @@ export class FoxTable {
     if (was.busy && !game.busy && !isNewMove) {
       if (was.busy === 'move' || was.busy === 'pass') this.say(t('Fox не принял ход. Сходите ещё раз.'))
       if (was.busy === 'count' && !game.count) this.say(t('Fox пока не готов считать: рано.'))
+      if (was.busy === 'ask' && !game.ask) this.say(t('Fox не передал просьбу сопернику.'))
+      if (was.busy === 'reply' && game.plea) this.say(t('Fox не принял ответ. Ответьте ещё раз.'))
     }
+    // Просьбы больше нет, а ход на месте: соперник отказался или пошёл дальше.
+    if (was.ask && !game.ask && game.moves.length >= was.moves.length)
+      this.say(
+        was.ask === 'undo' ? t('Соперник не согласился вернуть ход.') : t('Соперник не согласился на ничью.'),
+      )
+    if (game.plea && !was.plea) knock(0.3)
     const wasAsked = was.count?.stage === 'asked' || was.count?.stage === 'agreed'
     if (wasAsked && !game.count) this.say(t('Соперник хочет играть дальше.'))
     if (game.count && !was.count && game.count.stage !== 'asked') knock(0.3)
@@ -153,6 +161,13 @@ export class FoxTable {
   }
   answer(yes: boolean): void {
     void this.send({ type: 'answer', yes })
+  }
+  ask(about: FoxPlea): void {
+    void this.send({ type: about, k: this.seen })
+  }
+  /** Ответ на просьбу соперника. */
+  reply(yes: boolean): void {
+    void this.send({ type: 'reply', yes })
   }
   askResign(isResigning: boolean): void {
     this.say('')

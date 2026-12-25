@@ -121,13 +121,13 @@ function GameKeys({ session, shot }: { session: LiveSession; shot: GameShot }) {
     )
   return (
     <SheetEnd row>
-      <Button disabled={!mine || isSent} onClick={() => session.pass()}>
-        {t('Пас')}
-      </Button>
+      <Button onClick={() => session.askResign(true)}>{early ? t('Отменить партию') : t('Сдаться')}</Button>
       <Button disabled={!shot.moves.length || mine} onClick={() => session.askUndo()}>
         {t('Вернуть ход')}
       </Button>
-      <Button onClick={() => session.askResign(true)}>{early ? t('Отменить партию') : t('Сдаться')}</Button>
+      <Button disabled={!mine || isSent} onClick={() => session.pass()}>
+        {t('Пас')}
+      </Button>
     </SheetEnd>
   )
 }

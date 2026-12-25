@@ -24,7 +24,7 @@ function keyOf({ req, res, secure }: Request): string {
   return key
 }
 
-export function foxRoutes({ foxes, limit }: Services): Routes<FoxEndpoint> {
+export function foxRoutes({ foxes, foxWeb, limit }: Services): Routes<FoxEndpoint> {
   const countStream = streamCounter()
   return {
     'GET /api/fox/events': (call) => {
@@ -60,7 +60,22 @@ export function foxRoutes({ foxes, limit }: Services): Routes<FoxEndpoint> {
       await foxes.act(key, action)
       return {}
     },
+    'GET /api/fox/games': async ({ query, ip }) => {
+      need(foxWeb, 'none', 404)
+      limit(`fox-web:${ip}`, 60, 60)
+      const [name, after] = [query.get('name'), query.get('after')]
+      need(isLine(name, 64) && (after === null || isNumber(after)), 'json')
+      return foxWeb.games(name.trim(), after)
+    },
+    'GET /api/fox/record': async ({ query, ip }) => {
+      need(foxWeb, 'none', 404)
+      limit(`fox-web:${ip}`, 60, 60)
+      const id = query.get('id')
+      need(isNumber(id), 'json')
+      return { sgf: await foxWeb.record(id) }
+    },
   }
 }
+const isNumber = (value: string | null): value is string => /^\d{1,20}$/.test(value ?? '')
 const isLine = (value: unknown, max: number): value is string =>
   typeof value === 'string' && !!value.trim() && value.length <= max

@@ -53,9 +53,6 @@ async function walk(page: Page, login: string, shoot: Shoot): Promise<void> {
   await page.getByRole('heading', { name: 'Партии', exact: true }).waitFor()
   await page.waitForLoadState('networkidle')
   await shoot('games')
-  await page.getByRole('button', { name: 'Скопировать ссылку на партию' }).first().click()
-  await page.getByText(/^Ссылка скопирована/).waitFor()
-  await shoot('games-copied')
 }
 
 async function main(which: 'old' | 'new', filter: string): Promise<void> {

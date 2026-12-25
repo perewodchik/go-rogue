@@ -16,7 +16,7 @@ import { timeLeft } from '../core/clock.ts'
 import { useFox } from '../core/session.ts'
 import { gradeText } from '../core/words.ts'
 import type { FoxTable } from './FoxTable.ts'
-import { isEarly, isMyTurn, statusText } from './status.ts'
+import { canAsk, isEarly, isMyTurn, statusText } from './status.ts'
 
 const HURRY = 10
 const TICK = 200
@@ -77,7 +77,7 @@ export function GameSheet({ table }: { table: FoxTable }) {
 function Keys({ table, isLinked }: { table: FoxTable; isLinked: boolean }) {
   const { t } = useI18n()
   const { game, isSending, isResigning } = useStore(table.state)
-  const { count, busy } = game!
+  const { count, busy, plea, moves, me } = game!
   const isStuck = isSending || !!busy || !isLinked
   if (count?.stage === 'request' || count?.stage === 'offer')
     return (
@@ -99,17 +99,35 @@ function Keys({ table, isLinked }: { table: FoxTable; isLinked: boolean }) {
         </Button>
       </SheetEnd>
     )
+  if (plea)
+    return (
+      <SheetEnd row>
+        <Button disabled={isStuck} onClick={() => table.reply(false)}>
+          {t('Играть дальше')}
+        </Button>
+        <Button variant="primary" data-main disabled={isStuck} onClick={() => table.reply(true)}>
+          {plea === 'undo' ? t('Вернуть ход') : t('Согласиться')}
+        </Button>
+      </SheetEnd>
+    )
   const isMine = isMyTurn(game!) && !isStuck
+  const isFree = canAsk(game!) && !isStuck
   return (
     <SheetEnd row>
-      <Button disabled={!isMine} onClick={() => table.pass()}>
-        {t('Пас')}
+      <Button disabled={!isLinked} onClick={() => table.askResign(true)}>
+        {t('Сдаться')}
       </Button>
       <Button disabled={!isMine} onClick={() => table.askCount()}>
         {t('Посчитать')}
       </Button>
-      <Button disabled={!isLinked} onClick={() => table.askResign(true)}>
-        {t('Сдаться')}
+      <Button disabled={!isFree || !moves.some(({ c }) => c === me)} onClick={() => table.ask('undo')}>
+        {t('Вернуть ход')}
+      </Button>
+      <Button disabled={!isFree || !moves.length} onClick={() => table.ask('draw')}>
+        {t('Ничья')}
+      </Button>
+      <Button disabled={!isMine} onClick={() => table.pass()}>
+        {t('Пас')}
       </Button>
     </SheetEnd>
   )

@@ -2,7 +2,7 @@
 import type { Color } from '@tropa/go'
 import type { AdviceAnswer, AdviceRequest } from './advice.ts'
 import type { FeedbackItem, NewFeedback, Remark, RemarkMore } from './feedback.ts'
-import type { FoxAction, FoxLogin } from './fox.ts'
+import type { FoxAction, FoxLogin, FoxPast } from './fox.ts'
 import type { GameAction, GameBrief, GameView, Introduction, NewGame } from './game.ts'
 import type { HistoryItem, HistoryKind, HistoryNote, OpenRecord } from './history.ts'
 import type { NewSteps, Visit, VisitSteps } from './journey.ts'
@@ -102,6 +102,10 @@ export interface Api {
   'POST /api/fox/forget': Route<Nothing, Nothing>
   'POST /api/fox/logout': Route<Nothing, Nothing>
   'POST /api/fox/do': Route<FoxAction, Nothing>
+  /** Законченные партии любого игрока: ?name=ник&after=номер. Входить для этого не надо. */
+  'GET /api/fox/games': Route<null, FoxPast>
+  /** Запись одной партии: ?id=номер. */
+  'GET /api/fox/record': Route<null, { sgf: string }>
 
   /** Пароль уходит только на OGS, у нас не хранится. */
   'POST /api/ogs/login': Route<OgsLogin, { user: OgsAccount }>

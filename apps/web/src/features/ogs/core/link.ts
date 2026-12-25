@@ -2,8 +2,9 @@
 // Сообщения это [имя, данные, номер]. На сообщение с номером приходит [номер, ответ, ошибка].
 import { i18n } from '@tropa/i18n'
 import { api } from './api.ts'
-import { getKept, keepUser, type LinkStatus, logout, OGS, useOgs } from './session.ts'
+import { getKept, keepUser, type LinkStatus, logout, useOgs } from './session.ts'
 import type { OgsBot, OgsUser } from './types.ts'
+import { OGS } from '../../../platform/index.ts'
 
 type Listener = (data: never) => void
 const listeners = new Map<string, Set<Listener>>()

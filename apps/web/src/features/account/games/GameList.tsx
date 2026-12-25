@@ -1,8 +1,8 @@
-// Список партий: маленькая доска, соперник, итог, ссылка. Один и тот же на обзоре и в истории.
+// Список партий: маленькая доска, соперник, итог. Один и тот же на обзоре и в истории.
 import { MiniBoard } from '@tropa/board'
 import { pointAt, type Position } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
-import { cx, Icon, Portrait, SignPortrait } from '@tropa/ui'
+import { cx, Portrait, SignPortrait } from '@tropa/ui'
 import type { ReactNode } from 'react'
 import { faceOf, heroIds } from '../../../model/index.ts'
 import { openGame, type Route } from '../../../nav/index.ts'
@@ -14,24 +14,20 @@ export interface GameListProps {
   games: readonly GameEntry[]
   /** Куда вернуться из просмотра. */
   back: Route
-  copied: string | null
-  onCopy(game: GameEntry): void
   /** Вместо пустого списка. */
   empty?: ReactNode
 }
-export function GameList({ games, back, copied, onCopy, empty }: GameListProps) {
+export function GameList({ games, back, empty }: GameListProps) {
   return (
     <ol className={styles['list']}>
-      {games.length ? games.map((game) => <Row key={game.id} {...{ game, back, copied, onCopy }} />) : empty}
+      {games.length ? games.map((game) => <Row key={game.id} game={game} back={back} />) : empty}
     </ol>
   )
 }
 
-type RowProps = Pick<GameListProps, 'back' | 'copied' | 'onCopy'> & { game: GameEntry }
-function Row({ game, back, copied, onCopy }: RowProps) {
-  const { t } = useI18n()
-  const link = t('Скопировать ссылку на партию')
-  const isDone = copied === game.id
+type RowProps = Pick<GameListProps, 'back'> & { game: GameEntry }
+/** Нажимается вся строка. Ссылка на партию лежит внутри неё самой. */
+function Row({ game, back }: RowProps) {
   return (
     <li>
       {game.rec ? (
@@ -43,30 +39,6 @@ function Row({ game, back, copied, onCopy }: RowProps) {
           <About game={game} />
         </div>
       )}
-      <span className={styles['side']}>
-        {game.rec && (
-          <button
-            type="button"
-            className={cx(isDone && styles['done'])}
-            title={link}
-            aria-label={link}
-            onClick={() => onCopy(game)}
-          >
-            <Icon name={isDone ? 'copied' : 'link'} />
-          </button>
-        )}
-        {/^https:\/\/online-go\.com\//.test(game.url ?? '') && (
-          <a
-            href={game.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={t('Открыть на OGS')}
-            aria-label={t('Открыть на OGS')}
-          >
-            <Icon name="external" />
-          </a>
-        )}
-      </span>
     </li>
   )
 }

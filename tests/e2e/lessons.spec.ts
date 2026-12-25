@@ -1,4 +1,5 @@
 // У-1, У-2: каждый урок тропы проходится от начала до конца без ошибок.
+import { target } from '../support/app.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { lessonOf } from '../support/lessons.ts'
 import { stepStone } from '../support/start.ts'
@@ -16,7 +17,9 @@ for (const { id, index } of steps)
     const lesson = lessonOf(id)
     for (const [i, step] of lesson.steps.entries()) {
       await expect(
-        table.sheet.getByRole('img', { name: `Шаг ${i + 1} из ${lesson.steps.length}` }),
+        table.sheet.getByRole(target === 'new' ? 'group' : 'img', {
+          name: `Шаг ${i + 1} из ${lesson.steps.length}`,
+        }),
       ).toBeVisible()
       await passStep(table, step, lesson.views[i]!)
     }

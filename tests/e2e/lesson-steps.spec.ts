@@ -1,4 +1,4 @@
-// Урок: назад по шагам, повтор, счёт двумя способами, указатель над столом.
+// Урок: по кружкам к пройденным шагам, повтор, счёт двумя способами, указатель над столом.
 import type { Page } from '@playwright/test'
 import { route } from '@tropa/content'
 import { target } from '../support/app.ts'
@@ -9,18 +9,21 @@ import { progressAt, ROUTE } from '../support/states.ts'
 import { Table } from '../support/table.ts'
 
 test.skip(target === 'old', 'в прототипе этого не было')
-const at = (table: Table, i: number) => table.sheet.getByRole('img', { name: new RegExp(`^Шаг ${i} из`) })
+const at = (table: Table, i: number) => table.sheet.getByRole('group', { name: new RegExp(`^Шаг ${i} из`) })
+const dot = (table: Table, i: number) => table.button(new RegExp(`^Шаг ${i} из`))
 const ONWARD = { name: 'Дальше', exact: true }
 
-test('Замечание 21: назад можно с каждого шага, кроме первого, решённое не пропадает', async ({ open }) => {
+test('по кружкам возвращаются к пройденным шагам, вперёд не забежать, решённое не пропадает', async ({
+  open,
+}) => {
   const page = await startStep(open, '0.02')
   const table = new Table(page)
-  const back = table.button('Назад')
   await expect(at(table, 1)).toBeVisible()
-  await expect(back).toBeHidden()
+  await expect(table.button(/^Шаг/)).toHaveCount(0)
   await passSteps(table, '0.02', 0, 4)
   await expect(at(table, 5)).toBeVisible()
-  await back.click()
+  await expect(table.button(/^Шаг/)).toHaveCount(4)
+  await dot(table, 4).click()
   // Решённый шаг: видно ответ, можно идти дальше или решить снова.
   await expect(at(table, 4)).toBeVisible()
   await expect(table.sheet.getByText('Этот шаг вы уже решили.')).toBeVisible()
@@ -28,7 +31,11 @@ test('Замечание 21: назад можно с каждого шага, �
   await table.myTurn()
   await table.tap('aa')
   await expect(table.sheet.getByText('Задача пока не решена. Посмотрите ещё раз.')).toBeVisible()
-  await back.click()
+  await dot(table, 1).click()
+  await expect(at(table, 1)).toBeVisible()
+  // Вперёд можно, но не дальше шага, до которого уже дошли.
+  await expect(table.button(/^Шаг/)).toHaveCount(4)
+  await dot(table, 3).click()
   await expect(at(table, 3)).toBeVisible()
   await table.sheet.getByRole('button', ONWARD).click()
   await table.sheet.getByRole('button', ONWARD).click()
@@ -72,15 +79,17 @@ test('Замечания 18 и 21: после урока его можно пр�
   expect((await savedIn(page))['done']).toHaveProperty(['0.03'])
 })
 
-test('Замечание 21: на телефоне «Назад» под пальцем', async ({ open, page }) => {
+test('на телефоне кружок под пальцем, кнопки «Назад» нет', async ({ open, page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await startStep(open, '0.02')
   const table = new Table(page)
   await passSteps(table, '0.02', 0, 1)
   await expect(at(table, 2)).toBeVisible()
-  const box = (await table.button('Назад').boundingBox())!
-  expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44)
-  await table.button('Назад').click()
+  await expect(table.button('Назад')).toHaveCount(0)
+  const box = (await dot(table, 1).boundingBox())!
+  expect(box.width).toBeGreaterThanOrEqual(20)
+  // Нажали чуть выше кружка: он всё равно понял.
+  await page.mouse.click(box.x + box.width / 2, box.y - 8)
   await expect(at(table, 1)).toBeVisible()
 })
 

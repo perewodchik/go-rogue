@@ -51,6 +51,7 @@ const endedAlone = (game: FoxGame): FoxGame => ({
   busy: null,
   count: null,
   plea: null,
+  ask: null,
   away: null,
   paused: false,
   ended: Date.now(),

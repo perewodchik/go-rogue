@@ -1,5 +1,5 @@
 // Партия Fox целиком: так она приходит в начале и после обрыва.
-import { type Color, handicapPoints, otherColor, type Point, pointAt } from '@tropa/go'
+import { type Board, type Color, handicapPoints, otherColor, type Point, pointAt, replay } from '@tropa/go'
 import type { FoxClock, FoxGame, FoxPlayer, FoxTime, WireMove } from '@tropa/protocol'
 import { cleanLine } from '../clean.ts'
 import { readTime } from './clock.ts'
@@ -37,6 +37,15 @@ const ROOM_FIELD: Partial<Record<number, number>> = {
   [GAME.moved]: 12,
   [GAME.pass]: 2,
   [GAME.passed]: 7,
+  [GAME.undo]: 2,
+  [GAME.undoAsked]: 3,
+  [GAME.undoReply]: 2,
+  [GAME.undoReplied]: 2,
+  [GAME.undone]: 5,
+  [GAME.draw]: 2,
+  [GAME.drawAsked]: 3,
+  [GAME.drawReply]: 2,
+  [GAME.drawReplied]: 2,
   [GAME.paused]: 5,
   [GAME.resumed]: 4,
   [GAME.count]: 2,
@@ -159,6 +168,7 @@ export function openGame(opening: Opening, uid: number, now: number): { game: Fo
     busy: null,
     count: null,
     plea: null,
+    ask: null,
     away: null,
     paused: false,
     valid: rule.number(28) || VALID,
@@ -174,3 +184,10 @@ const readPlayer = (user: Message): FoxPlayer => ({
   grade: user.has(4) ? user.signed(4) : null,
   bot: user.number(24) > 0 || user.number(38) > 0,
 })
+
+/** Доска после всех ходов партии. */
+export const boardOf = ({ n, setup, moves }: FoxGame): Board =>
+  replay(
+    { size: n, black: setup.b, white: setup.w },
+    moves.map(({ c, p }) => ({ color: c, point: p })),
+  )

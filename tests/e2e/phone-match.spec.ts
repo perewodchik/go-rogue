@@ -34,7 +34,7 @@ for (const { board: least, ...size } of PHONES)
       return { sheet, wood }
     }
     await expect.poll(async () => (await boxOf(board)).width).toBeGreaterThan(least)
-    const { wood } = await check(table.button('Сдаться'))
+    const { wood } = await check(pass)
     expect(await table.sheet.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(0)
 
     // Нажатие пальцем попадает в пункт, и доска от реплик не двигается.
@@ -53,7 +53,8 @@ for (const { board: least, ...size } of PHONES)
     const again = table.sheet.locator('[data-main]')
     await expect(again).toBeVisible()
     await expect(pass).toHaveCount(0)
-    await check(again)
+    const { sheet: talk } = await check(again)
+    if (size.height > 800) expect(talk.y, 'лист стоит сразу под верхними кнопками').toBeLessThanOrEqual(62)
     const pair = await table.sheet.getByRole('button', { name: /Дальше|Ещё партию/ }).all()
     const looks = pair.map((key) =>
       key.evaluate((el) => {
@@ -86,4 +87,19 @@ test('подсчёт на телефоне: счёт над доской, кно
   expect(sheet.y).toBeGreaterThanOrEqual(52)
   expect(sheet.y + sheet.height).toBeLessThanOrEqual(board.y)
   expect(board.y + board.height).toBeLessThanOrEqual((await boxOf(go)).y)
+})
+
+test('от касания не выделяется ни текст за столом, ни рисунок', async ({ open, page }) => {
+  await open({ state: stateWith(OPEN['mika-first']), hurry: 8 })
+  const held = { 'pointer-events': 'none', 'user-select': 'none' }
+  for (const [name, value] of Object.entries(held))
+    await expect(page.locator('img').first()).toHaveCSS(name, value)
+  await page.getByRole('button', { name: RESUME }).first().dispatchEvent('click')
+  const { sheet } = new Table(page)
+  await expect(sheet).toBeVisible()
+  const taken = await sheet.evaluate((node) => {
+    getSelection()!.selectAllChildren(node)
+    return getSelection()!.toString().trim()
+  })
+  expect(taken).toBe('')
 })

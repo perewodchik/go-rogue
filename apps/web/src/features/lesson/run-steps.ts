@@ -33,11 +33,19 @@ async function runAgain(step: Step, context: StepContext): Promise<void> {
 export async function runSteps(steps: Step[], teaching: Teaching): Promise<Outcome> {
   const { desk, before = 0, lesson } = teaching
   const memories = steps.map((): Memory => ({ result: null, tries: { misses: 0 } }))
+  let reach = 0
   for (let i = 0; i < steps.length;) {
     const [step, memory] = [steps[i]!, memories[i]!]
-    const back = new AbortController()
-    // Возвращаются только в уроке: в смеси и задачах каждый вопрос считается один раз.
-    if (lesson) desk.state.setState({ back: i ? () => back.abort() : null })
+    const away = new AbortController()
+    let next = i + 1
+    reach = Math.max(reach, i)
+    // Ходят по шагам только в уроке: в смеси и задачах каждый вопрос считается один раз.
+    const go = (to: number) => {
+      if (to < 0 || to > reach || to === i) return
+      next = to
+      away.abort()
+    }
+    if (lesson) desk.state.setState({ walk: { reach, go } })
     desk.table.lay(step.position)
     const context: StepContext = {
       ...teaching,
@@ -48,15 +56,14 @@ export async function runSteps(steps: Step[], teaching: Teaching): Promise<Outco
       solved: (result) => (memory.result = result),
     }
     const isNew = !memory.result
-    const passed = await desk.within(back.signal, async () => {
+    await desk.within(away.signal, async () => {
       if (isNew) memory.result = await runStep(step, context)
       else await runAgain(step, context)
-      return true
     })
     if (isNew && !lesson && memory.result === 'clean' && step.ref) dropMistake(step.ref)
-    i += passed ? 1 : -1
+    i = next
   }
-  desk.state.setState({ back: undefined })
+  desk.state.setState({ walk: undefined })
   const asked = memories.filter(({ result }) => result !== 'shown')
   return { asked: asked.length, clean: asked.filter(({ result }) => result === 'clean').length }
 }

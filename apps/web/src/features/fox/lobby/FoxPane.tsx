@@ -12,7 +12,8 @@ import { SearchCard } from './SearchCard.tsx'
 
 const isInside = (status: FoxStatus) => status === 'on' || status === 'lost'
 
-export function FoxPane() {
+/** past: карточка законченных партий. Входить для неё не надо. */
+export function FoxPane({ past }: { past(name: string): ReactNode }) {
   const { t } = useI18n()
   const view = useFox((state) => state.view)
   const isLinked = useFox((state) => state.isLinked)
@@ -40,11 +41,12 @@ export function FoxPane() {
       <div className={styles['pane']}>
         <SearchCard view={view} />
         <HowItGoes />
+        {past(view.user?.name ?? '')}
       </div>
     )
   if (!isSafeSite())
     return (
-      <Closed>
+      <Closed more={past('')}>
         {t(
           'Сайт открыт без шифрования, и пароль от Fox мог бы прочесть кто-то ещё в вашей сети. Откройте приложение на том компьютере, где оно запущено, или по адресу с https.',
         )}
@@ -54,12 +56,13 @@ export function FoxPane() {
     <div className={styles['pane']}>
       <LoginCard view={view} />
       <BeforeLogin />
+      {past('')}
     </div>
   )
 }
 
 /** Войти отсюда нельзя: почему и что сделать. */
-function Closed({ children }: { children: ReactNode }) {
+function Closed({ children, more }: { children: ReactNode; more?: ReactNode }) {
   const { t } = useI18n()
   return (
     <div className={styles['pane']}>
@@ -67,6 +70,7 @@ function Closed({ children }: { children: ReactNode }) {
         <h1>{t('Партия на Fox')}</h1>
         <p>{children}</p>
       </Card>
+      {more}
     </div>
   )
 }

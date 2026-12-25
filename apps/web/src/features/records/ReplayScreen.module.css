@@ -26,6 +26,23 @@
   .from small {
     display: none;
   }
+
+  /* В ряду три кнопки, слова не помещаются: остаётся значок, подпись слышно. */
+  .sheet .copy {
+    flex: 0 0 52px;
+  }
+
+  .copy span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .sheet .said {
+    flex-basis: 100%;
+  }
 }
 
 /* Условия уступают место, если есть итог. */

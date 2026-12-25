@@ -1,5 +1,6 @@
 // OGS понарошку: отвечает на те же сообщения, что настоящий, но партии и соперник в руках у проверки.
 // Настоящий сайт проверки не трогают.
+import { PAST, PAST_SGF } from './ogs-past.ts'
 import type { BrowserContext, WebSocketRoute } from '@playwright/test'
 
 const ME = { id: 77, username: 'anya', ranking: 21.4 }
@@ -114,6 +115,7 @@ export class FakeOgs {
       this.asked.push(`${request.method()} ${path}`)
       const answer = this.answer(path)
       const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' }
+      if (/\/games\/\d+\/sgf$/.test(path)) return route.fulfill({ headers, body: PAST_SGF })
       await route.fulfill({ status: answer ? 200 : 404, headers, json: answer ?? { detail: 'Not found.' } })
     })
     await context.routeWebSocket(/online-go\.com/, (socket) => {
@@ -142,6 +144,7 @@ export class FakeOgs {
     if (path === '/api/v1/players/') return { results: [{ id: FOE.id, username: FOE.username }] }
     if (/^\/api\/v1\/players\/\d+\/challenge\/$/.test(path)) return { challenge: 31, game: 800 }
     if (path === '/api/v1/me/challenges/31/') return {}
+    if (/^\/api\/v1\/players\/\d+\/games\/$/.test(path)) return PAST
     return null
   }
 

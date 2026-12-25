@@ -10,6 +10,8 @@ export function playAt(table: FoxTable | null, { type, k, p, yes }: Untrusted<Fo
   else if (type === 'pass') table.pass(k)
   else if (type === 'count') table.askCount(k)
   else if (type === 'answer') table.answer(yes === true)
+  else if (type === 'undo' || type === 'draw') table.pleas.ask(type, k)
+  else if (type === 'reply') table.pleas.reply(yes === true)
   else if (type === 'resign') table.resign()
   else need(false, 'type')
 }

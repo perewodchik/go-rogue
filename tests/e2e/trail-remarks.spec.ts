@@ -65,7 +65,7 @@ test('конец урока ведёт дальше по дороге, мимо 
   await expect(table.button(/^Дальше: /)).toBeVisible()
   await expect(table.button('Пропустить и идти дальше')).toHaveCount(0)
   await table.button(/^Дальше: /).click()
-  await expect(table.sheet.getByRole('img', { name: /^Шаг 1 из/ })).toBeVisible()
+  await expect(table.sheet.getByRole('group', { name: /^Шаг 1 из/ })).toBeVisible()
 })
 
 test('8: название района открывает список всех районов', async ({ open, page }) => {

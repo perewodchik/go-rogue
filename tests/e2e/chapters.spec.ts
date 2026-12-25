@@ -26,7 +26,7 @@ for (const { id } of added.filter(({ kind }) => kind === 'lesson'))
     const table = new Table(page)
     const { steps, views } = lessonOf(id)
     for (const [i, step] of steps.entries()) {
-      await expect(table.sheet.getByRole('img', { name: `Шаг ${i + 1} из ${steps.length}` })).toBeVisible()
+      await expect(table.sheet.getByRole('group', { name: `Шаг ${i + 1} из ${steps.length}` })).toBeVisible()
       await passStep(table, step, views[i]!)
     }
     await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()

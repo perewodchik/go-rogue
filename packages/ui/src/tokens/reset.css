@@ -66,6 +66,18 @@ a {
   color: inherit;
 }
 
+/* Рисунок не выделяется, не тащится и по долгому нажатию не открывает «Поделиться»: палец его не замечает. */
+img {
+  user-select: none;
+  pointer-events: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+:is(input, textarea) {
+  user-select: text;
+}
+
 /* Скругление только тем, у кого нет своего: порядок файлов в сборке не должен решать. */
 :where(:focus-visible) {
   border-radius: var(--r-12);

@@ -1,9 +1,9 @@
 import { useI18n } from '@tropa/i18n'
 import { Button, ButtonLink, Card, Field, NoteBox, PasswordField } from '@tropa/ui'
 import { type FormEvent, type ReactNode, useRef, useState } from 'react'
-import { errorText, ServerError } from '../../../platform/index.ts'
+import { OGS, errorText, ServerError } from '../../../platform/index.ts'
 import { canLogin, isFramed, isSafeSite, login } from '../core/login.ts'
-import { OGS, useOgs } from '../core/session.ts'
+import { useOgs } from '../core/session.ts'
 import styles from './LoginCard.module.css'
 import pane from './OgsPane.module.css'
 

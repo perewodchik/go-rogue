@@ -30,6 +30,14 @@ export const Ответы = () => (
   </>
 )
 export const Шаги = () => <StepDots label="Шаг 3 из 7" at={2} count={7} />
+export const Шаги_с_переходом = () => (
+  <StepDots
+    label="Шаг 2 из 7"
+    at={1}
+    count={7}
+    walk={{ reach: 4, labelOf: (i) => `Шаг ${i + 1} из 7`, go: stay }}
+  />
+)
 export const Точно = () => (
   <Confirm
     title="Стереть прогресс?"

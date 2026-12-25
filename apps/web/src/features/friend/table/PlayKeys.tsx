@@ -24,9 +24,9 @@ export function PlayKeys({ session }: { session: FriendSession }) {
   if (isWaiting) return <Decision session={session} />
   return (
     <Keys>
-      <PassKey session={session} />
-      <UndoKey session={session} />
       <ResignKey session={session} />
+      <UndoKey session={session} />
+      <PassKey session={session} />
     </Keys>
   )
 }
@@ -62,11 +62,12 @@ export function Decision({ session }: { session: FriendSession }) {
     )
   return (
     <Keys hasMain>
-      <Button variant="primary" disabled={isBusy} onClick={act(early ? 'cancel' : 'resign')}>
-        {early ? t('Отменить партию') : t('Сдаться')}
-      </Button>
+      {/* Под пальцем, который нажал «Сдаться», стоит «Играть дальше»: двойное нажатие партию не сдаст. */}
       <Button disabled={isBusy} onClick={() => session.askResign(false)}>
         {t('Играть дальше')}
+      </Button>
+      <Button variant="primary" disabled={isBusy} onClick={act(early ? 'cancel' : 'resign')}>
+        {early ? t('Отменить партию') : t('Сдаться')}
       </Button>
     </Keys>
   )

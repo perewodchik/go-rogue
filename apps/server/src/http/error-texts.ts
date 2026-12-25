@@ -36,6 +36,8 @@ export const ERROR_TEXTS: Record<ErrorCode, string> = {
   fox_off: 'Сначала войдите в Fox.',
   fox_lost: 'Связь с Fox пропала.',
   fox_open: 'Пароль можно передать только на этом компьютере или по https.',
+  fox_silent: 'Fox не отвечает.',
+  fox_unknown: 'Такого ника на Fox нет.',
   ogs_silent: 'OGS не отвечает.',
   ogs_refused: 'OGS не пустил.',
   ogs_other: 'На OGS этот аккаунт входит без пароля, через другой сайт.',

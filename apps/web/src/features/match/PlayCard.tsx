@@ -30,10 +30,10 @@ export function PlayCard({ card, match }: { card: Card; match: Match }) {
           </>
         ) : (
           <>
+            <Button onClick={() => match.press('resign')}>{t('Сдаться')}</Button>
             <Button disabled={card.busy} onClick={() => match.press('pass')}>
               {t('Пас')}
             </Button>
-            <Button onClick={() => match.press('resign')}>{t('Сдаться')}</Button>
           </>
         )}
       </div>

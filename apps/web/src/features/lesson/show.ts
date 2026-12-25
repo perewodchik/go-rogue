@@ -40,12 +40,13 @@ export async function show(step: ShowStep, context: StepContext, isSeen = false)
   const sheet = sheetOf(step, context)
   const long = position.moves.length > BY_HAND
   const canRepeat = long || (isSeen && !!position.moves.length)
+  const alt = canRepeat ? i18n.now.t('Показать ещё раз') : undefined
+  const talk = { ...sheet, go: nextText(last), onward: !last, alt }
   for (let isPlayed = isSeen; ; isPlayed = false) {
     if (isPlayed) standPlayed(position, long, context)
-    else if (long) await playAll(position, sheet, context)
+    else if (long) await playAll(position, talk, context)
     else await playByHand(position, sheet, context)
-    const alt = canRepeat ? i18n.now.t('Показать ещё раз') : undefined
-    const answer = await desk.ask({ ...sheet, go: nextText(last), onward: !last, alt })
+    const answer = await desk.ask(talk)
     if (answer !== 'alt') return 'shown'
     desk.table.lay(position)
   }
@@ -83,7 +84,8 @@ async function playByHand(position: Diagram, sheet: SheetContent, { desk }: Step
 
 async function playAll(position: Diagram, sheet: SheetContent, { desk }: StepContext): Promise<void> {
   const { table } = desk
-  desk.say(sheet)
+  // Кнопки стоят на местах с самого начала: лист от показа не меняется.
+  desk.say({ ...sheet, isBusy: true })
   await desk.sleep(600)
   for (const [i, move] of position.moves.entries()) {
     await table.put(pointOf(move), colorOf(move))

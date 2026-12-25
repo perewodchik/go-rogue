@@ -9,7 +9,8 @@ import type { Remarks } from './feedback/remarks.ts'
 import type { FoxDesk } from './fox/desk.ts'
 import { Foxes } from './fox/Foxes.ts'
 import { FoxLogins } from './fox/FoxLogins.ts'
-import { readFoxAddress } from './fox/settings.ts'
+import { FoxWeb } from './fox/FoxWeb.ts'
+import { readFoxAddress, readFoxSite } from './fox/settings.ts'
 import { Games } from './games/games.ts'
 import { History } from './games/history.ts'
 import { Owners } from './games/owners.ts'
@@ -35,6 +36,8 @@ export interface Services {
   journeys: Journeys
   advisor: Advisor
   foxes: FoxDesk
+  /** null: Fox здесь выключен. */
+  foxWeb: FoxWeb | null
   limit: Limit
   /** Убирает устаревшее. */
   sweep(): void
@@ -81,6 +84,8 @@ export function createServices(
   const foxes =
     makeFoxes?.(foxLogins) ?? new Foxes(readFoxAddress(process.env['TROPA_FOX'], proxy), foxLogins)
 
+  const foxSite = readFoxSite(process.env['TROPA_FOX'], process.env['TROPA_FOX_WEB'])
+
   return {
     store,
     accounts,
@@ -94,6 +99,7 @@ export function createServices(
     journeys,
     advisor,
     foxes,
+    foxWeb: foxSite === null ? null : new FoxWeb(foxSite),
     limit: createLimiter(),
     sweep: () => {
       accounts.sweep()

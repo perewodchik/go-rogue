@@ -1,7 +1,8 @@
 // Фразы, которые живут дольше экрана: в записи партии лежит ключ и значения, переводим при показе.
 import { people, personByName, type PersonId } from '@tropa/content'
 import { i18n, type Message } from '@tropa/i18n'
-import type { Words } from '@tropa/protocol'
+import { type Color, otherColor } from '@tropa/go'
+import type { FoxResult, Words } from '@tropa/protocol'
 import type { SavedGame } from './saved/types.ts'
 
 const isPerson = (name: string): boolean => !!personByName(name)
@@ -23,6 +24,18 @@ export const wonBy = (black: boolean, margin: number): Words => ({
   t: black ? 'Чёрные выиграли, разница {k}' : 'Белые выиграли, разница {k}',
   v: { k: margin },
 })
+
+/** Чем кончилась партия на Fox. names: ники игроков. */
+export function foxSum(result: FoxResult | null, names: Record<Color, string>): Words {
+  if (!result || result.by === 'void') return { t: 'Партия не засчитана' }
+  const { winner, by, diff } = result
+  if (!winner) return { t: by === 'score' ? 'Ничья' : 'Партия окончена' }
+  const isBlack = winner === 'B'
+  if (by === 'score' && diff) return wonBy(isBlack, diff)
+  if (by === 'resign') return { t: '{foe} сдаётся', v: { foe: names[otherColor(winner)] } }
+  if (by === 'time') return { t: isBlack ? 'Чёрные выиграли по времени' : 'Белые выиграли по времени' }
+  return { t: isBlack ? 'Чёрные выиграли' : 'Белые выиграли' }
+}
 
 const number = (text: string) => Number(text.replace(',', '.'))
 /** Записи, сделанные до того, как у строк появились подстановки. */

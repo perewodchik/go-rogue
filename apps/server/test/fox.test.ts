@@ -188,3 +188,78 @@ test('начатая раньше партия находится при вхо�
   await tab.until(({ status }) => status === 'on')
   expect(tab.now.game).toMatchObject({ phase: 'play', turn: 'W', moves: [{ c: 'B', p: 'cc' }] })
 })
+
+test('просит соперник: отказ, возврат хода, ничья', async () => {
+  await tab.play()
+  expect((await tab.act({ type: 'reply', yes: true })).error).toBe('phase')
+  await tab.act({ type: 'move', k: 0, p: 'cc' })
+  await tab.until(({ game }) => game!.moves.length === 1)
+  fox.play(4, 4)
+  await tab.until(({ game }) => game!.moves.length === 2)
+
+  fox.askUndo()
+  await tab.until(({ game }) => game!.plea === 'undo')
+  await tab.act({ type: 'reply', yes: false })
+  await tab.until(({ game }) => !game!.plea && !game!.busy)
+  expect(fox.last(GAME.undoReply)!.message.number(1)).toBe(0)
+  expect(tab.now.game!.moves).toHaveLength(2)
+
+  fox.askUndo()
+  await tab.until(({ game }) => game!.plea === 'undo')
+  await tab.act({ type: 'reply', yes: true })
+  await tab.until(({ game }) => game!.moves.length === 1)
+  expect(tab.now.game).toMatchObject({ turn: 'W', plea: null, busy: null })
+  // После возврата партия идёт дальше.
+  fox.play(5, 5)
+  await tab.until(({ game }) => game!.moves.length === 2)
+
+  fox.askDraw()
+  await tab.until(({ game }) => game!.plea === 'draw')
+  // Fox ответа не принял: просьба остаётся, ответить можно ещё раз.
+  fox.refuse.set(GAME.drawReply, 7)
+  await tab.act({ type: 'reply', yes: true })
+  await tab.until(({ game }) => !game!.busy && game!.plea === 'draw')
+  await tab.act({ type: 'reply', yes: true })
+  const { game } = await tab.until(({ game }) => game!.phase === 'end')
+  expect(game).toMatchObject({ result: { winner: null, by: 'score', diff: 0 }, plea: null, ask: null })
+})
+
+test('просим мы: возврат хода и ничья', async () => {
+  await tab.play()
+  expect((await tab.act({ type: 'undo', k: 0 })).error).toBe('undo_none')
+  await tab.act({ type: 'move', k: 0, p: 'cc' })
+  await tab.until(({ game }) => game!.moves.length === 1)
+  expect((await tab.act({ type: 'undo', k: 0 })).error).toBe('stale')
+
+  fox.refuse.set(GAME.undo, 7)
+  await tab.act({ type: 'undo', k: 1 })
+  await tab.until(({ game }) => !game!.busy)
+  expect(tab.now.game!.ask).toBeNull()
+
+  await tab.act({ type: 'undo', k: 1 })
+  await tab.until(({ game }) => game!.ask === 'undo')
+  expect(fox.last(GAME.undo)!.message.one(1).number(1)).toBe(1)
+  expect((await tab.act({ type: 'draw', k: 1 })).error).toBe('phase')
+  fox.replyUndo(false)
+  await tab.until(({ game }) => !game!.ask)
+  expect(tab.now.game!.moves).toHaveLength(1)
+
+  await tab.act({ type: 'undo', k: 1 })
+  await tab.until(({ game }) => game!.ask === 'undo')
+  fox.replyUndo(true)
+  await tab.until(({ game }) => !game!.moves.length)
+  expect(tab.now.game).toMatchObject({ turn: 'B', ask: null })
+
+  await tab.act({ type: 'move', k: 0, p: 'dd' })
+  await tab.until(({ game }) => game!.moves.length === 1)
+  await tab.act({ type: 'draw', k: 1 })
+  await tab.until(({ game }) => game!.ask === 'draw')
+  // Соперник просто пошёл дальше: это отказ.
+  fox.play(4, 4)
+  await tab.until(({ game }) => game!.moves.length === 2 && !game!.ask)
+  await tab.act({ type: 'draw', k: 2 })
+  await tab.until(({ game }) => game!.ask === 'draw')
+  fox.replyDraw(true)
+  await tab.until(({ game }) => game!.phase === 'end')
+  expect(tab.now.game!.result).toMatchObject({ winner: null, by: 'score' })
+})

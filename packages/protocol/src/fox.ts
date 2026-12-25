@@ -70,6 +70,8 @@ export interface FoxResult {
   by: 'score' | 'resign' | 'time' | 'away' | 'void' | 'other'
   diff: number | null
 }
+/** О чём можно попросить соперника. */
+export type FoxPlea = 'undo' | 'draw'
 export interface FoxGame {
   id: string
   n: number
@@ -83,10 +85,12 @@ export interface FoxGame {
   clock: FoxClock
   phase: 'play' | 'end'
   /** Что мы отправили и на что Fox ещё не ответил. */
-  busy: 'move' | 'pass' | 'count' | 'answer' | 'resign' | null
+  busy: 'move' | 'pass' | 'count' | 'answer' | 'resign' | 'ask' | 'reply' | null
   count: FoxCount | null
-  /** Соперник просит вернуть ход или ничью. Ответить отсюда нельзя. */
-  plea: 'undo' | 'draw' | null
+  /** Соперник просит вернуть ход или ничью и ждёт ответа. */
+  plea: FoxPlea | null
+  /** О том же просим мы, и соперник ещё не ответил. */
+  ask: FoxPlea | null
   /** Соперник пропал: до какого времени Fox его ждёт. */
   away: number | null
   paused: boolean
@@ -95,6 +99,27 @@ export interface FoxGame {
   result: FoxResult | null
   started: number
   ended: number
+}
+
+/** Законченная партия с сайта Fox. */
+export interface FoxPastGame {
+  id: string
+  n: number
+  komi: number
+  handicap: number
+  players: Record<Color, FoxPlayer>
+  /** Сколько в ней ходов. */
+  count: number
+  result: FoxResult
+  at: number
+}
+/** Партии игрока, новые сверху. */
+export interface FoxPast {
+  /** Как Fox пишет этот ник. */
+  name: string
+  games: FoxPastGame[]
+  /** С какого номера продолжать. null: дальше ничего нет. */
+  more: string | null
 }
 
 /** Всё, что известно о Fox. Каждое событие потока это FoxView целиком. */
@@ -122,6 +147,7 @@ export type FoxAction =
   | { type: 'find'; hall: number }
   | { type: 'stop' }
   | { type: 'move'; k: number; p: Point }
-  | { type: 'pass' | 'count'; k: number }
-  | { type: 'answer'; yes: boolean }
+  | { type: 'pass' | 'count' | FoxPlea; k: number }
+  /** answer: о подсчёте. reply: на просьбу соперника. */
+  | { type: 'answer' | 'reply'; yes: boolean }
   | { type: 'resign' }

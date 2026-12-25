@@ -46,7 +46,6 @@ const ADDED = [
   'Так',
   'Не так',
   'К началу главы',
-  'Подписи: {k} из {n}',
   'Всё, что вы уже прошли здесь, перейдёт в новый аккаунт.',
   // Сила по доскам: соперников измерили.
   'Слабее 30 кю',
@@ -136,6 +135,8 @@ const ADDED = [
 ]
 /** Кнопки для проверки ушли в панель разработчика, находка 20. */
 const REMOVED = [
+  // Ссылка на партию теперь внутри самой партии.
+  'Скопировать ссылку на партию',
   // На уроке ошибок не считаем, после него одна дорога: дальше.
   'Всё с первого раза.',
   'Ошибки ждут на вкладке «Задачи».',
@@ -213,6 +214,9 @@ const added = JSON.stringify([
 /** Fox в прототипе не было: его слова ищем там, где они написаны. */
 const WITH_FOX = [
   ...globSync('apps/web/src/features/fox/**/*.{ts,tsx}'),
+  // Там же и законченные партии с Fox и OGS.
+  ...globSync('apps/web/src/features/records/past/*.{ts,tsx}'),
+  'apps/web/src/model/fox-rank.ts',
   'apps/web/src/platform/error-text.ts',
 ]
 const foxCode = WITH_FOX.map((file) => readFileSync(file, 'utf8')).join('\n')

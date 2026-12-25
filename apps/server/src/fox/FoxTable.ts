@@ -1,11 +1,12 @@
 // Партия на Fox: что пришло от них, что можно отправить. Ход сделан, только когда Fox его вернул.
-import { type Board, type Color, isPoint, otherColor, type Point, replay } from '@tropa/go'
+import { type Board, type Color, isPoint, otherColor, type Point } from '@tropa/go'
 import type { FoxGame, FoxResult } from '@tropa/protocol'
 import { need } from '../fault.ts'
 import { holdClock, restart, setTime } from './clock.ts'
 import { readCount, readResult } from './ending.ts'
 import { GAME, OUT_OF_STEP } from './names.ts'
 import {
+  boardOf,
   colorIn,
   isSameRoom,
   openGame,
@@ -16,6 +17,7 @@ import {
   roomOf,
   type Seats,
 } from './opening.ts'
+import { Pleas } from './Pleas.ts'
 import type { Fields, Message } from './wire.ts'
 
 type Send = (id: number, fields: Fields) => void
@@ -39,6 +41,8 @@ export class FoxTable {
   private step: number
   private answered: boolean | null = null
   private readonly uid: number
+  /** Просьбы вернуть ход и о ничьей. */
+  readonly pleas: Pleas
   private readonly send: Send
 
   constructor(opening: Opening, uid: number, send: Send) {
@@ -50,6 +54,14 @@ export class FoxTable {
     this.seats = seats
     this.board = boardOf(game)
     this.step = opening.step
+    this.pleas = new Pleas({
+      uid,
+      room: opening.room,
+      game: () => this.game,
+      step: () => this.step,
+      tell: (busy, id, fields) => this.tell(busy, id, fields),
+      hearReply: (reply) => this.hearReply(reply),
+    })
   }
   get isOver(): boolean {
     return this.game.phase === 'end'
@@ -65,7 +77,10 @@ export class FoxTable {
     const now = Date.now()
     const { game, seats } = openGame(opening, this.uid, now)
     // Партия та же, даже если номер на этот раз не прислали.
-    this.game = { ...game, id: this.game.id, started: this.game.started }
+    const { id, started, plea, ask, moves } = this.game
+    // О просьбах в снимке ни слова. Ходы те же, значит они ещё в силе.
+    const pleas = moves.length === game.moves.length ? { plea, ask } : {}
+    this.game = { ...game, id, started, ...pleas }
     this.seats = seats
     this.board = boardOf(game)
     this.step = opening.step
@@ -81,6 +96,7 @@ export class FoxTable {
     if (this.isOver || (room && !isSameRoom(room, this.room))) return
     const now = Date.now()
     this.handlers[id]?.(message, now)
+    this.pleas.take(id, message)
     this.settle(now)
   }
   /** Партия пропала, пока нас не было, и чем кончилась, Fox не сказал. */
@@ -120,8 +136,6 @@ export class FoxTable {
     [GAME.counted]: (message) => this.hearCount(message),
     [GAME.answer]: (reply) => this.hearAnswer(reply),
     [GAME.answered]: (message) => this.hearFoe(message),
-    [GAME.undoAsked]: () => void (this.game.plea = 'undo'),
-    [GAME.drawAsked]: () => void (this.game.plea = 'draw'),
     [GAME.undone]: () => void (this.isStale = true),
     [GAME.undoneOne]: () => void (this.isStale = true),
     [GAME.end]: (message, now) => this.finish(readResult(message, 2), now),
@@ -159,7 +173,8 @@ export class FoxTable {
     game.plea = null
     if (step.has(1)) this.step = step.number(1)
     if (color === game.me) game.busy = null
-    else game.away = null
+    // Соперник пошёл дальше: это тоже ответ.
+    else game.away = game.ask = null
     setTime(game.clock, color, countdown, now)
     restart(game.clock, game.turn, now)
   }
@@ -214,8 +229,8 @@ export class FoxTable {
     this.stopCount()
     // Досчитанную доску показываем вместе с землёй.
     if (result.by === 'score' && count?.land) this.game.count = count
-    Object.assign(this.game, { phase: 'end', result, busy: null, plea: null, away: null, ended: now })
-    this.game.paused = false
+    const nothing = { busy: null, plea: null, ask: null, away: null, paused: false }
+    Object.assign(this.game, { phase: 'end', result, ended: now, ...nothing })
   }
   private settle(now: number): void {
     const { clock, paused, count, away, turn, me, phase } = this.game
@@ -266,9 +281,3 @@ export class FoxTable {
     this.send(id, fields)
   }
 }
-
-const boardOf = ({ n, setup, moves }: FoxGame): Board =>
-  replay(
-    { size: n, black: setup.b, white: setup.w },
-    moves.map(({ c, p }) => ({ color: c, point: p })),
-  )

@@ -7,13 +7,6 @@
   container-type: inline-size;
 }
 
-.list > li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--s-6);
-}
-
 .list > li + li {
   padding-top: var(--s-4);
   border-top: 2px solid var(--line);
@@ -135,36 +128,6 @@ button.row:hover {
   background: color-mix(in srgb, var(--cloth), var(--paper) 82%);
 }
 
-.side {
-  display: flex;
-  justify-content: flex-end;
-  gap: var(--s-2);
-  width: 92px;
-}
-
-.side > * {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--r-12);
-  color: var(--soft);
-}
-
-.side > :hover {
-  background: var(--paper2);
-  color: var(--ink);
-}
-
-.side svg {
-  width: 24px;
-  height: 24px;
-}
-
-.side .done {
-  color: var(--ok);
-}
-
 @media (max-width: 760px) {
   .row {
     padding: var(--s-6) var(--s-4);
@@ -208,17 +171,9 @@ button.row:hover {
   .when small {
     display: none;
   }
-
-  .side {
-    width: auto;
-  }
 }
 
 @container (max-width: 460px) {
-  .side {
-    flex-direction: column;
-  }
-
   .what b {
     font-size: var(--t-body);
   }

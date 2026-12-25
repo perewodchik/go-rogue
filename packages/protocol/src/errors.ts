@@ -39,6 +39,8 @@ export const ERROR_CODES = [
   'fox_off',
   'fox_lost',
   'fox_open',
+  'fox_silent',
+  'fox_unknown',
   // OGS
   'ogs_silent',
   'ogs_refused',

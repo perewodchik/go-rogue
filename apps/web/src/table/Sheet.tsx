@@ -75,22 +75,28 @@ function Words({ title, body, note, tone }: SheetContent) {
 
 type Choose = (choice: Choice) => void
 
+type GoProps = Pick<SheetContent, 'go' | 'onward' | 'isBusy'> & { choose: Choose }
+
 /** Главная кнопка. Если она ведёт дальше, на ней стрелка. */
-export function GoButton({ go, onward, choose }: Pick<SheetContent, 'go' | 'onward'> & { choose: Choose }) {
+export function GoButton({ go, onward, isBusy, choose }: GoProps) {
   return (
-    <Button variant="primary" wide onClick={() => choose('go')} data-main>
+    <Button variant="primary" wide disabled={isBusy} onClick={() => choose('go')} data-main>
       {go}
       {onward && <Icon name="forward" />}
     </Button>
   )
 }
 
-function Buttons({ alt, go, onward, choose }: SheetContent & { choose: Choose }) {
+function Buttons({ alt, go, onward, isBusy, choose }: SheetContent & { choose: Choose }) {
   if (!alt && !go) return null
   return (
     <div className={styles['end']}>
-      {alt && <Button onClick={() => choose('alt')}>{alt}</Button>}
-      {go && <GoButton go={go} onward={onward} choose={choose} />}
+      {alt && (
+        <Button disabled={isBusy} onClick={() => choose('alt')}>
+          {alt}
+        </Button>
+      )}
+      {go && <GoButton go={go} onward={onward} isBusy={isBusy} choose={choose} />}
     </div>
   )
 }
@@ -109,23 +115,19 @@ function Links({ links, choose }: SheetContent & { choose: Choose }) {
   )
 }
 
-/** Какой идёт шаг и дорога к прошлому. На первом шаге кнопки не видно, но место за ней остаётся. */
+/** Какой идёт шаг. В уроке по кружкам возвращаются к пройденным шагам. */
 function Steps({ desk, steps }: { desk: Desk; steps: NonNullable<SheetContent['steps']> }) {
   const { t } = useI18n()
-  const back = useStore(desk.state, (state) => state.back)
+  const walk = useStore(desk.state, (state) => state.walk)
+  const labelOf = (i: number) => t('Шаг {i} из {n}', { i: i + 1, n: steps.count })
   return (
     <div className={styles['steps']}>
       <StepDots
-        label={t('Шаг {i} из {n}', { i: steps.at + 1, n: steps.count })}
+        label={labelOf(steps.at)}
         at={steps.at}
         count={steps.count}
+        walk={walk && { ...walk, labelOf }}
       />
-      {back !== undefined && (
-        <button type="button" className={styles['back']} disabled={!back} onClick={() => back?.()}>
-          <Icon name="leave" />
-          <span>{t('Назад')}</span>
-        </button>
-      )}
     </div>
   )
 }

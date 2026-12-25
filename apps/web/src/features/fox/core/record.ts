@@ -1,12 +1,12 @@
 // Законченная партия с Fox: как её пролистать и записать в историю.
 import { otherColor } from '@tropa/go'
 import type { FoxGame, FoxPlayer, RecordPlayer } from '@tropa/protocol'
-import { addGame } from '../../../model/index.ts'
+import { addGame, foxRank } from '../../../model/index.ts'
 import type { Replay } from '../../../nav/index.ts'
-import { rankOf, resultWords } from './words.ts'
+import { resultWords } from './words.ts'
 
 const recordPlayer = ({ name, grade }: FoxPlayer): RecordPlayer => {
-  const rank = rankOf(grade)
+  const rank = foxRank(grade)
   return { name, ...(rank !== undefined && { rank }) }
 }
 

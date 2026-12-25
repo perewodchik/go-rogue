@@ -8,6 +8,9 @@ import type { TableState } from './table-state.ts'
 export const foeOf = ({ players, me }: FoxGame): string => players[otherColor(me)].name
 export const isMyTurn = ({ phase, turn, me, busy, count, paused }: FoxGame): boolean =>
   phase === 'play' && turn === me && !busy && !count && !paused
+/** О чём можно попросить сейчас: просьбу принимают и в чужой ход. */
+export const canAsk = ({ phase, busy, count, paused, ask, plea }: FoxGame): boolean =>
+  phase === 'play' && !busy && !count && !paused && !ask && !plea
 /** Такую партию Fox ещё не засчитает. */
 export const isEarly = ({ moves, valid }: FoxGame): boolean => moves.length < valid
 
@@ -27,7 +30,7 @@ export function statusText(
   i18n: Translator,
 ): string {
   const { t } = i18n
-  const { count, busy, paused, away, plea, turn, me, moves } = game
+  const { count, busy, paused, away, plea, ask, turn, me, moves } = game
   const foe = foeOf(game)
   if (!links.own) return t('Связь пропала. Подключаюсь снова…')
   if (!links.fox) return t('Связь с Fox пропала. Подключаемся снова…')
@@ -37,16 +40,16 @@ export function statusText(
     return isEarly(game)
       ? t('Выйти из партии? Пока ходов мало, Fox её не засчитает.')
       : t('Сдаться? Партия закончится сразу.')
+  if (plea) return plea === 'undo' ? t('Соперник просит вернуть ход.') : t('Соперник предлагает ничью.')
   if (paused) return t('Fox остановил часы. Подождите немного.')
   if (away)
     return t('{foe} не на связи. Fox ждёт ещё {time}.', {
       foe,
       time: clockText(Math.max(0, away - now) / 1000),
     })
-  if (plea)
-    return plea === 'undo'
-      ? t('Соперник просит вернуть ход. Ответить отсюда нельзя, играйте дальше.')
-      : t('Соперник предлагает ничью. Ответить отсюда нельзя, играйте дальше.')
+  if (ask)
+    return ask === 'undo' ? t('Просьба вернуть ход отправлена.') : t('Вы предложили ничью. Ждём соперника.')
+  if (busy === 'ask' || busy === 'reply') return t('Ждём ответа Fox…')
   if (busy) return t('Ход отправлен…')
   if (turn !== me) return t('Ходит {foe}.', { foe })
   const last = moves.at(-1)

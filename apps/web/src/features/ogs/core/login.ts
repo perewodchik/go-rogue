@@ -1,7 +1,7 @@
 // Вход логином и паролем OGS. Пароль проходит через наш сервер и нигде не остаётся.
 import type { OgsLogin } from '@tropa/protocol'
-import { hasServer, isLocalSite, request } from '../../../platform/index.ts'
-import { getKept, keepSite, keepToken, OGS } from './session.ts'
+import { OGS, hasServer, isLocalSite, request } from '../../../platform/index.ts'
+import { getKept, keepSite, keepToken } from './session.ts'
 
 /** Страница внутри чужой рамки: соединение с OGS там закрыто. */
 export function isFramed(): boolean {

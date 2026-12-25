@@ -14,13 +14,14 @@ function titleOf({ result, me }: FoxGame, { t }: Translator): string {
   if (!result?.winner) return result?.by === 'score' ? t('Ничья') : t('Партия окончена')
   return result.winner === me ? t('Победа') : t('Не в этот раз')
 }
+/** Про ничью всё сказано в заголовке. */
 function bodyOf(game: FoxGame, { t }: Translator): string {
   const { result, valid } = game
   if (result?.by === 'void')
     return t('Fox считает партии от {n} ходов. Эта закончилась раньше.', { n: valid })
   if (result?.by === 'other' && !result.winner)
     return t('Она закончилась, пока не было связи. Итог можно посмотреть в программе Fox.')
-  return phraseText(resultWords(game))
+  return result?.by === 'score' && !result.winner ? '' : phraseText(resultWords(game))
 }
 
 /** Чем кончилась партия. */
@@ -28,6 +29,7 @@ export function OverSheet({ game, onLeave }: { game: FoxGame; onLeave(): void })
   const i18n = useI18n()
   const { t, num } = i18n
   const { me, moves, count } = game
+  const body = bodyOf(game, i18n)
   const sheet = useRef<HTMLElement>(null)
   useEffect(() => {
     sheet.current!.querySelector<HTMLElement>('[data-main]')!.focus({ preventScroll: true })
@@ -41,7 +43,7 @@ export function OverSheet({ game, onLeave }: { game: FoxGame; onLeave(): void })
       <Players plates={{ B: plate('B'), W: plate('W') }} bottom={me} />
       <SheetText>
         <h2>{titleOf(game, i18n)}</h2>
-        <p>{bodyOf(game, i18n)}</p>
+        {body && <p>{body}</p>}
       </SheetText>
       {moves.length > 1 && (
         <Button onClick={() => open({ kind: 'replay', replay: toReplay(game) })}>

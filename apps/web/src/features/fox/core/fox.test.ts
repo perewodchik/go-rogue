@@ -84,6 +84,7 @@ const game = (result: FoxResult): FoxGame => ({
   busy: null,
   count: null,
   plea: null,
+  ask: null,
   away: null,
   paused: false,
   valid: 11,

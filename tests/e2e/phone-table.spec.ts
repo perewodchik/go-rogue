@@ -36,7 +36,9 @@ for (const { board: least, ...size } of PHONES)
       const table = new Table(page)
       const { steps, views } = lessonOf(id)
       for (const [i, step] of steps.entries()) {
-        await expect(table.sheet.getByRole('img', { name: `Шаг ${i + 1} из ${steps.length}` })).toBeVisible()
+        await expect(
+          table.sheet.getByRole('group', { name: `Шаг ${i + 1} из ${steps.length}` }),
+        ).toBeVisible()
         await expectHighBoard(table, least)
         await snap(table, `${id}-${i + 1}`)
         await passStep(table, step, views[i]!)

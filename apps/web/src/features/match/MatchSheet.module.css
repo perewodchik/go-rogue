@@ -296,6 +296,19 @@
   }
 }
 
+/* Лист всегда начинается под верхними кнопками и доходит до доски: после партии он не короче, чем во время неё. */
+.over.over {
+  --mug: block;
+
+  justify-content: space-evenly;
+  min-height: calc(100dvh - var(--bar) - var(--under) - (100vw - 16px) * 1.036 - 11px);
+}
+
+/* Проиграл, записки нет: на свободном месте прощается соперник. */
+.over.over:not(:has(.extras > *)) .parting {
+  display: flex;
+}
+
 /* Кнопки под доской, под большим пальцем. */
 .over.over .end {
   position: fixed;

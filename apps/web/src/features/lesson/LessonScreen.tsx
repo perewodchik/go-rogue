@@ -56,7 +56,8 @@ export function LessonScreen({ activity }: { activity: Studies }) {
   if (!desk || !plan) return null
   const { district, isLesson } = plan
   const onKey = (event: KeyboardEvent) => {
-    if (event.key === 'Backspace') desk.state.getState().back?.()
+    const { walk, content } = desk.state.getState()
+    if (event.key === 'Backspace' && content.steps) walk?.go(content.steps.at - 1)
   }
   return (
     <TableScreen

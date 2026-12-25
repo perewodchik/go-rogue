@@ -71,6 +71,5 @@ test('А-1 на обзоре один главный совет, подробн�
   await press(page, 'Оставить замечание')
   await expect(page.getByRole('dialog', { name: 'Замечание', exact: true })).toBeVisible()
   await open(page, 'me')
-  await main.getByRole('button', { name: /Подписи: \d из 5/ }).click()
-  await expect(page).toHaveURL(/[#/]trail/)
+  await expect(main.getByRole('button', { name: /Подписи/ })).toHaveCount(0)
 })

@@ -16,6 +16,9 @@
   overflow: hidden;
   overflow: clip;
   background: var(--ground2);
+  /* За столом играют: от касания текст не выделяется. */
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .desk {

@@ -20,7 +20,7 @@ interface LinkedGameProps {
 export function LinkedGameScreen({ id, back = GAMES, table }: LinkedGameProps) {
   const [found, setFound] = useState<Found | null>(() => ownRecord(id))
   if (!found) return <Opening id={id} back={back} onFound={setFound} />
-  if ('replay' in found) return <ReplayScreen replay={found.replay} back={back} />
+  if ('replay' in found) return <ReplayScreen id={id} replay={found.replay} back={back} />
   return table(found.game, back, (game) => setFound({ replay: fromFriendGame(game) }))
 }
 

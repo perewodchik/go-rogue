@@ -4,14 +4,10 @@ import { createServer, type Server, type Socket } from 'node:net'
 import { type Frame, FrameReader, packFrame } from '../../apps/server/src/fox/frames.ts'
 import { ENTRY, GAME, GATE, HALLS, LETTER, SERVICE } from '../../apps/server/src/fox/names.ts'
 import { HALL_LIST } from './fox-halls.ts'
+import { countdown, FOE, join, many, ME, ROOM, ruleOf, SERVER, usersOf } from './fox-fields.ts'
 import { encode, type Fields, Message } from '../../apps/server/src/fox/wire.ts'
 
 export const FOX_LOGIN = { name: 'tester', password: 'fox-test-1' }
-const ME = 501
-const FOE = 777
-const SERVER = 42
-const ROOM = { 1: SERVICE.game, 2: SERVER, 3: 7, 4: 1_790_000_000 }
-
 type Stone = [color: 1 | 2, x: number, y: number] | [color: 1 | 2, pass: null]
 interface Seen {
   service: number
@@ -19,12 +15,6 @@ interface Seen {
   server: number
   message: Message
 }
-/** Несколько одинаковых полей подряд. */
-const many = (field: number, list: readonly Fields[]): Buffer =>
-  Buffer.concat(list.map((one) => encode({ [field]: one })))
-const join = (...parts: (Fields | Buffer)[]): Buffer =>
-  Buffer.concat(parts.map((part) => (Buffer.isBuffer(part) ? part : encode(part))))
-
 export class FakeFox {
   readonly seen: Seen[] = []
   logins = 0
@@ -94,14 +84,14 @@ export class FakeFox {
   startMatch({ size = 9, me = 1 as 1 | 2 } = {}): void {
     Object.assign(this, { size, myColor: me, isPlaying: true, moves: [], step: 0 })
     const head = {
-      1: this.rule(),
+      1: ruleOf(this.size),
       3: 1_790_000_000_030_042_872n,
       6: ROOM[3],
       7: ROOM[4],
       11: ROOM[1],
       12: ROOM[2],
     }
-    this.game(GAME.start, join(head, { 13: ROOM[4] }, many(9, this.users()), { 26: ROOM }))
+    this.game(GAME.start, join(head, { 13: ROOM[4] }, many(9, usersOf(this.myColor)), { 26: ROOM }))
     this.tell(SERVICE.halls, HALLS.entered, { 1: 0, 2: ROOM[1], 3: ROOM[2], 4: ROOM[3], 7: ROOM[4] })
   }
   /** Ход соперника. x, y от левого верхнего угла. */
@@ -128,7 +118,7 @@ export class FakeFox {
   }
   answerCount(yes: boolean, type: 1 | 2): void {
     this.game(GAME.answered, { 1: yes, 2: type, 3: ROOM })
-    if (!yes) this.game(GAME.clockAgain, { 1: 3, 2: this.countdown(this.turn), 3: ROOM })
+    if (!yes) this.game(GAME.clockAgain, { 1: 3, 2: countdown(this.turn === this.myColor), 3: ROOM })
   }
   leaveFoe(seconds: number): void {
     this.game(GAME.gone, { 1: FOE, 2: seconds, 4: ROOM })
@@ -137,7 +127,25 @@ export class FakeFox {
     this.game(GAME.back, { 1: FOE, 2: ROOM })
   }
   askUndo(): void {
-    this.game(GAME.undoAsked, {})
+    this.game(GAME.undoAsked, { 1: FOE, 2: 0, 3: ROOM })
+  }
+  askDraw(): void {
+    this.game(GAME.drawAsked, { 1: FOE, 2: 0, 3: ROOM })
+  }
+  /** Ответ соперника на нашу просьбу. */
+  replyUndo(yes: boolean): void {
+    this.game(GAME.undoReplied, { 1: yes, 2: ROOM })
+    if (yes) this.undo(this.myColor)
+  }
+  replyDraw(yes: boolean): void {
+    this.game(GAME.drawReplied, { 1: yes, 2: ROOM })
+    if (yes) this.finish(3, 0, 1)
+  }
+  /** Снимает последний ход того, кто просил, и всё после него. */
+  private undo(color: 1 | 2): void {
+    this.moves.length = this.moves.findLastIndex(([one]) => one === color)
+    this.step++
+    this.game(GAME.undone, { 1: color === this.myColor ? ME : FOE, 4: { 1: this.step }, 5: ROOM })
   }
   finish(winner: 1 | 2 | 3, points: number, reason: number): void {
     this.isPlaying = false
@@ -210,6 +218,8 @@ export class FakeFox {
     if (id === GAME.ready) this.sendSnapshot()
     if (id === GAME.move) this.lay([this.myColor, message.number(1), message.number(2)])
     if (id === GAME.pass) this.lay([this.myColor, null])
+    if (id === GAME.undoReply && message.number(1)) this.undo(this.foeColor)
+    if (id === GAME.drawReply && message.number(1)) this.finish(3, 0, 1)
     if (id === GAME.resign)
       this.finish(this.foeColor, this.moves.length < 11 ? 0 : -1, this.moves.length < 11 ? 8 : 3)
   }
@@ -219,7 +229,10 @@ export class FakeFox {
       x === null ? { 1: 2, 4: color } : { 1: 1, 2: x, 3: y!, 4: color },
     )
     const tail = { 5: { 1: this.step }, 6: 3, 7: ROOM[3], 10: ROOM[4], 12: ROOM[1], 13: ROOM[2], 32: ROOM }
-    this.game(GAME.snapshot, join({ 1: 0, 2: this.rule() }, many(3, this.users()), many(4, moves), tail))
+    this.game(
+      GAME.snapshot,
+      join({ 1: 0, 2: ruleOf(this.size) }, many(3, usersOf(this.myColor)), many(4, moves), tail),
+    )
   }
 
   private get foeColor(): 1 | 2 {
@@ -228,31 +241,19 @@ export class FakeFox {
   private get turn(): 1 | 2 {
     return this.moves.at(-1)?.[0] === 1 ? 2 : 1
   }
-  private rule(): Fields {
-    return { 1: this.size, 2: 1, 3: 0, 4: 375, 6: 60, 7: 20, 8: 3, 9: 1, 28: 11 }
-  }
-  private users(): Fields[] {
-    const time = { 7: 60, 8: 3, 9: 20 }
-    return [
-      { 1: FOE, 3: '围棋爱好者', 4: 21, 6: this.foeColor, ...time, 19: 'V777' },
-      { 1: ME, 3: '小狐', 4: 20, 6: this.myColor, ...time },
-    ]
-  }
-  private countdown(color: 1 | 2): Fields {
-    return { 2: 50, 3: 3, 4: 20, 5: color === this.myColor ? ME : FOE, 7: ROOM }
-  }
   private lay(stone: Stone): void {
     this.moves.push(stone)
     this.step++
     const [color, x, y] = stone
     const uid = color === this.myColor ? ME : FOE
-    if (x === null) this.game(GAME.passed, { 1: this.countdown(color), 2: { 1: this.step }, 3: uid, 7: ROOM })
+    if (x === null)
+      this.game(GAME.passed, { 1: countdown(color === this.myColor), 2: { 1: this.step }, 3: uid, 7: ROOM })
     else
       this.game(GAME.moved, {
         1: x,
         2: y!,
         3: color,
-        4: this.countdown(color),
+        4: countdown(color === this.myColor),
         5: { 1: this.step },
         6: uid,
         12: ROOM,

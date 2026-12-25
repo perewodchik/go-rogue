@@ -1,13 +1,11 @@
 .who {
   display: grid;
   grid-template-columns: 230px minmax(0, 1fr);
-  grid-template-rows: 1fr auto;
   overflow: hidden;
 }
 
 .picture {
   position: relative;
-  grid-row: 1 / 3;
   min-height: 250px;
   background: var(--face-color, var(--ground2));
   overflow: hidden;
@@ -64,10 +62,6 @@
   font: 600 var(--t-small) / 1.3 var(--font-text);
 }
 
-.trail {
-  margin: 0 var(--s-16) var(--s-16);
-}
-
 @media (max-width: 1239px) {
   .who {
     grid-template-columns: 190px minmax(0, 1fr);
@@ -80,10 +74,6 @@
   .name h1 {
     font-size: var(--t-title-xl);
   }
-
-  .trail {
-    margin: 0 var(--s-8) var(--s-12);
-  }
 }
 
 @media (max-width: 760px) {
@@ -92,7 +82,6 @@
   }
 
   .picture {
-    grid-row: 1;
     min-height: 132px;
   }
 
@@ -118,15 +107,10 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-column: 1 / 3;
-    padding: var(--s-16) var(--s-16) var(--s-8);
+    padding: var(--s-16) var(--s-16) var(--s-20);
   }
 
   .about dd {
     font-size: var(--t-lead);
-  }
-
-  .trail {
-    grid-column: 1 / 3;
-    margin: 0 var(--s-4) var(--s-8);
   }
 }

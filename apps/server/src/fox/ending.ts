@@ -17,15 +17,17 @@ const SPECIAL: Partial<Record<number, FoxResult['by']>> = { [-1]: 'resign', [-2]
 const DRAW = 3
 
 /** first: с какого поля идут победитель, разница, причина. */
-export function readResult(from: Message, first: number): FoxResult {
-  const code = from.number(first)
+export const readResult = (from: Message, first: number): FoxResult =>
+  resultOf(from.number(first), from.signed(first + 1), from.number(first + 2))
+
+/** unit: сколько в одном очке. По китайским правилам Fox считает камнями, камень это два очка. */
+export function resultOf(code: number, points: number, reason: number, unit = 50): FoxResult {
   const winner = colorIn(code)
-  const points = from.signed(first + 1)
-  const by = REASON[from.number(first + 2)] ?? SPECIAL[points]
+  const by = REASON[reason] ?? SPECIAL[points]
   if (by === 'void') return { winner: null, by, diff: null }
   if (by && winner) return { winner, by, diff: null }
   if (code === DRAW) return { winner: null, by: 'score', diff: 0 }
-  if (winner && points > 0) return { winner, by: 'score', diff: points / 50 }
+  if (winner && points > 0) return { winner, by: 'score', diff: points / unit }
   return { winner, by: 'other', diff: null }
 }
 

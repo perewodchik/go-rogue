@@ -42,10 +42,6 @@
   opacity: 0.85;
 }
 
-.said {
-  margin-top: var(--s-14);
-}
-
 .more {
   display: grid;
   justify-items: center;

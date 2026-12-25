@@ -3,12 +3,6 @@ import { create } from 'zustand'
 import { readJson, request, writeJson } from '../../../platform/index.ts'
 import type { OgsBot, OgsUser } from './types.ts'
 
-declare global {
-  interface Window {
-    TropaKeys?: { ogsHost?: string }
-  }
-}
-
 const KEY = 'tropa.ogs'
 interface Kept {
   /** Вошли логином и паролем: сам вход лежит в cookie, страница его не видит. */
@@ -48,8 +42,6 @@ export const useOgs = create<OgsState>()(() => ({
   fault: '',
   bots: {},
 }))
-
-export const OGS = (window.TropaKeys?.ogsHost || 'https://online-go.com').replace(/\/$/, '')
 
 /** Вошли паролем. */
 export function keepSite(user: OgsUser): void {

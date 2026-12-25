@@ -1,7 +1,7 @@
 import { type PersonId, people } from '@tropa/content'
 import { type Color, otherColor } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
-import { Button, ButtonLink, Chips, Portrait } from '@tropa/ui'
+import { Button, ButtonLink, Chips, Icon, NoteBox, Portrait } from '@tropa/ui'
 import { type KeyboardEvent, useState } from 'react'
 import { useStore } from 'zustand'
 import {
@@ -26,11 +26,18 @@ import {
 import { ReplayPlayer } from './player.ts'
 import { ReplayBar } from './ReplayBar.tsx'
 import styles from './ReplayScreen.module.css'
+import { useCopyLink } from './use-copy-link.ts'
 
 const KEYS: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, Home: -Infinity, End: Infinity }
 
+interface ReplayScreenProps {
+  /** Номер в истории. Есть он, есть и ссылка на партию. */
+  id?: string
+  replay: Replay
+  back?: Route
+}
 /** Сыгранная партия: пролистать и сыграть с любого места. */
-export function ReplayScreen({ replay, back }: { replay: Replay; back?: Route }) {
+export function ReplayScreen({ id, replay, back }: ReplayScreenProps) {
   const { t } = useI18n()
   const [player, setPlayer] = useState<ReplayPlayer | null>(null)
   const desk = useDesk((opened) => {
@@ -54,12 +61,17 @@ export function ReplayScreen({ replay, back }: { replay: Replay; back?: Route })
       onLeave={leave}
       onKey={onKey}
     >
-      <ReplaySheet player={player} onDone={leave} />
+      <ReplaySheet id={id} player={player} onDone={leave} />
     </TableScreen>
   )
 }
 
-function ReplaySheet({ player, onDone }: { player: ReplayPlayer; onDone(): void }) {
+interface ReplaySheetProps {
+  id: string | undefined
+  player: ReplayPlayer
+  onDone(): void
+}
+function ReplaySheet({ id, player, onDone }: ReplaySheetProps) {
   const { t, num } = useI18n()
   const { at } = useStore(player.state)
   const { replay } = player
@@ -88,6 +100,7 @@ function ReplaySheet({ player, onDone }: { player: ReplayPlayer; onDone(): void 
       <ReplayBar player={player} />
       <SheetEnd>
         {setup.size <= 13 && <PlayFromHere player={player} at={at} />}
+        {id && <CopyLink id={id} />}
         {url && (
           <ButtonLink href={url} target="_blank" rel="noopener">
             {t('Открыть на OGS')}
@@ -98,6 +111,22 @@ function ReplaySheet({ player, onDone }: { player: ReplayPlayer; onDone(): void 
         </Button>
       </SheetEnd>
     </PairSheet>
+  )
+}
+
+function CopyLink({ id }: { id: string }) {
+  const { t } = useI18n()
+  const { isCopied, said, copy } = useCopyLink(id)
+  return (
+    <>
+      <NoteBox small className={styles['said']} role="status" hidden={!said}>
+        {said}
+      </NoteBox>
+      <Button className={styles['copy']} onClick={() => void copy()}>
+        <Icon name={isCopied ? 'copied' : 'link'} />
+        <span>{t('Скопировать ссылку')}</span>
+      </Button>
+    </>
   )
 }
 

@@ -1,9 +1,9 @@
 // Обычные запросы к OGS: профиль, вызовы, законченные партии.
 import { i18n } from '@tropa/i18n'
 import type { OgsAsk } from '@tropa/protocol'
-import { errorText, request, ServerError } from '../../../platform/index.ts'
+import { errorText, OGS, request, ServerError } from '../../../platform/index.ts'
 import { renewToken } from './login.ts'
-import { getKept, logout, OGS } from './session.ts'
+import { getKept, logout } from './session.ts'
 
 export async function api<T>(
   path: string,

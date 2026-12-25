@@ -12,10 +12,9 @@ import {
   usePlayerName,
   useSaved,
 } from '../../../model/index.ts'
-import { TrailLine } from './TrailLine.tsx'
 import styles from './WhoCard.module.css'
 
-/** Портрет, имя, сила и место на тропе. games: сколько партий сыграно. */
+/** Портрет, имя и сила. games: сколько партий сыграно. */
 export function WhoCard({ games }: { games: number }) {
   const { t } = useI18n()
   const name = usePlayerName()
@@ -40,7 +39,6 @@ export function WhoCard({ games }: { games: number }) {
         </div>
         <Facts games={games} />
       </div>
-      <TrailLine className={styles['trail']} />
     </Card>
   )
 }
