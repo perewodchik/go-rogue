@@ -9,8 +9,8 @@ const JourneyScreen = lazy(() => import('../features/journey/index.ts'))
 const BotsScreen = lazy(() => import('../features/bots/index.ts'))
 
 export const DEV_TOOLS: readonly DevTool[] = [
-  { id: 'design', name: 'Дизайн-система', show: (page) => <DesignScreen page={page} /> },
-  { id: 'notes', name: 'Новые записки', show: (page) => <NotesDraft {...(page && { page })} /> },
-  { id: 'journey', name: 'Пути людей', show: (page) => <JourneyScreen {...(page && { page })} /> },
-  { id: 'bots', name: 'Турнир ботов', show: () => <BotsScreen /> },
+  { id: 'design', name: 'Дизайн', show: (page) => <DesignScreen page={page} /> },
+  { id: 'notes', name: 'Записки', show: (page) => <NotesDraft {...(page && { page })} /> },
+  { id: 'journey', name: 'Люди', show: (page) => <JourneyScreen {...(page && { page })} /> },
+  { id: 'bots', name: 'Боты', show: () => <BotsScreen /> },
 ]

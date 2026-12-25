@@ -52,6 +52,10 @@ button {
   color: inherit;
   font: inherit;
   cursor: pointer;
+  /* Долгое нажатие не выделяет подпись, два быстрых не приближают страницу, серой вспышки нет. */
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 button:disabled {

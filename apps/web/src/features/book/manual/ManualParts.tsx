@@ -1,4 +1,4 @@
-// Общее у страницы учебника и памятки: заголовок, соседние страницы, переход к следующей.
+// Общее у страницы учебника и памятки: заголовок, переход к следующей.
 import type { Manual, ManualPage } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { ButtonLink, cx, Icon } from '@tropa/ui'
@@ -7,7 +7,6 @@ import book from '../Book.module.css'
 import { toPage } from '../links.ts'
 import { flipFrom } from '../spread/flip.ts'
 import styles from './ManualPage.module.css'
-import { pagesOf } from './parts.ts'
 import { chapterTurn, nextOf } from './chapter-turn.ts'
 
 export interface ManualPageProps {
@@ -25,22 +24,6 @@ export function Lead({ page, className }: { page: ManualPage; className?: string
         <p className={cx(book['from'], styles['from'])}>{t('для {k}', { k: t(page.from) })}</p>
       )}
     </header>
-  )
-}
-
-export function Near({ manual, page, className }: ManualPageProps & { className?: string }) {
-  const { t } = useI18n()
-  const near = pagesOf(manual, page.neighbours)
-  return (
-    <div className={cx(styles['near'], className)}>
-      {near.length > 0 && <span>{t('Рядом:')}</span>}
-      {near.map(({ id, title, lead }) => (
-        <a key={id} {...toPage(id)}>
-          {t(title)}
-          <small>{t(lead)}</small>
-        </a>
-      ))}
-    </div>
   )
 }
 

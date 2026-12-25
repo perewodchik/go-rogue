@@ -14,7 +14,7 @@ test('слабая пара быстро доигрывает, счёт пере
 }) => {
   test.setTimeout(60_000)
   const page = await open({ hash: 'dev' })
-  await main(page).getByRole('tab', { name: 'Турнир ботов' }).click()
+  await main(page).getByRole('tab', { name: 'Боты' }).click()
   await expect(page).toHaveURL(/#dev\/bots$/)
   await choose(page, 'Партий', '2').click()
   await choose(page, 'Скорость', 'Быстро').click()
@@ -58,8 +58,8 @@ test('пауза держит партию, уход с вкладки её пр
   await button(page, 'Продолжить').click()
   await expect(status).not.toHaveText(held!)
 
-  await main(page).getByRole('tab', { name: 'Дизайн-система' }).click()
-  await main(page).getByRole('tab', { name: 'Турнир ботов' }).click()
+  await main(page).getByRole('tab', { name: 'Дизайн' }).click()
+  await main(page).getByRole('tab', { name: 'Боты' }).click()
   await expect(button(page, /^Начать: /)).toBeVisible()
   expect(await saved(page)).toBe(0)
 })

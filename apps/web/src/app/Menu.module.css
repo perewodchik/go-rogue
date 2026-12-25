@@ -6,6 +6,7 @@
   inset: 0 0 auto;
   height: 0;
   color: var(--cloth-ink);
+  user-select: none;
   transition: transform var(--time-slide) cubic-bezier(0.3, 0.8, 0.3, 1);
 }
 
@@ -26,9 +27,17 @@
   transition: background-color var(--time-hover);
 }
 
-.brand:hover,
-.plate:hover {
-  background: color-mix(in srgb, var(--paper), var(--ground) 34%);
+/* Наведение только у мыши: на телефоне оно прилипает к месту, где был палец. */
+@media (hover: hover) {
+  .brand:hover,
+  .plate:hover {
+    background: color-mix(in srgb, var(--paper), var(--ground) 34%);
+  }
+}
+
+.brand:active,
+.plate:active {
+  background: color-mix(in srgb, var(--paper), var(--ground) 60%);
 }
 
 .brand {
@@ -88,7 +97,8 @@
 }
 
 .plate[aria-current],
-.plate[aria-current]:hover {
+.plate[aria-current]:hover,
+.plate[aria-current]:active {
   background: var(--accent);
   color: var(--accent-ink);
   box-shadow: 0 var(--lift-4) 0 var(--accent-2);
@@ -179,8 +189,14 @@
   height: 32px;
 }
 
-.tabs button:hover {
-  --flag: color-mix(in srgb, var(--cloth), white 13%);
+@media (hover: hover) {
+  .tabs button:hover {
+    --flag: color-mix(in srgb, var(--cloth), white 13%);
+  }
+}
+
+.tabs button:active {
+  --flag: var(--cloth2);
 }
 
 .tabs button[aria-current],
@@ -191,14 +207,24 @@
   color: var(--accent-ink);
 }
 
+.tabs button[aria-current]:active {
+  --flag: color-mix(in srgb, var(--accent), var(--accent-2) 45%);
+}
+
 .tabs .dev {
   --flag: var(--paper);
 
   color: var(--ink);
 }
 
-.tabs .dev:hover {
-  --flag: color-mix(in srgb, var(--paper), var(--ground) 34%);
+@media (hover: hover) {
+  .tabs .dev:hover {
+    --flag: color-mix(in srgb, var(--paper), var(--ground) 34%);
+  }
+}
+
+.tabs .dev:active {
+  --flag: color-mix(in srgb, var(--paper), var(--ground) 60%);
 }
 
 .tabs .dev:focus-visible {
@@ -298,17 +324,19 @@
       visibility var(--time-slide);
   }
 
+  /* Вкладка всегда во всю высоту полосы, в любом состоянии. */
   .tabs {
     position: static;
     flex: 1;
+    align-items: stretch;
     gap: var(--s-2);
     padding: 0;
     transform: none;
   }
 
   .tabs button,
-  .tabs button:hover,
-  .tabs button[aria-current] {
+  .tabs button[aria-current],
+  .tabs button[aria-current]:hover {
     flex: 1;
     width: auto;
     height: auto;
@@ -316,14 +344,6 @@
     border-radius: var(--r-12);
     font-size: var(--t-caption);
     box-shadow: none;
-  }
-
-  .tabs button:hover {
-    --flag: var(--cloth);
-  }
-
-  .tabs button[aria-current]:hover {
-    --flag: var(--accent);
   }
 
   .tabs svg {

@@ -2,12 +2,8 @@ import { findTheme } from '@tropa/ui'
 import { useEffect, useInsertionEffect } from 'react'
 import { type Route, usePlace } from '../nav/index.ts'
 
-/** Глава учебника или записка. c1, c2: оглавление, это ещё не чтение. */
-export function isReading(route: Route): boolean {
-  if (route.screen !== 'book' || route.place.shelf === 'all') return false
-  const at = route.place.shelf === 'manual' ? route.place.page : route.place.at
-  return !!at && !/^c\d+$/.test(at)
-}
+/** Книга снята с полки: оглавление, глава, записка. */
+export const isReading = (route: Route): boolean => route.screen === 'book' && route.place.shelf !== 'all'
 
 /** Края экрана телефона: строка с часами цвета страницы под ней, снизу за чтением нет меню. */
 export function useScreenEdges(): void {

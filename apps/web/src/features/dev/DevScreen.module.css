@@ -66,4 +66,11 @@
   .head kbd {
     display: none;
   }
+
+  /* Все инструменты в одну строку. */
+  .head .tools {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    width: 100%;
+  }
 }

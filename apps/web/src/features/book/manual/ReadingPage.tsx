@@ -4,7 +4,7 @@ import { Button, cx, Icon } from '@tropa/ui'
 import { useEffect, useRef, useState } from 'react'
 import { getSaved, setBookmark } from '../../../model/index.ts'
 import { flipFrom, type Turn } from '../spread/flip.ts'
-import { Lead, type ManualPageProps, Near, NextPage } from './ManualParts.tsx'
+import { Lead, type ManualPageProps, NextPage } from './ManualParts.tsx'
 import parts from './ManualPage.module.css'
 import { PageSpread } from './ManualSpread.tsx'
 import { practiceOf } from './practice.ts'
@@ -63,9 +63,6 @@ export function ReadingPage({ manual, page }: ManualPageProps) {
             <section className={cx(styles['piece'], styles['try'])}>
               <h2>{t('Попробовать')}</h2>
               <PracticeList tasks={practiceOf(page, state, i18n)} className={styles['practice']} />
-            </section>
-            <section className={cx(styles['piece'], styles['beside'])}>
-              <Near manual={manual} page={page} className={styles['near']} />
               <div ref={end} />
             </section>
           </div>

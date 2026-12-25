@@ -23,7 +23,7 @@ interface PersonPathProps {
   person: Person
   /** На телефоне список людей не рядом: сюда возвращаются. */
   onBack(): void
-  onRemoved(): void
+  onRemoved(visits: readonly Visit[]): void
 }
 export function PersonPath({ person, onBack, onRemoved }: PersonPathProps) {
   const { name, login, visits, first } = person
@@ -64,7 +64,9 @@ export function PersonPath({ person, onBack, onRemoved }: PersonPathProps) {
           onRemoved={onRemoved}
         />
       ))}
-      {visits.length > 1 && <Remove visits={visits} name="Удалить все заходы" onDone={onRemoved} />}
+      {visits.length > 1 && (
+        <Remove visits={visits} name="Удалить все заходы" onDone={() => onRemoved(visits)} />
+      )}
     </Card>
   )
 }
@@ -74,7 +76,7 @@ interface VisitPathProps {
   steps: readonly JourneyStep[]
   /** Открыт сразу только последний заход. */
   isOpen: boolean
-  onRemoved(): void
+  onRemoved(visits: readonly Visit[]): void
 }
 /** Заход это одна строка, а путь по остановкам раскрывается под ней. */
 function VisitPath({ visit, steps, isOpen, onRemoved }: VisitPathProps) {
@@ -95,7 +97,7 @@ function VisitPath({ visit, steps, isOpen, onRemoved }: VisitPathProps) {
           <StopRow key={stop.at} stop={stop} />
         ))}
       </ol>
-      <Remove visits={[visit]} name="Удалить заход" onDone={onRemoved} />
+      <Remove visits={[visit]} name="Удалить заход" onDone={() => onRemoved([visit])} />
     </details>
   )
 }

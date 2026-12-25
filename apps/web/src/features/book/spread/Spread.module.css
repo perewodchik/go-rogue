@@ -442,6 +442,11 @@
     box-shadow: 0 var(--rim) 0 var(--cover);
   }
 
+  /* Сразу под строкой стоят закладки: кант срезал бы им верх. */
+  :global(html[data-reading]) .tabbed .bar {
+    box-shadow: none;
+  }
+
   .cover {
     border-radius: 0;
     box-shadow: none;
@@ -457,6 +462,7 @@
   }
 
   .leaf {
+    padding-bottom: var(--home);
     border-radius: 0;
     box-shadow: none;
   }

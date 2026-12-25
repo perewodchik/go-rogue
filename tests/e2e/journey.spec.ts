@@ -52,7 +52,7 @@ test('гость учится и листает книгу, хозяин по к
   await owner.getByLabel('Логин').fill('hozyain')
   await owner.getByLabel('Пароль', { exact: true }).fill(PASSWORD)
   await owner.getByRole('button', { name: 'Создать аккаунт', exact: true }).click()
-  await expect(owner.getByRole('tab', { name: 'Пути людей' })).toHaveAttribute('aria-selected', 'true')
+  await expect(owner.getByRole('tab', { name: 'Люди' })).toHaveAttribute('aria-selected', 'true')
 
   await owner.getByRole('button', { name }).first().click()
   const main = owner.getByRole('main')
@@ -68,15 +68,28 @@ test('гость учится и листает книгу, хозяин по к
   await owner.screenshot({ path: '.work/journey-phone.png' })
   await owner.goto(`${server.url}#me`)
   await owner.screenshot({ path: '.work/me-phone.png' })
-  await main.getByRole('button', { name: 'Пути людей' }).click()
+  await main.getByRole('button', { name: 'Люди', exact: true }).click()
+  // Инструменты в одну строку, отбор убирает лишних.
+  const tops = await main
+    .getByRole('tab')
+    .evaluateAll((tabs) => tabs.map((tab) => tab.getBoundingClientRect().top))
+  expect(new Set(tops).size).toBe(1)
+  await main.getByLabel('Кто').selectOption('С аккаунтом')
+  await expect(owner.getByRole('button', { name })).toHaveCount(0)
+  await expect(main.getByRole('button', { name: /^hozyain/ })).toBeVisible()
+  await main.getByLabel('Кто').selectOption('Гости')
+  await expect(main.getByRole('button', { name: /^hozyain/ })).toHaveCount(0)
+  await owner.screenshot({ path: '.work/journey-list.png' })
   await owner.getByRole('button', { name }).first().click()
 
-  // Заход стирают с вопросом. Человек без заходов уходит из списка.
+  // Заход стирают с вопросом, а человека целиком прямо из списка, не открывая. Отбор за это время не сбился.
   await main.getByRole('button', { name: 'Удалить заход' }).first().click()
   await main.getByRole('button', { name: 'Оставить' }).click()
-  await main.getByRole('button', { name: 'Удалить заход' }).first().click()
+  await main.getByRole('button', { name: 'Все люди' }).click()
+  await expect(main.getByLabel('Кто')).toHaveValue('guests')
+  await main.getByRole('button', { name: `Удалить: ${name}` }).click()
+  await owner.screenshot({ path: '.work/journey-ask.png' })
   await main.getByRole('button', { name: 'Удалить', exact: true }).click()
-  await expect(main.getByRole('heading', { name: 'Люди' })).toBeVisible()
   await expect(owner.getByRole('button', { name })).toHaveCount(0)
 
   const other = await visit(browser, 'dev/journey')

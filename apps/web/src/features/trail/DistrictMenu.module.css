@@ -22,7 +22,8 @@
   border-radius: var(--r-round);
   background: var(--paper);
   color: var(--ink);
-  vertical-align: -0.04em;
+  /* Середина значка вместе с толщиной на середине букв, между заглавными и строчными. */
+  vertical-align: calc(0.04em + 2px);
   box-shadow: 0 var(--lift-4) 0 var(--edge);
   transition:
     background var(--time-hover),
@@ -35,11 +36,18 @@
   transform: rotate(90deg);
   transition: transform var(--time-move);
 }
-.menu h1 button:hover i,
 .menu.open h1 i {
   background: var(--accent);
   color: var(--accent-ink);
   box-shadow: 0 var(--lift-4) 0 var(--accent-2);
+}
+/* Наведение только у мыши: на телефоне цвет оставался и после закрытия списка. */
+@media (hover: hover) {
+  .menu h1 button:hover i {
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 var(--lift-4) 0 var(--accent-2);
+  }
 }
 .menu h1 button:active i {
   transform: translateY(2px);

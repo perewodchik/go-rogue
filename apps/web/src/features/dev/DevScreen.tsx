@@ -27,6 +27,7 @@ export function DevScreen({ tools, tool, page }: DevScreenProps) {
       <header className={styles['head']}>
         <Tabs
           label="Инструменты"
+          className={styles['tools']}
           tabs={tools.map(({ id, name }) => ({ id, label: name }))}
           active={chosen.id}
           onChange={(id) => id !== chosen.id && turnTo({ screen: 'dev', tool: id })}

@@ -88,3 +88,23 @@ test('О-7 рамка фокуса видна при движении клави
   await page.keyboard.up('Shift')
   expect(await outline()).toBe('none')
 })
+
+test('Телефон: вкладка под пальцем не меняет размер, подпись не выделяется', async ({ open }) => {
+  const page = await open({ hash: 'drills' })
+  await page.setViewportSize({ width: 390, height: 844 })
+  const tabs = page.getByRole('navigation', { name: 'Разделы' })
+  for (const name of ['Задачи', 'Книга']) {
+    const tab = tabs.getByRole('button', { name })
+    const paint = () => tab.evaluate((node) => getComputedStyle(node).backgroundColor)
+    await page.mouse.move(195, 300)
+    const calm = { box: (await tab.boundingBox())!, color: await paint() }
+    expect(calm.box.y + calm.box.height).toBeLessThanOrEqual(844)
+    await page.mouse.move(calm.box.x + 20, calm.box.y + 20)
+    await page.mouse.down()
+    await expect.poll(paint).not.toBe(calm.color)
+    expect(await tab.boundingBox()).toEqual(calm.box)
+    expect(await tab.evaluate((node) => getComputedStyle(node).userSelect)).toBe('none')
+    await page.mouse.move(195, 300)
+    await page.mouse.up()
+  }
+})

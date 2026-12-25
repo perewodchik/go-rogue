@@ -101,12 +101,12 @@ test('К-4 со страницы в оглавление той же части,
   await expect.poll(top).toBe(was)
 })
 
-test('К-4 страница учебника занимает разворот, из неё есть дорога к соседним', async ({ open }) => {
+test('К-4 страница учебника занимает разворот, из неё есть дорога к следующей', async ({ open }) => {
   const page = await open({ hash: 'book/manual/ladder', state: READER })
   await page.setViewportSize({ width: 1481, height: 866 })
   await expect(main(page).getByRole('article').getByRole('link', { name: 'Оглавление' })).toHaveCount(0)
   await onLast(page)
-  await link(page, /^Сеть/).first().click()
+  await link(page, /Следующая страница/).click()
   await expect(page).toHaveURL(/#book\/manual\/net$/)
   await link(page, 'Конец партии').click()
   await expect(page).toHaveURL(/#book\/manual\/c6$/)

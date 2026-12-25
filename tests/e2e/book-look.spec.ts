@@ -201,16 +201,22 @@ for (const lang of ['ru', 'en', 'zh'] as const)
     }
   })
 
-test('Телефон: за чтением меню снизу нет, а строка «Оглавление» всегда сверху', async ({ open }) => {
+test('Телефон: в книге меню снизу нет, а дорога назад всегда сверху', async ({ open }) => {
   const page = await open({ hash: 'book/manual/side', state: ALL_NOTES })
   await page.setViewportSize(PHONE)
   const menu = page.getByRole('navigation', { name: 'Разделы' })
   await expect(menu).toBeHidden()
   await main(page).evaluate((node) => node.scrollTo(0, 900))
   await expect.poll(async () => (await link(page, 'Оглавление').boundingBox())!.y).toBeLessThan(20)
-  const foot = (await link(page, 'Следующая страница').boundingBox())!
-  expect(PHONE.height - foot.y - foot.height).toBeLessThan(30)
+  const next = link(page, 'Следующая страница')
+  await expect(next).not.toBeInViewport()
+  await main(page).evaluate((node) => node.scrollTo(0, node.scrollHeight))
+  await expect(next).toBeInViewport({ ratio: 1 })
+  await expect(main(page).getByText('Рядом:')).toHaveCount(0)
   await link(page, 'Оглавление').click()
+  await expect(link(page, 'Оглавление')).toHaveCount(0)
+  await expect(menu).toBeHidden()
+  await link(page, 'Полка').click()
   await expect(menu).toBeVisible()
   await page.evaluate(() => (location.hash = 'book/notes/1'))
   await expect(menu).toBeHidden()

@@ -55,10 +55,7 @@ function spreadOut(flow: HTMLElement): number[] {
   const nodes = [...flow.children] as HTMLElement[]
   const set = (node: HTMLElement, name: string, value: number | string) =>
     node.style.setProperty(name, `${value}`)
-  for (const node of nodes) {
-    set(node, '--board', '0px')
-    node.removeAttribute('data-alone')
-  }
+  for (const node of nodes) set(node, '--board', '0px')
   const pieces = nodes.map((node) => ({
     rest: Math.ceil(node.getBoundingClientRect().height),
     hasBoard: 'board' in node.dataset,
@@ -69,7 +66,6 @@ function spreadOut(flow: HTMLElement): number[] {
     set(nodes[i]!, '--at', page)
     set(nodes[i]!, '--y', `${y}px`)
     set(nodes[i]!, '--board', `${board}px`)
-    nodes[i]!.toggleAttribute('data-alone', placed.filter((other) => other.page === page).length === 1)
   })
   return placed.map(({ page }) => page)
 }

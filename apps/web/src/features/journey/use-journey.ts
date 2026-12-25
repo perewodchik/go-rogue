@@ -28,8 +28,14 @@ function useLoaded<T>(load: () => Promise<T>, key: string): Loaded<T> {
   return state.key === key ? state : { data: null, error: '' }
 }
 
-export const removeVisits = (visits: readonly Visit[]): Promise<unknown> =>
-  request('POST /api/journey/remove', { visits: visits.map(({ id }) => id) })
+/** Больше тысячи за раз сервер не берёт. */
+const REMOVE_AT_ONCE = 500
+
+export async function removeVisits(visits: readonly Visit[]): Promise<void> {
+  const ids = visits.map(({ id }) => id)
+  for (let i = 0; i < ids.length; i += REMOVE_AT_ONCE)
+    await request('POST /api/journey/remove', { visits: ids.slice(i, i + REMOVE_AT_ONCE) })
+}
 
 export const useVisits = (round: number): Loaded<Visit[]> =>
   useLoaded(() => request('GET /api/journey/visits').then(({ visits }) => visits), String(round))

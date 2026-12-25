@@ -32,15 +32,15 @@ test('полотно видит только разработчик: с ?debug=0
   await page.goto(`${site}?debug=0#dev`)
   await expect(page.getByRole('button', { name: 'Книга' })).toBeVisible()
   await expect(entry(page)).toHaveCount(0)
-  await expect(page.getByRole('tab', { name: 'Дизайн-система' })).toHaveCount(0)
+  await expect(page.getByRole('tab', { name: 'Дизайн' })).toHaveCount(0)
 })
 
 test('у инструмента и страницы каталога свой адрес, старый адрес турнира ведёт на новый', async ({
   open,
 }) => {
   const page = await open({ hash: 'play/bots' })
-  await expect(page.getByRole('tab', { name: 'Турнир ботов' })).toHaveAttribute('aria-selected', 'true')
-  await page.getByRole('tab', { name: 'Дизайн-система' }).click()
+  await expect(page.getByRole('tab', { name: 'Боты' })).toHaveAttribute('aria-selected', 'true')
+  await page.getByRole('tab', { name: 'Дизайн' }).click()
   await page.getByRole('navigation', { name: 'Страницы каталога' }).getByText('Форма').click()
   await expect(page).toHaveURL(/#dev\/design\/shape$/)
   await page.reload()

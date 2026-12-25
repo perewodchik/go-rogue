@@ -6,14 +6,13 @@ import { errorText } from '../../platform/index.ts'
 import styles from './Journey.module.css'
 import { removeVisits } from './use-journey.ts'
 
-interface RemoveProps {
+interface AskProps {
   visits: readonly Visit[]
-  /** Кнопка и вопрос: «Удалить заход», «Удалить все заходы». */
-  name: string
+  title: string
   onDone(): void
+  onNo(): void
 }
-export function Remove({ visits, name, onDone }: RemoveProps) {
-  const [isAsking, setAsking] = useState(false)
+export function AskRemove({ visits, title, onDone, onNo }: AskProps) {
   const [isBusy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const remove = () => {
@@ -23,24 +22,35 @@ export function Remove({ visits, name, onDone }: RemoveProps) {
       setBusy(false)
     })
   }
-  if (!isAsking)
-    return (
-      <Button className={styles['remove']} onClick={() => setAsking(true)}>
-        {name}
-      </Button>
-    )
   const steps = visits.reduce((sum, visit) => sum + visit.steps, 0)
   return (
     <div className={styles['ask']}>
       <Confirm
-        title={`${name}?`}
+        title={title}
         text={error || `Сотрём заходов: ${visits.length}, событий: ${steps}. Вернуть их будет нельзя.`}
         yes="Удалить"
         no="Оставить"
         busy={isBusy}
         onYes={remove}
-        onNo={() => setAsking(false)}
+        onNo={onNo}
       />
     </div>
+  )
+}
+
+interface RemoveProps {
+  visits: readonly Visit[]
+  /** Кнопка и вопрос: «Удалить заход», «Удалить все заходы». */
+  name: string
+  onDone(): void
+}
+export function Remove({ visits, name, onDone }: RemoveProps) {
+  const [isAsking, setAsking] = useState(false)
+  if (isAsking)
+    return <AskRemove visits={visits} title={`${name}?`} onDone={onDone} onNo={() => setAsking(false)} />
+  return (
+    <Button className={styles['remove']} onClick={() => setAsking(true)}>
+      {name}
+    </Button>
   )
 }

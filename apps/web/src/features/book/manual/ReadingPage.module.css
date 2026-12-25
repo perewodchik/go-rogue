@@ -160,35 +160,6 @@
   box-shadow: none;
 }
 
-.root .near {
-  margin: 0;
-  padding: 0;
-}
-
-/* Осталась целая страница: соседние главы стоят списком, с главной мыслью каждой. */
-.piece[data-alone] .near {
-  display: grid;
-  gap: var(--s-14);
-}
-
-.piece[data-alone] .near span {
-  font: 800 var(--t-title-s) / 1.2 var(--font-display);
-  color: var(--ink);
-}
-
-.piece[data-alone] .near a {
-  font-size: var(--t-body);
-}
-
-.piece[data-alone] .near small {
-  display: block;
-  margin-top: var(--s-4);
-  font-size: var(--t-ui);
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--soft);
-}
-
 .back {
   margin-right: auto;
 }
