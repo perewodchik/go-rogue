@@ -47,7 +47,7 @@ describe.each(samples.map((sample) => [`${sample.id} ${sample.width}`, sample] a
       )
       expect(over.map(({ id }) => id)).toEqual([])
     })
-    it('камни стоят там же, где у прототипа', () => {
+    it('новый конец дороги не сдвинул камни', () => {
       const place = ({ id, x, y }: { id: string; x: number; y: number }) => [id, x, y]
       expect(now.stops.map(place)).toEqual(lay(sample, oldTail).stops.map(place))
     })

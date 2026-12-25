@@ -147,16 +147,6 @@
         ]
       },
       {
-        "at": "mika-first",
-        "look": "trip",
-        "title": "Записки Мики",
-        "stops": [
-          {
-            "notes": "mika"
-          }
-        ]
-      },
-      {
         "at": "0.08",
         "look": "count",
         "title": "Проверить счёт",
@@ -413,16 +403,6 @@
           },
           {
             "page": "snap"
-          }
-        ]
-      },
-      {
-        "at": "toma",
-        "look": "bike",
-        "title": "Записки Томы",
-        "stops": [
-          {
-            "notes": "toma"
           }
         ]
       },
@@ -755,16 +735,6 @@
         ]
       },
       {
-        "at": "ryoko",
-        "look": "post",
-        "title": "Записки Рёко",
-        "stops": [
-          {
-            "notes": "ryoko"
-          }
-        ]
-      },
-      {
         "at": "2.09",
         "look": "scales",
         "title": "Мир без глаз",
@@ -816,16 +786,6 @@
           },
           {
             "problems": "2.16"
-          }
-        ]
-      },
-      {
-        "at": "nao3",
-        "look": "post",
-        "title": "Записки Нао",
-        "stops": [
-          {
-            "notes": "nao"
           }
         ]
       },
@@ -1170,16 +1130,6 @@
         ]
       },
       {
-        "at": "3.16",
-        "look": "post",
-        "title": "Записки Нао",
-        "stops": [
-          {
-            "notes": "nao"
-          }
-        ]
-      },
-      {
         "at": "3.17",
         "look": "bowls",
         "title": "Форма и вес",
@@ -1359,7 +1309,6 @@
         "title": "Прежде чем уйти",
         "stops": [{ "page": "groups" }, { "page": "r-before" }]
       },
-      { "at": "kei", "look": "post", "title": "Записки Кэя", "stops": [{ "notes": "kei" }] },
       { "at": "4.07", "look": "net", "title": "Гость у вашего угла", "stops": [{ "page": "pincer" }] },
       {
         "at": "4.11",

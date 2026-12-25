@@ -1,34 +1,42 @@
 import { type District, people, type PersonId } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Button, Icon, Portrait } from '@tropa/ui'
-import { type ReactNode, useState } from 'react'
-import { currentStep, faceOf, nextAdvice, openGames, type Saved } from '../../model/index.ts'
-import { go, open } from '../../nav/index.ts'
+import type { ReactNode } from 'react'
+import { faceOf, type NextStop, openGames, type Saved } from '../../model/index.ts'
+import { open } from '../../nav/index.ts'
+import { describe } from './branch-about.tsx'
+import { skipAction } from './skip-action.ts'
 import { StepAbout } from './StepAbout.tsx'
+import type { CardAction } from './StepCard.tsx'
 import { actionOf } from './texts.ts'
 import type { Travel } from './travel.ts'
 import styles from './NextStep.module.css'
 
-/** «Следующий шаг» и что ещё ждёт: брошенная партия, ошибки, навык. */
-export function NextStep({ here, state, onTravel }: { here: District; state: Saved; onTravel: Travel }) {
-  const i18n = useI18n()
-  const { t } = i18n
-  const step = currentStep(state)
-  if (!step) return null
-  const isHere = step.district === here
+interface NextStepProps {
+  here: District
+  state: Saved
+  next: NextStop
+  onTravel: Travel
+}
+/** «Следующий шаг» и что ещё ждёт: брошенная партия, ошибки. */
+export function NextStep({ here, state, next, onTravel }: NextStepProps) {
+  const { t } = useI18n()
+  const isHere = next.district === here
+  const { body, action, skip } = useOffer(state, next)
   return (
     <aside className={styles['next']}>
       <div>
         <section className={styles['slab']}>
           <p className={styles['kicker']}>{isHere ? t('Следующий шаг') : t('Ваш шаг в другом районе')}</p>
-          <StepAbout step={step} />
-          <Button
-            variant="primary"
-            wide
-            onClick={() => (isHere ? open({ kind: 'step', step: step.id }) : onTravel(step.district))}
-          >
-            {isHere ? actionOf(state, step, i18n) : t('Вернуться к нему')}
+          {body}
+          <Button variant="primary" wide onClick={isHere ? action?.run : () => onTravel(next.district)}>
+            {isHere ? action?.label : t('Вернуться к нему')}
           </Button>
+          {isHere && skip && (
+            <Button wide onClick={skip.run}>
+              {skip.label}
+            </Button>
+          )}
         </section>
         <Waiting state={state} />
       </div>
@@ -36,13 +44,25 @@ export function NextStep({ here, state, onTravel }: { here: District; state: Sav
   )
 }
 
+/** Что показать, чем начать и как пропустить. Пропускают только ветку. */
+function useOffer(state: Saved, next: NextStop) {
+  const i18n = useI18n()
+  if (next.kind === 'branch')
+    return { ...describe(next.stop, { state, branch: next.branch, i18n }), skip: skipAction(next, i18n) }
+  const { step } = next
+  const action: CardAction = {
+    label: actionOf(state, step, i18n)!,
+    run: () => open({ kind: 'step', step: step.id }),
+  }
+  return { body: <StepAbout step={step} />, action, skip: null }
+}
+
 function Waiting({ state }: { state: Saved }) {
-  const { t, phrase } = useI18n()
-  const [advice] = useState(() => nextAdvice(state, Date.now()))
+  const { t } = useI18n()
   const [game] = openGames(state)
   const mistakes = state.fix.length
   const rival = game && (game.D.foe as PersonId)
-  if (!game && !mistakes && !advice.topic) return null
+  if (!game && !mistakes) return null
   return (
     <section className={styles['rows']}>
       {game && rival && (
@@ -55,7 +75,11 @@ function Waiting({ state }: { state: Saved }) {
       )}
       {mistakes > 0 && (
         <Row
-          picture={<Sign icon="drill" />}
+          picture={
+            <i className={styles['sign']}>
+              <Icon name="drill" />
+            </i>
+          }
           title={t('{n} ошибка на повторение|{n} ошибки на повторение|{n} ошибок на повторение', {
             n: mistakes,
           })}
@@ -63,22 +87,9 @@ function Waiting({ state }: { state: Saved }) {
           onClick={() => open({ kind: 'mistakes' })}
         />
       )}
-      {advice.topic && (
-        <Row
-          picture={<Sign icon="position" />}
-          title={t(advice.topic.title)}
-          note={phrase(advice.why)}
-          onClick={() => go({ screen: 'account', tab: 'skills' })}
-        />
-      )}
     </section>
   )
 }
-const Sign = ({ icon }: { icon: 'drill' | 'position' }) => (
-  <i className={styles['sign']}>
-    <Icon name={icon} />
-  </i>
-)
 function Row(props: { picture: ReactNode; title: string; note: string; onClick(): void }) {
   const { picture, title, note, onClick } = props
   return (

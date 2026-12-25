@@ -1,9 +1,10 @@
 // Крупные сцены у станции: они стоят на свободных местах, каждая один раз.
 import { circle, each, ellipse, fill, place, rect, repeat, round, shade, stroke, WOOD } from './brush.ts'
+import { goban } from './goban.ts'
 import { bush, cloud, tree, tuft } from './greenery.ts'
 import type { LargeScene } from './large-scene.ts'
 import { house, pond, teafield } from './station.ts'
-import { basket, bench, cat, cushion, goban, lamp, suitcase } from './things.ts'
+import { basket, bench, cat, cushion, lamp, suitcase } from './things.ts'
 
 export const stationScenes = {
   home: {

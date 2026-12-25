@@ -1,20 +1,21 @@
 // Район без уроков: дорога отходит вправо и идёт рядом с рассказом о районе.
-import { type Frame, sizesOf } from './frame.ts'
+import { type Frame, sizesOf, type Vista } from './frame.ts'
 import { bezier, sweep, withLength } from './geometry.ts'
 import { type Place, softOf } from './lay-road.ts'
 import { layTail } from './tail.ts'
 import type { RoadLayout } from './types.ts'
 
 /** Место для рассказа: левый край, ширина, ширина первой строки. x: где идёт дорога. */
-export function roomForStory(frame: Frame, vista: { x: number; wide: number }) {
+export function roomForStory(frame: Frame, vista: Pick<Vista, 'x' | 'wide' | 'mouth'>) {
   const { phone, width } = frame
   const x = phone ? 88 : width / 2 - (width < 900 ? 108 : 138)
   const left = -width / 2 + (width < 900 ? 24 : 42)
+  const road = vista.mouth?.left ?? vista.x - vista.wide / 2
   return {
     x,
     left,
     wide: x - sizesOf(frame).road / 2 - 34 - left,
-    top: vista.x - vista.wide / 2 - 40 - left,
+    top: road - 40 - left,
   }
 }
 

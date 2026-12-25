@@ -1,9 +1,9 @@
 import type { BranchStop } from '@tropa/content'
-import { findLesson, manualIndex, people, positions } from '@tropa/content'
+import { findLesson, manualIndex, positions } from '@tropa/content'
 import { type Translator, useI18n } from '@tropa/i18n'
-import { cx, Icon, Portrait } from '@tropa/ui'
+import { cx, Icon } from '@tropa/ui'
 import type { CSSProperties } from 'react'
-import { branchStatus, faceOf, isDone, type Saved } from '../../model/index.ts'
+import { branchStatus, isDone, type Saved } from '../../model/index.ts'
 import { originOf } from '../../nav/index.ts'
 import type { PlacedBranch } from './layout/types.ts'
 import { spot } from './spot.ts'
@@ -15,9 +15,11 @@ export function BranchStones(props: {
   placed: PlacedBranch
   state: Saved
   r: number
+  /** Остановка, которую предлагает «Следующий шаг». */
+  next: BranchStop | null
   onOpen(index: number): void
 }) {
-  const { placed, state, r, onOpen } = props
+  const { placed, state, r, next, onOpen } = props
   const i18n = useI18n()
   const { board, branch } = placed
   const at = { x: Math.round(board.x), y: board.y }
@@ -37,14 +39,18 @@ export function BranchStones(props: {
             styles['branch'],
             styles[kindOf(stop)],
             styles[branchStatus(state, stop, branch.at)],
+            stop === next && styles['next'],
           )}
           data-branch={placeOf(stop)}
+          data-now={stop === next || undefined}
           style={{ ...spot(placed.stops[i]!), '--r': `${r}px` } as CSSProperties}
         >
+          {stop === next && <i className={styles['ring']} />}
+          {stop === next && <i className={cx(styles['ring'], styles['two'])} />}
           <button
             type="button"
             className={styles['stone']}
-            aria-label={nameOf(stop, i18n)}
+            aria-label={nameOf(stop, i18n) + (stop === next ? `. ${i18n.t('Следующий шаг')}` : '')}
             onClick={() => onOpen(i)}
           >
             <Sign stop={stop} />
@@ -56,7 +62,6 @@ export function BranchStones(props: {
 }
 
 const kindOf = (stop: BranchStop) => {
-  if ('notes' in stop) return 'notes'
   if ('problems' in stop) return 'problems'
   return 'page' in stop ? 'page' : 'position'
 }
@@ -66,13 +71,11 @@ function placeOf(stop: BranchStop): string | undefined {
   return 'position' in stop ? (originOf({ kind: 'position', index: stop.position }) ?? undefined) : undefined
 }
 function nameOf(stop: BranchStop, { t }: Translator): string {
-  if ('notes' in stop) return t('Записки: {t}', { t: t(people[stop.notes].name) })
   if ('problems' in stop) return t('Задачи: {t}', { t: t(findLesson(stop.problems)!.title) })
   if ('page' in stop) return t('Учебник: {t}', { t: t(manualIndex[stop.page]?.title) })
   return t(positions[stop.position]!.title)
 }
 function Sign({ stop }: { stop: BranchStop }) {
-  if ('notes' in stop) return <Portrait {...faceOf(stop.notes)} className={styles['face']} />
   if ('problems' in stop) return <Icon name="drill" />
   return <Icon name={'page' in stop ? 'page' : 'position'} />
 }

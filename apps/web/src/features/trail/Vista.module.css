@@ -3,8 +3,13 @@
   --hop: 44px;
 
   position: relative;
-  overflow: hidden;
   background: var(--sky);
+}
+/* Рисунок обрезан снизу, а список районов под названием может выйти за край. */
+.window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 }
 .art {
   position: absolute;
@@ -22,6 +27,10 @@
   display: grid;
   gap: var(--s-4);
   text-align: center;
+  /* Список районов ложится поверх дороги и карточек по бокам. */
+  &:has([aria-expanded='true']) {
+    z-index: var(--z-popover);
+  }
   text-shadow:
     0 0 5px var(--sky),
     0 0 12px var(--sky);
@@ -37,7 +46,6 @@
   justify-self: end;
 }
 .vista h1 {
-  grid-column: 2;
   font-size: clamp(var(--t-title-l), 3.7vw, var(--t-60));
   text-wrap: balance;
 }
@@ -75,8 +83,10 @@
 }
 
 .flying {
-  overflow: visible;
   background: none;
+}
+.flying .window {
+  overflow: visible;
 }
 .flying .art {
   mask: none;
@@ -86,9 +96,9 @@
   .vista {
     --gutter: 10px;
   }
-  /* Справа карточка шага: самое длинное русское название помещается между полями в одну строку. */
+  /* Справа карточка шага: самое длинное русское название со стрелкой помещается между полями в одну строку. */
   .vista h1 {
-    font-size: clamp(var(--t-title-l), min(3.7vw, 10.7vw - 2 * var(--hop) - var(--s-6)), var(--t-60));
+    font-size: clamp(var(--t-title-l), min(3.7vw, 0.9 * (10.7vw - 2 * var(--hop) - var(--s-6))), var(--t-60));
   }
 }
 @media (max-width: 1239px) {
@@ -108,7 +118,7 @@
     font-size: var(--t-title-m);
   }
   .title > div {
-    gap: var(--s-10);
+    gap: var(--s-4);
   }
   .vista p {
     font-size: var(--t-small);

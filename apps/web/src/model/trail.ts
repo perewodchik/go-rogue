@@ -94,13 +94,9 @@ export type StopStatus = 'done' | 'open' | 'lock'
 /** Состояние остановки на ветке, которая растёт из шага at. */
 export function branchStatus(state: Saved, stop: BranchStop, at: string): StopStatus {
   const open = (unlocked: boolean): StopStatus => (unlocked ? 'open' : 'lock')
-  if ('notes' in stop) {
-    const { all, have } = notesOf(state, stop.notes)
-    return have.length && have.length === all.length ? 'done' : open(!!have.length)
-  }
   if ('problems' in stop)
     return isDone(state, `drill-${stop.problems}`) ? 'done' : open(isDone(state, stop.problems))
-  if ('page' in stop) return open(isDone(state, at))
+  if ('page' in stop) return state.read[`manual/${stop.page}`] ? 'done' : open(isDone(state, at))
   const lesson = lessonOfPosition(stop.position)
   if (isDone(state, `pos-${stop.position}`)) return 'done'
   return open((!!lesson && isDone(state, lesson)) || isDone(state, at))

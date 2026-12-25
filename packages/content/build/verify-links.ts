@@ -51,7 +51,7 @@ function verifyDistricts(pages: Set<string>, need: Need): void {
   const leads = (stop: BranchStop) => {
     if ('problems' in stop) return problems[stop.problems]
     if ('position' in stop) return positions[stop.position]
-    return 'page' in stop ? pages.has(stop.page) : people[stop.notes]
+    return pages.has(stop.page)
   }
   for (const { id, people: who, teacher, steps, branches } of districts) {
     each([...who, teacher], (person) => people[person], need, `район ${id}: нет персонажа`)

@@ -3,6 +3,7 @@ import { districts } from '@tropa/content'
 import { i18n } from '@tropa/i18n'
 import { readGolden } from '../../../../../tests/support/golden.ts'
 import { ADDED_DISTRICTS } from '../../../../../tests/support/added.ts'
+import { oldBranchesOf, oldNotesBranches, oldWord } from '../../../../../tests/support/old-trail.ts'
 import { STATES } from '../../../../../tests/support/states.ts'
 import type { Saved } from '../../model/index.ts'
 import { frameOf, vistaOf } from './layout/frame.ts'
@@ -11,6 +12,7 @@ import { layPlain } from './layout/lay-plain.ts'
 import { layRoad, type Place } from './layout/lay-road.ts'
 import type { Ruler } from './layout/ruler.ts'
 import { gateObstacle, type LayTail } from './layout/tail.ts'
+import type { Stop } from './layout/types.ts'
 import { stopsOf } from './stops.ts'
 import { terrains } from './terrain.ts'
 
@@ -35,7 +37,7 @@ const boxes = Object.values(readGolden<Record<string, number[]>>('scene-boxes'))
 /** Замеры лежат в том порядке, в каком сценки впервые встретились. Маски нарисованы как фонари у чайной. */
 const SAME: Record<string, string> = { masks: 'eyes' }
 const looks = [
-  ...new Set(districts.flatMap((district) => district.branches.map(({ look }) => SAME[look] ?? look))),
+  ...new Set(districts.flatMap(({ id }) => oldBranchesOf(id).map(({ look }) => SAME[look] ?? look))),
 ]
 const ruler: Ruler = {
   text(text, size) {
@@ -60,10 +62,7 @@ export const districtOf = (id: Sample['id']) => districts.find((one) => one.id =
 export const isRelaid = ({ id, width }: Sample): boolean =>
   !!districtOf(id).steps.length && (width <= 760 || ADDED_DISTRICTS.includes(id))
 
-/**
- * Конец дороги, как в прототипе. В приложении ворота нарочно стоят посередине страницы, замечание 7.
- * С этим концом сверяется всё остальное.
- */
+/** Конец дороги, как в прототипе. В приложении ворота нарочно стоят посередине страницы. */
 export const oldTail: LayTail = (x, y, { phone, width }) => {
   const narrow = width < 900
   const turn = phone ? 74 : narrow ? 124 : 138
@@ -80,17 +79,37 @@ export const oldTail: LayTail = (x, y, { phone, width }) => {
   return { points, gate, low, hard: [gateObstacle(gate)] }
 }
 
-/** Раскладка для строки образца. */
+/** Раскладка для строки образца, какой её видит игрок. */
 export function lay({ id, width, obstacles }: Sample, tail?: LayTail) {
-  const frame = frameOf(width)
-  const place: Place = {
-    frame,
-    vista: vistaOf(frame, terrains[id]),
-    terrain: terrains[id],
-    ...(tail && { tail }),
-  }
+  const place = { ...placeOf(id, width), ...(tail && { tail }) }
   const district = districtOf(id)
   return district.steps.length
     ? layRoad(stopsOf(state, district, i18n.now), place, ruler)
     : layPlain(place, obstacles.hard[1]!.h)
+}
+const placeOf = (id: Sample['id'], width: number): Place => {
+  const frame = frameOf(width)
+  return { frame, vista: vistaOf(frame, terrains[id]), terrain: terrains[id] }
+}
+
+/**
+ * Раскладка, где возвращено всё, чем мы нарочно отличаемся от прототипа: конец дороги (замечание 7),
+ * ветки с записками вместо подписи у портрета (замечание 19), обрыв дороги под рисунком (замечания 16 и 17).
+ * Так видно, что всё остальное по-прежнему совпадает.
+ */
+export function layAsBefore({ id, width, obstacles }: Sample) {
+  const { vista: now, ...rest } = placeOf(id, width)
+  const { mouth: _, ...vista } = now
+  const place: Place = { ...rest, vista, tail: oldTail }
+  const district = districtOf(id)
+  if (!district.steps.length) return layPlain(place, obstacles.hard[1]!.h)
+  const branches = oldNotesBranches(id)
+  const stops = stopsOf(state, district, i18n.now).map(({ notes: _, ...stop }): Stop => {
+    const old = branches.find(({ at }) => at === stop.id)
+    if (!old) return stop
+    const { at, look, t: title } = old
+    const name = oldWord(i18n.now.lang, title)
+    return { ...stop, branch: { at, look, title, name, stops: [{ page: 'notes' }] } }
+  })
+  return layRoad(stops, place, ruler)
 }

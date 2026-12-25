@@ -1,6 +1,7 @@
 // Что уже занято на странице: дорога, шаги, подписи, а потом и поставленные сцены.
 import type { District } from '@tropa/content'
 import { type Box, cross, grow } from '../layout/geometry.ts'
+import { mouthBoxes } from './mouth.ts'
 import type { RoadLayout } from '../layout/types.ts'
 import type { Terrain } from '../terrain.ts'
 import type { Art } from './drawings/brush.ts'
@@ -44,7 +45,7 @@ export function groundOf(
   layout: RoadLayout,
   { terrain, look, height }: { terrain: Terrain; look: Look; height: number },
 ): Ground {
-  const { frame, hard, soft } = layout
+  const { frame, hard, soft, vista } = layout
   return {
     layout,
     terrain,
@@ -56,6 +57,7 @@ export function groundOf(
     busy: [
       ...hard.filter(({ line }) => !line).map((box) => grow(box, 10)),
       ...soft.map((box) => grow(box, 12)),
+      ...mouthBoxes(vista),
     ],
     wings: [],
     scenes: [],

@@ -174,7 +174,10 @@ export function stepWords({ name, data = {} }: JourneyStep): string {
     stone: () => `Камень ${COLORS[text(data['color'])] ?? ''} ${text(data['point'])}`,
     answer: () =>
       `${data['ok'] ? 'Верный ответ' : 'Ошибка'}${data['first'] ? ' с первого раза' : ''} (${id})`,
-    done: () => `Пройдено: ${id}${data['again'] ? ', повторно' : ''}`,
+    done: () =>
+      id.startsWith('skip-')
+        ? `Пропустил ветку ${id.slice(5)}`
+        : `Пройдено: ${id}${data['again'] ? ', повторно' : ''}`,
     match: () =>
       `Партия началась: ${foeName(data)}, ${data['size']}×${data['size']}, играет ${COLORS[text(data['me'])]}`,
     game: () => `${gameWords(data)}: ${text(data['moves'])}`,

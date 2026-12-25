@@ -1,6 +1,15 @@
 // Чем районы отличаются на местности: где на рисунке кончается дорога и что она пересекает.
 import type { DistrictId } from '@tropa/content'
 
+/** Дорога на рисунке там, где он кончается: отсюда начинается наша. Доли ширины рисунка. */
+export interface Mouth {
+  left: number
+  right: number
+  /** Насколько края расходятся на каждый пиксель вниз. */
+  lean: readonly [left: number, right: number]
+  /** Цвет дороги на рисунке: он немного другой, чем в теме. */
+  tint: string
+}
 export interface Terrain {
   /** До какой доли высоты виден рисунок района. */
   cut: number
@@ -8,6 +17,8 @@ export interface Terrain {
   road: readonly [number, number]
   /** Наклон краёв дороги на рисунке. */
   lean?: readonly [number, number]
+  /** Где дорога на самом деле, если road задаёт только её середину. */
+  mouth?: Mouth
   /** Сколько неба под названием, доля высоты. */
   clear: number
   /** Холмистость: 1 холмы, 0 ровно. */
@@ -34,10 +45,28 @@ export const terrains: Record<DistrictId, Terrain> = {
     clear: 0.09,
     wave: 0.16,
     kerb: true,
+    mouth: { left: 0.3542, right: 0.6451, lean: [-0.82, 0.82], tint: '#FFF3D7' },
     river: { after: '1.12', kind: 'canal' },
   },
-  temple: { ...plain, wave: 0.8 },
-  port: { ...plain, wave: 0.4 },
-  school: { ...plain, wave: 1 },
-  salon: { ...plain, clear: 0.1, wave: 0.2 },
+  temple: {
+    ...plain,
+    wave: 0.8,
+    mouth: { left: 0.4085, right: 0.5833, lean: [-0.7, 0.55], tint: '#E4F0DA' },
+  },
+  port: {
+    ...plain,
+    wave: 0.4,
+    mouth: { left: 0.3653, right: 0.6339, lean: [-0.57, 0.57], tint: '#F3ECDE' },
+  },
+  school: {
+    ...plain,
+    wave: 1,
+    mouth: { left: 0.4829, right: 0.5997, lean: [-0.95, 0.35], tint: '#F6F3FB' },
+  },
+  salon: {
+    ...plain,
+    clear: 0.1,
+    wave: 0.2,
+    mouth: { left: 0.4301, right: 0.7835, lean: [-1.1, 1], tint: '#69549D' },
+  },
 }

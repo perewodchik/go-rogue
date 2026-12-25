@@ -1,33 +1,19 @@
 // Предметы: ограда, фонарь, скамейка, стол, посуда, доска, кот.
-import {
-  type Art,
-  circle,
-  each,
-  ellipse,
-  fill,
-  INK,
-  rect,
-  repeat,
-  shade,
-  stroke,
-  WHITE,
-  WOOD,
-} from './brush.ts'
+import { type Art, circle, each, ellipse, fill, rect, repeat, shade, stroke, WHITE, WOOD } from './brush.ts'
 
-export const fence = (w: number, hole = false): Art => {
-  let s = ''
+export const fence = (w: number): Art => {
   const k = Math.round(w / 34)
   const a = -w / 2
-  for (const y of [-34, -16])
-    s += hole
-      ? rect(a, y, w * 0.38, 7, WOOD.middle, 2) + rect(a + w * 0.66, y, w * 0.34, 7, WOOD.middle, 2)
-      : rect(a, y, w, 7, WOOD.middle, 2)
-  for (let i = 0; i <= k; i++)
-    if (!(hole && i > k * 0.38 && i < k * 0.66))
-      s +=
+  return (
+    rect(a, -34, w, 7, WOOD.middle, 2) +
+    rect(a, -16, w, 7, WOOD.middle, 2) +
+    repeat(
+      k + 1,
+      (i) =>
         rect(a + (i * w) / k - 5, -46, 10, 48, WOOD.dark, 3) +
-        rect(a + (i * w) / k - 5, -46, 10, 6, WOOD.light, 3)
-  return s
+        rect(a + (i * w) / k - 5, -46, 10, 6, WOOD.light, 3),
+    )
+  )
 }
 export const lamp = (h = 190): Art =>
   shade(40, 9) +
@@ -59,31 +45,6 @@ export const pot = (c = '#8A6A55', c2 = '#6E5242'): Art =>
   ellipse(0, -27, 9, 3.5, c2) +
   circle(0, -31, 3.5, c2)
 export const cup = (f = WHITE): Art => fill('M-8-12h16l-3 12h-10z', f) + fill('M3-12h5l-3 12h-4z', '#DDD2BA')
-// Доска на ножках в три четверти, на ней несколько камней.
-/** Где лежит камень и белый ли он. */
-type Stone = readonly [x: number, y: number, white: 0 | 1]
-export const FEW: Stone[] = [
-  [-22, -4, 0],
-  [-4, -9, 1],
-  [16, -5, 0],
-  [2, 3, 0],
-  [-14, 5, 1],
-  [26, 4, 1],
-]
-export const goban = (stones: readonly Stone[] = FEW): Art =>
-  shade(120, 20) +
-  rect(-44, -16, 14, 16, WOOD.dark, 4) +
-  rect(30, -16, 14, 16, WOOD.dark, 4) +
-  fill('M-46-58H46L58-30H-58Z', '#E6BC7C') +
-  fill('M-58-30H58V-14H-58Z', '#C08E58') +
-  repeat(4, (i) => stroke(`M${-37 + i * 24.6}-55L${-46 + i * 30.6}-33`, '#B48650', 1.6)) +
-  repeat(3, (i) => stroke(`M${-45 - i * 4.4} ${-52 + i * 9}H${45 + i * 4.4}`, '#B48650', 1.6)) +
-  stones
-    .map(
-      ([x, y, w]) =>
-        ellipse(x, y - 43, 8, 5, w ? '#CFC6B2' : '#141830') + ellipse(x, y - 45, 8, 5, w ? WHITE : INK),
-    )
-    .join('')
 export const cushion = (f: string): Art =>
   ellipse(0, -6, 30, 11, '#0002') + ellipse(0, -10, 30, 11, f) + ellipse(0, -13, 22, 6, '#ffffff30')
 export const bowl = (f: string, f2: string): Art =>

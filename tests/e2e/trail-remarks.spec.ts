@@ -1,0 +1,119 @@
+// Замечания владельца к тропе: ветка как следующий шаг, список районов под названием, записки соперника.
+import type { Page } from '@playwright/test'
+import { expect, test } from '../support/fixtures.ts'
+import { passSteps, savedIn, startStep } from '../support/start.ts'
+import { progressAt, ROUTE } from '../support/states.ts'
+import { Table } from '../support/table.ts'
+
+const before = (id: string, done: string[] = [], extra = {}) => {
+  const state = progressAt(ROUTE.indexOf(id), 1)
+  const marks = Object.fromEntries(done.map((one) => [one, 1]))
+  // Задачи и страницы, которые заготовка раздаёт сама, здесь мешают.
+  const own = Object.fromEntries(Object.entries(state.done).filter(([key]) => ROUTE.includes(key)))
+  return { ...state, fix: [], read: {}, notes: [], ...extra, done: { ...own, ...marks } }
+}
+const main = (page: Page) => page.getByRole('main')
+const next = (page: Page) => main(page).locator('[data-now]').getByRole('button')
+const column = (page: Page) => main(page).getByRole('complementary').filter({ hasText: 'Следующий шаг' })
+
+test('29: после урока с веткой следующим зовёт её первый невыполненный пункт', async ({ open }) => {
+  const page = await open({ state: before('mika', ['drill-0.09']) })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await expect(next(page)).toHaveCount(1)
+  await expect(next(page)).toHaveAccessibleName(/Двойное атари\. Следующий шаг$/)
+  await expect(column(page).getByRole('heading')).toHaveText('Двойное атари')
+  await expect(main(page).getByRole('button', { name: /^Целая партия\. Дальше по дороге/ })).toBeVisible()
+  await column(page).getByRole('button', { name: 'Решать' }).click()
+  await expect(new Table(page).sheet).toBeVisible()
+})
+
+test('29: ветку можно пропустить, и к ней больше не зовут', async ({ open }) => {
+  const page = await open({ state: before('0.03') })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await column(page).getByRole('button', { name: 'Пропустить и идти дальше' }).click()
+  await expect(new Table(page).sheet).toBeVisible()
+  expect((await savedIn(page))['done']).toHaveProperty(['skip-0.02'], 1)
+  await page.getByRole('button', { name: 'На тропу' }).click()
+  await expect(next(page)).toHaveAccessibleName(/Следующий шаг$/)
+  await expect(main(page).locator('[data-step="0.03"][data-now]')).toHaveCount(1)
+})
+
+test('29: на телефоне пропуск лежит в карточке ветки', async ({ open }) => {
+  const page = await open({ state: before('0.03') })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await next(page).click()
+  await main(page).getByRole('dialog').getByRole('button', { name: 'Пропустить и идти дальше' }).click()
+  await expect(new Table(page).sheet).toBeVisible()
+})
+
+test('29: со страницы ветки уходим в книгу', async ({ open }) => {
+  const page = await open({ state: before('0.09') })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await column(page).getByRole('button', { name: 'Открыть учебник' }).click()
+  await expect(page).toHaveURL(/#book\/manual\/score/)
+})
+
+test('29: прочитанная страница засчитана, зовёт следующий урок', async ({ open }) => {
+  const page = await open({ state: before('0.09', [], { read: { 'manual/score': 1 } }) })
+  await expect(main(page).locator('[data-step="0.09"][data-now]')).toHaveCount(1)
+})
+
+test('29: конец урока сам ведёт на ветку, вторая кнопка ведёт мимо', async ({ open }) => {
+  const page = await startStep(open, '0.02')
+  const table = new Table(page)
+  await passSteps(table, '0.02', 0)
+  await expect(table.button(/^Дальше: /)).toBeVisible()
+  await table.button('Пропустить и идти дальше').click()
+  await expect(table.sheet.getByRole('img', { name: /^Шаг 1 из/ })).toBeVisible()
+  expect((await savedIn(page))['done']).toHaveProperty(['skip-0.02'], 1)
+})
+
+test('8: название района открывает список всех районов', async ({ open, page }) => {
+  // Сначала размер: пока дорога перекладывается, список закрывается сам.
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open({ state: before('0.07') })
+  const title = main(page).getByRole('heading', { level: 1 })
+  const opener = title.getByRole('button')
+  const list = main(page).getByRole('dialog', { name: 'Дорога в столицу' })
+  await main(page).evaluate((element) => element.scrollTo(0, 0))
+  await expect(title).toHaveText('Чайная у станции')
+  await opener.press('Enter')
+  await expect(opener).toHaveAttribute('aria-expanded', 'true')
+  await expect(list.getByRole('button')).toHaveCount(6)
+  await expect(list.getByRole('button', { name: /Чайная у станции/ })).toBeFocused()
+  await expect(list).toContainText('6 из 20 уроков')
+  await page.keyboard.press('ArrowDown')
+  await expect(list.getByRole('button', { name: /Старый рынок/ })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(list).toBeHidden()
+  await expect(opener).toBeFocused()
+  await opener.click()
+  await page.mouse.click(195, 700)
+  await expect(list).toBeHidden()
+  await opener.click()
+  await list.getByRole('button', { name: /Порт/ }).click()
+  await expect(title).toHaveText('Порт')
+  await expect(list).toBeHidden()
+})
+
+test('19: записки соперника считаются под портретом и лежат в его карточке', async ({ open }) => {
+  const page = await open({ state: before('0.04', [], { notes: ['Чёрные и белые камни'] }) })
+  const mika = main(page).locator('[data-step="mika-first"]').getByRole('button')
+  await expect(mika).toHaveAccessibleName(/1 из 3 записок$/)
+  await expect(main(page).getByText('Записки Мики')).toHaveCount(0)
+  await mika.click()
+  const card = main(page).getByRole('dialog')
+  await expect(card).toContainText('Новую дают после каждой партии, даже проигранной.')
+  await card.getByRole('button', { name: 'Чёрные и белые камни' }).click()
+  await expect(page).toHaveURL(/#book\//)
+})
+
+test('5 и 7: на тропе ничего не выделяется, совета об умении нет', async ({ open }) => {
+  const page = await open({ state: before('0.12', [], { fix: [{ lesson: '0.02', i: 1 }] }) })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await expect(main(page).getByText('1 ошибка на повторение')).toBeVisible()
+  await expect(main(page).getByText(/Сначала шаг/)).toHaveCount(0)
+  const board = main(page).getByText('Отработать три приёма')
+  await expect(board).toHaveCSS('user-select', 'none')
+  await expect(board).toHaveCSS('cursor', 'default')
+})

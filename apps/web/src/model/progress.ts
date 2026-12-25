@@ -4,6 +4,7 @@ import { note as tell } from '../platform/index.ts'
 import { changeSaved, getSaved, replaceSaved } from './saved/store.ts'
 import type { Bookmark, DuelRecord, OpenGame, Saved } from './saved/types.ts'
 import { blank, sample } from './saved/v1.ts'
+import { skipMark } from './next-stop.ts'
 import { SKIP_TO } from './skills/evidence.ts'
 import { keyOf, sameRef } from './skills/exercises.ts'
 
@@ -17,6 +18,9 @@ export function finishStep(...ids: string[]): void {
   tell('done', { id: ids.join(' '), again: ids.every((id) => getSaved().done[id]) })
   changeSaved(({ done }) => ({ done: mark(done, ids) }))
 }
+
+/** Дальше по дороге: ветку этого шага больше не предлагаем, но пройти её можно. */
+export const skipBranch = (at: string): void => finishStep(skipMark(at))
 
 /** Кто уже играет, начинает не с первого шага: открываем тропу до его уровня. */
 export function skipTo(level: SkipLevel): void {

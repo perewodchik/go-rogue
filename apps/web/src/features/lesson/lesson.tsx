@@ -11,17 +11,19 @@ import {
 import { i18n } from '@tropa/i18n'
 import {
   chooseTasks,
-  currentStep,
   finishStep,
   getSaved,
   isDone,
   isSolved,
   lessonNumber,
+  type NextStop,
+  nextStop,
   record,
   type RouteStep,
   skillOf,
+  skipBranch,
 } from '../../model/index.ts'
-import { close, markFresh, open } from '../../nav/index.ts'
+import { close, markFresh, open, openStop } from '../../nav/index.ts'
 import type { Desk } from '../../table/index.ts'
 import { RankedTopic } from './NamedTopic.tsx'
 import { type Outcome, runSteps } from './run-steps.ts'
@@ -46,10 +48,10 @@ export async function teachLesson(desk: Desk, stop: RouteStep): Promise<void> {
   finishStep(stop.id)
   record({ type: 'lesson', lesson: stop.id })
   if (fresh) markFresh(stop.id)
-  const next = fresh ? currentStep(getSaved()) : undefined
+  const next = fresh ? nextStop(getSaved()) : undefined
   if (fresh) desk.cheer()
   const { t } = i18n.now
-  const more = topic && secondWay(topic)
+  const more = (next && pastBranch(next)) ?? (topic && secondWay(topic))
   const answer = await desk.ask({
     top: <LaidStone number={lessonNumber(stop)} />,
     mentor: { who: teacher },
@@ -63,7 +65,20 @@ export async function teachLesson(desk: Desk, stop: RouteStep): Promise<void> {
   if (answer === 'alt') return more!.go()
   if (!next) return close()
   close({ screen: 'trail' })
-  open({ kind: 'step', step: next.id })
+  if (next.kind === 'branch') openStop(next.stop)
+  else open({ kind: 'step', step: next.step.id })
+}
+
+/** У урока ветка: вторая кнопка пропускает её и ведёт дальше по дороге. */
+function pastBranch(next: NextStop) {
+  if (next.kind === 'step' || !next.onward) return undefined
+  const { branch, onward } = next
+  const go = () => {
+    skipBranch(branch.at)
+    close({ screen: 'trail' })
+    open({ kind: 'step', step: onward.id })
+  }
+  return { label: i18n.now.t('Пропустить и идти дальше'), go }
 }
 
 /** Второй, негромкий выход: закрепить тему задачами, а если они решены, прочитать страницу учебника. */
@@ -76,8 +91,10 @@ function secondWay(topic: Topic) {
     : { label: t('Страница учебника'), go: () => close(manualPage(topic)) }
 }
 
-function nextLabel(next: TrailStep): string {
+function nextLabel(ahead: NextStop): string {
   const { t } = i18n.now
+  if (ahead.kind === 'branch') return t('Дальше: {s}', { s: t(ahead.branch.title) })
+  const next: TrailStep = ahead.step
   if (next.kind === 'lesson') return t('Дальше: {s}', { s: t(findLesson(next.id)!.title) })
   return next.kind === 'duel' ? t('Дальше: {s}', { s: t(people[next.rival].name) }) : t('Дальше')
 }

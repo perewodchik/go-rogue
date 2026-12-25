@@ -2,7 +2,7 @@
 import type { District } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { type ReactNode, useMemo, useState } from 'react'
-import type { Saved } from '../../model/index.ts'
+import { nextStop, type Saved } from '../../model/index.ts'
 import { useEscape } from '../../nav/index.ts'
 import { BranchCard } from './BranchCard.tsx'
 import { BranchStones } from './BranchStones.tsx'
@@ -51,6 +51,7 @@ export function Road({ district, state, frame, seat, gate }: RoadProps) {
       card?.stop === stop && card.index === index ? null : { stop, ...(index !== undefined && { index }) },
     )
   const height = heightWithGate(layout)
+  const next = nextStop(state)
   return (
     <section
       className={styles['path']}
@@ -66,7 +67,13 @@ export function Road({ district, state, frame, seat, gate }: RoadProps) {
         </div>
       ))}
       {layout.stops.map((stop) => (
-        <StepStone key={stop.id} stop={stop} state={state} onOpen={() => toggle(stop.id)} />
+        <StepStone
+          key={stop.id}
+          stop={stop}
+          state={state}
+          isNext={next?.kind === 'step' && next.step.id === stop.id}
+          onOpen={() => toggle(stop.id)}
+        />
       ))}
       {layout.branches.map((placed) => (
         <BranchStones
@@ -74,6 +81,7 @@ export function Road({ district, state, frame, seat, gate }: RoadProps) {
           placed={placed}
           state={state}
           r={layout.sizes.branch}
+          next={next?.kind === 'branch' ? next.stop : null}
           onOpen={(index) => toggle(placed.branch.at, index)}
         />
       ))}
