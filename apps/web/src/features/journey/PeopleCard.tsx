@@ -23,6 +23,8 @@ interface PeopleCardProps {
   /** Кто прошёл отбор. */
   shown: readonly Person[]
   chosen: Person | undefined
+  /** Сколько заходов похоже на проверки сайта. */
+  checks: number
   filter: Filter
   onFilter(filter: Filter): void
   onOpen(key?: string): void
@@ -30,7 +32,7 @@ interface PeopleCardProps {
   onRemoved(visits: readonly Visit[]): void
 }
 export function PeopleCard(props: PeopleCardProps) {
-  const { people, shown, chosen, filter, onFilter, onOpen, onRefresh, onRemoved } = props
+  const { people, shown, chosen, checks, filter, onFilter, onOpen, onRefresh, onRemoved } = props
   const visits = visitsOf(shown)
   const isAll = isEmpty(filter)
   return (
@@ -43,6 +45,7 @@ export function PeopleCard(props: PeopleCardProps) {
       <p className={styles['soft']}>
         Людей {isAll ? people.length : `${shown.length} из ${people.length}`}, заходов {visits.length}, за
         сутки {today(visits)}
+        {checks > 0 && filter.who !== 'checks' && `. Похоже на проверки, отдельно: ${checks}`}
       </p>
       {!isAll && (
         <div className={styles['picked']}>
@@ -75,7 +78,7 @@ export function PeopleCard(props: PeopleCardProps) {
 }
 
 const CHOICES = {
-  who: ['Кто', { all: 'Все люди', accounts: 'С аккаунтом', guests: 'Гости' }],
+  who: ['Кто', { all: 'Все люди', accounts: 'С аккаунтом', guests: 'Гости', checks: 'Похоже на проверки' }],
   when: ['Когда', { all: 'Всё время', day: 'За сутки', week: 'За неделю' }],
   device: ['С чего', { all: 'Все экраны', phone: 'Телефон', computer: 'Компьютер' }],
   size: ['Сколько', { all: 'Любой путь', short: `До ${SHORT} событий`, long: `Больше ${SHORT}` }],

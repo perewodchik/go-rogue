@@ -4,7 +4,8 @@ import type { Person } from './people.ts'
 export interface Filter {
   /** Имя, логин, адрес или страна. */
   text: string
-  who: 'all' | 'accounts' | 'guests'
+  /** checks: похоже на проверки сайта. Их список отдельный. */
+  who: 'all' | 'accounts' | 'guests' | 'checks'
   when: 'all' | 'day' | 'week'
   device: 'all' | 'phone' | 'computer'
   /** short: заглянули и ушли. */
@@ -24,7 +25,7 @@ export function filterPeople(people: readonly Person[], filter: Filter, now = Da
   const { who, when, device, size } = filter
   const text = filter.text.trim().toLowerCase()
   return people.filter(({ name, login, visits, steps, last }) => {
-    if (who !== 'all' && (who === 'accounts') !== !!login) return false
+    if (who !== 'all' && who !== 'checks' && (who === 'accounts') !== !!login) return false
     if (when !== 'all' && now - last > SPANS[when]) return false
     // Планшет держат в руках, как и телефон.
     if (

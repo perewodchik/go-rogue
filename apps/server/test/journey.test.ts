@@ -6,6 +6,8 @@ import { join as path, resolve } from 'node:path'
 import { afterAll, beforeAll, expect, test } from 'vitest'
 import { NeonRemarks } from '../src/cloud/NeonRemarks.ts'
 import { neonRun } from '../src/cloud/neon.ts'
+import { Journeys } from '../src/journey/Journeys.ts'
+import { localRun } from '../src/journey/local.ts'
 import { newLogin, newPassword, Person } from './person.ts'
 import { TestServer } from './server.ts'
 
@@ -80,6 +82,23 @@ test('хозяин стирает выбранные заходы, осталь�
   expect(left.map((visit) => visit.id)).toEqual([third])
   const { visits: paths } = await owner.get(`/api/journey/steps?visits=${first},${third}`)
   expect(paths.map(({ steps }: { steps: object[] }) => steps.length)).toEqual([0, 1])
+})
+
+test('уборка стирает проверки из браузера без окна вместе с событиями, а людей оставляет', async () => {
+  const db = localRun(path(server.data, 'sweep'))
+  const journeys = new Journeys(db.run)
+  const sender = { who: null, login: null, ip: '10.0.0.1' }
+  const add = async (browser: string) => {
+    const visit = id()
+    await journeys.add({ visit, device: id(), info: { browser }, steps: [press(1)] }, sender)
+    return visit
+  }
+  const check = await add('Mozilla/5.0 (X11; Linux x86_64) HeadlessChrome/149.0.0.0 Safari/537.36')
+  const person = await add('Mozilla/5.0 (Windows NT 10.0) Chrome/149.0.0.0 Safari/537.36')
+  await journeys.sweep()
+  expect((await journeys.visits()).map((visit) => visit.id)).toEqual([person])
+  expect((await journeys.steps([check, person])).map(({ steps }) => steps.length)).toEqual([0, 1])
+  db.close()
 })
 
 test('чужое и лишнее в событиях не проходит', async () => {
