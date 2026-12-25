@@ -91,7 +91,7 @@ test('Ф-1 Ф-3 Ф-5 Ф-7 F2, снимок, пометки, отправка и 
 })
 
 test('Ф-2 черновик переживает другой раздел и перезагрузку', async ({ page }) => {
-  const feedback = await enter(page, 'drills')
+  const feedback = await enter(page, 'trail')
   await feedback.opener.click()
   await page.keyboard.type('Первая мысль')
   await feedback.shoot()
@@ -103,6 +103,9 @@ test('Ф-2 черновик переживает другой раздел и п
   await page.reload()
   await page.getByRole('main').waitFor()
   await expect(feedback.form).toBeHidden()
+  // Кнопка летает только над тропой.
+  await expect(feedback.opener).toHaveCount(0)
+  await page.getByRole('button', { name: 'Тропа', exact: true }).click()
   await feedback.opener.click()
   await expect(feedback.text).toHaveValue('Первая мысль')
   await expect(feedback.picture).toBeVisible()
@@ -153,7 +156,8 @@ test('Ф-5 за столом: занятие, шаг и позиция. Escape �
   await page.keyboard.press('Escape')
   await expect(feedback.form).toBeHidden()
   await expect(table.sheet).toBeVisible()
-  await feedback.opener.click()
+  await expect(feedback.opener).toHaveCount(0)
+  await page.keyboard.press('F2')
   await feedback.button(/Отправить/).click()
   await expect(page.getByText('Записано, №1')).toBeVisible()
   const { page: where, ctx } = writtenNotes(server.data)[0]!

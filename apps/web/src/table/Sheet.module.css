@@ -148,7 +148,7 @@
 .row:has(> [data-main]) {
   padding-bottom: var(--s-6);
 
-  --secondary-lift: 0 var(--lift-5) 0 var(--line);
+  --secondary-lift: 0 var(--lift-5) 0 color-mix(in srgb, var(--line), black 16%);
 }
 
 /* Лист бывает длинным, кнопка видна всегда. */
@@ -182,14 +182,6 @@
     min-height: 0;
     max-height: none;
   }
-
-  .sheet > :is(.end, .options):last-child {
-    padding-right: calc(var(--s-28) + var(--corner) - var(--gap) - var(--pad));
-  }
-
-  .sheet > .act:last-child {
-    margin-right: calc(var(--s-28) + var(--corner) - var(--gap) - var(--pad));
-  }
 }
 
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
@@ -219,14 +211,6 @@
     --secondary-height: 48px;
   }
 
-  .sheet > .options:last-child {
-    padding-right: 54px;
-  }
-
-  .sheet > .act:last-child {
-    margin-right: 54px;
-  }
-
   .say {
     gap: var(--s-6);
   }
@@ -251,14 +235,8 @@
     bottom: -10px;
     z-index: var(--z-content);
     margin: auto calc(-1 * var(--s-14)) calc(-1 * var(--s-10));
-    padding: var(--s-8) 68px var(--s-10) var(--s-14);
+    padding: var(--s-8) var(--s-14) var(--s-10);
     background: var(--paper);
-  }
-}
-
-@media (min-width: 761px) and (max-height: 560px) {
-  .sheet {
-    bottom: 82px;
   }
 }
 
@@ -291,7 +269,7 @@
     flex-direction: row-reverse;
     justify-content: flex-end;
     margin: auto calc(var(--pad) * -1) calc(-1 * var(--s-14));
-    padding: var(--s-10) calc(var(--pad) + 60px) var(--s-14) var(--pad);
+    padding: var(--s-10) var(--pad) var(--s-14);
   }
 
   .pinned > .end > * {
@@ -306,7 +284,7 @@
     flex-direction: column;
     gap: var(--s-8);
     margin: auto calc(-1 * var(--s-14)) calc(-1 * var(--s-10));
-    padding: var(--s-8) 68px var(--s-10) var(--s-14);
+    padding: var(--s-8) var(--s-14) var(--s-10);
   }
 
   .pinned > .end > * {
@@ -439,12 +417,6 @@
 
   .pair > .end > * {
     flex: 1 1 100px;
-  }
-}
-
-@media (min-width: 761px) and (max-height: 560px) {
-  .pair > .end:last-child {
-    padding-right: 78px;
   }
 }
 

@@ -117,7 +117,7 @@ function Steps({ desk, steps }: { desk: Desk; steps: NonNullable<SheetContent['s
   )
 }
 
-/** Лист партии с человеком и записи. tall: до самого низа, угол под «Замечанием» не отдаём. */
+/** Лист партии с человеком и записи. tall: до самого низа. */
 export function PairSheet({ tall, className, ...rest }: SheetProps & { tall?: boolean }) {
   return (
     <Sheet className={cx(styles['plain'], styles['pair'], tall && styles['tall'], className)} {...rest} />

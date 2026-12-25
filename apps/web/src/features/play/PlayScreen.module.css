@@ -1,9 +1,5 @@
-/*
- * Справа снизу всегда стоит кнопка «Замечание»:
- * карточка соперника и нижняя строка на неё не заходят.
- */
 .play {
-  padding: var(--s-28) 78px var(--s-32) 48px;
+  padding: var(--s-28) 48px var(--s-32);
 }
 
 .modes {
@@ -78,7 +74,7 @@
 
 @media (max-width: 1239px) {
   .play {
-    padding: var(--s-20) 78px var(--s-24) var(--s-32);
+    padding: var(--s-20) var(--s-32) var(--s-24);
   }
 
   .hall {
@@ -107,7 +103,7 @@
 
 @media (max-width: 760px) {
   .play {
-    padding: var(--s-14) var(--s-14) 84px;
+    padding: var(--s-14) var(--s-14) var(--s-24);
   }
 
   /* Четыре вкладки в один ряд. Длинное название ложится в две строки. */

@@ -202,15 +202,15 @@
     bottom: 0;
     z-index: var(--z-content);
     margin: auto calc(-1 * var(--s-14)) 0;
-    padding: var(--s-6) 74px var(--s-12) var(--s-14);
+    padding: var(--s-6) var(--s-14) var(--s-12);
     background: var(--paper);
   }
 
   .login {
-    padding: 0 60px var(--s-4) 0;
+    padding: 0 0 var(--s-4);
   }
 
   .host > :last-child {
-    padding: 0 0 58px;
+    padding: 0;
   }
 }

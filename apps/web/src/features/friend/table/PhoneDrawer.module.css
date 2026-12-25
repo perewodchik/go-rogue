@@ -27,11 +27,6 @@
   justify-content: space-between;
 }
 
-/* В углу стоит «Замечание». */
-.drawer > :last-child {
-  padding-right: 62px;
-}
-
 .drawer h2 {
   font-size: var(--t-title-s);
 }

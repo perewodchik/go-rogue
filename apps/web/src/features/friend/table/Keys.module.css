@@ -14,22 +14,19 @@
 
 /* Главная и обычная рядом, одного размера: выбор равный. */
 .main {
-  /* Лист доходит до низа окна, а в углу стоит «Замечание»: ряд держится над ней. */
-  padding-bottom: var(--s-32);
+  padding-bottom: var(--s-6);
 
   --secondary-height: 52px;
-  --secondary-lift: 0 var(--lift-5) 0 var(--line);
+  --secondary-lift: 0 var(--lift-5) 0 color-mix(in srgb, var(--line), black 16%);
 }
 
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
   .keys {
     grid-template-columns: repeat(3, 1fr);
-    padding-right: 52px;
   }
 
   .main {
     grid-template-columns: 1fr 1fr;
-    padding-bottom: var(--s-6);
   }
 }
 
@@ -37,7 +34,6 @@
   .keys {
     grid-template-columns: repeat(3, 1fr);
     gap: var(--s-6);
-    padding-right: 50px;
 
     --primary-height: 46px;
     --primary-pad: var(--s-10);
@@ -49,7 +45,6 @@
 
   .main {
     grid-template-columns: 1fr 1fr;
-    padding-bottom: var(--s-6);
 
     --secondary-height: 46px;
   }

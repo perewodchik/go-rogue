@@ -1,6 +1,6 @@
-/* Справа снизу стоит кнопка «Замечание»: под неё оставлено поле, как на вкладке «Партия». */
+/* Поля те же, что у «Партии». */
 .dev {
-  padding: var(--s-28) 78px var(--s-32) 48px;
+  padding: var(--s-28) 48px var(--s-32);
 }
 
 .head {
@@ -38,13 +38,13 @@
 
 @media (max-width: 1239px) {
   .dev {
-    padding: var(--s-24) var(--s-24) 96px;
+    padding: var(--s-24);
   }
 }
 
 @media (max-width: 760px) {
   .dev {
-    padding: var(--s-16) var(--s-14) 96px;
+    padding: var(--s-16) var(--s-14) var(--s-24);
   }
 
   .head kbd {

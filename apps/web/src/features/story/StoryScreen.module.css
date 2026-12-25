@@ -138,14 +138,13 @@
   }
 }
 
-/* Угол справа внизу занимает кнопка «Замечание». */
 @media (max-width: 1239px) {
   .speech {
-    bottom: 86px;
+    bottom: 24px;
   }
 
   .stage img {
-    bottom: 240px;
+    bottom: 178px;
     height: min(62vh, 84vw);
   }
 }
@@ -159,7 +158,7 @@
   }
 
   .stage img {
-    bottom: 230px;
+    bottom: 168px;
     height: 50vh;
   }
 }

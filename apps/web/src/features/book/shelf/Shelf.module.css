@@ -155,17 +155,17 @@
 /* Телефон: две полки одна над другой, книга слева, слова рядом. Обе видны без прокрутки. */
 @media (max-width: 760px) {
   .shelf.shelf {
-    --tall: clamp(150px, calc((var(--view) - 190px) / 2), 330px);
+    --tall: clamp(150px, calc((var(--view) - 124px) / 2), 330px);
 
     display: grid;
     grid-template: auto / minmax(0, 1fr);
     align-content: space-evenly;
     gap: var(--s-16);
-    padding: var(--s-16) var(--s-16) 82px;
+    padding: var(--s-16);
   }
 
   .shelf.shelf:has(.trail) {
-    --tall: clamp(150px, calc((var(--view) - 246px) / 2), 330px);
+    --tall: clamp(150px, calc((var(--view) - 180px) / 2), 330px);
   }
 
   .shelf .trail {

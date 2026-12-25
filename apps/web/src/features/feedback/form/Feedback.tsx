@@ -25,25 +25,33 @@ function onF2(event: KeyboardEvent): void {
 export function Feedback({ sectionName }: { sectionName(id: string): string | undefined }) {
   const { t } = useI18n()
   const isAtTable = usePlace(({ activity }) => !!activity)
+  /** Кнопка летает только над тропой. На других экранах форму открывает F2. */
+  const isOnTrail = usePlace(({ activity, route }) => !activity && route.screen === 'trail')
   const { isOpen, toast, enlarged } = useForm()
   useEffect(() => {
     addEventListener('keydown', onF2, true)
     return () => removeEventListener('keydown', onF2, true)
   }, [])
   return (
-    <div className={cx(styles['feedback'], isAtTable && styles['atTable'])} data-noshot data-own-escape>
+    <div
+      className={cx(styles['feedback'], isAtTable && styles['atTable'], !isOnTrail && styles['alone'])}
+      data-noshot
+      data-own-escape
+    >
       {isOpen && <FeedbackForm sectionName={sectionName} />}
-      <button
-        type="button"
-        className={styles['opener']}
-        title={`${t('Замечание')} (F2)`}
-        aria-label={t('Замечание')}
-        aria-expanded={isOpen}
-        onClick={isOpen ? closeForm : openForm}
-      >
-        <Icon name="note" />
-        <span>{t('Замечание')}</span>
-      </button>
+      {isOnTrail && (
+        <button
+          type="button"
+          className={styles['opener']}
+          title={`${t('Замечание')} (F2)`}
+          aria-label={t('Замечание')}
+          aria-expanded={isOpen}
+          onClick={isOpen ? closeForm : openForm}
+        >
+          <Icon name="note" />
+          <span>{t('Замечание')}</span>
+        </button>
+      )}
       {toast && !isOpen && <Toast />}
       {enlarged && <BigShot shot={enlarged} />}
     </div>

@@ -123,9 +123,6 @@ test('Л-2 Л-6 Л-11 Л-12 ссылка, список партий, часы и
   await expect(black.sheet.getByText('Сдаться? Партия закончится сразу.')).toBeVisible()
   if (target === 'new') {
     await black.expectTwins('Играть дальше', 'Сдаться')
-    const stay = (await black.button('Играть дальше').boundingBox())!
-    const corner = (await host.getByRole('button', { name: 'Замечание' }).boundingBox())!
-    expect(stay.y + stay.height, 'ряд кнопок выше «Замечания»').toBeLessThanOrEqual(corner.y)
   }
   await black.button('Играть дальше').click()
   await black.button('Сдаться').click()

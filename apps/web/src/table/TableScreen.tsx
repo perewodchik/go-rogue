@@ -21,15 +21,18 @@ export interface TableScreenProps {
   onLeave?(): void
   /** Клавиши экрана: приходят раньше, чем их получит доска. */
   onKey?(event: KeyboardEvent): void
-  /** Доска внизу окна, над ней полоса. «Вид» открывает сам экран через useOpenLook. */
-  isLow?: boolean
+  /**
+   * Доска внизу окна. strip: над ней полоса, «Вид» открывает сам экран через useOpenLook.
+   * sheet: над ней лист, доске остаётся остальное место, см. useRoomAbove.
+   */
+  low?: 'strip' | 'sheet' | undefined
   /** Лист. */
   children: ReactNode
 }
 
 /** Экран со столом: доска и лист рядом, на узком окне лист снизу. */
 export function TableScreen(props: TableScreenProps) {
-  const { desk, district, leaveLabel, onLeave, onKey, isLow, children } = props
+  const { desk, district, leaveLabel, onLeave, onKey, low, children } = props
   const { t } = useI18n()
   const [choosing, setChoosing] = useState(false)
   const cheers = useStore(desk.state, (state) => state.cheers)
@@ -43,7 +46,7 @@ export function TableScreen(props: TableScreenProps) {
   useEscape(leave)
   useEscape(choosing ? () => setChoosing(false) : null)
   return (
-    <div className={cx(styles['stage'], isLow && !choosing && styles['low'])} onKeyDownCapture={onKey}>
+    <div className={cx(styles['stage'], low && !choosing && styles[low])} onKeyDownCapture={onKey}>
       {/* Первый щелчок мимо панели закрывает её, а не ставит камень. */}
       <div
         onClickCapture={(event) => {
@@ -56,9 +59,9 @@ export function TableScreen(props: TableScreenProps) {
       </div>
       <button type="button" className={styles['leave']} onClick={leave}>
         <Icon name="leave" />
-        {leaveLabel ?? t('На тропу')}
+        <span>{leaveLabel ?? t('На тропу')}</span>
       </button>
-      {!isLow && (
+      {low !== 'strip' && (
         <button
           type="button"
           className={styles['look']}
@@ -66,7 +69,7 @@ export function TableScreen(props: TableScreenProps) {
           onClick={() => setChoosing(!choosing)}
         >
           <Icon name="palette" />
-          {t('Вид')}
+          <span>{t('Вид')}</span>
         </button>
       )}
       {/* В «Виде» стрелки выбирают образец. */}
@@ -77,7 +80,7 @@ export function TableScreen(props: TableScreenProps) {
       )}
       <OpenLook value={() => setChoosing(true)}>
         {/* Выбирают вид: доска встаёт на обычное место над лотком, полоса на это время уходит. */}
-        <div inert={choosing} hidden={isLow && choosing}>
+        <div inert={choosing} hidden={!!low && choosing}>
           {children}
         </div>
       </OpenLook>

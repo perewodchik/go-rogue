@@ -22,12 +22,12 @@
   flex: 0 0 92px;
 }
 
-/* Под доской слева. Справа в этом ряду стоит «Замечание». */
+/* Под доской, под большим пальцем. */
 .keys {
   position: absolute;
   bottom: 12px;
   left: var(--gap);
-  right: 74px;
+  right: var(--gap);
   z-index: var(--z-sheet);
 }
 

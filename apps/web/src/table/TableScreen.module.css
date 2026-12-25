@@ -2,13 +2,10 @@
  * Сцена на весь экран, лист справа, на узком и высоком окне лист снизу.
  * --gap отступ от края окна, --low отступ снизу, --sheet ширина листа, --pad поля листа.
  * На высоком окне: --bar полоса с кнопками, --side сторона доски.
- * Правый нижний угол всегда занят кнопкой «Замечание». На широком окне лист кончается над ней,
- * на высоком она садится в угол листа, и последний ряд оставляет ей место: --corner.
  */
 .stage {
   --gap: 24px;
-  --low: 90px;
-  --corner: 0px;
+  --low: 24px;
   --sheet: 404px;
   --pad: 26px;
   --board-inset: 34px calc(var(--sheet) + var(--gap) * 2) 30px 176px;
@@ -115,7 +112,6 @@ body[data-keys] .desk:focus {
     --gap: 16px;
     --bar: 74px;
     --low: 12px;
-    --corner: 64px;
     --side: min(100vw - 48px, 56dvh);
     --board-inset: var(--bar) auto auto calc(50% - var(--side) / 2);
     --board-width: var(--side);
@@ -145,7 +141,6 @@ body[data-keys] .desk:focus {
   .stage {
     --gap: 8px;
     --low: 8px;
-    --corner: 56px;
     --pad: 14px;
     --bar: 60px;
     --side: min(100vw - 16px, 46dvh);
@@ -185,10 +180,35 @@ body[data-keys] .desk:focus {
   }
 }
 
-/* Доска внизу. --head место над доской под выход и полосу, --under место под ней: там «Замечание». */
-.low.low {
+/* Доска внизу. --head место над доской под выход и полосу, --under место под ней для кнопок. */
+.strip.strip,
+.sheet.sheet {
   --head: 200px;
   --under: 80px;
   --side: min(100vw - 16px, (100dvh - var(--head) - var(--under)) / 1.036);
   --board-inset: auto auto var(--under) calc(50% - var(--side) / 2);
+}
+
+/* --over высота листа, её меряет useRoomAbove. */
+.sheet.sheet {
+  --head: calc(var(--bar) + var(--over, 180px) + 10px);
+  --under: 72px;
+}
+
+/* Низкий телефон: на кнопках остаются значки, между ними строка условий партии. */
+@media (max-height: 800px) {
+  .sheet :is(.leave, .look) {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+
+  .sheet :is(.leave, .look) span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }

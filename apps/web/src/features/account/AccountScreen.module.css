@@ -1,6 +1,6 @@
 /* Поля те же, что у «Партии»: вкладки не прыгают. */
 .account {
-  padding: var(--s-28) 78px 110px 48px;
+  padding: var(--s-28) 48px var(--s-40);
 }
 
 .tabs {
@@ -27,19 +27,19 @@
 
 @media (max-width: 1239px) {
   .account {
-    padding: var(--s-20) 78px 110px var(--s-32);
+    padding: var(--s-20) var(--s-32) var(--s-40);
   }
 }
 
 @media (max-width: 980px) {
   .account {
-    padding: var(--s-16) var(--s-28) 110px;
+    padding: var(--s-16) var(--s-28) var(--s-40);
   }
 }
 
 @media (max-width: 760px) {
   .account {
-    padding: var(--s-14) var(--s-14) 84px;
+    padding: var(--s-14) var(--s-14) var(--s-24);
   }
 
   /* Пять вкладок в строку не помещаются: три сверху, две под ними. */

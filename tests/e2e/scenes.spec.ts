@@ -75,7 +75,7 @@ async function play(page: Page, id: string, old: boolean, light: boolean): Promi
     },
   )
   // Рисунок стола приходит с сервера, это не зависит от остановленных часов.
-  await page.waitForLoadState('networkidle')
+  await quiet(page)
   const pictures: Buffer[] = []
   const shoot = async () => pictures.push(await page.locator('#case').screenshot({ animations: 'disabled' }))
   const command = (name: 'place' | 'remove', ...args: unknown[]) =>
@@ -94,6 +94,35 @@ async function play(page: Page, id: string, old: boolean, light: boolean): Promi
   await page.clock.runFor(208)
   await shoot()
   return pictures
+}
+
+/**
+ * Полсекунды без новых файлов, и все картинки на месте. networkidle не годится:
+ * Edge 159 не сообщает о нём, хотя все запросы закончены.
+ */
+async function quiet(page: Page): Promise<void> {
+  let last = -1
+  await expect
+    .poll(
+      async () => {
+        const before = last
+        last = await page.evaluate(async () => {
+          const files = performance.getEntriesByType('resource')
+          const pictures = files.filter(({ name }) => name.endsWith('.svg'))
+          await Promise.all(
+            pictures.map(({ name }) =>
+              Object.assign(new Image(), { src: name })
+                .decode()
+                .catch(() => {}),
+            ),
+          )
+          return performance.getEntriesByType('resource').length
+        })
+        return last === before
+      },
+      { intervals: [500], timeout: 20_000 },
+    )
+    .toBe(true)
 }
 
 for (const id of SCENES)

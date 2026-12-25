@@ -40,7 +40,7 @@ test('гость учится и листает книгу, хозяин по к
   await guest.getByRole('button', { name: 'Дальше' }).click()
   await guest.getByRole('button', { name: 'На тропу' }).first().click()
   await guest.getByRole('navigation', { name: 'Разделы' }).getByRole('button', { name: 'Книга' }).click()
-  await guest.getByRole('button', { name: 'Замечание' }).click()
+  await guest.keyboard.press('F2')
   await guest.getByRole('textbox').first().fill('тайные слова')
   const name = `Гость ${(await guest.evaluate(() => localStorage.getItem('tropa.device')!)).slice(0, 5)}`
   // Ушёл со страницы: остаток уходит вслед.

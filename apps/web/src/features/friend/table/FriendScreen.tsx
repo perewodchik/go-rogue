@@ -53,7 +53,7 @@ function FriendTable({ desk, session, back, onLook }: FriendTableProps) {
       desk={desk}
       district={currentDistrict(getSaved())}
       leaveLabel={t('Выйти')}
-      isLow={isLow}
+      low={isLow ? 'strip' : undefined}
       onLeave={() => close(back)}
     >
       <FriendSheet session={session} isLow={isLow} onLeave={leave} onLook={() => onLook(session.game)} />

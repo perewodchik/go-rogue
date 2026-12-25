@@ -27,7 +27,10 @@ for (const size of PHONES) {
   const { width, height } = size
   test(`вывеска, полка и вкладки помещаются, ${width}×${height}`, async ({ browser }) => {
     const page = await phone(browser, `${server.url}#trail/tea`, size)
-    const sign = await boxOf(page.getByText('Правила и конец партии', { exact: true }))
+    const words = page.getByText('Правила и конец партии', { exact: true })
+    // Дорога раскладывается не сразу.
+    await expect(words).toBeVisible()
+    const sign = await boxOf(words)
     // Перекладина шире ткани на 13 с каждой стороны.
     expect(sign.x + sign.width + 13).toBeLessThanOrEqual(width - 16)
 
@@ -56,9 +59,9 @@ for (const size of PHONES) {
     await expect(host.getByText('Ваш ход.')).toBeVisible()
     const board = await boxOf(host.locator('[data-scene] canvas').last().locator('..'))
     const key = await boxOf(pass)
-    const remark = await boxOf(host.getByRole('button', { name: 'Замечание' }))
     expect(key.y + key.height, '«Пас» над доской').toBeLessThanOrEqual(board.y)
-    expect(board.y + board.height, 'доска выше «Замечания»').toBeLessThanOrEqual(remark.y)
+    expect(board.y + board.height, 'под доской место для кнопок').toBeLessThanOrEqual(height - 60)
+    await expect(host.getByRole('button', { name: 'Замечание' })).toHaveCount(0)
     expect(board.width).toBeGreaterThan(240)
 
     await black.tap('cc')
