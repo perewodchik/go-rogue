@@ -1,9 +1,8 @@
 import { useI18n } from '@tropa/i18n'
 import { Button, Icon, Segmented } from '@tropa/ui'
-import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
+import { type KeyboardEvent, useEffect, useRef } from 'react'
 import { prefersCalm, warmUp } from '../../../platform/index.ts'
 import { changeDraft, useDraft } from '../core/draft.ts'
-import { allowShake, needsPermission } from '../core/shake.ts'
 import { change, closeForm, send, useForm, type View } from '../core/window.ts'
 import styles from './Feedback.module.css'
 import { focusText, keepFocus, noteAct, TEXT, useFocusBack } from './focus.ts'
@@ -112,22 +111,9 @@ function NewNote() {
           <kbd>Ctrl Enter</kbd>
         </Button>
       </footer>
-      <ShakeOffer />
       <p className={styles['with']}>
         {t('Вместе с текстом уйдут раздел, размер окна и ошибки страницы. Имя и пароли на снимке закрыты.')}
       </p>
     </>
-  )
-}
-
-/** iPhone: один раз разрешить, и дальше форму открывает встряска. */
-function ShakeOffer() {
-  const { t } = useI18n()
-  const [isNeeded, setNeeded] = useState(needsPermission)
-  if (!isNeeded) return null
-  return (
-    <Button wide onClick={() => void allowShake().then((isGiven) => setNeeded(!isGiven))}>
-      {t('Открывать, когда потрясу телефон')}
-    </Button>
   )
 }

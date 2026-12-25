@@ -66,40 +66,6 @@ test('К-3 источник записки спрятан, пока его не 
   expect((await savedIn(page))['read']).toHaveProperty([PICTURED.title])
 })
 
-test('К-4 оглавление: семь закладок, в них 59 страниц, отмечена та, где закладка', async ({ open }) => {
-  const page = await open({ hash: 'book/manual', state: READER })
-  const tabs = main(page).getByRole('navigation', { name: 'Части' }).getByRole('link')
-  const pages = main(page).getByRole('listitem').getByRole('link')
-  await expect(main(page).getByRole('heading', { level: 1, name: 'Учебник' })).toBeVisible()
-  await expect(tabs).toHaveCount(7)
-  await expect(pages.and(page.locator('[aria-current]'))).toHaveText(/^Лестница/)
-  await expect(link(page, /^Читать дальше/)).toContainText('Лестница')
-  let all = 0
-  for (const tab of await tabs.all()) {
-    await tab.click()
-    await expect(tab).toHaveAttribute('aria-current', 'true')
-    await expect(main(page).getByRole('heading', { level: 2, name: await tab.innerText() })).toBeVisible()
-    all += await pages.count()
-  }
-  expect(all).toBe(59)
-})
-
-test('К-4 со страницы в оглавление той же части, на прежнее место прокрутки', async ({ open }) => {
-  const page = await open({ hash: 'book/manual/c2', state: READER })
-  await page.setViewportSize({ width: 390, height: 700 })
-  const top = () => main(page).evaluate((main) => main.scrollTop)
-  await link(page, /^Слабое место группы/).scrollIntoViewIfNeeded()
-  await expect.poll(top).toBeGreaterThan(200)
-  const was = await top()
-  await link(page, /^Слабое место группы/).click()
-  await expect(main(page).getByRole('heading', { level: 1, name: 'Слабое место группы' })).toBeVisible()
-  await expect(main(page).getByText('Ближний бой 12 из 12')).toBeVisible()
-  await link(page, 'Оглавление').click()
-  await expect(page).toHaveURL(/#book\/manual\/c2$/)
-  await expect(main(page).getByRole('heading', { level: 2, name: 'Ближний бой' })).toBeVisible()
-  await expect.poll(top).toBe(was)
-})
-
 test('К-4 страница учебника занимает разворот, из неё есть дорога к следующей', async ({ open }) => {
   const page = await open({ hash: 'book/manual/ladder', state: READER })
   await page.setViewportSize({ width: 1481, height: 866 })

@@ -1,6 +1,5 @@
 // Телефон потрясли: в нескольких рывках подряд рука меняет направление.
 // Шаг, поворот и удар об стол не в счёт.
-import { readText, writeText } from '../../../platform/index.ts'
 
 type Push = readonly [x: number, y: number, z: number]
 /** Рывок сильнее этого, м/с² без притяжения. */
@@ -30,30 +29,12 @@ export function shakeWatcher(): (push: Push, now: number) => boolean {
   }
 }
 
-/** На iPhone движение отдают только с разрешения, а спросить его можно только по нажатию. */
-interface Asking {
-  requestPermission?(): Promise<'granted' | 'denied'>
-}
-const asking = (): Asking =>
-  typeof DeviceMotionEvent === 'undefined' ? {} : (DeviceMotionEvent as unknown as Asking)
 const isPhone = () => typeof DeviceMotionEvent !== 'undefined' && matchMedia('(pointer: coarse)').matches
 
-const KEY = 'tropa.shake'
-/** Телефон ждёт разрешения, и человек его ещё не дал. */
-export const needsPermission = (): boolean =>
-  isPhone() && !!asking().requestPermission && readText(KEY) !== '1'
-
-/** Вызывать только по нажатию. */
-export async function allowShake(): Promise<boolean> {
-  const answer = await asking()
-    .requestPermission?.()
-    .catch(() => 'denied' as const)
-  const isGiven = answer === 'granted'
-  writeText(KEY, isGiven ? '1' : null)
-  return isGiven
-}
-
-/** Возвращает, как перестать слушать. */
+/**
+ * Возвращает, как перестать слушать. Разрешения не просим никогда: iPhone без него движение не отдаёт,
+ * и там замечание пишут по кнопке на тропе.
+ */
 export function onShake(call: () => void): () => void {
   if (!isPhone()) return () => {}
   const isShake = shakeWatcher()
@@ -61,12 +42,6 @@ export function onShake(call: () => void): () => void {
     const { x, y, z } = acceleration ?? {}
     if (isShake([x ?? 0, y ?? 0, z ?? 0], timeStamp)) call()
   }
-  // Страницу открыли заново: iPhone снова ждёт нажатия, а разрешение уже есть.
-  const renew = () => void allowShake()
   addEventListener('devicemotion', feel)
-  if (asking().requestPermission && readText(KEY) === '1') addEventListener('click', renew, { once: true })
-  return () => {
-    removeEventListener('devicemotion', feel)
-    removeEventListener('click', renew)
-  }
+  return () => removeEventListener('devicemotion', feel)
 }

@@ -232,9 +232,11 @@ test('кнопка на компьютере есть везде и не леж�
 test.describe('телефон', () => {
   test.use({ viewport: { width: 402, height: 690 }, hasTouch: true, isMobile: true })
 
-  test('форму открывает встряска, iPhone один раз просит разрешить', async ({ page }) => {
+  test('форму открывает встряска, разрешения на движение не просим', async ({ page }) => {
     test.skip(target === 'old', 'в прототипе встряски нет')
     await page.addInitScript(() => {
+      // Разрешили в прежней версии: переспрашивать всё равно нельзя.
+      localStorage.setItem('tropa.shake', '1')
       const asked = Object.assign(window, { asked: 0 })
       Object.assign(DeviceMotionEvent, {
         requestPermission: () => (asked.asked++, Promise.resolve('granted')),
@@ -251,15 +253,9 @@ test.describe('телефон', () => {
       })
     await shake()
     await expect(feedback.form).toBeVisible()
-    await feedback.button('Открывать, когда потрясу телефон').click()
-    await expect(feedback.button('Открывать, когда потрясу телефон')).toHaveCount(0)
+    await expect(feedback.button(/потрясу/)).toHaveCount(0)
     await feedback.button('Закрыть').click()
-    // Открыли заново: разрешение возобновляет первое же нажатие, и вопроса в форме больше нет.
-    await page.reload()
     await page.getByRole('button', { name: 'Книга' }).click()
-    expect(await page.evaluate(() => (window as unknown as { asked: number }).asked)).toBe(1)
-    await shake()
-    await expect(feedback.form).toBeVisible()
-    await expect(feedback.button('Открывать, когда потрясу телефон')).toHaveCount(0)
+    expect(await page.evaluate(() => (window as unknown as { asked: number }).asked)).toBe(0)
   })
 })
