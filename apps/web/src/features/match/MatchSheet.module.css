@@ -300,7 +300,7 @@
 .over.over .end {
   position: fixed;
   right: var(--gap);
-  bottom: 12px;
+  bottom: var(--floor);
   left: var(--gap);
   margin: 0;
   padding: 0;

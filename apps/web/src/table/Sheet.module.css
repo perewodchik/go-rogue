@@ -234,7 +234,7 @@
     bottom: -10px;
     z-index: var(--z-content);
     margin: auto calc(-1 * var(--s-14)) calc(-1 * var(--s-10));
-    padding: var(--s-8) var(--s-14) var(--s-10);
+    padding: var(--s-8) var(--s-14) var(--s-16);
     background: var(--paper);
   }
 }
@@ -283,7 +283,7 @@
     flex-direction: column;
     gap: var(--s-8);
     margin: auto calc(-1 * var(--s-14)) calc(-1 * var(--s-10));
-    padding: var(--s-8) var(--s-14) var(--s-10);
+    padding: var(--s-8) var(--s-14) var(--s-16);
   }
 
   .pinned > .end > * {
@@ -433,7 +433,7 @@
 .over.over {
   top: auto;
   bottom: calc(var(--under) + var(--side) * 1.036 + 10px);
-  max-height: calc(100dvh - var(--bar) - var(--under) - 246px);
+  max-height: calc(100dvh - var(--bar) - var(--under) - 242px);
   padding-bottom: var(--s-12);
 }
 
@@ -441,7 +441,7 @@
 .over.over > .end.end.end {
   position: fixed;
   right: var(--gap);
-  bottom: 12px;
+  bottom: var(--floor);
   left: var(--gap);
   display: flex;
   flex-flow: row nowrap;
@@ -473,32 +473,10 @@
 .over.plain:not(:has(> .end)) > .act.act {
   position: fixed;
   right: var(--gap);
-  bottom: 12px;
+  bottom: var(--floor);
   left: var(--gap);
   min-height: 48px;
   max-height: 60px;
   background: var(--paper);
   line-height: 1.15;
-}
-
-/* Низкий телефон: шаги урока встают в верхний ряд, между значками. */
-@media (max-height: 800px) {
-  .over.stepped > .steps.steps {
-    position: fixed;
-    top: 8px;
-    right: 60px;
-    left: 60px;
-    justify-content: center;
-    width: fit-content;
-    max-width: none;
-    height: 44px;
-    margin-inline: auto;
-    padding: 0 var(--s-14);
-    border-radius: var(--r-16);
-    background: var(--paper);
-  }
-
-  .over.stepped .back:disabled {
-    display: none;
-  }
 }

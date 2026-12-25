@@ -166,7 +166,7 @@ export function DeskSheet({ desk, pair }: { desk: Desk; pair?: boolean }) {
     <Mentor face={faceOf(mentor.who)} name={t(people[mentor.who].name)} warning={mentor.warning} />
   )
   return (
-    <Sheet ref={sheet} className={look} talk={steps?.at}>
+    <Sheet ref={sheet} className={look}>
       {steps && <Steps desk={desk} steps={steps} />}
       {top ? (
         <div className={styles['top']}>

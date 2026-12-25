@@ -25,7 +25,7 @@
 /* Под доской, под большим пальцем. */
 .keys {
   position: absolute;
-  bottom: 12px;
+  bottom: var(--floor);
   left: var(--gap);
   right: var(--gap);
   z-index: var(--z-sheet);

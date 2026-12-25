@@ -1,4 +1,4 @@
-// Урок, задачи, OGS и Fox на телефоне: доска внизу, лист над ней, кнопки под ней.
+// Телефон. Урок и задачи: доска сверху, лист под ней. OGS и Fox: доска внизу, лист над ней, кнопки под ней.
 import { mkdirSync } from 'node:fs'
 import { target } from '../support/app.ts'
 import { FakeFox, FOX_LOGIN } from '../support/fake-fox.ts'
@@ -9,7 +9,7 @@ import { HALLS } from '../../apps/server/src/fox/names.ts'
 import { keepFonts, prepare } from '../support/browser.ts'
 import { mixState } from '../support/drills.ts'
 import { lessonOf } from '../support/lessons.ts'
-import { boxOf, expectLowBoard } from '../support/phone.ts'
+import { boxOf, expectHighBoard, expectLowBoard } from '../support/phone.ts'
 import { portFor, startServer } from '../support/server.ts'
 import { startStep } from '../support/start.ts'
 import { passStep, Table } from '../support/table.ts'
@@ -37,12 +37,12 @@ for (const { board: least, ...size } of PHONES)
       const { steps, views } = lessonOf(id)
       for (const [i, step] of steps.entries()) {
         await expect(table.sheet.getByRole('img', { name: `Шаг ${i + 1} из ${steps.length}` })).toBeVisible()
-        await expectLowBoard(table, least)
+        await expectHighBoard(table, least)
         await snap(table, `${id}-${i + 1}`)
         await passStep(table, step, views[i]!)
       }
       await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()
-      await expectLowBoard(table, least)
+      await expectHighBoard(table, least)
       await snap(table, `${id}-end`)
     })
 
@@ -54,7 +54,7 @@ test('смесь: вопрос с вариантами', async ({ open, page }) 
     .first()
     .click()
   const table = new Table(page)
-  await expectLowBoard(table, 220)
+  await expectHighBoard(table, 220)
   await snap(table, 'mix')
 })
 

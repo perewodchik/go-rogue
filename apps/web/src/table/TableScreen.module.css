@@ -140,7 +140,7 @@ body[data-keys] .desk:focus {
 @media (max-width: 760px), (max-height: 560px) {
   .stage {
     --gap: 8px;
-    --low: 8px;
+    --low: calc(12px + var(--home));
     --pad: 14px;
     --bar: 60px;
     --side: min(100vw - 16px, 46dvh);
@@ -180,11 +180,12 @@ body[data-keys] .desk:focus {
   }
 }
 
-/* Доска внизу. --head место над доской под выход и полосу, --under место под ней для кнопок. */
+/* Доска внизу. --head место над доской под выход и полосу, --under место под ней для кнопок, --floor отступ под ними. */
 .strip.strip,
 .sheet.sheet {
   --head: 200px;
-  --under: 80px;
+  --floor: calc(16px + var(--home));
+  --under: calc(64px + var(--floor));
   --side: min(100vw - 16px, (100dvh - var(--head) - var(--under)) / 1.036);
   --board-inset: auto auto var(--under) calc(50% - var(--side) / 2);
 }
@@ -192,7 +193,7 @@ body[data-keys] .desk:focus {
 /* --over высота листа, её меряет useRoomAbove. */
 .sheet.sheet {
   --head: calc(var(--bar) + var(--over, 180px) + 10px);
-  --under: 72px;
+  --under: calc(60px + var(--floor));
 }
 
 /* Низкий телефон: на кнопках остаются значки, между ними строка условий партии. */

@@ -64,7 +64,6 @@ export function LessonScreen({ activity }: { activity: Studies }) {
       district={district}
       leaveLabel={isLesson ? undefined : t('Закончить')}
       onKey={onKey}
-      low="sheet"
     >
       <DeskSheet desk={desk} />
     </TableScreen>
