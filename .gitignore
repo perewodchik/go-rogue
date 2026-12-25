@@ -11,4 +11,3 @@ playwright-report/
 storybook-static/
 apps/server/data/
 apps/server/katago/
-design/concepts/tropa/server/data/
