@@ -7,6 +7,7 @@ import { useDebug } from '../platform/index.ts'
 import { ActivityScreen } from './activities.tsx'
 import { Menu, sectionName } from './Menu.tsx'
 import { showPage } from './pages.tsx'
+import { useScreenEdges } from './edges.ts'
 import { useAppTheme } from './theme.ts'
 import styles from './PageFrame.module.css'
 
@@ -15,6 +16,7 @@ const DebugPanel = lazy(() => import('../features/debug/index.ts'))
 /** Меню, страница и занятие поверх неё. Пока человек занимается, страница ждёт под ним. */
 export function App() {
   useAppTheme()
+  useScreenEdges()
   const { lang } = useI18n()
   const isDebug = useDebug()
   const { route, activity, visit, sitting } = usePlace()

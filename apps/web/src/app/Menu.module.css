@@ -271,7 +271,7 @@
     align-items: stretch;
     inset: auto 0 0;
     height: var(--foot);
-    padding: var(--s-6) var(--s-6);
+    padding: var(--s-6) var(--s-6) calc(var(--s-6) + var(--home));
     background: linear-gradient(var(--cloth2) 5px, transparent 0), var(--cloth);
   }
 
@@ -286,6 +286,16 @@
 
   .away {
     transform: translateY(110%);
+  }
+
+  /* За чтением меню убрано, назад ведёт строка сверху. Высота своя: --foot в это время ноль. */
+  :global(html[data-reading]) .menu {
+    height: calc(70px + var(--home));
+    transform: translateY(110%);
+    visibility: hidden;
+    transition:
+      transform var(--time-slide),
+      visibility var(--time-slide);
   }
 
   .tabs {

@@ -11,16 +11,33 @@ body {
 :root {
   --top: 112px;
   --foot: 0px;
+  --home: 0px;
 }
 
 @media (max-width: 760px) {
   :root {
     --top: 0px;
-    --foot: 70px;
+    --foot: calc(70px + var(--home));
   }
 
   /* iPhone красит этим цветом полосу под страницей. Она продолжает меню, а не висит под ним отдельно. */
   html {
     background: var(--cloth);
+  }
+
+  /* Глава или записка: меню уехало, страница занимает весь экран. */
+  html[data-reading] {
+    --foot: 0px;
+
+    background: var(--paper);
+  }
+}
+
+/* Приложение с экрана «Домой» на iPhone: снизу поверх страницы лежит полоска жеста. */
+@media (max-width: 760px) and (display-mode: standalone) {
+  @supports (-webkit-touch-callout: none) {
+    :root {
+      --home: 14px;
+    }
   }
 }

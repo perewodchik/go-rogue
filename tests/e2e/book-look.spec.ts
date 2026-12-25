@@ -1,6 +1,7 @@
 // Книга: разворот без прокрутки, выбор в оглавлении, статьи и сравнения, дорога на тропу.
 import type { Locator, Page } from '@playwright/test'
 import { notes } from '../../packages/content/src/index.ts'
+import { findTheme } from '../../packages/ui/src/themes/index.ts'
 import { ALL_NOTES, EMPTY, READER } from '../support/book.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { savedIn } from '../support/start.ts'
@@ -199,3 +200,46 @@ for (const lang of ['ru', 'en', 'zh'] as const)
       }
     }
   })
+
+test('Телефон: за чтением меню снизу нет, а строка «Оглавление» всегда сверху', async ({ open }) => {
+  const page = await open({ hash: 'book/manual/side', state: ALL_NOTES })
+  await page.setViewportSize(PHONE)
+  const menu = page.getByRole('navigation', { name: 'Разделы' })
+  await expect(menu).toBeHidden()
+  await main(page).evaluate((node) => node.scrollTo(0, 900))
+  await expect.poll(async () => (await link(page, 'Оглавление').boundingBox())!.y).toBeLessThan(20)
+  const foot = (await link(page, 'Следующая страница').boundingBox())!
+  expect(PHONE.height - foot.y - foot.height).toBeLessThan(30)
+  await link(page, 'Оглавление').click()
+  await expect(menu).toBeVisible()
+  await page.evaluate(() => (location.hash = 'book/notes/1'))
+  await expect(menu).toBeHidden()
+  await page.setViewportSize(FULL)
+  await expect(menu).toBeVisible()
+})
+
+test('Строка с часами на айфоне цвета страницы под ней', async ({ open }) => {
+  const page = await open({ hash: 'book/manual/side', state: ALL_NOTES })
+  await page.setViewportSize(PHONE)
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'display-mode', value: 'standalone' }] })
+  await page.evaluate(() => {
+    const strips: string[] = ((window as never as { strips: string[] }).strips = [])
+    new MutationObserver((records) => {
+      for (const { addedNodes } of records)
+        for (const node of addedNodes) if (node instanceof HTMLElement) strips.push(node.style.background)
+    }).observe(document.body, { childList: true })
+  })
+  const shown = () => page.locator('meta[name=theme-color]').getAttribute('content')
+  expect(await shown()).toBe(findTheme('tea').colors.ground)
+  await page.evaluate(() => (location.hash = 'trail/school'))
+  await expect(main(page).locator('[data-land]')).toBeVisible()
+  await main(page).evaluate((node) => node.scrollTo(0, 0))
+  await expect.poll(shown).toBe(findTheme('school').colors.sky)
+  await main(page).evaluate((node) => node.scrollTo(0, 2000))
+  await expect.poll(shown).toBe(findTheme('school').colors.ground)
+  // iOS смотрит не на theme-color, а на полосу, которая появилась и сразу исчезла.
+  const strips = await page.evaluate(() => (window as never as { strips: string[] }).strips.length)
+  expect(strips).toBeGreaterThan(1)
+  await expect(page.locator('body > div[style*="z-index: 99"]')).toHaveCount(0)
+})

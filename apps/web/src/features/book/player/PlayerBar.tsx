@@ -22,7 +22,12 @@ export function PlayerBar({ player, place }: PlayerBarProps) {
   const where = isPass ? t('Ход {k} из {n}, пас', position) : t('Ход {k} из {n}', position)
   return (
     <div
-      className={cx(styles['bar'], place && styles[place], !count && styles['empty'])}
+      className={cx(
+        styles['bar'],
+        place && styles[place],
+        !count && styles['empty'],
+        count === 1 && styles['single'],
+      )}
       role="group"
       aria-label={t('Ходы на доске')}
     >

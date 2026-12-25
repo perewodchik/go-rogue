@@ -433,6 +433,15 @@
     padding: var(--s-6) var(--s-16);
   }
 
+  /* За чтением меню нет, поэтому дорога назад всегда на виду. Кант обложки едет вместе с ней. */
+  :global(html[data-reading]) .bar {
+    position: sticky;
+    z-index: var(--z-sheet);
+    top: 0;
+    background: var(--ground);
+    box-shadow: 0 var(--rim) 0 var(--cover);
+  }
+
   .cover {
     border-radius: 0;
     box-shadow: none;

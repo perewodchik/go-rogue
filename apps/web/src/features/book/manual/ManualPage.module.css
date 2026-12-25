@@ -215,7 +215,7 @@
 
 @media (max-width: 760px) {
   .root .foot {
-    padding: var(--s-10) 0 var(--s-14);
+    padding: var(--s-10) 0 calc(var(--s-14) + var(--home));
   }
 
   .lead {

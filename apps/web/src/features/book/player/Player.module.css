@@ -109,6 +109,13 @@
   height: 26px;
 }
 
+/* Ход один: в начало, в конец и номера ничего не добавляют. */
+.single .numbers,
+.single .reel button:first-child,
+.single .reel button:last-child {
+  display: none;
+}
+
 /* У этого рисунка ходов нет, а у соседнего шага есть: место не прыгает. */
 .empty {
   visibility: hidden;
@@ -221,24 +228,53 @@
     display: none;
   }
 
+  /* Три предмета одной высоты: листать, показать, номера. В начало и в конец ведёт сам показ. */
   .page {
     flex: 1 1 100%;
+    gap: var(--s-8);
+    max-width: 440px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
   }
 
-  .page .reel {
-    justify-content: flex-end;
+  .page .reel,
+  .page .numbers {
+    border-radius: var(--r-16);
+    background: var(--paper2);
   }
 
   .page button,
   .page .run {
-    height: 44px;
-  }
-
-  .page .run {
-    width: 56px;
+    height: 48px;
+    border-radius: var(--r-16);
   }
 
   .page .reel button {
-    flex: 1 1 36px;
+    flex: 0 0 48px;
+    max-width: none;
+  }
+
+  .page .reel button:first-child,
+  .page .reel button:last-child {
+    display: none;
+  }
+
+  .page .reel span {
+    flex: 1;
+    font-size: var(--t-small);
+  }
+
+  .bar.page .run {
+    width: 64px;
+  }
+
+  .page .numbers {
+    width: 48px;
+  }
+
+  .page .numbers[aria-pressed='true'] {
+    background: var(--line);
+    box-shadow: none;
   }
 }
