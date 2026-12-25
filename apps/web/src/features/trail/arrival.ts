@@ -6,6 +6,8 @@ import { glide, nowStone, scrollFor } from './gaze.ts'
 
 /** Помнится между посещениями: по району, который уже видели, взгляд второй раз не идёт. */
 const memory: { walked: DistrictId | null; came: 'far' | 'gate' | null } = { walked: null, came: null }
+/** Где тропу оставили: сюда вернёт кнопка «На тропу» из книги. */
+const left = { district: '', top: 0 }
 /** far: пришли из другого района, gate: вернулись назад сквозь ворота. */
 export const comeFrom = (way: 'far' | 'gate'): void => {
   memory.came = way
@@ -15,9 +17,11 @@ interface Arrival {
   district: District
   origin: string | null
   fresh: string | null
+  /** Вернулись из книги: смотрим туда же, где были. */
+  isReturn: boolean
 }
 /** Возвращает, как всё это остановить. */
-export function arriveAt(page: HTMLElement, { district, origin, fresh }: Arrival): () => void {
+export function arriveAt(page: HTMLElement, { district, origin, fresh, isReturn }: Arrival): () => void {
   const { came } = memory
   const walked = memory.walked === district.id
   Object.assign(memory, { walked: district.id, came: null })
@@ -26,12 +30,17 @@ export function arriveAt(page: HTMLElement, { district, origin, fresh }: Arrival
   const now = nowStone(page)
   const back = origin && !fresh ? stoneOf(page, origin) : null
   const gate = page.querySelector<HTMLElement>('[data-gate]')
-  if (came === 'gate') page.scrollTop = page.scrollHeight
+  if (isReturn && !fresh && !origin && left.district === district.id) page.scrollTop = left.top
+  else if (came === 'gate') page.scrollTop = page.scrollHeight
   else if (fresh && gate && district.steps.at(-1)?.id === fresh) stops.push(openGate(page, gate, fresh))
   else if (back) page.scrollTop = scrollTo(back)
   else if (now && (walked || prefersCalm() || document.hidden)) page.scrollTop = scrollTo(now)
   else if (now) stops.push(glide(page, scrollTo(now), { delay: came ? 1500 : 1000, time: 1500 }))
   if (fresh) layStone(page, fresh)
+  const remember = () => Object.assign(left, { district: district.id, top: page.scrollTop })
+  remember()
+  page.addEventListener('scroll', remember)
+  stops.push(() => page.removeEventListener('scroll', remember))
   return () => stops.forEach((stop) => stop())
 }
 

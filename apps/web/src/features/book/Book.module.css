@@ -54,6 +54,42 @@
   color: var(--ink);
 }
 
+/* На развороте прокручивается только содержимое страницы, книга и меню стоят на месте. */
+@media (min-width: 981px) {
+  .scroll {
+    height: 100%;
+    overflow: hidden auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+
+  /* Под текстом остаётся место номеру страницы. */
+  .above {
+    height: calc(100% - var(--band) + var(--s-12));
+  }
+}
+
+/* Обратно на тропу: полотно цвета меню, не спутать с дорогами внутри книги. */
+.trail {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s-6);
+  min-height: 40px;
+  padding: var(--s-4) var(--s-14) var(--s-4) var(--s-10);
+  border-radius: var(--r-12);
+  background: var(--cloth);
+  color: var(--cloth-ink);
+  font-size: var(--t-ui);
+  font-weight: 800;
+  white-space: nowrap;
+  transition: background var(--time-hover);
+}
+
+.trail:hover {
+  background: var(--cloth2);
+}
+
 .hint {
   color: var(--soft);
 }

@@ -4,6 +4,7 @@ import { useI18n } from '@tropa/i18n'
 import { cx } from '@tropa/ui'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { getSaved, markRead, setBookmark } from '../../../model/index.ts'
+import book from '../Book.module.css'
 import { DiagramBoard } from '../player/DiagramBoard.tsx'
 import { MovePlayer } from '../player/MovePlayer.ts'
 import { PlayerBar } from '../player/PlayerBar.tsx'
@@ -25,7 +26,7 @@ export function GlancePage({ manual, page }: ManualPageProps) {
   const tasks = practiceOf(page, state, i18n)
   return (
     <PageSpread manual={manual} page={page}>
-      <article className={cx(parts['root'], styles['root'], styles['glance'])}>
+      <article className={cx(book['scroll'], parts['root'], styles['root'], styles['glance'])}>
         <Lead page={page} />
         <Cards page={page} />
         <footer>

@@ -1,6 +1,6 @@
 import type { Note } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Icon, Portrait } from '@tropa/ui'
+import { cx, Icon, Portrait } from '@tropa/ui'
 import { faceOf, type Saved } from '../../../model/index.ts'
 import book from '../Book.module.css'
 import { toNote } from '../links.ts'
@@ -11,7 +11,7 @@ import styles from './Notes.module.css'
 /** Записки главы по порядку. Которых ещё нет, стоят пустыми местами: видно, сколько в главе страниц. */
 export function NoteList({ open: { all, have }, state }: { open: OpenNotes; state: Saved }) {
   return (
-    <ul className={styles['list']}>
+    <ul className={cx(book['scroll'], book['above'], styles['list'])} data-scroll>
       {all.map((note) =>
         have.includes(note) ? (
           <li key={note.id}>

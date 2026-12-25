@@ -5,6 +5,7 @@ import { useI18n } from '@tropa/i18n'
 import { ButtonLink, cx, Icon } from '@tropa/ui'
 import { type CSSProperties, type ReactNode, useEffect } from 'react'
 import { artUrl, markRead, setBookmark } from '../../../model/index.ts'
+import book from '../Book.module.css'
 import { toNote } from '../links.ts'
 import type { OpenNotes } from './chapters.ts'
 import { colorOf, giverOf, numberOf } from './collected.ts'
@@ -29,25 +30,27 @@ export function noteSpread(note: Note, open: OpenNotes): { left: ReactNode; righ
   )
   return {
     left: (
-      <article
-        key={note.id}
-        className={cx(styles['page'], !boards.length && styles['plate'])}
-        style={{ '--c': colorOf(note) } as CSSProperties}
-      >
+      <article key={note.id} className={styles['page']} style={{ '--c': colorOf(note) } as CSSProperties}>
         <Reading note={note} />
         <Giver note={note} isWhole={!boards.length} />
-        {boards.length > 0 && <div className={styles['words']}>{text}</div>}
+        {boards.length > 0 && (
+          <div className={cx(book['scroll'], styles['words'])} data-scroll>
+            {text}
+          </div>
+        )}
         <Turn note={note} open={open} to="back" />
       </article>
     ),
     right: (
       <div key={note.id} className={styles['page']}>
         {boards.length ? (
-          <div className={cx(styles['boards'], styles[`n${boards.length}`])}>
+          <div className={cx(book['scroll'], styles['boards'], styles[`n${boards.length}`])} data-scroll>
             <NoteBody parts={boards} isBeside={boards.length > 1} />
           </div>
         ) : (
-          <div className={cx(styles['words'], styles['only'])}>{text}</div>
+          <div className={cx(book['scroll'], styles['words'], styles['only'])} data-scroll>
+            {text}
+          </div>
         )}
         <Turn note={note} open={open} to="onward" />
       </div>

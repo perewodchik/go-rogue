@@ -13,25 +13,6 @@
   transform: translateY(-150px);
 }
 
-/* Текст страницы под вывеской гаснет. Над рисунком района и в полёте вывеска висит без подложки. */
-.veil {
-  position: fixed;
-  z-index: var(--z-veil);
-  inset: 0 14px auto 0;
-  height: calc(var(--top) + 14px);
-  background: linear-gradient(var(--ground) 66%, transparent);
-  pointer-events: none;
-  transition: opacity var(--time-move);
-}
-
-:global(body:is([data-art], [data-flying])) .veil {
-  opacity: 0;
-}
-
-.gone {
-  display: none;
-}
-
 .brand,
 .plate {
   position: absolute;
@@ -169,7 +150,10 @@
   background: var(--flag);
   font: 800 var(--t-small) / 1.25 var(--font-text);
   white-space: nowrap;
-  box-shadow: 0 var(--lift-4) 0 color-mix(in srgb, var(--flag), black 24%);
+  /* Тонкий кант: полотно видно и над карточкой того же цвета. */
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--flag), black 24%),
+    0 var(--lift-4) 0 1px color-mix(in srgb, var(--flag), black 24%);
   transition:
     height var(--time-move) cubic-bezier(0.2, 0.8, 0.3, 1),
     background-color var(--time-hover),
@@ -273,7 +257,6 @@
 
 /* Телефон: полотна лежат внизу, под большим пальцем. */
 @media (max-width: 760px) {
-  .veil,
   .brand,
   .tabs::before,
   .tabs::after,

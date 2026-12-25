@@ -1,4 +1,4 @@
-/* Страницы записки. */
+/* Страницы записки. Лицо сверху и дорога снизу стоят на месте, длинные слова прокручиваются между ними. */
 .page {
   container-type: inline-size;
   display: flex;
@@ -49,23 +49,15 @@
 
 /* Без досок портрет занимает всю страницу. */
 .giver.whole {
-  position: sticky;
-  top: 0;
   flex-direction: column-reverse;
   justify-content: space-between;
-  height: calc(var(--view) - 136px - var(--ribbon, 0px));
+  height: 100%;
   border-radius: var(--r-6) var(--r-12) var(--r-12) var(--r-6);
-}
-
-/* Слова длиннее экрана: портрет стоит на месте, цвет идёт до конца страницы. */
-.plate {
-  border-radius: var(--r-6) var(--r-12) var(--r-12) var(--r-6);
-  background: var(--c);
 }
 
 .whole img {
   align-self: center;
-  height: min(100cqw, calc(var(--view) * 0.58));
+  height: min(100cqw, calc(var(--page) * 0.7));
   margin: 0;
 }
 
@@ -84,7 +76,12 @@
 
 .words {
   flex: 1;
-  padding: var(--s-24) var(--s-40) var(--s-16);
+  padding: var(--s-24) var(--margin) var(--s-16);
+}
+
+.page > :is(.words, .boards) {
+  height: auto;
+  min-height: 0;
 }
 
 .words .title {
@@ -92,11 +89,12 @@
   text-wrap: balance;
 }
 
+/* Короткие слова стоят посередине, длинные начинаются сверху. */
 .words.only {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding-block: var(--s-40);
+  justify-content: safe center;
+  padding-block: var(--s-40) var(--s-16);
 }
 
 .only .title {
@@ -134,12 +132,12 @@
 
 /* Доски: одна крупно, две и три стопкой, подпись рядом. --b сторона доски. */
 .boards {
-  --b: min(100%, max(330px, calc(var(--view) - 380px)));
+  --b: min(100%, max(300px, calc(var(--page) - 290px)));
 
   flex: 1;
   display: grid;
-  align-content: center;
-  padding: var(--s-24) var(--s-40) var(--s-8);
+  align-content: safe center;
+  padding: var(--s-24) var(--margin) var(--s-8);
 }
 
 .boards figure {
@@ -149,11 +147,11 @@
 }
 
 .boards.n2 {
-  --b: clamp(200px, calc((var(--view) - 270px) / 2), 56cqw);
+  --b: clamp(200px, calc((var(--page) - 134px) / 2), 56cqw);
 }
 
 .boards.n3 {
-  --b: clamp(180px, calc((var(--view) - 230px) / 3), 46cqw);
+  --b: clamp(180px, calc((var(--page) - 144px) / 3), 46cqw);
 }
 
 .boards:is(.n2, .n3) figure {
@@ -163,12 +161,17 @@
 
 /* Нижние углы: прошлая и следующая записка. Рядом стоит номер страницы. */
 .turn {
+  --beside: calc(var(--margin) + 2ch + var(--s-10)); /* поле, номер страницы и просвет */
+
   display: flex;
-  padding: var(--s-6) var(--s-14) var(--s-10);
+  flex: none;
+  align-items: center;
+  height: var(--band);
+  padding-inline: var(--margin);
 }
 
 .turn a {
-  max-width: 85%;
+  min-width: 0;
   min-height: 40px;
   padding: var(--s-6) var(--s-12);
   gap: var(--s-8);
@@ -178,8 +181,11 @@
   color: var(--soft);
 }
 
+/* Название всегда в одну строку. Многоточие только там, где не хватило всей страницы. */
 .turn span {
-  text-wrap: balance;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .turn a:hover {
@@ -188,17 +194,17 @@
 }
 
 .back {
-  padding-left: 56px;
+  padding-left: var(--beside);
 }
 
 .onward {
   justify-content: flex-end;
-  padding-right: 56px;
+  padding-right: var(--beside);
 }
 
 .whole + .back {
   position: absolute;
-  bottom: 0;
+  inset: auto 0 0;
 }
 
 .whole + .back a {
@@ -226,11 +232,6 @@
 }
 
 @media (max-width: 1239px) {
-  .words,
-  .boards {
-    padding-inline: var(--s-28);
-  }
-
   .words .title {
     font-size: var(--t-title-l);
   }
@@ -245,13 +246,7 @@
     padding-top: var(--s-16);
   }
 
-  /* Экран невысокий, страница длиннее его: доски начинаются сверху, вровень со словами. */
-  .boards {
-    align-content: start;
-  }
-
   .words.only {
-    justify-content: flex-start;
     padding-block: var(--s-28) var(--s-16);
   }
 }
@@ -262,8 +257,11 @@
     border-radius: 0;
   }
 
-  .onward {
-    padding-right: var(--s-14);
+  .turn {
+    --beside: var(--s-14);
+
+    height: auto;
+    padding: var(--s-6) var(--s-14) var(--s-10);
   }
 }
 
@@ -282,6 +280,6 @@
 
   .onward {
     justify-content: flex-start;
-    padding: 0 var(--s-4) 86px;
+    padding: 0 76px var(--s-14) var(--s-4);
   }
 }

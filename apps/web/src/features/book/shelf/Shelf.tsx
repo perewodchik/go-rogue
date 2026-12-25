@@ -7,6 +7,7 @@ import { artUrl, getSaved } from '../../../model/index.ts'
 import book from '../Book.module.css'
 import { type linkTo, toNote, toPage } from '../links.ts'
 import { collected, colorOf, isFresh, numberOf } from '../notes/collected.ts'
+import { TrailBack } from '../TrailBack.tsx'
 import { ManualCover, NotesCover } from './covers.tsx'
 import styles from './Shelf.module.css'
 
@@ -23,6 +24,7 @@ export function Shelf() {
   const read = PAGES.filter((id) => state.read[`manual/${id}`]).length
   return (
     <div className={cx(book['book'], styles['shelf'])}>
+      <TrailBack className={styles['trail']} />
       <h1 className={book['hidden']}>{t('Книги')}</h1>
       <Volume
         name={t('Записки')}

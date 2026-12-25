@@ -7,6 +7,11 @@
   --tabs: 0px;
   --rim: var(--s-12);
   --tuck: 28px; /* сколько закладки спрятано под страницей */
+  /* Высота страницы: разворот всегда на экране целиком, длинное прокручивается внутри него. */
+  --page: max(480px, calc(var(--view) - 136px - var(--ribbon, 0px)));
+  /* Низ обеих страниц: номер, полоса ходов и кнопка стоят на одной линии. */
+  --band: 72px;
+  --margin: var(--s-40);
 }
 
 .manual {
@@ -76,6 +81,9 @@
 }
 
 .open .leaves {
+  height: var(--page);
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -89,25 +97,25 @@
   position: relative;
   grid-area: 1 / 1 / 2 / 3;
   min-width: 0;
+  min-height: 0;
 }
 
-/* Номера страниц стоят у наружных углов, как в печатной книге. */
+/* Номера страниц стоят у наружных углов, как в печатной книге, вровень с полем текста. */
 .number {
   position: absolute;
-  bottom: var(--s-20);
-  min-width: 2ch;
-  font: 700 var(--t-small) / 1 var(--font-text);
-  text-align: center;
+  z-index: var(--z-raised);
+  bottom: 0;
+  font: 700 var(--t-small) / var(--band) var(--font-text);
   color: var(--soft);
   pointer-events: none;
 }
 
 .even {
-  left: var(--s-24);
+  left: var(--margin);
 }
 
 .odd {
-  right: var(--s-24);
+  right: var(--margin);
 }
 
 /* Чистый лист, который переворачивается через сгиб. Без движения его не видно. */
@@ -255,6 +263,10 @@
 }
 
 @media (max-width: 1239px) {
+  .spread {
+    --margin: var(--s-28);
+  }
+
   .tabbed {
     --ribbon: 48px;
   }

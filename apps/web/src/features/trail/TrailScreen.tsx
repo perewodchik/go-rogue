@@ -26,13 +26,14 @@ interface Visit {
   state: Saved
   origin: string | null
   fresh: string | null
+  isReturn: boolean
 }
 function visitOf(asked: DistrictId | undefined): Visit {
   const state = getSaved()
-  const { origin, fresh } = getPlace()
+  const { origin, fresh, isReturn } = getPlace()
   const back = findStep(fresh ?? '') ?? findStep(origin ?? '')
   const district = districts.find(({ id }) => id === asked) ?? back?.district ?? currentDistrict(state)
-  return { district, state, origin, fresh }
+  return { district, state, origin, fresh, isReturn }
 }
 
 export function TrailScreen({ district: asked }: { district?: DistrictId }) {

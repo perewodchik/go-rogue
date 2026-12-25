@@ -3,7 +3,7 @@
   display: grid;
   align-content: start;
   gap: var(--s-2);
-  padding: var(--s-20) var(--s-28) 48px var(--s-32);
+  padding: var(--s-20) var(--s-28) 0 var(--s-32);
 }
 
 .note,

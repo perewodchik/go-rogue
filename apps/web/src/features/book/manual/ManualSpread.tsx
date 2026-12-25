@@ -15,21 +15,23 @@ import { isRead, pagesOf, partAddress, partOf, spreadOf } from './parts.ts'
 interface PageSpreadProps {
   manual: Manual
   page: ManualPage
-  className?: string | undefined
+  /** Который разворот самой страницы: длинная статья занимает их несколько. */
+  leaf?: number
   children: ReactNode
 }
 /** Открытая страница на весь разворот. В оглавление ведут закладки и ссылка сверху. */
-export function PageSpread({ manual, page, className, children }: PageSpreadProps) {
+export function PageSpread({ manual, page, leaf = 0, children }: PageSpreadProps) {
   const { t } = useI18n()
   const isWide = useIsWide()
   const part = partOf(manual, page)
   const pages = pagesOf(manual, part.pages)
   const contents = toPage(partAddress(manual, part))
   return (
-    <div className={cx(book['book'], className)}>
+    <div className={book['book']}>
       <Spread
         book="manual"
         at={spreadOf(manual, part, page)}
+        leaf={leaf}
         bar={
           <>
             {isWide && <BackLink {...toBook({ shelf: 'all' })}>{t('Полка')}</BackLink>}

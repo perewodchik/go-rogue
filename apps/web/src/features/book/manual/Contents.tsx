@@ -1,4 +1,4 @@
-// Книга раскрыта на оглавлении: слева страницы части, справа та, с которой продолжать.
+// Книга раскрыта на оглавлении: слева страницы части, справа выбранная. Сначала та, с которой продолжать.
 import type { Manual, ManualPage } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { ButtonLink, cx, Icon } from '@tropa/ui'
@@ -8,6 +8,7 @@ import book from '../Book.module.css'
 import { toPage } from '../links.ts'
 import { DiagramBoard } from '../player/DiagramBoard.tsx'
 import { MovePlayer } from '../player/MovePlayer.ts'
+import { scrollerOf } from '../spread/scroller.ts'
 import { useIsWide } from '../spread/use-is-wide.ts'
 import styles from './Contents.module.css'
 import { ContentsSpread } from './ManualSpread.tsx'
@@ -19,7 +20,7 @@ let last = { part: '', top: 0 }
 function useSameTop(part: string) {
   const place = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
-    const scroller = place.current!.closest('main')!
+    const scroller = scrollerOf(place.current!.querySelector<HTMLElement>('ul')!)
     if (last.part === part) scroller.scrollTop = last.top
     const remember = () => (last = { part, top: scroller.scrollTop })
     scroller.addEventListener('scroll', remember)
@@ -37,7 +38,9 @@ export function Contents({ manual, at }: { manual: Manual; at: string | undefine
   const place = useSameTop(part.id)
   const pages = pagesOf(manual, part.pages)
   const hasBookmark = !!bookmark && pages.includes(bookmark)
+  const [picked, setPicked] = useState<ManualPage>()
   const next = hasBookmark ? bookmark : (pages.find((page) => !isRead(state, page)) ?? pages[0]!)
+  const shown = isWide && picked && pages.includes(picked) ? picked : next
   return (
     <div ref={place} className={book['book']}>
       <ContentsSpread
@@ -49,12 +52,13 @@ export function Contents({ manual, at }: { manual: Manual; at: string | undefine
             manual={manual}
             part={part}
             state={state}
-            shown={isWide || hasBookmark ? next : undefined}
+            shown={isWide || hasBookmark ? shown : undefined}
+            onShow={isWide ? setPicked : undefined}
           >
             {!isWide && <Go page={next} isBookmark={hasBookmark} className={styles['wide']} />}
           </PartList>
         }
-        right={isWide && <Opening key={next.id} page={next} isBookmark={hasBookmark} />}
+        right={isWide && <Opening key={shown.id} page={shown} isBookmark={shown === bookmark} />}
       />
     </div>
   )

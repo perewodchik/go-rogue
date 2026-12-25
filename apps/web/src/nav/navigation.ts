@@ -21,6 +21,10 @@ export interface Place {
   origin: string | null
   /** Шаг, который только что прошли. Тропа положит на него камень. */
   fresh: string | null
+  /** Тропа, с которой пришли в книгу: туда ведёт «На тропу». Пока листают книгу, помним. */
+  trail: Route | null
+  /** Возвращаются по этой кнопке: тропа открывается там, где её оставили. */
+  isReturn: boolean
   /** Район, чьи цвета просит занятие или каталог дизайн-системы. */
   paint: DistrictId | null
 }
@@ -34,6 +38,8 @@ export const usePlace = create<Place>()(() => ({
   path: '',
   origin: null,
   fresh: null,
+  trail: null,
+  isReturn: false,
   paint: null,
 }))
 export const getPlace = (): Place => usePlace.getState()
@@ -49,6 +55,14 @@ function rememberEntry(next: Route): void {
   else if (visit && !isEntry(route)) before = route
 }
 
+function trailBehind(next: Route): Route | null {
+  const { route, trail } = getPlace()
+  if (next.screen !== 'book') return null
+  if (route.screen !== 'trail') return trail
+  // На полку с тропы ведёт только меню: это новый раздел, а не страница по пути.
+  return next.place.shelf === 'all' ? null : route
+}
+
 function enter({ route, path, game }: Address, replace: boolean, back?: Route): void {
   const activity: Activity | null =
     game === undefined ? null : { kind: 'game', id: game, ...(back && { back }) }
@@ -59,6 +73,8 @@ function enter({ route, path, game }: Address, replace: boolean, back?: Route): 
     previous: visit ? old.screen : null,
     path,
     activity,
+    trail: visit ? trailBehind(route) : null,
+    isReturn: false,
     visit: visit + 1,
     sitting: sitting + 1,
     paint: null,
@@ -70,6 +86,11 @@ function enter({ route, path, game }: Address, replace: boolean, back?: Route): 
 /** replace: не добавлять шаг в историю браузера. */
 export function go(route: Route, { replace = false } = {}): void {
   enter({ route, path: formatRoute(route) }, replace)
+}
+/** Из книги обратно на тропу, в тот же район и на то же место. */
+export function returnToTrail(): void {
+  go(getPlace().trail ?? { screen: 'trail' })
+  usePlace.setState({ isReturn: true })
 }
 /** Экран уточнил, что показывает: сюда вернёт «Встать из-за стола». Адрес остаётся как набран. */
 export const settle = (route: Route): void => usePlace.setState({ route })
@@ -116,7 +137,7 @@ export const close = (to?: Route): void => go(to ?? getPlace().route)
 export const markFresh = (step: string): void => usePlace.setState({ fresh: step })
 export const paintAs = (paint: DistrictId): void => usePlace.setState({ paint })
 /** Тропа показала, куда вернулись, и забывает об этом. */
-export const arrive = (): void => usePlace.setState({ origin: null, fresh: null })
+export const arrive = (): void => usePlace.setState({ origin: null, fresh: null, isReturn: false })
 
 /** Открывает экран из адреса и следит за кнопками «Назад» и «Вперёд». */
 export function followAddress(): () => void {

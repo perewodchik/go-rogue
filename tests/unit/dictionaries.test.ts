@@ -1,7 +1,15 @@
 // Словари перенесены из прототипа без потерь.
 import { globSync, readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
-import { districts, lessons, notes, problems, rivalLines, stories } from '../../packages/content/src/index.ts'
+import {
+  districts,
+  lessons,
+  loadManual,
+  notes,
+  problems,
+  rivalLines,
+  stories,
+} from '../../packages/content/src/index.ts'
 import { loadDictionary } from '../../packages/i18n/src/index.ts'
 import { ADDED_DISTRICTS, ADDED_GIVERS, isAdded } from '../support/added.ts'
 
@@ -26,6 +34,8 @@ const ADDED = [
   'Вы не вошли в аккаунт',
   'вход не выполнен',
   // Книга.
+  'Так',
+  'Не так',
   'К началу главы',
   'Подписи: {k} из {n}',
   'Всё, что вы уже прошли здесь, перейдёт в новый аккаунт.',
@@ -144,6 +154,8 @@ const added = JSON.stringify([
   Object.entries(problems).filter(([id]) => isAdded(id)),
   [rivalLines, stories],
   notes.filter(({ giver }) => ADDED_GIVERS.includes(giver)),
+  // Замечание 15: статьи и сравнения в учебнике, в прототипе у страниц был один вид.
+  (await loadManual()).pages.filter(({ view }) => view),
 ])
 /** Fox в прототипе не было: его слова ищем там, где они написаны. */
 const WITH_FOX = [

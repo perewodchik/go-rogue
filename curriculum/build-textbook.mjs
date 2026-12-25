@@ -3,7 +3,10 @@
 //
 // export default { id, t, about, pages: [{
 //   id, t, lead, topic?, from?,             // topic: тема из js/data/topics.js; from: «14 кю и сильнее», если рано новичку
-//   steps: [{ say, d? }],                   // 2–5 шагов
+//   view?: 'article' | 'compare',           // другой вид страницы, без него разбор по шагам
+//   steps: [{ say, d?, t?, more? }],        // 2–5 шагов. У статьи t подзаголовок, more ещё абзацы и диаграммы
+//   pairs?: [{ title, ask, good, bad }],    // у сравнения: вопрос и номера шагов от нуля, верный и неверный
+//                                           // или only: одна доска. Номер после последнего шага это miss
 //   miss: { say, d? }?,                     // частая ошибка
 //   try: { lessons: [], drills: [], pos: [] }, see: ['id соседних страниц'] }] }
 //

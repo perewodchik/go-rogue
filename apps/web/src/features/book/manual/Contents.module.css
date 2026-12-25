@@ -1,17 +1,15 @@
 /* Правая страница оглавления: с чего продолжить. */
 .opening {
-  position: sticky; /* список слева бывает длиннее экрана, а начало страницы видно всегда */
-  top: 0;
   display: grid;
   align-content: center;
   justify-items: center;
   gap: var(--s-24);
-  height: calc(var(--view) - 136px - var(--ribbon, 0px));
+  height: 100%;
   padding: var(--s-28) var(--s-40);
 }
 
 .opening .board {
-  width: min(100%, 460px, calc(var(--view) - 390px - var(--ribbon, 0px)));
+  width: min(100%, 460px, calc(var(--page) - 254px));
   min-width: 220px;
 }
 
