@@ -155,7 +155,8 @@
 /* Телефон: две полки одна над другой, книга слева, слова рядом. Обе видны без прокрутки. */
 @media (max-width: 760px) {
   .shelf.shelf {
-    --tall: clamp(150px, calc((var(--view) - 124px) / 2), 330px);
+    /* Книга не шире двух пятых экрана: иначе словам остаётся узкий столбик, и они выше самой книги. */
+    --tall: clamp(150px, calc((var(--view) - 124px) / 2), min(53vw, 330px));
 
     display: grid;
     grid-template: auto / minmax(0, 1fr);
@@ -165,7 +166,7 @@
   }
 
   .shelf.shelf:has(.trail) {
-    --tall: clamp(150px, calc((var(--view) - 180px) / 2), 330px);
+    --tall: clamp(150px, calc((var(--view) - 180px) / 2), min(53vw, 330px));
   }
 
   .shelf .trail {
@@ -225,8 +226,8 @@
   }
 }
 
-/* Маленький телефон: описания уходят, обе книги остаются на экране. */
-@media (max-width: 380px) and (max-height: 800px) {
+/* Узкий телефон: описания уходят, слова остаются не выше книги. */
+@media (max-width: 480px) {
   .tag > p {
     display: none;
   }
