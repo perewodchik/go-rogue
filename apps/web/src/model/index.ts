@@ -51,7 +51,6 @@ export {
   nextNote,
   notesOf,
   type RouteStep,
-  stagesOf,
   stepStatus,
   type StepStatus,
   stepTitle,

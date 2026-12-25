@@ -10,7 +10,6 @@ import {
   personByName,
   type PersonId,
   positions,
-  program,
   route,
   type TrailStep,
 } from '@tropa/content'
@@ -43,18 +42,11 @@ export interface Count {
   done: number
   all: number
 }
-/** Сколько уроков района пройдено. Пока уроков нет, all это сколько их обещает программа. */
+/** Сколько уроков района пройдено. */
 export function districtCount(state: Saved, district: District): Count {
   const own = district.steps.filter((step) => step.kind === 'lesson')
-  const promised = () =>
-    stagesOf(district)
-      .flatMap((stage) => stage.sections)
-      .reduce((sum, section) => sum + section.lessons.length, 0)
-  return { done: own.filter((step) => isDone(state, step.id)).length, all: own.length || promised() }
+  return { done: own.filter((step) => isDone(state, step.id)).length, all: own.length }
 }
-/** Ступени программы, которым учит район. Последний район учит двум. */
-export const stagesOf = (district: District) =>
-  program.filter(({ number }) => number === district.stage || (district.id === 'salon' && number === 6))
 
 /** Встретился ли соперник на тропе или за доской. */
 export const hasMet = (state: Saved, who: PersonId): boolean =>

@@ -43,7 +43,7 @@ export function buildLessons(): Lesson[] {
   return lessons
 }
 
-function toLesson({ id, idea, diagrams, trap }: OwnLesson): Lesson {
+function toLesson({ id, idea, diagrams, trap, sources = [] }: OwnLesson): Lesson {
   const name = lessonNames().get(id)
   if (!name) throw new Error(`Урока ${id} нет в программе`)
   return {
@@ -54,7 +54,7 @@ function toLesson({ id, idea, diagrams, trap }: OwnLesson): Lesson {
     trap: trap ? readDrawing(trap) : null,
     checks: [],
     extras: [],
-    sources: [],
+    sources,
   }
 }
 

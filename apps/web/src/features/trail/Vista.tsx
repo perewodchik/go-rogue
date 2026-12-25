@@ -1,8 +1,8 @@
-import type { District } from '@tropa/content'
+import { type District, program } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx } from '@tropa/ui'
 import type { CSSProperties } from 'react'
-import { artUrl, type Saved, stagesOf } from '../../model/index.ts'
+import { artUrl, type Saved } from '../../model/index.ts'
 import type { Frame, Vista as Seat } from './layout/frame.ts'
 import { DistrictMenu } from './DistrictMenu.tsx'
 import { districtText } from './texts.ts'
@@ -67,4 +67,4 @@ const Mirrors = ({ district, seat }: { district: District; seat: Seat }) =>
     />
   ))
 const kyuRange = (district: District): string =>
-  district.id === 'salon' ? '6–2' : stagesOf(district)[0]!.kyu.replace(/\s*кю$/, '')
+  program.find(({ number }) => number === district.stage)!.kyu.replace(/\s*кю$/, '')

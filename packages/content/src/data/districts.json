@@ -4,10 +4,7 @@
     "name": "Чайная у станции",
     "stage": 0,
     "chapter": 0,
-    "people": [
-      "mika",
-      "goro"
-    ],
+    "people": ["mika", "goro"],
     "teacher": "goro",
     "scene": "tea",
     "picture": "place-tea",
@@ -231,10 +228,7 @@
     "name": "Старый рынок",
     "stage": 1,
     "chapter": 1,
-    "people": [
-      "toma",
-      "fumi"
-    ],
+    "people": ["toma", "fumi"],
     "teacher": "fumi",
     "scene": "market",
     "picture": "place-market",
@@ -520,10 +514,7 @@
     "name": "Бамбуковый храм",
     "stage": 2,
     "chapter": 2,
-    "people": [
-      "ryoko",
-      "enso"
-    ],
+    "people": ["ryoko", "enso"],
     "teacher": "ryoko",
     "scene": "temple",
     "picture": "place-temple",
@@ -857,10 +848,7 @@
     "name": "Порт",
     "stage": 3,
     "chapter": 3,
-    "people": [
-      "zheng",
-      "soyun"
-    ],
+    "people": ["zheng", "soyun"],
     "teacher": "soyun",
     "scene": "port",
     "picture": "place-port",
@@ -1243,10 +1231,7 @@
     "name": "Горная школа",
     "stage": 4,
     "chapter": 4,
-    "people": [
-      "kei",
-      "aoi"
-    ],
+    "people": ["kei", "aoi"],
     "teacher": "aoi",
     "scene": "school",
     "picture": "place-school",
@@ -1360,14 +1345,134 @@
     "name": "Столичный салон",
     "stage": 5,
     "chapter": 5,
-    "people": [
-      "viktor",
-      "shizuka"
-    ],
+    "people": ["viktor", "shizuka"],
     "teacher": "viktor",
     "scene": "salon",
     "picture": "place-salon",
-    "steps": [],
-    "branches": []
+    "steps": [
+      { "kind": "story", "id": "st-salon", "title": "Первая доска" },
+      { "kind": "lesson", "id": "5.01" },
+      { "kind": "lesson", "id": "5.02" },
+      { "kind": "lesson", "id": "5.03" },
+      { "kind": "lesson", "id": "5.04" },
+      { "kind": "lesson", "id": "5.05" },
+      { "kind": "duel", "id": "viktor", "title": "Проба пера", "rival": "viktor", "komi": 6.5, "size": 19 },
+      { "kind": "lesson", "id": "5.06" },
+      { "kind": "lesson", "id": "5.07" },
+      { "kind": "lesson", "id": "5.08" },
+      { "kind": "lesson", "id": "5.09" },
+      { "kind": "lesson", "id": "5.10" },
+      { "kind": "lesson", "id": "5.11" },
+      { "kind": "lesson", "id": "5.12" },
+      { "kind": "duel", "id": "nao6", "title": "Шестая встреча", "rival": "nao", "komi": 6.5, "size": 19 },
+      { "kind": "lesson", "id": "5.13" },
+      { "kind": "lesson", "id": "5.14" },
+      { "kind": "lesson", "id": "5.15" },
+      { "kind": "lesson", "id": "5.16" },
+      { "kind": "lesson", "id": "5.17" },
+      { "kind": "lesson", "id": "5.18" },
+      { "kind": "story", "id": "st-shizuka", "title": "Вечер в салоне" },
+      { "kind": "lesson", "id": "5.19" },
+      { "kind": "lesson", "id": "5.20" },
+      { "kind": "lesson", "id": "5.21" },
+      { "kind": "lesson", "id": "5.22" },
+      { "kind": "lesson", "id": "5.23" },
+      { "kind": "lesson", "id": "5.24" },
+      {
+        "kind": "duel",
+        "id": "viktor2",
+        "title": "Спор о половине очка",
+        "rival": "viktor",
+        "komi": 6.5,
+        "size": 19
+      },
+      { "kind": "lesson", "id": "5.25" },
+      { "kind": "lesson", "id": "5.26" },
+      { "kind": "lesson", "id": "5.27" },
+      { "kind": "lesson", "id": "5.28" },
+      {
+        "kind": "duel",
+        "id": "shizuka",
+        "title": "Подпись Сидзуки",
+        "rival": "shizuka",
+        "komi": 6.5,
+        "size": 19,
+        "boss": true
+      }
+    ],
+    "branches": [
+      {
+        "at": "5.02",
+        "look": "sit",
+        "title": "Точно ли угол жив",
+        "stops": [{ "page": "status" }, { "page": "r-groups" }]
+      },
+      {
+        "at": "5.06",
+        "look": "net",
+        "title": "Без камней на доске",
+        "stops": [{ "problems": "5.05" }, { "page": "three" }]
+      },
+      {
+        "at": "5.08",
+        "look": "pots",
+        "title": "Что можно отдать",
+        "stops": [{ "page": "worth" }, { "page": "give" }]
+      },
+      {
+        "at": "5.09",
+        "look": "tiles",
+        "title": "Лёгкая форма",
+        "stops": [{ "page": "contact" }, { "page": "good" }]
+      },
+      {
+        "at": "5.12",
+        "look": "masks",
+        "title": "Куда гонит атари",
+        "stops": [{ "page": "side" }, { "page": "r-capture" }]
+      },
+      {
+        "at": "5.15",
+        "look": "ladder",
+        "title": "Кто стоит на пути",
+        "stops": [{ "page": "ladder" }, { "page": "net" }]
+      },
+      {
+        "at": "5.17",
+        "look": "scales",
+        "title": "Книжные ходы",
+        "stops": [{ "page": "pincer" }, { "page": "sansan" }]
+      },
+      {
+        "at": "5.20",
+        "look": "bowls",
+        "title": "Свои и чужие слабости",
+        "stops": [{ "page": "groups" }, { "page": "strong" }]
+      },
+      {
+        "at": "5.22",
+        "look": "board",
+        "title": "Глубоко или с края",
+        "stops": [{ "page": "invade" }, { "position": 8 }]
+      },
+      {
+        "at": "5.24",
+        "look": "sit",
+        "title": "Разбор без обиды",
+        "stops": [{ "page": "r-loss" }, { "page": "attack" }]
+      },
+      {
+        "at": "5.26",
+        "look": "count",
+        "title": "Очки у самого края",
+        "stops": [{ "problems": "5.26" }, { "page": "hane1" }]
+      },
+      {
+        "at": "5.28",
+        "look": "scales",
+        "title": "Перед партией с Сидзукой",
+        "stops": [{ "page": "sente" }, { "page": "border" }]
+      }
+    ]
   }
 ]

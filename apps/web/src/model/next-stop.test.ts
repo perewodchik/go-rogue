@@ -61,5 +61,5 @@ test('закрытое не предлагаем никогда', () => {
 test('в новом районе не зовём назад, в конце дороги звать некуда', () => {
   expect(offered('st-market')).toBe('st-market')
   expect(nextStop(before(null))).toEqual(expect.not.objectContaining({ onward: expect.anything() }))
-  expect(offered(null, [], ['manual/ahead', 'manual/r-shape'])).toBeNull()
+  expect(offered(null, [], ['manual/sente', 'manual/border'])).toBeNull()
 })

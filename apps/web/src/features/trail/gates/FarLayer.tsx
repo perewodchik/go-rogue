@@ -23,7 +23,7 @@ export function FarLayer({ district, state, frame, seat }: FarLayerProps) {
     <div className={styles['far']} data-far>
       <Vista {...{ district, state, frame, seat }} isFlying />
       <i style={{ top: seat.low - 4 }} />
-      {district.steps.length > 0 && <FarRoad {...{ district, state, frame, seat }} />}
+      <FarRoad {...{ district, state, frame, seat }} />
     </div>
   )
 }

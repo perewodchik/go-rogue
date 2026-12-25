@@ -15,10 +15,8 @@ export interface Sample {
   district: District
   width: number
 }
-/** Каждый район с уроками на каждой ширине окна. */
-export const samples = districts
-  .filter(({ steps }) => steps.length)
-  .flatMap((district) => WIDTHS.map((width): Sample => ({ district, width })))
+/** Каждый район на каждой ширине окна. */
+export const samples = districts.flatMap((district) => WIDTHS.map((width): Sample => ({ district, width })))
 export const named = samples.map((sample) => [`${sample.district.id} ${sample.width}`, sample] as const)
 
 const widths = readGolden<Record<string, number>>('text-widths')

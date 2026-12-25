@@ -113,7 +113,9 @@
     "3.26": ["beginnerexercise29"],
     "4.24": ["endgameproblem2"],
     "4.26": ["endgameproblem6"],
-    "4.28": ["endgameproblem26", "beginnersendgameexercise10"]
+    "4.28": ["endgameproblem26", "beginnersendgameexercise10"],
+    "5.05": ["kyuexercise101", "kyuexercise153", "kyuexercise51", "kyuexercise155"],
+    "5.26": ["endgameproblem25"]
   },
   "positions": [
     "Белый камень сбоку",

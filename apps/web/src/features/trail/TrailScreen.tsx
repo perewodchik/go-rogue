@@ -11,7 +11,6 @@ import {
   type Saved,
 } from '../../model/index.ts'
 import { arrive, getPlace, settle } from '../../nav/index.ts'
-import { Ahead } from './Ahead.tsx'
 import { arriveAt } from './arrival.ts'
 import { cross } from './gates/cross.ts'
 import { Gate } from './gates/Gate.tsx'
@@ -103,11 +102,10 @@ function Land({ root, district, state, next: offer, frame, onTravel, onLaid }: L
   const [seat] = useState(() => vistaOf(frame, terrains[district.id]))
   useArtUnderMenu(root, seat.low)
   const next = districts[districts.indexOf(district) + 1]
-  const Body = district.steps.length ? Road : Ahead
   return (
     <div data-land className={styles['land']} style={{ '--cx': `${frame.center}px` } as CSSProperties}>
       <Vista {...{ district, state, frame, seat, onTravel }} />
-      <Body
+      <Road
         {...{ district, state, frame, seat }}
         gate={(layout) => (
           <>

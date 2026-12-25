@@ -50,7 +50,6 @@ function Walked({ state, district }: { state: Saved; district: District }) {
 }
 /** Сюда уже можно прийти по дороге. */
 function isReached(state: Saved, district: District): boolean {
-  if (!district.steps.length) return false
   const before = districts[districts.indexOf(district) - 1]
   return (
     !before || currentDistrict(state) === district || isSigned(state, district) || isSigned(state, before)

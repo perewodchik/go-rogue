@@ -2,8 +2,9 @@ import { type District, people } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Icon, Portrait } from '@tropa/ui'
 import { useId } from 'react'
-import { faceOf, isDone, type Saved } from '../../../model/index.ts'
+import { faceOf, type Saved } from '../../../model/index.ts'
 import type { RoadLayout } from '../layout/types.ts'
+import { isSigned } from '../texts.ts'
 import type { Travel } from '../travel.ts'
 import { Arch, archPlace } from './Arch.tsx'
 import styles from './Gate.module.css'
@@ -23,13 +24,10 @@ export function Gate({ here, next, state, layout, onTravel }: GateProps) {
   const { t } = useI18n()
   const about = useId()
   const boss = here.people.at(-1)!
-  const last = here.steps.at(-1)
-  const isOpen = !!last && isDone(state, last.id)
+  const isOpen = isSigned(state, here)
   const words = isOpen
     ? t('Подпись получена, ворота открыты.')
-    : last
-      ? t('Ворота открывает подпись. Её ставит {t}, нужны две победы.', { t: t(people[boss].name) })
-      : t('Дорогу сюда ещё строят, но посмотреть уже можно.')
+    : t('Ворота открывает подпись. Её ставит {t}, нужны две победы.', { t: t(people[boss].name) })
   const offer = isOpen ? t('В путь') : t('Заглянуть вперёд')
   return (
     <button
@@ -48,7 +46,7 @@ export function Gate({ here, next, state, layout, onTravel }: GateProps) {
         <span className={styles['more']}>
           <span>
             <span className={styles['words']}>
-              {!isOpen && last && <Portrait {...faceOf(boss)} className={styles['face']!} />}
+              {!isOpen && <Portrait {...faceOf(boss)} className={styles['face']!} />}
               <span id={about}>{words}</span>
             </span>
             <span className={styles['offer']}>

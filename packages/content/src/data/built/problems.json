@@ -972,5 +972,71 @@
       "task": "Белые ходят. Войдите там, где граница ещё открыта",
       "source": "https://senseis.xmp.net/?BeginnersEndgameExercise10"
     }
+  ],
+  "5.05": [
+    {
+      "id": "kyuexercise101",
+      "size": 19,
+      "black": ["fo", "go", "fp", "hp", "jp", "kp", "lp", "fq", "gq", "hq", "iq", "lq", "ir", "lr", "hs"],
+      "white": [
+        "hm", "en", "gn", "eo", "ho", "io", "jo", "ko", "lo", "ep", "ip", "mp", "eq", "mq", "oq", "dr", "fr",
+        "gr", "hr", "kr", "nr"
+      ],
+      "line": ["Wls", "Bms", "Wks", "Bmr", "Wjq", "Bjr", "Wns"],
+      "alternatives": [],
+      "task": "Белые ходят. Прочитайте семь ходов и убейте группу",
+      "source": "https://senseis.xmp.net/?KyuExercise101"
+    },
+    {
+      "id": "kyuexercise153",
+      "size": 19,
+      "black": ["mn", "on", "mo", "qo", "so", "lp", "rp", "lq", "mq", "nq", "oq", "pq", "rq", "pr", "qr"],
+      "white": [
+        "ql", "qn", "rn", "ko", "lo", "ro", "jp", "mp", "np", "op", "pp", "qp", "jq", "qq", "kr", "lr", "mr",
+        "nr", "or"
+      ],
+      "line": ["Wrr", "Bsr", "Wrs", "Bqs", "Wsp", "Bsq", "Wpn"],
+      "alternatives": [],
+      "task": "Белые ходят. Найдите дорогу от края",
+      "source": "https://senseis.xmp.net/?KyuExercise153"
+    },
+    {
+      "id": "kyuexercise51",
+      "size": 19,
+      "black": ["do", "dp", "ep", "fp", "gp", "hp", "cq", "fq", "fr", "gr", "hr"],
+      "white": ["cl", "cn", "dn", "fn", "hn", "co", "io", "cp", "ip", "dq", "eq", "gq", "hq", "iq", "ir", "kr"],
+      "line": ["Wcr", "Bbq", "Wbr", "Bdr", "Waq", "Bbp", "Wbo", "Ber"],
+      "alternatives": [],
+      "task": "Белые ходят. Держите в голове все восемь ходов",
+      "source": "https://senseis.xmp.net/?KyuExercise51"
+    },
+    {
+      "id": "kyuexercise155",
+      "size": 19,
+      "black": [
+        "ga", "fb", "hb", "ob", "rb", "gc", "ic", "oc", "rc", "hd", "id", "md", "nd", "rd", "je", "ke", "me",
+        "oe", "pe", "qe", "jf", "lf", "ig", "qg", "qh"
+      ],
+      "white": [
+        "ha", "ib", "jb", "pb", "mc", "nc", "pc", "jd", "kd", "od", "pd", "qd", "ne", "kf", "mf", "nf", "kg",
+        "pg", "jh", "mh", "nh"
+      ],
+      "line": ["Blc", "Wld", "Ble", "Wlb", "Bmb", "Wkc", "Bnb", "Wka", "Bia"],
+      "alternatives": [],
+      "task": "Чёрные ходят. Самая длинная ветвь салона: девять ходов",
+      "source": "https://senseis.xmp.net/?KyuExercise155"
+    }
+  ],
+  "5.26": [
+    {
+      "id": "endgameproblem25",
+      "size": 7,
+      "black": ["cb", "db", "cc", "cd", "ce", "cf", "ff"],
+      "white": ["eb", "fb", "dc", "dd", "fd", "df"],
+      "line": ["Wef", "Bdg", "Weg", "Bcg", "Wda", "Bca", "Wea", "Bde", "Wee"],
+      "alternatives": [],
+      "task": "Белые ходят. Одно очко решает партию, сыграйте границу до конца",
+      "source": "https://senseis.xmp.net/?EndgameProblem25"
+    }
   ]
 }

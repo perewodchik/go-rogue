@@ -79,6 +79,8 @@ export interface OwnLesson {
   diagrams: Drawing[]
   trap?: Drawing
   extras: ExtraSource[]
+  /** Страницы Sensei's Library, откуда взяты фигуры урока. */
+  sources?: string[]
 }
 export type ChecksSource = Record<string, Check[]>
 
