@@ -6,7 +6,8 @@ import { closeOgs, keepFonts, prepare } from '../support/browser.ts'
 import { answerNote, FeedbackForm, writtenNotes } from '../support/feedback.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { type OwnServer, portFor, startServer } from '../support/server.ts'
-import { progressAt } from '../support/states.ts'
+import { stepStone } from '../support/start.ts'
+import { progressAt, ROUTE } from '../support/states.ts'
 import { Table } from '../support/table.ts'
 
 let server: OwnServer
@@ -142,10 +143,7 @@ test('Ф-4 имя, логин и пароль на снимок не попад�
 
 test('Ф-5 за столом: занятие, шаг и позиция. Escape закрывает форму, а не стол', async ({ page }) => {
   const feedback = await enter(page)
-  await page
-    .getByRole('button', { name: /Следующий шаг/ })
-    .first()
-    .click()
+  await stepStone(page, ROUTE[24]!).click()
   await page.getByRole('dialog').first().getByRole('button').first().click()
   const table = new Table(page)
   await expect(table.sheet).toBeVisible()

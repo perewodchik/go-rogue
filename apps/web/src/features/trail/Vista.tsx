@@ -4,6 +4,7 @@ import { cx, Icon } from '@tropa/ui'
 import type { CSSProperties } from 'react'
 import { artUrl, type Saved, stagesOf } from '../../model/index.ts'
 import type { Frame, Vista as Seat } from './layout/frame.ts'
+import { DistrictMenu } from './DistrictMenu.tsx'
 import { districtText } from './texts.ts'
 import type { Travel } from './travel.ts'
 import styles from './Vista.module.css'
@@ -32,17 +33,19 @@ export function Vista(props: {
   const at = districts.indexOf(district)
   return (
     <header className={cx(styles['vista'], isFlying && styles['flying'])} style={place}>
-      {isFlying && <Mirrors district={district} seat={seat} />}
-      <img
-        className={styles['art']}
-        src={artUrl(district.picture)}
-        alt={t('Рисунок: {t}', { t: name })}
-        style={{ left: seat.left, top: seat.top, width: seat.w, height: seat.h }}
-      />
+      <div className={styles['window']}>
+        {isFlying && <Mirrors district={district} seat={seat} />}
+        <img
+          className={styles['art']}
+          src={artUrl(district.picture)}
+          alt={t('Рисунок: {t}', { t: name })}
+          style={{ left: seat.left, top: seat.top, width: seat.w, height: seat.h }}
+        />
+      </div>
       <div className={styles['title']} data-title>
         <div>
           {hop(districts[at - 1], 'prev')}
-          <h1>{name}</h1>
+          <DistrictMenu here={district} state={state} onTravel={(to) => onTravel?.(to)} />
           {hop(districts[at + 1], 'next')}
         </div>
         <p>

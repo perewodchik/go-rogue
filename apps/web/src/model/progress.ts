@@ -3,6 +3,7 @@ import { type ExerciseRef, type Note, notes, route, type SkipLevel } from '@trop
 import { changeSaved, getSaved, replaceSaved } from './saved/store.ts'
 import type { Bookmark, DuelRecord, OpenGame, Saved } from './saved/types.ts'
 import { blank, sample } from './saved/v1.ts'
+import { skipMark } from './next-stop.ts'
 import { SKIP_TO } from './skills/evidence.ts'
 import { sameRef } from './skills/exercises.ts'
 
@@ -13,6 +14,9 @@ const mark = (record: Record<string, 1>, ids: string[]): Record<string, 1> => ({
 
 /** Шаг тропы, задачи урока (drill-0.09) или позиция (pos-3). */
 export const finishStep = (...ids: string[]): void => changeSaved(({ done }) => ({ done: mark(done, ids) }))
+
+/** Дальше по дороге: ветку этого шага больше не предлагаем, но пройти её можно. */
+export const skipBranch = (at: string): void => finishStep(skipMark(at))
 
 /** Кто уже играет, начинает не с первого шага: открываем тропу до его уровня. */
 export function skipTo(level: SkipLevel): void {

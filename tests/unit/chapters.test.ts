@@ -5,8 +5,6 @@ import {
   lessons,
   lessonSteps,
   manualIndex,
-  notes,
-  people,
   positions,
   problems,
   program,
@@ -50,22 +48,14 @@ describe.each(chapters)('$id', ({ id, count, boss }) => {
     }
   })
 
-  test('ветки ведут к настоящим задачам, страницам, позициям и запискам', () => {
+  test('ветки ведут к настоящим задачам, страницам и позициям', () => {
     const steps = new Set(district.steps.map(({ id }) => id))
     for (const { at, stops } of district.branches) {
       expect(steps.has(at), at).toBe(true)
       for (const stop of stops) {
         if ('problems' in stop) expect(problems[stop.problems]?.length, stop.problems).toBeGreaterThan(0)
         else if ('page' in stop) expect(manualIndex[stop.page], stop.page).toBeTruthy()
-        else if ('position' in stop) expect(positions[stop.position], String(stop.position)).toBeTruthy()
-        else {
-          // Записку дают за победу: соперник встречается не позже своей ветки, и текст у неё есть.
-          const met = district.steps.findIndex((step) => step.kind === 'duel' && step.rival === stop.notes)
-          expect(met, stop.notes).toBeGreaterThanOrEqual(0)
-          expect(met, stop.notes).toBeLessThanOrEqual(district.steps.findIndex((step) => step.id === at))
-          const written = notes.filter(({ giver, parts }) => parts && giver === people[stop.notes].name)
-          expect(written.length, stop.notes).toBeGreaterThan(0)
-        }
+        else expect(positions[stop.position], String(stop.position)).toBeTruthy()
       }
     }
   })

@@ -3,6 +3,7 @@ import type { Frame, Sizes, Vista } from '../layout/frame.ts'
 import { clamp, type Point, type RoadPoint } from '../layout/geometry.ts'
 import type { RoadLayout } from '../layout/types.ts'
 import { round } from './drawings/brush.ts'
+import { joinEdge, mouthReach } from './mouth.ts'
 
 /** Ширина дороги в точке: у рисунка она как на нём, дальше сужается до обычной. */
 export function widthAt(l: number, vista: Vista, sizes: Sizes, frame: Frame): number {
@@ -10,14 +11,15 @@ export function widthAt(l: number, vista: Vista, sizes: Sizes, frame: Frame): nu
   return vista.wide + (sizes.road - vista.wide) * u * u * (3 - 2 * u)
 }
 
-/** Контур полосы. shift двигает левый и правый край. */
-export function band<P extends Point>(
+type Edges = [left: Point[], right: Point[]]
+/** Края полосы от начала к концу. shift двигает левый и правый край. */
+function edgesOf<P extends Point>(
   points: readonly P[],
   width: (point: P) => number,
   shift: (point: P, edge: 0 | 1) => number = () => 0,
-): string {
-  const left: string[] = []
-  const right: string[] = []
+): Edges {
+  const left: Point[] = []
+  const right: Point[] = []
   points.forEach((point, i) => {
     const before = points[Math.max(0, i - 1)]!
     const after = points[Math.min(points.length - 1, i + 1)]!
@@ -25,18 +27,25 @@ export function band<P extends Point>(
     const dy = after.y - before.y
     const m = Math.hypot(dx, dy) || 1
     const h = width(point) / 2
-    left.push(`${round(point.x - (dy / m) * h + shift(point, 0))} ${round(point.y + (dx / m) * h)}`)
-    right.unshift(`${round(point.x + (dy / m) * h + shift(point, 1))} ${round(point.y - (dx / m) * h)}`)
+    left.push({ x: point.x - (dy / m) * h + shift(point, 0), y: point.y + (dx / m) * h })
+    right.push({ x: point.x + (dy / m) * h + shift(point, 1), y: point.y - (dx / m) * h })
   })
-  return `M${left.join('L')}L${right.join('L')}Z`
+  return [left, right]
 }
+function outlineOf([left, right]: Edges): string {
+  const line = (points: Point[]) => points.map(({ x, y }) => `${round(x)} ${round(y)}`).join('L')
+  return `M${line(left)}L${line([...right].reverse())}Z`
+}
+/** Контур полосы. */
+export const band = <P extends Point>(points: readonly P[], width: (point: P) => number): string =>
+  outlineOf(edgesOf(points, width))
 
-/** Контур всей дороги. Под рисунком её края наклонены так же, как на нём. */
+/** Контур всей дороги. Под рисунком её края продолжают те, что на нём. */
 export function roadOutline({ road, vista, sizes, frame }: RoadLayout): string {
-  const { lean } = vista
+  const { lean, mouth } = vista
   const reach = frame.phone ? 56 : 96
   const first = road[0]!
-  return band<RoadPoint>(
+  const [left, right] = edgesOf<RoadPoint>(
     [{ ...first, y: -4 }, { ...first, y: -2 }, ...road.slice(1)],
     ({ l }) => widthAt(l, vista, sizes, frame) + Math.sin(l * 0.013) * 3,
     ({ l }, edge) => {
@@ -45,4 +54,7 @@ export function roadOutline({ road, vista, sizes, frame }: RoadLayout): string {
       return lean[edge] * reach * u * (1 - u) ** 2
     },
   )
+  if (!mouth) return outlineOf([left, right])
+  const join = mouthReach(vista)
+  return outlineOf([joinEdge(left, mouth, 0, join), joinEdge(right, mouth, 1, join)])
 }

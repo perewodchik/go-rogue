@@ -3,11 +3,12 @@ import type { PlacedBranch, RoadLayout } from '../layout/types.ts'
 import { type Art, round } from './drawings/brush.ts'
 import { roadOutline } from './road-band.ts'
 
-export function drawRoad(layout: RoadLayout): Art {
+/** id: имя заливки, если у рисунка дорога другого цвета. */
+export function drawRoad(layout: RoadLayout, id: string): Art {
   const way = roadOutline(layout)
   return (
     `<g>${glades(layout, 'road2', 7)}<path d="${way}" fill="var(--road2)" transform="translate(0 7)"/>` +
-    `${glades(layout, 'road', 0)}<path d="${way}" fill="var(--road)"/></g>`
+    `${glades(layout, 'road', 0)}<path d="${way}" fill="${layout.vista.mouth ? `url(#road${id})` : 'var(--road)'}"/></g>`
   )
 }
 function glades({ branches, sizes, frame }: RoadLayout, color: 'road' | 'road2', dy: number): Art {

@@ -1,5 +1,5 @@
 // Место на странице: слева список районов, справа карточка шага, между ними дорога.
-import type { Terrain } from '../terrain.ts'
+import type { Mouth, Terrain } from '../terrain.ts'
 
 export interface Frame {
   /** Ширина страницы, левой и правой колонки, места под дорогу. */
@@ -74,9 +74,14 @@ export interface Vista {
   x: number
   wide: number
   lean?: readonly [number, number]
+  /** Дорога на рисунке, края в пикселях от середины дороги. */
+  mouth?: Mouth
 }
 const ART = { w: 1344, h: 756 }
-export function vistaOf({ page, center, phone }: Frame, { cut, road: [a, b], clear, lean }: Terrain): Vista {
+export function vistaOf(
+  { page, center, phone }: Frame,
+  { cut, road: [a, b], clear, lean, mouth }: Terrain,
+): Vista {
   const w = Math.max(page, phone ? 760 : 1000)
   const h = (w * ART.h) / ART.w
   const x = Math.max(page - w, Math.min(0, center - (w * (a + b)) / 2))
@@ -90,5 +95,8 @@ export function vistaOf({ page, center, phone }: Frame, { cut, road: [a, b], cle
     x: x + (w * (a + b)) / 2 - center,
     wide: w * (b - a),
     ...(lean && { lean }),
+    ...(mouth && {
+      mouth: { ...mouth, left: x + w * mouth.left - center, right: x + w * mouth.right - center },
+    }),
   }
 }

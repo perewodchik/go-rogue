@@ -11,6 +11,7 @@ export {
   markFresh,
   open,
   openGame,
+  openStop,
   originOf,
   paintAs,
   type Place,

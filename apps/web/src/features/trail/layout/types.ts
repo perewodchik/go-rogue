@@ -9,6 +9,8 @@ export interface Stop {
   boss: boolean
   title: string
   small: string
+  /** Записки соперника: сколько собрано, сколько всего и та же мысль словами под именем. */
+  notes?: { have: number; all: number; text: string }
   /** Вывеска раздела, который начинается с этого урока. */
   sign?: string
   branch?: Branch & { name: string }

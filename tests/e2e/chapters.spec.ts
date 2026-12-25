@@ -5,6 +5,7 @@ import { ADDED_DISTRICTS } from '../support/added.ts'
 import { expect, test } from '../support/fixtures.ts'
 import type { LessonStep as OldStep } from '../support/lessons.ts'
 import { RESUME } from '../support/matches.ts'
+import { stepStone } from '../support/start.ts'
 import { STATES } from '../support/states.ts'
 import { passStep, Table } from '../support/table.ts'
 
@@ -31,10 +32,7 @@ const stateBefore = (id: string) => ({
 for (const { id } of added.filter(({ kind }) => kind === 'lesson'))
   test(`Х-1 урок ${id} от начала до конца`, async ({ open }) => {
     const page = await open({ state: stateBefore(id), hurry: 8 })
-    await page
-      .getByRole('button', { name: /Следующий шаг/ })
-      .first()
-      .click()
+    await stepStone(page, id).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Начать урок' }).click()
     const table = new Table(page)
     const steps = lessonSteps(lessons.find((lesson) => lesson.id === id)!)
@@ -55,10 +53,7 @@ for (const step of added)
   if (step.kind === 'duel')
     test(`Х-2 партия ${step.id} начинается`, async ({ open }) => {
       const page = await open({ state: stateBefore(step.id), hurry: 8 })
-      await page
-        .getByRole('button', { name: /Следующий шаг/ })
-        .first()
-        .click()
+      await stepStone(page, step.id).click()
       await page.getByRole('dialog').getByRole('button', { name: 'Сесть за доску' }).click()
       await expect(new Table(page).sheet).toContainText(/Рёко|Нао|Энсё|Чжэн|Со Юн|Кэй|Аои/)
     })

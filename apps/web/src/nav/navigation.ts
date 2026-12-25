@@ -1,6 +1,6 @@
 // Где человек сейчас и как попасть в другое место. Экраны зовут эти функции и ничего не знают друг о друге:
 // какой экран нарисовать, решает app.
-import type { DistrictId } from '@tropa/content'
+import type { BranchStop, DistrictId } from '@tropa/content'
 import { create } from 'zustand'
 import { isSame, readAddress, writeAddress } from './address-bar.ts'
 import type { Activity, Route } from './places.ts'
@@ -109,6 +109,12 @@ export function open(activity: Activity, from = originOf(activity)): void {
     fresh: activity.kind === 'step' ? null : fresh,
     paint: null,
   }))
+}
+/** Остановка на ветке тропы. Книга это отдельный экран, задачи и позиция занятия. */
+export function openStop(stop: BranchStop): void {
+  if ('page' in stop) go({ screen: 'book', place: { shelf: 'manual', page: stop.page } })
+  else if ('problems' in stop) open({ kind: 'problems', lesson: stop.problems })
+  else open({ kind: 'position', index: stop.position })
 }
 /** Встать из-за стола. Без адреса возвращает на тот экран, с которого ушли заниматься. */
 export const close = (to?: Route): void => go(to ?? getPlace().route)

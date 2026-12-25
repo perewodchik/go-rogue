@@ -3,4 +3,7 @@
   background: var(--ground);
   color: var(--ink);
   overflow: clip;
+  /* Тропа это картинка с кнопками: выделять в ней нечего. */
+  user-select: none;
+  cursor: default;
 }

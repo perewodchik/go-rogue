@@ -1,0 +1,52 @@
+.menu {
+  position: relative;
+  grid-column: 2;
+}
+.menu h1 button {
+  position: relative;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-shadow: inherit;
+  text-wrap: balance;
+  border-radius: var(--r-16);
+}
+/* Стрелка стоит рядом с последним словом. */
+.menu h1 svg {
+  display: inline-block;
+  width: 0.56em;
+  height: 0.56em;
+  margin-left: 0.22em;
+  vertical-align: 0;
+  transform: rotate(90deg);
+  transition: transform var(--time-hover);
+}
+.menu h1 button:hover svg {
+  transform: translateY(3px) rotate(90deg);
+}
+.menu.open h1 svg {
+  transform: rotate(-90deg);
+}
+.list {
+  position: absolute;
+  z-index: var(--z-popover);
+  left: 50%;
+  /* Под строкой с кю и уроками. */
+  top: calc(100% + var(--s-40));
+  width: min(340px, calc(100vw - 24px));
+  transform: translateX(-50%);
+  padding: var(--s-10);
+  border-radius: var(--r-24);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  text-shadow: none;
+  box-shadow: 0 var(--lift-7) 0 var(--edge);
+  animation: unfold var(--time-move) cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes unfold {
+  from {
+    transform: translateX(-50%) scale(0.9);
+    opacity: 0;
+  }
+}

@@ -3,6 +3,7 @@ import { walk } from '../layout/geometry.ts'
 import { type Art, round, stroke } from './drawings/brush.ts'
 import { flowers, tuft } from './drawings/greenery.ts'
 import { type Ground, touches } from './ground.ts'
+import { mouthBoxes } from './mouth.ts'
 import { widthAt } from './road-band.ts'
 
 const LOOSE = 26
@@ -28,6 +29,7 @@ const bloomOf = ({ look, terrain }: Ground, i: number): string | null =>
 function alongRoad(ground: Ground): Art {
   const { layout, wings, scenes, random } = ground
   const { road, length, vista, sizes, frame, hard } = layout
+  const mouth = mouthBoxes(vista)
   let art = ''
   for (let l = 60, i = 0; l < length - 300; l += 74 + random() * 70, i++) {
     const { x: roadX, y: roadY, tx, ty } = walk(road, l)
@@ -36,7 +38,7 @@ function alongRoad(ground: Ground): Art {
     const x = roadX - ty * side * away
     const y = roadY + tx * side * away + 8
     const box = { x: x - 24, y: y - 20, w: 48, h: 28 }
-    if (touches(box, hard) || touches(box, wings) || touches(box, scenes)) continue
+    if ([hard, wings, scenes, mouth].some((list) => touches(box, list))) continue
     art += mark(x, y, ground)
     if (random() < 0.7) art += mark(x + side * 22 * -ty, y + 9, ground)
     const bloom = bloomOf(ground, i)

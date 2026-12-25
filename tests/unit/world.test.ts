@@ -56,6 +56,11 @@ test('районы, шаги и ветки', () => {
     if ('problems' in one) return { drill: one.problems }
     return 'position' in one ? { pos: one.position } : one
   }
+  // Записки лежат в карточке соперника: своей ветки у них больше нет, замечание 19.
+  const old = T.districts.map((district: any) => ({
+    ...district,
+    branches: district.branches?.filter(({ nodes }: any) => !nodes.some((node: any) => node.notes)),
+  }))
   const mine = districts.map((district) => {
     const { id, name, stage, chapter, teacher, scene, picture, steps, branches } = district
     const old = { id, name, stage, chapter, people: district.people, teacher, scene, art: picture }
@@ -76,7 +81,7 @@ test('районы, шаги и ветки', () => {
       })),
     }
   })
-  expect(plain(mine)).toEqual(T.districts)
+  expect(plain(mine)).toEqual(plain(old))
   const before = route.filter(({ district }) => !ADDED_DISTRICTS.includes(district.id))
   expect(before.map(({ id, district }) => [id, district.id])).toEqual(T.route.map((s: any) => [s.id, s.d.id]))
 })

@@ -28,11 +28,21 @@ export function RoadStepCard({ stop, state, frame }: { stop: TaggedStop; state: 
       at={stop}
       frame={frame}
       action={label === null ? null : { label, run: () => open({ kind: 'step', step: step.id }) }}
-      links={isDone(state, step.id) ? stepLinks(state, step, i18n) : []}
+      links={stepLinks(state, step, stop, i18n)}
     >
       <StepAbout step={step} />
+      {stop.notes && <NotesAbout {...stop.notes} />}
       {label === null && <p className={styles['small']}>{whatFirst(state, step, i18n)}</p>}
     </StepCard>
+  )
+}
+function NotesAbout({ have, all, text }: NonNullable<TaggedStop['notes']>) {
+  const { t } = useI18n()
+  return (
+    <p className={styles['small']}>
+      {text}
+      {have < all && `. ${t('Новую дают после каждой партии, даже проигранной.')}`}
+    </p>
   )
 }
 /** «Сначала «X» и ещё N шагов». */
@@ -46,10 +56,11 @@ function whatFirst(state: Saved, step: RouteStep, { t }: Translator): string {
     n: between,
   })
 }
-function stepLinks(state: Saved, step: RouteStep, i18n: Translator): CardAction[] {
+/** У соперника здесь лежат его записки, у пройденного урока задачи и учебник. */
+function stepLinks(state: Saved, step: RouteStep, stop: TaggedStop, i18n: Translator): CardAction[] {
   const { t } = i18n
-  if (step.kind === 'duel') return noteLinks(notesOf(state, step.rival).have.slice(-2), i18n)
-  if (step.kind !== 'lesson') return []
+  if (step.kind === 'duel') return stop.notes ? noteLinks(notesOf(state, step.rival).have, i18n) : []
+  if (step.kind !== 'lesson' || !isDone(state, step.id)) return []
   const page = topicOfLesson(step.id)?.page
   return [
     ...(problems[step.id]

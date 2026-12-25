@@ -13,8 +13,9 @@ import {
   WHITE,
   WOOD,
 } from './brush.ts'
-import { tuft } from './greenery.ts'
-import { lantern, bowl, cup, cushion, fence, goban, pot, signpost, suitcase, table } from './things.ts'
+import { brokenFence } from './broken-fence.ts'
+import { goban } from './goban.ts'
+import { lantern, bowl, cup, cushion, pot, signpost, table } from './things.ts'
 import { bike, crate, crateBox, spool, vases } from './town.ts'
 
 const lanterns = () =>
@@ -32,32 +33,26 @@ export const scenes: Record<string, () => Art> = {
     place(32, 4, 1, bowl(WHITE, '#E3DAC6')) +
     ellipse(-2, 8, 7, 4.5, INK) +
     ellipse(12, 12, 7, 4.5, WHITE),
-  trip: () =>
-    place(-16, 0, 1, suitcase()) +
-    place(44, 2, 0.8, suitcase('#E0A93F', '#BB8425')) +
-    stroke('M-50 0L-58-88', '#3D4C7C', 5) +
-    fill('M-58-90Q-86-74-78-36L-52-34Q-44-70-58-90Z', '#F1C24B') +
-    fill('M-58-90Q-62-60-65-35L-52-34Q-44-70-58-90Z', '#D6A22F'),
+  // Партия доиграна: слева земля чёрных, справа белых, пленные рядом в чаше.
   count: () =>
     goban([
-      [-30, -7, 0],
-      [-14, -7, 0],
-      [-34, 1, 0],
-      [-18, 1, 0],
-      [14, -7, 1],
-      [30, -7, 1],
-      [18, 1, 1],
-      [34, 1, 1],
-      [-22, 8, 0],
-      [22, 8, 1],
+      [0, 1, 0],
+      [2, 1, 0],
+      [4, 1, 1],
+      [6, 1, 1],
+      [1, 3, 0],
+      [2, 4, 0],
+      [4, 4, 1],
+      [5, 3, 1],
+      [0, 5, 0],
+      [2, 6, 0],
+      [4, 6, 1],
+      [6, 5, 1],
     ]) + place(74, 6, 0.8, bowl(INK, '#3A4160')),
   tea: () => table(140, 42) + place(-34, -47, 1, pot()) + place(8, -47, 1, cup()) + place(34, -45, 1, cup()),
   eyes: () => lanterns(),
   sit: () => place(-68, 2, 0.82, cushion('#D9593B')) + goban() + place(72, 4, 0.82, cushion('#3F5C9A')),
-  hole: () =>
-    fence(170, true) +
-    place(-2, 6, 0.7, rect(-16, -10, 60, 9, WOOD.light, 2) + rect(-34, -6, 9, 34, WOOD.dark, 2)) +
-    tuft(-4, 0, 1, '#78A473'),
+  hole: brokenFence,
   rest: () =>
     table(120, 34) +
     place(0, -39, 1.15, pot('#A9553C', '#84402D')) +

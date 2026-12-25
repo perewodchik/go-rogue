@@ -13,7 +13,7 @@ type Spot = readonly [x: number, y: number, how: Side]
 type SpotFor = (w: number, h: number) => Spot
 
 /** Места вокруг камня, от лучшего к худшему. */
-function spotsOf({ x, y, r, tx }: PlacedStop, phone: boolean): SpotFor[] {
+function spotsOf({ x, y, r, tx }: PlacedStop, phone: boolean, half: number): SpotFor[] {
   const gap = r + 14
   const corner = r * 0.7 + 7
   const outward = Math.sign(x) || 1
@@ -43,7 +43,20 @@ function spotsOf({ x, y, r, tx }: PlacedStop, phone: boolean): SpotFor[] {
           ...[diagonal(outward, -1), diagonal(outward, 1), diagonal(-outward, -1), diagonal(-outward, 1)],
           ...[below, above],
         ]
-  return phone ? [...list, out(-42), out(42), inn(-42), inn(42), out(-60), out(60)] : list
+  return phone ? [...list, ...phoneSpots(out, inn), ...overEdge(x, y, gap, outward, half)] : list
+}
+
+type Beside = (dy: number) => SpotFor
+/** На телефоне тесно: подпись может стоять рядом с камнем заметно выше или ниже. */
+const phoneSpots = (out: Beside, inn: Beside): SpotFor[] => [
+  ...[out(-42), out(42), inn(-42), inn(42)],
+  ...[out(-60), out(60)],
+]
+/** Над камнем и под ним, но сдвинута к краю страницы: у середины её теснят соседние камни. */
+function overEdge(x: number, y: number, gap: number, outward: number, half: number): SpotFor[] {
+  const how = outward > 0 ? 'r' : 'l'
+  const shifted = (w: number) => (outward > 0 ? Math.min(x, half - w) : Math.max(x - w, -half))
+  return [(w) => [shifted(w), y + gap + 4, how], (w, h) => [shifted(w), y - gap - h, how]]
 }
 
 export function layLabels(
@@ -64,13 +77,13 @@ export function layLabels(
   const sizesFor = (stop: PlacedStop) =>
     (phone ? WIDTHS.phone : WIDTHS.wide).map((share) => {
       const title = measureLabel(ruler, stop.title, text.title, text.max * share)
-      const small = stop.small
-        ? measureLabel(ruler, stop.small, text.small, text.max * share)
-        : { w: 0, h: 0 }
-      return { w: Math.max(title.w, small.w), h: title.h + small.h }
+      const lines = [title]
+      for (const small of [stop.small, stop.notes?.text])
+        if (small) lines.push(measureLabel(ruler, small, text.small, text.max * share))
+      return { w: Math.max(...lines.map(({ w }) => w)), h: lines.reduce((sum, { h }) => sum + h, 0) }
     })
   const measured = new Map(
-    stops.map((stop) => [stop.id, { sizes: sizesFor(stop), spots: spotsOf(stop, phone) }]),
+    stops.map((stop) => [stop.id, { sizes: sizesFor(stop), spots: spotsOf(stop, phone, half) }]),
   )
 
   const place = (stop: PlacedStop) => {

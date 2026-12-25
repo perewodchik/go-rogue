@@ -17,9 +17,11 @@ export {
   saveOpenGame,
   setBookmark,
   setDuelRecord,
+  skipBranch,
   skipTo,
   startOver,
 } from './progress.ts'
+export { type BranchAhead, nextStop, type NextStop } from './next-stop.ts'
 export { getSaved, useSaved } from './saved/store.ts'
 export { blank } from './saved/v1.ts'
 export type {

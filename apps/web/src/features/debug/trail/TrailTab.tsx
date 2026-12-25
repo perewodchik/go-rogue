@@ -79,7 +79,7 @@ function DistrictSteps({ district, isHere }: { district: District; isHere: boole
 }
 const NAMES = { lesson: 'урок', story: 'сцена', duel: 'партия' }
 
-/** Остановка на ветке. Страницы и записки открываются в книге, отметок у них нет. */
+/** Остановка на ветке. Страницы открываются в книге, их отметка лежит среди прочитанного. */
 function BranchRow({ stop }: { stop: BranchStop }) {
   const row = (id: string, name: string, activity: Activity) => (
     <StopRow isBranch id={id} name={name} note="ветка" activity={activity} />

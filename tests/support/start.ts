@@ -8,13 +8,14 @@ import { passStep } from './table.ts'
 
 const VIEWS = readGolden<{ id: string; views: { x0: number; y0: number }[] }[]>('lesson-steps')
 
+/** Камень шага. «Следующим» после урока может быть его ветка, поэтому ищем по самому шагу. */
+export const stepStone = (page: Page, id: string) =>
+  page.locator(`[data-step="${id}"]`).getByRole('button').first()
+
 /** Открывает шаг тропы так, как это делает человек. */
 export async function startStep(open: Open, id: string, hurry = 8): Promise<Page> {
   const page = await open({ state: progressAt(ROUTE.indexOf(id), 1), hurry })
-  await page
-    .getByRole('button', { name: /Следующий шаг/ })
-    .first()
-    .click()
+  await stepStone(page, id).click()
   await page.getByRole('dialog').first().getByRole('button').first().click()
   return page
 }

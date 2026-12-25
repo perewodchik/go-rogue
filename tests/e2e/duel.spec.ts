@@ -2,6 +2,7 @@
 import { target } from '../support/app.ts'
 import { boardOf, openGame, strongMove } from '../support/bot.ts'
 import { expect, test } from '../support/fixtures.ts'
+import { stepStone } from '../support/start.ts'
 import { progressAt, ROUTE } from '../support/states.ts'
 import { Table } from '../support/table.ts'
 
@@ -10,10 +11,7 @@ const before = (id: string) => progressAt(ROUTE.indexOf(id), 1)
 test('П-2 первая партия с Микой: выигрывает тот, кто первым снимет камень', async ({ open }) => {
   test.slow()
   const page = await open({ state: before('mika-first'), hurry: 8 })
-  await page
-    .getByRole('button', { name: /Следующий шаг/ })
-    .first()
-    .click()
+  await stepStone(page, 'mika-first').click()
   await page.getByRole('dialog').getByRole('button', { name: 'Сесть за доску' }).click()
   const table = new Table(page)
   await expect(table.sheet.getByText('Побеждает тот, кто первым снимет камень')).toBeVisible()
@@ -50,10 +48,7 @@ test('П-2 первая партия с Микой: выигрывает тот,
 
 test('П-3 П-11 помощь тратится, ход возвращается, партия продолжается с того же места', async ({ open }) => {
   const page = await open({ state: before('nao1'), hurry: 8 })
-  await page
-    .getByRole('button', { name: /Следующий шаг/ })
-    .first()
-    .click()
+  await stepStone(page, 'nao1').click()
   await page.getByRole('dialog').getByRole('button', { name: 'Сесть за доску' }).click()
   const table = new Table(page)
   const length = async () => (await openGame(page, 'nao1'))?.log.length ?? 0
@@ -73,10 +68,7 @@ test('П-3 П-11 помощь тратится, ход возвращается,
   expect(left).toMatchObject({ help: { tea: 2, sand: 2, fan: 3 } })
   await page.getByRole('button', { name: 'На тропу' }).click()
   await page.reload()
-  await page
-    .getByRole('button', { name: /Следующий шаг/ })
-    .first()
-    .click()
+  await stepStone(page, 'nao1').click()
   await page.getByRole('dialog').getByRole('button', { name: 'Продолжить партию' }).click()
   await expect(table.sheet.getByText('Продолжаем с хода 3.')).toBeVisible()
   expect(boardOf((await openGame(page, 'nao1'))!).moves).toBe(2)
@@ -84,10 +76,7 @@ test('П-3 П-11 помощь тратится, ход возвращается,
 
 test('П-5 П-6 сдача с подтверждением, поражение записано', async ({ open }) => {
   const page = await open({ state: before('nao1'), hurry: 8 })
-  await page
-    .getByRole('button', { name: /Следующий шаг/ })
-    .first()
-    .click()
+  await stepStone(page, 'nao1').click()
   await page.getByRole('dialog').getByRole('button', { name: 'Сесть за доску' }).click()
   const table = new Table(page)
   await table.button('Сдаться').click()

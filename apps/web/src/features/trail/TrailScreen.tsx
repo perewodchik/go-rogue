@@ -2,7 +2,14 @@
 // внизу ворота в следующий район.
 import { type District, type DistrictId, districts } from '@tropa/content'
 import { type CSSProperties, type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { currentDistrict, currentStep, findStep, getSaved, type Saved } from '../../model/index.ts'
+import {
+  currentDistrict,
+  findStep,
+  getSaved,
+  type NextStop,
+  nextStop,
+  type Saved,
+} from '../../model/index.ts'
 import { arrive, getPlace, settle } from '../../nav/index.ts'
 import { Ahead } from './Ahead.tsx'
 import { arriveAt } from './arrival.ts'
@@ -50,31 +57,31 @@ export function TrailScreen({ district: asked }: { district?: DistrictId }) {
   useEffect(() => {
     if (isLaid) return arriveAt(root.current!.closest('main')!, visit)
   }, [isLaid, visit])
-  const step = currentStep(state)
+  const [next] = useState(() => nextStop(state))
   const travel = (to: District) => {
     const page = root.current!.closest('main')!
     if (to === district) page.scrollTo({ top: 0, behavior: 'smooth' })
     else void cross(district, to)
   }
   const backToStep = () => {
-    if (step!.district === district) lookAtNow(root.current!.closest('main')!)
-    else travel(step!.district)
+    if (next!.district === district) lookAtNow(root.current!.closest('main')!)
+    else travel(next!.district)
   }
   return (
     <div ref={root}>
       {build && (
         <Land
           key={build.count}
-          {...{ root, district, state }}
+          {...{ root, district, state, next }}
           frame={build.frame}
           onTravel={travel}
           onLaid={setIsLaid}
         />
       )}
-      {build && step && !build.frame.right && (
+      {build && next && !build.frame.right && (
         <ReturnButton
           key={`return ${build.count}`}
-          {...{ root, step }}
+          {...{ root, next }}
           here={district}
           onReturn={backToStep}
         />
@@ -87,11 +94,12 @@ interface LandProps {
   root: RefObject<HTMLElement | null>
   district: District
   state: Saved
+  next: NextStop | undefined
   frame: Frame
   onTravel(to: District): void
   onLaid(isLaid: true): void
 }
-function Land({ root, district, state, frame, onTravel, onLaid }: LandProps) {
+function Land({ root, district, state, next: offer, frame, onTravel, onLaid }: LandProps) {
   const [seat] = useState(() => vistaOf(frame, terrains[district.id]))
   useArtUnderMenu(root, seat.low)
   const next = districts[districts.indexOf(district) + 1]
@@ -108,7 +116,7 @@ function Land({ root, district, state, frame, onTravel, onLaid }: LandProps) {
           </>
         )}
       />
-      {frame.right > 0 && <NextStep here={district} state={state} onTravel={onTravel} />}
+      {frame.right > 0 && offer && <NextStep here={district} next={offer} {...{ state, onTravel }} />}
       {frame.left > 0 && <Journey here={district} state={state} onTravel={onTravel} />}
     </div>
   )

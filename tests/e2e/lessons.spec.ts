@@ -2,6 +2,7 @@
 import { expect, test } from '../support/fixtures.ts'
 import { lessonOf } from '../support/lessons.ts'
 import { readGolden } from '../support/golden.ts'
+import { stepStone } from '../support/start.ts'
 import { progressAt, ROUTE } from '../support/states.ts'
 import { passStep, Table } from '../support/table.ts'
 
@@ -16,10 +17,7 @@ const steps = ROUTE.map((id, index) => ({ id, index })).filter(({ id }) => /^\d/
 for (const { id, index } of steps)
   test(`У-1 урок ${id} от начала до конца`, async ({ open }) => {
     const page = await open({ state: progressAt(index, 1), hurry: 8 })
-    await page
-      .getByRole('button', { name: /Следующий шаг/ })
-      .first()
-      .click()
+    await stepStone(page, id).click()
     await page.getByRole('dialog').getByRole('button', { name: 'Начать урок' }).click()
     const table = new Table(page)
     const lesson = lessonOf(id)

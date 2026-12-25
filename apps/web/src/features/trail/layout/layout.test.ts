@@ -1,7 +1,7 @@
 import { i18n, type Lang, LANGS } from '@tropa/i18n'
 import { describe, expect, it } from 'vitest'
 import { readGolden } from '../../../../../../tests/support/golden.ts'
-import { isRelaid, lay, oldTail, type Sample } from '../trail.samples.ts'
+import { districtOf, isRelaid, lay, layAsBefore, type Sample } from '../trail.samples.ts'
 import { around, type Box, cross } from './geometry.ts'
 
 const box = ({ x, y, w, h }: Box) => ({ x, y, w, h })
@@ -14,10 +14,7 @@ describe.each(Object.keys(LANGS) as Lang[])('Т-2 раскладка дорог�
       .map((sample) => [`${sample.id} ${sample.width}`, sample] as const),
   )('%s', async (_, sample) => {
     await i18n.setLang(lang)
-    const { vista, stops, signs, branches, stream, gate, road, soft, hard, low, length } = lay(
-      sample,
-      oldTail,
-    )
+    const { vista, stops, signs, branches, stream, gate, road, soft, hard, low, length } = layAsBefore(sample)
     expect(vista).toMatchObject({
       left: sample.seat.left,
       top: sample.seat.top,
@@ -61,13 +58,14 @@ describe.each(Object.keys(LANGS) as Lang[])('Т-2 раскладка дорог�
   })
 })
 
-// На телефоне мелкие подписи крупнее, чем в прототипе, а новых районов там не было. Проверяем само правило.
+// Как это видит игрок: веток с записками нет, у соперника под именем счёт записок. На телефоне мелкие подписи
+// крупнее, чем в прототипе, а новых районов там не было. Поэтому сверяемся не с образцом, а с правилом.
 describe.each(Object.keys(LANGS) as Lang[])(
-  'Находки 17 и 18: подписи на телефоне и в новых районах не наезжают, %s',
+  'Находки 17 и 18, замечание 19: подписи не наезжают, %s',
   (lang) => {
     it.each(
       readGolden<Sample[]>(`trail-${lang}`)
-        .filter(isRelaid)
+        .filter(({ id }) => districtOf(id).steps.length)
         .map((sample) => [`${sample.id} ${sample.width}`, sample] as const),
     )('%s', async (_, sample) => {
       await i18n.setLang(lang)

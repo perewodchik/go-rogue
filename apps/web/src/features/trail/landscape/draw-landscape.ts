@@ -3,13 +3,14 @@ import type { District } from '@tropa/content'
 import type { RoadLayout } from '../layout/types.ts'
 import { terrains } from '../terrain.ts'
 import { crestsOf } from './crests.ts'
-import { type Art, place } from './drawings/brush.ts'
+import { type Art, place, round } from './drawings/brush.ts'
 import { scenes } from './drawings/scenes.ts'
 import { drawGrass } from './grass.ts'
 import { type Ground, groundOf } from './ground.ts'
 import { drawHills } from './hills.ts'
 import { placeLargeScenes } from './large-scenes.ts'
 import { looks } from './looks.ts'
+import { mouthReach } from './mouth.ts'
 import { drawRoad } from './road.ts'
 import { mix } from './tones.ts'
 import { drawBridge, drawWater } from './water.ts'
@@ -19,7 +20,7 @@ export function drawLandscape(district: District, layout: RoadLayout, height: nu
   const look = looks[district.id]
   const ground = groundOf(district, layout, { terrain: terrains[district.id], look, height })
   const crests = crestsOf(ground)
-  const land = drawHills(crests, ground, id) + drawWater(ground) + drawRoad(layout) + drawBridge(ground)
+  const land = drawHills(crests, ground, id) + drawWater(ground) + drawRoad(layout, id) + drawBridge(ground)
   placeBranchScenes(ground)
   placeLargeScenes(crests, ground)
   const grass = drawGrass(ground)
@@ -27,7 +28,7 @@ export function drawLandscape(district: District, layout: RoadLayout, height: nu
   const { page } = layout.frame
   return (
     `<svg class="scape" width="${page}" height="${height}" viewBox="${ground.left} 0 ${page} ${height}" ` +
-    `aria-hidden="true"><defs>${gradients(id, look.lit ?? 20)}</defs>${land}${grass}${standing.join('')}</svg>`
+    `aria-hidden="true"><defs>${gradients(id, look.lit ?? 20)}${roadFade(layout, id)}</defs>${land}${grass}${standing.join('')}</svg>`
   )
 }
 function placeBranchScenes({ layout, standing }: Ground): void {
@@ -46,6 +47,15 @@ const gradients = (id: string, lit: number): Art =>
     ['.3', 'var(--ground)'],
     ['1', mix('ground', 'var(--ground2)', 92)],
   ])
+/** Под рисунком дорога того же цвета, что на нём, ниже своего. */
+function roadFade({ vista }: RoadLayout, id: string): Art {
+  if (!vista.mouth) return ''
+  const place = `gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="${round(mouthReach(vista))}"`
+  return (
+    `<linearGradient id="road${id}" ${place}><stop offset="0" stop-color="${vista.mouth.tint}"/>` +
+    `<stop offset="1" style="stop-color:var(--road)"/></linearGradient>`
+  )
+}
 const gradient = (id: string, stops: [offset: string, color: string][]): Art => {
   const list = stops.map(([offset, color]) => `<stop offset="${offset}" style="stop-color:${color}"/>`)
   return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${list.join('')}</linearGradient>`
