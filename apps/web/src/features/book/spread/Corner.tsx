@@ -6,7 +6,10 @@ import styles from './Spread.module.css'
 /** Меньше этого мышь не сдвинулась: уголок просто нажали. */
 const STILL = 5
 
-/** Уголок страницы: за него лист тянут мышью, а нажатие перелистывает сразу. С клавиатуры листают кнопки. */
+/**
+ * Уголок страницы: за него лист тянут мышью, а нажатие перелистывает сразу.
+ * С клавиатуры листают стрелки у краёв.
+ */
 export function Corner({ by, turn }: { by: 1 | -1; turn: Turn }) {
   const take = (event: PointerEvent<HTMLDivElement>) => {
     if (event.button) return

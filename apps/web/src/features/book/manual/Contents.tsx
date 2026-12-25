@@ -1,5 +1,4 @@
-// Оглавление учебника деревом. Слева части, раскрытая показывает главы, справа её вступление
-// и глава, с которой продолжать.
+// Оглавление учебника деревом. Слева части, раскрытая показывает главы, справа её вступление.
 import type { Manual, ManualPage, ManualPart } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { ButtonLink, cx, Icon } from '@tropa/ui'
@@ -15,10 +14,12 @@ import { Spread } from '../spread/Spread.tsx'
 import { useIsWide } from '../spread/use-is-wide.ts'
 import { withoutTurn } from '../spread/use-turn.ts'
 import { contentsTurn } from './chapter-turn.ts'
+import { firstNumber } from './numbers.ts'
 import styles from './Contents.module.css'
 import { PageRow } from './PageRow.tsx'
 import { isRead, pagesOf, partAddress, partAt, partOf, spreadOf } from './parts.ts'
 import { prefaces } from './prefaces.ts'
+import { useLeaves } from './use-leaves.tsx'
 
 /** at: часть из адреса, c1, c2. Нет её: раскрыта та, где читали. */
 export function Contents({ manual, at }: { manual: Manual; at: string | undefined }) {
@@ -45,25 +46,25 @@ export function Contents({ manual, at }: { manual: Manual; at: string | undefine
       }),
     )
   }
-  const pages = pagesOf(manual, part.pages)
-  const next = !isWide || (bookmark && pages.includes(bookmark)) ? last : nextIn(state, pages)
-  // На развороте глава и так рядом в списке: кнопка нужна, только чтобы продолжить с закладки.
-  const go = (!isWide || next === bookmark) && <Go page={next} isBookmark={next === bookmark} />
+  const { leaves, ruler } = useLeaves(manual, state, isWide)
+  // Оглавление тоже страница: номера книги начинаются с него.
+  const first = leaves && firstNumber(manual, leaves, part)
   return (
     <div ref={root} className={book['book']}>
       <Spread
         book="manual"
         at={spreadOf(manual, part)}
-        numbers={false}
+        numbers={first !== null && [first, first + 1]}
+        ruler={ruler}
         bar={
           <Bar read={manual.pages.filter((page) => isRead(state, page)).length} all={manual.pages.length} />
         }
         left={
           <Tree {...{ manual, state, bookmark }} open={isOpen ? part : null} onToggle={toggle}>
-            {!isWide && go}
+            {!isWide && <Go page={last} isBookmark={last === bookmark} />}
           </Tree>
         }
-        right={isWide && <Intro part={part}>{go}</Intro>}
+        right={isWide && <Intro part={part} />}
         turns={{ onward: contentsTurn(manual, part, 1), back: contentsTurn(manual, part, -1) }}
       />
     </div>
@@ -200,8 +201,8 @@ function Part({ part, pages, state, bookmark, isOpen, onToggle }: PartProps) {
   )
 }
 
-/** Правая страница: о чём раскрытая часть и с какой главы её читать. */
-function Intro({ part, children }: { part: ManualPart; children: ReactNode }) {
+/** Правая страница: о чём раскрытая часть. */
+function Intro({ part }: { part: ManualPart }) {
   const { t } = useI18n()
   return (
     <article key={part.id} className={cx(book['scroll'], book['above'], styles['intro'])}>
@@ -209,7 +210,6 @@ function Intro({ part, children }: { part: ManualPart; children: ReactNode }) {
         <h2>{t(part.title)}</h2>
         <p>{t(part.about)}</p>
       </header>
-      {children}
       {prefaces[part.id]!.map((text) => (
         <p key={text}>{t(text)}</p>
       ))}
@@ -217,8 +217,8 @@ function Intro({ part, children }: { part: ManualPart; children: ReactNode }) {
   )
 }
 
-/** Кнопка к главе: с закладки или с первой непрочитанной. */
-export function Go({ page, isBookmark }: { page: ManualPage; isBookmark: boolean }) {
+/** Кнопка к главе на узком экране: с закладки или с первой непрочитанной. */
+function Go({ page, isBookmark }: { page: ManualPage; isBookmark: boolean }) {
   const { t } = useI18n()
   return (
     <ButtonLink variant="primary" className={styles['go']} {...toPage(page.id)}>

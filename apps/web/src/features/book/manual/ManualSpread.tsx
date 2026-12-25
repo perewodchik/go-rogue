@@ -1,12 +1,11 @@
-// Глава учебника как книга: закладки это части, а глава занимает разворот.
-import type { Manual, ManualPage, ManualPart } from '@tropa/content'
+// Глава учебника как книга: над обложкой дорога в оглавление, глава занимает разворот.
+import type { Manual, ManualPage } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx } from '@tropa/ui'
 import type { ReactNode } from 'react'
 import { BackLink } from '../BackLink.tsx'
 import book from '../Book.module.css'
 import { toBook, toPage } from '../links.ts'
-import { BookTabs } from '../spread/BookTabs.tsx'
 import { Spread, type Turns } from '../spread/Spread.tsx'
 import { useIsWide } from '../spread/use-is-wide.ts'
 import { pagesOf, partAddress, partOf, spreadOf } from './parts.ts'
@@ -16,11 +15,14 @@ interface PageSpreadProps {
   page: ManualPage
   /** Который разворот самой страницы: длинная статья занимает их несколько. */
   leaf?: number
+  /** Номер первой страницы главы. Нет: ещё не посчитан. */
+  first: number | null
+  ruler: ReactNode
   turns?: Turns | undefined
   children: ReactNode
 }
-/** Открытая страница на весь разворот. В оглавление ведут закладки и ссылка сверху. */
-export function PageSpread({ manual, page, leaf = 0, turns, children }: PageSpreadProps) {
+/** Открытая страница на весь разворот. */
+export function PageSpread({ manual, page, leaf = 0, first, ruler, turns, children }: PageSpreadProps) {
   const { t } = useI18n()
   const isWide = useIsWide()
   const part = partOf(manual, page)
@@ -32,7 +34,8 @@ export function PageSpread({ manual, page, leaf = 0, turns, children }: PageSpre
         book="manual"
         at={spreadOf(manual, part, page)}
         leaf={leaf}
-        numbers={[leaf * 2 + 1, leaf * 2 + 2]}
+        numbers={first !== null && [first + leaf * 2, first + leaf * 2 + 1]}
+        ruler={ruler}
         turns={turns}
         bar={
           <>
@@ -49,18 +52,8 @@ export function PageSpread({ manual, page, leaf = 0, turns, children }: PageSpre
             </p>
           </>
         }
-        tabs={isWide && <PartTabs manual={manual} now={part} />}
         {...(isWide ? { across: children } : { right: children })}
       />
     </div>
   )
-}
-
-function PartTabs({ manual, now }: { manual: Manual; now: ManualPart }) {
-  const { t } = useI18n()
-  const tabs = manual.parts.map((part) => ({
-    name: t(part.title),
-    link: toPage(partAddress(manual, part)),
-  }))
-  return <BookTabs label={t('Части')} tabs={tabs} now={manual.parts.indexOf(now)} />
 }

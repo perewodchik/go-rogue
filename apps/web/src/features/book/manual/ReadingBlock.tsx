@@ -9,13 +9,14 @@ import styles from './ReadingPage.module.css'
 interface ReadingBlockProps {
   block: Block
   player: MovePlayer | null
-  onTouch(player: MovePlayer): void
+  onTouch?: ((player: MovePlayer) => void) | undefined
+  isSketch?: boolean | undefined
 }
 /** Подзаголовок и доска с ходами, а слова о ней идут следом своими кусками. */
-export function ReadingBlock({ block, player, onTouch }: ReadingBlockProps) {
+export function ReadingBlock({ block, player, onTouch, isSketch }: ReadingBlockProps) {
   const { t } = useI18n()
   const { title, ask, verdict, isMistake, isGlued, isCard, text } = block
-  if (isCard) return <Card block={block} player={player} onTouch={onTouch} />
+  if (isCard) return <Card block={block} player={player} onTouch={onTouch} isSketch={isSketch} />
   return (
     <div
       className={cx(styles['piece'], isMistake && styles['mistake'], isGlued && styles['glued'])}
@@ -30,24 +31,27 @@ export function ReadingBlock({ block, player, onTouch }: ReadingBlockProps) {
           {verdict === 'good' ? t('Так') : t('Не так')}
         </h3>
       )}
-      {player && <Figure block={block} player={player} onTouch={() => onTouch(player)} />}
+      {player && (
+        <Figure block={block} player={player} onTouch={() => onTouch?.(player)} isSketch={isSketch} />
+      )}
       {text && <p>{t(text)}</p>}
     </div>
   )
 }
 
 /** Строка памятки: маленькая доска, рядом название и слова. */
-function Card({ block, player, onTouch }: ReadingBlockProps) {
+function Card({ block, player, onTouch, isSketch }: ReadingBlockProps) {
   const { t } = useI18n()
   const { title, text, number } = block
   return (
     <div className={cx(styles['piece'], styles['card'])}>
       {player && (
-        <div onPointerDown={() => onTouch(player)}>
+        <div onPointerDown={() => onTouch?.(player)}>
           <DiagramBoard
             player={player}
             diagram={block.diagram!}
             className={styles['live']}
+            isSketch={isSketch}
             onClick={player.toggle}
           />
         </div>
@@ -62,7 +66,13 @@ function Card({ block, player, onTouch }: ReadingBlockProps) {
   )
 }
 
-function Figure({ block, player, onTouch }: { block: Block; player: MovePlayer; onTouch(): void }) {
+interface FigureProps {
+  block: Block
+  player: MovePlayer
+  onTouch(): void
+  isSketch: boolean | undefined
+}
+function Figure({ block, player, onTouch, isSketch }: FigureProps) {
   const { t } = useI18n()
   const hasMoves = player.count > 0
   return (
@@ -71,6 +81,7 @@ function Figure({ block, player, onTouch }: { block: Block; player: MovePlayer; 
         player={player}
         diagram={block.diagram!}
         className={cx(styles['board'], hasMoves && styles['live'])}
+        isSketch={isSketch}
         {...(hasMoves && { onClick: player.toggle })}
       />
       {(block.caption || hasMoves) && (

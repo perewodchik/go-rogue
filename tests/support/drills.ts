@@ -2,11 +2,15 @@
 import { problemSteps } from '../../packages/content/src/index.ts'
 import { asShown } from './lessons.ts'
 import { progressAt } from './states.ts'
-import { passStep, type Table } from './table.ts'
+import { passStep, solveStep, type Table } from './table.ts'
 
 /** Задача стоит на целой доске. */
 export const passProblem = (table: Table, lesson: string, index: number): Promise<void> =>
   passStep(table, asShown(problemSteps(lesson)[index]!), { x0: 0, y0: 0 })
+
+/** То же, но «Дальше» ещё не нажали. */
+export const solveProblem = (table: Table, lesson: string, index: number): Promise<void> =>
+  solveStep(table, asShown(problemSteps(lesson)[index]!), { x0: 0, y0: 0 })
 
 /** Начатая смесь из трёх вопросов: две темы, одна из них дважды. Вопросы с вариантами не поворачиваются. */
 export const QUESTIONS = [

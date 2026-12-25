@@ -2,7 +2,7 @@
 import type { Locator, Page } from '@playwright/test'
 import { notes } from '../../packages/content/src/index.ts'
 import { findTheme } from '../../packages/ui/src/themes/index.ts'
-import { ALL_NOTES, EMPTY, READER } from '../support/book.ts'
+import { ALL_NOTES, edge, EMPTY, onLast, READER } from '../support/book.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { savedIn } from '../support/start.ts'
 import { progressAt } from '../support/states.ts'
@@ -29,13 +29,25 @@ test('Замечание 10: на 1920×911 разворот помещаетс�
   }
 })
 
-test('Замечание 11: номера страниц и кнопка на одной линии', async ({ open }) => {
+test('Замечания 11 и 48: номера на одной линии, стрелки посередине краёв, полосы внизу нет', async ({
+  open,
+}) => {
   const page = await open({ hash: 'book/manual/atari', state: READER })
   await page.setViewportSize(FULL)
   const left = await middle(main(page).locator('[data-number]').first())
   const right = await middle(main(page).locator('[data-number]').last())
   expect(Math.abs(left - right)).toBeLessThan(1)
-  expect(Math.abs((await middle(button(page, 'Дальше'))) - left)).toBeLessThan(3)
+  const leaf = (await main(page).locator('[data-leaves]').boundingBox())!
+  for (const [to, side] of [
+    ['back', leaf.x],
+    ['onward', leaf.x + leaf.width],
+  ] as const) {
+    const box = (await edge(page, to).boundingBox())!
+    expect(Math.abs(box.x + box.width / 2 - side), to).toBeLessThan(2)
+    expect(Math.abs(box.y + box.height / 2 - leaf.y - leaf.height / 2), to).toBeLessThan(2)
+  }
+  await expect(link(page, /^Следующая страница/)).toHaveCount(0)
+  await expect(main(page).getByRole('navigation')).toHaveCount(0)
 })
 
 test('Замечание 31: у книги книжные страницы, справа от оглавления вступление', async ({ open }) => {
@@ -63,14 +75,14 @@ test('Замечания 15 и 31: глава листается разворо�
   await page.setViewportSize(FULL)
   const heading = main(page).getByRole('heading', { level: 2 })
   await expect(heading.getByText('Где камень дышит')).toBeInViewport()
-  await expect(link(page, /^Следующая страница/)).toHaveCount(0)
+  await expect(button(page, 'Дальше')).toBeVisible()
   expect(await read(page)).toEqual([])
+  const first = Number(await number(page).innerText())
   await button(page, 'Дальше').click()
-  await expect(number(page)).toHaveText('3')
+  await expect(number(page)).toHaveText(`${first + 2}`)
   await expect(heading.getByText('Где камень дышит')).not.toBeInViewport()
-  while (await button(page, 'Дальше').isVisible()) await button(page, 'Дальше').click()
+  await onLast(page)
   await expect(heading.getByText('Попробовать')).toBeInViewport()
-  await expect(link(page, /^Следующая страница/)).toBeVisible()
   expect(await read(page)).toEqual(['manual/breath'])
 })
 
@@ -115,13 +127,13 @@ test('Замечание 40: страницу листают за уголок',
     await page.mouse.up()
     await expect(main(page).locator('[data-flip]')).toHaveCount(0)
   }
-  await expect(number(page)).toHaveText('1')
+  const first = await number(page).innerText()
   await pull(-60)
-  await expect(number(page)).toHaveText('1')
+  await expect(number(page)).toHaveText(first)
   await pull(-700)
-  await expect(number(page)).toHaveText('3')
+  await expect(number(page)).toHaveText(`${Number(first) + 2}`)
   await corner('back').click()
-  await expect(number(page)).toHaveText('1')
+  await expect(number(page)).toHaveText(first)
   await expect(main(page).locator('[data-flip]')).toHaveCount(0)
   await corner('back').click()
   await expect(page).toHaveURL(/#book\/manual\/c2$/)

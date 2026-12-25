@@ -10,8 +10,8 @@
   /* Высота страницы: разворот всегда на экране целиком, длинное прокручивается внутри него. */
   --page: max(480px, min(calc(var(--view) - 136px - var(--ribbon, 0px)), 66vw));
   /* Страница книги выше, чем шире. */
-  --sheet: calc(var(--page) * 0.76);
-  /* Низ обеих страниц: номер, полоса ходов и кнопка стоят на одной линии. */
+  --sheet: round(down, var(--page) * 0.76, 1px);
+  /* Низ обеих страниц: номер и кнопки стоят на одной линии. */
   --band: 72px;
   --margin: var(--s-40);
   /* Тень на гнущейся бумаге. */
@@ -28,8 +28,8 @@
 .manual {
   --cover: var(--cloth);
   --cover-edge: var(--cloth2);
-  --tab: var(--cloth);
-  --tab-ink: var(--cloth-ink);
+  /* Внизу одни номера: листают стрелками у краёв. */
+  --band: 48px;
 }
 
 .notes {
@@ -109,6 +109,11 @@
   grid-area: 1 / 1 / 2 / 3;
   min-width: 0;
   min-height: 0;
+}
+
+/* Мерка глав лежит поверх страниц и ничего не ловит. */
+.across[data-ruler] {
+  pointer-events: none;
 }
 
 /* Номера страниц стоят у наружных углов, как в печатной книге, вровень с полем текста. */
@@ -264,6 +269,34 @@
   border-top-right-radius: var(--r-6);
 }
 
+/* Стрелка посередине наружного края: половина на странице, половина на обложке. Текста не касается. */
+.arrow {
+  position: absolute;
+  z-index: var(--z-tray);
+  top: calc(50% - 20px);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-round);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 0 var(--ring-2) var(--line);
+  transition: background var(--time-hover);
+}
+
+.arrow:hover {
+  background: var(--paper2);
+}
+
+.onward {
+  right: -20px;
+}
+
+.back {
+  left: -20px;
+}
+
 /* У сгиба углы круглее: в вырезах сверху и снизу виден корешок. */
 .open .left {
   border-radius: var(--r-6) var(--r-12) var(--r-12) var(--r-6);
@@ -330,11 +363,6 @@
   line-height: 1.2;
   /* Светлый кант отделяет закладку и от фона, и от обложки. */
   box-shadow: 0 0 0 var(--ring-2) var(--leaf);
-}
-
-.manual .tab[aria-current] {
-  --tab: var(--accent);
-  --tab-ink: var(--accent-ink);
 }
 
 /* Глава закрыта: закладка бумажная, цвет района остаётся полоской по краю. */

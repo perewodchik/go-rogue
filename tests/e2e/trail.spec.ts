@@ -21,8 +21,16 @@ test('Т-5 карточка: главная кнопка и страница у�
   const page = await open({ state: at('0.07') })
   await stone(page, 'Захват. Пройдено').click()
   await expect(card(page).getByRole('heading', { name: 'Захват' })).toBeVisible()
-  await expect(card(page).getByRole('button')).toHaveText(['Повторить', 'Страница учебника'])
+  await expect(card(page).getByRole('button')).toHaveText(['Повторить', ''])
   await expect(card(page).getByRole('button').first()).toBeFocused()
+  // Замечание 50: учебник это значок справа вверху.
+  const [whole, book] = await Promise.all(
+    [card(page), card(page).getByRole('button', { name: 'Страница учебника' })].map((one) =>
+      one.boundingBox(),
+    ),
+  )
+  expect(whole!.x + whole!.width - book!.x - book!.width).toBeLessThan(12)
+  expect(book!.y - whole!.y).toBeLessThan(12)
   await stone(page, 'Захват. Пройдено').click()
   await expect(card(page)).toBeHidden()
   await stone(page, 'Захват. Пройдено').click()

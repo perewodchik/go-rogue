@@ -1,4 +1,5 @@
 // Аккаунт: свой сервер с пустой базой, два устройства одного человека.
+import { onLast } from '../support/book.ts'
 import { readFileSync } from 'node:fs'
 import { expect, test, type Browser, type Page } from '@playwright/test'
 import { closeOgs, keepFonts, prepare } from '../support/browser.ts'
@@ -102,10 +103,7 @@ const open = (page: Page, hash: string) => page.evaluate((next) => void (locatio
 /** Глава прочитана, когда её долистали. */
 async function readThrough(page: Page, id: string) {
   await open(page, `book/manual/${id}`)
-  const onward = page.getByRole('main').getByRole('button', { name: 'Дальше' })
-  const last = page.getByRole('main').getByRole('link', { name: /^Следующая страница/ })
-  await expect(onward.or(last)).toBeVisible()
-  while (await onward.isVisible()) await onward.click()
+  await onLast(page)
 }
 
 test('А-7 два устройства читали разное: ничего не потерялось', async ({ browser }) => {

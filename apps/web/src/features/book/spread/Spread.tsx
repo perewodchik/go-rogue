@@ -3,6 +3,7 @@ import { cx } from '@tropa/ui'
 import type { ReactNode } from 'react'
 import { TrailBack } from '../TrailBack.tsx'
 import { Corner } from './Corner.tsx'
+import { EdgeArrow } from './EdgeArrow.tsx'
 import type { Turn } from './flip.ts'
 import styles from './Spread.module.css'
 import { useTurn } from './use-turn.ts'
@@ -23,15 +24,17 @@ interface SpreadProps {
   across?: ReactNode
   /** Свои номера страниц. false: номеров нет, как у оглавления. */
   numbers?: readonly [number, number] | false
-  /** Куда ведут уголки страниц. */
+  /** Куда ведут уголки и стрелки у краёв страниц. */
   turns?: Turns | undefined
+  /** Невидимая мерка размером с разворот. */
+  ruler?: ReactNode
 }
 export interface Turns {
   onward?: Turn | undefined
   back?: Turn | undefined
 }
 export function Spread(props: SpreadProps) {
-  const { book, at, leaf = 0, bar, tabs, left, right, across, turns } = props
+  const { book, at, leaf = 0, bar, tabs, left, right, across, turns, ruler } = props
   const { numbers = [at * 2 + 2, at * 2 + 3] } = props
   const sheet = useTurn(book, at + leaf / 100)
   const isOpen = !!across || (!!left && !!right)
@@ -60,6 +63,11 @@ export function Spread(props: SpreadProps) {
               {across}
             </div>
           )}
+          {isOpen && ruler && (
+            <div className={styles['across']} data-ruler>
+              {ruler}
+            </div>
+          )}
           {isOpen && (
             <>
               {numbers && (
@@ -75,6 +83,8 @@ export function Spread(props: SpreadProps) {
               <div ref={sheet} className={styles['turning']} aria-hidden="true" />
               {turns?.back && <Corner by={-1} turn={turns.back} />}
               {turns?.onward && <Corner by={1} turn={turns.onward} />}
+              {turns?.back && <EdgeArrow by={-1} turn={turns.back} />}
+              {turns?.onward && <EdgeArrow by={1} turn={turns.onward} />}
             </>
           )}
         </div>

@@ -53,6 +53,10 @@ export class Table {
 
 /** Проходит один шаг урока без ошибок и нажимает «Дальше» или «Готово». */
 export async function passStep(table: Table, step: LessonStep, view: View): Promise<void> {
+  await solveStep(table, step, view)
+  await table.button(/^(Дальше|Готово)$/).click()
+}
+export async function solveStep(table: Table, step: LessonStep, view: View): Promise<void> {
   const tap = async (point: string) => {
     await table.tap(point, [view.x0, view.y0])
     await table.page.waitForTimeout(160)
@@ -73,5 +77,4 @@ export async function passStep(table: Table, step: LessonStep, view: View): Prom
     if (step.d.v[0]?.[0] !== mine) await table.page.waitForTimeout(200) // первым ходит соперник
     for (const move of step.d.v.filter((move) => move[0] === mine)) await tap(move.slice(1))
   }
-  await table.button(/^(Дальше|Готово)$/).click()
 }

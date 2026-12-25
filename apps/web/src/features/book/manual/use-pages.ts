@@ -1,7 +1,7 @@
 // Глава на страницах книги: где стоит каждый кусок и какой разворот открыт. На узком экране это одна лента.
 import { type RefObject, useLayoutEffect, useRef, useState } from 'react'
 import { useIsWide } from '../spread/use-is-wide.ts'
-import { fill } from './fill.ts'
+import { fill, type Piece, type Sheet } from './fill.ts'
 
 interface Pages {
   /** Все куски главы подряд, по одному узлу на кусок. */
@@ -23,7 +23,7 @@ export function usePages(id: string, lang: string): Pages {
   const flow = useRef<HTMLDivElement>(null)
   const [leaf, setLeaf] = useState(() => (last.page === id ? last.leaf : 0))
   const [places, setPlaces] = useState<number[]>([])
-  const count = isWide && places.length ? Math.floor(places.at(-1)! / 2) + 1 : 0
+  const count = isWide && places.length ? leavesTo(places.at(-1)!) : 0
   useLayoutEffect(() => {
     const text = flow.current!
     const lay = () => {
@@ -56,12 +56,8 @@ function spreadOut(flow: HTMLElement): number[] {
   const set = (node: HTMLElement, name: string, value: number | string) =>
     node.style.setProperty(name, `${value}`)
   for (const node of nodes) set(node, '--board', '0px')
-  const pieces = nodes.map((node) => ({
-    rest: Math.ceil(node.getBoundingClientRect().height),
-    hasBoard: 'board' in node.dataset,
-    isGlued: 'glued' in node.dataset,
-  }))
-  const placed = fill(pieces, { height: flow.clientHeight, width: nodes[0]!.clientWidth })
+  const { pieces, sheet } = measure(flow)
+  const placed = fill(pieces, sheet)
   placed.forEach(({ page, y, board }, i) => {
     set(nodes[i]!, '--at', page)
     set(nodes[i]!, '--y', `${y}px`)
@@ -69,6 +65,23 @@ function spreadOut(flow: HTMLElement): number[] {
   })
   return placed.map(({ page }) => page)
 }
+interface Measured {
+  pieces: Piece[]
+  sheet: Sheet
+}
+/** Размеры кусков. Доски перед этим должны быть нулевыми. */
+export function measure(flow: HTMLElement): Measured {
+  const nodes = [...flow.children] as HTMLElement[]
+  const pieces = nodes.map((node) => ({
+    rest: Math.ceil(node.getBoundingClientRect().height),
+    hasBoard: 'board' in node.dataset,
+    isGlued: 'glued' in node.dataset,
+  }))
+  return { pieces, sheet: { height: flow.clientHeight, width: nodes[0]!.clientWidth } }
+}
+const leavesTo = (page: number): number => Math.floor(page / 2) + 1
+/** Сколько разворотов займёт глава. */
+export const countLeaves = ({ pieces, sheet }: Measured): number => leavesTo(fill(pieces, sheet).at(-1)!.page)
 function gather(flow: HTMLElement, now: number[]): number[] {
   for (const node of flow.children) node.removeAttribute('style')
   return now.length ? [] : now

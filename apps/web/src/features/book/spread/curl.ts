@@ -28,6 +28,8 @@ interface Wedge {
 }
 
 const TIME = 950
+/** Лёг и растворился: сгибы бумаги пропадают плавно, а не рывком. */
+const MELT = 160
 /** Клинья заходят друг на друга на волос: между ними не видно щелей. */
 const OVERLAP = 0.006
 const nextFrame = () => new Promise(requestAnimationFrame)
@@ -103,6 +105,13 @@ export class Curl {
       this.set(from + (to - from) * ease(part))
     }
   }
+  async melt(): Promise<void> {
+    if (this.isHere)
+      await this.root
+        .animate({ opacity: [1, 0] }, { duration: MELT, fill: 'forwards' })
+        .finished.catch(() => {})
+    this.remove()
+  }
   remove(): void {
     this.root.remove()
   }
@@ -112,8 +121,9 @@ export class Curl {
     const apex = height * (1 + BELOW)
     const shape = wedgeShape(i, this.tall, OVERLAP).map(([x, y]) => [x * half, apex + y * half] as const)
     const [xs, ys] = [shape.map(([x]) => x), shape.map(([, y]) => y)]
-    const [x, y] = [Math.min(...xs), Math.min(...ys)]
-    const [width, tall] = [Math.max(...xs) - x, Math.max(...ys) - y]
+    // Края клина на целых пикселях: иначе каждый рисуется со своим сдвигом, и линии доски рвутся.
+    const [x, y] = [Math.floor(Math.min(...xs)), Math.floor(Math.min(...ys))]
+    const [width, tall] = [Math.ceil(Math.max(...xs)) - x, Math.ceil(Math.max(...ys)) - y]
     const origin = by > 0 ? -x : width + x
     const box =
       `width:${width}px;height:${tall}px;top:${y}px;left:${by > 0 ? half + x : half - x - width}px;` +

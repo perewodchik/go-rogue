@@ -92,14 +92,14 @@ export class MovePlayer {
     if (turn === this.turn) this.lay()
   }
   /** Показать ходы сами по себе. С последнего хода показ начинается сначала. */
-  async play(wait = 0): Promise<void> {
+  async play(): Promise<void> {
     if (!this.count) return
     if (this.at >= this.count) this.jump(0)
     const run = (this.run = {})
     const goesOn = () => this.run === run && this.isRunning
     this.use.setState({ isRunning: true })
     const pause = this.count > 16 ? 140 : this.count > 8 ? 260 : 480
-    await sleep(wait || (this.at ? 0 : 260))
+    await sleep(this.at ? 0 : 260)
     while (goesOn() && this.at < this.count && !getPlace().activity) {
       await this.advance()
       if (!goesOn()) return

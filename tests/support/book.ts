@@ -1,4 +1,5 @@
 // Книга в разных состояниях: полка, записки, учебник. С них начинаются снимки и сценарии.
+import { expect, type Page } from '@playwright/test'
 import { notes } from '../../packages/content/src/index.ts'
 import { progressAt } from './states.ts'
 
@@ -22,6 +23,17 @@ export const ALL_NOTES = {
 export const numberOf = (title: string) => notes.findIndex((note) => note.title === title) + 1
 /** Записка с рисунками. */
 export const PICTURED = written.find((note) => note.parts!.some((part) => typeof part !== 'string'))!
+
+/** Стрелка у края разворота: следующий разворот, а в конце главы следующая глава. */
+export const edge = (page: Page, to: 'onward' | 'back') => page.getByRole('main').locator(`[data-turn=${to}]`)
+/** Долистать главу до последнего разворота. */
+export async function onLast(page: Page): Promise<void> {
+  const next = page.getByRole('main').getByRole('button', { name: 'Дальше', exact: true })
+  const last = page.getByRole('main').getByRole('button', { name: /^(Следующая страница|К оглавлению)/ })
+  await expect(next.or(last)).toBeVisible()
+  while (await next.isVisible()) await next.click()
+  await expect(last).toBeVisible()
+}
 
 const page = (name: string, hash: string, state: object, langs = ['ru'], press: RegExp[] = []) => ({
   name: `book-${name}`,

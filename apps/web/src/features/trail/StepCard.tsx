@@ -1,5 +1,5 @@
 // Карточка, которая открывается под камнем.
-import { Button } from '@tropa/ui'
+import { Button, cx, Icon } from '@tropa/ui'
 import { type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from 'react'
 import { prefersCalm } from '../../platform/index.ts'
 import { type Frame } from './layout/frame.ts'
@@ -17,9 +17,11 @@ export function StepCard(props: {
   frame: Frame
   action?: CardAction | null
   links?: CardAction[]
+  /** Учебник по теме шага: значок в углу. */
+  book?: CardAction | undefined
   children: ReactNode
 }) {
-  const { at, frame, action, links = [], children } = props
+  const { at, frame, action, links = [], book, children } = props
   const card = useRef<HTMLDivElement>(null)
   const [shift, setShift] = useState(0)
   useLayoutEffect(() => {
@@ -32,7 +34,7 @@ export function StepCard(props: {
     <div
       ref={card}
       role="dialog"
-      className={styles['card']}
+      className={cx(styles['card'], book && styles['titled'])}
       style={{ ...place, '--tail': `${clamp(-shift, -130, 130)}px` } as CSSProperties}
     >
       {children}
@@ -40,6 +42,17 @@ export function StepCard(props: {
         <Button variant="primary" wide data-main onClick={action.run}>
           {action.label}
         </Button>
+      )}
+      {book && (
+        <button
+          type="button"
+          className={styles['book']}
+          aria-label={book.label}
+          title={book.label}
+          onClick={book.run}
+        >
+          <Icon name="book" />
+        </button>
       )}
       {links.length > 0 && (
         <div className={styles['links']}>

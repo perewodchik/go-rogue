@@ -66,6 +66,55 @@
   text-underline-offset: 3px;
 }
 
+/* После решения: ходы назад и вперёд одним лотком. */
+.on {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.on p {
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+
+.on div {
+  display: flex;
+  align-items: center;
+  padding: var(--s-4);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+}
+
+.on button {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  height: 44px;
+  border-radius: var(--r-12);
+}
+
+.on button:hover:not(:disabled) {
+  background: var(--line);
+}
+
+.on button:disabled {
+  color: color-mix(in srgb, var(--ink) 34%, var(--paper2));
+}
+
+.on svg {
+  width: 24px;
+  height: 24px;
+}
+
+.on span {
+  flex: 2 0 auto;
+  font-size: var(--t-small);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
 /* Камень с номером урока ложится рядом с учителем. */
 .laid {
   display: grid;
@@ -129,6 +178,14 @@
 
   .brief small {
     display: none;
+  }
+
+  .on {
+    gap: var(--s-4);
+  }
+
+  .on div {
+    padding: 0;
   }
 
   .mixed {

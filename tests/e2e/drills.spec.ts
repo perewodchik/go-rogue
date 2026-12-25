@@ -1,6 +1,7 @@
 // Вкладка «Задачи»: тема, ошибки, смесь.
 import type { Page } from '@playwright/test'
-import { mixState, passProblem, QUESTIONS } from '../support/drills.ts'
+import { problemSteps } from '../../packages/content/src/index.ts'
+import { mixState, passProblem, QUESTIONS, solveProblem } from '../support/drills.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { savedIn } from '../support/start.ts'
 import { progressAt, ROUTE } from '../support/states.ts'
@@ -41,6 +42,37 @@ test('У-6 З-1 ошибка уходит из повторения после �
   await passProblem(table, '0.02', 1)
   await table.button('Готово').click()
   await expect(page.getByRole('heading', { name: '1 задача на повторение' })).toBeHidden()
+  expect((await savedIn(page))['fix']).toEqual([])
+})
+
+test('Замечание 49: после решения играют дальше за обе стороны и отматывают', async ({ open }) => {
+  const state = afterLesson('0.02', { fix: [{ lesson: '0.02', i: 1 }] })
+  const page = await open({ hash: 'drills', state, hurry })
+  await page.getByRole('button', { name: 'Решать', exact: true }).click()
+  const table = new Table(page)
+  await solveProblem(table, '0.02', 1)
+  const where = (text: string) => table.sheet.getByText(text, { exact: true })
+  const last = problemSteps('0.02')[1]!
+  const n = last.kind === 'solve' ? last.line.length : 0
+  await expect(where(`Ход ${n} из ${n}`)).toBeVisible()
+  await expect(table.button('Ход вперёд')).toBeDisabled()
+  await table.tap('aa')
+  await expect(where(`Ход ${n + 1} из ${n + 1}`)).toBeVisible()
+  await table.tap('ca')
+  await expect(where(`Ход ${n + 2} из ${n + 2}`)).toBeVisible()
+  // На занятый пункт нельзя.
+  await table.tap('ca')
+  await expect(where(`Ход ${n + 2} из ${n + 2}`)).toBeVisible()
+  await table.button('В начало').click()
+  await expect(where(`Ход 0 из ${n + 2}`)).toBeVisible()
+  await expect(table.button('Ход назад')).toBeDisabled()
+  await table.button('Ход вперёд').click()
+  await expect(where(`Ход 1 из ${n + 2}`)).toBeVisible()
+  // Другой ход отсюда заменяет прежнее продолжение.
+  await table.tap('am')
+  await expect(where('Ход 2 из 2')).toBeVisible()
+  await table.button('Готово').click()
+  await expect(table.sheet.getByRole('heading', { name: 'Всё с первого раза' })).toBeVisible()
   expect((await savedIn(page))['fix']).toEqual([])
 })
 

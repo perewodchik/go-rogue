@@ -1,4 +1,4 @@
-import type { Color } from '@tropa/go'
+import type { Color, Move } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import type { SheetContent } from '../../table/index.ts'
 import { finishQuestion } from './finish-question.tsx'
@@ -29,6 +29,7 @@ export async function solve(step: SolveStep, context: StepContext): Promise<Answ
   const card = (note?: string, tone?: 'ok' | 'bad') =>
     desk.say({ mentor: { who: mentor }, steps, ...sheet, note, tone, act: turnText(me), stone: me })
   let lines = [step.line, ...step.alternatives]
+  const played: Move[] = []
   card()
   for (let at = 0; lines.some((line) => line[at]);) {
     const next = lines.find((line) => line[at])![at]!
@@ -36,6 +37,7 @@ export async function solve(step: SolveStep, context: StepContext): Promise<Answ
       await desk.sleep(420)
       lines = lines.filter((line) => line[at] === next)
       await table.put(next.slice(1), next[0] as Color)
+      played.push({ color: next[0] as Color, point: next.slice(1) })
       at++
       continue
     }
@@ -49,6 +51,7 @@ export async function solve(step: SolveStep, context: StepContext): Promise<Answ
     if (right.length) {
       lines = right
       await table.put(point, me)
+      played.push({ color: me, point })
       at++
       table.marks([{ point, kind: 'good' }])
       if (lines.some((line) => line[at])) card(t('Верно. Продолжайте.'), 'ok')
@@ -63,5 +66,7 @@ export async function solve(step: SolveStep, context: StepContext): Promise<Answ
   }
   const note =
     tries.misses && !again && !lesson ? t('Верно. Эта задача ждёт на вкладке «Задачи».') : t('Верно!')
-  return finishQuestion(step, context, { ...sheet, ...(step.aim && { body: '' }), note })
+  const solved = { ...sheet, ...(step.aim && { body: '' }), note }
+  // На уроке за решением сразу идёт следующий шаг, крутить доску там незачем.
+  return finishQuestion(step, context, solved, lesson ? undefined : played)
 }

@@ -1,6 +1,6 @@
 // Книга: полка, записки, учебник, доска с ходами.
 import type { Page } from '@playwright/test'
-import { ALL_NOTES, EMPTY, numberOf, PICTURED, READER } from '../support/book.ts'
+import { ALL_NOTES, edge, EMPTY, numberOf, onLast, PICTURED, READER } from '../support/book.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { finished, RESUME, stateWith } from '../support/matches.ts'
 import { passSteps, savedIn, startStep } from '../support/start.ts'
@@ -10,7 +10,7 @@ const main = (page: Page) => page.getByRole('main')
 const link = (page: Page, name: string | RegExp) => main(page).getByRole('link', { name })
 const bar = (page: Page) => main(page).getByRole('group', { name: 'Ходы на доске' }).first()
 const press = (page: Page, name: string) => bar(page).getByRole('button', { name, exact: true }).click()
-/** Левая страница разворота, её номер в главе. */
+/** Левая страница разворота, её номер в книге. */
 const number = (page: Page) => main(page).locator('[data-number]').first()
 
 test('К-1 полка: сколько собрано и прочитано', async ({ open }) => {
@@ -71,10 +71,10 @@ test('К-4 страница учебника занимает разворот, 
   await page.setViewportSize({ width: 1481, height: 866 })
   await expect(main(page).getByRole('article').getByRole('link', { name: 'Оглавление' })).toHaveCount(0)
   await onLast(page)
-  await link(page, /Следующая страница/).click()
+  await edge(page, 'onward').click()
   await expect(page).toHaveURL(/#book\/manual\/net$/)
-  await link(page, 'Конец партии').click()
-  await expect(page).toHaveURL(/#book\/manual\/c6$/)
+  await link(page, 'Оглавление').click()
+  await expect(page).toHaveURL(/#book\/manual\/c2$/)
 })
 
 test('К-6 доска: шаги, конец, начало и номера ходов', async ({ open }) => {
@@ -100,28 +100,33 @@ test('К-6 доска: шаги, конец, начало и номера ход
 
 test('К-6 стрелки листают ходы всех досок разворота, а за последним ходом страницы', async ({ open }) => {
   const page = await open({ hash: 'book/manual/ladder', state: READER })
-  await expect(number(page)).toHaveText('1')
   await expect(main(page).getByRole('button', { name: 'Дальше' })).toBeVisible()
+  const first = await number(page).innerText()
   for (let i = 1; i <= 3; i++) {
     await page.keyboard.press('ArrowRight')
     await expect(bar(page).getByText(`Ход ${i} из 3`)).toBeVisible()
   }
-  await expect(number(page)).toHaveText('1')
-  for (let i = 0; i < 40 && (await number(page).innerText()) === '1'; i++)
+  await expect(number(page)).toHaveText(first)
+  for (let i = 0; i < 40 && (await number(page).innerText()) === first; i++)
     await page.keyboard.press('ArrowRight')
-  await expect(number(page)).toHaveText('3')
+  await expect(number(page)).toHaveText(`${Number(first) + 2}`)
   await page.keyboard.press('ArrowLeft')
-  await expect(number(page)).toHaveText('1')
+  await expect(number(page)).toHaveText(first)
   await expect(bar(page).getByText('Ход 3 из 3')).toBeVisible()
 })
 
-test('К-6 страница сама показывает ходы, пауза их останавливает', async ({ open }) => {
+test('Замечание 43: ходы идут, только когда попросили, пауза их останавливает', async ({ open }) => {
   await test.step('движение включено', async () => {
     const page = await open({ hash: 'book', state: READER })
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await link(page, /^Закладка:/)
       .last()
       .click()
+    // Раньше показ начинался сам через секунду.
+    await page.waitForTimeout(1800)
+    await expect(bar(page).getByText('3 хода')).toBeVisible()
+    await press(page, 'Показать')
+    await expect(bar(page).getByText('Ход 1 из 3')).toBeVisible()
     await press(page, 'Пауза')
     const at = await bar(page).innerText()
     await page.waitForTimeout(1500)
@@ -131,14 +136,6 @@ test('К-6 страница сама показывает ходы, пауза �
     await expect(bar(page).getByRole('button', { name: 'Повторить' })).toBeVisible()
   })
 })
-
-/** До конца главы: там «Попробовать», соседние главы и следующая. */
-async function onLast(page: Page) {
-  const next = main(page).getByRole('button', { name: 'Дальше' })
-  await expect(next.or(link(page, /^Следующая страница/))).toBeVisible()
-  while (await next.isVisible()) await next.click()
-  await expect(link(page, /^Следующая страница/)).toBeVisible()
-}
 
 test('К-7 К-11 «Попробовать» ведёт за стол и обратно на ту же страницу', async ({ open }) => {
   const page = await open({ hash: 'book/manual/link', state: READER })

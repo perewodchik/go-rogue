@@ -65,7 +65,7 @@
 
   /* Под текстом остаётся место номеру страницы. */
   .above {
-    height: calc(100% - var(--band) + var(--s-12));
+    height: calc(100% - var(--band));
   }
 }
 

@@ -42,5 +42,5 @@ async function turn(place: HTMLElement | null, isOnward: boolean): Promise<void>
   sheet.set(0)
   place.replaceChildren(sheet.root)
   await sheet.fly(0, 1)
-  sheet.remove()
+  await sheet.melt()
 }

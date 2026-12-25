@@ -8,6 +8,8 @@ import styles from './Spread.module.css'
 import { withoutTurn } from './use-turn.ts'
 
 export interface Turn {
+  /** Как назвать стрелку. Нет имени: «Дальше» или «Назад». */
+  name?: string
   /** Открыть соседний разворот. */
   go(): void
   /** Показать его на копии книги. Нет: пока лист держат, оборот пустой. */
@@ -70,7 +72,7 @@ async function land(leaves: HTMLElement, by: By, turn: Turn, from: number): Prom
   await nextFrame()
   await nextFrame()
   await sheet.fly(from, 1)
-  sheet.remove()
+  await sheet.melt()
 }
 
 function peekAt(leaves: HTMLElement, { peek }: Turn): HTMLElement {
@@ -115,7 +117,9 @@ function copyOf(leaves: HTMLElement, isSeen: (place: number[]) => boolean = () =
     const top = scrolled[i]!.scrollTop || scrolled[i]!.dataset['top']
     if (top) node.dataset['top'] = `${top}`
   })
-  copy.querySelectorAll('[data-corner], [data-flip]').forEach((node) => node.remove())
+  copy.querySelectorAll('[data-turn], [data-ruler], [data-flip]').forEach((node) => node.remove())
+  // Уголок на листе остаётся: иначе он пропадал бы на время полёта.
+  copy.querySelectorAll('[data-corner]').forEach((node) => node.removeAttribute('data-corner'))
   delete copy.dataset['leaves']
   copy.inert = true
   return copy

@@ -28,7 +28,8 @@ export function RoadStepCard({ stop, state, frame }: { stop: TaggedStop; state: 
       at={stop}
       frame={frame}
       action={label === null ? null : { label, run: () => open({ kind: 'step', step: step.id }) }}
-      links={stepLinks(state, step, stop, i18n)}
+      links={step.kind === 'duel' && stop.notes ? noteLinks(notesOf(state, step.rival).have, i18n) : []}
+      book={bookOf(state, step, i18n)}
     >
       <StepAbout step={step} />
       {stop.notes && <NotesAbout {...stop.notes} />}
@@ -56,11 +57,9 @@ function whatFirst(state: Saved, step: RouteStep, { t }: Translator): string {
     n: between,
   })
 }
-/** У соперника здесь лежат его записки, у пройденного урока учебник. */
-function stepLinks(state: Saved, step: RouteStep, stop: TaggedStop, i18n: Translator): CardAction[] {
-  const { t } = i18n
-  if (step.kind === 'duel') return stop.notes ? noteLinks(notesOf(state, step.rival).have, i18n) : []
-  if (step.kind !== 'lesson' || !isDone(state, step.id)) return []
+/** У пройденного урока есть страница учебника. */
+function bookOf(state: Saved, step: RouteStep, { t }: Translator): CardAction | undefined {
+  if (step.kind !== 'lesson' || !isDone(state, step.id)) return undefined
   const page = topicOfLesson(step.id)?.page
-  return page && manualIndex[page] ? [{ label: t('Страница учебника'), run: () => openPage(page) }] : []
+  return page && manualIndex[page] ? { label: t('Страница учебника'), run: () => openPage(page) } : undefined
 }

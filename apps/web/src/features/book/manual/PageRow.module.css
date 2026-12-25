@@ -57,23 +57,9 @@
   height: 20px;
 }
 
-.row[aria-current] {
-  background: var(--cloth);
-  color: var(--cloth-ink);
-}
-
-.row[aria-current] .thumb {
-  background: var(--paper);
-  color: var(--ink);
-}
-
 [data-tone='dark'] .row .thumb {
   background: var(--leaf);
   color: var(--leaf-ink);
-}
-
-.row[aria-current] :is(em, small) {
-  color: inherit;
 }
 
 /* Разворот: строки делят высоту страницы. Даже длинная часть видна целиком, если экран не совсем низкий. */

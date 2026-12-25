@@ -1,5 +1,5 @@
 // Оглавление учебника: дерево частей и глав.
-import type { Page } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 import { READER } from '../support/book.ts'
 import { expect, test } from '../support/fixtures.ts'
 
@@ -18,7 +18,10 @@ test('К-4 оглавление: семь частей, в них 59 стран�
   await expect(opened).toHaveText(/^Ближний бой\s*1 из \d+$/)
   await expect(here).toHaveText(/^Лестница/)
   await expect(here).toBeInViewport()
-  await expect(link(page, /^Читать дальше/)).toContainText('Лестница')
+  // Замечание 42: справа только вступление, глава с закладкой не выделена.
+  await expect(link(page, /^Читать дальше/)).toHaveCount(0)
+  const paint = (row: Locator) => row.evaluate((node) => getComputedStyle(node).backgroundColor)
+  expect(await paint(here)).toBe(await paint(pages.last()))
   await expect(main(page).getByRole('article')).toContainText('Когда камни касаются друг друга')
   await opened.click()
   await expect(opened).toHaveCount(0)

@@ -24,6 +24,31 @@
   transform: translateX(-50%) rotate(45deg);
   border-radius: var(--r-6);
 }
+/* Учебник: значок справа вверху, в одной строке с названием. */
+.book {
+  position: absolute;
+  top: var(--s-8);
+  right: var(--s-8);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-12);
+  background: var(--paper2);
+}
+.book:hover {
+  background: var(--line);
+}
+.book svg {
+  width: 24px;
+  height: 24px;
+}
+.titled h3 {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding-right: 44px;
+}
 /* Тихие ссылки в строку: карточка невысокая и не закрывает дорогу. */
 .links {
   display: flex;
