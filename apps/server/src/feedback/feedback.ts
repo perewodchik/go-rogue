@@ -1,7 +1,7 @@
 // Замечания: по файлу на каждое, рядом снимок и общий список. Файлы, а не база: их читают люди и помощник.
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
-import type { FeedbackItem, NewFeedback } from '@tropa/protocol'
+import { extname, join } from 'node:path'
+import type { FeedbackItem, NewFeedback, Remark, RemarkMore } from '@tropa/protocol'
 import type { PlayerKey } from '../accounts/player.ts'
 import { cleanText } from '../clean.ts'
 import { need } from '../fault.ts'
@@ -9,10 +9,20 @@ import type { Untrusted } from '../http/messages.ts'
 import { dayOf, indexPage, type NoteFile } from './index-page.ts'
 import type { Author, FeedbackNote } from './note.ts'
 import type { Picture } from './picture.ts'
-import { readRemark, type Remarks } from './remarks.ts'
+import { nameOf, readRemark, type Remarks } from './remarks.ts'
 
 const MAX_FILES = 5000
 const FILE = /^\d+-\d{4}-\d\d-\d\d\.json$/
+
+const itemOf = ({ no, text, at, page, done, shot }: FeedbackNote): FeedbackItem => ({
+  no,
+  text,
+  at,
+  page,
+  done: !!done,
+  reply: done?.reply ?? '',
+  shot: !!shot,
+})
 
 export class Feedback implements Remarks {
   readonly folder: string
@@ -49,9 +59,21 @@ export class Feedback implements Remarks {
       .flatMap(([file]) => this.read(file) ?? [])
       .reverse()
       .slice(0, 100)
-      .map(({ no, text, at, page, done, shot }) => {
-        return { no, text, at, page, done: !!done, reply: done?.reply ?? '', shot: !!shot }
-      })
+      .map(itemOf)
+  }
+
+  list(): Remark[] {
+    return this.all()
+      .reverse()
+      .map((note) => ({ ...itemOf(note), by: nameOf(note.by) }))
+  }
+  more(no: number): RemarkMore | null {
+    const note = this.all().find((note) => note.no === no)
+    if (!note) return null
+    const path = note.shot && join(this.folder, note.shot)
+    const type = note.shot?.endsWith('.jpg') ? 'jpeg' : extname(note.shot ?? '').slice(1)
+    const shot = path && existsSync(path) ? readFileSync(path).toString('base64') : null
+    return { shot: shot && `data:image/${type};base64,${shot}`, ctx: note.ctx }
   }
 
   /** reply: что ответить автору. null возвращает замечание в открытые. */

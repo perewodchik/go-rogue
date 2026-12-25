@@ -72,5 +72,12 @@
     grid-template-columns: none;
     grid-auto-flow: column;
     width: 100%;
+    gap: 0;
+    padding: var(--s-4);
+  }
+
+  .head .tools button {
+    padding-inline: var(--s-4);
+    font-size: var(--t-small);
   }
 }

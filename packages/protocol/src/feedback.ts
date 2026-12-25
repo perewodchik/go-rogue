@@ -7,6 +7,17 @@ export interface NewFeedback {
   name?: string
   face?: string
 }
+/** Замечание, каким его видит хозяин сайта. */
+export interface Remark extends FeedbackItem {
+  /** Кто написал: логин или имя гостя. */
+  by: string
+}
+/** Что тяжело отдавать списком: снимок и состояние страницы. */
+export interface RemarkMore {
+  /** data:image/… */
+  shot: string | null
+  ctx: unknown
+}
 export interface FeedbackItem {
   no: number
   text: string

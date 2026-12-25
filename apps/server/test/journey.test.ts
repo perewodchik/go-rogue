@@ -1,11 +1,17 @@
 // Путь человека: что сервер записывает, кому показывает и когда забывает.
+import { execFile } from 'node:child_process'
 import { createHash, randomBytes } from 'node:crypto'
+import { existsSync } from 'node:fs'
+import { join as path, resolve } from 'node:path'
 import { afterAll, beforeAll, expect, test } from 'vitest'
+import { NeonRemarks } from '../src/cloud/NeonRemarks.ts'
 import { neonRun } from '../src/cloud/neon.ts'
 import { newLogin, newPassword, Person } from './person.ts'
 import { TestServer } from './server.ts'
 
 const key = randomBytes(32).toString('base64url')
+const PIXEL =
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
 const server = new TestServer()
 beforeAll(() => server.start('new', { TROPA_ADMIN: createHash('sha256').update(key).digest('hex') }))
 afterAll(async () => {
@@ -96,4 +102,73 @@ test('для Postgres знаки вопроса становятся номер�
   })
   await run({ text: 'SELECT ? WHERE a IN (?, ?)', values: [1, 'b', null] })
   expect(seen).toEqual([{ query: 'SELECT $1 WHERE a IN ($2, $3)', params: [1, 'b', null] }])
+})
+
+const REMARKS = resolve(import.meta.dirname, '../src/remarks.ts')
+/** Скрипт хозяина. Свой каталог с ключом, чтобы не тронуть настоящий. */
+function script(args: string[], input = ''): Promise<string> {
+  const env = { ...process.env, TROPA_SITE: server.url, TROPA_KEYS: path(server.data, 'keys') }
+  return new Promise((done) => {
+    const child = execFile(process.execPath, [REMARKS, ...args], { env, cwd: server.data }, (_, out, err) =>
+      done(out + err),
+    )
+    child.stdin!.end(input)
+  })
+}
+
+test('все замечания видит хозяин и его скрипт с ключом', async () => {
+  const guest = new Person(server)
+  const shot = `data:image/png;base64,${PIXEL}`
+  const sent = { text: 'Кнопка уехала', page: '/play', shot, ctx: { size: [1, 2] } }
+  const { no } = await guest.post('/api/feedback', sent)
+  for (const more of ['', `/more?no=${no}`])
+    expect((await guest.get(`/api/remarks${more}`)).error).toBe('none')
+  expect((await guest.post('/api/remarks/mark', { no, reply: 'x' })).error).toBe('none')
+  expect((await guest.post('/api/remarks/key')).error).toBe('none')
+  expect((await owner.get('/api/remarks'))['items']).toMatchObject([
+    { no, text: 'Кнопка уехала', page: '/play', by: 'гость', done: false, shot: true },
+  ])
+  expect(await owner.get(`/api/remarks/more?no=${no}`)).toMatchObject({ shot, ctx: { size: [1, 2] } })
+  expect((await owner.get('/api/remarks/more?no=99')).error).toBe('none')
+  expect((await owner.post('/api/remarks/mark', { no: 'x', reply: '' })).error).toBe('type')
+
+  expect(await script([])).toContain('Ключа ещё нет')
+  expect(await script(['key'], 'чужой\n')).not.toContain('запомнил')
+  const { key: old } = await owner.post('/api/remarks/key')
+  expect(await script(['key'], `${old}\n`)).toContain('Ключ подошёл')
+  expect(await script([])).toMatch(/открытых 1[^]*Кнопка уехала[^]*\.png/)
+  expect(existsSync(path(server.data, `.work/remarks/${no}.png`))).toBe(true)
+  expect(await script(['done', String(no), 'Вернули', 'на место'])).toContain('отмечено')
+  expect((await guest.get('/api/feedback'))['items']).toMatchObject([
+    { no, done: true, reply: 'Вернули на место' },
+  ])
+  expect(await script([])).toContain('открытых 0')
+
+  // Ключ открывает только замечания, а новый отключает прежний.
+  const bearer = { Authorization: `Bearer ${old}` }
+  expect((await guest.ask('GET', '/api/journey/visits', undefined, bearer)).error).toBe('none')
+  expect((await guest.post('/api/remarks/key', {}, bearer)).error).toBe('none')
+  await owner.post('/api/remarks/key')
+  expect(await script([])).toContain('Ключ не подошёл')
+})
+
+test('замечания в облаке: список, снимок, ответ', async () => {
+  const note = JSON.stringify({
+    text: 'Привет',
+    page: '/me',
+    ctx: 1,
+    by: { key: 'u1', name: 'Аня', login: 'anya' },
+  })
+  const seen: string[] = []
+  const remarks = new NeonRemarks(async (...queries) => {
+    seen.push(...queries.map(({ query }) => query))
+    return [[{ no: '7', at: '1000.4', note, done: null, shot: 't' }]]
+  })
+  expect(await remarks.list()).toEqual([
+    { no: 7, text: 'Привет', page: '/me', at: 1000, done: false, reply: '', shot: true, by: 'anya' },
+  ])
+  expect((await remarks.mine(['u1']))[0]).not.toHaveProperty('by')
+  expect(await remarks.more(7)).toEqual({ shot: 't', ctx: 1 })
+  expect(await remarks.mark(7, 'Готово')).toBe(true)
+  expect(seen.at(-1)).toMatch(/^UPDATE tropa_remarks SET done = \$2 WHERE no = \$1/)
 })

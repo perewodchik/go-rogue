@@ -12,7 +12,14 @@ import { localRun } from '../../apps/server/src/journey/local.ts'
 import { MemoryFoxMail } from './memory-fox-mail.ts'
 import type { MemoryLedger } from './memory-ledger.ts'
 
-const remarks: Remarks = { add: () => 1, mine: () => [], reassign: () => {} }
+const remarks: Remarks = {
+  add: () => 1,
+  mine: () => [],
+  list: () => [],
+  more: () => null,
+  mark: () => null,
+  reassign: () => {},
+}
 
 export interface CopyOptions {
   fox?: { entry: Address | null; mail: FoxMail }

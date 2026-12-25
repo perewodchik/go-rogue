@@ -31,6 +31,7 @@ async function visit(browser: Browser, address: string, state: object | null = n
 }
 
 test('гость учится и листает книгу, хозяин по ключу видит весь его путь', async ({ browser }) => {
+  test.slow()
   const guest = await visit(browser, 'trail', progressAt(ROUTE.indexOf('0.05'), 1))
   await guest
     .getByRole('button', { name: /Следующий шаг/ })
@@ -91,6 +92,27 @@ test('гость учится и листает книгу, хозяин по к
   await owner.screenshot({ path: '.work/journey-ask.png' })
   await main.getByRole('button', { name: 'Удалить', exact: true }).click()
   await expect(owner.getByRole('button', { name })).toHaveCount(0)
+
+  // Замечание гостя со всеми подробностями и ключ для скрипта.
+  const writer = await visit(browser, 'drills')
+  await writer.keyboard.press('F2')
+  await writer.getByRole('button', { name: 'Снять страницу' }).click()
+  await expect(writer.getByText('Обведите место')).toBeVisible()
+  await writer.getByRole('textbox').first().fill('Кнопка уехала')
+  await writer.getByRole('button', { name: 'Отправить' }).click()
+  await expect(writer.getByText(/Записано|№/).first()).toBeVisible()
+  await main.getByRole('tab', { name: 'Замечания' }).click()
+  const remark = main.getByRole('listitem', { name: 'Замечание 1' })
+  await expect(remark).toContainText('Кнопка уехала')
+  await remark.getByRole('button', { name: 'Снимок' }).click()
+  await expect(remark.getByRole('img')).toBeVisible()
+  await owner.screenshot({ path: '.work/remarks-phone.png' })
+  await remark.getByRole('button', { name: 'Сделано' }).click()
+  await expect(remark).toHaveCount(0)
+  await main.getByRole('radio', { name: 'Сделанные 1' }).click()
+  await expect(remark).toBeVisible()
+  await main.getByRole('button', { name: 'Создать ключ' }).click()
+  await expect(main.locator('code')).toHaveText(/^[\w-]{43}$/)
 
   const other = await visit(browser, 'dev/journey')
   await expect(other.getByText('Их видит только хозяин сайта')).toBeVisible()

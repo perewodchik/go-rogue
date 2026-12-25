@@ -1,0 +1,128 @@
+.screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  align-items: start;
+  gap: var(--s-24);
+}
+
+.screen h2 {
+  font-size: var(--t-title-s);
+}
+
+.soft {
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.list,
+.key {
+  display: grid;
+  gap: var(--s-12);
+}
+
+.key {
+  justify-items: start;
+}
+
+.key code {
+  padding: var(--s-10) var(--s-12);
+  border-radius: var(--r-12);
+  background: var(--paper2);
+  font: 600 var(--t-small) / 1.4 var(--font-code);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.key kbd {
+  font: 700 var(--t-caption) / 1.4 var(--font-code);
+}
+
+.list header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.list ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  padding: var(--s-16) 0;
+}
+
+.list li + li {
+  border-top: 2px solid var(--line);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-10);
+}
+
+.head span {
+  padding: var(--s-2) var(--s-10);
+  border-radius: var(--r-12);
+  background: var(--paper2);
+  font-size: var(--t-caption);
+  font-weight: 800;
+}
+
+.head .done {
+  background: var(--ok);
+  color: var(--paper);
+}
+
+.head time {
+  margin-left: auto;
+  color: var(--soft);
+  font-size: var(--t-caption);
+}
+
+.text {
+  margin: var(--s-6) 0;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.list small {
+  color: var(--soft);
+  font-size: var(--t-caption);
+  overflow-wrap: anywhere;
+}
+
+.reply {
+  margin-top: var(--s-8);
+  padding: var(--s-10) var(--s-14);
+  border-radius: var(--r-12);
+  background: color-mix(in srgb, var(--ok), var(--paper) 82%);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8);
+  margin-top: var(--s-10);
+}
+
+/* Снимок встаёт под кнопками во всю ширину. */
+.actions img {
+  order: 1;
+  flex-basis: 100%;
+  width: 100%;
+  max-width: 900px;
+  border-radius: var(--r-12);
+  box-shadow: 0 0 0 var(--ring-2) var(--line);
+}
+
+@media (max-width: 980px) {
+  .screen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-20);
+  }
+}

@@ -1,7 +1,7 @@
 // Все запросы приложения. Браузер и сервер берут типы отсюда, поэтому разойтись не могут.
 import type { Color } from '@tropa/go'
 import type { AdviceAnswer, AdviceRequest } from './advice.ts'
-import type { FeedbackItem, NewFeedback } from './feedback.ts'
+import type { FeedbackItem, NewFeedback, Remark, RemarkMore } from './feedback.ts'
 import type { FoxAction, FoxLogin } from './fox.ts'
 import type { GameAction, GameBrief, GameView, Introduction, NewGame } from './game.ts'
 import type { HistoryItem, HistoryKind, HistoryNote, OpenRecord } from './history.ts'
@@ -77,6 +77,14 @@ export interface Api {
 
   'GET /api/feedback': Route<null, { items: FeedbackItem[] }>
   'POST /api/feedback': Route<NewFeedback, { no: number }>
+  /** Все замечания, новые сверху: хозяину сайта и его скрипту с ключом. */
+  'GET /api/remarks': Route<null, { items: Remark[] }>
+  /** no: номер замечания в адресе. */
+  'GET /api/remarks/more': Route<null, RemarkMore>
+  /** reply: ответ автору. null возвращает замечание в открытые. */
+  'POST /api/remarks/mark': Route<{ no: number; reply: string | null }, Nothing>
+  /** Новый ключ для скрипта. Прежний сразу перестаёт работать. */
+  'POST /api/remarks/key': Route<Nothing, { key: string }>
 
   /** Что человек делает в приложении. Читает это только хозяин сайта. */
   'POST /api/journey': Route<NewSteps, Nothing>

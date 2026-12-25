@@ -50,4 +50,10 @@ export const MIGRATIONS: readonly string[] = [
   ) STRICT;
   CREATE TABLE admin_keys (hash TEXT PRIMARY KEY) STRICT;
   `,
+  // 4. Ключ хозяина для скрипта, который читает замечания. У каждого хозяина один.
+  `
+  CREATE TABLE remark_keys (
+    user INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, hash TEXT NOT NULL UNIQUE
+  ) STRICT;
+  `,
 ]

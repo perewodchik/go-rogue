@@ -3,6 +3,7 @@ import type { Endpoint } from '@tropa/protocol'
 import { authRoutes, profileRoutes } from './accounts/routes.ts'
 import { Visitor } from './accounts/visitor.ts'
 import { adviceRoutes } from './advice/routes.ts'
+import { remarkRoutes } from './feedback/owner-routes.ts'
 import { feedbackRoutes } from './feedback/routes.ts'
 import { foxRoutes } from './fox/routes.ts'
 import { gameRoutes } from './games/routes.ts'
@@ -22,6 +23,7 @@ export function createApi(services: Services, settings: Settings) {
     ...profileRoutes(services),
     ...gameRoutes(services),
     ...feedbackRoutes(services),
+    ...remarkRoutes(services),
     ...journeyRoutes(services),
     ...foxRoutes(services),
     ...ogsRoutes(services),

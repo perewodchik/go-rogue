@@ -16,6 +16,7 @@
     "build:file": "vite build --config apps/web/vite.config.ts --mode file",
     "start": "node apps/server/src/main.ts",
     "admin": "node apps/server/src/admin.ts",
+    "remarks": "node apps/server/src/remarks.ts",
     "katago": "node apps/server/src/advice/install.ts",
     "ui": "vite --config apps/showcase/vite.config.ts",
     "ui:build": "vite build --config apps/showcase/vite.config.ts",

@@ -1,7 +1,7 @@
 // Хозяин сайта: видит инструменты разработчика и пути людей. Становятся им по одноразовому ключу.
 import { need } from '../fault.ts'
 import type { Store } from '../store/store.ts'
-import { fingerprint, looksLikeKey } from './keys.ts'
+import { fingerprint, looksLikeKey, newKey } from './keys.ts'
 
 export class Admins {
   private readonly store: Store
@@ -21,6 +21,24 @@ export class Admins {
   }
   revoke(user: number): void {
     this.store.run('DELETE FROM admins WHERE user = ?', user)
+  }
+
+  /** Ключ для скрипта: открывает только замечания. Новый заменяет прежний. */
+  makeRemarkKey(user: number): string {
+    const key = newKey()
+    this.store.run(
+      'INSERT INTO remark_keys (user, hash) VALUES (?, ?) ON CONFLICT (user) DO UPDATE SET hash = excluded.hash',
+      user,
+      fingerprint(key),
+    )
+    return key
+  }
+  /** Забрали права хозяина: ключ тоже не работает. */
+  opensRemarks(key: string | undefined): boolean {
+    return (
+      looksLikeKey(key) &&
+      !!this.store.one('SELECT 1 FROM remark_keys JOIN admins USING (user) WHERE hash = ?', fingerprint(key))
+    )
   }
 
   /** Ключ срабатывает один раз. */
