@@ -38,6 +38,11 @@ function isOwnName(name: string, lan: boolean): boolean {
   return lan && (NETWORK_ADDRESS.test(name) || name === computer || name === `${computer}.local`)
 }
 
+const LOCAL_SITE = /^(localhost|127\.0\.0\.1|\[::1\]|.+\.localhost)$/
+/** Пароль от чужого сайта можно принять: по открытой сети его прочтёт любой сосед. */
+export const isPrivate = ({ secure, site }: { secure: boolean; site: string }): boolean =>
+  secure || LOCAL_SITE.test(new URL(site).hostname)
+
 /** Адрес для ограничения частоты. У IPv6 берём сеть: внутри неё человек меняет адреса как хочет. */
 export function addressOf(req: IncomingMessage, { proxy }: Pick<Access, 'proxy'>): string {
   const direct = req.socket.remoteAddress ?? ''

@@ -12,17 +12,18 @@ const IV = 12
 const TAG = 16
 
 const lockOf = (key: string) => Buffer.from(hkdfSync('sha256', key, 'tropa_f', 'fox login', 32))
-function close(key: string, login: Login): Buffer {
+/** Закрывает ключом из cookie. Так же закрыто всё, что копии сервера говорят друг другу о Fox. */
+export function close(key: string, content: object): Buffer {
   const iv = randomBytes(IV)
   const cipher = createCipheriv(CIPHER, lockOf(key), iv)
-  const text = Buffer.concat([cipher.update(JSON.stringify(login), 'utf8'), cipher.final()])
+  const text = Buffer.concat([cipher.update(JSON.stringify(content), 'utf8'), cipher.final()])
   return Buffer.concat([iv, cipher.getAuthTag(), text])
 }
-function open(key: string, box: Uint8Array): Login {
+export function open<T>(key: string, box: Uint8Array): T {
   const decipher = createDecipheriv(CIPHER, lockOf(key), box.subarray(0, IV))
   decipher.setAuthTag(box.subarray(IV, IV + TAG))
   const text = Buffer.concat([decipher.update(box.subarray(IV + TAG)), decipher.final()])
-  return JSON.parse(text.toString('utf8')) as Login
+  return JSON.parse(text.toString('utf8')) as T
 }
 
 export class FoxLogins {
@@ -41,7 +42,7 @@ export class FoxLogins {
     if (now - row.seen > DAY)
       this.store.run('UPDATE fox_logins SET seen = ? WHERE hash = ?', now, fingerprint(key))
     try {
-      return open(key, row.box)
+      return open<Login>(key, row.box)
     } catch {
       // Запись испорчена, толку от неё нет.
       this.forget(key)

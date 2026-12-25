@@ -105,6 +105,8 @@ const ASKS: Record<string, string> = {
   'POST /api/auth/admin': 'Стал хозяином сайта',
   'POST /api/fox/logout': 'Выход из Fox',
   'POST /api/fox/forget': 'Забыл вход в Fox',
+  'POST /api/ogs/login': 'Вход в OGS',
+  'POST /api/ogs/logout': 'Выход из OGS',
   'POST /api/feedback': 'Замечание',
   'POST /api/fox/login': 'Вход в Fox',
   'POST /api/fox/do': 'Действие на Fox',

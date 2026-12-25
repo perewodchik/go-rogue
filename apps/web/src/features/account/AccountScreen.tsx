@@ -21,11 +21,13 @@ export interface AccountScreenProps {
   brief: ReactNode
   /** Мастерская: чем играют. */
   studio: ReactNode
+  /** Открыть файл записи: строка под списком партий. */
+  sgf: ReactNode
   /** Открыть форму замечания. */
   onNote(): void
 }
 
-export function AccountScreen({ tab, kind, skills, advice, brief, studio, onNote }: AccountScreenProps) {
+export function AccountScreen({ tab, kind, skills, advice, brief, studio, sgf, onNote }: AccountScreenProps) {
   const { t } = useI18n()
   if (tab === 'login' || tab === 'join')
     return (
@@ -54,7 +56,7 @@ export function AccountScreen({ tab, kind, skills, advice, brief, studio, onNote
         onChange={change}
       />
       {active === 'home' && <Home advice={advice} skills={brief} />}
-      {active === 'games' && <GamesLog kind={kind} />}
+      {active === 'games' && <GamesLog kind={kind} sgf={sgf} />}
       {active === 'skills' && skills}
       {active === 'studio' && studio}
       {active === 'settings' && <SettingsPage onNote={onNote} />}

@@ -5,6 +5,7 @@ import { need } from '../fault.ts'
 import type { Untrusted } from '../http/messages.ts'
 import { openStream, tell } from '../http/stream.ts'
 import type { Login } from './enter.ts'
+import { EMPTY_VIEW, type FoxDesk, type LoginSource } from './desk.ts'
 import type { FoxLogins } from './FoxLogins.ts'
 import { FoxSession } from './FoxSession.ts'
 import type { Address } from './Link.ts'
@@ -24,21 +25,10 @@ interface Guest {
   told: string
   /** Под каким именем вход запомнен. */
   saved: string | null
-  /** typed: пароль набрали. keep: и просили запомнить, когда подойдёт. saved: взяли запомненный. */
-  source: 'typed' | 'keep' | 'saved'
+  source: LoginSource
 }
 
-const EMPTY: Omit<FoxView, 'now' | 'status' | 'saved'> = {
-  step: null,
-  flaw: null,
-  user: null,
-  halls: [],
-  search: null,
-  missed: null,
-  game: null,
-}
-
-export class Foxes {
+export class Foxes implements FoxDesk {
   private readonly entry: Address | null
   private readonly logins: FoxLogins
   private readonly guests = new Map<string, Guest>()
@@ -59,7 +49,6 @@ export class Foxes {
     for (const timer of guest.timers.splice(0)) clearTimeout(timer)
     tell(res, this.view(guest))
   }
-  /** isKept: запомнить вход, если пароль подойдёт. */
   enter(key: string, login: Login, isKept: boolean): void {
     this.start(key, login, isKept ? 'keep' : 'typed')
   }
@@ -77,7 +66,7 @@ export class Foxes {
     guest.source = 'typed'
     this.changed(guest)
   }
-  private start(key: string, login: Login, source: Guest['source']): void {
+  private start(key: string, login: Login, source: LoginSource): void {
     need(this.entry, 'none', 404)
     const guest = this.guest(key)
     const isOnline = ({ session }: Guest) => !!session && !session.isOff
@@ -133,7 +122,7 @@ export class Foxes {
   }
   private view({ session, saved }: Guest): FoxView {
     if (session) return { ...session.view(), saved }
-    return { ...EMPTY, now: Date.now(), status: this.entry ? 'off' : 'closed', saved }
+    return { ...EMPTY_VIEW, now: Date.now(), status: this.entry ? 'off' : 'closed', saved }
   }
   /** Перемен за раз бывает много, а событие одно. */
   private changed(guest: Guest): void {

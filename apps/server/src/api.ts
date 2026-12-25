@@ -10,6 +10,7 @@ import { sendJson } from './http/messages.ts'
 import type { Request } from './http/request.ts'
 import { checkSameSite, findRoute, readBody, type Routes } from './http/router.ts'
 import { journeyRoutes } from './journey/routes.ts'
+import { ogsRoutes } from './ogs/routes.ts'
 import { infoRoutes } from './info.ts'
 import type { Services } from './services.ts'
 import type { Settings } from './settings.ts'
@@ -23,6 +24,7 @@ export function createApi(services: Services, settings: Settings) {
     ...feedbackRoutes(services),
     ...journeyRoutes(services),
     ...foxRoutes(services),
+    ...ogsRoutes(services),
     ...adviceRoutes(services),
   }
 

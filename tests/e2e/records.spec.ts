@@ -73,7 +73,7 @@ test('А-3 А-4 сорок партий приходят по 30, запись �
 })
 
 test('Л-16 файл SGF: ползунок, клавиши, игра с любого хода, строка в истории', async ({ browser }) => {
-  const page = await device(browser, 'play/live')
+  const page = await device(browser, 'me/games')
   const table = new Table(page)
   const file = page.locator('input[type=file]')
   await file.setInputFiles(upload('не запись'))
@@ -108,13 +108,13 @@ test('Л-16 файл SGF: ползунок, клавиши, игра с любо
 })
 
 test('Л-16 невозможный ход из записи встаёт на доску', async ({ browser }) => {
-  const page = await device(browser, 'play/live')
+  const page = await device(browser, 'me/games')
   await page.locator('input[type=file]').setInputFiles(upload(ODD_SGF))
   const table = new Table(page)
   await page.keyboard.press('End')
   await expect(table.sheet.getByText('Ход 5 из 5')).toBeVisible()
   await table.button('Готово').click()
-  await expect(page.getByRole('heading', { name: 'Записи из Fox и других программ' })).toBeVisible()
+  await expect(page.getByText('Открыть файл SGF')).toBeVisible()
 })
 
 test('А-4 нет такой партии', async ({ browser }) => {

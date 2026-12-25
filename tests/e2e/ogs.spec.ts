@@ -3,6 +3,8 @@ import type { Page } from '@playwright/test'
 import { expect, test } from '../support/fixtures.ts'
 import { keepFonts, prepare } from '../support/browser.ts'
 import { FakeOgs, LOGGED } from '../support/fake-ogs.ts'
+import { FakeOgsSite, OGS_LOGIN, OGS_SESSION } from '../support/fake-ogs-site.ts'
+import { portFor, startServer } from '../support/server.ts'
 import { Table } from '../support/table.ts'
 
 async function enter(page: Page, site: string, isLogged = true): Promise<FakeOgs> {
@@ -159,22 +161,67 @@ test('Л-15 чужая партия: живая доска в списке и п
   await expect(page.getByRole('heading', { name: 'Сейчас играют' })).toBeVisible()
 })
 
-test('Л-14 вход: код приложения, уход на OGS и возвращение', async ({ page, site }) => {
-  const ogs = await enter(page, site, false)
-  await page.getByLabel('Вставьте сюда Client id, он не секретный').fill('my-code')
-  await button(page, 'Дальше').click()
-  const sent = page.waitForRequest(/oauth2\/authorize/)
-  await button(page, 'Войти через OGS').click()
-  const query = new URL((await sent).url()).searchParams
-  expect(query.get('client_id')).toBe('my-code')
-  expect(query.get('code_challenge_method')).toBe('S256')
-  await page.goto(`${site}?code=abc&state=${encodeURIComponent(query.get('state')!)}`)
-  await expect(page.getByRole('heading', { name: 'Быстрая партия' })).toBeVisible()
-  await expect(page).toHaveURL(/#play\/live$/)
-  expect(ogs.asked).toContain('POST /oauth2/token/')
-  await button(page, 'Выйти').click()
-  await expect(button(page, 'Войти через OGS')).toBeVisible()
+test('Л-14 вход логином и паролем, свои партии и выход', async ({ browser }, info) => {
+  const ogs = new FakeOgs()
+  const far = await FakeOgsSite.open((path) => ogs.answer(path))
+  const server = await startServer(portFor(info), { which: 'new', env: { TROPA_OGS: far.address } })
+  const context = await browser.newContext({ reducedMotion: 'reduce', locale: 'ru-RU' })
+  try {
+    await keepFonts(context)
+    await ogs.attach(context)
+    const page = await context.newPage()
+    await prepare(page, { lang: 'ru' })
+    await page.goto(`${server.url}#play/live`)
+    await expect(page.getByText(/Client/)).toHaveCount(0)
+    await expect(page.getByText(/Пароль уходит на OGS через наш сервер/)).toBeVisible()
 
-  await page.goto(`${site}?code=abc&state=foreign`)
-  await expect(page.getByText('Вход начали в другом окне. Попробуйте ещё раз.')).toBeVisible()
+    const password = page.getByRole('textbox', { name: 'Пароль OGS' })
+    await button(page, 'Войти в OGS').click()
+    await expect(page.getByLabel('Логин OGS')).toBeFocused()
+    await page.getByLabel('Логин OGS').fill(OGS_LOGIN.name)
+    await password.fill('nope')
+    await button(page, 'Войти в OGS').click()
+    await expect(page.getByText('Логин или пароль не подходят.')).toBeVisible()
+    await password.fill(OGS_LOGIN.password)
+    await page.keyboard.press('Enter')
+
+    await expect(page.getByRole('heading', { name: 'Быстрая партия' })).toBeVisible()
+    await expect(button(page, /Boris, 9×9.*Ваш ход/)).toBeVisible()
+    await expect(button(page, 'Найти соперника')).toBeEnabled()
+    // Соединение начали заново, уже от своего имени.
+    await expect.poll(() => ogs.last('authenticate')).toMatchObject({ jwt: 'jwt-1' })
+    const kept = await page.evaluate(() => JSON.stringify(localStorage) + document.cookie)
+    for (const secret of [OGS_LOGIN.password, OGS_SESSION]) expect(kept).not.toContain(secret)
+
+    await page.reload()
+    await expect(button(page, 'Найти соперника')).toBeEnabled()
+    await button(page, 'Выйти').click()
+    await expect(page.getByLabel('Логин OGS')).toBeVisible()
+    await expect.poll(() => far.heard.at(-1)?.what).toBe('GET /api/v0/logout')
+
+    // OGS закрыл вход сам: просим войти снова.
+    await page.getByLabel('Логин OGS').fill(OGS_LOGIN.name)
+    await password.fill(OGS_LOGIN.password)
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('heading', { name: 'Быстрая партия' })).toBeVisible()
+    far.isKept = false
+    await page.reload()
+    await expect(page.getByLabel('Логин OGS')).toBeVisible()
+  } finally {
+    await context.close()
+    await server.stop()
+    far.close()
+  }
+})
+
+test('Л-14 прежний вход через приложение OGS работает, ключ продлевается', async ({ page, site }) => {
+  const ogs = await enter(page, site)
+  await expect(button(page, 'Найти соперника')).toBeEnabled()
+  await page.evaluate(
+    (text) => localStorage.setItem('tropa.ogs', text),
+    JSON.stringify({ ...LOGGED, till: 1 }),
+  )
+  await page.reload()
+  await expect(button(page, 'Найти соперника')).toBeEnabled()
+  expect(ogs.asked).toContain('POST /oauth2/token/')
 })

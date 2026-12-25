@@ -3,6 +3,8 @@ import { mkdtempSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { makeFoxTables, neonFoxMail } from './fox/neon-mail.ts'
+import { readFoxAddress } from '../fox/settings.ts'
 import { makeTables, neonAsk, neonLedger, neonRun } from './neon.ts'
 import { NeonRemarks } from './NeonRemarks.ts'
 import { type CloudListener, openCloud } from './server.ts'
@@ -12,8 +14,12 @@ async function start(): Promise<CloudListener> {
   if (!connection) throw new Error('Нет DATABASE_URL: подключите к проекту базу Neon')
   const ask = neonAsk(connection)
   await makeTables(ask)
+  await makeFoxTables(ask)
   const folder = mkdtempSync(join(tmpdir(), 'tropa-'))
-  return openCloud({ folder, ledger: neonLedger(ask), remarks: new NeonRemarks(ask), journey: neonRun(ask) })
+  // Копий здесь несколько, но сеансы Fox это умеют: выключить его можно только явно.
+  const fox = { entry: readFoxAddress(process.env['TROPA_FOX'], false), mail: neonFoxMail(ask) }
+  const [ledger, remarks, journey] = [neonLedger(ask), new NeonRemarks(ask), neonRun(ask)]
+  return openCloud({ folder, ledger, remarks, journey, fox })
 }
 
 let server: Promise<CloudListener> | undefined

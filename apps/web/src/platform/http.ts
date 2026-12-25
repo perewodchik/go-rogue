@@ -43,6 +43,7 @@ const QUIET_ONES: readonly Endpoint[] = [
   'POST /api/journey',
   'POST /api/history',
   'POST /api/advice',
+  'POST /api/ogs/ask',
 ]
 
 function addressOf(path: string, { id = '', query = {} }: Extra): string {

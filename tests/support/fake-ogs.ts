@@ -123,7 +123,7 @@ export class FakeOgs {
       this.say('active-bots', BOTS)
     })
   }
-  private answer(path: string): object | null {
+  answer(path: string): object | null {
     if (path === '/oauth2/token/') return { access_token: 'fresh-token', refresh_token: 'r', expires_in: 3e6 }
     if (path === '/api/v1/ui/config') return { user_jwt: 'jwt', user: { ...ME, anonymous: false } }
     if (path === '/api/v1/ui/overview')

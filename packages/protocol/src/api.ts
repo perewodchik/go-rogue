@@ -6,6 +6,7 @@ import type { FoxAction, FoxLogin } from './fox.ts'
 import type { GameAction, GameBrief, GameView, Introduction, NewGame } from './game.ts'
 import type { HistoryItem, HistoryKind, HistoryNote, OpenRecord } from './history.ts'
 import type { NewSteps, Visit, VisitSteps } from './journey.ts'
+import type { OgsAccount, OgsAnswer, OgsAsk, OgsLogin } from './ogs.ts'
 import type { Guest, Registration, StoredState, User } from './people.ts'
 import type { SavedState } from './state.ts'
 
@@ -91,6 +92,11 @@ export interface Api {
   'POST /api/fox/forget': Route<Nothing, Nothing>
   'POST /api/fox/logout': Route<Nothing, Nothing>
   'POST /api/fox/do': Route<FoxAction, Nothing>
+
+  /** Пароль уходит только на OGS, у нас не хранится. */
+  'POST /api/ogs/login': Route<OgsLogin, { user: OgsAccount }>
+  'POST /api/ogs/logout': Route<Nothing, Nothing>
+  'POST /api/ogs/ask': Route<OgsAsk, OgsAnswer>
 
   /** Подсказка сильной программы. */
   'POST /api/advice': Route<AdviceRequest, AdviceAnswer>

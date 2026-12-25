@@ -9,7 +9,7 @@ import { FoxPane } from '../features/fox/index.ts'
 import { FriendPane } from '../features/friend/index.ts'
 import { OgsPane } from '../features/ogs/index.ts'
 import { PlayScreen } from '../features/play/index.ts'
-import { SgfCard } from '../features/records/index.ts'
+import { SgfLine } from '../features/records/index.ts'
 import { SkillsAdvice, SkillsBrief, SkillsScreen } from '../features/skills/index.ts'
 import { StudioScreen } from '../features/studio/index.ts'
 import { TrailScreen } from '../features/trail/index.ts'
@@ -21,12 +21,7 @@ const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) =
   book: ({ place }) => <BookScreen place={place} />,
   drills: () => <DrillsScreen />,
   play: ({ section }) => (
-    <PlayScreen
-      section={section}
-      friend={<FriendPane />}
-      live={<OgsPane records={<SgfCard />} />}
-      fox={<FoxPane />}
-    />
+    <PlayScreen section={section} friend={<FriendPane />} live={<OgsPane />} fox={<FoxPane />} />
   ),
   dev: ({ tool, page }) => <DevScreen tools={DEV_TOOLS} tool={tool} page={page} />,
   account: ({ tab, kind }) => (
@@ -37,6 +32,7 @@ const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) =
       advice={<SkillsAdvice />}
       brief={<SkillsBrief />}
       studio={<StudioScreen />}
+      sgf={<SgfLine />}
       onNote={openFeedback}
     />
   ),
