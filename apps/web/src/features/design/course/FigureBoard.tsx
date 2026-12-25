@@ -1,0 +1,130 @@
+// Рисунок занятия: доска, подпись и ходы, которые можно показать.
+import { type BoardView, type Mark, wholeBoard } from '@tropa/board'
+import { Icon, type IconName } from '@tropa/ui'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { PlainBoard } from '../../../table/index.ts'
+import styles from './course.module.css'
+import type { Figure } from './lesson.ts'
+import { type Frame, framesOf, lastPoint, toPoint } from './positions.ts'
+
+/** Столько ход стоит на доске, пока не появится следующий. */
+const PAUSE = 1100
+
+export function FigureBoard({ figure }: { figure: Figure }) {
+  const { setup, line, letters, caption } = figure
+  const frames = useMemo(() => framesOf(setup, line), [setup, line])
+  const [at, setAt] = useState(0)
+  const [isRunning, setRunning] = useState(false)
+  const count = frames.length - 1
+  useEffect(() => {
+    if (!isRunning) return
+    const timer = setTimeout(
+      () => {
+        setAt(at + 1)
+        if (at + 1 >= count) setRunning(false)
+      },
+      at ? PAUSE : PAUSE / 3,
+    )
+    return () => clearTimeout(timer)
+  }, [isRunning, at, count])
+  const go = (to: number) => {
+    setRunning(false)
+    setAt(to)
+  }
+  const toggle = () => {
+    if (at >= count) setAt(0)
+    setRunning(!isRunning)
+  }
+  const step = (name: IconName, label: string, disabled: boolean, to: number) => (
+    <button type="button" aria-label={label} title={label} disabled={disabled} onClick={() => go(to)}>
+      <Icon name={name} />
+    </button>
+  )
+  const [icon, label] = playLook(isRunning, at >= count)
+  return (
+    <figure className={styles['figure']}>
+      <LessonBoard frames={frames} at={at} setup={setup} label={caption} {...(letters && { letters })} />
+      <figcaption>{caption}</figcaption>
+      {count > 0 && (
+        <div className={styles['player']} role="group" aria-label="Ходы на доске">
+          {step('stepBack', 'Ход назад', !at, at - 1)}
+          <button type="button" className={styles['run']} onClick={toggle}>
+            <Icon name={icon} />
+            {label}
+          </button>
+          {step('stepForward', 'Ход вперёд', at >= count, at + 1)}
+          <span>{`${at} из ${count}`}</span>
+        </div>
+      )}
+    </figure>
+  )
+}
+
+const playLook = (isRunning: boolean, isOver: boolean): [IconName, string] =>
+  isRunning ? ['pause', 'Пауза'] : isOver ? ['replay', 'Ещё раз'] : ['play', 'Показать']
+
+interface LessonBoardProps {
+  frames: Frame[]
+  at: number
+  setup: string
+  label: string
+  letters?: Readonly<Record<string, string>>
+  /** Метка на показанном ходе вместо номера. */
+  verdict?: 'good' | 'cross' | 'last'
+  onPick?(point: string): void
+}
+
+/** Доска 19×19 с координатами. Ход вперёд ставит камень, любой другой переход меняет позицию сразу. */
+export function LessonBoard({ frames, at, setup, label, letters, verdict, onPick }: LessonBoardProps) {
+  const [view, setView] = useState<BoardView | null>(null)
+  const shown = useRef<Frame>(undefined)
+  useEffect(() => view?.setView(wholeBoard(19)), [view])
+  useEffect(() => {
+    if (!view) return
+    const { black, white, move } = frames[at]!
+    const marks = marksOf()
+    const isNext = at > 0 && shown.current === frames[at - 1]
+    shown.current = frames[at]!
+    if (!isNext || !move) {
+      view.setStones(black, white)
+      return view.marks(marks)
+    }
+    let isOld = false
+    void view.place(move.point, move.color, { last: false }).then(() => {
+      if (isOld) return
+      view.setStones(black, white)
+      view.marks(marks)
+    })
+    return () => {
+      isOld = true
+    }
+
+    function marksOf(): Mark[] {
+      const stones = new Set([...black, ...white])
+      const played = frames.slice(1, at + 1).flatMap(({ move }) => move ?? [])
+      const free = Object.entries(letters ?? {}).map(([name, text]) => ({ point: toPoint(name), text }))
+      return [
+        { point: lastPoint(setup), kind: 'ring' },
+        ...played.map(({ point }, i): Mark =>
+          verdict ? { point, kind: verdict } : { point, kind: 'text', text: String(i + 1) },
+        ),
+        ...free
+          .filter(({ point }) => !stones.has(point))
+          .map(({ point, text }): Mark => ({ point, kind: 'text', text })),
+      ]
+    }
+  }, [view, frames, at, setup, letters, verdict])
+  return (
+    <div
+      role="img"
+      aria-label={label}
+      className={styles['board']}
+      onClick={({ clientX, clientY }) => {
+        const point = view?.pick(clientX, clientY)
+        if (point) onPick?.(point)
+      }}
+    >
+      <PlainBoard ref={setView} className={styles['canvas']} coords pad={28} />
+    </div>
+  )
+}

@@ -1,0 +1,38 @@
+// Ходы записаны как на доске с координатами, а доска ждёт пункты двумя буквами.
+import { Board, type Color, type Move, type Point, pointAt } from '@tropa/go'
+
+const SIZE = 19
+/** Буквы I на доске нет: её путают с единицей. */
+const COLUMNS = 'ABCDEFGHJKLMNOPQRST'
+
+export const toPoint = (name: string): Point =>
+  pointAt(COLUMNS.indexOf(name[0]!), SIZE - Number(name.slice(1)))
+
+export interface Frame {
+  black: Point[]
+  white: Point[]
+  /** Нет: начальная позиция рисунка. */
+  move?: { point: Point; color: Color }
+}
+export const lastPoint = (setup: string): Point => toPoint(setup.split(' ').at(-1)!)
+
+/** Позиция рисунка и доска после каждого показанного хода. */
+export function framesOf(setup: string, line = ''): Frame[] {
+  const board = Board.from({ size: SIZE, black: [], white: [] })
+  const before = setup.split(' ')
+  const colorAt = (i: number): Color => (i % 2 ? 'W' : 'B')
+  const play = (name: string, i: number): Move & { point: Point } => {
+    const move = { color: colorAt(i), point: toPoint(name) }
+    if (!board.play(move).ok) throw new Error(`Так пойти нельзя: ${name}`)
+    return move
+  }
+  before.forEach(play)
+  const names = line ? line.split(' ') : []
+  return [
+    board.stones(),
+    ...names.map((name, i) => {
+      const move = play(name, before.length + i)
+      return { ...board.stones(), move }
+    }),
+  ]
+}

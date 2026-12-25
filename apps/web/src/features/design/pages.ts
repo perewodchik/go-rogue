@@ -4,6 +4,7 @@ import { BoardPage } from './board/BoardPage.tsx'
 import { CardsPage } from './cards/CardsPage.tsx'
 import { ColorPage } from './color/ColorPage.tsx'
 import { ControlsPage } from './controls/ControlsPage.tsx'
+import { CoursePage } from './course/CoursePage.tsx'
 import { IconsPage } from './icons/IconsPage.tsx'
 import { MotionPage } from './motion/MotionPage.tsx'
 import { ShapePage } from './shape/ShapePage.tsx'
@@ -65,5 +66,11 @@ export const PAGES: readonly DesignPage[] = [
     name: 'Доска и сцены',
     about: 'Стенд для доски, камней, меток и столов. Ваши настройки он не меняет.',
     Content: BoardPage,
+  },
+  {
+    id: 'course',
+    name: 'Курс',
+    about: 'Черновик: как выглядит курс и одно его занятие с подробной теорией. В игре его пока нет.',
+    Content: CoursePage,
   },
 ]

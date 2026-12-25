@@ -1,0 +1,299 @@
+.lessons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--s-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: lesson;
+}
+
+.lessons li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-content: start;
+  gap: var(--s-4) var(--s-14);
+  padding: var(--s-16);
+  border-radius: var(--r-20);
+  background: var(--paper2);
+  counter-increment: lesson;
+}
+
+.lessons li::before {
+  display: grid;
+  grid-row: 1 / 3;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-round);
+  background: var(--paper);
+  font: 800 var(--t-lead) / 1 var(--font-display);
+  content: counter(lesson);
+}
+
+.lessons .done::before {
+  background: var(--cloth);
+  color: var(--cloth-ink);
+}
+
+.lessons .now {
+  box-shadow: inset 0 0 0 var(--ring-4) var(--accent);
+}
+
+.lessons .now::before {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.lessons p {
+  color: var(--soft);
+  font-size: var(--t-ui);
+  line-height: 1.4;
+}
+
+.lesson {
+  scroll-margin-top: 128px;
+}
+
+.theory,
+.theory > section {
+  display: grid;
+  gap: var(--s-28);
+}
+
+.theory {
+  gap: var(--s-40);
+}
+
+.theory > section + section {
+  padding-top: var(--s-32);
+  border-top: 2px solid var(--line);
+}
+
+.theory h3 {
+  font: 800 var(--t-title-m) / 1.2 var(--font-display);
+  text-wrap: balance;
+}
+
+.theory header {
+  max-width: 760px;
+}
+
+.theory p {
+  margin-top: var(--s-12);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.theory dl {
+  display: grid;
+  gap: var(--s-14);
+  margin: var(--s-20) 0 0;
+}
+
+.theory dl > div {
+  padding-left: var(--s-16);
+  border-left: 4px solid var(--accent);
+}
+
+.theory dt {
+  font-weight: 800;
+}
+
+.theory dd {
+  max-width: 760px;
+  margin: var(--s-2) 0 0;
+  line-height: 1.5;
+}
+
+.theory dd::first-letter {
+  text-transform: uppercase;
+}
+
+/* Доска слева, заголовок и слова справа. На узком экране подряд: заголовок, доска, слова. */
+.row {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  align-items: start;
+  gap: 0 var(--s-32);
+}
+
+.row > .figure,
+.row > .board {
+  grid-row: 1 / 3;
+  grid-column: 1;
+}
+
+.row h4 {
+  margin: 0;
+  font: 800 var(--t-title-s) / 1.25 var(--font-display);
+  text-wrap: balance;
+}
+
+.row > .good {
+  color: var(--ok);
+}
+
+.row > .bad {
+  color: var(--bad);
+}
+
+.figure {
+  margin: 0;
+}
+
+.board {
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* У доски толстый край и тень: подпись от неё отходит. */
+.figure figcaption {
+  margin-top: var(--s-20);
+  font-size: var(--t-ui);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-12);
+}
+
+.player button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  border-radius: var(--r-12);
+  background: var(--paper2);
+}
+
+.player button:disabled {
+  color: color-mix(in srgb, var(--ink) 34%, var(--paper2));
+}
+
+.player svg {
+  width: 24px;
+  height: 24px;
+}
+
+.player .run {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-8);
+  min-width: 148px;
+  padding: 0 var(--s-16) 0 var(--s-12);
+  background: var(--cloth);
+  color: var(--cloth-ink);
+  font-weight: 800;
+}
+
+.player span {
+  margin-left: var(--s-8);
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.practice {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-16);
+}
+
+.practice > p {
+  color: var(--soft);
+  font-size: var(--t-ui);
+}
+
+.practice ul {
+  display: grid;
+  gap: var(--s-10);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.practice li button {
+  --mark: var(--line);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-14);
+  width: 100%;
+  padding: var(--s-14) var(--s-16);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  text-align: left;
+}
+
+.practice li button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 var(--ring-3) var(--mark);
+}
+
+.practice li .good {
+  --mark: var(--ok);
+}
+
+.practice li .fine {
+  --mark: var(--accent);
+}
+
+.practice li .weak {
+  --mark: var(--bad);
+}
+
+.practice li b {
+  flex: none;
+  font: 800 var(--t-lead) / 1.3 var(--font-display);
+}
+
+.practice li small {
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.practice li em {
+  display: block;
+  margin-top: var(--s-6);
+  font-style: normal;
+  line-height: 1.45;
+}
+
+.checks {
+  display: grid;
+  gap: var(--s-14);
+  max-width: 760px;
+  margin: 0;
+  padding-left: var(--s-24);
+}
+
+.checks li::marker {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+@media (max-width: 1239px) {
+  .row {
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-16);
+  }
+
+  .row > .figure,
+  .row > .board {
+    grid-row: auto;
+    width: min(100%, 520px);
+  }
+}
