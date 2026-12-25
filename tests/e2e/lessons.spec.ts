@@ -21,8 +21,6 @@ for (const { id, index } of steps)
       await passStep(table, step, lesson.views[i]!)
     }
     await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()
-    if (lesson.steps.some((step) => step.kind !== 'show'))
-      await expect(table.sheet.getByText('Всё с первого раза.')).toBeVisible()
     const done = await page.evaluate(() => JSON.parse(localStorage.getItem('tropa.v1')!).done)
     expect(done[id]).toBe(1)
   })

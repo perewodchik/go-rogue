@@ -169,3 +169,20 @@ test('Л-5 связь пропала: об этом сказано', async ({ br
   server = await startServer(port, { keep: true })
   await expect(black.sheet.getByText('Ваш ход.')).toBeVisible({ timeout: 15_000 })
 })
+
+test('на телефоне условия и кнопка помещаются на экран', async ({ browser }) => {
+  const host = await visitor(browser, `${server.url}#play/friend`)
+  for (const width of [402, 375, 320]) {
+    await host.setViewportSize({ width, height: 812 })
+    const make = host.getByRole('button', { name: 'Создать ссылку' })
+    await expect(make).toBeVisible()
+    if (process.env['TROPA_SNAP']) await host.screenshot({ path: `.work/snap/t-friend-${width}.png` })
+    const wide = await host.getByRole('main').evaluate((el) => el.scrollWidth - el.clientWidth)
+    expect(wide, 'вбок не выезжает').toBeLessThanOrEqual(0)
+    const low = async () => {
+      const { y, height } = (await make.boundingBox())!
+      return y + height
+    }
+    if (width > 320) await expect.poll(low, 'кнопка над меню').toBeLessThanOrEqual(812 - 70)
+  }
+})

@@ -104,3 +104,19 @@ test('Fox', async ({ browser }, info) => {
     await fox.close()
   }
 })
+
+test('задание прилипло к низу листа, вокруг него бумага', async ({ open, page }) => {
+  await page.setViewportSize({ width: 375, height: 560 })
+  await startStep(open, '0.01')
+  const table = new Table(page)
+  const act = table.sheet.getByText('Поставьте чёрный камень')
+  await expect(act).toBeVisible()
+  await expect.poll(() => table.sheet.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(20)
+  await snap(table, 'act')
+  // Что нарисовано на 5 пикселей выше строки: бумага самой строки, а не текст под ней.
+  const isPaper = await act.evaluate((el) => {
+    const { left, top, width } = el.getBoundingClientRect()
+    return [2, width / 2, width - 2].every((x) => document.elementFromPoint(left + x, top - 5) === el)
+  })
+  expect(isPaper).toBe(true)
+})

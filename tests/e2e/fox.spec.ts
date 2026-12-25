@@ -44,6 +44,14 @@ test('вход, залы, поиск, партия с подсчётом и за
   await expect(page.getByText('小狐')).toBeVisible()
   await expect(page.getByText('3 дан')).toBeVisible()
 
+  // Пояснения свёрнуты, пока их не откроют.
+  const help = page.getByText('Соперника выбирает Fox')
+  await expect(help).toBeHidden()
+  await page.getByRole('heading', { name: 'Как это проходит' }).click()
+  await expect(help).toBeVisible()
+  await page.getByRole('heading', { name: 'Как это проходит' }).click()
+  await expect(help).toBeHidden()
+
   await page.getByRole('radio', { name: '19×19' }).click()
   await expect(page.getByRole('radio', { name: /Обычная.*5 мин, потом 3 × 30 с/ })).toBeVisible()
   await expect(page.getByText('6543')).toBeVisible()

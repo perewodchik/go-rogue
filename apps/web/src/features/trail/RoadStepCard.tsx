@@ -1,5 +1,5 @@
 // Карточка шага: что внутри, главная кнопка, ссылки. У закрытого сказано, что пройти сначала.
-import { manualIndex, problems, route, topicOfLesson } from '@tropa/content'
+import { manualIndex, route, topicOfLesson } from '@tropa/content'
 import { type Translator, useI18n } from '@tropa/i18n'
 import {
   currentStep,
@@ -56,16 +56,11 @@ function whatFirst(state: Saved, step: RouteStep, { t }: Translator): string {
     n: between,
   })
 }
-/** У соперника здесь лежат его записки, у пройденного урока задачи и учебник. */
+/** У соперника здесь лежат его записки, у пройденного урока учебник. */
 function stepLinks(state: Saved, step: RouteStep, stop: TaggedStop, i18n: Translator): CardAction[] {
   const { t } = i18n
   if (step.kind === 'duel') return stop.notes ? noteLinks(notesOf(state, step.rival).have, i18n) : []
   if (step.kind !== 'lesson' || !isDone(state, step.id)) return []
   const page = topicOfLesson(step.id)?.page
-  return [
-    ...(problems[step.id]
-      ? [{ label: t('Задачи по теме'), run: () => open({ kind: 'problems', lesson: step.id }, step.id) }]
-      : []),
-    ...(page && manualIndex[page] ? [{ label: t('Страница учебника'), run: () => openPage(page) }] : []),
-  ]
+  return page && manualIndex[page] ? [{ label: t('Страница учебника'), run: () => openPage(page) }] : []
 }

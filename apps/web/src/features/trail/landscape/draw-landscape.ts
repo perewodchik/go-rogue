@@ -18,6 +18,7 @@ import { drawBridge, drawWater } from './water.ts'
 /** id отличает заливки: при переходе на странице сразу два пейзажа. */
 export function drawLandscape(district: District, layout: RoadLayout, height: number, id: string): Art {
   const look = looks[district.id]
+  const { soil } = terrains[district.id]
   const ground = groundOf(district, layout, { terrain: terrains[district.id], look, height })
   const crests = crestsOf(ground)
   const land = drawHills(crests, ground, id) + drawWater(ground) + drawRoad(layout, id) + drawBridge(ground)
@@ -28,7 +29,7 @@ export function drawLandscape(district: District, layout: RoadLayout, height: nu
   const { page } = layout.frame
   return (
     `<svg class="scape" width="${page}" height="${height}" viewBox="${ground.left} 0 ${page} ${height}" ` +
-    `aria-hidden="true"><defs>${gradients(id, look.lit ?? 20)}${roadFade(layout, id)}</defs>${land}${grass}${standing.join('')}</svg>`
+    `aria-hidden="true"><defs>${gradients(id, look.lit ?? 20)}${soilFade(soil, id)}${roadFade(layout, id)}</defs>${land}${grass}${standing.join('')}</svg>`
   )
 }
 function placeBranchScenes({ layout, standing }: Ground): void {
@@ -56,6 +57,10 @@ function roadFade({ vista }: RoadLayout, id: string): Art {
     `<stop offset="1" style="stop-color:var(--road)"/></linearGradient>`
   )
 }
+const soilFade = (soil: string, id: string): Art =>
+  `<linearGradient id="soil${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${soil}"/>` +
+  `<stop offset=".45" stop-color="${soil}" stop-opacity=".55"/>` +
+  `<stop offset="1" stop-color="${soil}" stop-opacity="0"/></linearGradient>`
 const gradient = (id: string, stops: [offset: string, color: string][]): Art => {
   const list = stops.map(([offset, color]) => `<stop offset="${offset}" style="stop-color:${color}"/>`)
   return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${list.join('')}</linearGradient>`

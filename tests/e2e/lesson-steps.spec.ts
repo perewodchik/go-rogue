@@ -33,12 +33,11 @@ test('Замечание 21: назад можно с каждого шага, �
   await table.sheet.getByRole('button', ONWARD).click()
   await table.sheet.getByRole('button', ONWARD).click()
   await passSteps(table, '0.02', 4)
-  // Ошибка при повторе ничего не испортила.
-  await expect(table.sheet.getByText('Всё с первого раза.')).toBeVisible()
+  await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()
   expect((await savedIn(page))['fix'] ?? []).toEqual([])
 })
 
-test('Замечание 21: уход назад посреди ошибки её не стирает', async ({ open }) => {
+test('на уроке ошибок не считаем: ни в итоге, ни на повторение', async ({ open }) => {
   const page = await startStep(open, '0.02')
   const table = new Table(page)
   await passSteps(table, '0.02', 0, 3)
@@ -49,8 +48,11 @@ test('Замечание 21: уход назад посреди ошибки е�
   await expect(at(table, 3)).toBeVisible()
   await table.sheet.getByRole('button', ONWARD).click()
   await passSteps(table, '0.02', 3)
-  await expect(table.sheet.getByText('Ошибки ждут на вкладке «Задачи».')).toBeVisible()
-  expect((await savedIn(page))['fix']).toContainEqual({ lesson: '0.02', step: 3 })
+  await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()
+  await expect(table.sheet.getByText(/ошиб|с первого раза/i)).toHaveCount(0)
+  const saved = await savedIn(page)
+  expect(saved['fix'] ?? []).toEqual([])
+  expect(saved['skill']).toHaveProperty(['atari', 'ok', '0.02:3'])
 })
 
 test('Замечания 18 и 21: после урока его можно пройти заново, учебник не спорит с «Дальше»', async ({
@@ -147,9 +149,9 @@ test.describe('Замечание 37: повторённый урок', () => {
     await expect(at(table, 1)).toBeVisible()
   })
 
-  test('вторая кнопка ведёт на ветку', async ({ open }) => {
+  test('кнопка внизу одна, на ветку не зовёт', async ({ open }) => {
     const { table } = await again(open)
-    await table.button(/^На ветку/).click()
-    await expect(table.sheet.getByRole('heading', { name: 'Урок повторён' })).toHaveCount(0)
+    await expect(table.button(/ветку|Задачи/)).toHaveCount(0)
+    await expect(table.button('Страница учебника')).toBeVisible()
   })
 })

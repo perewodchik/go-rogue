@@ -22,7 +22,7 @@ export type Step = LessonStep & {
 export interface StepContext extends Teaching {
   steps: NonNullable<SheetContent['steps']>
   last: boolean
-  /** Сколько раз ошиблись. Уходили назад и вернулись: счёт прежний. */
+  /** Сколько раз ошиблись: со второго показываем верный пункт. Уходили назад и вернулись: счёт прежний. */
   tries: { misses: number }
   /** Шаг уже решён, его решают ещё раз. В прогресс это не идёт. */
   again: boolean
@@ -46,12 +46,12 @@ export function leaveFor(desk: Desk, route: Route): never {
   throw desk.signal.reason
 }
 
-/** Запоминает каждый ответ. */
-export function tellAnswer({ ref }: Step, { mix, again, tries }: StepContext, ok: boolean): void {
+/** Запоминает каждый ответ. На уроке учатся: ошибок там не считаем и на повторение не откладываем. */
+export function tellAnswer({ ref }: Step, { lesson, mix, again, tries }: StepContext, ok: boolean): void {
   if (!ok) tries.misses++
   const { misses } = tries
   if (!ref || again) return
-  if (!ok) addMistake(ref)
+  if (!ok && !lesson) addMistake(ref)
   const first = ok ? !misses : misses === 1
-  record({ type: 'answer', ref, ok, first, hint: ok && misses > 1, mix: !!mix })
+  record({ type: 'answer', ref, ok, first, hint: ok && misses > 1, mix: !!mix, taught: !!lesson })
 }

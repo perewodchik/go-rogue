@@ -27,6 +27,42 @@
   line-height: 1.4;
 }
 
+/* Свёрнутые пояснения. Нажимается вся карточка сверху, вместе с её полями. */
+.fold {
+  margin: calc(-1 * var(--s-16));
+}
+
+.fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-12);
+  padding: var(--s-16);
+  border-radius: var(--r-20);
+  list-style: none;
+  cursor: pointer;
+}
+
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold summary svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  transform: rotate(90deg);
+  transition: transform var(--time-move);
+}
+
+.fold[open] summary svg {
+  transform: rotate(-90deg);
+}
+
+.fold dl {
+  padding: 0 var(--s-16) var(--s-16);
+}
+
 /* Карточка с пояснениями. */
 .hints {
   display: grid;

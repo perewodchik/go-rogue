@@ -43,7 +43,10 @@ test.each(samples.map((sample, i) => ({ ...sample, i })))('навыки как �
   expect(skills).toEqual(
     sample.topics.map((topic) => ({
       ...topic,
-      facts: topic.facts.map(({ ok, met, t, have, need }) => ({ ok, met, t, have, need })),
+      // На уроке ошибок больше не считаем, и слов о первом разе нет.
+      facts: topic.facts.map(({ ok, met, t, have, need }) => {
+        return { ok, met, t: t.replace(/^(Вопросы уроков) с первого раза/, '$1'), have, need }
+      }),
     })),
   )
   expect(chooseMix(state, NOW, 8, seededRandom(7))).toEqual(sample.mix)

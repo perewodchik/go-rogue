@@ -26,7 +26,7 @@ function answersText({ kind, solved, all, have, need }: Rung): Message {
       : { t: 'Нужна победа хотя бы в одной позиции' }
   const v = { k: have, m: need }
   return kind === 'quiz'
-    ? { t: 'Вопросы уроков с первого раза: {k} из {m}', v }
+    ? { t: 'Вопросы уроков: {k} из {m}', v }
     : { t: 'Задачи с первого раза: {k} из {m}', v }
 }
 

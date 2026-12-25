@@ -30,7 +30,6 @@ for (const { id } of added.filter(({ kind }) => kind === 'lesson'))
       await passStep(table, step, views[i]!)
     }
     await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()
-    await expect(table.sheet.getByText('Всё с первого раза.')).toBeVisible()
   })
 
 for (const step of added)

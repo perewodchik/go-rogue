@@ -1,6 +1,7 @@
+/* Можно подстроить: --stepper-button. */
 .stepper {
   display: grid;
-  grid-template-columns: 52px 1fr 52px;
+  grid-template-columns: var(--stepper-button, 52px) 1fr var(--stepper-button, 52px);
   align-items: center;
   padding: var(--s-4);
   border-radius: var(--r-16);

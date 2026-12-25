@@ -17,15 +17,11 @@ test('Т-3 текущий шаг один, до него пройденные, �
   await expect(stone(page, 'Два способа подсчёта и коми. Пока закрыто')).toBeVisible()
 })
 
-test('Т-5 карточка: главная кнопка, задачи по теме, страница учебника', async ({ open }) => {
+test('Т-5 карточка: главная кнопка и страница учебника', async ({ open }) => {
   const page = await open({ state: at('0.07') })
   await stone(page, 'Захват. Пройдено').click()
   await expect(card(page).getByRole('heading', { name: 'Захват' })).toBeVisible()
-  await expect(card(page).getByRole('button')).toHaveText([
-    'Повторить',
-    'Задачи по теме',
-    'Страница учебника',
-  ])
+  await expect(card(page).getByRole('button')).toHaveText(['Повторить', 'Страница учебника'])
   await expect(card(page).getByRole('button').first()).toBeFocused()
   await stone(page, 'Захват. Пройдено').click()
   await expect(card(page)).toBeHidden()
@@ -60,19 +56,6 @@ test('Т-10 можно заглянуть в район, до которого �
   await page.goto(page.url().replace(/#.*/, '#trail/market'))
   await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('Старый рынок')
   await expect(stone(page, 'Лестница. Пока закрыто')).toBeVisible()
-})
-
-test('Т-12 «Следующий шаг» начинает урок, строка ведёт к ошибкам', async ({ open }) => {
-  await test.step('колонка видна от 1240', async () => {
-    const page = await open({ state: at('0.07', { fix: [{ lesson: '0.02', i: 1 }] }) })
-    await page.setViewportSize({ width: 1366, height: 800 })
-    await main(page)
-      .getByRole('button', { name: /1 ошибка на повторение/ })
-      .click()
-    await expect(page.getByText('Захват').first()).toBeVisible()
-    await expect(page).toHaveURL(/#trail$/)
-    await page.keyboard.press('Escape')
-  })
 })
 
 test('Т-12 главная кнопка колонки открывает урок', async ({ open }) => {

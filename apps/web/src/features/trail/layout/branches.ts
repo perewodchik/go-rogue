@@ -79,8 +79,10 @@ function furnish(
   from: BranchStop,
   { label, row, scene, sceneWidth, wide }: Glade,
   { side, x, y }: { side: number; x: number; y: number },
-  { frame: { phone }, sizes }: Ground,
+  { frame, sizes }: Ground,
 ): PlacedBranch {
+  const { phone } = frame
+  const half = halfOf(frame)
   const edge = x - (side * wide) / 2
   const stops = from.branch.stops.map((_, j) => ({
     x: Math.round(
@@ -106,7 +108,12 @@ function furnish(
     },
     board: {
       title: from.branch.name,
-      x: clamp(middle, x - wide / 2 + label.w / 2 + 16, x + wide / 2 - label.w / 2 - 16),
+      // Поляна может зайти за край телефона, дощечка с надписью нет.
+      x: clamp(
+        clamp(middle, x - wide / 2 + label.w / 2 + 16, x + wide / 2 - label.w / 2 - 16),
+        label.w / 2 + 14 - half,
+        half - label.w / 2 - 14,
+      ),
       y: Math.round(y + sizes.branch + 14),
       w: label.w + 28,
     },

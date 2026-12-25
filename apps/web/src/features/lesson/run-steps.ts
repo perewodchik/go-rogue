@@ -53,7 +53,7 @@ export async function runSteps(steps: Step[], teaching: Teaching): Promise<Outco
       else await runAgain(step, context)
       return true
     })
-    if (isNew && memory.result === 'clean' && step.ref) dropMistake(step.ref)
+    if (isNew && !lesson && memory.result === 'clean' && step.ref) dropMistake(step.ref)
     i += passed ? 1 : -1
   }
   desk.state.setState({ back: undefined })

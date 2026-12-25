@@ -21,7 +21,7 @@ export function wordsOf({ aim, task, goal, answers }: SolveStep): Pick<SheetCont
 
 /** Задача: верный ход за ходом, чужие ходы доска делает сама. */
 export async function solve(step: SolveStep, context: StepContext): Promise<Answered> {
-  const { desk, mentor, steps, tries, again } = context
+  const { desk, mentor, lesson, steps, tries, again } = context
   const { table } = desk
   const { t } = i18n.now
   const { answers: me } = step
@@ -61,6 +61,7 @@ export async function solve(step: SolveStep, context: StepContext): Promise<Answ
     table.marks(isHard ? [{ point: key, kind: 'ring' }] : [{ point, kind: 'cross' }])
     card(why, 'bad')
   }
-  const note = tries.misses && !again ? t('Верно. Эта задача ждёт на вкладке «Задачи».') : t('Верно!')
+  const note =
+    tries.misses && !again && !lesson ? t('Верно. Эта задача ждёт на вкладке «Задачи».') : t('Верно!')
   return finishQuestion(step, context, { ...sheet, ...(step.aim && { body: '' }), note })
 }

@@ -1,7 +1,7 @@
 import { maxHandicap } from '@tropa/go'
 import { type Translator, useI18n } from '@tropa/i18n'
 import type { ClockKind } from '@tropa/protocol'
-import { Button, NoteBox, type Option, Segmented, Stepper, TextInput } from '@tropa/ui'
+import { Button, cx, NoteBox, type Option, Segmented, Stepper, TextInput } from '@tropa/ui'
 import { type ReactNode, useState } from 'react'
 import { chosenName, useAccount } from '../../../model/index.ts'
 import { errorText, request } from '../../../platform/index.ts'
@@ -98,20 +98,22 @@ function Terms() {
         value={color}
         onChange={(color) => choose({ color })}
       />
-      <Count
-        label={t('Фора чёрным')}
-        text={handicapText(handicap, i18n)}
-        canLess={handicap > 0}
-        canMore={handicap < maxHandicap(n)}
-        onStep={stepHandicap}
-      />
-      <Count
-        label={t('Коми белым')}
-        text={num(komi)}
-        canLess={komi > 0.5}
-        canMore={komi < 20.5}
-        onStep={stepKomi}
-      />
+      <div className={styles['counts']}>
+        <Count
+          label={t('Фора чёрным')}
+          text={handicapText(handicap, i18n)}
+          canLess={handicap > 0}
+          canMore={handicap < maxHandicap(n)}
+          onStep={stepHandicap}
+        />
+        <Count
+          label={t('Коми белым')}
+          text={num(komi)}
+          canLess={komi > 0.5}
+          canMore={komi < 20.5}
+          onStep={stepKomi}
+        />
+      </div>
       <Choose
         label={t('Время')}
         options={[
@@ -127,9 +129,10 @@ function Terms() {
   )
 }
 
-function Line({ label, children }: { label: string; children: ReactNode }) {
+/** isInline: и на телефоне подпись слева от выбора. */
+function Line({ label, isInline, children }: { label: string; isInline?: boolean; children: ReactNode }) {
   return (
-    <div className={styles['line']}>
+    <div className={cx(styles['line'], isInline && styles['inline'])}>
       <span>{label}</span>
       {children}
     </div>
@@ -143,7 +146,7 @@ interface ChooseProps<Value> {
 }
 function Choose<Value extends string | number>(choice: ChooseProps<Value>) {
   return (
-    <Line label={choice.label}>
+    <Line label={choice.label} isInline>
       <Segmented {...choice} width="fill" />
     </Line>
   )

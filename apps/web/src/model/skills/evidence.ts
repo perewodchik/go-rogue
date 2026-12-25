@@ -78,7 +78,16 @@ function right(evidence: Evidence, at: number): Evidence {
 
 export type NewEvidence =
   | { type: 'lesson'; lesson: string }
-  | { type: 'answer'; ref: ExerciseRef; ok: boolean; first: boolean; hint?: boolean; mix?: boolean }
+  | {
+      type: 'answer'
+      ref: ExerciseRef
+      ok: boolean
+      first: boolean
+      hint?: boolean
+      mix?: boolean
+      /** Ответ на уроке: засчитываем верный, а ошибки не считаем. */
+      taught?: boolean
+    }
   | { type: 'position'; index: number; won: boolean }
   | { type: 'game'; id: string; at: number; cases: Record<string, (0 | 1)[]> }
 
@@ -114,8 +123,8 @@ function add(evidence: Evidence, news: SingleEvidence, at: number): Evidence | n
   if (news.type === 'lesson') return { ...evidence, seen: { ...evidence.seen, [news.lesson]: at } }
   if (news.type === 'position')
     return news.won ? right({ ...evidence, pos: { ...evidence.pos, [news.index]: at } }, at) : null
-  if (!news.first) return null
-  const good = news.ok && !news.hint
+  if (news.taught ? !news.ok : !news.first) return null
+  const good = news.ok && (news.taught || !news.hint)
   const answered = good
     ? right({ ...evidence, ok: { ...evidence.ok, [keyOf(news.ref)]: at } }, at)
     : { ...evidence, k: 0, last: at }

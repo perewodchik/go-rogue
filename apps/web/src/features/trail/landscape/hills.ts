@@ -10,9 +10,15 @@ export const drawHills = (crests: Crest[], ground: Ground, id: string): Art =>
       const { left } = ground
       const outline = `${lineOf(crest, ground)}V${round(low + 90)}H${round(left - 20)}Z`
       const color = `url(#${crest.kind === 'first' ? 'hill0' : 'hill'}${id})`
-      return `${behind(crest, i, ground)}<path fill="${color}" d="${outline}"/>${kerbOf(crest, ground)}`
+      return `${behind(crest, i, ground)}<path fill="${color}" d="${outline}"/>${i ? '' : soilOf(ground, id)}${kerbOf(crest, ground)}`
     })
     .join('')
+
+/** Рисунок не обрывается чертой: его земля понемногу становится нашей. */
+function soilOf({ left, right, layout }: Ground, id: string): Art {
+  const h = layout.frame.phone ? 190 : 280
+  return `<path fill="url(#soil${id})" d="M${round(left)} -2H${round(right)}V${h}H${round(left)}Z"/>`
+}
 
 function lineOf({ lineY }: Crest, { left, right }: Ground, dy = 0): string {
   let path = ''

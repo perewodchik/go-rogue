@@ -1,7 +1,6 @@
 // Книга: полка, записки, учебник, доска с ходами.
 import type { Page } from '@playwright/test'
 import { ALL_NOTES, EMPTY, numberOf, PICTURED, READER } from '../support/book.ts'
-import { passProblem } from '../support/drills.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { finished, RESUME, stateWith } from '../support/matches.ts'
 import { passSteps, savedIn, startStep } from '../support/start.ts'
@@ -249,16 +248,11 @@ test('П-8 с итога партии записка открывается в �
 })
 const notes = (saved: Record<string, unknown>) => saved['notes'] as string[]
 
-test('У-7 с итога урока к задачам темы, оттуда на страницу учебника', async ({ open }) => {
-  // Ветку урока уже пропустили, иначе сначала предложат её.
-  const page = await startStep(open, '0.02', 8, ['skip-0.02'])
+test('У-7 с итога урока на страницу учебника', async ({ open }) => {
+  const page = await startStep(open, '0.02')
   const table = new Table(page)
   await passSteps(table, '0.02', 0)
-  await expect(table.sheet.getByText('Всё с первого раза.')).toBeVisible()
   await expect(table.sheet.getByRole('img', { name: /^Ступень \d из/ })).toBeVisible()
-  await table.button('Задачи по теме').click()
-  await passProblem(table, '0.02', 0)
-  await passProblem(table, '0.02', 1)
   await table.button('Страница учебника').click()
   await expect(page).toHaveURL(/#book\/manual\/atari$/)
   await expect(main(page).getByRole('heading', { level: 1 })).toBeVisible()

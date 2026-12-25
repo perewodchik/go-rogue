@@ -58,14 +58,14 @@ test('29: прочитанная страница засчитана, зовёт
   await expect(main(page).locator('[data-step="0.09"][data-now]')).toHaveCount(1)
 })
 
-test('29: конец урока сам ведёт на ветку, вторая кнопка ведёт мимо', async ({ open }) => {
+test('конец урока ведёт дальше по дороге, мимо ветки', async ({ open }) => {
   const page = await startStep(open, '0.02')
   const table = new Table(page)
   await passSteps(table, '0.02', 0)
   await expect(table.button(/^Дальше: /)).toBeVisible()
-  await table.button('Пропустить и идти дальше').click()
+  await expect(table.button('Пропустить и идти дальше')).toHaveCount(0)
+  await table.button(/^Дальше: /).click()
   await expect(table.sheet.getByRole('img', { name: /^Шаг 1 из/ })).toBeVisible()
-  expect((await savedIn(page))['done']).toHaveProperty(['skip-0.02'], 1)
 })
 
 test('8: название района открывает список всех районов', async ({ open, page }) => {
@@ -122,7 +122,7 @@ test('19: записки соперника считаются под портр
 test('5 и 7: на тропе ничего не выделяется, совета об умении нет', async ({ open }) => {
   const page = await open({ state: before('0.12', [], { fix: [{ lesson: '0.02', i: 1 }] }) })
   await page.setViewportSize({ width: 1440, height: 900 })
-  await expect(main(page).getByText('1 ошибка на повторение')).toBeVisible()
+  await expect(main(page).getByText(/на повторение/)).toHaveCount(0)
   await expect(main(page).getByText(/Сначала шаг/)).toHaveCount(0)
   const board = main(page).getByText('Отработать три приёма')
   await expect(board).toHaveCSS('user-select', 'none')

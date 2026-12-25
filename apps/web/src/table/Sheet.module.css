@@ -338,9 +338,31 @@
     font-size: var(--t-small);
   }
 
+  /* Задание прилипло к низу листа. Вокруг него бумага: текст уходит под неё, а не под саму строку. */
   .stepped > .act {
     position: sticky;
     bottom: 0;
+    z-index: var(--z-content);
+    margin-top: var(--s-2);
+    background: none;
+  }
+
+  .stepped > .act::before,
+  .stepped > .act::after {
+    content: '';
+    position: absolute;
+    z-index: var(--z-under);
+  }
+
+  .stepped > .act::before {
+    inset: calc(-1 * var(--s-8)) calc(-1 * var(--s-14)) calc(-1 * var(--s-10));
+    background: var(--paper);
+  }
+
+  .stepped > .act::after {
+    inset: 0;
+    border-radius: inherit;
+    background: var(--paper2);
   }
 
   .stepped.pinned > .end {

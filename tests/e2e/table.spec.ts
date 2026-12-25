@@ -5,7 +5,7 @@ import { lessonOf } from '../support/lessons.ts'
 import { passSteps, savedIn, startStep } from '../support/start.ts'
 import { Table } from '../support/table.ts'
 
-test('У-4 У-6 неверный ход: видно почему, задача ждёт на повторении', async ({ open }) => {
+test('У-4 У-6 неверный ход: видно почему, со второго раза обведён верный', async ({ open }) => {
   const page = await startStep(open, '0.02')
   const table = new Table(page)
   await passSteps(table, '0.02', 0, 3)
@@ -15,8 +15,7 @@ test('У-4 У-6 неверный ход: видно почему, задача �
   await table.tap('ee')
   await expect(table.sheet.getByText('Соперник занял важный пункт. Он обведён.')).toBeVisible()
   await passSteps(table, '0.02', 3)
-  await expect(table.sheet.getByText('Ошибки ждут на вкладке «Задачи».')).toBeVisible()
-  expect((await savedIn(page))['fix']).toContainEqual({ lesson: '0.02', step: 3 })
+  await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()
 })
 
 test('У-2 вариант мимо: остаётся вопрос и появляется пояснение', async ({ open }) => {

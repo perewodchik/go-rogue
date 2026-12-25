@@ -27,7 +27,7 @@ describe.each(samples.map((sample) => [`${sample.id} ${sample.width}`, sample] a
       const end = road.at(-1)!
       expect(end).toMatchObject({ x: gate.x, y: gate.y - 8 })
       const tail = road.filter(({ l }) => l > (now.stops.at(-1)?.l ?? Infinity))
-      expect(Math.max(...road.map(({ y }) => y))).toBeGreaterThan(gate.y + 60)
+      expect(Math.max(...road.map(({ y }) => y))).toBeGreaterThan(gate.y + (frame.phone ? 36 : 60))
       expect(low).toBeGreaterThan(gate.y + 60)
       for (const { x } of tail) expect(Math.abs(x) + sizes.road / 2).toBeLessThanOrEqual(frame.width / 2)
     })
@@ -46,6 +46,10 @@ describe.each(samples.map((sample) => [`${sample.id} ${sample.width}`, sample] a
         ),
       )
       expect(over.map(({ id }) => id)).toEqual([])
+    })
+    it('дощечки веток целиком на странице', () => {
+      for (const { board } of now.branches)
+        expect(Math.abs(board.x) + board.w / 2, board.title).toBeLessThanOrEqual(frame.width / 2)
     })
     it('новый конец дороги не сдвинул камни', () => {
       const place = ({ id, x, y }: { id: string; x: number; y: number }) => [id, x, y]

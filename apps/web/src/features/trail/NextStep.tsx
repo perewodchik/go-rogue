@@ -1,6 +1,6 @@
 import { type District, people, type PersonId } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Button, Icon, Portrait } from '@tropa/ui'
+import { Button, Portrait } from '@tropa/ui'
 import type { ReactNode } from 'react'
 import { faceOf, type NextStop, openGames, type Saved } from '../../model/index.ts'
 import { open } from '../../nav/index.ts'
@@ -18,7 +18,7 @@ interface NextStepProps {
   next: NextStop
   onTravel: Travel
 }
-/** «Следующий шаг» и что ещё ждёт: брошенная партия, ошибки. */
+/** «Следующий шаг» и что ещё ждёт: брошенная партия. */
 export function NextStep({ here, state, next, onTravel }: NextStepProps) {
   const { t } = useI18n()
   const isHere = next.district === here
@@ -60,33 +60,16 @@ function useOffer(state: Saved, next: NextStop) {
 function Waiting({ state }: { state: Saved }) {
   const { t } = useI18n()
   const [game] = openGames(state)
-  const mistakes = state.fix.length
   const rival = game && (game.D.foe as PersonId)
-  if (!game && !mistakes) return null
+  if (!rival) return null
   return (
     <section className={styles['rows']}>
-      {game && rival && (
-        <Row
-          picture={<Portrait {...faceOf(rival)} className={styles['face']} />}
-          title={t('{t} ждёт за доской', { t: t(people[rival].name) })}
-          note={t('Продолжить партию')}
-          onClick={() => open({ kind: 'resume', game: game.D.id })}
-        />
-      )}
-      {mistakes > 0 && (
-        <Row
-          picture={
-            <i className={styles['sign']}>
-              <Icon name="drill" />
-            </i>
-          }
-          title={t('{n} ошибка на повторение|{n} ошибки на повторение|{n} ошибок на повторение', {
-            n: mistakes,
-          })}
-          note={t('Решить заново')}
-          onClick={() => open({ kind: 'mistakes' })}
-        />
-      )}
+      <Row
+        picture={<Portrait {...faceOf(rival)} className={styles['face']} />}
+        title={t('{t} ждёт за доской', { t: t(people[rival].name) })}
+        note={t('Продолжить партию')}
+        onClick={() => open({ kind: 'resume', game: game.D.id })}
+      />
     </section>
   )
 }

@@ -12,7 +12,7 @@ const STEPS = 6
 export function mouthReach({ mouth, x }: Vista): number {
   if (!mouth) return 0
   const spread = Math.max(x - mouth.left, mouth.right - x)
-  return Math.min(300, Math.max(120, 60 + spread * 0.72))
+  return Math.min(420, Math.max(150, 70 + spread * 1.4))
 }
 
 /** Край дороги: точки идут от рисунка вниз. Те, что внутри горловины, заменяет кривая. */
@@ -24,8 +24,8 @@ export function joinEdge(points: readonly Point[], mouth: Mouth, side: 0 | 1, re
   const start = { x: side ? mouth.right : mouth.left, y: 0 }
   const slope = after.y > end.y ? (after.x - end.x) / (after.y - end.y) : 0
   const lean = mouth.lean[side]
-  const bow = reach * 0.3
-  const pull = reach * 0.5
+  const bow = reach * 0.4
+  const pull = reach * 0.3
   const a = { x: start.x + lean * bow, y: bow }
   const b = { x: end.x - slope * pull, y: end.y - pull }
   const curve = Array.from({ length: 25 }, (_, i) => bezierAt([start, a, b, end], i / 24))

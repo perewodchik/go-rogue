@@ -18,6 +18,10 @@ vi.mock('./drawings/scenes.ts', async (original) => {
   return { scenes: { ...scenes, trip, hole, count } }
 })
 
+/** Переход от земли рисунка к нашей добавлен по просьбе владельца, в прототипе его не было. */
+const withoutSoil = (art: string) =>
+  art.replace(/<linearGradient id="soil.*?<\/linearGradient>/, '').replace(/<path fill="url\(#soil[^>]*>/, '')
+
 const print = (art: string) => ({
   length: art.length,
   hash: createHash('sha256').update(art).digest('hex').slice(0, 20),
@@ -30,7 +34,7 @@ describe.each(Object.keys(LANGS) as Lang[])('Т-1 пейзаж совпадае�
     async (_, sample) => {
       await i18n.setLang(lang)
       const art = drawLandscape(districtOf(sample.id), layAsBefore(sample), sample.height, '-N')
-      expect(print(art)).toEqual(sample.art)
+      expect(print(withoutSoil(art))).toEqual(sample.art)
     },
   )
 })

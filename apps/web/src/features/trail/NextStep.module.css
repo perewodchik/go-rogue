@@ -44,21 +44,9 @@
 .rows button:hover {
   background: var(--paper2);
 }
-.rows .face,
-.rows .sign {
+.rows .face {
   width: 46px;
   height: 46px;
-}
-.sign {
-  flex: none;
-  display: grid;
-  place-items: center;
-  border-radius: var(--r-12);
-  background: var(--paper2);
-}
-.sign svg {
-  width: 28px;
-  height: 28px;
 }
 .rows b {
   display: block;

@@ -11,6 +11,8 @@ export interface Mouth {
   tint: string
 }
 export interface Terrain {
+  /** Цвет земли у нижнего края рисунка: наша земля начинается с него. */
+  soil: string
   /** До какой доли высоты виден рисунок района. */
   cut: number
   /** Где на этой линии дорога: левый и правый край, доли ширины. */
@@ -32,6 +34,7 @@ const plain = { cut: 0.86, road: [0.482, 0.604], clear: 0.2 } as const
 
 export const terrains: Record<DistrictId, Terrain> = {
   tea: {
+    soil: '#D1E3B8',
     cut: 0.86,
     road: [0.4814, 0.6027],
     lean: [-0.46, 0.6],
@@ -40,6 +43,7 @@ export const terrains: Record<DistrictId, Terrain> = {
     river: { after: '0.09', kind: 'stream' },
   },
   market: {
+    soil: '#F8C55D',
     ...plain,
     cut: 0.895,
     clear: 0.09,
@@ -49,21 +53,25 @@ export const terrains: Record<DistrictId, Terrain> = {
     river: { after: '1.12', kind: 'canal' },
   },
   temple: {
+    soil: '#93C9A2',
     ...plain,
     wave: 0.8,
     mouth: { left: 0.4085, right: 0.5833, lean: [-0.7, 0.55], tint: '#E4F0DA' },
   },
   port: {
+    soil: '#A1D0E0',
     ...plain,
     wave: 0.4,
     mouth: { left: 0.3653, right: 0.6339, lean: [-0.57, 0.57], tint: '#F3ECDE' },
   },
   school: {
+    soil: '#DBD7ED',
     ...plain,
     wave: 1,
     mouth: { left: 0.4829, right: 0.5997, lean: [-0.95, 0.35], tint: '#F6F3FB' },
   },
   salon: {
+    soil: '#342258',
     ...plain,
     clear: 0.1,
     wave: 0.2,

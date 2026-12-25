@@ -148,7 +148,8 @@
     opacity: 1;
   }
 }
-@media (hover: none) {
+/* На узком экране табличка развёрнута и под мышью: место под неё одно и то же. */
+@media (hover: none), (max-width: 760px) {
   .more {
     grid-template-rows: 1fr;
     visibility: visible;

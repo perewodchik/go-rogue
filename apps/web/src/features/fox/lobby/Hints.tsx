@@ -1,5 +1,5 @@
 import { useI18n } from '@tropa/i18n'
-import { Card } from '@tropa/ui'
+import { Card, Icon } from '@tropa/ui'
 import styles from './FoxPane.module.css'
 
 /** Чем рискует тот, кто входит. */
@@ -49,6 +49,7 @@ export function HowItGoes() {
   const { t } = useI18n()
   return (
     <Hint
+      isFolded
       title={t('Как это проходит')}
       lines={[
         [
@@ -69,18 +70,35 @@ export function HowItGoes() {
   )
 }
 
-function Hint({ title, lines }: { title: string; lines: [string, string][] }) {
+/** isFolded: сначала виден только заголовок, остальное по нажатию. */
+function Hint(props: { title: string; lines: [string, string][]; isFolded?: boolean }) {
+  const { title, lines, isFolded } = props
+  const list = (
+    <dl className={styles['hints']}>
+      {lines.map(([name, text]) => (
+        <div key={name}>
+          <dt>{name}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+  if (!isFolded)
+    return (
+      <Card className={styles['card']}>
+        <h2>{title}</h2>
+        {list}
+      </Card>
+    )
   return (
-    <Card className={styles['card']}>
-      <h2>{title}</h2>
-      <dl className={styles['hints']}>
-        {lines.map(([name, text]) => (
-          <div key={name}>
-            <dt>{name}</dt>
-            <dd>{text}</dd>
-          </div>
-        ))}
-      </dl>
+    <Card>
+      <details className={styles['fold']}>
+        <summary>
+          <h2>{title}</h2>
+          <Icon name="next" />
+        </summary>
+        {list}
+      </details>
     </Card>
   )
 }

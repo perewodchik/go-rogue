@@ -1,10 +1,11 @@
 // Конец дороги: она спускается мимо ворот, огибает их снизу и входит в них.
 // Ворота стоят посередине страницы, над крышей табличка следующего района.
 import type { Frame } from './frame.ts'
-import { type Point, sweep } from './geometry.ts'
+import { bezier, type Heading, type Point } from './geometry.ts'
 import type { GatePlace, Obstacle } from './types.ts'
 
 const TURN = 26
+const PHONE_DEEP = 54
 /** Ворота в натуральную величину: высота и половина ширины по краю крыши. */
 const GATE = { height: 250, half: 171 }
 /** Табличка над крышей, когда она развёрнута. На телефоне она уже, но выше. */
@@ -18,13 +19,19 @@ export interface Tail {
   /** Что здесь нельзя накрывать: подписи и сценки это обходят. */
   hard: Obstacle[]
 }
-/** last: радиус последнего камня. Нет камня: 0. */
-export type LayTail = (x: number, y: number, frame: Frame, last: number) => Tail
+/** last: радиус последнего камня. Нет камня: 0. heading: куда дорога смотрит у этого камня. */
+export type LayTail = (
+  x: number,
+  y: number,
+  frame: Frame,
+  last: number,
+  heading?: Pick<Heading, 'tx' | 'ty'>,
+) => Tail
 
 /** Середина страницы: под ней стоят название района, меню и ворота. */
 export const middleOf = ({ page, center }: Frame): number => page / 2 - center
 
-export const layTail: LayTail = (x, y, frame, last) => {
+export const layTail: LayTail = (x, y, frame, last, { tx, ty } = { tx: 0, ty: 1 }) => {
   const { phone, width } = frame
   const narrow = width < 900
   const scale = phone ? 0.74 : narrow ? 0.94 : 1.08
@@ -41,15 +48,34 @@ export const layTail: LayTail = (x, y, frame, last) => {
   const run = Math.max(phone ? 110 : 150, Math.PI * Math.sqrt((Math.abs(down - x) * road * 0.75) / 2))
   // Последний камень сбоку: табличка встаёт рядом с ним. Иначе она ниже места, где дорога ушла в сторону.
   const isAside = !!last && from === near && Math.abs(x - middle) > GATE.half * scale + last + 10
-  const top = isAside ? -60 : last ? (from === near ? Math.max(110, run * 0.7) : run * 0.85 + 20) : 20
+  const top = isAside
+    ? -60
+    : last
+      ? from === near
+        ? Math.max(phone ? 106 : 110, run * 0.7)
+        : run * 0.85 + 20
+      : 20
   const gate: GatePlace = { x: middle, y: y + top + SIGN.h + GATE.height * scale, side: -from, scale }
-  const bottom = Math.max(gate.y + (phone ? 12 : 34), y + run)
-  const deep = phone ? Math.max(54, turn * 0.86) : turn * 1.04
+  const bottom = Math.max(gate.y + (phone ? -14 : 34), y + run)
+  // На телефоне петля мелкая, со скруглёнными углами: под воротами не остаётся пустого места.
+  const deep = phone ? PHONE_DEEP : turn * 1.04
+  const across = phone ? Math.min(deep, turn) : turn
 
-  const points = [...sweep(x, y, down, run), { x: down, y: bottom }]
+  // Дорога уходит от камня туда же, куда шла, и сворачивает плавно.
+  const glide = Math.min(bottom - y, run * (phone ? 2.2 : 1.35))
+  const start = glide * 0.36
+  const points = [
+    ...bezier([x, y], [x + tx * start, y + ty * start], [down, y + glide * 0.45], [down, y + glide]),
+    { x: down, y: bottom },
+  ]
   for (let i = 1; i <= TURN; i++) {
     const angle = (Math.PI * i) / TURN
-    points.push({ x: down - from * turn * (1 - Math.cos(angle)), y: bottom + Math.sin(angle) * deep })
+    const isLeaving = i > TURN / 2
+    const aside = across * (1 - Math.abs(Math.cos(angle)))
+    points.push({
+      x: isLeaving ? middle + from * aside : down - from * aside,
+      y: bottom + Math.sin(angle) * deep,
+    })
   }
   points.push({ x: gate.x, y: gate.y - 8 })
   return { points, gate, low: bottom + deep + road / 2 + 4, hard: [gateObstacle(gate), signObstacle(gate)] }
