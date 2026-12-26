@@ -31,6 +31,9 @@ test('К-4 оглавление: семь частей, в них 59 стран�
     await expect(part).toHaveAttribute('aria-expanded', 'true')
     await expect(opened).toHaveCount(1)
     await expect(page).toHaveURL(i === 1 ? /#book\/manual(\/c2)?$/ : new RegExp(`#book/manual/c${i + 1}$`))
+    // Замечание 128: оглавление всегда остаётся в самом начале книги (страницы 1 и 2).
+    await expect(main(page).locator('[data-number]').first()).toHaveText('1')
+    await expect(main(page).locator('[data-number]').last()).toHaveText('2')
     all += await pages.count()
     await expect(link(page, /^Открыть/)).toHaveCount(0)
   }

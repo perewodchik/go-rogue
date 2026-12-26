@@ -2,7 +2,7 @@
 import { i18n, useI18n } from '@tropa/i18n'
 import { cx, Icon, type IconName, Portrait } from '@tropa/ui'
 import { faceOf, kyuOf, useAccount, usePlayerName, useSaved } from '../model/index.ts'
-import { go, type Route, usePlace } from '../nav/index.ts'
+import { getPlace, go, returnToTrail, type Route, usePlace } from '../nav/index.ts'
 import { useDebug } from '../platform/index.ts'
 import { Logo } from './Logo.tsx'
 import styles from './Menu.module.css'
@@ -63,7 +63,7 @@ export function Menu({ hidden }: { hidden: boolean }) {
             className={cx(isDev && styles['dev'])}
             aria-label={t(name)}
             aria-current={isHere(route.screen)}
-            onClick={() => go(route)}
+            onClick={() => (route.screen === 'trail' && getPlace().trail ? returnToTrail() : go(route))}
           >
             <Icon name={icon} />
             <span>{t(name)}</span>

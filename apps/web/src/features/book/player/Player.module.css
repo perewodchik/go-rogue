@@ -162,11 +162,19 @@
   display: none;
 }
 
-/* В строку с подписью: у показа остаётся значок. */
+/* В строку с подписью: аккуратная компактная пилюля под доской. */
 .page {
   flex: none;
+  gap: var(--s-2);
   max-width: 100%;
-  border-radius: var(--r-12);
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-20);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.page svg {
+  width: 20px;
+  height: 20px;
 }
 
 .page .reel {
@@ -174,23 +182,24 @@
 }
 
 .page .reel button {
-  flex: 0 1 34px;
+  flex: 0 1 28px;
   min-width: 24px;
 }
 
 .page button,
 .page .run {
-  height: 36px;
+  height: 32px;
+  border-radius: var(--r-round);
 }
 
 .page .reel span {
-  min-width: 72px;
+  min-width: 68px;
   font-size: var(--t-caption);
 }
 
 .page .run,
 .page .numbers {
-  width: 40px;
+  width: 34px;
   min-width: 0;
   padding: 0;
 }

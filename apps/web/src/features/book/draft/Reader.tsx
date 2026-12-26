@@ -15,7 +15,7 @@ import { useMoveKeys } from '../player/use-move-keys.ts'
 import { type DraftPlace, openDraft } from './draft-chapters.ts'
 import styles from './Reader.module.css'
 import { type Leaf, useLeafing } from './leafing.ts'
-import { Themed } from './Themed.tsx'
+import { LIGHT_PAPER, Themed } from './Themed.tsx'
 
 export function Reader({ chapter, note }: DraftPlace) {
   const { t } = useI18n()
@@ -48,7 +48,7 @@ export function Reader({ chapter, note }: DraftPlace) {
         </p>
       </div>
       <div className={styles['stack']}>
-        <div ref={stack} className={styles['sheets']} {...hand}>
+        <div ref={stack} className={styles['sheets']} data-tone="light" style={LIGHT_PAPER} {...hand}>
           {chapter.have[at + 2] && <div className={styles['deep']} />}
           {sheets.map(
             ({ sheet, place }) =>

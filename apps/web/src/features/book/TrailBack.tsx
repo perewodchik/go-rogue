@@ -15,7 +15,7 @@ export function TrailBack({ className, always }: TrailBackProps) {
   if (!trail && !always) return null
   return (
     <a
-      className={cx(styles['trail'], !trail && styles['phone'], className)}
+      className={cx(styles['trail'], styles['phone'], className)}
       href={hrefOf(formatRoute(trail ?? { screen: 'trail' }))}
       onClick={(event) => {
         if (event.ctrlKey || event.metaKey || event.shiftKey) return

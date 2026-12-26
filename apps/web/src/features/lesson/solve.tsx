@@ -3,7 +3,6 @@ import { i18n } from '@tropa/i18n'
 import type { SheetContent } from '../../table/index.ts'
 import { finishQuestion } from './finish-question.tsx'
 import { refute } from './refute.ts'
-import { SourceNote } from './SourceNote.tsx'
 import { type Answered, type Step, type StepContext, tellAnswer } from './teaching.ts'
 import { taskText, turnText, withoutDot } from './texts.ts'
 
@@ -27,10 +26,8 @@ export async function solve(step: SolveStep, context: StepContext): Promise<Answ
   const { t } = i18n.now
   const { answers: me } = step
   const sheet = wordsOf(step)
-  const sources = step.source ? [step.source] : (lesson?.sources ?? [])
-  const foot = sources.length ? () => <SourceNote sources={sources} /> : undefined
   const card = (note?: string, tone?: 'ok' | 'bad') =>
-    desk.say({ mentor: { who: mentor }, steps, ...sheet, note, tone, act: turnText(me), stone: me, foot })
+    desk.say({ mentor: { who: mentor }, steps, ...sheet, note, tone, act: turnText(me), stone: me })
   let lines = [step.line, ...step.alternatives]
   const played: Move[] = []
   card()
@@ -63,7 +60,8 @@ export async function solve(step: SolveStep, context: StepContext): Promise<Answ
     tellAnswer(step, context, false)
     const isHard = tries.misses > 1
     const key = lines[0]![at]!.slice(1)
-    const why = await refute(desk, { point, color: me, key: isHard ? key : null })
+    const candidates = [...new Set(lines.flatMap((line) => line.slice(at).map((mv) => mv.slice(1))))]
+    const why = await refute(desk, { point, color: me, key: isHard ? key : null, candidates })
     table.marks(isHard ? [{ point: key, kind: 'ring' }] : [{ point, kind: 'cross' }])
     card(why, 'bad')
   }

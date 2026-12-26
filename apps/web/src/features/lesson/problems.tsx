@@ -7,6 +7,7 @@ import type { Choice, Desk, SheetContent } from '../../table/index.ts'
 import { homeOf, markSolved } from './exercises.ts'
 import { CountedTopic } from './NamedTopic.tsx'
 import { type Outcome, runSteps } from './run-steps.ts'
+import { SourceNote } from './SourceNote.tsx'
 import { manualPage, type Step } from './teaching.ts'
 
 /** Заголовок итога и куда делись ошибки. */
@@ -29,13 +30,23 @@ async function finish(
   return answer
 }
 
-/** Задачи одного урока (в каждом шаге problem.source показывается через SourceNote). */
+/** Задачи одного урока: источники выводятся один раз в конце на итоговом экране. */
 export async function solveLessonProblems(desk: Desk, lesson: string): Promise<void> {
   const district = homeOf(lesson)
   const topic = topicOfLesson(lesson)
-  const outcome = await runSteps(problemSteps(lesson), { desk, mentor: district.teacher })
+  const steps = problemSteps(lesson)
+  const sources = [...new Set(steps.flatMap((s) => (s.kind === 'solve' && s.source ? [s.source] : [])))]
+  const outcome = await runSteps(steps, { desk, mentor: district.teacher })
   finishStep(`drill-${lesson}`)
-  const foot = topic && (() => <CountedTopic topic={topic} />)
+  const foot =
+    topic || sources.length
+      ? () => (
+          <>
+            {topic && <CountedTopic topic={topic} />}
+            {sources.length > 0 && <SourceNote sources={sources} />}
+          </>
+        )
+      : undefined
   await finish(desk, district, outcome, { foot })
 }
 

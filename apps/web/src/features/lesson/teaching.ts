@@ -10,6 +10,8 @@ export interface Teaching {
   mentor: PersonId
   /** Урок. Нет: решают задачи. */
   lesson?: Lesson
+  /** Порядковый номер урока на тропе: виден в строке шагов. */
+  lessonNumber?: number
   /** Темы вперемешку: называем их только после ответа. */
   mix?: { onAnswer(clean: boolean): void }
   /** Сколько вопросов решили раньше: смесь можно бросить и продолжить. */

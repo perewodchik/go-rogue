@@ -13,13 +13,6 @@ export function StepAbout({ step }: { step: RouteStep }) {
       <>
         <h3>{t(stepTitle(step))}</h3>
         <p className={styles['soft']}>{t(lesson.skill)}</p>
-        {lesson.sources.length > 0 && (
-          <p className={styles['small']}>
-            {lesson.sources
-              .map((s) => (/^[A-Za-z0-9/%_-]+$/.test(s) ? decodeURIComponent(s) : t(s)))
-              .join(' · ')}
-          </p>
-        )}
       </>
     )
   }

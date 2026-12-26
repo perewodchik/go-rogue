@@ -211,7 +211,6 @@
   "Выбирать между 4-4 и 3-4 слишком долго": "Spending too long choosing between 4-4 and 3-4",
   "Оба хода хорошие, программа ставит их рядом. Берите тот, с которым вам понятнее играть.": "Both moves are good, the program ranks them side by side. Take the one you find clearer to play.",
   "Вы знаете про углы, подходы, срочные ходы и уход. Теперь соберём всё вместе. Сначала посмотрим начало одной партии целиком, потом разберём, где в ней легко было ошибиться.": "You know about corners, approaches, urgent moves and leaving. Now let’s put it all together. First we watch the opening of one whole game, then look at where it was easy to go wrong.",
-  "Играли два игрока 9 дана, белые выиграли 2,5 очка. Имён в базе партий нет. Программа проверила начало: ни один ход не потерял больше 1 очка.": "The players were both 9 dan, and White won by 2.5 points. The database has no names. The program checked the opening: no move lost more than 1 point.",
   "Прежде чем нажать «Показать», попробуйте угадать следующий ход. Не попали? Спросите себя, чем ваш ход лучше или хуже.": "Before you press “Show”, try to guess the next move. Missed it? Ask yourself how your move is better or worse.",
   "Все четыре камня встали на 4-4. Быстро и поровну.": "All four stones are on 4-4. Fast and even.",
   "Никто никому не мешает, спорить пока не о чем.": "Nobody is in anybody’s way, there is nothing to argue about yet.",
@@ -481,5 +480,6 @@
   "Остановитесь и посмотрите на каждый угол и каждый обмен: кто получил больше?": "Stop and look at every corner and every exchange: who got more?",
   "Свою партию разбирайте за обе стороны и в каждом обмене честно смотрите, кто получил больше.": "Review your own game for both sides, and in every exchange look honestly at who got more.",
   "Статьи к занятию": "Articles for this lesson",
-  "Сверено со статьями Sensei’s Library, они на английском:": "Checked against articles in Sensei’s Library (in English):"
+  "Сверено со статьями Sensei’s Library, они на английском:": "Checked against articles in Sensei’s Library (in English):",
+  "Запись из архива партий 9 дана Joe’s Go Database (общественное достояние): белые выиграли 2,5 очка. Программа проверила начало: ни один ход не потерял больше 1 очка.": "A 9-dan game record from Joe’s Go Database (public domain): White won by 2.5 points. The engine checked the opening: no move lost more than 1 point."
 }

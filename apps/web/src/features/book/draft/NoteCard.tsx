@@ -11,6 +11,7 @@ import { colorOf, giverOf } from '../notes/collected.ts'
 import { remainingAt } from '../notes/remaining.ts'
 import { framesOf } from '../player/frames.ts'
 import { openDraft } from './draft-chapters.ts'
+import { LIGHT_PAPER } from './Themed.tsx'
 import styles from './NoteCard.module.css'
 
 /** Карточка записки. Название сверху: снизу и справа её закрывают соседние. */
@@ -21,7 +22,8 @@ export function NoteCard({ note, isFresh }: { note: Note; isFresh: boolean }) {
     <button
       type="button"
       className={cx(styles['sheet'], styles['card'])}
-      style={{ '--c': colorOf(note) } as CSSProperties}
+      data-tone="light"
+      style={{ ...LIGHT_PAPER, '--c': colorOf(note) } as CSSProperties}
       data-note={note.id}
       onClick={() => openDraft(note)}
     >

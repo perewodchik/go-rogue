@@ -8,8 +8,8 @@ export type Leaf = 'next' | 'back'
 
 /** Насколько лист уходит за край, в долях своей ширины. */
 const AWAY = 1.12
-/** Почти долетевший лист уже не виден: остаток пути не ждём. */
-const ARRIVED = 0.97
+/** Почти долетевший лист уже на месте: без скачка на последнем кадре. */
+const ARRIVED = 0.997
 /** Сколько пройти пальцем, чтобы стало ясно: листают, а не прокручивают. */
 const SLOP = 8
 /** Отпустили дальше этой доли или быстрее этой скорости, в долях за секунду: лист уходит. */
@@ -48,8 +48,11 @@ export function useLeafing({ id, ...ways }: Leafing) {
     at.current = 0
     isLeaving.current = false
     grip.current = null
+    place.style.removeProperty('min-height')
     lay(place, 0)
-    place.closest('main')!.scrollTop = 0
+    const main = place.closest('main')!
+    const over = main.getBoundingClientRect().top - place.getBoundingClientRect().top
+    if (window.innerWidth <= 760 || over > 0) main.scrollTop = 0
     return () => cancelAnimationFrame(frame.current)
   }, [id])
 
@@ -57,6 +60,7 @@ export function useLeafing({ id, ...ways }: Leafing) {
     cancelAnimationFrame(frame.current)
     const arrive = to < 0 ? ways.next : to > 0 ? ways.back : undefined
     isLeaving.current = !!arrive
+    if (arrive && stack.current) stack.current.style.minHeight = `${stack.current.offsetHeight}px`
     let last = performance.now()
     const step = (now: number) => {
       const seconds = Math.min(Math.max(now - last, 0), 32) / 1000
@@ -155,8 +159,9 @@ function lay(stack: HTMLElement, at: number): void {
   for (const sheet of [upper, under, before]) sheet?.style.removeProperty('transform')
   if (!at) return void delete stack.dataset['turning']
   stack.dataset['turning'] = at < 0 ? 'next' : 'back'
-  // Страницу прокрутили: соседний лист показываем с начала, там его и откроют.
-  const top = stack.closest('main')!.scrollTop
+  // Страницу прокрутили ниже верха стопки: соседний лист показываем с видимого края.
+  const main = stack.closest('main')!
+  const top = Math.max(0, main.getBoundingClientRect().top - stack.getBoundingClientRect().top)
   const aside = (part: number) => `translate(${-part * AWAY * 100}%, ${part * 24}px) rotate(${-part * 6}deg)`
   const isStuck = at < 0 ? !under : !before
   if (isStuck) upper!.style.transform = `translateX(${at * AWAY * 100}%)`

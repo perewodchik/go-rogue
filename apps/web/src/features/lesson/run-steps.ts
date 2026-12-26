@@ -59,7 +59,11 @@ export async function runSteps(
     desk.table.lay(step.position)
     const context: StepContext = {
       ...teaching,
-      steps: { at: i + before, count: steps.length + before },
+      steps: {
+        at: i + before,
+        count: steps.length + before,
+        ...(teaching.lessonNumber !== undefined && { number: teaching.lessonNumber }),
+      },
       last: i === steps.length - 1,
       tries: memory.tries,
       again: false,

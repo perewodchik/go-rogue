@@ -63,18 +63,19 @@ function applyEdits(
   { idea, draw = {}, moves = {}, texts = {}, unmark = {}, territory = [], count = {} }: LessonEdits,
 ) {
   if (idea) lesson.idea = idea
-  const at = (key: string): Diagram => (key === 'trap' ? lesson.trap : lesson.diagrams[Number(key)])!
+  const at = (key: string): Diagram | null =>
+    key === 'trap' ? lesson.trap : (lesson.diagrams[Number(key)] ?? null)
   for (const [key, drawing] of Object.entries(draw)) {
-    const drawn = readDrawing({ ...drawing, text: at(key).text })
+    const drawn = readDrawing({ ...drawing, text: texts[key] ?? at(key)?.text ?? '' })
     if (key === 'trap') lesson.trap = drawn
     else lesson.diagrams[Number(key)] = drawn
   }
-  for (const [key, line] of Object.entries(moves)) at(key).moves = line
-  for (const [key, text] of Object.entries(texts)) at(key).text = text
+  for (const [key, line] of Object.entries(moves)) at(key)!.moves = line
+  for (const [key, text] of Object.entries(texts)) at(key)!.text = text
   for (const [key, points] of Object.entries(unmark))
-    at(key).marks = at(key).marks.filter((point) => !points.includes(point))
+    at(key)!.marks = at(key)!.marks.filter((point) => !points.includes(point))
   for (const i of territory) lesson.diagrams[i]!.territory = true
-  for (const [key, known] of Object.entries(count)) at(key).count = known
+  for (const [key, known] of Object.entries(count)) at(key)!.count = known
 }
 
 function toExtra(step: ExtraSource, lesson: Lesson, lessons: Lesson[]): Extra {
@@ -118,11 +119,14 @@ function positionOf(step: ExtraSource, lesson: Lesson, lessons: Lesson[]): Diagr
   const { diagrams, trap } = from.lesson ? lessons.find(({ id }) => id === from.lesson)! : lesson
   const base = [...diagrams, ...(trap ? [trap] : [])][from.diagram]!
   const keep = (points: string[]) => points.filter((point) => !without.includes(point))
+  const needsLabels =
+    !Object.keys(labels).length && step.kind === 'choice' && /\b[abcd]\b/.test(step.question ?? '')
   return {
     ...own,
     text: base.text,
     size: base.size,
     ...(base.fragment && { fragment: true }),
+    ...(needsLabels && { labels: base.labels }),
     black: keep(base.black),
     white: keep(base.white),
     ...(count && { count }),

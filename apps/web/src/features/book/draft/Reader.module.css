@@ -42,7 +42,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--s-40);
-  min-height: 100%;
+  min-height: min(620px, calc(100dvh - var(--top) - 120px));
   padding: var(--s-28);
   border-radius: var(--r-28);
   background: var(--paper);
@@ -87,7 +87,7 @@
 
   overflow: clip; /* он может быть длиннее верхнего: лишнее не показываем */
   overflow-clip-margin: 8px;
-  transition: translate var(--time-move) cubic-bezier(0.3, 1.6, 0.4, 1);
+  transition: translate var(--time-move) ease-out;
 }
 
 /* Прежний лист ждёт слева за краем: его видно, только пока он возвращается. */
@@ -130,13 +130,21 @@
 .table {
   position: sticky;
   top: var(--s-16);
-  max-width: min(100%, 100dvh - var(--top) - 300px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-12);
+  max-width: min(100%, 100dvh - var(--top) - 260px);
   margin: 0 auto;
+  padding-bottom: var(--s-10);
 }
 
 .table > p {
-  margin: var(--s-14) 3% 0;
+  margin: var(--s-2) 3% 0;
   font: 700 var(--t-ui) / 1.4 var(--font-text);
+}
+
+.table > p:empty {
+  display: none;
 }
 
 .text {
@@ -291,12 +299,12 @@
   translate: 4px 0;
 }
 
-/* Навели на край: нижний лист выдвигается навстречу. */
-.stack:has(.next:hover) .under {
+/* Навели на край: нижний лист мягко выдвигается навстречу, пока стопка не в полёте. */
+.stack:not(:has([data-turning])):has(.next:hover) .under {
   translate: 8px 0;
 }
 
-.stack:has(.next:active) .under {
+.stack:not(:has([data-turning])):has(.next:active) .under {
   translate: 2px 0;
 }
 
@@ -323,6 +331,7 @@
   .sheet {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s-20);
+    min-height: 100%;
     padding: var(--s-20);
   }
 

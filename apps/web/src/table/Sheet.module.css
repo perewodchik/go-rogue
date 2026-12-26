@@ -27,8 +27,33 @@
 .steps {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--s-10);
   min-height: 34px;
   margin: calc(var(--s-6) * -1) 0;
+}
+
+.lessonNo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s-4);
+  height: 26px;
+  padding: 0 var(--s-10);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  color: var(--soft);
+  font: 700 var(--t-caption) / 1 var(--font-text);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.lessonNo em {
+  font-style: normal;
+}
+
+.lessonNo b {
+  color: var(--ink);
+  font: 800 var(--t-small) / 1 var(--font-display);
 }
 
 /* В итоге урока справа лежит камень-награда: шаги встают своей строкой над ним. */
@@ -305,6 +330,15 @@
     max-width: 250px;
     min-height: 44px;
     margin: 0;
+  }
+
+  .lessonNo em {
+    display: none;
+  }
+
+  .lessonNo {
+    height: 22px;
+    padding: 0 var(--s-8);
   }
 
   .links button {

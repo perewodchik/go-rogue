@@ -16,15 +16,15 @@ export const nextOf = (manual: Manual, page: ManualPage): ManualPage | undefined
   return all[all.indexOf(page) + 1]
 }
 
-/** Куда ведёт край книги. Первая глава части листается назад к её оглавлению. */
+/** Куда ведёт край книги. Перед первой главой оглавление, дальше главы подряд. */
 export function chapterTurn(manual: Manual, page: ManualPage, by: 1 | -1): Turn {
   if (by > 0) {
     const next = nextOf(manual, page)
     return { go: () => open(next?.id ?? 'c1') }
   }
-  const part = partOf(manual, page)
-  const before = part.pages[part.pages.indexOf(page.id) - 1]
-  if (!before) return { go: () => open(partAddress(manual, part)) }
+  const all = inOrder(manual)
+  const before = all[all.indexOf(page) - 1]?.id
+  if (!before) return { go: () => open(partAddress(manual, partOf(manual, page))) }
   return {
     go: () => {
       openAtEnd(before)
@@ -32,15 +32,8 @@ export function chapterTurn(manual: Manual, page: ManualPage, by: 1 | -1): Turn 
     },
   }
 }
-/** С оглавления: вперёд к первой главе части, назад к последней главе прошлой части. */
-export function contentsTurn(manual: Manual, part: Manual['parts'][number], by: 1 | -1): Turn | undefined {
-  if (by > 0) return { go: () => open(part.pages[0]!) }
-  const last = manual.parts[manual.parts.indexOf(part) - 1]?.pages.at(-1)
-  if (!last) return undefined
-  return {
-    go: () => {
-      openAtEnd(last)
-      open(last)
-    },
-  }
+/** Оглавление в начале книги: с него листают только вперёд, к первой главе части. */
+export function contentsTurn(_manual: Manual, part: Manual['parts'][number], by: 1 | -1): Turn | undefined {
+  if (by < 0) return undefined
+  return { go: () => open(part.pages[0]!) }
 }

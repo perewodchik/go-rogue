@@ -66,16 +66,21 @@ function trailBehind(next: Route): Route | null {
   return next.place.shelf === 'all' ? null : route
 }
 
-function enter({ route, path, game }: Address, replace: boolean, back?: Route): void {
+function enter({ route, path, game, step }: Address, replace: boolean, back?: Route): void {
   const activity: Activity | null =
-    game === undefined ? null : { kind: 'game', id: game, ...(back && { back }) }
+    game !== undefined
+      ? { kind: 'game', id: game, ...(back && { back }) }
+      : step !== undefined
+        ? { kind: 'step', step }
+        : null
   rememberEntry(route)
   const wasTrail = getPlace().visit > 0 && getPlace().route.screen === 'trail'
-  usePlace.setState(({ visit, sitting, route: old }) => ({
+  usePlace.setState(({ visit, sitting, route: old, origin }) => ({
     route,
     previous: visit ? old.screen : null,
     path,
     activity,
+    ...(step !== undefined && { origin: step ?? origin }),
     trail: visit ? trailBehind(route) : null,
     isReturn: false,
     visit: visit + 1,
@@ -127,14 +132,18 @@ export const originOf = (activity: Activity): string | null => {
 }
 /** from: куда вернётся взгляд, если это не сама остановка. */
 export function open(activity: Activity, from = originOf(activity)): void {
+  const onTrail = activity.kind === 'step' && getPlace().route.screen === 'trail'
+  const stepPath = onTrail ? `trail/${encodeURIComponent(activity.step)}` : null
   usePlace.setState(({ sitting, origin, fresh }) => ({
     activity,
     sitting: sitting + 1,
     origin: from ?? origin,
     fresh: activity.kind === 'step' ? null : fresh,
+    ...(stepPath && { path: stepPath }),
     paint: null,
     top: null,
   }))
+  if (stepPath) writeAddress(stepPath, true)
 }
 /** Остановка на ветке тропы. Книга это отдельный экран, задачи и позиция занятия. */
 export function openStop(stop: BranchStop): void {

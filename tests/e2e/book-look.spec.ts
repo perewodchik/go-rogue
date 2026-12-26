@@ -39,8 +39,8 @@ test('Замечания 11 и 48: номера на одной линии, ст
   expect(Math.abs(left - right)).toBeLessThan(1)
   const leaf = (await main(page).locator('[data-leaves]').boundingBox())!
   for (const [to, side] of [
-    ['back', leaf.x],
-    ['onward', leaf.x + leaf.width],
+    ['back', leaf.x - 16],
+    ['onward', leaf.x + leaf.width + 16],
   ] as const) {
     const box = (await edge(page, to).boundingBox())!
     expect(Math.abs(box.x + box.width / 2 - side), to).toBeLessThan(2)
@@ -136,7 +136,7 @@ test('Замечание 40: страницу листают за уголок',
   await expect(number(page)).toHaveText(first)
   await expect(main(page).locator('[data-flip]')).toHaveCount(0)
   await corner('back').click()
-  await expect(page).toHaveURL(/#book\/manual\/c2$/)
+  await expect(page).toHaveURL(/#book\/manual\/words$/)
 })
 
 test('Замечание 15: на телефоне статья идёт лентой, прочитана в конце', async ({ open }) => {
@@ -163,31 +163,31 @@ test('Замечание 31: вопросы сравнения стоят под
   await expect(bar).toContainText('Ход 1 из 5')
 })
 
-test('Замечание 22: «На тропу» возвращает на то же место и пропадает вне книги', async ({ open }) => {
+test('Замечания 22 и 92: на десктопе лишней кнопки «На тропу» нет, а верхняя вкладка возвращает на то же место', async ({
+  open,
+}) => {
   const page = await open({ hash: 'trail/tea', state: progressAt(12, 1) })
   const back = link(page, 'На тропу')
+  const menu = page.getByRole('navigation', { name: 'Разделы' })
   const top = () => main(page).evaluate((node) => Math.round(node.scrollTop))
   /** Не там, куда тропа смотрит сама: у текущего шага. */
   const openPage = async (place: number) => {
-    // Догрузился шрифт, и тропа раскладывается заново: листаем, когда она успокоилась (находка 48).
     await page.waitForLoadState('networkidle')
     await expect.poll(top).toBeGreaterThan(0)
     await main(page).getByRole('button', { name: 'Захват. Пройдено' }).first().click()
     await main(page).evaluate((node, y) => node.scrollTo(0, y), place)
     await expect.poll(top).toBe(place)
-    // Место запоминается по событию прокрутки, а оно приходит со следующим кадром.
     await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
     await button(page, 'Страница учебника').dispatchEvent('click')
-    await expect(back).toBeVisible()
+    await expect(back).toBeHidden()
   }
   await openPage(333)
   await link(page, 'Оглавление').click()
-  await expect(back).toBeVisible()
-  await back.click()
+  await expect(back).toBeHidden()
+  await menu.getByRole('button', { name: 'Тропа' }).click()
   await expect(page).toHaveURL(/#trail\/tea$/)
   await expect.poll(top).toBe(333)
   await openPage(200)
-  const menu = page.getByRole('navigation', { name: 'Разделы' })
   await menu.getByRole('button', { name: 'Задачи' }).click()
   await menu.getByRole('button', { name: 'Книга' }).click()
   await expect(main(page).getByRole('link').first()).toBeVisible()

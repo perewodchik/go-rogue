@@ -151,3 +151,38 @@ test('стрелка к текущему шагу видна, только ко�
   const box = (await arrow.boundingBox())!
   expect([box.width, box.height]).toEqual([50, 50])
 })
+
+test('96, 99 и 129: номер урока в строке шагов, адрес переживает обновление, источники только в конце', async ({
+  open,
+}) => {
+  const page = await open({ state: before('0.03'), hurry: 8 })
+  await main(page).locator('[data-step="0.02"]').getByRole('button').click()
+  const dialog = main(page).getByRole('dialog')
+  await expect(dialog.getByText(/Capture|Sensei/)).toHaveCount(0)
+  await dialog.getByRole('button').first().click()
+  const table = new Table(page)
+  await expect(table.sheet.getByRole('heading', { name: 'Захват' })).toBeVisible()
+  await expect(table.sheet.locator('[title^="Урок "]')).toBeVisible()
+  await expect(table.sheet.getByText(/Источники?:/)).toHaveCount(0)
+  await expect(page).toHaveURL(/trail\/0\.02$/)
+  await page.reload()
+  await expect(table.sheet.getByRole('heading', { name: 'Захват' })).toBeVisible()
+  await passSteps(table, '0.02', 0)
+  await expect(table.sheet.getByText(/Источники?:/)).toBeVisible()
+})
+
+test('111: в сцене с тремя говорящими портреты не накладываются поверх друг друга', async ({ open }) => {
+  const page = await open({ state: progressAt(100, 1), hash: 'trail/st-enso' })
+  const faces = page.locator('main ~ div img')
+  for (let i = 0; i < 4; i++) {
+    const count = await faces.count()
+    expect(count).toBeLessThanOrEqual(2)
+    if (count === 2) {
+      const [a, b] = [(await faces.nth(0).boundingBox())!, (await faces.nth(1).boundingBox())!]
+      expect(Math.abs(a.x - b.x)).toBeGreaterThan(100)
+    }
+    const onward = page.getByRole('button', { name: /^(Дальше|В путь)$/ })
+    if (!(await onward.isVisible())) break
+    await onward.click()
+  }
+})

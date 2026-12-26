@@ -576,7 +576,7 @@
       "size": 19,
       "black": ["ao", "bo", "co", "do", "eo", "bp", "fp", "fq", "ar", "fr", "hr"],
       "white": ["ap", "cp", "dp", "ep", "aq", "bq", "eq", "dr", "er", "fs"],
-      "line": ["Bcq"],
+      "line": ["Bcq", "Wbr", "Bcr", "Was", "Bcs"],
       "alternatives": [],
       "task": "Чёрные ходят. Не дайте белым жить в углу",
       "source": "https://senseis.xmp.net/?BeginnerExercise89"
@@ -644,7 +644,7 @@
       "size": 19,
       "black": ["ra", "ob", "qb", "rb", "sb", "oc", "pc", "rc", "sd", "re", "se"],
       "white": ["lb", "nb", "nc", "qc", "nd", "od", "pd", "qd", "rd", "qf", "rg", "qh"],
-      "line": ["Woa"],
+      "line": ["Woa", "Bpb", "Wpa"],
       "alternatives": [],
       "task": "Белые ходят и убивают. Дочитайте ответы до хода",
       "source": "https://senseis.xmp.net/?BeginnerExercise67"
@@ -698,7 +698,7 @@
       "size": 19,
       "black": ["kb", "lb", "mb", "nb", "ob", "pc", "od", "qd", "rd", "sd"],
       "white": ["ib", "jb", "pb", "qb", "kc", "lc", "mc", "nc", "oc"],
-      "line": ["Wrb"],
+      "line": ["Wrb", "Bqc", "Woa"],
       "alternatives": [],
       "task": "Белые ходят. Выиграйте гонку",
       "source": "https://senseis.xmp.net/?BeginnerExercise319"
@@ -723,7 +723,7 @@
         "ep", "fp", "gp", "hp", "ip", "jp", "eq", "kq", "lq", "mq", "nq", "er", "hr", "kr", "nr", "es", "ks",
         "ns"
       ],
-      "line": ["Bhs"],
+      "line": ["Bhs", "Wgs", "Bgr"],
       "alternatives": [],
       "task": "Чёрные ходят. Выиграйте гонку",
       "source": "https://senseis.xmp.net/?CapturingRaceExercise20"

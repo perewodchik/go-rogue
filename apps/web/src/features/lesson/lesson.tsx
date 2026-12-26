@@ -26,7 +26,6 @@ import { runSteps } from './run-steps.ts'
 import { SourceNote } from './SourceNote.tsx'
 import { manualPage, type Step } from './teaching.ts'
 import { withDot } from './texts.ts'
-import styles from './lesson.module.css'
 
 const EMPTY: Diagram = { text: '', size: 9, black: [], white: [], moves: [], labels: {}, marks: [] }
 
@@ -36,11 +35,12 @@ export async function teachLesson(desk: Desk, stop: RouteStep): Promise<void> {
   const topic = topicOfLesson(stop.id)
   const steps: Step[] = lessonSteps(lesson)
   if (!steps.length) steps.push({ kind: 'show', position: EMPTY })
+  const number = lessonNumber(stop)
   let end: Ending | undefined
-  await runSteps(steps, { desk, mentor: teacher, lesson }, () => {
+  await runSteps(steps, { desk, mentor: teacher, lesson, lessonNumber: number }, () => {
     // К шагам вернулись и снова дошли до конца: урок засчитан один раз.
     end ??= finishLesson(desk, stop)
-    return showEnding(desk, stop, { ...end, topic, count: steps.length })
+    return showEnding(desk, stop, { ...end, topic, count: steps.length, number })
   })
 }
 
@@ -62,16 +62,16 @@ function finishLesson(desk: Desk, stop: RouteStep): Ending {
 interface EndingProps extends Ending {
   topic: Topic | undefined
   count: number
+  number: number
 }
 async function showEnding(desk: Desk, stop: RouteStep, props: EndingProps): Promise<void> {
-  const { fresh, next, topic, count } = props
+  const { fresh, next, topic, count, number } = props
   const { t } = i18n.now
   const lesson = findLesson(stop.id)!
   const answer = await desk.ask({
-    top: <LaidStone number={lessonNumber(stop)} />,
     mentor: { who: stop.district.teacher },
-    // Все шаги пройдены, по кружкам к ним возвращаются.
-    steps: { at: count, count },
+    // Все шаги пройдены, по кружкам к ним возвращаются, а справа остаётся номер урока.
+    steps: { at: count, count, number },
     title: fresh ? t('Урок пройден') : t('Урок повторён'),
     body: withDot(t(lesson.skill)),
     foot:
@@ -105,9 +105,3 @@ function nextLabel(next: TrailStep): string {
   if (next.kind === 'lesson') return t('Дальше: {s}', { s: t(findLesson(next.id)!.title) })
   return next.kind === 'duel' ? t('Дальше: {s}', { s: t(people[next.rival].name) }) : t('Дальше')
 }
-/** Камень с номером урока ложится рядом с учителем. */
-const LaidStone = ({ number }: { number: number }) => (
-  <div className={styles['laid']}>
-    <b>{number}</b>
-  </div>
-)

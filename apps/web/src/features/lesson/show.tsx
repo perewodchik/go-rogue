@@ -5,7 +5,6 @@ import { i18n } from '@tropa/i18n'
 import type { Mark } from '@tropa/board'
 import { type Desk, marksOf, type SheetContent } from '../../table/index.ts'
 import { countFoot } from './count-foot.tsx'
-import { SourceNote } from './SourceNote.tsx'
 import { standAfter } from './stand-after.ts'
 import type { Step, StepContext } from './teaching.ts'
 import { nextText, withDot } from './texts.ts'
@@ -25,17 +24,7 @@ function sheetOf(step: ShowStep, { desk, lesson, steps, mentor }: StepContext): 
   // Числа теперь стоят на доске и в таблице: повторять их словами незачем.
   const text = count ? '' : withDot(t(about))
   const opening = lesson && steps.at === 0
-  const tally = countFoot(step, desk)
-  const sources = lesson?.sources ?? []
-  const foot =
-    tally || sources.length
-      ? (choose: Parameters<NonNullable<SheetContent['foot']>>[0]) => (
-          <>
-            {tally?.(choose)}
-            {sources.length > 0 && <SourceNote sources={sources} />}
-          </>
-        )
-      : undefined
+  const foot = countFoot(step, desk)
   return {
     mentor: { who: mentor, warning: step.trap && t('Осторожно') },
     title: lesson && t(lesson.title),
@@ -96,13 +85,17 @@ async function playByHand(position: Diagram, sheet: SheetContent, { desk }: Step
 }
 
 async function playAll(position: Diagram, sheet: SheetContent, { desk }: StepContext): Promise<void> {
+  const { t } = i18n.now
   const { table } = desk
   // Кнопки стоят на местах с самого начала: лист от показа не меняется.
   desk.say({ ...sheet, isBusy: true })
   await desk.sleep(600)
   for (const [i, move] of position.moves.entries()) {
-    await table.put(pointOf(move), colorOf(move))
+    const [color, point] = [colorOf(move), pointOf(move)]
+    await table.put(point, color)
     table.marks(numbered(desk, position, i + 1))
+    if (point === '--')
+      desk.say({ ...sheet, note: color === 'B' ? t('Чёрные пасуют.') : t('Белые пасуют.'), isBusy: true })
     await desk.sleep(430)
   }
 }

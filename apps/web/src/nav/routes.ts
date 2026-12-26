@@ -8,6 +8,8 @@ export interface Address {
   route: Route
   /** Адрес ведёт к столу: партия по ссылке или запись поверх вкладки «Играть». */
   game?: string
+  /** Шаг тропы из адреса (/trail/2.12): после обновления страницы открывается тот же урок. */
+  step?: string
   /** Что останется в строке браузера. */
   path: string
 }
@@ -26,11 +28,21 @@ const decode = (text: string): string => {
 /** Разделы, которые переехали: прежние ссылки и закладки открывают новое место. */
 const MOVED: Record<string, string> = { 'play/bots': 'dev/bots', studio: 'me/studio' }
 
+function findTrailStep(id?: string): DistrictId | undefined {
+  if (!id) return undefined
+  return districts.find((d) => d.steps.some((s) => s.id === id))?.id
+}
+
 /** Неизвестное превращается в тропу. */
 export function parseAddress(address: string): Address {
   const path = MOVED[address] ?? address
   const [screen, ...args] = path.split('/').map(decode)
   if (screen === 'g') return { route: { screen: 'play' }, game: args[0] ?? '', path }
+  if (screen === 'trail') {
+    const stepId = findTrailStep(args[1]) ? args[1] : findTrailStep(args[0]) ? args[0] : undefined
+    const district = findTrailStep(stepId)
+    if (stepId && district) return { route: { screen: 'trail', district }, step: stepId, path }
+  }
   const route = parseRoute(screen!, args)
   return route ? { route, path } : { route: { screen: 'trail' }, path: 'trail' }
 }

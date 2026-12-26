@@ -115,7 +115,7 @@ function Links({ links, choose }: SheetContent & { choose: Choose }) {
   )
 }
 
-/** Какой идёт шаг. В уроке по кружкам возвращаются к пройденным шагам. */
+/** Какой идёт шаг. В уроке по кружкам возвращаются к пройденным шагам, а справа виден номер урока. */
 function Steps({ desk, steps }: { desk: Desk; steps: NonNullable<SheetContent['steps']> }) {
   const { t } = useI18n()
   const walk = useStore(desk.state, (state) => state.walk)
@@ -128,6 +128,11 @@ function Steps({ desk, steps }: { desk: Desk; steps: NonNullable<SheetContent['s
         count={steps.count}
         walk={walk && { ...walk, labelOf }}
       />
+      {steps.number !== undefined && (
+        <span className={styles['lessonNo']} title={t('Урок {n}', { n: steps.number })}>
+          <em>{t('Урок')}</em> <b>{steps.number}</b>
+        </span>
+      )}
     </div>
   )
 }

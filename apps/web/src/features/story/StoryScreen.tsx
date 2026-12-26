@@ -62,19 +62,30 @@ export function StoryScreen({ step }: { step: string }) {
   )
 }
 
-/** Первый говорящий встаёт слева, второй справа. Тот, кто слушает, отступает. */
+/** Первый говорящий слева, второй справа; третий сменяет прежнего на своей стороне. */
 function Cast({ cast, speaker }: { cast: PersonId[]; speaker: PersonId | null }) {
   const { t } = useI18n()
+  const onSide = (parity: number): PersonId | undefined => {
+    const group = cast.filter((_, i) => i % 2 === parity)
+    return speaker && group.includes(speaker) ? speaker : group.at(-1)
+  }
+  const slots: [PersonId | undefined, 'left' | 'right'][] = [
+    [onSide(0), 'left'],
+    [onSide(1), 'right'],
+  ]
   return (
     <div>
-      {cast.map((who, i) => (
-        <img
-          key={who}
-          className={cx(styles[i % 2 ? 'right' : 'left'], who !== speaker && styles['quiet'])}
-          src={artUrl(who)}
-          alt={t(people[who].name)}
-        />
-      ))}
+      {slots.map(
+        ([who, side]) =>
+          who && (
+            <img
+              key={who}
+              className={cx(styles[side], who !== speaker && styles['quiet'])}
+              src={artUrl(who)}
+              alt={t(people[who].name)}
+            />
+          ),
+      )}
     </div>
   )
 }

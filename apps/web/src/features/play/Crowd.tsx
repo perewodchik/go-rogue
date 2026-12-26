@@ -34,8 +34,12 @@ function Neighbours({ district }: { district: District }) {
   const { t } = useI18n()
   const { colors, name: short } = findTheme(district.id)
   const name = t(district.name)
+  const three = district.people.length === 3
   return (
-    <section style={{ '--g': colors.ground, '--gi': colors.ink } as CSSProperties}>
+    <section
+      className={cx(three && styles['three'])}
+      style={{ '--g': colors.ground, '--gi': colors.ink } as CSSProperties}
+    >
       <h3 title={name}>{name.length > LONGEST ? t(short) : name}</h3>
       <div>
         {district.people.map((who) => (

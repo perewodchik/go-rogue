@@ -974,5 +974,9 @@
   "ни к чему особенно": "nothing in particular",
   "В теме осталась {n} задача.|В теме осталось {n} задачи.|В теме осталось {n} задач.": "{n} problem left in this topic.|{n} problems left in this topic.",
   "Источник:": "Source:",
-  "Источники:": "Sources:"
+  "Источники:": "Sources:",
+  "Урок {n}": "Lesson {n}",
+  "Урок": "Lesson",
+  "Соперник поставил ваши камни в атари.": "Your opponent put your stones in atari.",
+  "Соперник ответил и опередил вас по дыханиям.": "Your opponent replied and got ahead on liberties."
 }

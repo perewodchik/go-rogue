@@ -43,6 +43,25 @@
   box-shadow: 0 var(--lift-1) 0 var(--accent-2);
 }
 
+.primary:focus-visible {
+  outline: 0;
+  box-shadow:
+    0 var(--lift-5) 0 var(--accent-2),
+    0 0 0 3px var(--paper),
+    0 var(--lift-5) 0 3px var(--paper),
+    0 0 0 6px var(--ink),
+    0 var(--lift-5) 0 6px var(--ink);
+}
+
+.primary:active:focus-visible {
+  box-shadow:
+    0 var(--lift-1) 0 var(--accent-2),
+    0 0 0 3px var(--paper),
+    0 var(--lift-1) 0 3px var(--paper),
+    0 0 0 6px var(--ink),
+    0 var(--lift-1) 0 6px var(--ink);
+}
+
 .primary:disabled {
   background: var(--line);
   color: var(--soft);

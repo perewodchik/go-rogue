@@ -155,8 +155,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--s-4) var(--s-12);
-  margin-top: var(--s-8);
+  gap: var(--s-6) var(--s-10);
+  margin: var(--s-10) 0 var(--s-4);
   font-size: var(--t-small);
   line-height: 1.25;
 }
