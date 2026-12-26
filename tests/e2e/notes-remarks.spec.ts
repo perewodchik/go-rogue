@@ -31,28 +31,6 @@ test('Замечания 51 и 52: записки лежат внахлёст, �
   await expect(title).toHaveText(first!)
 })
 
-test('Замечание 56: на телефоне занятия курса это номера, слова одного выбранного', async ({
-  open,
-  page,
-}) => {
-  await page.setViewportSize({ width: 400, height: 796 })
-  await open({ state: FAR, hash: 'drills/course' })
-  const lesson = (name: string) => main(page).getByRole('heading', { name, level: 3, exact: true })
-  const numbers = main(page).getByRole('button', { name: /^Занятие \d/ })
-  await expect(numbers).toHaveCount(6)
-  await expect(lesson('Пустые углы')).toBeVisible()
-  await expect(lesson('Что срочно')).toBeHidden()
-  await numbers.nth(2).click()
-  await expect(lesson('Что срочно')).toBeVisible()
-  await expect(lesson('Пустые углы')).toBeHidden()
-  const tops = await numbers.evaluateAll((all) => all.map((one) => one.getBoundingClientRect().top))
-  expect(new Set(tops).size).toBe(1)
-  await main(page).getByRole('link', { name: 'Открыть занятие' }).click()
-  await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('Что срочно')
-  await main(page).getByRole('link', { name: 'Занятие 4', exact: true }).click()
-  await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('Куда расти')
-})
-
 test('Замечание 55: кольцо собранных записок у соперника стоит на месте', async ({ open }) => {
   const page = await open({ state: { ...FAR, notes: ['Чёрные и белые камни'] }, hash: 'trail/tea' })
   await main(page).getByRole('heading', { level: 1 }).waitFor()

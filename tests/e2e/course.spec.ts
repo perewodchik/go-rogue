@@ -51,6 +51,34 @@ for (const [width, height] of [
     }
   })
 
+// Замечание 56 просило на телефоне одни номера. Потом хозяин выбрал путь, где слова видны сразу.
+test('на телефоне слова всех занятий видны сразу, а кнопка лежит у меню под большим пальцем', async ({
+  open,
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open({ hash: 'drills/course' })
+  const main = page.getByRole('main')
+  const rows = main.getByRole('listitem')
+  await expect(rows).toHaveCount(LESSONS)
+  for (const row of await rows.all()) await expect(row.getByRole('link')).toHaveText(/\d\S.+\./)
+  const button = main.getByRole('link', { name: 'Начать курс' })
+  const bar = (await page.getByRole('navigation').first().boundingBox())!
+  const place = async () => {
+    const { y, height } = (await button.boundingBox())!
+    return bar.y - y - height
+  }
+  expect(await place()).toBeGreaterThan(0)
+  expect(await place()).toBeLessThan(40)
+  // Последнюю строку страницы кнопка не закрывает.
+  await main.getByText('KataGo').scrollIntoViewIfNeeded()
+  await main.evaluate((one) => one.scrollTo(0, one.scrollHeight))
+  const last = (await main.getByText('KataGo').boundingBox())!
+  expect(last.y + last.height).toBeLessThanOrEqual((await button.boundingBox())!.y)
+  await rows.nth(2).getByRole('link').click()
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('Что срочно')
+})
+
 for (const lang of ['en', 'zh'])
   test(`все занятия курса переведены на ${lang} вместе с ответами`, async ({ open }) => {
     const page = await open({ hash: 'drills/course', lang })

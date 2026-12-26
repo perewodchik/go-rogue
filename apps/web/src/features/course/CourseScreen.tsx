@@ -2,7 +2,7 @@
 import { useI18n } from '@tropa/i18n'
 import { Card, Icon, Page } from '@tropa/ui'
 import { LessonPage } from './LessonPage.tsx'
-import { Lessons } from './Lessons.tsx'
+import { Lessons, NextLesson } from './Lessons.tsx'
 import { LESSONS } from './lessons/index.ts'
 import { toDrills } from './links.ts'
 import styles from './course.module.css'
@@ -33,6 +33,7 @@ function Contents() {
           'Цены ходов посчитала программа KataGo. Партии и подсчёты по ним: Joe’s Go Database. Мысль о расстояниях между камнями: книга Shape Up!, Чарльз Мэттьюс и Ким Сон Джун.',
         )}
       </p>
+      <NextLesson />
     </>
   )
 }

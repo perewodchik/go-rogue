@@ -1,4 +1,4 @@
-.cards {
+.list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: var(--s-16);
@@ -7,7 +7,7 @@
   list-style: none;
 }
 
-.cards a {
+.list a {
   display: flex;
   gap: var(--s-14);
   height: 100%;
@@ -17,7 +17,7 @@
   text-decoration: none;
 }
 
-.cards i {
+.list i {
   display: grid;
   flex: none;
   place-items: center;
@@ -28,88 +28,113 @@
   font: 800 var(--t-lead) / 1 var(--font-display);
 }
 
-.cards svg {
+.list svg {
   width: 24px;
   height: 24px;
 }
 
-.cards span {
+.list span {
   color: var(--soft);
   font-size: var(--t-ui);
   line-height: 1.4;
 }
 
-.cards b {
+.list b {
   display: block;
   margin-bottom: var(--s-4);
   color: var(--ink);
   font: 800 var(--t-title-s) / 1.25 var(--font-display);
 }
 
-.cards .done i {
+.list .done i {
   background: var(--cloth);
   color: var(--cloth-ink);
 }
 
-.cards .now {
+.list .now a {
   box-shadow: inset 0 0 0 var(--ring-4) var(--accent);
 }
 
-.cards .now i {
+.list .now i {
   background: var(--accent);
   color: var(--accent-ink);
 }
 
-.numbers {
-  display: flex;
-  gap: var(--s-4);
-  justify-content: space-between;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.next {
+  display: none;
 }
 
-.numbers li {
-  flex: 0 1 44px;
-}
+@media (max-width: 760px) {
+  .list {
+    display: block;
+  }
 
-.numbers button {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 1;
-  border-radius: var(--r-round);
-  background: var(--paper2);
-  font: 800 var(--t-lead) / 1 var(--font-display);
-}
+  .list li {
+    position: relative;
+  }
 
-.numbers .done {
-  background: var(--cloth);
-  color: var(--cloth-ink);
-}
+  /* Дорожка от этого занятия к следующему. Пройденный кусок закрашен. */
+  .list li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 44px;
+    bottom: 0;
+    left: 20px;
+    width: 4px;
+    background: var(--line);
+  }
 
-.numbers .now {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
+  .list li.done:not(:last-child)::before {
+    background: var(--cloth);
+  }
 
-.words {
-  display: grid;
-  gap: var(--s-4);
-  margin-top: var(--s-14);
-  padding: var(--s-16);
-  border-radius: var(--r-20);
-  background: var(--paper2);
-}
+  .list a {
+    height: auto;
+    padding: 0 0 var(--s-24);
+    border-radius: 0;
+    background: none;
+  }
 
-.words h3 {
-  margin: 0;
-  font: 800 var(--t-title-s) / 1.25 var(--font-display);
-}
+  .list li:last-child a {
+    padding-bottom: 0;
+  }
 
-.words p {
-  margin-bottom: var(--s-10);
-  color: var(--soft);
-  font-size: var(--t-ui);
-  line-height: 1.4;
+  .list i {
+    position: relative;
+    background: var(--paper2);
+  }
+
+  .list span {
+    padding-top: var(--s-8);
+  }
+
+  .list .now a {
+    box-shadow: none;
+  }
+
+  .list .now i {
+    box-shadow: 0 0 0 var(--ring-4) color-mix(in srgb, var(--accent) 24%, var(--paper));
+  }
+
+  /* Полка цвета страницы: список уходит под неё, а не торчит вокруг кнопки. */
+  .next {
+    position: sticky;
+    z-index: var(--z-raised);
+    bottom: 0;
+    display: grid;
+    margin: 0 calc(-1 * var(--s-14)) calc(-1 * var(--s-32));
+    padding: var(--s-12) var(--s-14) var(--s-14);
+    background: var(--ground);
+  }
+
+  .next::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: var(--s-20);
+    background: linear-gradient(to top, var(--ground), transparent);
+    pointer-events: none;
+  }
 }
