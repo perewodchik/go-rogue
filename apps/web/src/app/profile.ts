@@ -1,6 +1,6 @@
 // Каким человек пришёл и каким стал: имя, сила, пройденное, партии, навыки и оформление одним событием.
 import { route, topics } from '@tropa/content'
-import { chosenName, evidenceOf, getSaved, getUser, kyuOf, openGames, useSaved } from '../model/index.ts'
+import { chosenName, getSaved, getUser, kyuOf, openGames, skillOf, useSaved } from '../model/index.ts'
 import { note } from '../platform/index.ts'
 
 /** Изменения подряд, например шаг и записка за него, попадут в один снимок. */
@@ -10,9 +10,9 @@ function profileNow() {
   const state = getSaved()
   const { hero, done, games, notes, read, fix, set, since, skip } = state
   const count = (won: boolean) => games.filter((game) => game.won === won).length
-  const levels = topics.flatMap(({ id }) => {
-    const { top } = evidenceOf(state, id)
-    return top ? [`${id}:${top}`] : []
+  const solved = topics.flatMap((topic) => {
+    const { tasks, solved } = skillOf(state, topic)
+    return solved ? [`${topic.id}:${solved}/${tasks.length}`] : []
   })
   return {
     login: getUser()?.login,
@@ -28,7 +28,7 @@ function profileNow() {
     notes: notes.length,
     read: Object.keys(read).length,
     mistakes: fix.length,
-    skills: levels.join(' '),
+    skills: solved.join(' '),
     skip,
     since,
     ...set,

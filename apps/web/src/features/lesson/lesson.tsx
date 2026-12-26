@@ -18,11 +18,10 @@ import {
   lessonNumber,
   record,
   type RouteStep,
-  skillOf,
 } from '../../model/index.ts'
 import { close, markFresh, open } from '../../nav/index.ts'
 import type { Desk } from '../../table/index.ts'
-import { RankedTopic } from './NamedTopic.tsx'
+import { CountedTopic } from './NamedTopic.tsx'
 import { runSteps } from './run-steps.ts'
 import { manualPage, type Step } from './teaching.ts'
 import { withDot } from './texts.ts'
@@ -30,20 +29,17 @@ import styles from './lesson.module.css'
 
 const EMPTY: Diagram = { text: '', size: 9, black: [], white: [], moves: [], labels: {}, marks: [] }
 
-export const levelOf = (topic: Topic): number => skillOf(getSaved(), topic, Date.now()).level
-
 export async function teachLesson(desk: Desk, stop: RouteStep): Promise<void> {
   const lesson = findLesson(stop.id)!
   const { teacher } = stop.district
   const topic = topicOfLesson(stop.id)
-  const was = topic && levelOf(topic)
   const steps: Step[] = lessonSteps(lesson)
   if (!steps.length) steps.push({ kind: 'show', position: EMPTY })
   let end: Ending | undefined
   await runSteps(steps, { desk, mentor: teacher, lesson }, () => {
     // К шагам вернулись и снова дошли до конца: урок засчитан один раз.
     end ??= finishLesson(desk, stop)
-    return showEnding(desk, stop, { ...end, topic, was, count: steps.length })
+    return showEnding(desk, stop, { ...end, topic, count: steps.length })
   })
 }
 
@@ -64,12 +60,10 @@ function finishLesson(desk: Desk, stop: RouteStep): Ending {
 
 interface EndingProps extends Ending {
   topic: Topic | undefined
-  /** Ступень темы до урока. */
-  was: number | undefined
   count: number
 }
 async function showEnding(desk: Desk, stop: RouteStep, props: EndingProps): Promise<void> {
-  const { fresh, next, topic, was, count } = props
+  const { fresh, next, topic, count } = props
   const { t } = i18n.now
   const answer = await desk.ask({
     top: <LaidStone number={lessonNumber(stop)} />,
@@ -78,7 +72,7 @@ async function showEnding(desk: Desk, stop: RouteStep, props: EndingProps): Prom
     steps: { at: count, count },
     title: fresh ? t('Урок пройден') : t('Урок повторён'),
     body: withDot(t(findLesson(stop.id)!.skill)),
-    foot: topic && (() => <RankedTopic brief topic={topic} from={was!} />),
+    foot: topic && (() => <CountedTopic brief topic={topic} />),
     links: [
       { choice: 'again', label: t('Пройти заново'), icon: 'again' },
       ...(topic ? [{ choice: 'alt', label: t('Страница учебника'), icon: 'page' } as const] : []),

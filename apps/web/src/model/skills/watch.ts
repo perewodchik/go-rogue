@@ -5,7 +5,6 @@ import { changeSaved, getSaved } from '../saved/store.ts'
 import type { SavedGame } from '../saved/types.ts'
 import { metaOf, recordEvidence } from './evidence.ts'
 import { spotCases } from './spotting/spot.ts'
-import { tellLevels } from './tell-levels.ts'
 
 const REMEMBERED = 80
 const AFTER_START = 2500
@@ -44,14 +43,12 @@ async function look(game: SavedGame): Promise<void> {
   // Пока смотрели, начали с нуля или вошли в другой аккаунт.
   if (!findGame(getSaved(), game.id)) return
   const at = game.at || Date.now()
-  const before = getSaved()
   changeSaved((state) => {
     const meta = metaOf(state)
     const read = [...meta.read.filter((sign) => sign.split(':')[0] !== game.id), signOf(game)]
     const skill = { ...state.skill, $: { ...meta, read: read.slice(-REMEMBERED) } }
     return recordEvidence({ ...state, skill }, { type: 'game', id: game.id, at, cases }, Date.now())
   })
-  tellLevels(before, getSaved())
 }
 
 let busy = false

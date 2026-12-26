@@ -2,7 +2,6 @@ import { Icon, type IconName } from '../icons/Icon.tsx'
 import { shapes } from '../icons/shapes.tsx'
 import { Card } from './Card.tsx'
 import { Portrait } from './Portrait.tsx'
-import { Rank } from './Rank.tsx'
 import { StoneDot } from './StoneDot.tsx'
 import styles from './marks.stories.module.css'
 
@@ -29,13 +28,5 @@ export const Камни = () => (
     <StoneDot color="W" />
     <StoneDot color="accent" />
   </div>
-)
-export const Ступени = () => (
-  <>
-    <Rank label="Ступень 0 из 4" level={0} max={4} />
-    <Rank label="Ступень 1 из 4" level={1} max={4} part={0.4} />
-    <Rank label="Ступень 4 из 4" level={4} max={4} />
-    <Rank label="Ступень 2 из 3" level={2} max={3} />
-  </>
 )
 export const Карточка = () => <Card>Лист бумаги на фоне района</Card>

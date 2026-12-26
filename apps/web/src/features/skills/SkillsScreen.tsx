@@ -1,13 +1,12 @@
 // Навыки: одно предложение «что сейчас полезнее», шесть групп тем и подробности выбранной.
 import { topicGroups, topics } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Columns, cx, Rank, useWidth } from '@tropa/ui'
+import { Columns, cx, useWidth } from '@tropa/ui'
 import { Fragment, useMemo, useRef, useState } from 'react'
-import { nextAdvice, rankOf, type Skill, skillOf, topicSoon, useSaved } from '../../model/index.ts'
-import { Legend } from './Legend.tsx'
+import { nextAdvice, type Skill, skillOf, topicSoon, useSaved } from '../../model/index.ts'
 import { NextTopic } from './NextTopic.tsx'
 import styles from './SkillsScreen.module.css'
-import { TopicDetails } from './TopicDetails.tsx'
+import { doneText, TopicDetails } from './TopicDetails.tsx'
 
 /** Отсюда подробности стоят третьим столбцом, а не под строкой темы. */
 const WIDE = 1060
@@ -15,13 +14,12 @@ const TWO_COLUMNS = 700
 
 export function SkillsScreen() {
   const state = useSaved()
-  const advice = useMemo(() => nextAdvice(state, Date.now()), [state])
+  const advice = useMemo(() => nextAdvice(state), [state])
   const place = useRef<HTMLDivElement>(null)
   const isWide = useWidth(place) >= WIDE
   const [picked, pick] = useState<string | null>(null)
   // На широком экране подробности открыты всегда.
-  if (isWide && !picked)
-    pick(advice.topic?.id ?? topics.find((x) => skillOf(state, x, 0).open)?.id ?? 'atari')
+  if (isWide && !picked) pick(advice.topic?.id ?? topics.find((x) => skillOf(state, x).open)?.id ?? 'atari')
   const choose = (id: string) => pick(!isWide && picked === id ? null : id)
   const details = topics
     .filter(({ id }) => id === picked)
@@ -33,7 +31,7 @@ export function SkillsScreen() {
         .map((topic) => (
           <Fragment key={topic.id}>
             <Row
-              skill={skillOf(state, topic, Date.now())}
+              skill={skillOf(state, topic)}
               soon={topicSoon(state, topic)}
               isPicked={topic.id === picked}
               onPick={() => choose(topic.id)}
@@ -47,16 +45,8 @@ export function SkillsScreen() {
     <div ref={place}>
       <NextTopic advice={advice} />
       <div className={cx(styles['main'], isWide && styles['wide'])}>
-        <Columns
-          widths={[[isWide ? 0 : TWO_COLUMNS, 2]]}
-          items={isWide ? groups : [...groups, <Legend key="legend" />]}
-        />
-        {isWide && (
-          <aside>
-            {details}
-            <Legend />
-          </aside>
-        )}
+        <Columns widths={[[isWide ? 0 : TWO_COLUMNS, 2]]} items={groups} />
+        {isWide && <aside>{details}</aside>}
       </div>
     </div>
   )
@@ -80,8 +70,8 @@ interface RowProps {
   onPick(): void
 }
 function Row({ skill, soon, isPicked, onPick }: RowProps) {
-  const { t } = useI18n()
-  const { topic, open, due } = skill
+  const i18n = useI18n()
+  const { topic, open } = skill
   return (
     <button
       type="button"
@@ -90,10 +80,9 @@ function Row({ skill, soon, isPicked, onPick }: RowProps) {
       onClick={onPick}
     >
       <span>
-        <b>{t(topic.title)}</b>
-        {due ? <small className={styles['due']}>{t('Пора освежить')}</small> : !open && <small>{soon}</small>}
+        <b>{i18n.t(topic.title)}</b>
+        <small>{open ? doneText(skill, i18n) : soon}</small>
       </span>
-      {open && <Rank {...rankOf(skill)} />}
     </button>
   )
 }

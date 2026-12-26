@@ -1,0 +1,66 @@
+.group {
+  padding: var(--s-8);
+  border-radius: var(--r-24);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+}
+
+.group button[aria-controls] {
+  display: flex;
+  align-items: center;
+  gap: var(--s-10);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--s-8) var(--s-12) var(--s-8) var(--s-16);
+  border-radius: var(--r-16);
+  font: 800 var(--t-title-s) / 1.2 var(--font-display);
+  text-align: left;
+  transition: background var(--time-hover);
+}
+
+.group button[aria-controls]:hover {
+  background: var(--paper2);
+}
+
+.group h3 span {
+  flex: 1;
+}
+
+.group h3 small {
+  flex: none;
+  color: var(--soft);
+  font: 700 var(--t-small) / 1.2 var(--font-text);
+}
+
+/* Уголок смотрит вниз, у раскрытой вверх. */
+.group h3 svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--soft);
+  rotate: 90deg;
+  transition: rotate var(--time-move);
+}
+
+.open h3 svg {
+  rotate: -90deg;
+}
+
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--time-move) cubic-bezier(0.3, 0.8, 0.3, 1),
+    visibility var(--time-move);
+}
+
+.open .fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.fold > ul {
+  overflow: hidden;
+  padding: 0 var(--s-4);
+}

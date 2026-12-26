@@ -1,8 +1,8 @@
 import type { Topic } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Button, cx, Rank } from '@tropa/ui'
+import { Button, cx } from '@tropa/ui'
 import type { ReactNode } from 'react'
-import { rankOf, skillOf, useSaved } from '../../model/index.ts'
+import { skillOf, useSaved } from '../../model/index.ts'
 import styles from './lesson.module.css'
 
 interface ToldProps {
@@ -33,15 +33,15 @@ export function NamedTopic({ topic, onRead }: { topic: Topic; onRead(): void }) 
     </Told>
   )
 }
-/** Ступень темы. from: сколько камней было до занятия, новые лягут на глазах. */
-export function TopicRank({ topic, from }: { topic: Topic; from?: number }) {
-  const state = useSaved()
-  return <Rank {...rankOf(skillOf(state, topic, Date.now()))} from={from} />
-}
-export function RankedTopic({ topic, from, brief }: { topic: Topic; from: number; brief?: boolean }) {
+/** Тема занятия и сколько в ней решено. */
+export function CountedTopic({ topic, brief }: { topic: Topic; brief?: boolean }) {
+  const { t } = useI18n()
+  const { tasks, solved } = skillOf(useSaved(), topic)
   return (
     <Told topic={topic} brief={brief}>
-      <TopicRank topic={topic} from={from} />
+      {tasks.length > 0 && (
+        <span className={styles['count']}>{t('Решено {k} из {n}', { k: solved, n: tasks.length })}</span>
+      )}
     </Told>
   )
 }

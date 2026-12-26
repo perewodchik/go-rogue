@@ -7,8 +7,7 @@
   margin: 0 auto var(--s-16);
 }
 
-.bar a {
-  text-decoration: none;
+.bar button {
   white-space: nowrap;
 }
 
@@ -61,9 +60,14 @@
   padding: 0 var(--peek);
 }
 
+.sheets {
+  position: relative;
+}
+
 .upper {
   position: relative;
   z-index: var(--z-content);
+  touch-action: pan-y pinch-zoom; /* вбок лист ведут пальцем */
   border-radius: var(--r-28);
   box-shadow: 6px 0 22px rgb(0 0 0 / 16%);
 }
@@ -71,20 +75,51 @@
 .under,
 .deep {
   position: absolute;
-  inset: 0 var(--peek);
+  inset: 0;
   border-radius: var(--r-28);
-  transform: translate(54px, 10px) rotate(0.9deg);
+  transform: translate(var(--x), var(--y)) rotate(var(--turn));
 }
 
-/* Нижний лист может быть длиннее верхнего: лишнее не показываем. */
 .under {
-  overflow: clip;
+  --x: 54px;
+  --y: 10px;
+  --turn: 0.9deg;
+
+  overflow: clip; /* он может быть длиннее верхнего: лишнее не показываем */
   overflow-clip-margin: 8px;
+  transition: translate var(--time-move) cubic-bezier(0.3, 1.6, 0.4, 1);
+}
+
+/* Прежний лист ждёт слева за краем: его видно, только пока он возвращается. */
+.before {
+  position: absolute;
+  inset: 0 0 auto;
+  min-height: 100%;
+  border-radius: var(--r-28);
+  visibility: hidden;
+  box-shadow: 6px 0 22px rgb(0 0 0 / 16%);
+}
+
+/* Пока лист летит, он выше подписей и кнопок. */
+.sheets[data-turning='next'] .upper,
+.sheets[data-turning='back'] .before {
+  z-index: var(--z-sheet);
+  visibility: visible;
+  will-change: transform;
+}
+
+/* Лист сдвинут целиком, и доска на нём стоит на своём месте. */
+.under .side > *,
+.before .side > * {
+  position: static;
 }
 
 .deep {
+  --x: 62px;
+  --y: 20px;
+  --turn: 1.9deg;
+
   background: color-mix(in srgb, var(--paper), var(--edge) 40%);
-  transform: translate(62px, 20px) rotate(1.9deg);
 }
 
 .side {
@@ -230,7 +265,6 @@
   width: 54px;
   padding: var(--s-28) 0;
   color: var(--ink);
-  text-decoration: none;
 }
 
 .neighbour svg {
@@ -255,6 +289,15 @@
 
 .next:hover svg {
   translate: 4px 0;
+}
+
+/* Навели на край: нижний лист выдвигается навстречу. */
+.stack:has(.next:hover) .under {
+  translate: 8px 0;
+}
+
+.stack:has(.next:active) .under {
+  translate: 2px 0;
 }
 
 /* Прочитанные листы сложены слева: от них только край. */
@@ -316,47 +359,104 @@
 
   .under,
   .deep {
-    inset: 0 var(--s-12) 72px 0;
-  }
-
-  .under {
-    transform: translate(8px, 8px) rotate(0.7deg);
+    --x: 8px;
+    --y: 8px;
+    --turn: 0.7deg;
   }
 
   .deep {
-    transform: translate(10px, 14px) rotate(1.4deg);
+    --x: 10px;
+    --y: 14px;
+    --turn: 1.4deg;
   }
 
+  /* Кнопки под большим пальцем: прежняя круглая, следующая широкая с названием. */
   .stack nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    position: sticky;
+    z-index: var(--z-raised);
+    bottom: 0;
+    display: flex;
     gap: var(--s-10);
-    margin-top: var(--s-28);
+    margin: var(--s-8) calc(-1 * var(--s-20)) calc(-1 * var(--s-20)) calc(-1 * var(--s-8));
+    padding: var(--s-12) var(--s-20) var(--s-16) var(--s-8);
+    background: var(--ground);
+  }
+
+  /* Полка цвета комнаты: лист мягко уходит под неё, а не торчит вокруг кнопок. */
+  .stack nav::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: var(--s-20);
+    background: linear-gradient(to top, var(--ground), transparent);
+    pointer-events: none;
   }
 
   .neighbour {
     position: static;
     flex-direction: row;
-    width: auto;
-    min-height: 56px;
-    padding: var(--s-6) var(--s-10);
+    justify-content: center;
+    min-height: 54px;
+    padding: 0;
     border-radius: var(--r-16);
-    background: var(--paper);
-    line-height: 1.2;
-    box-shadow: 0 var(--lift-4) 0 var(--edge);
+    transition:
+      transform var(--time-press),
+      box-shadow var(--time-press);
   }
 
   .neighbour b {
-    font-size: var(--t-small);
-    rotate: none;
+    font-size: var(--t-ui);
+    line-height: 1.2;
+    text-align: left;
+    text-wrap: balance;
     white-space: normal;
+    rotate: none;
     writing-mode: horizontal-tb;
   }
 
   .next {
+    flex: 1;
     flex-direction: row-reverse;
-    grid-column: 2;
-    text-align: right;
+    justify-content: space-between;
+    min-width: 0;
+    padding: 0 var(--s-14) 0 var(--s-20);
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 var(--lift-5) 0 var(--accent-2);
+  }
+
+  .back {
+    flex: none;
+    background: var(--paper2);
+    box-shadow: 0 var(--lift-5) 0 var(--edge);
+  }
+
+  .next:active {
+    transform: translateY(4px);
+    box-shadow: 0 var(--lift-1) 0 var(--accent-2);
+  }
+
+  .back:active {
+    transform: translateY(4px);
+    box-shadow: 0 var(--lift-1) 0 var(--edge);
+  }
+
+  /* Есть следующая: у прежней только стрелка, имя остаётся для чтения вслух. */
+  .back:not(:last-child) b {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  /* Последняя записка: дорога только назад, и кнопка с названием. */
+  .back:last-child {
+    flex: 1;
+    justify-content: flex-start;
+    min-width: 0;
+    padding: 0 var(--s-20) 0 var(--s-14);
   }
 
   .sheet {

@@ -11,7 +11,6 @@ import {
   skillOf,
 } from '../../model/index.ts'
 import { go, open } from '../../nav/index.ts'
-import { Rungs } from './Rungs.tsx'
 import styles from './TopicDetails.module.css'
 
 export interface TopicDetailsProps {
@@ -23,15 +22,12 @@ export interface TopicDetailsProps {
 export function TopicDetails({ topic, state, isCard }: TopicDetailsProps) {
   const i18n = useI18n()
   const { t } = i18n
-  const skill = skillOf(state, topic, Date.now())
-  const fresh = freshness(skill, i18n)
+  const skill = skillOf(state, topic)
   const later = whereNext(state, skill, i18n)
   return (
     <div className={cx(styles['details'], isCard && styles['card'])} aria-live="polite">
       {isCard && <h3>{t(topic.title)}</h3>}
-      {fresh && <p className={cx(styles['fresh'], skill.due && styles['due'])}>{fresh}</p>}
-      {skill.open && <Rungs lines={linesOf(skill, i18n)} />}
-      {skill.open && topic.inGames && <p className={styles['small']}>{countedIn(topic.id, i18n)}</p>}
+      {isCard && skill.open && <p className={styles['done']}>{doneText(skill, i18n)}</p>}
       {later && <p className={styles['small']}>{later}</p>}
       <Ways topic={topic} state={state} />
     </div>
@@ -58,20 +54,11 @@ function Ways({ topic, state }: { topic: Topic; state: Saved }) {
   )
 }
 
-const linesOf = ({ facts }: Skill, { t, phrase }: Translator) =>
-  facts.map(({ ok, met, off, text }) => {
-    const said = phrase(text)
-    const waits = met && !ok
-    return {
-      text: waits ? `${said}. ${t('Засчитаем после предыдущей ступени')}` : said,
-      isOn: ok,
-      isOff: off,
-    }
-  })
-
-function freshness({ due, dueAt, last }: Skill, { t, date }: Translator): string {
-  if (due) return t('Пора освежить. Последний верный ответ был {d}.', { d: date(last!) })
-  return dueAt ? t('Держится. Освежить стоит после {d}.', { d: date(dueAt) }) : ''
+/** Сколько по теме сделано. В теме без задач считаем доигранные позиции. */
+export function doneText({ topic, tasks, solved, won }: Skill, { t }: Translator): string {
+  if (tasks.length) return t('Решено {k} из {n}', { k: solved, n: tasks.length })
+  const all = topic.positions.length
+  return all ? t('Доиграно с победой: {k} из {m}', { k: won, m: all }) : ''
 }
 
 function whereNext(state: Saved, { topic, open }: Skill, { t }: Translator): string {
@@ -81,16 +68,4 @@ function whereNext(state: Saved, { topic, open }: Skill, { t }: Translator): str
   if (!lesson) return t('Откроется в районе «{d}».', { d })
   const place = { l: t(findLesson(lesson)!.title), d }
   return open ? t('Дальше в теме урок «{l}», {d}.', place) : t('Откроет урок «{l}», {d}.', place)
-}
-
-/** Что считается случаем в партии. */
-function countedIn(topic: string, { t }: Translator): string {
-  const texts: Record<string, () => string> = {
-    atari: () => t('Считаем, когда можно снять чужие камни в атари или спасти свои.'),
-    snap: () => t('Считаем, когда вброс ловит больше камней, чем отдаёт.'),
-    link: () => t('Считаем, когда разрез поставил бы ваши камни в атари.'),
-    eyes: () => t('Считаем свои группы от шести камней, которые дожили до подсчёта.'),
-    finish: () => t('Считаем, не осталось ли после вашего паса захвата трёх камней и больше.'),
-  }
-  return texts[topic]!()
 }

@@ -18,18 +18,8 @@
   margin-top: var(--s-14);
 }
 
-.details > ol {
-  margin-top: var(--s-16);
-}
-
-.fresh {
+.done {
   font-weight: 700;
-}
-
-.due {
-  padding: var(--s-10) var(--s-14);
-  border-radius: var(--r-12);
-  background: var(--paper2);
 }
 
 .small {

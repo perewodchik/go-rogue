@@ -78,19 +78,17 @@ export type Yes = 1
 export interface Evidence {
   /** Когда пройден урок. */
   seen?: Record<string, number>
-  /** Когда вопрос решён с первого раза. */
+  /** Когда вопрос решён. */
   ok?: Record<string, number>
   /** Когда выиграна позиция. */
   pos?: Record<string, number>
-  /** Ответы в смеси: до четырёх верных и до четырёх неверных. */
+  /** Ответы в смеси из прежних версий: не читаем. */
   mix?: [at: number, good: 0 | 1][]
   /** Случаи из партий, последние десять. */
   game?: { id: string; at: number; ok: 0 | 1 }[]
-  /** Когда был последний ответ. */
+  /** Срок повторения и ступень из прежних версий: не читаем, но при слиянии храним. */
   last?: number
-  /** Который по счёту срок повторения. */
   k?: number
-  /** Лучшая ступень: её не отнимаем. */
   top?: number
 }
 /** Недорешанная смесь. */
@@ -99,8 +97,6 @@ export interface OpenMix {
   items: ExerciseRef[]
   /** Уже решённое: тема и получилось ли с первого раза. */
   res: [topic: string | undefined, good: 0 | 1][]
-  /** Ступени тем до начала. */
-  was: Record<string, number>
 }
 export interface SkillMeta {
   v: number

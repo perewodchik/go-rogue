@@ -12,9 +12,9 @@ const MIXED = progressAt(24, 7, { skill: true, fix: 2 })
 test('Н-4 совет: тема, причина и кнопка, которая сразу открывает задачи', async ({ open }) => {
   const page = await open({ hash: 'me/skills', state: MIXED })
   await expect(main(page).getByText('Сейчас полезнее всего')).toBeVisible()
-  await expect(main(page).getByRole('heading', { level: 2 }).first()).toHaveText('Начало на 9×9')
-  await expect(main(page).getByText(/^Пора освежить: последний верный ответ был/)).toBeVisible()
-  await main(page).getByRole('button', { name: 'Решать смесь' }).click()
+  await expect(main(page).getByRole('heading', { level: 2 }).first()).toHaveText('Атари')
+  await expect(main(page).getByText(/^В теме остал/)).toBeVisible()
+  await main(page).getByRole('button', { name: 'Решать задачи' }).click()
   await expect(new Table(page).board).toBeVisible()
 })
 
@@ -24,15 +24,14 @@ test('Н-4 новичку совет ведёт на тропу', async ({ open 
   await expect(page).toHaveURL(/#trail/)
 })
 
-test('подробности темы: ступени, где дальше, учебник', async ({ open }) => {
+test('подробности темы: сколько решено, где дальше, учебник', async ({ open }) => {
   const page = await open({ hash: 'me/skills', state: MIXED })
-  await expect(main(page).getByText('Как читать камни')).toBeVisible()
   await row(page, /^Лестница/).click()
   await expect(row(page, /^Лестница/)).toHaveAttribute('aria-expanded', 'true')
   await expect(main(page).getByText(/^Откроет урок «Лестница», Старый рынок/)).toBeVisible()
   await row(page, /^Атари/).click()
   await expect(row(page, /^Лестница/)).toHaveAttribute('aria-expanded', 'false')
-  await expect(main(page).getByText(/^Считаем, когда можно снять чужие камни/)).toBeVisible()
+  await expect(row(page, /^Атари/)).toContainText(/Решено \d+ из \d+/)
   await main(page).getByRole('button', { name: 'Страница учебника' }).click()
   await expect(page).toHaveURL(/#book\/manual\/atari$/)
 })

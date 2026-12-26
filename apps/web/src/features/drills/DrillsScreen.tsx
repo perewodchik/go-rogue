@@ -1,5 +1,5 @@
 // Задачи. Сверху то, что нужно сейчас, и что даст следующий урок. Ниже темы, позиции и старые сборники.
-import { districts, positions, problemCounts, route, topicGroups, topics } from '@tropa/content'
+import { districts, positions, problemCounts, route, topicGroups } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Columns, cx, Page } from '@tropa/ui'
 import { type ReactNode, useState } from 'react'
@@ -7,8 +7,8 @@ import { getSaved, isDone, lessonOfPosition, type Saved } from '../../model/inde
 import { chooseMain } from './choose-main.ts'
 import { MainBanner, NextLessonCard } from './MainBanner.tsx'
 import { nextLesson } from './next-lesson.ts'
-import { StonesLegend } from './StonesLegend.tsx'
-import { PositionCard, TopicCard } from './TopicCard.tsx'
+import { PositionCard } from './TopicCard.tsx'
+import { TopicGroup } from './TopicGroup.tsx'
 import styles from './DrillsScreen.module.css'
 
 const COLUMNS = [
@@ -21,20 +21,9 @@ export function DrillsScreen({ courses }: { courses: ReactNode }) {
   const { t } = useI18n()
   // Смесь выбирают один раз: пока человек смотрит на страницу, она не перемешивается.
   const [state] = useState(getSaved)
-  const [main] = useState(() => chooseMain(state, Date.now()))
+  const [main] = useState(() => chooseMain(state))
   const next = main.start && nextLesson(state)
-  const groups = topicGroups.map((group) => (
-    <section key={group.id} className={styles['group']}>
-      <h3>{t(group.title)}</h3>
-      <ul>
-        {topics
-          .filter((topic) => topic.group === group.id)
-          .map((topic) => (
-            <TopicCard key={topic.id} topic={topic} state={state} />
-          ))}
-      </ul>
-    </section>
-  ))
+  const groups = topicGroups.map((group) => <TopicGroup key={group.id} group={group} state={state} />)
   return (
     <Page className={styles['drills']}>
       <div className={cx(styles['top'], !next && styles['alone'])}>
@@ -44,7 +33,6 @@ export function DrillsScreen({ courses }: { courses: ReactNode }) {
       <h2>{t('Курсы')}</h2>
       {courses}
       <h2>{t('По темам')}</h2>
-      <StonesLegend />
       <Columns widths={COLUMNS} items={groups} />
       <h2>{t('Доиграть позицию')}</h2>
       <Positions state={state} />

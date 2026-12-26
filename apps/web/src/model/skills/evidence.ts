@@ -1,4 +1,4 @@
-// Доказательства навыков: что и когда человек сделал сам. Из них считаются ступени.
+// Доказательства навыков: что и когда человек сделал сам.
 import {
   findTopic,
   route,
@@ -11,11 +11,7 @@ import {
 import type { ExerciseRef } from '@tropa/content'
 import type { Evidence, Saved, SkillMeta } from '../saved/types.ts'
 import { keyOf, problemsOf, quizOf } from './exercises.ts'
-import { measure } from './levels.ts'
 
-const DAY = 864e5
-/** Через сколько дней пора освежить: с каждым верным ответом в срок дольше. */
-const WAIT_DAYS = [1, 3, 7, 21, 60]
 /** С какого шага начинал тот, кто уже умел играть. */
 export const SKIP_TO: Record<SkipLevel, string> = { rules: '0.05', tea: 'goro', market: 'fumi' }
 
@@ -23,9 +19,6 @@ export const metaOf = (state: Saved): SkillMeta =>
   (state.skill['$'] as SkillMeta | undefined) ?? { v: 1, read: [] }
 export const evidenceOf = (state: Saved, topic: string): Evidence =>
   (state.skill[topic] as Evidence | undefined) ?? {}
-
-/** Когда тему пора освежить. */
-export const dueAt = ({ last, k }: Evidence): number | null => (last ? last + WAIT_DAYS[k || 0]! * DAY : null)
 
 const stamps = (keys: (string | number)[], at: number): Record<string, number> =>
   Object.fromEntries(keys.map((key) => [key, at]))
@@ -38,12 +31,7 @@ export function withEvidence(state: Saved, now: number): Saved {
     const evidence = fromProgress(state, topic, now)
     if (Object.keys(evidence).length) skill[topic.id] = evidence
   }
-  const ready = { ...state, skill }
-  for (const topic of topics) {
-    const evidence = skill[topic.id] as Evidence | undefined
-    if (evidence) skill[topic.id] = { ...evidence, top: measure(ready, topic).level }
-  }
-  return ready
+  return { ...state, skill }
 }
 
 function fromProgress(state: Saved, topic: Topic, now: number): Evidence {
@@ -64,16 +52,7 @@ function fromProgress(state: Saved, topic: Topic, now: number): Evidence {
     ...(seen.length && { seen: stamps(seen, now) }),
     ...(solved.length && { ok: stamps(solved, now) }),
     ...(won.length && { pos: stamps(won, now) }),
-    ...((solved.length || won.length) && { last: now, k: 0 }),
   }
-}
-
-/** Верный ответ раньше срока подтверждает навык, но срок не растит. */
-function right(evidence: Evidence, at: number): Evidence {
-  const { k, last } = evidence
-  const inTime = k !== undefined && !!last && at >= dueAt(evidence)!
-  const next = k === undefined || !last ? 0 : inTime ? Math.min(k + 1, WAIT_DAYS.length - 1) : k
-  return { ...evidence, k: next, last: Math.max(last || 0, at) }
 }
 
 export type NewEvidence =
@@ -85,13 +64,13 @@ export type NewEvidence =
       first: boolean
       hint?: boolean
       mix?: boolean
-      /** Ответ на уроке: засчитываем верный, а ошибки не считаем. */
+      /** Ответ на уроке: засчитываем и после показанного пункта. */
       taught?: boolean
     }
   | { type: 'position'; index: number; won: boolean }
   | { type: 'game'; id: string; at: number; cases: Record<string, (0 | 1)[]> }
 
-/** Записывает доказательство и поднимает ступень, если пора. Ступень не отнимаем. */
+/** Записывает доказательство. Сделанного не отнимаем. */
 export function recordEvidence(state: Saved, news: NewEvidence, now: number): Saved {
   const ready = withEvidence(state, now)
   if (news.type !== 'game') {
@@ -107,11 +86,10 @@ export function recordEvidence(state: Saved, news: NewEvidence, now: number): Sa
   return result
 }
 
-function put(state: Saved, topic: Topic, evidence: Evidence): Saved {
-  const next = { ...state, skill: { ...state.skill, [topic.id]: evidence } }
-  const top = Math.max(evidence.top || 0, measure(next, topic).level)
-  return { ...next, skill: { ...next.skill, [topic.id]: { ...evidence, top } } }
-}
+const put = (state: Saved, topic: Topic, evidence: Evidence): Saved => ({
+  ...state,
+  skill: { ...state.skill, [topic.id]: evidence },
+})
 
 type SingleEvidence = Exclude<NewEvidence, { type: 'game' }>
 function topicOf(news: SingleEvidence): Topic | undefined {
@@ -122,21 +100,10 @@ function topicOf(news: SingleEvidence): Topic | undefined {
 function add(evidence: Evidence, news: SingleEvidence, at: number): Evidence | null {
   if (news.type === 'lesson') return { ...evidence, seen: { ...evidence.seen, [news.lesson]: at } }
   if (news.type === 'position')
-    return news.won ? right({ ...evidence, pos: { ...evidence.pos, [news.index]: at } }, at) : null
-  if (news.taught ? !news.ok : !news.first) return null
-  const good = news.ok && (news.taught || !news.hint)
-  const answered = good
-    ? right({ ...evidence, ok: { ...evidence.ok, [keyOf(news.ref)]: at } }, at)
-    : { ...evidence, k: 0, last: at }
-  return news.mix ? { ...answered, mix: addBlind(evidence.mix ?? [], at, good) } : answered
-}
-
-/** Ответы в смеси: помним по четыре последних верных и неверных. */
-function addBlind(mix: NonNullable<Evidence['mix']>, at: number, good: boolean) {
-  const all: typeof mix = [...mix, [at, good ? 1 : 0]]
-  return ([1, 0] as const)
-    .flatMap((value) => all.filter((answer) => answer[1] === value).slice(-4))
-    .sort((a, b) => a[0] - b[0])
+    return news.won ? { ...evidence, pos: { ...evidence.pos, [news.index]: at } } : null
+  // Верный пункт уже показали: ответ ещё не свой.
+  if (!news.ok || (news.hint && !news.taught)) return null
+  return { ...evidence, ok: { ...evidence.ok, [keyOf(news.ref)]: at } }
 }
 
 /** Повтор той же партии заменяет её случаи. */
@@ -149,8 +116,5 @@ function addCases(
   const game = [...old.filter((item) => item.id !== id), ...cases.map((ok) => ({ id, at, ok }))]
     .sort((a, b) => a.at - b.at)
     .slice(-10)
-  if (!game.length) return null
-  const isNew = !old.some((item) => item.id === id)
-  const next = { ...evidence, game }
-  return isNew && cases.includes(1) ? right(next, Math.max(at, evidence.last || 0)) : next
+  return game.length ? { ...evidence, game } : null
 }

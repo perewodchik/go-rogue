@@ -27,7 +27,7 @@ export default function NotesDraft({ page }: { page?: string }) {
     lastScope = scope
     setScope(scope)
   }
-  if (place) return <Reader key={page} {...place} />
+  if (place) return <Reader {...place} />
   return (
     <div>
       <div className={styles['about']}>

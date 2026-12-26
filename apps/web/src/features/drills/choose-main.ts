@@ -1,15 +1,7 @@
 // Что стоит на полосе сверху: одно главное дело. Начатая смесь, новая смесь, ошибки, первая тема или урок.
 import { type ExerciseRef, findLesson, problems, route, topics } from '@tropa/content'
 import { i18n } from '@tropa/i18n'
-import {
-  allSkills,
-  chooseMix,
-  chooseTasks,
-  exerciseOf,
-  isDone,
-  openMix,
-  type Saved,
-} from '../../model/index.ts'
+import { chooseMix, chooseTasks, exerciseOf, isDone, openMix, type Saved } from '../../model/index.ts'
 import type { Activity } from '../../nav/index.ts'
 import { pictureOf, type Picture } from './picture.ts'
 
@@ -34,9 +26,9 @@ const pileOf = (refs: ExerciseRef[]): Picture[] =>
     .filter(({ black, white }) => black.length || white.length)
     .slice(0, PILE)
 
-export function chooseMain(state: Saved, now: number): MainThing {
+export function chooseMain(state: Saved): MainThing {
   const mistakes = state.fix.filter(exerciseOf)
-  const main = mixThing(state, now)
+  const main = mixThing(state)
   if (main) return { ...main, ...(mistakes.length && { repeat: repeatLabel(mistakes.length) }) }
   return repeatThing(mistakes) ?? topicThing(state) ?? lessonThing(state)
 }
@@ -44,11 +36,11 @@ export function chooseMain(state: Saved, now: number): MainThing {
 const repeatLabel = (n: number) =>
   i18n.now.t('Повторить {n} ошибку|Повторить {n} ошибки|Повторить {n} ошибок', { n })
 
-function mixThing(state: Saved, now: number): MainThing | null {
+function mixThing(state: Saved): MainThing | null {
   const { t } = i18n.now
   // Новую смесь выбираем и тогда, когда старая не закончена: от этого зависит счёт случайных чисел.
   const left = openMix(state)?.items
-  const fresh = chooseMix(state, now)
+  const fresh = chooseMix(state)
   if (left)
     return {
       title: t('Смесь не закончена'),
@@ -61,15 +53,9 @@ function mixThing(state: Saved, now: number): MainThing | null {
       pile: pileOf(left),
     }
   if (!fresh.length) return null
-  const due = allSkills(state, now).filter((skill) => skill.due).length
   return {
     title: t('Смесь из {n} задачи|Смесь из {n} задач|Смесь из {n} задач', { n: fresh.length }),
-    text: due
-      ? t(
-          'Начнём с темы, которую пора освежить. Название узнаете после ответа.|Начнём с {n} тем, которые пора освежить. Названия узнаете после ответа.|Начнём с {n} тем, которые пора освежить. Названия узнаете после ответа.',
-          { n: due },
-        )
-      : t('Темы перемешаны, название узнаете после ответа. Так видно, находите ли вы приём сами.'),
+    text: t('Темы перемешаны, название узнаете после ответа. Так видно, находите ли вы приём сами.'),
     label: t('Решать смесь'),
     start: { kind: 'mix', items: fresh },
     pile: pileOf(fresh),

@@ -6,7 +6,6 @@
 }
 
 .notes,
-.ranks,
 .steps {
   display: grid;
   justify-items: start;

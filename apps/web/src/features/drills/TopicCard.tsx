@@ -1,15 +1,15 @@
 import { MiniBoard } from '@tropa/board'
 import { positions, type Topic } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { cx, Rank } from '@tropa/ui'
-import { isDone, lessonOfPosition, rankOf, type Saved, skillOf, topicSoon } from '../../model/index.ts'
+import { cx } from '@tropa/ui'
+import { isDone, lessonOfPosition, type Saved, topicSoon } from '../../model/index.ts'
 import { open } from '../../nav/index.ts'
 import { findLesson } from '@tropa/content'
 import { pictureOfPlay } from './picture.ts'
 import { topicTasks } from './topic-tasks.ts'
 import styles from './DrillsScreen.module.css'
 
-/** Тема: сколько решено и ступень. Закрытая говорит, где откроется. */
+/** Тема: сколько решено. Закрытая говорит, где откроется. */
 export function TopicCard({ topic, state }: { topic: Topic; state: Saved }) {
   const { t } = useI18n()
   const { all, solved, picture } = topicTasks(state, topic)
@@ -20,7 +20,6 @@ export function TopicCard({ topic, state }: { topic: Topic; state: Saved }) {
         <small>{topicSoon(state, topic)}</small>
       </li>
     )
-  const skill = skillOf(state, topic, Date.now())
   return (
     <li>
       <button
@@ -31,13 +30,8 @@ export function TopicCard({ topic, state }: { topic: Topic; state: Saved }) {
         <MiniBoard position={picture} size={76} />
         <span>
           <b>{t(topic.title)}</b>
-          {skill.due ? (
-            <small className={styles['due']}>{t('Пора освежить')}</small>
-          ) : (
-            <small>{t('Решено {k} из {n}', { k: solved, n: all })}</small>
-          )}
+          <small>{t('Решено {k} из {n}', { k: solved, n: all })}</small>
         </span>
-        <Rank {...rankOf(skill)} />
       </button>
     </li>
   )

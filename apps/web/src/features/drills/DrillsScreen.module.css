@@ -115,19 +115,7 @@
   font: 800 var(--t-lead) / 1 var(--font-display);
 }
 
-/* Темы. */
-.group {
-  padding: var(--s-20) var(--s-12) var(--s-12);
-  border-radius: var(--r-24);
-  background: var(--paper);
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
-}
-
-.group h3 {
-  padding: 0 var(--s-12) var(--s-8);
-  font: 800 var(--t-title-s) / 1.2 var(--font-display);
-}
-
+/* Темы и позиции. */
 .card {
   display: flex;
   align-items: center;
@@ -160,10 +148,6 @@ button.card:not(:disabled):hover {
   margin-top: var(--s-2);
   color: var(--soft);
   font-size: var(--t-small);
-}
-
-.card .due {
-  font-weight: 700;
 }
 
 .closed {
@@ -356,10 +340,6 @@ button.card:not(:disabled):hover {
 
   .card:not(.closed) {
     padding-inline: var(--s-8);
-  }
-
-  .group {
-    padding: var(--s-16) var(--s-8) var(--s-10);
   }
 
   .books {

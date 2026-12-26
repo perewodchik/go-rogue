@@ -78,10 +78,11 @@ test('ошибка записывается один раз, архив обно
 })
 
 test('начать с уровня и начать с нуля', async () => {
-  const { getSaved, skipTo, startOver, currentStep, setSetting, allSkills } = await open({})
+  const { getSaved, skipTo, startOver, currentStep, setSetting, nextAdvice } = await open({})
   skipTo('tea')
   expect(currentStep(getSaved())?.id).toBe('goro')
-  expect(allSkills(getSaved(), Date.now()).every(({ level }) => level === 0 || level === 1)).toBe(true)
+  // Пропущенные уроки ничего не решили: совет начинает с их задач.
+  expect(nextAdvice(getSaved()).why).toEqual({ t: 'Урок пройден, задач ещё не решали.' })
   setSetting('stones', 'glass')
   startOver('blank')
   expect(getSaved()).toMatchObject({ done: {}, set: { stones: 'glass' } })

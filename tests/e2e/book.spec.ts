@@ -215,7 +215,7 @@ test('У-7 с итога урока на страницу учебника', asy
   const page = await startStep(open, '0.02')
   const table = new Table(page)
   await passSteps(table, '0.02', 0)
-  await expect(table.sheet.getByRole('img', { name: /^Ступень \d из/ })).toBeVisible()
+  await expect(table.sheet.getByText(/^Решено \d из \d$/)).toBeVisible()
   await table.button('Страница учебника').click()
   await expect(page).toHaveURL(/#book\/manual\/atari$/)
   await expect(main(page).getByRole('heading', { level: 1 })).toBeVisible()

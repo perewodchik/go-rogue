@@ -1,7 +1,6 @@
 import type { Note } from '@tropa/content'
-import type { MouseEvent } from 'react'
 import type { Saved } from '../../../model/index.ts'
-import { formatRoute, hrefOf, type Route, turnTo } from '../../../nav/index.ts'
+import { type Route, turnTo } from '../../../nav/index.ts'
 import { chapters, openNotes } from '../notes/chapters.ts'
 import { numberOf } from '../notes/collected.ts'
 
@@ -45,17 +44,5 @@ const routeOf = (note?: Note): Route => ({
   ...(note && { page: String(numberOf(note)) }),
 })
 
-/** Ссылка внутри черновика: адрес новый, а вкладка не открывается заново. */
-/** before: что показать перед переходом, например как лист уходит из стопки. */
-export function toDraft(note?: Note, before?: () => Promise<unknown>) {
-  const route = routeOf(note)
-  return {
-    href: hrefOf(formatRoute(route)),
-    onClick(event: MouseEvent) {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.button) return
-      event.preventDefault()
-      if (before) void before().then(() => turnTo(route))
-      else turnTo(route)
-    },
-  }
-}
+/** Открывает записку или всю стену. Адрес новый, а вкладка не открывается заново. */
+export const openDraft = (note?: Note) => turnTo(routeOf(note))

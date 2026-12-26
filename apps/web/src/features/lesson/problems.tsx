@@ -5,8 +5,7 @@ import { exerciseOf, finishStep } from '../../model/index.ts'
 import { close } from '../../nav/index.ts'
 import type { Choice, Desk, SheetContent } from '../../table/index.ts'
 import { homeOf, markSolved } from './exercises.ts'
-import { levelOf } from './lesson.tsx'
-import { RankedTopic } from './NamedTopic.tsx'
+import { CountedTopic } from './NamedTopic.tsx'
 import { type Outcome, runSteps } from './run-steps.ts'
 import { manualPage, type Step } from './teaching.ts'
 
@@ -34,10 +33,9 @@ async function finish(
 export async function solveLessonProblems(desk: Desk, lesson: string): Promise<void> {
   const district = homeOf(lesson)
   const topic = topicOfLesson(lesson)
-  const was = topic && levelOf(topic)
   const outcome = await runSteps(problemSteps(lesson), { desk, mentor: district.teacher })
   finishStep(`drill-${lesson}`)
-  const foot = topic && (() => <RankedTopic topic={topic} from={was!} />)
+  const foot = topic && (() => <CountedTopic topic={topic} />)
   await finish(desk, district, outcome, { foot })
 }
 
@@ -45,12 +43,11 @@ export async function solveLessonProblems(desk: Desk, lesson: string): Promise<v
 export async function solveTopic(desk: Desk, id: string, refs: ExerciseRef[]): Promise<void> {
   const topic = findTopic(id)!
   const district = homeOf(refs[0]!.lesson)
-  const was = levelOf(topic)
   const steps = refs.map(exerciseOf).filter((step) => !!step)
   const outcome = await runSteps(steps, { desk, mentor: district.teacher })
   markSolved(refs)
   const answer = await finish(desk, district, outcome, {
-    foot: () => <RankedTopic topic={topic} from={was} />,
+    foot: () => <CountedTopic topic={topic} />,
     alt: i18n.now.t('Страница учебника'),
   })
   if (answer === 'alt') close(manualPage(topic))

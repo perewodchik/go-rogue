@@ -21,5 +21,5 @@ export const QUESTIONS = [
 export function mixState() {
   const base = progressAt(24, 7, { skill: true })
   const items = QUESTIONS.map(({ lesson, step }) => ({ lesson, step }))
-  return { ...base, skill: { ...base.skill, $: { v: 1, read: [], mix: { items, res: [], was: {} } } } }
+  return { ...base, skill: { ...base.skill, $: { v: 1, read: [], mix: { items, res: [] } } } }
 }

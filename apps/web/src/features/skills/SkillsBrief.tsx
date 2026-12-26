@@ -14,9 +14,7 @@ export function SkillsBrief() {
         <Group
           key={group.id}
           group={group}
-          skills={topics
-            .filter((topic) => topic.group === group.id)
-            .map((topic) => skillOf(state, topic, Date.now()))}
+          skills={topics.filter((topic) => topic.group === group.id).map((topic) => skillOf(state, topic))}
         />
       ))}
     </div>
@@ -25,11 +23,11 @@ export function SkillsBrief() {
 
 const sum = (numbers: number[]) => numbers.reduce((all, number) => all + number, 0)
 
-/** Полоска: сколько ступеней взято из всех, что есть в темах группы. */
+/** Полоска: какая часть тем группы решена. */
 function Group({ group, skills }: { group: TopicGroup; skills: Skill[] }) {
   const { t } = useI18n()
   const count = { k: skills.filter((skill) => skill.open).length, n: skills.length }
-  const share = sum(skills.map(({ level }) => level)) / sum(skills.map(({ max }) => max))
+  const share = sum(skills.map((skill) => skill.share)) / skills.length
   return (
     <button
       type="button"

@@ -153,7 +153,7 @@ const SELF: Record<string, (data: StepData) => string> = {
   hero: (data) => (data['name'] ? `Сменил имя: ${data['name']}` : 'Сменил портрет'),
   set: (data) => `Настройка ${data['key']}: ${data['was']} → ${data['value']}`,
   lang: (data) => `Язык: ${data['was']} → ${data['lang']}`,
-  level: (data) => `Навык вырос. ${skillWords(text(data['id']), Number(data['to']))}`,
+  level: (data) => `Навык вырос. ${skillWords(text(data['id']), text(data['to']))}`,
   fixed: (data) => `Исправил ошибку (${data['id']})`,
   share: (data) => SHARES[text(data['how'])] ?? 'Поделился',
   install: () => 'Установил как приложение',

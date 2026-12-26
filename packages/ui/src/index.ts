@@ -19,7 +19,6 @@ export {
 export { Card } from './primitives/Card.tsx'
 export { Field, type FieldProps, PasswordField, TextInput } from './primitives/Field.tsx'
 export { type Face, Portrait, SignPortrait } from './primitives/Portrait.tsx'
-export { Rank, type RankProps } from './primitives/Rank.tsx'
 export { type Option, Segmented, type SegmentedProps } from './primitives/Segmented.tsx'
 export { Stepper, type StepperProps } from './primitives/Stepper.tsx'
 export { StoneDot } from './primitives/StoneDot.tsx'

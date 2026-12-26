@@ -164,7 +164,7 @@ type ErrorCode = 'auth' | 'taken' | 'conflict' | 'slow' | …
 | Хранилище | За что отвечает | Что умеет |
 |---|---|---|
 | `progress` | Пройденные шаги, счёт с соперниками, записки, прочитанное, ошибки, незаконченные партии, закладка | `finishStep`, `skipTo`, `addMistake`, `dropMistake`, `saveOpenGame`, `giveNote`, `markRead`, `setDuelRecord`, `startOver` |
-| `skills` | 23 темы и ступени. `spotting/` ищет приёмы в сыгранных партиях | `skillOf(state, topic, now)`, `nextAdvice`, `chooseMix`, `chooseTasks`, `record(evidence)`, `watchGames` |
+| `skills` | 23 темы и что в них решено. `spotting/` ищет приёмы в сыгранных партиях | `skillOf(state, topic)`, `nextAdvice`, `chooseMix`, `chooseTasks`, `record(evidence)`, `watchGames` |
 | `archive` | История партий | `addGame(record)`, `findGame(state, id)`, `onGameAdded` |
 | `settings` | Сцена, доска, камни, тема, координаты, свет, звук | `setSetting(key, value)`, `knock`, `chime` |
 | `account/` | `identity` кто вошёл, `session` вход, выход и аккаунт, `sync` отправка прогресса и слияние версий, `start` запуск | `useAccount`, `login`, `register`, `logout`, `claimGuest`, `accountReady` |
@@ -275,7 +275,7 @@ stateDiagram-v2
 | `fox` | Fox | `core/`: `session` что происходит на Fox, поток от своего сервера и действия, `halls` выбранный зал, `clock`, `words` сила, залы и итоги словами, `record`; `lobby/` вкладка: `LoginCard`, `SearchCard`, `Hints` о рисках; `table/` стол: `FoxTable` ход и доска, `GameSheet`, `OverSheet`, `status` | новое |
 | `records` | Запись партии | `player` какой ход на доске, `ReplayScreen`, `replays` записи из истории, с сервера и из SGF в одном виде, `LinkedGameScreen` что лежит по адресу `/g/<номер>`, `SgfCard` открыть файл | `ui/live.js`, `ui/me.js` |
 | `book` | Книга | `shelf/` полка, `spread/` разворот с закладками, общий для обеих книг, `notes/` записки, `manual/` учебник, `player/` проигрыватель ходов, `draft/` черновик новых записок для вкладки «Разработка» | `ui/book.js` |
-| `skills` | Навыки | `SkillsScreen` темы и ступени, `SkillsBrief` они же на обзоре аккаунта, `NextTopic` совет, `TopicDetails` подробности темы | `ui/skills.js` |
+| `skills` | Навыки | `SkillsScreen` темы и что в них решено, `SkillsBrief` они же на обзоре аккаунта, `NextTopic` совет, `TopicDetails` подробности темы | `ui/skills.js` |
 | `account` | Аккаунт | `home/` обзор: карточка с тропой, совет, навыки, последние партии; `settings/` настройки; `entry/` вход и регистрация; `games/` история партий | `ui/me.js` |
 | `studio` | Мастерская, раздел аккаунта | `StudioScreen` живой стол и образцы, общие с «Видом» | `ui/studio.js` |
 | `feedback` | Замечание | `core/`: `draft` черновик, `box` хранилище браузера, `delivery` очередь отправки, `context` что было на экране, `marks` пометки, `save-file`; `form/`: `Feedback` кнопка и F2, `FeedbackForm`, `ShotPart` и `MarkPad` снимок и рисование, `BigShot`, `MyNotes` | `ui/feedback.js` |

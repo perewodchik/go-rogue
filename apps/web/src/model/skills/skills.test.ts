@@ -9,13 +9,13 @@ import { STATES } from '../../../../../tests/support/states.ts'
 import type { Saved } from '../saved/types.ts'
 import { currentStep, districtCount } from '../trail.ts'
 import { chooseMix, chooseTasks } from './choose.ts'
-import { withEvidence } from './evidence.ts'
+import { evidenceOf, recordEvidence, withEvidence } from './evidence.ts'
 import { nextAdvice } from './next.ts'
 import { skillOf } from './skill-of.ts'
 
 interface Sample {
   name: string
-  topics: { id: string; facts: { ok: boolean; met: boolean; t: string; have: number; need: number }[] }[]
+  topics: { id: string; open: boolean; all: number; solved: number; won: number }[]
   mix: ExerciseRef[]
   next: { topic: string | null; why: string; act: string }
   tasks: ExerciseRef[][]
@@ -36,22 +36,13 @@ test.each(samples.map((sample, i) => ({ ...sample, i })))('навыки: $name',
   const ready = Object.entries(sample.ready).filter(([, evidence]) => Object.keys(evidence).length)
   expect(state.skill).toEqual(Object.fromEntries(ready))
   const skills = topics.map((topic) => {
-    const { level, max, open, last, dueAt, due, facts } = skillOf(state, topic, NOW)
-    const texts = facts.map(({ ok, met, text, have, need }) => ({ ok, met, t: phrase(text), have, need }))
-    return { id: topic.id, level, max, open, last, dueAt, due, facts: texts }
+    const { open, tasks, solved, won } = skillOf(state, topic)
+    return { id: topic.id, open, all: tasks.length, solved, won }
   })
-  expect(skills).toEqual(
-    sample.topics.map((topic) => ({
-      ...topic,
-      // На уроке ошибок больше не считаем, и слов о первом разе нет.
-      facts: topic.facts.map(({ ok, met, t, have, need }) => {
-        return { ok, met, t: t.replace(/^(Вопросы уроков) с первого раза/, '$1'), have, need }
-      }),
-    })),
-  )
-  expect(chooseMix(state, NOW, 8, seededRandom(7))).toEqual(sample.mix)
+  expect(skills).toEqual(sample.topics)
+  expect(chooseMix(state, 8, seededRandom(7))).toEqual(sample.mix)
   expect(topics.map((topic) => chooseTasks(state, topic, 5, seededRandom(7)))).toEqual(sample.tasks)
-  const advice = nextAdvice(state, NOW, seededRandom(7))
+  const advice = nextAdvice(state)
   expect({ topic: advice.topic?.id ?? null, why: phrase(advice.why), act: t(advice.label) }).toEqual(
     sample.next,
   )
@@ -63,4 +54,18 @@ test.each(samples.map((sample, i) => ({ ...sample, i })))('навыки: $name',
 
 test('темы, по которым ищем случаи в партиях, есть в списке', () => {
   for (const id of ['atari', 'snap', 'link', 'finish', 'eyes']) expect(findTopic(id)?.inGames).toBe(true)
+})
+
+test('задачу достаточно решить один раз: ошибка до этого не мешает, ошибка после не отнимает', () => {
+  const ref = { lesson: '0.02', i: 0 }
+  const answer = (state: Saved, ok: boolean, more = {}) =>
+    recordEvidence(state, { type: 'answer', ref, ok, first: false, ...more }, NOW)
+  const isDone = (state: Saved) => !!evidenceOf(state, 'atari').ok?.['0.02/0']
+  const missed = answer(stateOf(0), false)
+  expect(isDone(missed)).toBe(false)
+  // Верный пункт показали: это ещё не решение.
+  expect(isDone(answer(missed, true, { hint: true }))).toBe(false)
+  const solved = answer(missed, true)
+  expect(isDone(solved)).toBe(true)
+  expect(isDone(answer(solved, false))).toBe(true)
 })

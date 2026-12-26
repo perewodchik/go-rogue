@@ -16,36 +16,16 @@
   gap: var(--s-24);
 }
 
-.group,
-.legend {
+.group {
   border-radius: var(--r-24);
   background: var(--paper);
   box-shadow: 0 var(--lift-4) 0 var(--edge);
-}
-
-.group {
   padding: var(--s-20) var(--s-14) var(--s-14);
 }
 
 .group h2 {
   padding: 0 var(--s-12) var(--s-8);
   font-size: var(--t-title-s);
-}
-
-.legend {
-  padding: var(--s-20) var(--s-24) var(--s-24);
-}
-
-.legend h2 {
-  margin-bottom: var(--s-14);
-  font-size: var(--t-title-s);
-}
-
-.legend > p {
-  margin-top: var(--s-14);
-  color: var(--soft);
-  font-size: var(--t-small);
-  line-height: 1.4;
 }
 
 .row {
@@ -80,10 +60,6 @@
   font-size: var(--t-small);
 }
 
-.row .due {
-  font-weight: 700;
-}
-
 .off span {
   display: flex;
   align-items: center;
@@ -104,23 +80,13 @@
   background: color-mix(in srgb, var(--paper2), var(--line) 45%);
 }
 
-/* Выбранная тема того же цвета, что глава в учебнике. Камни справа читаются на полотне. */
+/* Выбранная тема того же цвета, что глава в учебнике. */
 .picked,
 .picked:hover {
-  --paper: var(--cloth);
   --soft: var(--cloth-ink);
-  --line: color-mix(in srgb, var(--cloth-ink), var(--cloth) 55%);
 
   background: var(--cloth);
   color: var(--cloth-ink);
-}
-
-[data-tone='light'] .picked {
-  --stone-black: var(--stone-pale);
-}
-
-[data-tone='dark'] .picked {
-  --stone-pale: var(--stone-black);
 }
 
 .picked span > b {

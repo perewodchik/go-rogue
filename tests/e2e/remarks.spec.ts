@@ -105,7 +105,7 @@ test('Новые записки живут в «Разработке», книг
   await expect(figures.first()).toHaveAttribute('aria-pressed', 'true')
   await figures.nth(1).click()
   await expect(figures.nth(1)).toHaveAttribute('aria-pressed', 'true')
-  await main(page).getByRole('link', { name: 'Все записки' }).click()
+  await main(page).getByRole('button', { name: 'Все записки' }).click()
   await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('Записки')
   await main(page).getByRole('link', { name: 'Сравнить с нынешней' }).click()
   await expect(page).toHaveURL(/#book\/notes/)

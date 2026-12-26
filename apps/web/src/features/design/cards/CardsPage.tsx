@@ -7,7 +7,6 @@ import {
   Confirm,
   Mentor,
   NoteBox,
-  Rank,
   StepDots,
   StoneDot,
 } from '@tropa/ui'
@@ -83,14 +82,6 @@ const Answers = () => (
           <NoteBox tone="ok">Верно, камень снят.</NoteBox>
           <NoteBox tone="bad">Здесь у камня нет дыханий.</NoteBox>
           <NoteBox small>Мелкое пояснение в карточке.</NoteBox>
-        </div>
-      </Sample>
-      <Sample name="Rank" when="Ступень навыка. Последний камень кладут за свою партию.">
-        <div className={styles['ranks']}>
-          <Rank label="Ступень 0 из 4" level={0} max={4} />
-          <Rank label="Ступень 1 из 4, до второй меньше половины" level={1} max={4} part={0.4} />
-          <Rank label="Ступень 3 из 4" level={3} max={4} />
-          <Rank label="Ступень 4 из 4" level={4} max={4} />
         </div>
       </Sample>
       <Sample name="StepDots" when="Какой шаг урока идёт и сколько осталось.">

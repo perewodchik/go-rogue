@@ -33,6 +33,24 @@ test('З-4 тема: задачи по порядку, итог, «Решено 
   expect((await savedIn(page))['done']).toHaveProperty(['drill-0.02'])
 })
 
+test('З-9 группа тем сворачивается по заголовку и остаётся свёрнутой', async ({ open }) => {
+  const page = await open({ hash: 'drills', state: progressAt(30, 1) })
+  const title = page.getByRole('button', { name: /^Захват/ })
+  const topic = page.getByRole('button', { name: /^Атари/ })
+  const next = page.getByRole('button', { name: /^Соединить и разрезать/ })
+  await expect(topic).toBeVisible()
+  await title.click()
+  await expect(topic).toBeHidden()
+  await expect(title).toHaveAttribute('aria-expanded', 'false')
+  await expect(title).toContainText(/Решено \d+ из \d+/)
+  await expect(next).toBeVisible()
+  await page.reload()
+  await expect(next).toBeVisible()
+  await expect(topic).toBeHidden()
+  await title.click()
+  await expect(topic).toBeVisible()
+})
+
 test('У-6 З-1 ошибка уходит из повторения после верного ответа', async ({ open }) => {
   const state = afterLesson('0.02', { fix: [{ lesson: '0.02', i: 1 }] })
   const page = await open({ hash: 'drills', state, hurry })

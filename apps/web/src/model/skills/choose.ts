@@ -3,7 +3,7 @@ import { type ExerciseRef, type Topic, topicOfLesson } from '@tropa/content'
 import type { Saved } from '../saved/types.ts'
 import { evidenceOf } from './evidence.ts'
 import { keyOf, problemsOf, type Question, quizOf } from './exercises.ts'
-import { allSkills, type Skill } from './skill-of.ts'
+import { allSkills, isOpen, type Skill } from './skill-of.ts'
 
 export type Random = () => number
 
@@ -12,11 +12,6 @@ const shuffled = <T>(list: readonly T[], random: Random): T[] =>
     .map((item) => ({ item, place: random() }))
     .sort((a, b) => a.place - b.place)
     .map(({ item }) => item)
-
-const isOpen =
-  (state: Saved) =>
-  ({ ref }: Question): boolean =>
-    !!state.done[ref.lesson]
 
 /** Вопросы темы для смеси. Вопросы с вариантами берём, только если других нет. */
 function questionsFor(state: Saved, topic: Topic): Question[] {
@@ -48,8 +43,8 @@ interface Source {
   questions: Question[]
 }
 
-export function chooseMix(state: Saved, now: number, count = 8, random: Random = Math.random): ExerciseRef[] {
-  const sources = allSkills(state, now)
+export function chooseMix(state: Saved, count = 8, random: Random = Math.random): ExerciseRef[] {
+  const sources = allSkills(state)
     .map((skill) => ({ skill, questions: questionsFor(state, skill.topic) }))
     .filter(({ questions }) => questions.length)
   // Из одной темы смеси не выйдет.
@@ -63,18 +58,14 @@ export function chooseMix(state: Saved, now: number, count = 8, random: Random =
   return mix
 }
 
-/** Какая тема за какой: что пора освежить, что даётся хуже, и немного уверенных. */
+/** Какая тема за какой: сначала с ошибками и с нерешённым, потом немного решённых. */
 function inOrder(state: Saved, sources: Source[], count: number, random: Random): Source[] {
   const wrong = new Set(state.fix.map(({ lesson }) => topicOfLesson(lesson)?.id))
   const slip = ({ skill }: Source) => Number(wrong.has(skill.topic.id))
-  const due = sources.filter(({ skill }) => skill.due).sort((a, b) => a.skill.dueAt! - b.skill.dueAt!)
-  const others = shuffled(
-    sources.filter(({ skill }) => !skill.due),
-    random,
-  )
-  const isWeak = (source: Source) => slip(source) > 0 || source.skill.level < 3
-  const weak = others.filter(isWeak).sort((a, b) => slip(b) - slip(a) || a.skill.level - b.skill.level)
-  const sure = others.filter((source) => !isWeak(source))
-  const first = [...due, ...weak].slice(0, sure.length ? count - 2 : count)
-  return [...new Set([...first, ...sure, ...due, ...weak])]
+  const isLeft = (source: Source) => slip(source) > 0 || source.skill.solved < source.skill.tasks.length
+  const all = shuffled(sources, random)
+  const left = all.filter(isLeft).sort((a, b) => slip(b) - slip(a))
+  const sure = all.filter((source) => !isLeft(source))
+  const first = left.slice(0, sure.length ? count - 2 : count)
+  return [...new Set([...first, ...sure, ...left])]
 }

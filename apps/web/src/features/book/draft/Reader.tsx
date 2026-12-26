@@ -3,65 +3,79 @@ import type { Diagram, Note } from '@tropa/content'
 import { MiniBoard } from '@tropa/board'
 import { useI18n } from '@tropa/i18n'
 import { cx, Icon, Portrait } from '@tropa/ui'
-import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { type CSSProperties, useEffect, useState } from 'react'
 import { artUrl, faceOf, getSaved, markRead } from '../../../model/index.ts'
-import { BackLink } from '../BackLink.tsx'
+import book from '../Book.module.css'
 import { collected, colorOf, giverOf } from '../notes/collected.ts'
 import { Source } from '../notes/Source.tsx'
 import { DiagramBoard } from '../player/DiagramBoard.tsx'
 import { MovePlayer } from '../player/MovePlayer.ts'
 import { PlayerBar } from '../player/PlayerBar.tsx'
 import { useMoveKeys } from '../player/use-move-keys.ts'
-import { type DraftPlace, toDraft } from './draft-chapters.ts'
+import { type DraftPlace, openDraft } from './draft-chapters.ts'
 import styles from './Reader.module.css'
 import { type Leaf, useLeafing } from './leafing.ts'
 import { Themed } from './Themed.tsx'
 
 export function Reader({ chapter, note }: DraftPlace) {
   const { t } = useI18n()
-  const place = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
-    place.current!.closest('main')!.scrollTop = 0
-  }, [])
   // Чужую записку из режима «Все готовые» прочитанной не считаем: в прогрессе её ещё нет.
   useEffect(() => {
     if (collected(getSaved()).includes(note)) markRead(note.id)
   }, [note])
   const at = chapter.have.indexOf(note)
   const [before, after] = [chapter.have[at - 1], chapter.have[at + 1]]
-  const { stack, turn } = useLeafing()
+  const { stack, turn, hand } = useLeafing({
+    id: note.id,
+    next: after && (() => openDraft(after)),
+    back: before && (() => openDraft(before)),
+  })
+  // Ключ у листа свой: сосед поднимается наверх тем же самым листом, и доска на нём не мигает.
+  const sheets = [
+    { sheet: before, place: 'before' },
+    { sheet: note, place: 'upper' },
+    { sheet: after, place: 'under' },
+  ]
   return (
-    <div ref={place}>
-      <Themed district={chapter.district} className={styles['room']}>
-        <div className={styles['bar']}>
-          <BackLink {...toDraft()}>{t('Все записки')}</BackLink>
-          <p>
-            <b>{t(chapter.name)}</b> {t('{k} из {n}', { k: at + 1, n: chapter.have.length })}
-          </p>
-        </div>
-        <div ref={stack} className={styles['stack']}>
+    <Themed district={chapter.district} className={styles['room']}>
+      <div className={styles['bar']}>
+        <button type="button" className={book['back']} onClick={() => openDraft()}>
+          <Icon name="stepBack" />
+          <span>{t('Все записки')}</span>
+        </button>
+        <p>
+          <b>{t(chapter.name)}</b> {t('{k} из {n}', { k: at + 1, n: chapter.have.length })}
+        </p>
+      </div>
+      <div className={styles['stack']}>
+        <div ref={stack} className={styles['sheets']} {...hand}>
           {chapter.have[at + 2] && <div className={styles['deep']} />}
-          {after && (
-            <div className={styles['under']} data-under aria-hidden="true" inert>
-              <NoteSheet note={after} isUnder />
-            </div>
+          {sheets.map(
+            ({ sheet, place }) =>
+              sheet && (
+                <div
+                  key={sheet.id}
+                  className={styles[place]}
+                  {...{ [`data-${place}`]: true }}
+                  {...(place !== 'upper' && { inert: true, 'aria-hidden': true })}
+                >
+                  <NoteSheet note={sheet} isIdle={place !== 'upper'} />
+                </div>
+              ),
           )}
-          <div className={styles['upper']} data-upper>
-            <NoteSheet note={note} />
-          </div>
-          <nav aria-label={t('Записки')}>
-            <Neighbour note={before} leaf="back" onTurn={turn} />
-            <Neighbour note={after} leaf="next" onTurn={turn} />
-          </nav>
         </div>
-      </Themed>
-    </div>
+        <nav aria-label={t('Записки')}>
+          <Neighbour note={before} leaf="back" onTurn={turn} />
+          <Neighbour note={after} leaf="next" onTurn={turn} />
+        </nav>
+      </div>
+    </Themed>
   )
 }
 
-/** isUnder: лист лежит под верхним, его пока не листают. */
-function NoteSheet({ note, isUnder }: { note: Note; isUnder?: boolean }) {
-  const desk = useDesk(note, isUnder)
+/** isIdle: лист лежит рядом с верхним, его пока не читают. */
+function NoteSheet({ note, isIdle }: { note: Note; isIdle: boolean }) {
+  const desk = useDesk(note, isIdle)
   return (
     <article className={styles['sheet']} style={{ '--c': colorOf(note) } as CSSProperties}>
       <div className={styles['side']}>
@@ -73,11 +87,11 @@ function NoteSheet({ note, isUnder }: { note: Note; isUnder?: boolean }) {
 }
 
 /** Доска записки: какой рисунок на ней стоит. Записка без рисунков обходится без доски. */
-function useDesk(note: Note, isIdle = false) {
+function useDesk(note: Note, isIdle: boolean) {
   const [diagrams] = useState(() => note.parts!.filter((part) => typeof part !== 'string'))
   const [player] = useState(() => new MovePlayer(diagrams[0]))
   const [shown, setShown] = useState(diagrams[0])
-  useEffect(() => () => player.stop(), [player])
+  useEffect(() => () => player.stop(), [player, isIdle])
   const show = (diagram: Diagram) => {
     setShown(diagram)
     player.show(diagram)
@@ -158,16 +172,16 @@ function Giver({ note }: { note: Note }) {
 interface NeighbourProps {
   note: Note | undefined
   leaf: Leaf
-  onTurn(leaf: Leaf): Promise<unknown>
+  onTurn(leaf: Leaf): void
 }
-/** Край соседнего листа: нажали, и стопку перелистнули. На телефоне это кнопка под листом. */
+/** Край соседнего листа: нажали, и стопку перелистнули. На телефоне это кнопки внизу экрана. */
 function Neighbour({ note, leaf, onTurn }: NeighbourProps) {
   const { t } = useI18n()
   if (!note) return null
   return (
-    <a className={cx(styles['neighbour'], styles[leaf])} {...toDraft(note, () => onTurn(leaf))}>
+    <button type="button" className={cx(styles['neighbour'], styles[leaf])} onClick={() => onTurn(leaf)}>
       <Icon name={leaf === 'next' ? 'stepForward' : 'stepBack'} />
       <b>{t(note.title)}</b>
-    </a>
+    </button>
   )
 }
