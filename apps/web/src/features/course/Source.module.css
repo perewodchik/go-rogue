@@ -1,0 +1,46 @@
+.line {
+  max-width: 760px;
+  color: var(--soft);
+  font-size: var(--t-ui);
+}
+
+.tip {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  margin: var(--s-12) 0 calc(-1 * var(--s-16));
+}
+
+.tip button {
+  min-height: 44px;
+  padding: 0 var(--s-16);
+  color: var(--soft);
+  font-size: var(--t-caption);
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+
+.tip p {
+  position: absolute;
+  z-index: var(--z-popover);
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  padding: var(--s-14) var(--s-16);
+  border-radius: var(--r-16);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+
+.tip p::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translateX(-50%) rotate(45deg);
+  background: inherit;
+}

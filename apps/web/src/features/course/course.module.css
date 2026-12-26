@@ -46,18 +46,13 @@
   line-height: 1.4;
 }
 
-.about,
-.source {
+.about {
   color: var(--soft);
   font-size: var(--t-ui);
 }
 
 .about + .row {
   margin-top: var(--s-24);
-}
-
-.source {
-  max-width: 760px;
 }
 
 .lead {

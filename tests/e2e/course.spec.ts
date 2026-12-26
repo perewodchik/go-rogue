@@ -71,12 +71,33 @@ test('на телефоне слова всех занятий видны сра
   expect(await place()).toBeGreaterThan(0)
   expect(await place()).toBeLessThan(40)
   // Последнюю строку страницы кнопка не закрывает.
-  await main.getByText('KataGo').scrollIntoViewIfNeeded()
-  await main.evaluate((one) => one.scrollTo(0, one.scrollHeight))
-  const last = (await main.getByText('KataGo').boundingBox())!
+  const source = main.getByRole('button', { name: 'Откуда данные' })
+  await source.scrollIntoViewIfNeeded()
+  const last = (await source.boundingBox())!
   expect(last.y + last.height).toBeLessThanOrEqual((await button.boundingBox())!.y)
   await rows.nth(2).getByRole('link').click()
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('Что срочно')
+})
+
+test('на телефоне источники спрятаны в подсказку, она не меняет высоту страницы', async ({ open, page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open({ hash: 'drills/course' })
+  const main = page.getByRole('main')
+  const tip = main.getByText('KataGo')
+  const button = main.getByRole('button', { name: 'Откуда данные' })
+  const height = () => main.evaluate((one) => one.scrollHeight)
+  await expect(tip).toBeHidden()
+  const before = await height()
+  await button.click()
+  await expect(tip).toBeInViewport({ ratio: 1 })
+  expect(await height()).toBe(before)
+  await page.keyboard.press('Escape')
+  await expect(tip).toBeHidden()
+  await button.click()
+  await expect(tip).toBeVisible()
+  await main.getByRole('heading', { level: 1 }).dispatchEvent('pointerdown')
+  await expect(tip).toBeHidden()
+  await expect(page).toHaveURL(/drills\/course$/)
 })
 
 for (const lang of ['en', 'zh'])
