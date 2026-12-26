@@ -5,3 +5,11 @@
 - Playwright и другой браузер под программой сайт узнаёт сам и не записывает.
 - Любой другой браузер, например встроенный в приложение Claude, открывать с `?quiet`: <https://go-rogue.vercel.app/?quiet>. Браузер запомнит это до `?quiet=0`.
 - В браузере хозяина `?quiet` не открывать: его собственные заходы перестанут записываться.
+
+## Источники по го
+
+Копия Sensei's Library, 323 тысячи партий 19×19 без повторов и книга Shape Up! лежат в ветке `sources`. Команда `npm run sources` скачивает их в `.work/sources` (около 230 МБ), повторный запуск ничего не качает.
+
+- Партии: `zcat .work/sources/jgdb-games.txt.gz`, одна партия на строку, имя и SGF через табуляцию. Распаковывать не нужно.
+- Статьи: `tar -xjf .work/sources/senseis-library.tar.bz2 -C .work/sources`, внутри 130 тысяч файлов. Нет bzip2: `python3 -m tarfile -e .work/sources/senseis-library.tar.bz2 .work/sources`.
+- В `main` эти файлы не добавлять и ветку `sources` в него не вливать: Vercel скачивал бы их при каждой сборке. Лицензии: [06-sources.md](docs/learning/06-sources.md), разные в одном уроке не смешивать.

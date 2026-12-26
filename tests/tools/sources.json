@@ -1,0 +1,30 @@
+[
+  {
+    "name": "senseis-library.tar.bz2",
+    "about": "статьи и диаграммы Sensei's Library, Open Content License 1.0",
+    "sha256": "46bf36f34685836bc1d8989cb87e7620ecca35be65006f878acf831a4101a498",
+    "parts": [
+      "senseis-library.tar.bz2.0",
+      "senseis-library.tar.bz2.1",
+      "senseis-library.tar.bz2.2"
+    ]
+  },
+  {
+    "name": "jgdb-games.txt.gz",
+    "about": "323 137 партий 19×19 из Joe's Go Database, общественное достояние",
+    "sha256": "94e18bbc8bf0036a538514ba4f67ee94f0569af0c9f923c6ad3b7fd279c66bf4",
+    "parts": [
+      "jgdb-games.txt.gz.0",
+      "jgdb-games.txt.gz.1",
+      "jgdb-games.txt.gz.2"
+    ]
+  },
+  {
+    "name": "shape_up_v1.2.pdf",
+    "about": "книга о формах, CC BY-SA 4.0",
+    "sha256": "62fb631cbdbf50d343fd0d5781c7d05edea320fc46985652846afc237fc20a40",
+    "parts": [
+      "shape_up_v1.2.pdf"
+    ]
+  }
+]
