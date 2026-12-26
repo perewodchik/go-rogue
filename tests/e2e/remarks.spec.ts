@@ -7,7 +7,7 @@ import { progressAt } from '../support/states.ts'
 const main = (page: Page) => page.getByRole('main')
 const FAR = progressAt(30, 1)
 const WIDTHS = [1920, 1481, 1300, 1071, 820, 390]
-const DISTRICTS = ['tea', 'market', 'temple', 'port', 'school', 'salon']
+const DISTRICTS = ['tea', 'market', 'temple', 'port', 'school', 'salon', 'hall']
 
 /**
  * Насколько середина ушла от середины окна.
@@ -27,7 +27,7 @@ async function visit(page: Page, district: string, width: number) {
 
 for (const lang of ['ru', 'en'])
   test(`Замечание 1: название района под серединой меню, ${lang}`, async ({ open }) => {
-    test.slow()
+    test.setTimeout(180_000)
     const page = await open({ state: FAR, hash: 'trail/tea', lang })
     for (const width of WIDTHS)
       for (const district of DISTRICTS) {
@@ -38,7 +38,7 @@ for (const lang of ['ru', 'en'])
   })
 
 test('Ворота посередине страницы, табличка «Дальше по дороге» прямо над крышей', async ({ open }) => {
-  test.slow()
+  test.setTimeout(180_000)
   const page = await open({ state: FAR, hash: 'trail/tea' })
   for (const width of WIDTHS)
     for (const district of DISTRICTS.slice(0, -1)) {

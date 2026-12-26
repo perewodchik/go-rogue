@@ -1,6 +1,6 @@
 import { findLesson, people, type PersonId, stories } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Portrait } from '@tropa/ui'
+import { cx, Portrait } from '@tropa/ui'
 import { faceOf, type RouteStep, stepTitle } from '../../model/index.ts'
 import styles from './StepAbout.module.css'
 
@@ -17,7 +17,7 @@ export function StepAbout({ step }: { step: RouteStep }) {
   if (step.kind === 'story')
     return (
       <div className={styles['row']}>
-        <div className={styles['faces']}>
+        <div className={cx(styles['faces'], castOf(step.id).length > 3 && styles['crowd'])}>
           {castOf(step.id).map((who) => (
             <Portrait key={who} {...faceOf(who)} className={styles['face']} />
           ))}

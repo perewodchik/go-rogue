@@ -30,7 +30,7 @@ async function gap(page: Page): Promise<number> {
   return Math.max(...seen.map((value, i) => Math.abs(value - parseInt(bar.slice(1 + i * 2, 3 + i * 2), 16))))
 }
 
-const SCENES = ['tea', 'market', 'temple', 'port', 'school', 'salon', 'pond', 'plain']
+const SCENES = ['tea', 'market', 'temple', 'port', 'school', 'salon', 'hall', 'pond', 'plain']
 for (const scene of SCENES)
   for (const light of [true, false])
     test(`Строка с часами цвета стола: ${scene}, живой свет ${light ? 'есть' : 'выключен'}`, async ({

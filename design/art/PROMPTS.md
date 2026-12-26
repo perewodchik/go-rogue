@@ -61,6 +61,14 @@ Portrait 3:4. The front of a book cover seen perfectly flat and straight on: onl
 
 **shizuka.png** — PORTRAIT. Shizuka, 60, owner of the capital's Go salon. Silver hair in a perfect low knot, straight posture, polite and merciless small smile, black high-collar dress, one black and one white round pearl earring. Background #C9A6E8.
 
+Три профессионала верхнего зала.
+
+**lin.png** — PORTRAIT. Lin, 30, a professional Go player who comments on televised tournaments. Beautiful, confident and composed, sleek black hair cut to the collarbone with a side parting, warm brown eyes, a bright knowing smile, small gold earrings, a slim headset microphone, wine-red tailored blazer over a cream blouse buttoned to the collar. Background #F2A7A0.
+
+**leon.png** — PORTRAIT. Leon, 34, a professional Go player from Paris. Handsome and relaxed, wavy chestnut hair combed back, neat short stubble, thin round glasses, calm calculating grey-green eyes, a half-smile, dark-green suit jacket, white shirt, ochre knitted tie. Background #8FC7B5.
+
+**arata.png** — PORTRAIT. Arata, 41, a Go title-holder. Strikingly handsome and still, black hair brushed back with a little grey at the temples, straight brows, attentive dark eyes, the faintest smile, navy formal haori over a lighter blue kimono with a white collar, closed fan held at the chest. Background #9DB4E0.
+
 ## Set 2. The player
 
 **hero-a.png** — PORTRAIT. The player, option A: early 20s, short curly dark hair, open friendly look, mint-green jacket, backpack straps. Background #FFE08A.
@@ -83,6 +91,12 @@ Portrait 3:4. The front of a book cover seen perfectly flat and straight on: onl
 
 **place-salon.png** — PLACE. The capital at night. An elegant corner building with a glowing round window on the upper floor and a small awning, tall simple city blocks with a few lit windows behind it, wet street reflections as flat shapes, a big pale moon, a tram stop. Sky #1B1440, ground #33235A, second ground #422E70, road #6B54A3, accents warm light #FFC65C and pink #FF8FA3.
 
+Новая палитра салона.
+
+**place-salon.png** — PLACE. The capital at night. An elegant corner building of dark brick with a glowing round window on the upper floor and a small wine-red awning, tall simple city blocks with a few lit windows behind it, a tram stop on the right, a big pale moon in the open sky. The road starts exactly at the horizontal centre of the image and widens evenly and symmetrically towards the bottom edge, no wider than one third of the image there. Sky #1D1840, ground ink navy #26265A, second ground #2F306B, road dusty mauve #7A6399, accents warm light #FFC65C and wine #8E2F56. No violet ground.
+
+**place-hall.png** — PLACE. The same corner building seen from its roof terrace just before dawn. A large wooden table with a Go board stands by tall arched windows on the left, paper lanterns are going out, low city roofs lie below, a coral strip of light on the horizon, the last stars above. A stone terrace path starts exactly at the horizontal centre and widens evenly towards the bottom edge, no wider than one third of the image there. Sky #1D1840 fading to coral #FF9F6B at the horizon, ground #2B4168, second ground #345078, path rose-beige #B98A93, accents ivory #F2DCC4.
+
 ## Set 4. Tables
 
 **table-tea.png** — TABLE. A pale green tatami-like woven mat with one indigo border line. Left: a round teapot and two cups with green tea. Right: a small plate with three rice sweets, an indigo folded cloth. Mat #DDE8B9, accents #2F4B9B and #F2603C.
@@ -94,6 +108,8 @@ Portrait 3:4. The front of a book cover seen perfectly flat and straight on: onl
 **table-port.png** — TABLE. Pale blue-grey painted pier planks. Left: a coil of thick rope, an anchor-shaped iron hook. Right: a tin mug, two shells, a corner of a coral life ring. Planks #BFDCE6, accents #124B74 and #FF6F4E.
 
 **table-night.png** — TABLE. A deep violet velvet tabletop at night with one soft round pool of warm lamp light in the middle. Left: a brass lamp foot, a closed fan. Right: a small glass with an amber drink, a string of pearls. Velvet #3A2A66, light #6B54A3, accent #FFC65C.
+
+**table-dawn.png** — TABLE. A dark blue lacquered tabletop by a tall window before dawn, one soft coral band of first light falling across it. Left: a closed folding fan, a thin stack of game records. Right: a small white coffee cup, a brass key. Lacquer #314872, light #527099, accents #FF9F6B and #F2DCC4.
 
 **table-pond.png** — TABLE. A clear shallow garden pond seen from directly above: flat turquoise water with a few big soft ripples, lily pads and pink water lilies along the edges, four orange-and-white koi near the left and right sides, a few round stones in the corners. Water #6CC5C1, deep water #4AA9AD, lily pads #5DA56B, koi #FF7A45.
 

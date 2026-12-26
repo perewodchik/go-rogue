@@ -24,6 +24,7 @@ const SKY: Record<DistrictId, string> = {
   port: '#FCD2B1',
   school: '#CECBE7',
   salon: '#1D1841',
+  hall: '#1D1841',
 }
 
 /** Сцену дошли до конца или пропустили. level: игрок сказал, что уже умеет. */

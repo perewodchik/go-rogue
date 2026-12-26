@@ -11,9 +11,12 @@ export type PersonId =
   | 'aoi'
   | 'viktor'
   | 'shizuka'
+  | 'lin'
+  | 'leon'
+  | 'arata'
   | 'nao'
 export type HeroId = 'hero-a' | 'hero-b' | 'hero-c' | 'hero-d'
-export type DistrictId = 'tea' | 'market' | 'temple' | 'port' | 'school' | 'salon'
+export type DistrictId = 'tea' | 'market' | 'temple' | 'port' | 'school' | 'salon' | 'hall'
 
 export interface Person {
   name: string

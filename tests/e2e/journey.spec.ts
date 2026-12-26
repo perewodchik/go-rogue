@@ -37,6 +37,32 @@ async function visit(
   return page
 }
 
+/** Сколько всего заходов записал сервер. */
+function visitCount(): number {
+  const db = new DatabaseSync(join(server.data, 'journey.db'), { readOnly: true })
+  const row = db.prepare('SELECT count(*) AS count FROM tropa_visits').get()
+  db.close()
+  return Number(row!['count'])
+}
+
+// Первая в файле: заходы из других проверок доходят до сервера с опозданием и сбили бы счёт.
+test('проверка сайта из-под программы и страница с ?quiet в «Людей» не попадают', async ({ browser }) => {
+  const before = visitCount()
+  const walk = async (page: Page) => {
+    await page.getByRole('navigation', { name: 'Разделы' }).getByRole('button', { name: 'Книга' }).click()
+    // Ушёл со страницы: всё записанное уходит вслед.
+    await page.goto('about:blank')
+  }
+  await walk(await visit(browser, 'trail', null, false))
+  // Человек с ?quiet: молчит только из-за адреса.
+  await walk(await visit(browser, 'trail?quiet'))
+  await walk(await visit(browser, 'trail'))
+  await expect.poll(visitCount).toBe(before + 1)
+  // Опоздавшие отправки успели бы дойти.
+  await new Promise((done) => setTimeout(done, 1000))
+  expect(visitCount()).toBe(before + 1)
+})
+
 test('гость учится и листает книгу, хозяин по ключу видит весь его путь', async ({ browser }) => {
   test.slow()
   const guest = await visit(browser, 'trail', progressAt(ROUTE.indexOf('0.05'), 1))
@@ -146,31 +172,6 @@ test('гость учится и листает книгу, хозяин по к
 
   const other = await visit(browser, 'dev/journey')
   await expect(other.getByText('Их видит только хозяин сайта')).toBeVisible()
-})
-
-/** Сколько всего заходов записал сервер. */
-function visitCount(): number {
-  const db = new DatabaseSync(join(server.data, 'journey.db'), { readOnly: true })
-  const row = db.prepare('SELECT count(*) AS count FROM tropa_visits').get()
-  db.close()
-  return Number(row!['count'])
-}
-
-test('проверка сайта из-под программы и страница с ?quiet в «Людей» не попадают', async ({ browser }) => {
-  const before = visitCount()
-  const walk = async (page: Page) => {
-    await page.getByRole('navigation', { name: 'Разделы' }).getByRole('button', { name: 'Книга' }).click()
-    // Ушёл со страницы: всё записанное уходит вслед.
-    await page.goto('about:blank')
-  }
-  await walk(await visit(browser, 'trail', null, false))
-  // Человек с ?quiet: молчит только из-за адреса.
-  await walk(await visit(browser, 'trail?quiet'))
-  await walk(await visit(browser, 'trail'))
-  await expect.poll(visitCount).toBe(before + 1)
-  // Опоздавшие отправки успели бы дойти.
-  await new Promise((done) => setTimeout(done, 1000))
-  expect(visitCount()).toBe(before + 1)
 })
 
 const infoOf = (device: string): unknown => {

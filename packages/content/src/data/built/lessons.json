@@ -11519,5 +11519,2735 @@
       }
     ],
     "sources": ["HalfPointKo"]
+  },
+  {
+    "id": "6.01",
+    "title": "Из счёта в план",
+    "skill": "Объясняешь, сколько и где нужно выиграть",
+    "idea": "Сначала счёт, потом план. Впереди? Закрывайте границы и не начинайте лишний бой. Позади? Назовите, сколько очков не хватает и где их взять. Если спокойных ходов не хватит, бой нужен сейчас, пока на доске есть место.",
+    "diagrams": [
+      {
+        "text": "Чёрные впереди примерно на 16 очков. Им достаточно ничего крупного не отдать",
+        "size": 19,
+        "black": [
+          "cc", "mc", "pc", "cd", "pd", "qd", "bf", "cf", "ef", "pf", "dg", "qg", "ch", "gh", "di", "gi",
+          "ji", "cj", "dj", "fj", "hj", "qj", "ck", "ek", "fk", "pk", "qk", "rk", "em", "fm", "pm", "cn",
+          "gn", "hn", "pn", "co", "do", "eo", "go", "qo", "ro", "ep", "jp", "op", "pp", "hq", "kq", "oq",
+          "lr", "pr"
+        ],
+        "white": [
+          "dc", "fc", "qc", "dd", "kd", "ce", "ge", "rf", "fg", "dh", "eh", "fh", "bi", "ci", "ei", "fi",
+          "qi", "ej", "pj", "rj", "dk", "hk", "jk", "bl", "cl", "dl", "gl", "am", "im", "qm", "dn", "in",
+          "qn", "ho", "bp", "cp", "dp", "fp", "gp", "eq", "fq", "jq", "lq", "mq", "nq", "pq", "qq", "kr",
+          "or", "qr"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "План лидера: ход 1 соединяет камни внизу, и перевес остаётся",
+        "size": 19,
+        "black": [
+          "cc", "mc", "pc", "cd", "pd", "qd", "bf", "cf", "ef", "pf", "dg", "qg", "ch", "gh", "di", "gi",
+          "ji", "cj", "dj", "fj", "hj", "qj", "ck", "ek", "fk", "pk", "qk", "rk", "em", "fm", "pm", "cn",
+          "gn", "hn", "pn", "co", "do", "eo", "go", "qo", "ro", "ep", "jp", "op", "pp", "hq", "kq", "oq",
+          "lr", "pr"
+        ],
+        "white": [
+          "dc", "fc", "qc", "dd", "kd", "ce", "ge", "rf", "fg", "dh", "eh", "fh", "bi", "ci", "ei", "fi",
+          "qi", "ej", "pj", "rj", "dk", "hk", "jk", "bl", "cl", "dl", "gl", "am", "im", "qm", "dn", "in",
+          "qn", "ho", "bp", "cp", "dp", "fp", "gp", "eq", "fq", "jq", "lq", "mq", "nq", "pq", "qq", "kr",
+          "or", "qr"
+        ],
+        "moves": ["Bkp"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Другая партия. Чёрные позади почти на 30 очков. Границами столько не вернуть",
+        "size": 19,
+        "black": [
+          "ra", "cb", "db", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd", "od", "pd",
+          "qd", "ee", "le", "ne", "ef", "nf", "fg", "ig", "jg", "fh", "qh", "fi", "gi", "oi", "pi", "cj",
+          "gj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk", "lk", "nk", "ol", "pl", "ql", "lm", "bn",
+          "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp", "np", "pp", "qp", "cq", "dq", "eq", "jq",
+          "oq", "qq", "rq", "fr"
+        ],
+        "white": [
+          "eb", "fb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de", "me", "oe",
+          "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di", "hi", "ni", "dj",
+          "fj", "oj", "ek", "gk", "ok", "rk", "gl", "ll", "ml", "nl", "rl", "im", "km", "nm", "om", "pm",
+          "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep", "lp", "op", "rp", "bq", "fq", "gq",
+          "iq", "cr", "gr"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "План отстающего: чёрные идут туда, где ещё не всё решено",
+        "size": 19,
+        "black": [
+          "ra", "cb", "db", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd", "od", "pd",
+          "qd", "ee", "le", "ne", "ef", "nf", "fg", "ig", "jg", "fh", "qh", "fi", "gi", "oi", "pi", "cj",
+          "gj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk", "lk", "nk", "ol", "pl", "ql", "lm", "bn",
+          "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp", "np", "pp", "qp", "cq", "dq", "eq", "jq",
+          "oq", "qq", "rq", "fr"
+        ],
+        "white": [
+          "eb", "fb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de", "me", "oe",
+          "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di", "hi", "ni", "dj",
+          "fj", "oj", "ek", "gk", "ok", "rk", "gl", "ll", "ml", "nl", "rl", "im", "km", "nm", "om", "pm",
+          "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep", "lp", "op", "rp", "bq", "fq", "gq",
+          "iq", "cr", "gr"
+        ],
+        "moves": ["Bhj", "Whe", "Bkf"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "choice",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "lb", "pb", "hc", "kc", "oc", "ed", "jd", "od", "pd", "ce", "de", "ee", "ge", "qe", "re", "cf",
+            "gf", "hf", "pf", "eg", "fg", "pg", "ci", "ei", "fi", "pi", "qi", "ri", "cj", "dj", "fj", "hj",
+            "qj", "dk", "gk", "jk", "cl", "gl", "dm", "qm", "bn", "cn", "en", "pn", "cp", "pp", "qp", "cq",
+            "mq", "pq"
+          ],
+          "white": [
+            "kb", "ob", "qb", "ec", "fc", "jc", "lc", "mc", "nc", "pc", "qc", "bd", "cd", "dd", "fd", "gd",
+            "he", "df", "if", "qf", "ag", "ig", "qg", "bh", "ch", "dh", "gh", "di", "hi", "ji", "ej", "pj",
+            "rj", "bk", "ck", "ek", "fk", "qk", "dl", "el", "fl", "fm", "rn", "co", "go", "dp", "kp", "dq",
+            "fq", "qq"
+          ],
+          "moves": [],
+          "labels": { "kd": "a", "ie": "b" },
+          "marks": []
+        },
+        "before": [],
+        "question": "Чёрные впереди на 16 очков. Какой ход подходит к их плану?",
+        "options": ["a", "b"],
+        "right": 0,
+        "explanation": "Ход a соединяет камни и сохраняет перевес. Ход b интереснее, но стоит около восьми очков."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Вы позади на 12 очков. Все границы вместе дадут вам около трёх. Что делать?",
+        "options": ["Закрывать границы", "Искать бой"],
+        "right": 1,
+        "explanation": "Три очка не покроют двенадцать. Нужен бой, и чем раньше, тем больше для него места."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Вы впереди на 7 очков. Соперник вторгся и может выжить на малом месте. Что важнее?",
+        "options": ["Не дать ему выйти наружу", "Убить любой ценой"],
+        "right": 0,
+        "explanation": "Маленькая жизнь стоит нескольких очков, и вы их можете отдать. Выход наружу может стоить партии."
+      }
+    ],
+    "sources": ["Партия мастеров (Joe’s Go Database)", "PositionalJudgement"]
+  },
+  {
+    "id": "6.02",
+    "title": "Как вести выигранную партию",
+    "skill": "Упрощаешь без лишних уступок",
+    "idea": "Впереди выбирайте ход, после которого меньше неясного. Соедините группы, закройте прорыв, отдайте малое за большое. Но не отдавайте просто так: каждая лишняя уступка приближает соперника. Жадность опаснее всего, когда вы впереди.",
+    "diagrams": [
+      {
+        "text": "Чёрные впереди на 16 очков. Их камни внизу ещё не соединены",
+        "size": 19,
+        "black": [
+          "cc", "mc", "pc", "cd", "pd", "qd", "bf", "cf", "ef", "pf", "dg", "qg", "ch", "gh", "di", "gi",
+          "ji", "cj", "dj", "fj", "hj", "qj", "ck", "ek", "fk", "pk", "qk", "rk", "em", "fm", "pm", "cn",
+          "gn", "hn", "pn", "co", "do", "eo", "go", "qo", "ro", "ep", "jp", "op", "pp", "hq", "kq", "oq",
+          "lr", "pr"
+        ],
+        "white": [
+          "dc", "fc", "qc", "dd", "kd", "ce", "ge", "rf", "fg", "dh", "eh", "fh", "bi", "ci", "ei", "fi",
+          "qi", "ej", "pj", "rj", "dk", "hk", "jk", "bl", "cl", "dl", "gl", "am", "im", "qm", "dn", "in",
+          "qn", "ho", "bp", "cp", "dp", "fp", "gp", "eq", "fq", "jq", "lq", "mq", "nq", "pq", "qq", "kr",
+          "or", "qr"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Спокойный ход. Соединились, и перевес прежний",
+        "size": 19,
+        "black": [
+          "cc", "mc", "pc", "cd", "pd", "qd", "bf", "cf", "ef", "pf", "dg", "qg", "ch", "gh", "di", "gi",
+          "ji", "cj", "dj", "fj", "hj", "qj", "ck", "ek", "fk", "pk", "qk", "rk", "em", "fm", "pm", "cn",
+          "gn", "hn", "pn", "co", "do", "eo", "go", "qo", "ro", "ep", "jp", "op", "pp", "hq", "kq", "oq",
+          "lr", "pr"
+        ],
+        "white": [
+          "dc", "fc", "qc", "dd", "kd", "ce", "ge", "rf", "fg", "dh", "eh", "fh", "bi", "ci", "ei", "fi",
+          "qi", "ej", "pj", "rj", "dk", "hk", "jk", "bl", "cl", "dl", "gl", "am", "im", "qm", "dn", "in",
+          "qn", "ho", "bp", "cp", "dp", "fp", "gp", "eq", "fq", "jq", "lq", "mq", "nq", "pq", "qq", "kr",
+          "or", "qr"
+        ],
+        "moves": ["Bkp"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Жадный ход. Чёрные спасают угол, белые режут. Минус четыре очка",
+        "size": 19,
+        "black": [
+          "cc", "mc", "pc", "cd", "pd", "qd", "bf", "cf", "ef", "pf", "dg", "qg", "ch", "gh", "di", "gi",
+          "ji", "cj", "dj", "fj", "hj", "qj", "ck", "ek", "fk", "pk", "qk", "rk", "em", "fm", "pm", "cn",
+          "gn", "hn", "pn", "co", "do", "eo", "go", "qo", "ro", "ep", "jp", "op", "pp", "hq", "kq", "oq",
+          "lr", "pr"
+        ],
+        "white": [
+          "dc", "fc", "qc", "dd", "kd", "ce", "ge", "rf", "fg", "dh", "eh", "fh", "bi", "ci", "ei", "fi",
+          "qi", "ej", "pj", "rj", "dk", "hk", "jk", "bl", "cl", "dl", "gl", "am", "im", "qm", "dn", "in",
+          "qn", "ho", "bp", "cp", "dp", "fp", "gp", "eq", "fq", "jq", "lq", "mq", "nq", "pq", "qq", "kr",
+          "or", "qr"
+        ],
+        "moves": ["Bnr", "Wkp"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Ход не туда. Белые режут, и от перевеса почти ничего не осталось",
+        "size": 19,
+        "black": [
+          "cc", "mc", "pc", "cd", "pd", "qd", "bf", "cf", "ef", "pf", "dg", "qg", "ch", "gh", "di", "gi",
+          "ji", "cj", "dj", "fj", "hj", "qj", "ck", "ek", "fk", "pk", "qk", "rk", "em", "fm", "pm", "cn",
+          "gn", "hn", "pn", "co", "do", "eo", "go", "qo", "ro", "ep", "jp", "op", "pp", "hq", "kq", "oq",
+          "lr", "pr"
+        ],
+        "white": [
+          "dc", "fc", "qc", "dd", "kd", "ce", "ge", "rf", "fg", "dh", "eh", "fh", "bi", "ci", "ei", "fi",
+          "qi", "ej", "pj", "rj", "dk", "hk", "jk", "bl", "cl", "dl", "gl", "am", "im", "qm", "dn", "in",
+          "qn", "ho", "bp", "cp", "dp", "fp", "gp", "eq", "fq", "jq", "lq", "mq", "nq", "pq", "qq", "kr",
+          "or", "qr"
+        ],
+        "moves": ["Bjd", "Wkp"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "cc", "nc", "pc", "id", "pd", "me", "qe", "bf", "ng", "nh", "oh", "ph", "ci", "ni", "oi", "qi",
+            "ri", "bj", "dj", "oj", "jk", "lk", "pk", "ml", "pl", "ql", "rl", "cm", "km", "sm", "cn", "kn",
+            "pn", "lo", "mp", "np", "pp", "qp", "rp", "cq", "dq", "fq", "gq", "hq", "jq", "nq", "oq", "cr",
+            "er", "ir"
+          ],
+          "white": [
+            "dc", "gc", "qc", "cd", "dd", "qd", "df", "of", "qf", "rf", "cg", "pg", "mh", "qh", "ji", "mi",
+            "pi", "cj", "lj", "nj", "pj", "qj", "bk", "ck", "dk", "nk", "ok", "qk", "dm", "nm", "om", "dn",
+            "ln", "mn", "qn", "bo", "co", "mo", "oo", "po", "qo", "dp", "ep", "jp", "op", "eq", "iq", "lq",
+            "dr", "hr"
+          ],
+          "moves": ["Wip"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Вы впереди на 16 очков. Найдите ход, после которого всё спокойно."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Соперник начал ко за пять очков. Проиграете ко и потеряете группу. Вы впереди на десять. Что делать?",
+        "options": ["Уступить пять очков", "Играть ко"],
+        "right": 0,
+        "explanation": "После уступки вы всё ещё впереди на пять. Ради пяти очков рисковать группой незачем."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Вы впереди на 20 очков. Соперник сыграл явно слабый ход. Что делать?",
+        "options": ["Наказать как можно строже", "Ответить просто и надёжно"],
+        "right": 1,
+        "explanation": "Наказание открывает бой, а бой нужен только сопернику. Возьмите своё спокойно."
+      }
+    ],
+    "sources": ["Партия мастеров (Joe’s Go Database)"]
+  },
+  {
+    "id": "6.03",
+    "title": "Как отыгрываться",
+    "skill": "Усложняешь там, где у соперника есть слабость",
+    "idea": "Отстаёте? Сначала спросите, насколько. Немного догоняют точным эндшпилем. Много возвращают боем, но не где попало, а там, где у соперника есть слабость. Каждый его ответ должен быть трудным. Не ставьте ходов, на которые ответ очевиден.",
+    "diagrams": [
+      {
+        "text": "Чёрные позади почти на 30 очков, но белые камни в центре стоят редко",
+        "size": 19,
+        "black": [
+          "ra", "cb", "db", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd", "od", "pd",
+          "qd", "ee", "le", "ne", "ef", "nf", "fg", "ig", "jg", "fh", "qh", "fi", "gi", "oi", "pi", "cj",
+          "gj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk", "lk", "nk", "ol", "pl", "ql", "lm", "bn",
+          "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp", "np", "pp", "qp", "cq", "dq", "eq", "jq",
+          "oq", "qq", "rq", "fr"
+        ],
+        "white": [
+          "eb", "fb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de", "me", "oe",
+          "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di", "hi", "ni", "dj",
+          "fj", "oj", "ek", "gk", "ok", "rk", "gl", "ll", "ml", "nl", "rl", "im", "km", "nm", "om", "pm",
+          "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep", "lp", "op", "rp", "bq", "fq", "gq",
+          "iq", "cr", "gr"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Чёрные режут там, где белым трудно отвечать",
+        "size": 19,
+        "black": [
+          "ra", "cb", "db", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd", "od", "pd",
+          "qd", "ee", "le", "ne", "ef", "nf", "fg", "ig", "jg", "fh", "qh", "fi", "gi", "oi", "pi", "cj",
+          "gj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk", "lk", "nk", "ol", "pl", "ql", "lm", "bn",
+          "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp", "np", "pp", "qp", "cq", "dq", "eq", "jq",
+          "oq", "qq", "rq", "fr"
+        ],
+        "white": [
+          "eb", "fb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de", "me", "oe",
+          "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di", "hi", "ni", "dj",
+          "fj", "oj", "ek", "gk", "ok", "rk", "gl", "ll", "ml", "nl", "rl", "im", "km", "nm", "om", "pm",
+          "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep", "lp", "op", "rp", "bq", "fq", "gq",
+          "iq", "cr", "gr"
+        ],
+        "moves": ["Bhj", "Whe", "Bkf", "Wmk", "Blg"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Белые ошиблись в чтении: ход 1 не на месте",
+        "size": 19,
+        "black": [
+          "ra", "cb", "db", "hb", "kb", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd",
+          "od", "pd", "qd", "ee", "le", "ne", "ef", "kf", "nf", "fg", "ig", "jg", "lg", "fh", "qh", "fi",
+          "gi", "ki", "oi", "pi", "cj", "gj", "hj", "kj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk",
+          "lk", "nk", "ol", "pl", "ql", "lm", "bn", "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp",
+          "np", "pp", "qp", "cq", "dq", "eq", "jq", "oq", "qq", "rq", "fr"
+        ],
+        "white": [
+          "eb", "fb", "gb", "jb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de",
+          "he", "me", "oe", "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di",
+          "hi", "ji", "ni", "dj", "fj", "lj", "oj", "ek", "gk", "mk", "ok", "rk", "gl", "ll", "ml", "nl",
+          "rl", "im", "km", "nm", "om", "pm", "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep",
+          "lp", "op", "rp", "bq", "fq", "gq", "iq", "cr", "gr"
+        ],
+        "moves": ["Wld"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Ход 1 наказывает ошибку. Отставали почти на 30 очков, осталось около девяти",
+        "size": 19,
+        "black": [
+          "ra", "cb", "db", "hb", "kb", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd",
+          "od", "pd", "qd", "ee", "le", "ne", "ef", "kf", "nf", "fg", "ig", "jg", "lg", "fh", "qh", "fi",
+          "gi", "ki", "oi", "pi", "cj", "gj", "hj", "kj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk",
+          "lk", "nk", "ol", "pl", "ql", "lm", "bn", "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp",
+          "np", "pp", "qp", "cq", "dq", "eq", "jq", "oq", "qq", "rq", "fr"
+        ],
+        "white": [
+          "eb", "fb", "gb", "jb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "ld", "nd", "be", "ce",
+          "de", "he", "me", "oe", "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci",
+          "di", "hi", "ji", "ni", "dj", "fj", "lj", "oj", "ek", "gk", "mk", "ok", "rk", "gl", "ll", "ml",
+          "nl", "rl", "im", "km", "nm", "om", "pm", "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp",
+          "ep", "lp", "op", "rp", "bq", "fq", "gq", "iq", "cr", "gr"
+        ],
+        "moves": ["Bib"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Партию белые всё же выиграли. Но шанс появился только из-за трудных вопросов",
+        "size": 19,
+        "black": [
+          "ra", "cb", "db", "hb", "ib", "kb", "qb", "sb", "bc", "dc", "fc", "ic", "qc", "bd", "cd", "ed",
+          "fd", "jd", "od", "pd", "qd", "ee", "je", "ne", "ef", "kf", "nf", "fg", "ig", "jg", "lg", "fh",
+          "qh", "fi", "gi", "ki", "oi", "pi", "cj", "gj", "hj", "kj", "nj", "qj", "rj", "ck", "dk", "hk",
+          "jk", "kk", "lk", "nk", "ol", "pl", "ql", "lm", "bn", "dn", "nn", "bo", "ko", "lo", "no", "cp",
+          "fp", "jp", "np", "pp", "qp", "cq", "dq", "eq", "jq", "oq", "qq", "rq", "fr"
+        ],
+        "white": [
+          "eb", "fb", "gb", "jb", "nb", "pb", "rb", "ec", "gc", "jc", "kc", "nc", "dd", "gd", "ld", "nd",
+          "be", "ce", "de", "he", "ke", "me", "oe", "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh",
+          "ih", "oh", "ci", "di", "hi", "ji", "ni", "dj", "fj", "lj", "oj", "ek", "gk", "mk", "ok", "rk",
+          "gl", "ll", "ml", "nl", "rl", "im", "km", "nm", "om", "pm", "on", "qn", "co", "do", "fo", "oo",
+          "po", "bp", "dp", "ep", "lp", "op", "rp", "bq", "fq", "gq", "iq", "cr", "gr"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "fb", "cc", "dc", "ec", "jc", "oc", "qc", "rc", "cd", "fd", "jd", "nd", "pd", "qd", "be", "ke",
+            "le", "ne", "bf", "df", "nf", "lg", "oh", "ph", "qh", "ci", "di", "hi", "ji", "ki", "li", "ni",
+            "cj", "gj", "hj", "kj", "nj", "qj", "rj", "fk", "gk", "kk", "ok", "pk", "fl", "ql", "fm", "im",
+            "jm", "lm", "en", "kn", "nn", "eo", "lo", "no", "bp", "cp", "ep", "fp", "jp", "op", "pp", "qp",
+            "bq", "dq", "fq", "qq", "cr", "dr", "hr", "kr", "qr", "sr", "rs"
+          ],
+          "white": [
+            "cb", "gb", "bc", "fc", "gc", "ic", "bd", "dd", "ed", "ld", "od", "rd", "ce", "de", "fe", "oe",
+            "pe", "of", "qf", "ig", "kg", "ng", "og", "pg", "gh", "lh", "mh", "nh", "rh", "ei", "gi", "mi",
+            "oi", "ri", "dj", "fj", "lj", "oj", "ck", "dk", "hk", "jk", "nk", "gl", "il", "ol", "gm", "nm",
+            "cn", "gn", "ln", "on", "qn", "bo", "co", "do", "ho", "mo", "oo", "qo", "dp", "gp", "lp", "np",
+            "eq", "gq", "nq", "er", "fr", "gr", "jr", "nr", "pr", "rr"
+          ],
+          "moves": ["Bir"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Соперник ошибся, и у вас появился шанс. Где решающий ход?"
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Вы отстаёте. Где усложнять?",
+        "options": ["Рядом со слабой группой соперника", "Рядом со своей слабой группой"],
+        "right": 0,
+        "explanation": "В таком бою рискует соперник. Рядом с вашей слабой группой рисковали бы вы."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Вы отстаёте на три очка, впереди эндшпиль. Что делать?",
+        "options": ["Начать отчаянный бой", "Точно играть границы"],
+        "right": 1,
+        "explanation": "Три очка возвращают одним-двумя хорошими ходами на границе. Бой может отнять тридцать."
+      }
+    ],
+    "sources": ["Партия мастеров (Joe’s Go Database)"]
+  },
+  {
+    "id": "6.04",
+    "title": "Связь трёх областей доски",
+    "skill": "Находишь ход с двумя задачами",
+    "idea": "Лучшие ходы делают два дела сразу. Здесь защищают, а там угрожают. Увидев хороший ход, назовите вслух обе его задачи. Нашлась только одна? Посмотрите на соседние пункты: может, рядом есть ход с двумя.",
+    "diagrams": [
+      {
+        "text": "Чёрный камень сверху почти окружён, а белые с двух сторон не соединены",
+        "size": 19,
+        "black": [
+          "dc", "pc", "cd", "ld", "md", "nd", "qd", "ce", "ke", "le", "oe", "pe", "jf", "kg", "lh", "mh",
+          "ni", "qi", "kj", "oj", "pj", "qj", "nk", "nl", "nm", "co", "dp", "ep", "fp", "kp", "cq", "eq",
+          "nq", "cr", "er", "ds"
+        ],
+        "white": [
+          "kc", "mc", "nc", "oc", "kd", "de", "ie", "je", "cf", "kf", "lf", "of", "pf", "qf", "jg", "mg",
+          "ng", "qh", "oi", "pi", "mj", "nj", "mk", "kl", "ml", "cn", "pn", "do", "bp", "cp", "hp", "pp",
+          "bq", "br"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Ход 1 спасает камень и разделяет белых: две задачи",
+        "size": 19,
+        "black": [
+          "dc", "pc", "cd", "ld", "md", "nd", "qd", "ce", "ke", "le", "oe", "pe", "jf", "kg", "lh", "mh",
+          "ni", "qi", "kj", "oj", "pj", "qj", "nk", "nl", "nm", "co", "dp", "ep", "fp", "kp", "cq", "eq",
+          "nq", "cr", "er", "ds"
+        ],
+        "white": [
+          "kc", "mc", "nc", "oc", "kd", "de", "ie", "je", "cf", "kf", "lf", "of", "pf", "qf", "jg", "mg",
+          "ng", "qh", "oi", "pi", "mj", "nj", "mk", "kl", "ml", "cn", "pn", "do", "bp", "cp", "hp", "pp",
+          "bq", "br"
+        ],
+        "moves": ["Bif"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Соседний ход слабее. Белые сами встают на важный пункт, минус пять очков",
+        "size": 19,
+        "black": [
+          "dc", "pc", "cd", "ld", "md", "nd", "qd", "ce", "ke", "le", "oe", "pe", "jf", "kg", "lh", "mh",
+          "ni", "qi", "kj", "oj", "pj", "qj", "nk", "nl", "nm", "co", "dp", "ep", "fp", "kp", "cq", "eq",
+          "nq", "cr", "er", "ds"
+        ],
+        "white": [
+          "kc", "mc", "nc", "oc", "kd", "de", "ie", "je", "cf", "kf", "lf", "of", "pf", "qf", "jg", "mg",
+          "ng", "qh", "oi", "pi", "mj", "nj", "mk", "kl", "ml", "cn", "pn", "do", "bp", "cp", "hp", "pp",
+          "bq", "br"
+        ],
+        "moves": ["Bjh", "Wif"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Ещё пример. Ход 1 нападает на белых справа, а стеной смотрит в центр",
+        "size": 19,
+        "black": [
+          "gc", "jc", "qc", "ed", "md", "pe", "kf", "pf", "dg", "fg", "eh", "qh", "di", "qi", "bp", "qp",
+          "bq", "cq", "dq", "oq", "er", "fr"
+        ],
+        "white": [
+          "dc", "dd", "de", "mf", "of", "cg", "ch", "dh", "rh", "ci", "ri", "cj", "qj", "qm", "cn", "bo",
+          "cp", "dp", "jp", "eq", "fq", "gq"
+        ],
+        "moves": ["Bpj", "Wqk"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "pb", "qb", "rb", "fc", "nc", "pc", "ed", "od", "ph", "ei", "ej", "gj", "ck", "dk", "fk", "lk",
+            "fl", "cm", "gm", "jm", "km", "lm", "cn", "gn", "jn", "co", "fo", "io", "fp", "ip", "np", "pp",
+            "fq", "hq"
+          ],
+          "white": [
+            "dc", "ec", "oc", "qc", "rc", "cd", "pd", "sd", "pe", "qe", "re", "pf", "fj", "ek", "gk", "jk",
+            "pk", "dl", "el", "hl", "dm", "hm", "dn", "in", "kn", "ln", "mn", "qn", "eo", "jo", "cp", "ep",
+            "jp", "dq", "iq", "jq"
+          ],
+          "moves": ["Wfi"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Спасите камень и разделите соперника одним ходом."
+      },
+      {
+        "kind": "choice",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "cc", "hc", "ic", "pc", "ed", "fd", "qe", "dg", "fi", "cj", "cm", "gn", "rn", "do", "ho", "ro",
+            "gp", "ip", "qp", "qq", "pr", "qr"
+          ],
+          "white": [
+            "hb", "ib", "jc", "mc", "fe", "fg", "pj", "qm", "qn", "qo", "cp", "dp", "ep", "hp", "pp", "gq",
+            "hq", "iq", "jq", "nq", "pq", "or"
+          ],
+          "moves": [],
+          "labels": { "kc": "b", "jd": "a" },
+          "marks": []
+        },
+        "before": [],
+        "question": "Куда нападать: с какой стороны ход делает два дела?",
+        "options": ["a", "b"],
+        "right": 0,
+        "explanation": "Ход a гонит группу от центра. После b она сама выходит туда, где вы хотели строить."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Вы нашли ход, который только защищает. Время ещё есть. Что дальше?",
+        "options": ["Сразу сыграть", "Посмотреть соседние пункты"],
+        "right": 1,
+        "explanation": "Часто в шаге от защиты стоит ход, который ещё и угрожает. Он стоит этой минуты."
+      }
+    ],
+    "sources": ["Партия мастеров (Joe’s Go Database)", "Shape Up! (Matthews, Kim), CC BY-SA 4.0"]
+  },
+  {
+    "id": "6.05",
+    "title": "Переоценка после каждого боя",
+    "skill": "Меняешь план, когда доска изменилась",
+    "idea": "Бой кончился? Остановитесь на минуту. Кто стал сильнее? Сколько очков перешло? Чей теперь ход? Старый план был для старой доски. Составьте новый, даже если старый вам нравился.",
+    "diagrams": [
+      {
+        "text": "До боя. Чёрные немного позади, около четырёх очков",
+        "size": 19,
+        "black": [
+          "qb", "rb", "bc", "nc", "qc", "gd", "id", "pd", "ce", "je", "oe", "pe", "qe", "re", "cf", "kf",
+          "nf", "ng", "ch", "dh", "fh", "mh", "oh", "qh", "oi", "jj", "pj", "jk", "kk", "pk", "qk", "bl",
+          "cl", "ql", "rl", "cm", "em", "jm", "nm", "om", "sm", "dn", "fn", "hn", "in", "co", "po", "ro",
+          "so", "cp", "ep", "ip", "np", "op", "qp", "hq", "nq", "fr", "nr", "or"
+        ],
+        "white": [
+          "qa", "pb", "sb", "dc", "gc", "hc", "ic", "pc", "rc", "ed", "qd", "rd", "df", "jf", "of", "pf",
+          "qf", "dg", "jg", "og", "qg", "kh", "ph", "li", "pi", "qi", "cj", "fj", "kj", "mj", "oj", "qj",
+          "rj", "ck", "rk", "dl", "el", "fl", "hl", "ml", "nl", "ol", "dm", "qm", "rm", "rn", "eo", "ho",
+          "dp", "gp", "rp", "sp", "bq", "cq", "fq", "oq", "pq", "qq", "rq", "er", "pr"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "После боя, двадцать ходов спустя. Теперь впереди чёрные, почти на пять",
+        "size": 19,
+        "black": [
+          "qb", "rb", "bc", "nc", "qc", "gd", "id", "pd", "ce", "je", "oe", "pe", "qe", "re", "cf", "kf",
+          "nf", "ng", "bh", "ch", "dh", "eh", "fh", "mh", "oh", "qh", "oi", "hj", "jj", "pj", "jk", "kk",
+          "pk", "qk", "bl", "cl", "ql", "rl", "cm", "em", "gm", "jm", "nm", "om", "sm", "dn", "en", "fn",
+          "hn", "in", "bo", "co", "do", "go", "po", "ro", "so", "cp", "ep", "ip", "np", "op", "qp", "dq",
+          "hq", "nq", "br", "fr", "nr", "or"
+        ],
+        "white": [
+          "qa", "pb", "sb", "dc", "gc", "hc", "ic", "pc", "rc", "ed", "qd", "rd", "df", "hf", "jf", "of",
+          "pf", "qf", "dg", "jg", "og", "qg", "kh", "ph", "bi", "ei", "li", "pi", "qi", "cj", "fj", "kj",
+          "mj", "oj", "qj", "rj", "bk", "ck", "rk", "dl", "el", "fl", "hl", "ml", "nl", "ol", "dm", "qm",
+          "rm", "bn", "rn", "eo", "fo", "ho", "fp", "gp", "rp", "sp", "bq", "cq", "fq", "oq", "pq", "qq",
+          "rq", "dr", "er", "pr", "bs"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Новый план чёрных: не догонять, а закрепить верх",
+        "size": 19,
+        "black": [
+          "qb", "rb", "bc", "nc", "qc", "gd", "id", "pd", "ce", "je", "oe", "pe", "qe", "re", "cf", "kf",
+          "nf", "ng", "bh", "ch", "dh", "eh", "fh", "mh", "oh", "qh", "oi", "hj", "jj", "pj", "jk", "kk",
+          "pk", "qk", "bl", "cl", "ql", "rl", "cm", "em", "gm", "jm", "nm", "om", "sm", "dn", "en", "fn",
+          "hn", "in", "bo", "co", "do", "go", "po", "ro", "so", "cp", "ep", "ip", "np", "op", "qp", "dq",
+          "hq", "nq", "br", "fr", "nr", "or"
+        ],
+        "white": [
+          "qa", "pb", "sb", "dc", "gc", "hc", "ic", "pc", "rc", "ed", "qd", "rd", "df", "hf", "jf", "of",
+          "pf", "qf", "dg", "jg", "og", "qg", "kh", "ph", "bi", "ei", "li", "pi", "qi", "cj", "fj", "kj",
+          "mj", "oj", "qj", "rj", "bk", "ck", "rk", "dl", "el", "fl", "hl", "ml", "nl", "ol", "dm", "qm",
+          "rm", "bn", "rn", "eo", "fo", "ho", "fp", "gp", "rp", "sp", "bq", "cq", "fq", "oq", "pq", "qq",
+          "rq", "dr", "er", "pr", "bs"
+        ],
+        "moves": ["Bhd"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Другая партия. Почти поровну, белые начинают бой внизу",
+        "size": 19,
+        "black": [
+          "db", "eb", "jb", "kb", "qb", "bc", "cc", "fc", "kc", "mc", "pc", "cd", "kd", "nd", "pd", "qd",
+          "be", "qe", "bf", "ni", "lj", "nj", "oj", "pj", "ck", "dk", "ek", "kk", "mk", "pk", "fl", "il",
+          "jl", "ql", "fm", "hm", "jn", "on", "jo", "oo", "bp", "ip", "jp", "lp", "np", "op", "cq", "mq",
+          "pq", "br", "qr", "rr"
+        ],
+        "white": [
+          "ib", "ob", "pb", "ec", "hc", "jc", "lc", "qc", "bd", "dd", "fd", "id", "jd", "ce", "me", "cf",
+          "pf", "qf", "bg", "mg", "oh", "ci", "oi", "qi", "dj", "ej", "fj", "qj", "ik", "nk", "hl", "ll",
+          "ml", "cm", "em", "nm", "om", "pm", "kn", "mn", "pn", "bo", "io", "lo", "no", "po", "dp", "mp",
+          "qp", "fq", "hq", "qq", "er"
+        ],
+        "moves": ["Wcs", "Bco", "Wbn", "Bdr", "Wds"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Пять ходов, и чёрные впереди на 17. Но только если найдут ход 1",
+        "size": 19,
+        "black": [
+          "db", "eb", "jb", "kb", "qb", "bc", "cc", "fc", "kc", "mc", "pc", "cd", "kd", "nd", "pd", "qd",
+          "be", "qe", "bf", "ni", "lj", "nj", "oj", "pj", "ck", "dk", "ek", "kk", "mk", "pk", "fl", "il",
+          "jl", "ql", "fm", "hm", "jn", "on", "co", "jo", "oo", "bp", "ip", "jp", "lp", "np", "op", "cq",
+          "mq", "pq", "br", "dr", "qr", "rr"
+        ],
+        "white": [
+          "ib", "ob", "pb", "ec", "hc", "jc", "lc", "qc", "bd", "dd", "fd", "id", "jd", "ce", "me", "cf",
+          "pf", "qf", "bg", "mg", "oh", "ci", "oi", "qi", "dj", "ej", "fj", "qj", "ik", "nk", "hl", "ll",
+          "ml", "cm", "em", "nm", "om", "pm", "bn", "kn", "mn", "pn", "bo", "io", "lo", "no", "po", "dp",
+          "mp", "qp", "fq", "hq", "qq", "er", "cs", "ds"
+        ],
+        "moves": ["Bdo"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "bb", "cb", "pb", "rb", "dc", "gc", "qc", "ed", "fd", "hd", "jd", "kd", "rd", "ee", "je", "qe",
+            "ef", "jf", "lg", "ng", "ch", "jh", "kh", "nh", "di", "gi", "ii", "oi", "pi", "qi", "dj", "ej",
+            "fj", "hj", "fk", "rn", "co", "ro", "cp", "dp", "fp", "ip", "qp", "dq", "gq", "iq", "nq", "qq",
+            "rq", "cr", "ir", "jr", "or", "pr"
+          ],
+          "white": [
+            "pa", "qa", "ob", "cc", "lc", "nc", "cd", "gd", "pd", "de", "fe", "he", "ke", "re", "df", "gf",
+            "if", "rf", "dg", "eg", "fg", "og", "qg", "gh", "hh", "lh", "fi", "ki", "cj", "nj", "oj", "pj",
+            "ck", "ek", "qk", "el", "gm", "rm", "cn", "dn", "qn", "go", "qo", "jp", "kp", "np", "pp", "rp",
+            "cq", "hq", "jq", "lq", "oq", "dr", "er", "kr"
+          ],
+          "moves": ["Bpe"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Бой почти кончился. Найдите ход, который его решает."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Вы отдали угол на 15 очков и получили толстую стену. Что сделать первым?",
+        "options": ["Пересчитать всю доску", "Продолжить прежний план"],
+        "right": 0,
+        "explanation": "Стена меняет цену всех соседних мест. Без нового счёта вы не знаете, что теперь крупнее."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "До боя вы отставали и искали осложнений. Бой удался, вы впереди. Что теперь?",
+        "options": ["Искать новый бой", "Упрощать"],
+        "right": 1,
+        "explanation": "Осложнения были нужны отстающему. Теперь вы лидер, и план лидера другой."
+      }
+    ],
+    "sources": ["Партия мастеров (Joe’s Go Database)"]
+  },
+  {
+    "id": "6.06",
+    "title": "Чтение ветвей с отсечением",
+    "skill": "Сначала проверяешь самый неприятный ответ",
+    "idea": "Читайте не всё подряд. Возьмите ход и найдите самый неприятный ответ. Если он губит ваш ход, бросайте эту ветвь: остальные ответы уже не важны. Выдержал? Проверьте следующий неприятный ответ. Так веток становится мало.",
+    "diagrams": [
+      {
+        "text": "Белые хотят разрезать чёрных. Кандидатов несколько",
+        "size": 19,
+        "black": [
+          "pa", "ra", "lb", "ob", "qb", "ic", "kc", "nc", "oc", "pc", "ie", "le", "me", "oe", "lf", "mf",
+          "ig", "ng", "og", "pg", "jh", "li", "mi", "oi"
+        ],
+        "white": [
+          "mb", "nb", "rb", "mc", "qc", "rc", "kd", "ld", "md", "qd", "ke", "qe", "kf", "of", "kg", "lg",
+          "mg", "qg", "qh"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Первый кандидат. Один ответ 2 его губит. Дальше эту ветвь не читаем",
+        "size": 19,
+        "black": [
+          "pa", "ra", "lb", "ob", "qb", "ic", "kc", "nc", "oc", "pc", "ie", "le", "me", "oe", "lf", "mf",
+          "ig", "ng", "og", "pg", "jh", "li", "mi", "oi"
+        ],
+        "white": [
+          "mb", "nb", "rb", "mc", "qc", "rc", "kd", "ld", "md", "qd", "ke", "qe", "kf", "of", "kg", "lg",
+          "mg", "qg", "qh"
+        ],
+        "moves": ["Wod", "Bnf"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Второй кандидат. Самый упорный ответ, и разрез всё равно проходит",
+        "size": 19,
+        "black": [
+          "pa", "ra", "lb", "ob", "qb", "ic", "kc", "nc", "oc", "pc", "ie", "le", "me", "oe", "lf", "mf",
+          "ig", "ng", "og", "pg", "jh", "li", "mi", "oi"
+        ],
+        "white": [
+          "mb", "nb", "rb", "mc", "qc", "rc", "kd", "ld", "md", "qd", "ke", "qe", "kf", "of", "kg", "lg",
+          "mg", "qg", "qh"
+        ],
+        "moves": ["Wnf", "Bpf", "Wod", "Bpd", "Wpe"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Другой ответ чёрных не лучше. Ход 1 выдержал обе проверки",
+        "size": 19,
+        "black": [
+          "pa", "ra", "lb", "ob", "qb", "ic", "kc", "nc", "oc", "pc", "ie", "le", "me", "oe", "lf", "mf",
+          "ig", "ng", "og", "pg", "jh", "li", "mi", "oi"
+        ],
+        "white": [
+          "mb", "nb", "rb", "mc", "qc", "rc", "kd", "ld", "md", "qd", "ke", "qe", "kf", "of", "kg", "lg",
+          "mg", "qg", "qh"
+        ],
+        "moves": ["Wnf", "Bpf", "Wod", "Bnd", "Wne"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "bb", "fb", "gb", "bc", "cc", "gc", "cd", "gd", "hd", "id", "ce", "ie", "ef", "if", "cg", "gg",
+            "hg", "ig", "ch"
+          ],
+          "white": [
+            "ba", "da", "cb", "eb", "hb", "dc", "ec", "fc", "ic", "kc", "ee", "ge", "he", "ke", "gf", "hf",
+            "dg", "eg", "fg", "kg", "jh", "ei", "gi", "hi"
+          ],
+          "moves": ["Bff"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Разрежьте соперника. Начните с ответа, который неприятнее всего."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["jb", "mb", "jc", "kc", "lc", "mc", "nc", "oc", "pc", "od", "pe", "qe", "re"],
+          "white": [
+            "ja", "ma", "oa", "ib", "kb", "lb", "nb", "ob", "pb", "ic", "qc", "id", "jd", "pd", "qd", "le",
+            "ne", "oe"
+          ],
+          "moves": ["Bqb"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Группе нужны глаза. Какой ход выдерживает самый злой ответ?"
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Ход выигрывает при трёх ответах и проигрывает при одном. Что с ним делать?",
+        "options": ["Играть: три против одного", "Отбросить"],
+        "right": 1,
+        "explanation": "Сильный соперник найдёт именно тот один ответ. Ищите ход, который выдержит все."
+      }
+    ],
+    "sources": ["GokyoShumyoSection7Problem13", "GokyoShumyoSection5Problem20"]
+  },
+  {
+    "id": "6.07",
+    "title": "Гонка с ко и большим глазом",
+    "skill": "Считаешь исход при разном числе угроз",
+    "idea": "Большой глаз даёт в гонке больше дыханий, чем в нём пунктов. Глаз из четырёх пунктов стоит пяти ходов, из пяти восьми, из шести двенадцати. А если гонку решает ко, сначала сравните угрозы. Мало угроз? Ищите путь без ко.",
+    "diagrams": [
+      {
+        "text": "У белых сверху глаз из четырёх пунктов. Чтобы его закрыть, нужно пять ходов",
+        "size": 19,
+        "black": ["ga", "la", "gb", "lb", "gc", "lc", "fd", "hd", "id", "kd", "ld", "ge", "je", "ke", "ef"],
+        "white": ["ha", "ka", "hb", "kb", "nb", "hc", "ic", "jc", "kc", "jd", "nd", "ie", "if", "jf", "kf", "mf"],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Белые ходят первыми и сжимают чёрных справа. Белые успевают",
+        "size": 19,
+        "black": ["ga", "la", "gb", "lb", "gc", "lc", "fd", "hd", "id", "kd", "ld", "ge", "je", "ke", "ef"],
+        "white": ["ha", "ka", "hb", "kb", "nb", "hc", "ic", "jc", "kc", "jd", "nd", "ie", "if", "jf", "kf", "mf"],
+        "moves": ["Wmd"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Чёрные ходят первыми и начинают изнутри глаза. Успевают чёрные",
+        "size": 19,
+        "black": ["ga", "la", "gb", "lb", "gc", "lc", "fd", "hd", "id", "kd", "ld", "ge", "je", "ke", "ef"],
+        "white": ["ha", "ka", "hb", "kb", "nb", "hc", "ic", "jc", "kc", "jd", "nd", "ie", "if", "jf", "kf", "mf"],
+        "moves": ["Bjb", "Wmd", "Bia"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Глаз из пяти пунктов стоит восьми ходов. Здесь у чёрных уже стоит в нём камень",
+        "size": 19,
+        "black": [
+          "ga", "la", "gb", "ib", "lb", "gc", "lc", "fd", "gd", "kd", "ld", "ge", "ie", "je", "ke", "ef",
+          "gf", "hf"
+        ],
+        "white": [
+          "ha", "ka", "na", "hb", "kb", "nb", "hc", "jc", "kc", "nc", "hd", "id", "jd", "od", "he", "me",
+          "if", "mf", "ig", "kg"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Ход чёрных. Они сразу идут внутрь и выигрывают гонку",
+        "size": 19,
+        "black": [
+          "ga", "la", "gb", "ib", "lb", "gc", "lc", "fd", "gd", "kd", "ld", "ge", "ie", "je", "ke", "ef",
+          "gf", "hf"
+        ],
+        "white": [
+          "ha", "ka", "na", "hb", "kb", "nb", "hc", "jc", "kc", "nc", "hd", "id", "jd", "od", "he", "me",
+          "if", "mf", "ig", "kg"
+        ],
+        "moves": ["Bia"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["ia", "la", "fb", "ib", "lb", "ic", "jc", "kc", "lc", "fd", "jd", "ke", "gf", "if", "jf", "kf"],
+          "white": ["ha", "ma", "hb", "mb", "hc", "mc", "hd", "id", "kd", "ld", "nd", "ie", "je", "me", "of"],
+          "moves": ["Bgd"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Гонка в один ход. Соперник внутри вашего глаза ещё не стоит. Успейте первым."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "ha", "ma", "hb", "kb", "mb", "hc", "mc", "hd", "id", "md", "nd", "ie", "je", "ke", "me", "lf",
+            "mf", "of"
+          ],
+          "white": [
+            "fa", "ia", "la", "fb", "ib", "lb", "fc", "ic", "jc", "lc", "ed", "jd", "kd", "ld", "ge", "le",
+            "gf", "kf", "ig", "kg"
+          ],
+          "moves": ["Bka"],
+          "labels": {},
+          "marks": []
+        },
+        "alternatives": [["Bkc"], ["Bjb"], ["Bja"]],
+        "task": "Большой глаз соперника нужно закрывать изнутри. Начните."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "У вас в гонке глаз из пяти пустых пунктов. Сколько ходов нужно сопернику, чтобы его закрыть?",
+        "options": ["5", "8", "12"],
+        "right": 1,
+        "explanation": "По дороге вы снимаете его камни, и ему приходится начинать снова. Для пяти пунктов это восемь ходов."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Гонку можно свести к ко, но угроз больше у соперника. Есть и ход без ко, он выигрывает меньше. Что выбрать?",
+        "options": ["Ко", "Ход без ко"],
+        "right": 1,
+        "explanation": "При таких угрозах ко достанется сопернику, а с ним и вся гонка. Меньше, но наверняка, здесь больше."
+      }
+    ],
+    "sources": ["BigEyeLiberties"]
+  },
+  {
+    "id": "6.08",
+    "title": "Жертва ради толщины",
+    "skill": "Сравниваешь потерянные очки с силой снаружи",
+    "idea": "Камень, который не спасти, ещё может поработать. Добавьте к нему второй: соперник потратит больше ходов, чтобы их снять, а вы за эти ходы построите стену. До жертвы посчитайте, сколько очков отдаёте и что получите снаружи.",
+    "diagrams": [
+      {
+        "text": "Чёрный камень сверху отрезан. Спасти его нельзя",
+        "size": 19,
+        "black": ["lc", "md", "od", "qd", "me", "ne", "dp", "jq"],
+        "white": ["kc", "mc", "nc", "dd", "ld", "nd", "cj", "pp"],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Чёрные добавляют второй камень. Отдадут оба",
+        "size": 19,
+        "black": ["lc", "md", "od", "qd", "me", "ne", "dp", "jq"],
+        "white": ["kc", "mc", "nc", "dd", "ld", "nd", "cj", "pp"],
+        "moves": ["Blb"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Белые снимают камни, а чёрные с темпом строят стену",
+        "size": 19,
+        "black": ["lc", "md", "od", "qd", "me", "ne", "dp", "jq"],
+        "white": ["kc", "mc", "nc", "dd", "ld", "nd", "cj", "pp"],
+        "moves": ["Blb", "Wkb", "Ble", "Wkd", "Boc", "Wmb", "Bnb", "Wla"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Без второго камня белые сами занимают этот пункт. Минус пять очков",
+        "size": 19,
+        "black": ["lc", "md", "od", "qd", "me", "ne", "dp", "jq"],
+        "white": ["kc", "mc", "nc", "dd", "ld", "nd", "cj", "pp"],
+        "moves": ["Ble", "Wlb"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["fc", "gc", "ic", "fd", "hd", "pd", "qj", "dp"],
+          "white": ["hc", "cd", "ed", "gd", "fe", "ge", "pp", "jq"],
+          "moves": ["Whb"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Этот камень уже не спасти. Отдайте его выгодно."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Вы отдаёте два камня в углу и трижды ходите с темпом снаружи. Когда это выгодно?",
+        "options": ["Когда снаружи пусто и стене есть что делать", "Когда снаружи уже стоит крепкая группа соперника"],
+        "right": 0,
+        "explanation": "Стене нужно пустое место. Перед крепкой группой она ничего не строит."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Соперник ещё не снял ваш камень. Когда его добавлять?",
+        "options": ["Пока ход грозит чем-то", "Когда угроза уже пропала"],
+        "right": 0,
+        "explanation": "Соперник отвечает, только пока ему грозят. Пустая угроза просто теряет камень."
+      }
+    ],
+    "sources": ["AddASecondStoneAndSacrificeBoth", "Shape Up! (Matthews, Kim), CC BY-SA 4.0"]
+  },
+  {
+    "id": "6.09",
+    "title": "Вторжение без базы",
+    "skill": "Планируешь жизнь, связь или побег до входа",
+    "idea": "Вторгаетесь туда, где негде поставить базу? До первого хода назовите путь: жить в углу, соединиться со своими или бежать в центр. Лучше держать сразу два. Нет ни одного? Тогда не вторгайтесь, а уменьшайте сверху.",
+    "diagrams": [
+      {
+        "text": "Первый путь: жизнь в углу. Белые входят под чёрный камень",
+        "size": 19,
+        "black": ["pd", "pj", "pp"],
+        "white": ["dd", "dp"],
+        "moves": ["Wqc", "Bqd", "Wpc", "Bod", "Wnb"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "У чёрных большое мойо. Белый камень в углу уже отрезан от друзей",
+        "size": 19,
+        "black": ["nc", "jd", "pd", "pj", "jp", "pp", "nq"],
+        "white": ["fc", "qc", "dd", "cj", "dp", "fq"],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Белые выбирают жизнь и сразу строят базу",
+        "size": 19,
+        "black": ["nc", "jd", "pd", "pj", "jp", "pp", "nq"],
+        "white": ["fc", "qc", "dd", "cj", "dp", "fq"],
+        "moves": ["Wqd"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "А ход в центр не решает судьбу угла. Белые теряют около четырёх очков",
+        "size": 19,
+        "black": ["nc", "jd", "pd", "pj", "jp", "pp", "nq"],
+        "white": ["fc", "qc", "dd", "cj", "dp", "fq"],
+        "moves": ["Wmj", "Bqd"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "choice",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["dj", "pj", "cn", "qn", "dp", "jp", "pp"],
+          "white": ["jc", "dd", "pd", "cf", "qf", "qq"],
+          "moves": [],
+          "labels": { "jm": "b", "pq": "a" },
+          "marks": []
+        },
+        "before": [],
+        "question": "Белым нужен план внутри чужого мойо. Какой ход его начинает?",
+        "options": ["a", "b"],
+        "right": 0,
+        "explanation": "Ход a даёт углу базу. После b чёрные сами занимают этот пункт, и угол гибнет."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["pd", "pp", "cq"],
+          "white": ["dd", "dj", "cp", "dp"],
+          "moves": ["Bdq"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Вы вошли в угол, соперник закрыл дорогу. Продолжайте жить."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Внутри чужой области нет ни базы, ни друзей, ни выхода. Как играть?",
+        "options": ["Войти глубоко и посмотреть", "Уменьшить область сверху"],
+        "right": 1,
+        "explanation": "Без пути группа погибнет, а соперник станет крепче. Сверху вы сохраните отступление."
+      }
+    ],
+    "sources": ["InvasionAndReduction", "Shape Up! (Matthews, Kim), CC BY-SA 4.0"]
+  },
+  {
+    "id": "6.10",
+    "title": "Убить большую группу или дать жить",
+    "skill": "Считаешь, хватает ли обычной выгоды",
+    "idea": "Группа соперника слаба, но убивать её не всегда выгодно. Посчитайте оба исхода. Убить, если это читается до конца. Если нет, дайте ей жить маленькой и заберите прибыль снаружи. Неудачная охота стоит дороже отпущенной группы.",
+    "diagrams": [
+      {
+        "text": "Здесь смерть читается до конца: ход 1 решает бой",
+        "size": 19,
+        "black": [
+          "db", "eb", "jb", "kb", "qb", "bc", "cc", "fc", "kc", "mc", "pc", "cd", "kd", "nd", "pd", "qd",
+          "be", "qe", "bf", "ni", "lj", "nj", "oj", "pj", "ck", "dk", "ek", "kk", "mk", "pk", "fl", "il",
+          "jl", "ql", "fm", "hm", "jn", "on", "co", "jo", "oo", "bp", "ip", "jp", "lp", "np", "op", "cq",
+          "mq", "pq", "br", "dr", "qr", "rr"
+        ],
+        "white": [
+          "ib", "ob", "pb", "ec", "hc", "jc", "lc", "qc", "bd", "dd", "fd", "id", "jd", "ce", "me", "cf",
+          "pf", "qf", "bg", "mg", "oh", "ci", "oi", "qi", "dj", "ej", "fj", "qj", "ik", "nk", "hl", "ll",
+          "ml", "cm", "em", "nm", "om", "pm", "bn", "kn", "mn", "pn", "bo", "io", "lo", "no", "po", "dp",
+          "mp", "qp", "fq", "hq", "qq", "er", "cs", "ds"
+        ],
+        "moves": ["Bdo"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Любой другой ход отпускает белых. Разница около десяти очков",
+        "size": 19,
+        "black": [
+          "db", "eb", "jb", "kb", "qb", "bc", "cc", "fc", "kc", "mc", "pc", "cd", "kd", "nd", "pd", "qd",
+          "be", "qe", "bf", "ni", "lj", "nj", "oj", "pj", "ck", "dk", "ek", "kk", "mk", "pk", "fl", "il",
+          "jl", "ql", "fm", "hm", "jn", "on", "co", "jo", "oo", "bp", "ip", "jp", "lp", "np", "op", "cq",
+          "mq", "pq", "br", "dr", "qr", "rr"
+        ],
+        "white": [
+          "ib", "ob", "pb", "ec", "hc", "jc", "lc", "qc", "bd", "dd", "fd", "id", "jd", "ce", "me", "cf",
+          "pf", "qf", "bg", "mg", "oh", "ci", "oi", "qi", "dj", "ej", "fj", "qj", "ik", "nk", "hl", "ll",
+          "ml", "cm", "em", "nm", "om", "pm", "bn", "kn", "mn", "pn", "bo", "io", "lo", "no", "po", "dp",
+          "mp", "qp", "fq", "hq", "qq", "er", "cs", "ds"
+        ],
+        "moves": ["Bep", "Wdo"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "А здесь группа справа может выжить. Чёрные нападают со стороны центра",
+        "size": 19,
+        "black": [
+          "gc", "jc", "qc", "ed", "md", "pe", "kf", "pf", "dg", "fg", "eh", "qh", "di", "qi", "bp", "qp",
+          "bq", "cq", "dq", "oq", "er", "fr"
+        ],
+        "white": [
+          "dc", "dd", "de", "mf", "of", "cg", "ch", "dh", "rh", "ci", "ri", "cj", "qj", "qm", "cn", "bo",
+          "cp", "dp", "jp", "eq", "fq", "gq"
+        ],
+        "moves": ["Bpj"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Белые живут на краю. Чёрные охотно отпускают их и строят центр",
+        "size": 19,
+        "black": [
+          "gc", "jc", "qc", "ed", "md", "pe", "kf", "pf", "dg", "fg", "eh", "qh", "di", "qi", "bp", "qp",
+          "bq", "cq", "dq", "oq", "er", "fr"
+        ],
+        "white": [
+          "dc", "dd", "de", "mf", "of", "cg", "ch", "dh", "rh", "ci", "ri", "cj", "qj", "qm", "cn", "bo",
+          "cp", "dp", "jp", "eq", "fq", "gq"
+        ],
+        "moves": ["Bpj", "Wqk", "Bmi"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "cc", "fc", "ic", "jc", "pc", "qc", "bd", "fd", "md", "nd", "od", "be", "he", "ie", "me", "kf",
+            "mf", "of", "eg", "gg", "lg", "ng", "pg", "ch", "lh", "oh", "ni", "cj", "dj", "bk", "dk", "kk",
+            "ok", "cl", "ll", "ql", "dn", "jn", "qn", "co", "jo", "mo", "ro", "dp", "jp", "pp", "sp", "eq",
+            "fq", "iq", "mq", "sq", "dr", "gr", "nr", "or"
+          ],
+          "white": [
+            "rb", "bc", "dc", "ec", "lc", "rc", "cd", "dd", "jd", "kd", "qd", "je", "ne", "oe", "pe", "df",
+            "if", "jf", "pf", "cg", "kg", "qg", "jh", "ph", "bi", "ci", "di", "ki", "bj", "lj", "nj", "oj",
+            "pj", "lk", "pk", "ml", "cn", "ln", "mn", "bo", "ko", "bp", "kp", "rp", "cq", "dq", "kq", "oq",
+            "qq", "cr", "er", "fr", "pr", "rr"
+          ],
+          "moves": ["Wop"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Бой читается до конца. Не отпускайте."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Вы впереди на 10 очков. Группу можно убить, но одна ветвь непонятна. Что делать?",
+        "options": ["Убивать", "Дать жить и взять прибыль"],
+        "right": 1,
+        "explanation": "Перевес уже есть. Непонятная ветвь может отнять всё сразу."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Вы позади на 25 очков. Та же группа, та же непонятная ветвь. Что делать?",
+        "options": ["Убивать", "Дать жить"],
+        "right": 0,
+        "explanation": "Спокойная игра уже проиграна. Здесь риск это ваш единственный шанс."
+      }
+    ],
+    "sources": ["Партия мастеров (Joe’s Go Database)"]
+  },
+  {
+    "id": "6.11",
+    "title": "Борьба двух слабых групп",
+    "skill": "Находишь ход, который укрепляет свою и ослабляет чужую",
+    "idea": "У обоих по слабой группе. Решает не сила ударов, а кто раньше выйдет или получит глаза. Ищите ход, который укрепляет вашу группу и бьёт по чужой. Чистое нападение оставит вашу группу без помощи.",
+    "diagrams": [
+      {
+        "text": "Слева две группы без глаз, чёрная и белая",
+        "size": 19,
+        "black": [
+          "bc", "nc", "qd", "ce", "he", "je", "df", "ef", "gg", "ig", "ch", "dh", "gh", "fi", "hi", "li",
+          "ej", "fk", "gk", "jk", "cl", "em", "nm", "pm", "kn", "fo", "no", "ep", "fp", "dq", "iq", "jq",
+          "nq", "oq", "cr", "er"
+        ],
+        "white": [
+          "dc", "jc", "lc", "ed", "gd", "hd", "eg", "hg", "eh", "hh", "ih", "jh", "ci", "di", "fj", "kj",
+          "dk", "ek", "kk", "mk", "kl", "dm", "dn", "pn", "qn", "eo", "cp", "dp", "jp", "pp", "cq", "lq",
+          "pq", "br", "pr", "cs"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Ход 1 укрепляет чёрных и режет белых",
+        "size": 19,
+        "black": [
+          "bc", "nc", "qd", "ce", "he", "je", "df", "ef", "gg", "ig", "ch", "dh", "gh", "fi", "hi", "li",
+          "ej", "fk", "gk", "jk", "cl", "em", "nm", "pm", "kn", "fo", "no", "ep", "fp", "dq", "iq", "jq",
+          "nq", "oq", "cr", "er"
+        ],
+        "white": [
+          "dc", "jc", "lc", "ed", "gd", "hd", "eg", "hg", "eh", "hh", "ih", "jh", "ci", "di", "fj", "kj",
+          "dk", "ek", "kk", "mk", "kl", "dm", "dn", "pn", "qn", "eo", "cp", "dp", "jp", "pp", "cq", "lq",
+          "pq", "br", "pr", "cs"
+        ],
+        "moves": ["Bei"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Чёрные ушли на другую сторону. Белые сами встали сюда, минус четыре очка",
+        "size": 19,
+        "black": [
+          "bc", "nc", "qd", "ce", "he", "je", "df", "ef", "gg", "ig", "ch", "dh", "gh", "fi", "hi", "li",
+          "ej", "fk", "gk", "jk", "cl", "em", "nm", "pm", "kn", "fo", "no", "ep", "fp", "dq", "iq", "jq",
+          "nq", "oq", "cr", "er"
+        ],
+        "white": [
+          "dc", "jc", "lc", "ed", "gd", "hd", "eg", "hg", "eh", "hh", "ih", "jh", "ci", "di", "fj", "kj",
+          "dk", "ek", "kk", "mk", "kl", "dm", "dn", "pn", "qn", "eo", "cp", "dp", "jp", "pp", "cq", "lq",
+          "pq", "br", "pr", "cs"
+        ],
+        "moves": ["Bon", "Wei"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Партия Като и Такэмии. Чёрные разделили две белые группы и гонят обе",
+        "size": 19,
+        "black": ["hd", "id", "jd", "pd", "ce", "fe", "pi", "dk", "no", "qo", "dp", "jp", "kp", "lp"],
+        "white": ["dc", "gc", "hc", "ic", "kc", "di", "fi", "nk", "pk", "iq", "kq", "lq", "mq", "pq"],
+        "moves": ["Bfk", "Whi", "Bni", "Wlk", "Bjj"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "hc", "jc", "pc", "ld", "md", "od", "lg", "og", "jh", "kh", "lh", "oh", "pi", "qi", "ij", "nj",
+            "gk", "ik", "ok", "pk", "il", "pm", "cn", "dn", "pn", "oo", "dp", "jp", "pp", "qp", "dq", "hq",
+            "qq", "dr", "rr", "qs"
+          ],
+          "white": [
+            "fc", "rc", "cd", "je", "le", "qe", "of", "pf", "kg", "mg", "mh", "ph", "qh", "hi", "li", "ni",
+            "oj", "jk", "mk", "nk", "ql", "dm", "fm", "om", "in", "fo", "no", "np", "op", "eq", "fq", "jq",
+            "kq", "pq", "or", "qr"
+          ],
+          "moves": ["Woi"],
+          "labels": {},
+          "marks": []
+        },
+        "alternatives": [["Wpj"]],
+        "task": "Две слабые группы, ход ваш. Помогите своей и ударьте по чужой."
+      },
+      {
+        "kind": "choice",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "cb", "eb", "dc", "ic", "jc", "nc", "oc", "ed", "fd", "fe", "ne", "kf", "eg", "ng", "pg", "ch",
+            "fi", "gi", "ji", "ej", "fk", "hk", "lk", "cl", "dl", "gl", "gm", "im", "dn", "en", "co", "ho",
+            "jo", "qp", "bq", "nq"
+          ],
+          "white": [
+            "ca", "bb", "pb", "cc", "lc", "pc", "cd", "dd", "jd", "pd", "ee", "df", "pf", "qf", "dg", "kh",
+            "di", "ei", "ki", "mi", "fj", "kj", "ck", "dk", "el", "hl", "il", "jl", "em", "hm", "ep", "gp",
+            "hp", "dq", "jq", "lq"
+          ],
+          "moves": [],
+          "labels": { "of": "b", "ek": "a" },
+          "marks": []
+        },
+        "before": [],
+        "question": "Ход важнее по эту сторону или по другую?",
+        "options": ["a", "b"],
+        "right": 0,
+        "explanation": "Ход a спасает свою группу и режет чужую. После b соперник сам занимает этот пункт."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Обе группы бегут рядом. Ваша на шаг впереди. Что это даёт?",
+        "options": ["Ничего, обе ещё слабые", "Соперник бежит за вами, и вы выбираете дорогу"],
+        "right": 1,
+        "explanation": "Тот, кто впереди, ведёт бой. Он может свернуть и закрыть дорогу второй группе."
+      }
+    ],
+    "sources": ["Партия мастеров (Joe’s Go Database)", "SplittingAttack"]
+  },
+  {
+    "id": "6.12",
+    "title": "Две расстановки против хоси и комоку",
+    "skill": "Знаешь план, а не последовательность",
+    "idea": "Дебют это не список ходов, а план. Камень на хоси быстрый и смотрит на сторону, но угол открыт. Комоку держит угол и просит второй ход, чтобы его закрыть. Против хоси думайте о стороне, против комоку о том, кто закроет угол первым.",
+    "diagrams": [
+      {
+        "text": "Против двух хоси: чёрные строят правую сторону и растут вместе",
+        "size": 19,
+        "black": ["pd", "pj", "pp"],
+        "white": ["dd", "dp"],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Другой план: угол сейчас, сторона потом. Чёрные закрывают комоку",
+        "size": 19,
+        "black": ["qd", "pp"],
+        "white": ["dd", "dp"],
+        "moves": ["Boc"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Белые мешают плану: не дают закрыть угол",
+        "size": 19,
+        "black": ["qd", "dp"],
+        "white": ["dd", "pp"],
+        "moves": ["Wod"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Хоси закрывать не спешат. Туда входят снизу, и это не страшно",
+        "size": 19,
+        "black": ["pd", "pj", "pp"],
+        "white": ["dd", "dp"],
+        "moves": ["Wqc", "Bqd", "Wpc", "Bod", "Wnb"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["pd", "cp"],
+          "white": ["dd", "pp"],
+          "moves": ["Wep"],
+          "labels": {},
+          "marks": []
+        },
+        "alternatives": [["Weq"]],
+        "task": "У соперника угол на комоку, ещё открытый. Помешайте его закрыть."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Ваши углы стоят на хоси. Что с ними естественнее всего?",
+        "options": ["Строить стороны", "Сразу закрывать каждый угол"],
+        "right": 0,
+        "explanation": "Хоси смотрит наружу. Второй ход в углу здесь стоит меньше, чем ход на стороне."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Вы забыли последовательность, но помните план. Что делать?",
+        "options": ["Сыграть по плану", "Вспоминать, пока не кончится время"],
+        "right": 0,
+        "explanation": "План ведёт дальше, чем книга. Ход, который ему помогает, редко бывает плохим."
+      }
+    ],
+    "sources": ["Komoku", "Hoshi"]
+  },
+  {
+    "id": "6.13",
+    "title": "Мойо против территории",
+    "skill": "Ведёшь партию в обоих стилях",
+    "idea": "Мойо это ещё не очки, а обещание очков. Против него не нужно всё отнимать: хватит уменьшить вовремя. Своё мойо закрывают, когда соперник уже не может войти. До этого важнее ход, который и строит, и нападает.",
+    "diagrams": [
+      {
+        "text": "Справа чёрное мойо, у белых углы. Граница мойо ещё открыта в углу",
+        "size": 19,
+        "black": ["nc", "jd", "pd", "pj", "jp", "pp", "nq"],
+        "white": ["fc", "qc", "dd", "cj", "dp", "fq"],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Чёрные закрывают слабое место. Мойо становится почти территорией",
+        "size": 19,
+        "black": ["nc", "jd", "pd", "pj", "jp", "pp", "nq"],
+        "white": ["fc", "qc", "dd", "cj", "dp", "fq"],
+        "moves": ["Bqd"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Красивый ход в центр. Но белые живут в углу, и минус пять очков",
+        "size": 19,
+        "black": ["nc", "jd", "pd", "pj", "jp", "pp", "nq"],
+        "white": ["fc", "qc", "dd", "cj", "dp", "fq"],
+        "moves": ["Bjj", "Wqd"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Если ходят белые, они сами занимают этот пункт. Он важен обоим",
+        "size": 19,
+        "black": ["nc", "jd", "pd", "pj", "jp", "pp", "nq"],
+        "white": ["fc", "qc", "dd", "cj", "dp", "fq"],
+        "moves": ["Wqd"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "choice",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["jc", "dd", "pd", "cf", "qf", "cq"],
+          "white": ["dj", "pj", "cn", "qn", "dp", "jp", "pp"],
+          "moves": [],
+          "labels": { "jj": "b", "dq": "a" },
+          "marks": []
+        },
+        "before": [],
+        "question": "Чем продолжить своё мойо?",
+        "options": ["a", "b"],
+        "right": 0,
+        "explanation": "Сначала дыра в углу, потом высота. Ход b оставляет сопернику готовую жизнь внутри."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "У соперника мойо на 60 пунктов. У вас на 20 очков больше, чем у него сейчас. Что делать?",
+        "options": ["Уничтожить мойо целиком", "Уменьшить его и посчитать"],
+        "right": 1,
+        "explanation": "Мойо редко целиком становится очками. Уменьшите его, пока оно не закрыто, и сравните."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Где в чужом мойо искать ход?",
+        "options": ["Там, где вы и соперник хотите одного и того же пункта", "В самой середине"],
+        "right": 0,
+        "explanation": "Общий для обоих пункт обычно самый крупный. Середина часто ничего не решает."
+      }
+    ],
+    "sources": ["Moyo", "MoyoVersusTerritory"]
+  },
+  {
+    "id": "6.14",
+    "title": "Как дебют изменился после ИИ",
+    "skill": "Отличаешь моду от общего принципа",
+    "idea": "Программы изменили моду. Рано входить под хоси теперь обычное дело, а длинные старые последовательности сократились. Но причины прежние: ход вовремя, связь, база, чужая слабость. Берите новый ход, если можете сказать, зачем он.",
+    "diagrams": [
+      {
+        "text": "Когда-то так рано в угол не входили. Программа считает это обычным ходом",
+        "size": 19,
+        "black": ["pd", "pp"],
+        "white": ["dd", "dp"],
+        "moves": ["Wqc"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Чёрные получают стену, белые угол и ход. Примерно поровну",
+        "size": 19,
+        "black": ["pd", "pp"],
+        "white": ["dd", "dp"],
+        "moves": ["Wqc", "Bqd", "Wpc", "Bod", "Wnb"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Старый ответ на заход сбоку. Он не стал плохим",
+        "size": 19,
+        "black": ["pd", "pp"],
+        "white": ["dd", "dp"],
+        "moves": ["Wqf", "Bnd"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "А ходы, которые спорят с соседними камнями, плохи в любую эпоху",
+        "size": 19,
+        "black": ["nc", "jd", "pd", "pj", "jp", "pp", "nq"],
+        "white": ["fc", "qc", "dd", "cj", "dp", "fq"],
+        "moves": ["Bjj", "Wqd"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["qc", "dd", "dp"],
+          "white": ["pd", "qd", "pj", "pp"],
+          "moves": ["Bpc"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Соперник закрыл дорогу. Продолжите новую последовательность."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Программа ставит ваш ход на 0,3 очка ниже лучшего. Что это значит для вас?",
+        "options": ["Ход плохой, забыть", "Ход хороший, если вы понимаете, что дальше"],
+        "right": 1,
+        "explanation": "Треть очка вы не почувствуете. Непонятное продолжение стоит гораздо дороже."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Вы увидели модный ход у сильных. С чего начать?",
+        "options": ["Понять, на какой вопрос он отвечает", "Сыграть его сегодня же"],
+        "right": 0,
+        "explanation": "Без вопроса вы не узнаете, когда этот ход не подходит."
+      }
+    ],
+    "sources": ["EarlySanSanInvasion"]
+  },
+  {
+    "id": "6.15",
+    "title": "Свой репертуар",
+    "skill": "Играешь три знакомых дебюта с понятными планами",
+    "idea": "Репертуар это два-три начала, которые вы понимаете, а не сто, которые помните. Возьмите одно за чёрных и одно за белых. Играйте их месяц. После каждой партии допишите одну строчку: где стало непонятно.",
+    "diagrams": [
+      {
+        "text": "Начало для тех, кто любит стороны: три хоси в ряд",
+        "size": 19,
+        "black": ["pd", "pj", "pp"],
+        "white": ["dd", "dp"],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Начало для тех, кто любит углы: закрыть комоку",
+        "size": 19,
+        "black": ["qd", "pp"],
+        "white": ["dd", "dp"],
+        "moves": ["Boc"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Спросите: что я сделаю, если войдут сразу? Ответ нужен один, но твёрдый",
+        "size": 19,
+        "black": ["pd", "pj", "pp"],
+        "white": ["dd", "dp"],
+        "moves": ["Wqc", "Bqd", "Wpc", "Bod", "Wnb"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "И второй вопрос: что, если подойдут сбоку?",
+        "size": 19,
+        "black": ["pd", "pj", "pp"],
+        "white": ["dd", "dp"],
+        "moves": ["Wqf"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Вы трижды проиграли своим началом. Что сделать?",
+        "options": ["Сменить начало", "Посмотреть, на каком ходу стало хуже"],
+        "right": 1,
+        "explanation": "Обычно портит не начало, а один и тот же ход после него. Его и исправляйте."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Что записать после партии?",
+        "options": ["Все ходы дебюта", "Один вопрос, на который не было ответа"],
+        "right": 1,
+        "explanation": "Ходы и так сохранились. Вопрос напомнит, что искать."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Соперник свернул с вашей дороги на пятом ходу. Что помогает?",
+        "options": ["План начала", "Список вариантов"],
+        "right": 0,
+        "explanation": "В списке этого хода может не быть. План подскажет, что вам важно сохранить."
+      }
+    ],
+    "sources": ["OpeningRepertoire"]
+  },
+  {
+    "id": "6.16",
+    "title": "Угадай ход мастера",
+    "skill": "Сравниваешь свою причину с ходом партии",
+    "idea": "Угадывая ход мастера, сначала назовите причину, потом пункт. Угадали пункт, но не причину? Это ещё не угадали. Не угадали пункт, но нашли его задачу? Это уже половина ответа.",
+    "diagrams": [
+      {
+        "text": "Знаменитая партия Сюсаку, 1846 год. Все смотрели вниз, на слабые камни",
+        "size": 19,
+        "black": [
+          "ja", "db", "jb", "qb", "fc", "jc", "kc", "pc", "ld", "md", "nd", "qd", "fe", "ke", "pe", "qe",
+          "pf", "qg", "rg", "sg", "oh", "sh", "mi", "pi", "qi", "ri", "oj", "qj", "pk", "qk", "pl", "rl",
+          "pm", "jn", "ln", "pn", "go", "lo", "no", "po", "cp", "ep", "hp", "lp", "op", "fq", "hq", "mq",
+          "nq", "oq", "pq", "gr", "nr", "or", "qr", "ns", "ps", "rs"
+        ],
+        "white": [
+          "ka", "la", "kb", "mb", "ob", "pb", "cc", "dc", "ic", "lc", "mc", "oc", "cf", "qf", "rf", "ng",
+          "og", "pg", "ph", "qh", "rh", "ni", "oi", "mj", "nj", "rj", "ck", "ok", "rk", "ol", "ql", "mm",
+          "om", "qm", "rm", "cn", "mn", "on", "io", "mo", "oo", "qo", "mp", "np", "pp", "qp", "gq", "iq",
+          "kq", "lq", "qq", "rq", "hr", "jr", "kr", "mr", "rr", "is", "ls"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Он сыграл в центр. Ход помогает слабым камням и смотрит во все стороны",
+        "size": 19,
+        "black": [
+          "ja", "db", "jb", "qb", "fc", "jc", "kc", "pc", "ld", "md", "nd", "qd", "fe", "ke", "pe", "qe",
+          "pf", "qg", "rg", "sg", "oh", "sh", "mi", "pi", "qi", "ri", "oj", "qj", "pk", "qk", "pl", "rl",
+          "pm", "jn", "ln", "pn", "go", "lo", "no", "po", "cp", "ep", "hp", "lp", "op", "fq", "hq", "mq",
+          "nq", "oq", "pq", "gr", "nr", "or", "qr", "ns", "ps", "rs"
+        ],
+        "white": [
+          "ka", "la", "kb", "mb", "ob", "pb", "cc", "dc", "ic", "lc", "mc", "oc", "cf", "qf", "rf", "ng",
+          "og", "pg", "ph", "qh", "rh", "ni", "oi", "mj", "nj", "rj", "ck", "ok", "rk", "ol", "ql", "mm",
+          "om", "qm", "rm", "cn", "mn", "on", "io", "mo", "oo", "qo", "mp", "np", "pp", "qp", "gq", "iq",
+          "kq", "lq", "qq", "rq", "hr", "jr", "kr", "mr", "rr", "is", "ls"
+        ],
+        "moves": ["Bji"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Сегодня программа ставит его лишь на очко ниже своего лучшего хода",
+        "size": 19,
+        "black": [
+          "ja", "db", "jb", "qb", "fc", "jc", "kc", "pc", "ld", "md", "nd", "qd", "fe", "ke", "pe", "qe",
+          "pf", "qg", "rg", "sg", "oh", "sh", "mi", "pi", "qi", "ri", "oj", "qj", "pk", "qk", "pl", "rl",
+          "pm", "jn", "ln", "pn", "go", "lo", "no", "po", "cp", "ep", "hp", "lp", "op", "fq", "hq", "mq",
+          "nq", "oq", "pq", "gr", "nr", "or", "qr", "ns", "ps", "rs"
+        ],
+        "white": [
+          "ka", "la", "kb", "mb", "ob", "pb", "cc", "dc", "ic", "lc", "mc", "oc", "cf", "qf", "rf", "ng",
+          "og", "pg", "ph", "qh", "rh", "ni", "oi", "mj", "nj", "rj", "ck", "ok", "rk", "ol", "ql", "mm",
+          "om", "qm", "rm", "cn", "mn", "on", "io", "mo", "oo", "qo", "mp", "np", "pp", "qp", "gq", "iq",
+          "kq", "lq", "qq", "rq", "hr", "jr", "kr", "mr", "rr", "is", "ls"
+        ],
+        "moves": ["Bji"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Ещё ход Сюсаку: он разделяет белых и не спешит нападать",
+        "size": 19,
+        "black": [
+          "dc", "kc", "od", "qd", "ce", "ke", "qi", "qj", "ck", "ek", "gk", "ok", "qm", "mn", "lo", "no",
+          "oo", "op", "oq"
+        ],
+        "white": [
+          "fc", "ic", "jh", "mh", "ph", "ci", "ei", "pi", "do", "mo", "po", "jp", "lp", "mp", "np", "qp",
+          "dq", "mq", "pq", "pr"
+        ],
+        "moves": ["Bhh"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "choice",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "dc", "ic", "jc", "mc", "de", "ke", "oe", "pe", "qe", "of", "ng", "oh", "ci", "ei", "km", "ko",
+            "cp", "eq", "kq"
+          ],
+          "white": [
+            "pc", "hd", "id", "od", "qd", "rd", "pf", "hg", "og", "pg", "qg", "ph", "hj", "pj", "ck", "cn",
+            "io", "op", "qp", "iq"
+          ],
+          "moves": [],
+          "labels": { "lf": "b", "hl": "a" },
+          "marks": []
+        },
+        "before": [],
+        "question": "Ход мастера разделяет две группы. Какой из двух его?",
+        "options": ["a", "b"],
+        "right": 0,
+        "explanation": "Ход a не даёт группам помочь друг другу. Ход b касается только одной и стоит около трёх очков."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["ec", "oc", "qc", "pe", "re", "pf", "qf", "pg", "oh", "ph", "oi", "nj", "nk", "ml", "eq"],
+          "white": ["qd", "rd", "qe", "rf", "qg", "rg", "qh", "ni", "pi", "oj", "ok", "nl", "mm", "qo", "cp", "pq"],
+          "moves": ["Bll"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Цепочка камней тянется к центру. Какой ход мастер сделает не думая?"
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "cb", "jb", "gc", "hc", "kc", "pc", "cd", "hd", "nd", "de", "ie", "je", "ke", "le", "pf", "jg",
+            "nh", "oh", "qh", "oi", "pi", "qj", "ll", "ln", "ko", "lo", "po", "bp", "dp", "jp", "lp", "mp",
+            "np", "qp", "fq", "iq", "ir", "pr"
+          ],
+          "white": [
+            "ec", "fd", "gd", "id", "jd", "kd", "he", "qe", "ef", "hf", "cg", "ig", "kg", "pg", "qg", "jh",
+            "ph", "ni", "qi", "ri", "cj", "rj", "om", "qm", "cn", "en", "jn", "kn", "bo", "jo", "ip", "kp",
+            "kq", "lq", "mq", "nq", "oq", "hr"
+          ],
+          "moves": ["Bhq"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Белые только что надавили снизу. Где мастер ответил?"
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Вы угадали пункт, но причину назвали другую. Что дальше?",
+        "options": ["Засчитать и идти дальше", "Сравнить две причины"],
+        "right": 1,
+        "explanation": "Именно в разнице причин и есть урок. Пункт мог совпасть случайно."
+      }
+    ],
+    "sources": ["EarReddeningGame", "SplittingAttack", "Партия мастеров (Joe’s Go Database)"]
+  },
+  {
+    "id": "6.17",
+    "title": "Разбор целой партии",
+    "skill": "Делишь её на 5–7 решений",
+    "idea": "В партии двести ходов, но решают её пять или семь. Ищите места, где менялся счёт, направление или судьба группы. Остальное пролистайте. У каждого решения спросите: что было на выбор и почему так?",
+    "diagrams": [
+      {
+        "text": "Партия двух мастеров, 245 ходов. Первое решение: белые закрывают край",
+        "size": 19,
+        "black": ["dc", "fd", "qd", "df", "ch", "eh", "fh", "di", "ei", "cj", "do", "cp", "fp", "gp", "hp", "pp"],
+        "white": ["oc", "kd", "ce", "dg", "dh", "bi", "ci", "fi", "bj", "cm", "em", "eq", "fq", "gq", "iq"],
+        "moves": ["Wcg"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Второе: чёрные отвечают внизу. Уход стоил бы партии",
+        "size": 19,
+        "black": [
+          "jb", "qb", "dc", "ic", "lc", "mc", "fd", "ld", "qd", "he", "ie", "je", "ke", "pe", "df", "jg",
+          "ch", "eh", "fh", "di", "ei", "cj", "hl", "hn", "do", "ho", "io", "cp", "fp", "gp", "hp", "jp",
+          "pp", "rp", "kq", "nq", "dr", "kr"
+        ],
+        "white": [
+          "oc", "id", "jd", "kd", "md", "nd", "ce", "le", "lf", "of", "cg", "dg", "ig", "kg", "qg", "dh",
+          "jh", "bi", "ci", "fi", "bj", "qj", "cm", "em", "in", "jn", "on", "qn", "jo", "ro", "ip", "kp",
+          "eq", "fq", "gq", "hq", "iq", "lr"
+        ],
+        "moves": ["Blq"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Третье: белые спасают угол слева, ход 96",
+        "size": 19,
+        "black": [
+          "jb", "qb", "dc", "ic", "lc", "mc", "fd", "ld", "qd", "de", "he", "ie", "je", "ke", "oe", "pe",
+          "re", "cf", "df", "rf", "bg", "jg", "ch", "eh", "fh", "di", "ei", "cj", "kj", "jk", "hl", "hn",
+          "do", "ho", "io", "cp", "fp", "gp", "hp", "pp", "rp", "kq", "lq", "nq", "oq", "dr", "kr"
+        ],
+        "white": [
+          "oc", "cd", "id", "jd", "kd", "md", "nd", "ce", "le", "bf", "ef", "lf", "nf", "of", "qf", "cg",
+          "dg", "ig", "kg", "qg", "dh", "jh", "bi", "ci", "fi", "mi", "bj", "qj", "lk", "cm", "em", "in",
+          "jn", "on", "qn", "jo", "ro", "ip", "kp", "mp", "eq", "fq", "gq", "hq", "iq", "jq", "lr"
+        ],
+        "moves": ["Wbh"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Четвёртое: белые соединяются в углу. Счёт почти равный",
+        "size": 19,
+        "black": [
+          "cb", "jb", "qb", "dc", "ic", "lc", "mc", "dd", "fd", "ld", "qd", "de", "he", "ie", "je", "ke",
+          "oe", "pe", "re", "cf", "df", "rf", "jg", "rg", "eh", "fh", "sh", "di", "ei", "ri", "cj", "kj",
+          "jk", "hl", "bn", "cn", "hn", "do", "ho", "io", "cp", "dp", "ep", "fp", "gp", "hp", "pp", "rp",
+          "cq", "kq", "lq", "nq", "oq", "dr", "kr"
+        ],
+        "white": [
+          "cc", "oc", "cd", "id", "jd", "kd", "md", "nd", "ce", "le", "bf", "ef", "lf", "nf", "of", "qf",
+          "ag", "cg", "dg", "ig", "kg", "qg", "bh", "dh", "jh", "qh", "rh", "bi", "ci", "fi", "mi", "bj",
+          "qj", "rj", "lk", "cm", "dm", "em", "dn", "fn", "in", "jn", "on", "qn", "eo", "jo", "ro", "ip",
+          "kp", "mp", "dq", "eq", "fq", "gq", "hq", "iq", "jq", "lr"
+        ],
+        "moves": ["Wbb"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Пятое: чёрные встают в центр, на границу обеих сторон",
+        "size": 19,
+        "black": [
+          "ea", "eb", "jb", "ob", "pb", "qb", "dc", "ic", "lc", "mc", "nc", "dd", "fd", "gd", "hd", "ld",
+          "qd", "de", "he", "ie", "je", "ke", "oe", "pe", "re", "cf", "df", "gf", "rf", "rg", "eh", "fh",
+          "hh", "ih", "kh", "lh", "sh", "di", "ei", "ji", "ri", "cj", "fj", "gj", "kj", "jk", "bl", "hl",
+          "kl", "am", "bn", "cn", "hn", "mn", "do", "ho", "io", "mo", "no", "cp", "dp", "ep", "fp", "gp",
+          "hp", "np", "pp", "rp", "sp", "cq", "kq", "lq", "nq", "oq", "qq", "sq", "cr", "dr", "kr", "mr",
+          "rr", "ks", "ls"
+        ],
+        "white": [
+          "ca", "bb", "db", "cc", "oc", "pc", "cd", "id", "jd", "kd", "md", "nd", "od", "ce", "fe", "ge",
+          "le", "bf", "ef", "hf", "jf", "lf", "nf", "of", "qf", "ag", "cg", "dg", "eg", "gg", "ig", "kg",
+          "mg", "qg", "bh", "dh", "gh", "jh", "qh", "rh", "bi", "ci", "fi", "mi", "bj", "qj", "rj", "ek",
+          "gk", "lk", "cl", "ll", "bm", "cm", "dm", "em", "lm", "mm", "dn", "fn", "in", "jn", "nn", "on",
+          "qn", "eo", "jo", "oo", "qo", "ro", "so", "ip", "kp", "lp", "mp", "qp", "dq", "eq", "fq", "gq",
+          "hq", "iq", "jq", "mq", "er", "jr", "js"
+        ],
+        "moves": ["Bgi"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Конец. Чёрные выиграли половину очка. Ни одной крупной ошибки у обоих",
+        "size": 19,
+        "black": [
+          "da", "ea", "eb", "jb", "ob", "pb", "qb", "dc", "ec", "ic", "lc", "mc", "nc", "rc", "dd", "fd",
+          "gd", "hd", "ld", "pd", "qd", "rd", "de", "ee", "he", "ie", "je", "ke", "oe", "pe", "re", "cf",
+          "df", "rf", "fg", "hg", "rg", "sg", "eh", "fh", "hh", "ih", "kh", "lh", "mh", "sh", "di", "ei",
+          "gi", "ji", "ki", "qi", "ri", "si", "cj", "dj", "ej", "fj", "gj", "hj", "ij", "kj", "lj", "fk",
+          "jk", "al", "bl", "hl", "il", "kl", "am", "fm", "gm", "hm", "an", "bn", "cn", "hn", "ln", "mn",
+          "do", "ho", "io", "lo", "mo", "no", "po", "cp", "dp", "ep", "fp", "gp", "hp", "np", "op", "pp",
+          "rp", "sp", "cq", "kq", "lq", "nq", "oq", "qq", "sq", "cr", "dr", "kr", "mr", "rr", "cs", "ks",
+          "ls", "ss"
+        ],
+        "white": [
+          "ca", "bb", "cb", "db", "cc", "oc", "pc", "qc", "cd", "id", "jd", "kd", "md", "nd", "od", "ce",
+          "fe", "ge", "le", "ne", "qe", "bf", "ef", "ff", "gf", "hf", "if", "jf", "lf", "nf", "of", "pf",
+          "qf", "ag", "cg", "dg", "eg", "gg", "ig", "jg", "kg", "mg", "qg", "bh", "dh", "gh", "jh", "nh",
+          "qh", "rh", "bi", "ci", "li", "mi", "pi", "bj", "mj", "qj", "rj", "sj", "ak", "bk", "ck", "dk",
+          "ek", "gk", "hk", "ik", "lk", "cl", "el", "fl", "gl", "ll", "bm", "cm", "dm", "em", "km", "lm",
+          "mm", "dn", "fn", "gn", "in", "jn", "kn", "nn", "on", "pn", "qn", "eo", "jo", "ko", "oo", "qo",
+          "ro", "so", "ip", "kp", "lp", "mp", "qp", "dq", "eq", "fq", "gq", "hq", "iq", "jq", "mq", "er",
+          "jr", "ds", "es", "js"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["hc", "jc", "pc", "cd", "id", "od", "he", "df", "pf", "pg", "ph", "pp", "dq"],
+          "white": ["ib", "ec", "ic", "mc", "hd", "me", "qe", "if", "qf", "qg", "qi", "co"],
+          "moves": ["Wgd"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Решение из этой партии: ход белых в начале. Без него край рушится."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "oa", "cb", "db", "eb", "jb", "ob", "fc", "gc", "hc", "kc", "pc", "cd", "hd", "ld", "md", "nd",
+            "pd", "be", "de", "ee", "ie", "je", "ke", "le", "pe", "bf", "mf", "pf", "qf", "bg", "ah", "hh",
+            "ih", "kh", "lh", "nh", "oh", "bi", "ji", "oi", "pi", "ij", "mj", "nj", "qj", "jk", "il", "ll",
+            "rl", "sm", "gn", "ln", "qn", "rn", "fo", "go", "ko", "lo", "po", "ap", "bp", "dp", "fp", "lp",
+            "mp", "np", "op", "pp", "qp", "aq", "cq", "eq", "fq", "hq", "iq", "qq", "br", "gr", "ir", "pr",
+            "qr", "hs", "is"
+          ],
+          "white": [
+            "qa", "pb", "rb", "dc", "ec", "qc", "ed", "fd", "gd", "id", "jd", "kd", "qd", "he", "me", "ne",
+            "qe", "cf", "ef", "ff", "hf", "jf", "lf", "of", "rf", "cg", "gg", "ig", "kg", "mg", "og", "pg",
+            "qg", "sg", "bh", "ch", "jh", "mh", "ph", "rh", "gi", "ni", "qi", "ri", "bj", "cj", "rj", "hk",
+            "mk", "ok", "hl", "ql", "gm", "hm", "om", "pm", "qm", "rm", "cn", "en", "fn", "jn", "kn", "nn",
+            "pn", "ao", "bo", "co", "eo", "jo", "oo", "cp", "gp", "hp", "ip", "kp", "gq", "jq", "kq", "lq",
+            "mq", "nq", "oq", "pq", "jr", "or", "js"
+          ],
+          "moves": ["Bmi"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Решение из этой партии: ход чёрных в центре."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Какой ход партии разбирать первым?",
+        "options": ["Последнюю мелкую ошибку в эндшпиле", "Место, где счёт резко изменился"],
+        "right": 1,
+        "explanation": "Там цена урока выше всего. До мелочей очередь дойдёт потом."
+      }
+    ],
+    "sources": ["Партия мастеров (Joe’s Go Database)"]
+  },
+  {
+    "id": "6.18",
+    "title": "Комментировать партию слабее своей",
+    "skill": "Объясняешь ошибку так, чтобы её поняли",
+    "idea": "Комментируя партию слабее своей, вы учитесь дважды. Выберите не больше трёх мест. Начните с удачного хода. Об ошибке спросите: что вы хотели? Потом покажите один ход лучше и одну причину. Больше человек не запомнит.",
+    "diagrams": [
+      {
+        "text": "Одно место из разбора. Белые впереди, сейчас их ход",
+        "size": 19,
+        "black": [
+          "ra", "cb", "db", "hb", "kb", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd",
+          "od", "pd", "qd", "ee", "le", "ne", "ef", "kf", "nf", "fg", "ig", "jg", "lg", "fh", "qh", "fi",
+          "gi", "ki", "oi", "pi", "cj", "gj", "hj", "kj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk",
+          "lk", "nk", "ol", "pl", "ql", "lm", "bn", "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp",
+          "np", "pp", "qp", "cq", "dq", "eq", "jq", "oq", "qq", "rq", "fr"
+        ],
+        "white": [
+          "eb", "fb", "gb", "jb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de",
+          "he", "me", "oe", "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di",
+          "hi", "ji", "ni", "dj", "fj", "lj", "oj", "ek", "gk", "mk", "ok", "rk", "gl", "ll", "ml", "nl",
+          "rl", "im", "km", "nm", "om", "pm", "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep",
+          "lp", "op", "rp", "bq", "fq", "gq", "iq", "cr", "gr"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Что вы хотели этим ходом? Скорее всего, спасти камни справа",
+        "size": 19,
+        "black": [
+          "ra", "cb", "db", "hb", "kb", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd",
+          "od", "pd", "qd", "ee", "le", "ne", "ef", "kf", "nf", "fg", "ig", "jg", "lg", "fh", "qh", "fi",
+          "gi", "ki", "oi", "pi", "cj", "gj", "hj", "kj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk",
+          "lk", "nk", "ol", "pl", "ql", "lm", "bn", "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp",
+          "np", "pp", "qp", "cq", "dq", "eq", "jq", "oq", "qq", "rq", "fr"
+        ],
+        "white": [
+          "eb", "fb", "gb", "jb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de",
+          "he", "me", "oe", "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di",
+          "hi", "ji", "ni", "dj", "fj", "lj", "oj", "ek", "gk", "mk", "ok", "rk", "gl", "ll", "ml", "nl",
+          "rl", "im", "km", "nm", "om", "pm", "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep",
+          "lp", "op", "rp", "bq", "fq", "gq", "iq", "cr", "gr"
+        ],
+        "moves": ["Wld"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "А вот что он пропустил. Одна причина, один показ",
+        "size": 19,
+        "black": [
+          "ra", "cb", "db", "hb", "kb", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd",
+          "od", "pd", "qd", "ee", "le", "ne", "ef", "kf", "nf", "fg", "ig", "jg", "lg", "fh", "qh", "fi",
+          "gi", "ki", "oi", "pi", "cj", "gj", "hj", "kj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk",
+          "lk", "nk", "ol", "pl", "ql", "lm", "bn", "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp",
+          "np", "pp", "qp", "cq", "dq", "eq", "jq", "oq", "qq", "rq", "fr"
+        ],
+        "white": [
+          "eb", "fb", "gb", "jb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de",
+          "he", "me", "oe", "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di",
+          "hi", "ji", "ni", "dj", "fj", "lj", "oj", "ek", "gk", "mk", "ok", "rk", "gl", "ll", "ml", "nl",
+          "rl", "im", "km", "nm", "om", "pm", "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep",
+          "lp", "op", "rp", "bq", "fq", "gq", "iq", "cr", "gr"
+        ],
+        "moves": ["Wld", "Bib"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "И один ход лучше: белые сами занимают этот пункт",
+        "size": 19,
+        "black": [
+          "ra", "cb", "db", "hb", "kb", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd",
+          "od", "pd", "qd", "ee", "le", "ne", "ef", "kf", "nf", "fg", "ig", "jg", "lg", "fh", "qh", "fi",
+          "gi", "ki", "oi", "pi", "cj", "gj", "hj", "kj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk",
+          "lk", "nk", "ol", "pl", "ql", "lm", "bn", "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp",
+          "np", "pp", "qp", "cq", "dq", "eq", "jq", "oq", "qq", "rq", "fr"
+        ],
+        "white": [
+          "eb", "fb", "gb", "jb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de",
+          "he", "me", "oe", "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di",
+          "hi", "ji", "ni", "dj", "fj", "lj", "oj", "ek", "gk", "mk", "ok", "rk", "gl", "ll", "ml", "nl",
+          "rl", "im", "km", "nm", "om", "pm", "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep",
+          "lp", "op", "rp", "bq", "fq", "gq", "iq", "cr", "gr"
+        ],
+        "moves": ["Wib"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "ba", "ab", "cb", "ib", "lb", "pb", "qb", "cc", "nc", "pc", "rc", "cd", "dd", "ed", "jd", "nd",
+            "od", "qd", "rd", "fe", "he", "oe", "ff", "if", "of", "hg", "jg", "kg", "ng", "ch", "nh", "di",
+            "ei", "ii", "mi", "ni", "bj", "cj", "fj", "ij", "lj", "mj", "qj", "fk", "hk", "ik", "jk", "lk",
+            "pk", "qk", "cl", "dl", "el", "hm", "fn", "pn", "rn", "fo", "ho", "io", "ro", "cp", "dp", "fp",
+            "jp", "np", "qp", "bq", "cq", "eq", "jq", "oq", "pq", "qq", "nr"
+          ],
+          "white": [
+            "bb", "db", "fb", "jb", "mb", "nb", "ob", "fc", "mc", "oc", "fd", "md", "pd", "ce", "ee", "ge",
+            "le", "pe", "qe", "re", "cf", "ef", "hf", "mf", "qf", "fg", "mg", "eh", "kh", "mh", "fi", "ji",
+            "li", "pi", "qi", "ej", "hj", "nj", "pj", "bk", "ek", "gk", "mk", "ok", "bl", "fl", "gl", "hl",
+            "ml", "dm", "em", "fm", "im", "km", "cn", "en", "do", "eo", "no", "po", "qo", "bp", "ep", "hp",
+            "op", "pp", "rp", "kq", "mq", "nq", "rq", "mr", "qr"
+          ],
+          "moves": ["Wkb"],
+          "labels": {},
+          "marks": []
+        },
+        "alternatives": [["Wic"]],
+        "task": "Покажите один ход, который был лучше."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "В партии новичка двадцать ошибок. Сколько показать?",
+        "options": ["Все двадцать", "Две-три самые важные"],
+        "right": 1,
+        "explanation": "Двадцать замечаний никто не удержит. Три можно исправить уже в следующей партии."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "С чего начать разговор об ошибке?",
+        "options": ["«Это плохой ход»", "«Что вы хотели здесь сделать?»"],
+        "right": 1,
+        "explanation": "Мысль может быть верной, а пункт нет. Тогда исправлять нужно только пункт."
+      }
+    ],
+    "sources": ["Партия мастеров (Joe’s Go Database)"]
+  },
+  {
+    "id": "6.19",
+    "title": "Полный подсчёт под часами",
+    "skill": "Укладываешься в две минуты",
+    "idea": "Полный подсчёт за две минуты. Разделите доску на области. Считайте только закрытое, спорное делите пополам. Потом пленные и коми. Записывайте в уме одно число: разницу. Ошибка в два очка не страшна, забытая область страшна.",
+    "diagrams": [
+      {
+        "text": "Конец партии мастеров. Сначала делим доску на области",
+        "size": 19,
+        "black": [
+          "da", "ea", "eb", "jb", "ob", "pb", "qb", "dc", "ec", "ic", "lc", "mc", "nc", "rc", "dd", "fd",
+          "gd", "hd", "ld", "pd", "qd", "rd", "de", "ee", "he", "ie", "je", "ke", "oe", "pe", "re", "cf",
+          "df", "rf", "fg", "hg", "rg", "sg", "eh", "fh", "hh", "ih", "kh", "lh", "mh", "sh", "di", "ei",
+          "gi", "ji", "ki", "qi", "ri", "si", "cj", "dj", "ej", "fj", "gj", "hj", "ij", "kj", "lj", "fk",
+          "jk", "al", "bl", "hl", "il", "kl", "am", "fm", "gm", "hm", "an", "bn", "cn", "hn", "ln", "mn",
+          "do", "ho", "io", "lo", "mo", "no", "po", "cp", "dp", "ep", "fp", "gp", "hp", "np", "op", "pp",
+          "rp", "sp", "cq", "kq", "lq", "nq", "oq", "qq", "sq", "cr", "dr", "kr", "mr", "rr", "cs", "ks",
+          "ls", "ss"
+        ],
+        "white": [
+          "ca", "bb", "cb", "db", "cc", "oc", "pc", "qc", "cd", "id", "jd", "kd", "md", "nd", "od", "ce",
+          "fe", "ge", "le", "ne", "qe", "bf", "ef", "ff", "gf", "hf", "if", "jf", "lf", "nf", "of", "pf",
+          "qf", "ag", "cg", "dg", "eg", "gg", "ig", "jg", "kg", "mg", "qg", "bh", "dh", "gh", "jh", "nh",
+          "qh", "rh", "bi", "ci", "li", "mi", "pi", "bj", "mj", "qj", "rj", "sj", "ak", "bk", "ck", "dk",
+          "ek", "gk", "hk", "ik", "lk", "cl", "el", "fl", "gl", "ll", "bm", "cm", "dm", "em", "km", "lm",
+          "mm", "dn", "fn", "gn", "in", "jn", "kn", "nn", "on", "pn", "qn", "eo", "jo", "ko", "oo", "qo",
+          "ro", "so", "ip", "kp", "lp", "mp", "qp", "dq", "eq", "fq", "gq", "hq", "iq", "jq", "mq", "er",
+          "jr", "ds", "es", "js"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Самая большая область белых справа: 32 пункта. Считайте рядами по пять",
+        "size": 19,
+        "black": [
+          "da", "ea", "eb", "jb", "ob", "pb", "qb", "dc", "ec", "ic", "lc", "mc", "nc", "rc", "dd", "fd",
+          "gd", "hd", "ld", "pd", "qd", "rd", "de", "ee", "he", "ie", "je", "ke", "oe", "pe", "re", "cf",
+          "df", "rf", "fg", "hg", "rg", "sg", "eh", "fh", "hh", "ih", "kh", "lh", "mh", "sh", "di", "ei",
+          "gi", "ji", "ki", "qi", "ri", "si", "cj", "dj", "ej", "fj", "gj", "hj", "ij", "kj", "lj", "fk",
+          "jk", "al", "bl", "hl", "il", "kl", "am", "fm", "gm", "hm", "an", "bn", "cn", "hn", "ln", "mn",
+          "do", "ho", "io", "lo", "mo", "no", "po", "cp", "dp", "ep", "fp", "gp", "hp", "np", "op", "pp",
+          "rp", "sp", "cq", "kq", "lq", "nq", "oq", "qq", "sq", "cr", "dr", "kr", "mr", "rr", "cs", "ks",
+          "ls", "ss"
+        ],
+        "white": [
+          "ca", "bb", "cb", "db", "cc", "oc", "pc", "qc", "cd", "id", "jd", "kd", "md", "nd", "od", "ce",
+          "fe", "ge", "le", "ne", "qe", "bf", "ef", "ff", "gf", "hf", "if", "jf", "lf", "nf", "of", "pf",
+          "qf", "ag", "cg", "dg", "eg", "gg", "ig", "jg", "kg", "mg", "qg", "bh", "dh", "gh", "jh", "nh",
+          "qh", "rh", "bi", "ci", "li", "mi", "pi", "bj", "mj", "qj", "rj", "sj", "ak", "bk", "ck", "dk",
+          "ek", "gk", "hk", "ik", "lk", "cl", "el", "fl", "gl", "ll", "bm", "cm", "dm", "em", "km", "lm",
+          "mm", "dn", "fn", "gn", "in", "jn", "kn", "nn", "on", "pn", "qn", "eo", "jo", "ko", "oo", "qo",
+          "ro", "so", "ip", "kp", "lp", "mp", "qp", "dq", "eq", "fq", "gq", "hq", "iq", "jq", "mq", "er",
+          "jr", "ds", "es", "js"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "У чёрных почти столько же сверху. Эти две области друг друга съедают",
+        "size": 19,
+        "black": [
+          "da", "ea", "eb", "jb", "ob", "pb", "qb", "dc", "ec", "ic", "lc", "mc", "nc", "rc", "dd", "fd",
+          "gd", "hd", "ld", "pd", "qd", "rd", "de", "ee", "he", "ie", "je", "ke", "oe", "pe", "re", "cf",
+          "df", "rf", "fg", "hg", "rg", "sg", "eh", "fh", "hh", "ih", "kh", "lh", "mh", "sh", "di", "ei",
+          "gi", "ji", "ki", "qi", "ri", "si", "cj", "dj", "ej", "fj", "gj", "hj", "ij", "kj", "lj", "fk",
+          "jk", "al", "bl", "hl", "il", "kl", "am", "fm", "gm", "hm", "an", "bn", "cn", "hn", "ln", "mn",
+          "do", "ho", "io", "lo", "mo", "no", "po", "cp", "dp", "ep", "fp", "gp", "hp", "np", "op", "pp",
+          "rp", "sp", "cq", "kq", "lq", "nq", "oq", "qq", "sq", "cr", "dr", "kr", "mr", "rr", "cs", "ks",
+          "ls", "ss"
+        ],
+        "white": [
+          "ca", "bb", "cb", "db", "cc", "oc", "pc", "qc", "cd", "id", "jd", "kd", "md", "nd", "od", "ce",
+          "fe", "ge", "le", "ne", "qe", "bf", "ef", "ff", "gf", "hf", "if", "jf", "lf", "nf", "of", "pf",
+          "qf", "ag", "cg", "dg", "eg", "gg", "ig", "jg", "kg", "mg", "qg", "bh", "dh", "gh", "jh", "nh",
+          "qh", "rh", "bi", "ci", "li", "mi", "pi", "bj", "mj", "qj", "rj", "sj", "ak", "bk", "ck", "dk",
+          "ek", "gk", "hk", "ik", "lk", "cl", "el", "fl", "gl", "ll", "bm", "cm", "dm", "em", "km", "lm",
+          "mm", "dn", "fn", "gn", "in", "jn", "kn", "nn", "on", "pn", "qn", "eo", "jo", "ko", "oo", "qo",
+          "ro", "so", "ip", "kp", "lp", "mp", "qp", "dq", "eq", "fq", "gq", "hq", "iq", "jq", "mq", "er",
+          "jr", "ds", "es", "js"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Остаются края, пленные и коми. Чёрные выиграли половину очка",
+        "size": 19,
+        "black": [
+          "da", "ea", "eb", "jb", "ob", "pb", "qb", "dc", "ec", "ic", "lc", "mc", "nc", "rc", "dd", "fd",
+          "gd", "hd", "ld", "pd", "qd", "rd", "de", "ee", "he", "ie", "je", "ke", "oe", "pe", "re", "cf",
+          "df", "rf", "fg", "hg", "rg", "sg", "eh", "fh", "hh", "ih", "kh", "lh", "mh", "sh", "di", "ei",
+          "gi", "ji", "ki", "qi", "ri", "si", "cj", "dj", "ej", "fj", "gj", "hj", "ij", "kj", "lj", "fk",
+          "jk", "al", "bl", "hl", "il", "kl", "am", "fm", "gm", "hm", "an", "bn", "cn", "hn", "ln", "mn",
+          "do", "ho", "io", "lo", "mo", "no", "po", "cp", "dp", "ep", "fp", "gp", "hp", "np", "op", "pp",
+          "rp", "sp", "cq", "kq", "lq", "nq", "oq", "qq", "sq", "cr", "dr", "kr", "mr", "rr", "cs", "ks",
+          "ls", "ss"
+        ],
+        "white": [
+          "ca", "bb", "cb", "db", "cc", "oc", "pc", "qc", "cd", "id", "jd", "kd", "md", "nd", "od", "ce",
+          "fe", "ge", "le", "ne", "qe", "bf", "ef", "ff", "gf", "hf", "if", "jf", "lf", "nf", "of", "pf",
+          "qf", "ag", "cg", "dg", "eg", "gg", "ig", "jg", "kg", "mg", "qg", "bh", "dh", "gh", "jh", "nh",
+          "qh", "rh", "bi", "ci", "li", "mi", "pi", "bj", "mj", "qj", "rj", "sj", "ak", "bk", "ck", "dk",
+          "ek", "gk", "hk", "ik", "lk", "cl", "el", "fl", "gl", "ll", "bm", "cm", "dm", "em", "km", "lm",
+          "mm", "dn", "fn", "gn", "in", "jn", "kn", "nn", "on", "pn", "qn", "eo", "jo", "ko", "oo", "qo",
+          "ro", "so", "ip", "kp", "lp", "mp", "qp", "dq", "eq", "fq", "gq", "hq", "iq", "jq", "mq", "er",
+          "jr", "ds", "es", "js"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "choice",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "ca", "ka", "la", "sa", "cb", "db", "kb", "mb", "rb", "cc", "kc", "lc", "nc", "oc", "qc", "sc",
+            "cd", "dd", "ed", "fd", "gd", "hd", "nd", "od", "pd", "rd", "sd", "de", "he", "ie", "le", "me",
+            "ne", "pe", "af", "bf", "cf", "hf", "lf", "mf", "ag", "fg", "gg", "hg", "ah", "bh", "hh", "ih",
+            "kh", "fi", "ji", "cj", "dj", "ej", "fj", "gj", "hj", "ij", "kj", "lj", "dk", "ek", "gk", "jk",
+            "kk", "qk", "rk", "sk", "el", "fl", "hl", "il", "kl", "ll", "ml", "sl", "fm", "hm", "rm", "sm",
+            "cn", "dn", "rn", "do", "eo", "ho", "io", "jo", "ko", "oo", "po", "ro", "dp", "fp", "gp", "hp",
+            "lp", "pp", "qp", "rp", "dq", "eq", "iq", "lq", "mq", "nq", "rq", "er", "jr", "or", "pr", "qr",
+            "ds", "es"
+          ],
+          "white": [
+            "da", "ea", "ja", "eb", "jb", "dc", "ec", "fc", "gc", "hc", "ic", "jc", "mc", "id", "kd", "ld",
+            "md", "qd", "ee", "je", "ke", "oe", "qe", "re", "se", "df", "ff", "gf", "if", "jf", "kf", "nf",
+            "of", "pf", "qf", "bg", "cg", "dg", "eg", "kg", "lg", "mg", "ch", "eh", "fh", "gh", "lh", "ai",
+            "bi", "ci", "di", "ei", "gi", "hi", "ii", "li", "bj", "mj", "qj", "rj", "sj", "bk", "ck", "lk",
+            "mk", "pk", "bl", "dl", "gl", "jl", "nl", "ql", "rl", "am", "cm", "dm", "em", "gm", "im", "jm",
+            "km", "mm", "qm", "bn", "en", "fn", "gn", "hn", "in", "jn", "ln", "nn", "on", "pn", "qn", "co",
+            "fo", "go", "lo", "no", "qo", "cp", "ip", "jp", "kp", "mp", "np", "op", "cq", "oq", "pq", "qq",
+            "br", "cr", "dr", "cs"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
+        "before": [],
+        "question": "Сколько пунктов в самой большой области белых?",
+        "options": ["24", "32", "40"],
+        "right": 1,
+        "explanation": "Тридцать два. Удобно считать прямоугольниками, а потом добавить углы."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Граница ещё не закрыта. Как считать спорные пункты?",
+        "options": ["Все себе", "Пополам", "Все сопернику"],
+        "right": 1,
+        "explanation": "Обычно каждый получает свою половину. Кто ходит первым, получит чуть больше."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "У чёрных 58 очков, у белых 53, коми 6,5. Кто впереди?",
+        "options": ["Чёрные", "Белые"],
+        "right": 1,
+        "explanation": "53 и 6,5 дают 59,5. Белые впереди на полтора очка."
+      }
+    ],
+    "sources": ["Партия мастеров (Joe’s Go Database)", "Counting"]
+  },
+  {
+    "id": "6.20",
+    "title": "Смешанное чтение без подсказки",
+    "skill": "Сам решаешь, есть ли здесь вообще приём",
+    "idea": "В настоящей партии никто не скажет: здесь есть приём. Поэтому сначала спросите, есть ли он вообще. Мало дыханий? Есть разрез? Мало места для глаз? Нет ни одного признака, и думать дольше не нужно: играйте в другом месте.",
+    "diagrams": [
+      {
+        "text": "Признак есть: чёрных держит одна тонкая связь",
+        "size": 19,
+        "black": [
+          "pa", "ra", "lb", "ob", "qb", "ic", "kc", "nc", "oc", "pc", "ie", "le", "me", "oe", "lf", "mf",
+          "ig", "ng", "og", "pg", "jh", "li", "mi", "oi"
+        ],
+        "white": [
+          "mb", "nb", "rb", "mc", "qc", "rc", "kd", "ld", "md", "qd", "ke", "qe", "kf", "of", "kg", "lg",
+          "mg", "qg", "qh"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Значит, стоит читать. Приём нашёлся",
+        "size": 19,
+        "black": [
+          "pa", "ra", "lb", "ob", "qb", "ic", "kc", "nc", "oc", "pc", "ie", "le", "me", "oe", "lf", "mf",
+          "ig", "ng", "og", "pg", "jh", "li", "mi", "oi"
+        ],
+        "white": [
+          "mb", "nb", "rb", "mc", "qc", "rc", "kd", "ld", "md", "qd", "ke", "qe", "kf", "of", "kg", "lg",
+          "mg", "qg", "qh"
+        ],
+        "moves": ["Wnf", "Bpf", "Wod", "Bpd", "Wpe"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "А здесь угол уже жив, снаружи никого. Чёрные вошли, белые спокойно ответили",
+        "size": 19,
+        "black": ["dc", "dd", "pd", "de", "dp", "jp", "pp"],
+        "white": ["cc", "cd", "bf", "qf", "cn", "fq", "nq"],
+        "moves": ["Bbe", "Wce"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Приёма нет. Чёрные играют в другом месте",
+        "size": 19,
+        "black": ["dc", "dd", "pd", "de", "dp", "jp", "pp"],
+        "white": ["cc", "cd", "bf", "qf", "cn", "fq", "nq"],
+        "moves": ["Bdn"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "choice",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["dd", "pd", "pj", "cp", "dp", "ep", "pp"],
+          "white": ["fc", "qf", "qn", "cq", "dq", "nq", "fr"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
+        "before": [],
+        "question": "Ход чёрных. Есть ли здесь приём против белого угла?",
+        "options": ["Есть", "Нет, угол жив"],
+        "right": 1,
+        "explanation": "Снаружи пусто, места в углу хватает. Лучше сыграть в другом месте."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "oa", "pa", "ob", "qb", "mc", "nc", "rc", "md", "le", "ne", "qe", "lf", "qf", "rf", "mg", "ng",
+            "og", "sg", "ph", "qh", "rh", "oi"
+          ],
+          "white": [
+            "nb", "pb", "oc", "pc", "nd", "od", "pd", "qd", "rd", "re", "mf", "nf", "of", "pf", "pg", "qg",
+            "rg"
+          ],
+          "moves": ["Wrb"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Есть ли приём здесь? Если есть, начните его."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["eb", "ec", "cd", "ed", "ce", "de", "cf", "bg", "cg", "ch", "ci", "bj", "cj"],
+          "white": [
+            "cc", "dc", "bd", "dd", "ae", "be", "ee", "bf", "ef", "ag", "bh", "eh", "bi", "aj", "dj", "bk",
+            "ck", "dk"
+          ],
+          "moves": ["Bbc"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "А здесь? Ход чёрных."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Две минуты вы ищете приём и не видите ни одного признака. Что делать?",
+        "options": ["Искать дальше", "Сыграть крупный ход в другом месте"],
+        "right": 1,
+        "explanation": "Время пригодится там, где признак есть."
+      }
+    ],
+    "sources": ["GokyoShumyoSection7Problem13", "XuanxuanQijingProblem131", "GokyoShumyoSection5Problem20"]
+  },
+  {
+    "id": "6.21",
+    "title": "Время на важные ходы",
+    "skill": "Тратишь его на поворотных моментах",
+    "idea": "Время тратят не поровну. Привычный ответ делайте быстро. Остановитесь, когда бой начинается, когда он кончился и когда после хода уже не вернуться назад. Одна такая минута стоит больше двадцати спокойных.",
+    "diagrams": [
+      {
+        "text": "Почти равная партия, ход 146. Белые торопятся начать бой в центре",
+        "size": 19,
+        "black": [
+          "ca", "bb", "db", "ib", "ob", "cc", "ic", "kc", "lc", "mc", "oc", "rc", "dd", "qd", "rd", "ce",
+          "de", "re", "cf", "qg", "lh", "nh", "oh", "qh", "ci", "di", "ii", "mi", "ri", "bj", "cj", "hj",
+          "ij", "rj", "ck", "gk", "pk", "rk", "bl", "el", "fl", "gl", "ll", "ml", "ql", "rl", "bm", "cm",
+          "dm", "em", "mm", "pm", "qm", "en", "fn", "mn", "nn", "qn", "no", "lp", "dq", "gq", "mq", "nq",
+          "oq", "pq", "qq", "br", "cr", "er", "fr", "gr"
+        ],
+        "white": [
+          "eb", "hb", "pb", "dc", "ec", "pc", "qc", "ed", "ld", "od", "pd", "ee", "he", "je", "ne", "qe",
+          "df", "dg", "mg", "bh", "dh", "gh", "mh", "ei", "fi", "hi", "ni", "qi", "dj", "ej", "gj", "oj",
+          "qj", "bk", "dk", "fk", "qk", "cl", "dl", "ol", "pl", "fm", "gm", "im", "km", "lm", "om", "gn",
+          "on", "pn", "rn", "do", "eo", "fo", "ko", "lo", "mo", "qo", "ro", "cp", "gp", "pp", "cq", "fq",
+          "hq", "kq", "lq", "hr", "mr", "nr", "or"
+        ],
+        "moves": ["Wmj"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Они продолжают, не остановившись: ходы 3 и 5",
+        "size": 19,
+        "black": [
+          "ca", "bb", "db", "ib", "ob", "cc", "ic", "kc", "lc", "mc", "oc", "rc", "dd", "qd", "rd", "ce",
+          "de", "re", "cf", "qg", "lh", "nh", "oh", "qh", "ci", "di", "ii", "mi", "ri", "bj", "cj", "hj",
+          "ij", "rj", "ck", "gk", "pk", "rk", "bl", "el", "fl", "gl", "ll", "ml", "ql", "rl", "bm", "cm",
+          "dm", "em", "mm", "pm", "qm", "en", "fn", "mn", "nn", "qn", "no", "lp", "dq", "gq", "mq", "nq",
+          "oq", "pq", "qq", "br", "cr", "er", "fr", "gr"
+        ],
+        "white": [
+          "eb", "hb", "pb", "dc", "ec", "pc", "qc", "ed", "ld", "od", "pd", "ee", "he", "je", "ne", "qe",
+          "df", "dg", "mg", "bh", "dh", "gh", "mh", "ei", "fi", "hi", "ni", "qi", "dj", "ej", "gj", "oj",
+          "qj", "bk", "dk", "fk", "qk", "cl", "dl", "ol", "pl", "fm", "gm", "im", "km", "lm", "om", "gn",
+          "on", "pn", "rn", "do", "eo", "fo", "ko", "lo", "mo", "qo", "ro", "cp", "gp", "pp", "cq", "fq",
+          "hq", "kq", "lq", "hr", "mr", "nr", "or"
+        ],
+        "moves": ["Wmj", "Bli", "Wmk", "Bkk", "Wlg"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Прошло пять ходов, и белые потеряли около двадцати пяти очков",
+        "size": 19,
+        "black": [
+          "ca", "bb", "db", "ib", "ob", "cc", "ic", "kc", "lc", "mc", "oc", "rc", "dd", "qd", "rd", "ce",
+          "de", "re", "cf", "qg", "lh", "nh", "oh", "qh", "ci", "di", "ii", "li", "mi", "ri", "bj", "cj",
+          "hj", "ij", "rj", "ck", "gk", "kk", "pk", "rk", "bl", "el", "fl", "gl", "ll", "ml", "ql", "rl",
+          "bm", "cm", "dm", "em", "mm", "pm", "qm", "en", "fn", "mn", "nn", "qn", "no", "lp", "dq", "gq",
+          "mq", "nq", "oq", "pq", "qq", "br", "cr", "er", "fr", "gr"
+        ],
+        "white": [
+          "eb", "hb", "pb", "dc", "ec", "pc", "qc", "ed", "ld", "od", "pd", "ee", "he", "je", "ne", "qe",
+          "df", "dg", "lg", "mg", "bh", "dh", "gh", "mh", "ei", "fi", "hi", "ni", "qi", "dj", "ej", "gj",
+          "mj", "oj", "qj", "bk", "dk", "fk", "mk", "qk", "cl", "dl", "ol", "pl", "fm", "gm", "im", "km",
+          "lm", "om", "gn", "on", "pn", "rn", "do", "eo", "fo", "ko", "lo", "mo", "qo", "ro", "cp", "gp",
+          "pp", "cq", "fq", "hq", "kq", "lq", "hr", "mr", "nr", "or"
+        ],
+        "moves": ["Boi"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Минута на ходу 146 нашла бы спокойный ход в углу",
+        "size": 19,
+        "black": [
+          "ca", "bb", "db", "ib", "ob", "cc", "ic", "kc", "lc", "mc", "oc", "rc", "dd", "qd", "rd", "ce",
+          "de", "re", "cf", "qg", "lh", "nh", "oh", "qh", "ci", "di", "ii", "mi", "ri", "bj", "cj", "hj",
+          "ij", "rj", "ck", "gk", "pk", "rk", "bl", "el", "fl", "gl", "ll", "ml", "ql", "rl", "bm", "cm",
+          "dm", "em", "mm", "pm", "qm", "en", "fn", "mn", "nn", "qn", "no", "lp", "dq", "gq", "mq", "nq",
+          "oq", "pq", "qq", "br", "cr", "er", "fr", "gr"
+        ],
+        "white": [
+          "eb", "hb", "pb", "dc", "ec", "pc", "qc", "ed", "ld", "od", "pd", "ee", "he", "je", "ne", "qe",
+          "df", "dg", "mg", "bh", "dh", "gh", "mh", "ei", "fi", "hi", "ni", "qi", "dj", "ej", "gj", "oj",
+          "qj", "bk", "dk", "fk", "qk", "cl", "dl", "ol", "pl", "fm", "gm", "im", "km", "lm", "om", "gn",
+          "on", "pn", "rn", "do", "eo", "fo", "ko", "lo", "mo", "qo", "ro", "cp", "gp", "pp", "cq", "fq",
+          "hq", "kq", "lq", "hr", "mr", "nr", "or"
+        ],
+        "moves": ["Wrq"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "choice",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "bb", "cb", "eb", "fb", "gb", "dc", "gc", "mc", "nc", "oc", "pc", "qc", "ld", "ne", "ef", "ff",
+            "mf", "nf", "qf", "bg", "cg", "dg", "eg", "mg", "pg", "qg", "bh", "eh", "fh", "gh", "lh", "mh",
+            "qh", "rh", "ci", "gi", "pi", "ri", "bj", "cj", "hj", "ij", "rj", "ck", "dk", "ik", "mk", "rk",
+            "ll", "nl", "ol", "ql", "qm", "cn", "co", "do", "ro", "dp", "qp", "rp", "cq", "iq", "kq", "lq",
+            "mq", "oq", "rq", "br", "dr", "ir", "or", "cs"
+          ],
+          "white": [
+            "hb", "mb", "nb", "ob", "cc", "fc", "hc", "kc", "lc", "cd", "gd", "pd", "de", "ee", "fe", "ke",
+            "le", "me", "qe", "re", "gf", "of", "pf", "rf", "fg", "gg", "ig", "kg", "lg", "og", "ch", "dh",
+            "oh", "ph", "bi", "di", "fi", "qi", "dj", "ej", "gj", "oj", "qj", "ek", "fk", "hk", "nk", "qk",
+            "bl", "dl", "gl", "ml", "dm", "mm", "dn", "eo", "ho", "jo", "no", "qo", "ep", "lp", "op", "pp",
+            "dq", "eq", "pq", "qq", "er", "hr", "pr"
+          ],
+          "moves": [],
+          "labels": { "rc": "a", "mj": "b" },
+          "marks": []
+        },
+        "before": [],
+        "question": "Равная партия, ход белых. Где не нужно начинать бой?",
+        "options": ["a", "b"],
+        "right": 1,
+        "explanation": "Ход a спокойно берёт своё в углу. Ход b начал бой, который белые проиграли."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "У вас осталось пять минут. Где потратить две?",
+        "options": ["На очевидный ответ в атари", "Перед ходом, который начинает бой"],
+        "right": 1,
+        "explanation": "Атари решится само. Начатый бой назад не возьмёшь."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Соперник ходит мгновенно. Как играть вам?",
+        "options": ["Так же быстро", "В своём темпе"],
+        "right": 1,
+        "explanation": "Его скорость это его выбор. Ваше время тоже ваше."
+      }
+    ],
+    "sources": ["Партия мастеров (Joe’s Go Database)"]
+  },
+  {
+    "id": "6.22",
+    "title": "Личный список слабых мест",
+    "skill": "Составляешь план занятий по своим партиям",
+    "idea": "Возьмите пять последних проигранных партий. В каждой найдите один ход, после которого стало хуже, и назовите причину одним словом: чтение, связь, счёт, спешка. Слово, которое повторилось, и есть ваше следующее занятие.",
+    "diagrams": [
+      {
+        "text": "Пример. Первая партия, слово «чтение»: белые не заметили ответ 2",
+        "size": 19,
+        "black": [
+          "ra", "cb", "db", "hb", "kb", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd",
+          "od", "pd", "qd", "ee", "le", "ne", "ef", "kf", "nf", "fg", "ig", "jg", "lg", "fh", "qh", "fi",
+          "gi", "ki", "oi", "pi", "cj", "gj", "hj", "kj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk",
+          "lk", "nk", "ol", "pl", "ql", "lm", "bn", "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp",
+          "np", "pp", "qp", "cq", "dq", "eq", "jq", "oq", "qq", "rq", "fr"
+        ],
+        "white": [
+          "eb", "fb", "gb", "jb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de",
+          "he", "me", "oe", "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di",
+          "hi", "ji", "ni", "dj", "fj", "lj", "oj", "ek", "gk", "mk", "ok", "rk", "gl", "ll", "ml", "nl",
+          "rl", "im", "km", "nm", "om", "pm", "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep",
+          "lp", "op", "rp", "bq", "fq", "gq", "iq", "cr", "gr"
+        ],
+        "moves": ["Wld", "Bib"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Вторая партия, слово «спешка»: бой начат без подсчёта",
+        "size": 19,
+        "black": [
+          "ca", "bb", "db", "ib", "ob", "cc", "ic", "kc", "lc", "mc", "oc", "rc", "dd", "qd", "rd", "ce",
+          "de", "re", "cf", "qg", "lh", "nh", "oh", "qh", "ci", "di", "ii", "mi", "ri", "bj", "cj", "hj",
+          "ij", "rj", "ck", "gk", "pk", "rk", "bl", "el", "fl", "gl", "ll", "ml", "ql", "rl", "bm", "cm",
+          "dm", "em", "mm", "pm", "qm", "en", "fn", "mn", "nn", "qn", "no", "lp", "dq", "gq", "mq", "nq",
+          "oq", "pq", "qq", "br", "cr", "er", "fr", "gr"
+        ],
+        "white": [
+          "eb", "hb", "pb", "dc", "ec", "pc", "qc", "ed", "ld", "od", "pd", "ee", "he", "je", "ne", "qe",
+          "df", "dg", "mg", "bh", "dh", "gh", "mh", "ei", "fi", "hi", "ni", "qi", "dj", "ej", "gj", "oj",
+          "qj", "bk", "dk", "fk", "qk", "cl", "dl", "ol", "pl", "fm", "gm", "im", "km", "lm", "om", "gn",
+          "on", "pn", "rn", "do", "eo", "fo", "ko", "lo", "mo", "qo", "ro", "cp", "gp", "pp", "cq", "fq",
+          "hq", "kq", "lq", "hr", "mr", "nr", "or"
+        ],
+        "moves": ["Wmj", "Bli", "Wmk", "Bkk", "Wlg"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Третья партия, слово «связь»: чёрные ушли, белые разрезали",
+        "size": 19,
+        "black": [
+          "cc", "mc", "pc", "cd", "pd", "qd", "bf", "cf", "ef", "pf", "dg", "qg", "ch", "gh", "di", "gi",
+          "ji", "cj", "dj", "fj", "hj", "qj", "ck", "ek", "fk", "pk", "qk", "rk", "em", "fm", "pm", "cn",
+          "gn", "hn", "pn", "co", "do", "eo", "go", "qo", "ro", "ep", "jp", "op", "pp", "hq", "kq", "oq",
+          "lr", "pr"
+        ],
+        "white": [
+          "dc", "fc", "qc", "dd", "kd", "ce", "ge", "rf", "fg", "dh", "eh", "fh", "bi", "ci", "ei", "fi",
+          "qi", "ej", "pj", "rj", "dk", "hk", "jk", "bl", "cl", "dl", "gl", "am", "im", "qm", "dn", "in",
+          "qn", "ho", "bp", "cp", "dp", "fp", "gp", "eq", "fq", "jq", "lq", "mq", "nq", "pq", "qq", "kr",
+          "or", "qr"
+        ],
+        "moves": ["Bjd", "Wkp"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Четвёртая, слово «форма»: рядом был ход с двумя задачами",
+        "size": 19,
+        "black": [
+          "dc", "pc", "cd", "ld", "md", "nd", "qd", "ce", "ke", "le", "oe", "pe", "jf", "kg", "lh", "mh",
+          "ni", "qi", "kj", "oj", "pj", "qj", "nk", "nl", "nm", "co", "dp", "ep", "fp", "kp", "cq", "eq",
+          "nq", "cr", "er", "ds"
+        ],
+        "white": [
+          "kc", "mc", "nc", "oc", "kd", "de", "ie", "je", "cf", "kf", "lf", "of", "pf", "qf", "jg", "mg",
+          "ng", "qh", "oi", "pi", "mj", "nj", "mk", "kl", "ml", "cn", "pn", "do", "bp", "cp", "hp", "pp",
+          "bq", "br"
+        ],
+        "moves": ["Bjh", "Wif"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "В пяти партиях причины такие: чтение, спешка, чтение, счёт, чтение. С чего начать?",
+        "options": ["Со всего понемногу", "С чтения"],
+        "right": 1,
+        "explanation": "Одна причина повторилась трижды. Исправите её, и изменится больше всего партий."
+      },
+      {
+        "kind": "choice",
+        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "before": [],
+        "question": "Как занятие лучше записать?",
+        "options": ["«Играть внимательнее»", "«Десять задач на чтение каждый день»"],
+        "right": 1,
+        "explanation": "Первое нельзя проверить. Про второе вечером легко сказать, сделано ли оно."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "fb", "cc", "dc", "fc", "hc", "jc", "kc", "nc", "oc", "gd", "id", "jd", "od", "fe", "ke", "me",
+            "oe", "pe", "jf", "kf", "mf", "hg", "ig", "ng", "og", "jh", "nh", "qh", "ij", "pj", "qk", "rl",
+            "cm", "po", "qo", "cp", "dp", "fp", "kp", "mp", "np", "pp", "rp", "dq", "gq", "jq", "kq", "oq",
+            "kr", "or"
+          ],
+          "white": [
+            "ma", "ib", "lb", "pb", "ec", "ic", "lc", "pc", "cd", "dd", "hd", "kd", "ld", "nd", "pd", "he",
+            "ie", "je", "qe", "cf", "gf", "hf", "if", "pf", "qf", "eg", "lg", "pg", "kh", "oh", "mi", "ni",
+            "kj", "qj", "dk", "rk", "ql", "qm", "qn", "ro", "jp", "qp", "cq", "iq", "mq", "nq", "qq", "rq",
+            "fr", "jr"
+          ],
+          "moves": ["Bpk"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Последняя проверка связи. Где ход, который всё соединяет?"
+      }
+    ],
+    "sources": ["Партия мастеров (Joe’s Go Database)", "HowAndWhatToStudy"]
   }
 ]

@@ -10,8 +10,11 @@ const here = import.meta.dirname
 const art = resolve(here, '../../apps/web/public/art')
 const list = resolve(here, '../../packages/content/src/painted.json')
 
+/** Кожа почти того же цвета, что фон: с обычным допуском вместе с фоном уходило бы лицо. */
+const CLOSE = { viktor: 22, lin: 18 }
+
 /** Выполняется в браузере: картинка в webp нужных размеров. */
-async function convert({ data, portrait, sizes }) {
+async function convert({ data, portrait, sizes, near: limit }) {
   const image = await createImageBitmap(await (await fetch(data)).blob())
   const { width: w, height: h } = image
   const canvas = new OffscreenCanvas(w, h)
@@ -28,7 +31,7 @@ async function convert({ data, portrait, sizes }) {
     // Фон только то, что связано с краем: блики похожего цвета остаются на лице.
     const outside = new Uint8Array(w * h)
     const queue = []
-    const visit = (i) => !outside[i] && far(i) < 34 && ((outside[i] = 1), queue.push(i))
+    const visit = (i) => !outside[i] && far(i) < limit && ((outside[i] = 1), queue.push(i))
     for (let x = 0; x < w; x++) visit(x)
     for (let y = 0; y < h; y++) (visit(y * w), visit(y * w + w - 1))
     while (queue.length) {
@@ -76,7 +79,7 @@ for (const file of readdirSync(resolve(here, 'raw')).filter((name) => name.endsW
   if (existsSync(ready) && statSync(ready).mtimeMs >= statSync(resolve(here, 'raw', file)).mtimeMs) continue
   const portrait = !/^(place|table|cover)-/.test(name)
   const data = `data:image/png;base64,${readFileSync(resolve(here, 'raw', file), 'base64')}`
-  const [big, small] = await page.evaluate(convert, { data, portrait, sizes: portrait ? [768, 208] : [name.startsWith('cover-') ? 768 : 1344] })
+  const [big, small] = await page.evaluate(convert, { data, portrait, near: CLOSE[name] ?? 34, sizes: portrait ? [768, 208] : [name.startsWith('cover-') ? 768 : 1344] })
   writeFileSync(ready, big, 'base64')
   if (small) writeFileSync(resolve(art, 'small', `${name}.webp`), small, 'base64')
   const drawn = resolve(art, `${name}.svg`)

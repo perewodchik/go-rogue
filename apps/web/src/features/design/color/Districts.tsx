@@ -28,6 +28,7 @@ const SKIES: Record<string, ReactNode> = {
       <path d="M40 88l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM96 112l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" />
     </g>
   ),
+  hall: <circle cx="104" cy="142" r="26" {...LOW_SUN} />,
 }
 
 export function Districts() {

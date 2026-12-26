@@ -1474,5 +1474,110 @@
         "stops": [{ "page": "sente" }, { "page": "border" }]
       }
     ]
+  },
+  {
+    "id": "hall",
+    "name": "Верхний зал",
+    "stage": 6,
+    "chapter": 6,
+    "people": ["lin", "leon", "arata"],
+    "teacher": "lin",
+    "scene": "hall",
+    "picture": "place-hall",
+    "steps": [
+      { "kind": "story", "id": "st-hall", "title": "Ключ от лестницы" },
+      { "kind": "lesson", "id": "6.01" },
+      { "kind": "lesson", "id": "6.02" },
+      { "kind": "lesson", "id": "6.03" },
+      { "kind": "lesson", "id": "6.04" },
+      { "kind": "lesson", "id": "6.05" },
+      { "kind": "duel", "id": "lin", "title": "Партия без эфира", "rival": "lin", "komi": 6.5, "size": 19 },
+      { "kind": "lesson", "id": "6.06" },
+      { "kind": "lesson", "id": "6.07" },
+      { "kind": "lesson", "id": "6.08" },
+      { "kind": "lesson", "id": "6.09" },
+      { "kind": "lesson", "id": "6.10" },
+      { "kind": "lesson", "id": "6.11" },
+      { "kind": "duel", "id": "leon", "title": "Умеренный риск", "rival": "leon", "komi": 6.5, "size": 19 },
+      { "kind": "lesson", "id": "6.12" },
+      { "kind": "lesson", "id": "6.13" },
+      { "kind": "lesson", "id": "6.14" },
+      { "kind": "lesson", "id": "6.15" },
+      { "kind": "duel", "id": "nao7", "title": "Седьмая встреча", "rival": "nao", "komi": 6.5, "size": 19 },
+      { "kind": "story", "id": "st-arata", "title": "Окно на восток" },
+      { "kind": "lesson", "id": "6.16" },
+      { "kind": "lesson", "id": "6.17" },
+      { "kind": "lesson", "id": "6.18" },
+      { "kind": "duel", "id": "lin2", "title": "Смена плана", "rival": "lin", "komi": 6.5, "size": 19 },
+      { "kind": "lesson", "id": "6.19" },
+      { "kind": "lesson", "id": "6.20" },
+      { "kind": "lesson", "id": "6.21" },
+      { "kind": "lesson", "id": "6.22" },
+      {
+        "kind": "duel",
+        "id": "arata",
+        "title": "Подпись Араты",
+        "rival": "arata",
+        "komi": 6.5,
+        "size": 19,
+        "boss": true
+      }
+    ],
+    "branches": [
+      {
+        "at": "6.02",
+        "look": "scales",
+        "title": "Сколько стоит спокойствие",
+        "stops": [{ "page": "worth" }, { "page": "give" }]
+      },
+      {
+        "at": "6.04",
+        "look": "tiles",
+        "title": "Два дела сразу",
+        "stops": [{ "page": "contact" }, { "page": "good" }]
+      },
+      {
+        "at": "6.07",
+        "look": "masks",
+        "title": "Кто успеет раньше",
+        "stops": [{ "page": "race" }, { "page": "ko" }]
+      },
+      {
+        "at": "6.09",
+        "look": "ladder",
+        "title": "Вход и выход",
+        "stops": [{ "page": "invade" }, { "page": "sansan" }]
+      },
+      {
+        "at": "6.10",
+        "look": "bowls",
+        "title": "Кто слабее",
+        "stops": [{ "page": "groups" }, { "page": "attack" }]
+      },
+      {
+        "at": "6.13",
+        "look": "board",
+        "title": "Обещание очков",
+        "stops": [{ "page": "strong" }, { "page": "border" }]
+      },
+      {
+        "at": "6.16",
+        "look": "sit",
+        "title": "Чужими глазами",
+        "stops": [{ "page": "side" }, { "page": "pincer" }]
+      },
+      {
+        "at": "6.18",
+        "look": "count",
+        "title": "Счёт до конца",
+        "stops": [{ "page": "hane1" }, { "page": "sente" }]
+      },
+      {
+        "at": "6.21",
+        "look": "masks",
+        "title": "Перед партией с Аратой",
+        "stops": [{ "page": "r-loss" }, { "page": "r-capture" }]
+      }
+    ]
   }
 ]

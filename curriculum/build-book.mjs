@@ -31,7 +31,7 @@ const book = chapters.flatMap((text, stage) => text.trim().split('\n').map((line
   if (inLessons.has(page)) fail(`статья уже стала уроком: ${page}`)
   return { title, about, tool, where, after, page, stage }
 }))
-const cast = new Set('Мика Горо Тома Фуми Рёко Энсё Чжэн Кэй Аои Виктор Сидзука Нао'.split(' ').concat('Со Юн'))
+const cast = new Set('Мика Горо Тома Фуми Рёко Энсё Чжэн Кэй Аои Виктор Сидзука Линь Леон Арата Нао'.split(' ').concat('Со Юн'))
 for (const p of book) if (!cast.has(p.where)) fail(`нет персонажа ${p.where}: ${p.title}`)
 const byTitle = new Map(book.map((p) => [p.title, p]))
 if (byTitle.size !== book.length || new Set(book.map((p) => p.page)).size !== book.length) fail('повтор страницы')

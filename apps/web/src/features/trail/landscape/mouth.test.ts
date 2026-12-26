@@ -14,7 +14,7 @@ const cases = districts.flatMap(({ id }) =>
 
 it('у всех районов, кроме чайной, края дороги сняты с рисунка', () => {
   const measured = districts.filter(({ id }) => terrains[id].mouth).map(({ id }) => id)
-  expect(measured).toEqual(['market', 'temple', 'port', 'school', 'salon'])
+  expect(measured).toEqual(['market', 'temple', 'port', 'school', 'salon', 'hall'])
 })
 
 describe.each(cases.filter(([, , { mouth }]) => mouth))('%s %i', (_, width, vista) => {

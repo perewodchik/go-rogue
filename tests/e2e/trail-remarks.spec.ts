@@ -79,7 +79,7 @@ test('8: название района открывает список всех 
   await expect(title).toHaveText('Чайная у станции')
   await opener.press('Enter')
   await expect(opener).toHaveAttribute('aria-expanded', 'true')
-  await expect(list.getByRole('button')).toHaveCount(6)
+  await expect(list.getByRole('button')).toHaveCount(7)
   await expect(list.getByRole('button', { name: /Чайная у станции/ })).toBeFocused()
   await expect(list).toContainText('6 из 20 уроков')
   await page.keyboard.press('ArrowDown')

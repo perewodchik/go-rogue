@@ -1,5 +1,6 @@
 [
   "aoi",
+  "arata",
   "cover-manual",
   "cover-notes",
   "enso",
@@ -10,8 +11,11 @@
   "hero-c",
   "hero-d",
   "kei",
+  "leon",
+  "lin",
   "mika",
   "nao",
+  "place-hall",
   "place-market",
   "place-port",
   "place-salon",
@@ -21,6 +25,8 @@
   "ryoko",
   "shizuka",
   "soyun",
+  "table-dawn",
+  "table-night",
   "toma",
   "viktor",
   "zheng"

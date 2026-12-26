@@ -2,12 +2,11 @@ import { type District, districts, type Note, notes, route } from '@tropa/conten
 import { isDone, type Saved } from '../../../model/index.ts'
 import { collected } from './collected.ts'
 
-/** Семь глав: район на главу, а салон занимает два тома. still: что лежит под списком. */
+/** Район на главу. still: что лежит под списком. */
 const STILLS = ['p-stack', 'p-spools', 'p-bowl', 'p-crate', 'p-lamp', 'p-lantern', 'p-lantern']
-export const chapters: { district: District; name: string; still: string }[] = [
-  ...districts.map((district) => ({ district, name: district.name })),
-  { district: districts.at(-1)!, name: 'Салон, второй том' },
-].map((chapter, i) => ({ ...chapter, still: STILLS[i]! }))
+export const chapters: { district: District; name: string; still: string }[] = districts.map(
+  (district, i) => ({ district, name: district.name, still: STILLS[i]! }),
+)
 
 const notesOf = (chapter: number): Note[] => notes.filter(({ stage }) => stage === chapter)
 /** Который разворот книги занимает глава: у неё самой один и по одному у каждой записки. */

@@ -19,6 +19,7 @@ const chapters = [
   { id: 'port', count: 38, boss: 'soyun' },
   { id: 'school', count: 30, boss: 'aoi' },
   { id: 'salon', count: 28, boss: 'shizuka' },
+  { id: 'hall', count: 22, boss: 'arata' },
 ] as const
 const lessonsOf = (stage: number) =>
   program
@@ -68,7 +69,7 @@ test('каждый урок и каждая задача новых районо
       .flatMap((topic) => topic.lessons)
       .filter(isAdded)
       .sort(),
-  ).toEqual([...lessonsOf(2), ...lessonsOf(3), ...lessonsOf(4), ...lessonsOf(5)])
+  ).toEqual([...lessonsOf(2), ...lessonsOf(3), ...lessonsOf(4), ...lessonsOf(5), ...lessonsOf(6)])
   const listed = topics.flatMap((topic) => topic.problems).filter(isAdded)
   expect(listed.sort()).toEqual(Object.keys(problems).filter(isAdded).sort())
 })

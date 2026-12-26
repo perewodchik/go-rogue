@@ -60,5 +60,6 @@ export const looks: Record<DistrictId, Look> = {
     large: [firs, snowman],
     foot: () => place(-6, 0, 0.5, fir()),
   },
-  salon: { mark: '#4A3780', dash: 'h34', lit: 5, large: [night], foot: () => planter('#E58FA6') },
+  salon: { mark: '#3F4080', dash: 'h34', lit: 5, large: [night], foot: () => planter('#C2486F') },
+  hall: { mark: '#46638F', dash: 'h34', lit: 6, large: [night], foot: () => planter('#FF9F6B') },
 }

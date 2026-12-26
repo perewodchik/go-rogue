@@ -71,11 +71,11 @@ test('Замечание 77: в турнире играют только те, �
   await choose(page, 'Кого с кем', 'Турнир').click()
   await choose(page, 'Партий', '2').click()
   const roster = main(page).getByRole('group', { name: 'Кто участвует' })
-  await expect(roster.getByRole('button', { pressed: true })).toHaveCount(13)
+  await expect(roster.getByRole('button', { pressed: true })).toHaveCount(16)
   await button(page, 'Снять всех').click()
   await expect(button(page, 'Выберите хотя бы двух')).toBeDisabled()
   for (const name of ['Мика', 'Горо', 'Тома']) await roster.getByRole('button', { name }).click()
-  await expect(main(page).getByText('Участвуют: 3 из 13')).toBeVisible()
+  await expect(main(page).getByText('Участвуют: 3 из 16')).toBeVisible()
   // Три пары по две партии.
   await expect(button(page, 'Начать: 6 партий')).toBeEnabled()
   await roster.getByRole('button', { name: 'Тома' }).click()

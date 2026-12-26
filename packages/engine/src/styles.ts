@@ -13,6 +13,9 @@ export type StyleId =
   | 'aoi'
   | 'viktor'
   | 'shizuka'
+  | 'lin'
+  | 'leon'
+  | 'arata'
   | 'nao'
 
 /**
@@ -34,6 +37,10 @@ export const STYLES: Record<StyleId, Style> = {
   aoi: { visits: 8500, atari: 0.5, cut: 1, solid: 0.5, slack: 0, explore, wise: true, height: 2 },
   viktor: { visits: 16000, atari: 0.5, cut: 1, solid: 0.5, slack: 0, explore, wise: true },
   shizuka: { visits: 30000, atari: 1, cut: 1.5, solid: 0.5, slack: 0, explore, wise: true },
+  // Силу трёх мастеров верхнего зала ещё не мерили: числа вариантов взяты на глаз.
+  lin: { visits: 33000, atari: 0.5, cut: 1, solid: 0.5, slack: 0, explore, wise: true, height: 1 },
+  leon: { visits: 35000, atari: 0.5, cut: 0.5, solid: 1.5, slack: 0, explore, wise: true, height: -1 },
+  arata: { visits: 38000, atari: 1, cut: 1.5, solid: 0.5, slack: 0, explore, wise: true },
   nao: { visits: 260, atari: 0.6, cut: 0.8, solid: 0.5, slack: 0.1, explore },
 }
 

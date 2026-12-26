@@ -84,7 +84,9 @@ export function vistaOf(
 ): Vista {
   const w = Math.max(page, phone ? 760 : 1000)
   const h = (w * ART.h) / ART.w
-  const x = Math.max(page - w, Math.min(0, center - (w * (a + b)) / 2))
+  // Дорога рисунка над нашей: у снятых с него краёв середина точнее, чем у road.
+  const middle = mouth ? (mouth.left + mouth.right) / 2 : (a + b) / 2
+  const x = Math.max(page - w, Math.min(0, center - w * middle))
   const top = Math.max(0, Math.round((phone ? 116 : 236) - clear * h))
   return {
     left: Math.round(x),
@@ -92,7 +94,7 @@ export function vistaOf(
     w,
     h,
     low: Math.round(top + cut * h),
-    x: x + (w * (a + b)) / 2 - center,
+    x: x + w * middle - center,
     wide: w * (b - a),
     ...(lean && { lean }),
     ...(mouth && {

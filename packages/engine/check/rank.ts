@@ -197,6 +197,9 @@ const GUESS: [StyleId, number][] = [
   ['aoi', 13],
   ['viktor', 12],
   ['shizuka', 11],
+  ['lin', 10],
+  ['leon', 10],
+  ['arata', 9],
 ]
 
 function readLog(): Done[] {

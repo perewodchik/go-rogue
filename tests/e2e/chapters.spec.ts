@@ -1,5 +1,5 @@
-// Храм, порт, школа и салон: уроки проходятся от начала до конца без ошибок, соперники садятся за доску.
-import { districts } from '../../packages/content/src/index.ts'
+// Храм, порт, школа, салон и верхний зал: уроки проходятся до конца без ошибок, соперники садятся за доску.
+import { districts, people } from '../../packages/content/src/index.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { lessonOf } from '../support/lessons.ts'
 import { RESUME } from '../support/matches.ts'
@@ -7,7 +7,7 @@ import { stepStone } from '../support/start.ts'
 import { STATES } from '../support/states.ts'
 import { passStep, Table } from '../support/table.ts'
 
-const chapters = districts.filter(({ id }) => ['temple', 'port', 'school', 'salon'].includes(id))
+const chapters = districts.filter(({ id }) => ['temple', 'port', 'school', 'salon', 'hall'].includes(id))
 const road = districts.flatMap(({ steps }) => steps.map(({ id }) => id))
 const added = chapters.flatMap(({ steps }) => steps)
 
@@ -37,7 +37,7 @@ for (const step of added)
       const page = await open({ state: stateBefore(step.id), hurry: 8 })
       await stepStone(page, step.id).click()
       await page.getByRole('dialog').getByRole('button', { name: 'Сесть за доску' }).click()
-      await expect(new Table(page).sheet).toContainText(/Рёко|Нао|Энсё|Чжэн|Со Юн|Кэй|Аои|Виктор|Сидзука/)
+      await expect(new Table(page).sheet).toContainText(people[step.rival].name)
     })
 
 test('Х-3 партия на полной доске доходит до подсчёта, Аои ставит подпись', async ({ open }) => {
