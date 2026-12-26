@@ -1,39 +1,37 @@
-.sheet {
+/* Карточка записки: ровный лист без наклона, сверху рисунок, под ним название и кто отдал. */
+.card {
   display: flex;
   flex-direction: column;
+  gap: var(--s-8);
   width: 100%;
-  height: 212px;
+  height: 100%;
+  padding: var(--s-8) var(--s-8) var(--s-10);
   border-radius: var(--r-16);
   background: var(--paper);
   color: var(--ink);
   text-align: left;
-  line-height: 1.2;
-  box-shadow:
-    0 var(--lift-4) 0 var(--edge),
-    -6px 4px 14px rgb(0 0 0 / 16%);
-  transition: transform var(--time-press);
+  line-height: 1.25;
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+  transition:
+    transform var(--time-press),
+    box-shadow var(--time-press);
 }
 
-.card {
-  gap: var(--s-8);
-  padding: var(--s-10) var(--s-8) var(--s-8);
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 calc(var(--lift-4) + 2px) 0 var(--edge);
 }
 
-.card > b {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  padding: 0 var(--s-4);
-  font-size: var(--t-small);
-  font-weight: 800;
+.card:active {
+  transform: translateY(2px);
+  box-shadow: 0 var(--lift-1) 0 var(--edge);
 }
 
 .top {
+  position: relative;
   display: grid;
-  flex: 1;
   place-items: center;
-  min-height: 0;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--r-12);
   background: color-mix(in srgb, var(--c), var(--paper) 62%);
@@ -43,58 +41,64 @@
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 5;
-  padding: 0 var(--s-8);
+  -webkit-line-clamp: 4;
+  padding: 0 var(--s-12);
   font-size: var(--t-caption);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.35;
   text-align: center;
   quotes: none;
 }
 
+/* Ещё не прочитана: метка в углу рисунка вместо точки у имени. */
+.top em {
+  position: absolute;
+  top: var(--s-6);
+  right: var(--s-6);
+  padding: var(--s-2) var(--s-8);
+  border-radius: var(--r-round);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--t-caption);
+  font-style: normal;
+  font-weight: 800;
+}
+
+/* Узкая карточка: вместо слова точка, чтобы не закрывать слова на рисунке. */
+@media (max-width: 760px) {
+  .top em {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    overflow: hidden;
+    color: transparent;
+  }
+
+  .top q {
+    padding: 0 var(--s-8);
+  }
+}
+
+.card > b {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: 2.5em;
+  padding: 0 var(--s-4);
+  font-size: var(--t-small);
+  font-weight: 800;
+}
+
 .foot {
-  --portrait: 26px;
+  --portrait: 24px;
 
   display: flex;
   align-items: center;
   gap: var(--s-6);
+  margin-top: auto;
   padding: 0 var(--s-4);
   color: var(--soft);
   font-size: var(--t-caption);
   font-weight: 700;
-}
-
-.foot em {
-  width: 11px;
-  height: 11px;
-  border-radius: var(--r-round);
-  background: var(--accent);
-}
-
-/* Нажали: карточка подалась под пальцем. */
-.sheet:active {
-  transform: translateY(3px) scale(0.98);
-}
-
-/* Этой записки ещё нет: карточка лежит рубашкой вверх. */
-.empty {
-  --portrait: 60px;
-
-  align-items: center;
-  justify-content: center;
-  gap: var(--s-10);
-  padding: var(--s-12) var(--s-10);
-  background: color-mix(in srgb, var(--paper), var(--ground) 34%);
-  font-size: var(--t-small);
-  text-align: center;
-}
-
-.empty b {
-  font-weight: 800;
-}
-
-/* Ближний район тёмный: разбавлять цвет бумагой нельзя, она сама тёмная. */
-section[data-tone='dark'] .top {
-  background: var(--c);
-  color: var(--name-ink);
 }

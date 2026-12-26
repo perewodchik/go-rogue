@@ -13,7 +13,8 @@ test('Замечания 51 и 52: записки лежат внахлёст, �
   await main(page).getByRole('radio', { name: 'Все готовые' }).click()
   const cards = main(page).getByRole('list', { name: 'Старый рынок' }).getByRole('listitem')
   const [one, two] = [(await cards.nth(0).boundingBox())!, (await cards.nth(1).boundingBox())!]
-  expect(two.x).toBeLessThan(one.x + one.width)
+  expect(two.x).toBeGreaterThanOrEqual(one.x + one.width)
+  expect(Math.abs(two.y - one.y)).toBeLessThan(1)
   await cards.nth(0).getByRole('button').click()
   const title = main(page).getByRole('heading', { level: 1 })
   const first = await title.textContent()

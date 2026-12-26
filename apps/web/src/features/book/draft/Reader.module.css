@@ -72,21 +72,17 @@
   box-shadow: 6px 0 22px rgb(0 0 0 / 16%);
 }
 
-.under,
-.deep {
+.under {
+  --x: 36px;
+  --y: 0px;
+
   position: absolute;
   inset: 0;
   border-radius: var(--r-28);
-  transform: translate(var(--x), var(--y)) rotate(var(--turn));
-}
-
-.under {
-  --x: 54px;
-  --y: 10px;
-  --turn: 0.9deg;
-
+  transform: translate(var(--x), var(--y));
   overflow: clip; /* он может быть длиннее верхнего: лишнее не показываем */
   overflow-clip-margin: 8px;
+  opacity: 0.9;
   transition: translate var(--time-move) ease-out;
 }
 
@@ -112,14 +108,6 @@
 .under .side > *,
 .before .side > * {
   position: static;
-}
-
-.deep {
-  --x: 62px;
-  --y: 20px;
-  --turn: 1.9deg;
-
-  background: color-mix(in srgb, var(--paper), var(--edge) 40%);
 }
 
 .side {
@@ -261,65 +249,52 @@
   width: min(86%, 380px);
 }
 
+/* Край соседнего листа: круглая кнопка со стрелкой, название в подсказке. */
 .neighbour {
   position: absolute;
   z-index: var(--z-raised);
-  top: 0;
-  bottom: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--s-12);
-  width: 54px;
-  padding: var(--s-28) 0;
+  top: min(280px, 40%);
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-round);
+  background: var(--paper);
   color: var(--ink);
+  box-shadow: 0 var(--lift-3) 0 var(--edge);
+  transition: transform var(--time-press);
 }
 
 .neighbour svg {
   flex: none;
-  width: 28px;
-  height: 28px;
-  transition: translate var(--time-hover);
+  width: 24px;
+  height: 24px;
 }
 
 .neighbour b {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  font-size: var(--t-ui);
-  font-weight: 800;
-  text-overflow: ellipsis;
+  clip-path: inset(50%);
   white-space: nowrap;
-  writing-mode: vertical-rl;
+}
+
+.neighbour:hover {
+  transform: scale(1.06);
 }
 
 .next {
-  right: 6px;
-}
-
-.next:hover svg {
-  translate: 4px 0;
+  right: 0;
 }
 
 /* Навели на край: нижний лист мягко выдвигается навстречу, пока стопка не в полёте. */
 .stack:not(:has([data-turning])):has(.next:hover) .under {
-  translate: 8px 0;
+  translate: 6px 0;
 }
 
-.stack:not(:has([data-turning])):has(.next:active) .under {
-  translate: 2px 0;
-}
-
-/* Прочитанные листы сложены слева: от них только край. */
 .back {
-  left: 6px;
-}
-
-.back:hover svg {
-  translate: -4px 0;
-}
-
-.back b {
-  color: var(--soft);
-  rotate: 180deg;
+  left: 0;
 }
 
 /* Одна колонка: сначала доска, под ней текст. */
@@ -366,17 +341,26 @@
     padding-right: var(--s-12);
   }
 
-  .under,
-  .deep {
+  .under {
     --x: 8px;
-    --y: 8px;
-    --turn: 0.7deg;
+    --y: 0px;
   }
 
-  .deep {
-    --x: 10px;
-    --y: 14px;
-    --turn: 1.4deg;
+  .bar > p > b {
+    display: none;
+  }
+
+  .giver {
+    gap: var(--s-16);
+    padding-top: var(--s-16);
+  }
+
+  .giver p {
+    font-size: var(--t-ui);
+  }
+
+  .giver img {
+    width: min(44%, 170px);
   }
 
   /* Кнопки под большим пальцем: прежняя круглая, следующая широкая с названием. */
@@ -405,8 +389,11 @@
 
   .neighbour {
     position: static;
+    display: flex;
     flex-direction: row;
     justify-content: center;
+    width: auto;
+    height: auto;
     min-height: 54px;
     padding: 0;
     border-radius: var(--r-16);
@@ -415,14 +402,21 @@
       box-shadow var(--time-press);
   }
 
+  .neighbour:hover {
+    transform: none;
+  }
+
   .neighbour b {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
     font-size: var(--t-ui);
+    font-weight: 800;
     line-height: 1.2;
     text-align: left;
     text-wrap: balance;
     white-space: normal;
-    rotate: none;
-    writing-mode: horizontal-tb;
   }
 
   .next {
@@ -438,6 +432,7 @@
 
   .back {
     flex: none;
+    width: 54px;
     background: var(--paper2);
     box-shadow: 0 var(--lift-5) 0 var(--edge);
   }
@@ -464,6 +459,8 @@
   .back:last-child {
     flex: 1;
     justify-content: flex-start;
+    gap: var(--s-12);
+    width: auto;
     min-width: 0;
     padding: 0 var(--s-20) 0 var(--s-14);
   }

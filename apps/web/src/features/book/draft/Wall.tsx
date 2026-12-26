@@ -1,12 +1,14 @@
 // Все записки на одной странице: глава это район, его рисунок лежит под карточками.
 import { useI18n } from '@tropa/i18n'
-import { cx, Icon } from '@tropa/ui'
+import { personByName } from '@tropa/content'
+import { cx, Icon, Portrait } from '@tropa/ui'
 import { useLayoutEffect, useRef } from 'react'
-import { artUrl, type Saved } from '../../../model/index.ts'
+import { artUrl, faceOf, type Saved } from '../../../model/index.ts'
+import { go } from '../../../nav/index.ts'
 import { collected, isFresh } from '../notes/collected.ts'
+import { remainingAt } from '../notes/remaining.ts'
 import type { DraftChapter } from './draft-chapters.ts'
-import { EmptyCard, NoteCard } from './NoteCard.tsx'
-import { Pile } from './Pile.tsx'
+import { NoteCard } from './NoteCard.tsx'
 import { Themed } from './Themed.tsx'
 import styles from './Wall.module.css'
 
@@ -64,23 +66,15 @@ export function Wall({ chapters, state }: { chapters: DraftChapter[]; state: Sav
 }
 
 function Chapter({ chapter, state }: { chapter: DraftChapter; state: Saved }) {
-  const { t } = useI18n()
+  const i18n = useI18n()
+  const { t } = i18n
   const { name, district, all, have } = chapter
-  const items = [
-    ...have.map((note) => ({
-      key: note.id,
-      sheet: <NoteCard note={note} isFresh={isFresh(state, note)} />,
-    })),
-    ...waiting(chapter).map(([who, count]) => ({
-      key: who,
-      sheet: <EmptyCard who={who} count={count} />,
-    })),
-  ]
+  const left = waiting(chapter)
   const isFull = have.length === all.length
   return (
     <Themed district={district} className={styles['chapter']} aria-label={t(name)}>
-      <img src={artUrl(district.picture)} alt="" />
       <header>
+        <img src={artUrl(district.picture)} alt="" />
         <h2>{t(name)}</h2>
         <p className={cx(isFull && styles['full'])}>
           {isFull && <Icon name="tick" />}
@@ -92,7 +86,26 @@ function Chapter({ chapter, state }: { chapter: DraftChapter; state: Saved }) {
               })}
         </p>
       </header>
-      <Pile items={items} label={t(name)} />
+      {have.length > 0 && (
+        <ul className={styles['cards']} aria-label={t(name)}>
+          {have.map((note) => (
+            <li key={note.id}>
+              <NoteCard note={note} isFresh={isFresh(state, note)} />
+            </li>
+          ))}
+        </ul>
+      )}
+      {left.length > 0 && (
+        <button type="button" className={styles['left']} onClick={() => go({ screen: 'play' })}>
+          <span className={styles['faces']}>
+            {left.map(([who]) => (
+              <Portrait key={who} {...faceOf(personByName(who)!)} />
+            ))}
+          </span>
+          <span>{left.map(([who, count]) => remainingAt(who, count, i18n)).join(' · ')}</span>
+          <Icon name="stepForward" />
+        </button>
+      )}
     </Themed>
   )
 }

@@ -44,12 +44,11 @@ export function Reader({ chapter, note }: DraftPlace) {
           <span>{t('Все записки')}</span>
         </button>
         <p>
-          <b>{t(chapter.name)}</b> {t('{k} из {n}', { k: at + 1, n: chapter.have.length })}
+          <b>{t(chapter.name)}</b> <span>{t('{k} из {n}', { k: at + 1, n: chapter.have.length })}</span>
         </p>
       </div>
       <div className={styles['stack']}>
         <div ref={stack} className={styles['sheets']} data-tone="light" style={LIGHT_PAPER} {...hand}>
-          {chapter.have[at + 2] && <div className={styles['deep']} />}
           {sheets.map(
             ({ sheet, place }) =>
               sheet && (
@@ -179,7 +178,12 @@ function Neighbour({ note, leaf, onTurn }: NeighbourProps) {
   const { t } = useI18n()
   if (!note) return null
   return (
-    <button type="button" className={cx(styles['neighbour'], styles[leaf])} onClick={() => onTurn(leaf)}>
+    <button
+      type="button"
+      className={cx(styles['neighbour'], styles[leaf])}
+      title={t(note.title)}
+      onClick={() => onTurn(leaf)}
+    >
       <Icon name={leaf === 'next' ? 'stepForward' : 'stepBack'} />
       <b>{t(note.title)}</b>
     </button>
