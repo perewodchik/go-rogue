@@ -100,6 +100,16 @@ test('на телефоне источники спрятаны в подска�
   await expect(page).toHaveURL(/drills\/course$/)
 })
 
+test('у занятия названы статьи, на которые оно опирается', async ({ open, page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open({ hash: 'drills/course/urgent' })
+  const main = page.getByRole('main')
+  const article = main.getByRole('link', { name: '3-3 Point Invasion' })
+  await expect(article).toBeHidden()
+  await main.getByRole('button', { name: 'Статьи к занятию' }).click()
+  await expect(article).toHaveAttribute('href', 'https://senseis.xmp.net/?33PointInvasion')
+})
+
 for (const lang of ['en', 'zh'])
   test(`все занятия курса переведены на ${lang} вместе с ответами`, async ({ open }) => {
     const page = await open({ hash: 'drills/course', lang })

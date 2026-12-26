@@ -6,6 +6,17 @@ const WALL = 'Q16 D16 Q4 D4 F17 C14 K17 R17 Q17 R16 R14 R15 Q15 S14'
 
 export const GROWTH: Lesson = {
   id: 'growth',
+  articles: [
+    'ThirdLine',
+    'FourthLine',
+    'SecondLine',
+    'HighLowHarmony',
+    'ExtensionFromAWall',
+    'TwoSpaceExtension',
+    'ThreeSpaceExtension',
+    'PlayAwayFromThickness',
+    'GettingAhead',
+  ],
   title: 'Куда расти',
   about: 'Почему третья и четвёртая линии и как далеко можно шагнуть.',
   lead: 'Углы заняты, и камни начинают расти вдоль сторон. Здесь важны два вопроса: на какой высоте ставить камень и как далеко от своих. На оба есть простые ответы.',

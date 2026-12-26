@@ -35,6 +35,8 @@ export interface Task {
 export interface Lesson {
   /** Он же в адресе и в прогрессе: не менять. */
   id: string
+  /** Статьи Sensei's Library, с которыми сверены мысли занятия. Слова и позиции свои. */
+  articles: string[]
   title: string
   /** Одна строка в списке занятий. */
   about: string

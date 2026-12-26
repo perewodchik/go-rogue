@@ -1,37 +1,77 @@
-// Откуда цены ходов и партии. На компьютере строка под занятиями, на телефоне подсказка по нажатию.
+// Откуда цены, партии и мысли. На компьютере строка внизу белого блока, на телефоне подсказка по нажатию.
 import { useI18n } from '@tropa/i18n'
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, type ReactNode, useEffect, useRef, useState } from 'react'
 import { useEscape } from '../../nav/index.ts'
+import { useMedia } from '../../platform/index.ts'
 import styles from './Source.module.css'
 
-export const Source = () => (
-  <p className={styles['line']}>
-    <Words />
-  </p>
-)
+const useIsPhone = () => useMedia('(max-width: 760px)')
 
-/** Подсказка лежит поверх занятий, поэтому высота страницы не меняется. */
-export function SourceTip() {
+/** Курс целиком: кто посчитал цены и откуда партии. */
+export function CourseSource() {
   const { t } = useI18n()
+  return (
+    <Tip label={t('Откуда данные')}>
+      {t(
+        'Цены ходов посчитала программа KataGo. Партии и подсчёты по ним: Joe’s Go Database. Мысль о расстояниях между камнями: книга Shape Up!, Чарльз Мэттьюс и Ким Сон Джун.',
+      )}
+    </Tip>
+  )
+}
+
+/** Одно занятие: статьи, с которыми сверены его мысли. */
+export function LessonSource({ articles }: { articles: string[] }) {
+  const { t } = useI18n()
+  return (
+    <Tip label={t('Статьи к занятию')}>
+      {t('Сверено со статьями Sensei’s Library, они на английском:')}{' '}
+      {articles.map((name, i) => (
+        <Fragment key={name}>
+          {i > 0 && ', '}
+          <a href={`https://senseis.xmp.net/?${name}`} target="_blank" rel="noreferrer">
+            {spaced(name)}
+          </a>
+        </Fragment>
+      ))}
+    </Tip>
+  )
+}
+
+/** Адрес статьи словами: CuttingPoint это Cutting Point, а 44Point это 4-4 Point. */
+const spaced = (name: string) =>
+  name
+    .replace(/^(\d)(\d)/, '$1-$2 ')
+    .replace(/([a-z])(?=[A-Z])/g, '$1 ')
+    .replace(/ A(?=[A-Z])/, ' A ')
+
+/** На телефоне подсказка лежит поверх страницы, поэтому высота не меняется. */
+function Tip({ label, children }: { label: string; children: ReactNode }) {
+  const isPhone = useIsPhone()
   const root = useRef<HTMLDivElement>(null)
   const [isOpen, setOpen] = useState(false)
+  if (!isPhone) return <p className={styles['line']}>{children}</p>
   return (
     <div ref={root} className={styles['tip']}>
       <button type="button" aria-expanded={isOpen} onClick={() => setOpen(!isOpen)}>
-        {t('Откуда данные')}
+        {label}
       </button>
-      {isOpen && <Bubble isInside={(at) => root.current!.contains(at)} onClose={() => setOpen(false)} />}
+      {isOpen && (
+        <Bubble isInside={(at) => root.current!.contains(at)} onClose={() => setOpen(false)}>
+          {children}
+        </Bubble>
+      )}
     </div>
   )
 }
 
 interface BubbleProps {
+  children: ReactNode
   isInside(at: Node): boolean
   onClose(): void
 }
 
 /** Закрывается повторным нажатием, нажатием мимо и по Escape. */
-function Bubble({ isInside, onClose }: BubbleProps) {
+function Bubble({ children, isInside, onClose }: BubbleProps) {
   useEscape(onClose)
   useEffect(() => {
     const onPointer = ({ target }: PointerEvent) => {
@@ -40,14 +80,5 @@ function Bubble({ isInside, onClose }: BubbleProps) {
     addEventListener('pointerdown', onPointer)
     return () => removeEventListener('pointerdown', onPointer)
   })
-  return (
-    <p role="status">
-      <Words />
-    </p>
-  )
+  return <p role="status">{children}</p>
 }
-
-const Words = () =>
-  useI18n().t(
-    'Цены ходов посчитала программа KataGo. Партии и подсчёты по ним: Joe’s Go Database. Мысль о расстояниях между камнями: книга Shape Up!, Чарльз Мэттьюс и Ким Сон Джун.',
-  )

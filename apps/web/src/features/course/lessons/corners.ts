@@ -8,6 +8,7 @@ const NINE =
 
 export const CORNERS: Lesson = {
   id: 'corners',
+  articles: ['CornersThenSidesThenCenter', '44Point', '34Point', 'BigPoint', 'Influence'],
   title: 'Пустые углы',
   about: 'Почему партию начинают с углов и чем 4-4 отличается от 3-4.',
   lead: 'На пустой доске 361 пункт, и пойти можно куда угодно. Но сильные игроки почти всегда начинают с одних и тех же мест. Разберём, что они там видят.',

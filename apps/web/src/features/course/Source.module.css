@@ -1,4 +1,5 @@
 .line {
+  margin-top: var(--s-24);
   max-width: 760px;
   color: var(--soft);
   font-size: var(--t-ui);
@@ -43,4 +44,10 @@
   height: 14px;
   transform: translateX(-50%) rotate(45deg);
   background: inherit;
+}
+
+.line a,
+.tip a {
+  color: inherit;
+  font-weight: 700;
 }

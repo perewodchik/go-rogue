@@ -4,6 +4,7 @@ import { LESSONS } from './lessons/index.ts'
 import { toCourse } from './links.ts'
 import { Practice } from './Practice.tsx'
 import { markPassed } from './progress.ts'
+import { LessonSource } from './Source.tsx'
 import { Theory } from './Theory.tsx'
 import styles from './course.module.css'
 
@@ -42,6 +43,7 @@ export function LessonPage({ at }: { at: number }) {
             </li>
           ))}
         </ol>
+        <LessonSource articles={lesson.articles} />
       </Card>
       <Banner>
         <div>
