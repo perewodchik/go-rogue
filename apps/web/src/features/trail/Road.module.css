@@ -62,6 +62,16 @@
   background: var(--plank-far);
   box-shadow: 0 var(--lift-4) 0 var(--plank-far-edge);
 }
+/* ночью светлая дощечка горела бы ярче фонарей */
+[data-tone='dark'] .board {
+  color: var(--cloth-ink);
+  background: color-mix(in srgb, var(--wood-dark), var(--ground) 25%);
+  box-shadow: 0 var(--lift-4) 0 color-mix(in srgb, var(--wood-dark), var(--ground) 65%);
+}
+[data-tone='dark'] .board.closed {
+  color: var(--soft);
+  background: color-mix(in srgb, var(--wood-dark), var(--ground) 62%);
+}
 
 @media (max-width: 760px) {
   .sign {

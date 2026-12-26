@@ -73,16 +73,17 @@ export const terrains: Record<DistrictId, Terrain> = {
   salon: {
     soil: '#2A2B62',
     ...plain,
+    cut: 0.79,
     clear: 0.12,
     wave: 0.2,
-    mouth: { left: 0.4271, right: 0.5722, lean: [-0.54, 0.54], tint: '#786194' },
+    mouth: { left: 0.4502, right: 0.5498, lean: [-0.54, 0.54], tint: '#7B6397' },
   },
   hall: {
     soil: '#314868',
     ...plain,
-    cut: 0.93,
+    cut: 0.862,
     clear: 0.1,
     wave: 0.2,
-    mouth: { left: 0.381, right: 0.6184, lean: [-0.54, 0.54], tint: '#93767B' },
+    mouth: { left: 0.4025, right: 0.5968, lean: [-0.54, 0.54], tint: '#9E8082' },
   },
 }

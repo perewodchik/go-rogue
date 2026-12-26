@@ -196,6 +196,8 @@ test('Замечание 22: «На тропу» возвращает на то 
 
 for (const lang of ['ru', 'en', 'zh'] as const)
   test(`Соседние записки подписаны в одну строку, ${lang}`, async ({ open }) => {
+    // Каждая записка на четырёх ширинах: с каждой главой их больше.
+    test.slow()
     const page = await open({ hash: 'book/notes/1', state: ALL_NOTES, lang })
     for (const width of [1920, 1440, 1024, 390]) {
       await page.setViewportSize({ width, height: 911 })
