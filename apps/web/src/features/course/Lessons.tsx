@@ -72,7 +72,9 @@ function Numbers() {
       <div className={styles['words']}>
         <h3>{t(picked.title)}</h3>
         <p>{t(picked.about)}</p>
-        <ButtonLink {...toCourse(picked.id)}>{t('Открыть занятие')}</ButtonLink>
+        <ButtonLink variant="primary" {...toCourse(picked.id)}>
+          {t('Открыть занятие')}
+        </ButtonLink>
       </div>
     </>
   )

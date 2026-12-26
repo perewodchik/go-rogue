@@ -12,7 +12,7 @@ test('курс открывают из «Задач», занятие засчи
   await expect(page).toHaveURL(/drills\/course$/)
   await expect(main.getByRole('listitem')).toHaveCount(LESSONS)
 
-  await main.getByRole('link', { name: 'Занятие 1', exact: true }).click()
+  await main.getByRole('link', { name: /Пустые углы/ }).click()
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('Пустые углы')
   const next = main.getByRole('button', { name: 'Дальше', exact: true })
   const answer = main.getByRole('button', { name: 'Пойти на A' })

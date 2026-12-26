@@ -113,7 +113,3 @@
   font-size: var(--t-ui);
   line-height: 1.4;
 }
-
-.words a {
-  background: var(--paper);
-}
