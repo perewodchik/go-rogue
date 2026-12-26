@@ -14,20 +14,26 @@ export interface Frame {
   /** Нет: начальная позиция рисунка. */
   move?: { point: Point; color: Color }
 }
-export const lastPoint = (setup: string): Point => toPoint(setup.split(' ').at(-1)!)
+const PASS = '-'
+const split = (moves: string) => moves.split(' ').filter(Boolean)
+/** Последний камень до начала показа. Нет: доска пустая или камни просто расставлены. */
+export function lastPoint(setup: string): Point | null {
+  const last = split(setup).at(-1)
+  return last && last !== PASS ? toPoint(last) : null
+}
 
 /** Позиция рисунка и доска после каждого показанного хода. */
 export function framesOf(setup: string, line = ''): Frame[] {
   const board = Board.from({ size: SIZE, black: [], white: [] })
-  const before = setup.split(' ')
+  const before = split(setup)
   const colorAt = (i: number): Color => (i % 2 ? 'W' : 'B')
   const play = (name: string, i: number): Move & { point: Point } => {
     const move = { color: colorAt(i), point: toPoint(name) }
     if (!board.play(move).ok) throw new Error(`Так пойти нельзя: ${name}`)
     return move
   }
-  before.forEach(play)
-  const names = line ? line.split(' ') : []
+  before.forEach((name, i) => name !== PASS && play(name, i))
+  const names = split(line)
   return [
     board.stones(),
     ...names.map((name, i) => {

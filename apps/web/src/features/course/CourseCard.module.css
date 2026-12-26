@@ -1,0 +1,60 @@
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--s-24);
+  padding: var(--s-20) var(--s-28);
+  border-radius: var(--r-24);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+}
+
+.card svg {
+  flex: none;
+}
+
+.card > div {
+  flex: 1;
+  max-width: 620px;
+}
+
+.card > a {
+  flex: none;
+  margin-left: auto;
+}
+
+.card h3 {
+  font: 800 var(--t-title-m) / 1.2 var(--font-display);
+}
+
+.card p {
+  margin-top: var(--s-6);
+}
+
+.card small {
+  display: block;
+  margin-top: var(--s-8);
+  color: var(--soft);
+  font-size: var(--t-ui);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .card {
+    flex-wrap: wrap;
+    gap: var(--s-16);
+    padding: var(--s-20);
+  }
+
+  .card svg {
+    width: 84px;
+    height: 84px;
+  }
+
+  .card > div {
+    flex: 1 1 180px;
+  }
+
+  .card > a {
+    flex: 1 1 100%;
+  }
+}

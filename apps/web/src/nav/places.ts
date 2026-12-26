@@ -13,7 +13,8 @@ export type AccountTab = 'games' | 'skills' | 'studio' | 'settings' | 'login' | 
 export type Route =
   | { screen: 'trail'; district?: DistrictId }
   | { screen: 'book'; place: BookPlace }
-  | { screen: 'drills' }
+  /** course: курс «Первые 20 ходов», lesson: его занятие. */
+  | { screen: 'drills'; course?: true; lesson?: string }
   | { screen: 'play'; section?: 'friend' | 'live' | 'fox' }
   | { screen: 'account'; tab?: AccountTab; kind?: HistoryKind }
   /** Инструменты разработчика. page: страница внутри инструмента, её понимает он сам. */

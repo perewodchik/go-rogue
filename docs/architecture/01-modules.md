@@ -263,6 +263,7 @@ stateDiagram-v2
 | `trail` | Тропа | `layout/` раскладка дороги, чистые функции от шагов и ширины; `landscape/` холмы, река, сценки; `gates/` ворота и полёт; `Road` дорога с камнями и карточкой; `NextStep`, `Journey` боковые колонки; `arrival.ts` куда смотрит тропа, когда на неё пришли | `ui/trail.js`, `ui/land.js`, `ui/gate.js`, `data/scenery.js`, `ui/story.js` частично |
 | `story` | Сюжет | `story` порядок реплик и ответы, `StoryScreen` | `ui/story.js` |
 | `lesson` | Урок и задачи за столом | `show`, `solve`, `questions` виды шагов, `refute` ответ на неверный ход, `lesson`, `problems`, `mix` занятия целиком | `ui/lesson.js` |
+| `course` | Курс «Первые 20 ходов» внутри «Задач» | `lessons/` тексты и позиции занятий, `Theory`, `Practice`, `FigureBoard`, `CourseCard` для вкладки «Задачи» | новый |
 | `drills` | Вкладка «Задачи» | `choose-main` какое дело главное, `next-lesson` что добавит урок, `topic-tasks` счёт по теме, `TopicCard`, `MainBanner` | `ui/drills.js` |
 | `play` | Вкладка «Играть» | Соперники, условия, разделы. Их содержимое дают `friend`, `ogs` и `fox` через `app` | `ui/play.js` |
 | `match` | Партия с персонажем | `scenario` партия по порядку, `player-turn` ход и помощь, `rival-turn` ход соперника, `count` подсчёт и спор, `finish` что записать, `handicap-rule` авто-фора, `lines` реплики, `moments` и `review` разбор | `ui/match.js` |

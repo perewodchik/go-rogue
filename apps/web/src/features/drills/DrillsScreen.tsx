@@ -2,7 +2,7 @@
 import { districts, positions, problemCounts, route, topicGroups, topics } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Columns, cx, Page } from '@tropa/ui'
-import { useState } from 'react'
+import { type ReactNode, useState } from 'react'
 import { getSaved, isDone, lessonOfPosition, type Saved } from '../../model/index.ts'
 import { chooseMain } from './choose-main.ts'
 import { MainBanner, NextLessonCard } from './MainBanner.tsx'
@@ -16,7 +16,8 @@ const COLUMNS = [
   [680, 2],
 ] as const
 
-export function DrillsScreen() {
+/** courses: курсы другого экрана, их ставит app. */
+export function DrillsScreen({ courses }: { courses: ReactNode }) {
   const { t } = useI18n()
   // Смесь выбирают один раз: пока человек смотрит на страницу, она не перемешивается.
   const [state] = useState(getSaved)
@@ -40,6 +41,8 @@ export function DrillsScreen() {
         <MainBanner main={main} />
         {next && <NextLessonCard lesson={next} />}
       </div>
+      <h2>{t('Курсы')}</h2>
+      {courses}
       <h2>{t('По темам')}</h2>
       <StonesLegend />
       <Columns widths={COLUMNS} items={groups} />

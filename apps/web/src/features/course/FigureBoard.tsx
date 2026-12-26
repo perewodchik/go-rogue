@@ -1,17 +1,20 @@
 // Рисунок занятия: доска, подпись и ходы, которые можно показать.
 import { type BoardView, type Mark, wholeBoard } from '@tropa/board'
+import { useI18n } from '@tropa/i18n'
 import { Icon, type IconName } from '@tropa/ui'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { PlainBoard } from '../../../table/index.ts'
+import { PlainBoard } from '../../table/index.ts'
 import styles from './course.module.css'
-import type { Figure } from './lesson.ts'
+import type { Figure } from './lessons/index.ts'
 import { type Frame, framesOf, lastPoint, toPoint } from './positions.ts'
 
 /** Столько ход стоит на доске, пока не появится следующий. */
 const PAUSE = 1100
 
 export function FigureBoard({ figure }: { figure: Figure }) {
-  const { setup, line, letters, caption } = figure
+  const { t } = useI18n()
+  const { setup, line, letters } = figure
+  const caption = t(figure.caption)
   const frames = useMemo(() => framesOf(setup, line), [setup, line])
   const [at, setAt] = useState(0)
   const [isRunning, setRunning] = useState(false)
@@ -46,14 +49,14 @@ export function FigureBoard({ figure }: { figure: Figure }) {
       <LessonBoard frames={frames} at={at} setup={setup} label={caption} {...(letters && { letters })} />
       <figcaption>{caption}</figcaption>
       {count > 0 && (
-        <div className={styles['player']} role="group" aria-label="Ходы на доске">
-          {step('stepBack', 'Ход назад', !at, at - 1)}
+        <div className={styles['player']} role="group" aria-label={t('Ходы на доске')}>
+          {step('stepBack', t('Ход назад'), !at, at - 1)}
           <button type="button" className={styles['run']} onClick={toggle}>
             <Icon name={icon} />
-            {label}
+            {t(label)}
           </button>
-          {step('stepForward', 'Ход вперёд', at >= count, at + 1)}
-          <span>{`${at} из ${count}`}</span>
+          {step('stepForward', t('Ход вперёд'), at >= count, at + 1)}
+          <span>{t('{k} из {n}', { k: at, n: count })}</span>
         </div>
       )}
     </figure>
@@ -82,6 +85,7 @@ export function LessonBoard({ frames, at, setup, label, letters, verdict, onPick
   useEffect(() => {
     if (!view) return
     const { black, white, move } = frames[at]!
+    const before = lastPoint(setup)
     const marks = marksOf()
     const isNext = at > 0 && shown.current === frames[at - 1]
     shown.current = frames[at]!
@@ -104,7 +108,7 @@ export function LessonBoard({ frames, at, setup, label, letters, verdict, onPick
       const played = frames.slice(1, at + 1).flatMap(({ move }) => move ?? [])
       const free = Object.entries(letters ?? {}).map(([name, text]) => ({ point: toPoint(name), text }))
       return [
-        { point: lastPoint(setup), kind: 'ring' },
+        ...(before ? [{ point: before, kind: 'ring' } as const] : []),
         ...played.map(({ point }, i): Mark =>
           verdict ? { point, kind: verdict } : { point, kind: 'text', text: String(i + 1) },
         ),

@@ -10,7 +10,7 @@ const state = progressAt(9, 1)
 /** Надписи, по которым виден чужой язык. Имена людей и портреты по-русски не считаем: их нет в списке. */
 const HASHES = [
   ...['trail', 'book', 'drills', 'play', 'me', 'me/skills', 'me/studio', 'me/settings', 'me/login'],
-  ...['play/friend', 'play/live'],
+  ...['play/friend', 'play/live', 'drills/course', 'drills/course/urgent'],
 ]
 const openTable = async (page: Page) => {
   await page

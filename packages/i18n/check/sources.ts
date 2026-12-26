@@ -7,6 +7,9 @@ const CODE = ['apps/web/src/**/*.{ts,tsx}', 'packages/{ui,board,content}/src/**/
 const SKIP =
   /\.(test|stories)\.tsx?$|features[\\/](debug|dev|design|journey|remarks)[\\/]|draft[\\/]\w+Draft\.tsx$|app[\\/]dev-tools\.tsx$|model[\\/]lab\.ts$/
 
+/** Занятия курса целиком состоят из текста: переводим каждую строку в кавычках. */
+const LESSONS = 'apps/web/src/features/course/lessons/*.ts'
+
 /** t('…'), i18n.now.t('…'), msg('…') и готовые фразы { t: '…' }. */
 const CALLS = /(?:\b(?:t|msg)\(\s*|\bt:\s*)(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|`((?:[^`\\$]|\\.)*)`)/g
 /** Подписи в списках тем, досок, камней и сцен. */
@@ -37,16 +40,18 @@ export function collectSources(): Set<string> {
   const data = existsSync(folder)
     ? globSync(`${folder}/**/*.json`).flatMap((file) => stringsInData(JSON.parse(readFileSync(file, 'utf8'))))
     : []
-  return new Set([...code, ...data])
+  const course = globSync(LESSONS).flatMap((file) => quotedIn(readFileSync(file, 'utf8')))
+  return new Set([...code, ...data, ...course.filter((text) => RUSSIAN.test(text))])
 }
+
+const quotedIn = (source: string) =>
+  [...source.matchAll(QUOTED)].map((match) => unescape(match[1] ?? match[2] ?? ''))
 
 /** Все строки кода в кавычках: и те, что выбраны условием или лежат в таблице. */
 const QUOTED = /'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"/g
 
 export function collectQuoted(): Set<string> {
   const files = globSync([...CODE, 'apps/server/src/**/*.ts']).filter((file) => !SKIP.test(file))
-  const texts = files.flatMap((file) =>
-    [...readFileSync(file, 'utf8').matchAll(QUOTED)].map((match) => unescape(match[1] ?? match[2] ?? '')),
-  )
+  const texts = files.flatMap((file) => quotedIn(readFileSync(file, 'utf8')))
   return new Set(texts.filter((text) => RUSSIAN.test(text)))
 }

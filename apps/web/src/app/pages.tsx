@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react'
 import { AccountScreen } from '../features/account/index.ts'
 import { BookScreen } from '../features/book/index.ts'
+import { CourseCard, CourseScreen } from '../features/course/index.ts'
 import { DevCard, DevScreen } from '../features/dev/index.ts'
 import { DrillsScreen } from '../features/drills/index.ts'
 import { openFeedback } from '../features/feedback/index.ts'
@@ -19,7 +20,8 @@ import { DEV_TOOLS } from './dev-tools.tsx'
 const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) => ReactNode } = {
   trail: ({ district }) => <TrailScreen district={district} />,
   book: ({ place }) => <BookScreen place={place} />,
-  drills: () => <DrillsScreen />,
+  drills: ({ course, lesson }) =>
+    course ? <CourseScreen lesson={lesson} /> : <DrillsScreen courses={<CourseCard />} />,
   play: ({ section }) => (
     <PlayScreen
       section={section}

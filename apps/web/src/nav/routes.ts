@@ -44,7 +44,7 @@ function parseRoute(screen: string, [first, second]: string[]): Route | null {
     case 'book':
       return { screen, place: bookPlace(first, second) }
     case 'drills':
-      return { screen }
+      return first === 'course' ? { screen, course: true, ...(second && { lesson: second }) } : { screen }
     case 'play': {
       const section = PLAY_SECTIONS.find((known) => known === first)
       return { screen, ...(section && { section }) }
@@ -84,14 +84,14 @@ function partsOf(route: Route): [string, ...(string | undefined)[]] {
       if (place.shelf === 'all') return ['book']
       return ['book', place.shelf, place.shelf === 'notes' ? place.at : place.page]
     }
+    case 'drills':
+      return ['drills', route.course && 'course', route.lesson]
     case 'play':
       return ['play', route.section]
     case 'account':
       return ['me', route.tab, route.kind]
     case 'dev':
       return ['dev', route.tool, route.page]
-    default:
-      return [route.screen]
   }
 }
 export const gamePath = (id: string): string => `g/${encodeURIComponent(id)}`

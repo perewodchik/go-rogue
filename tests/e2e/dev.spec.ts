@@ -11,7 +11,6 @@ const PAGES = [
   'Карточки и реплики',
   'Значки и лица',
   'Доска и сцены',
-  'Курс',
 ]
 const title = (page: Page) => page.getByRole('main').getByRole('heading', { level: 1 })
 const entry = (page: Page) =>

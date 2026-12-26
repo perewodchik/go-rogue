@@ -182,7 +182,10 @@ export function stepWords({ name, data = {} }: JourneyStep): string {
       `Партия началась: ${foeName(data)}, ${data['size']}×${data['size']}, играет ${COLORS[text(data['me'])]}`,
     game: () => `${gameWords(data)}: ${text(data['moves'])}`,
     gift: () => `Получил записку «${id}»`,
-    read: () => `Прочитал страницу «${manualIndex[id]?.title ?? id}»`,
+    read: () =>
+      id.startsWith('course/')
+        ? `Прошёл занятие курса «${id.slice(7)}»`
+        : `Прочитал страницу «${manualIndex[id]?.title ?? id}»`,
     skip: () => `Начал не с начала: ${text(data['level'])}`,
     reset: () => 'Начал прогресс заново',
     ask: () => {

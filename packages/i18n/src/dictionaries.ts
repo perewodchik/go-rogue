@@ -10,6 +10,7 @@ const PARTS = {
       import('../locales/en/content.json', { with: { type: 'json' } }),
       import('../locales/en/world.json', { with: { type: 'json' } }),
       import('../locales/en/manual.json', { with: { type: 'json' } }),
+      import('../locales/en/course.json', { with: { type: 'json' } }),
     ]),
   zh: () =>
     Promise.all([
@@ -17,6 +18,7 @@ const PARTS = {
       import('../locales/zh/content.json', { with: { type: 'json' } }),
       import('../locales/zh/world.json', { with: { type: 'json' } }),
       import('../locales/zh/manual.json', { with: { type: 'json' } }),
+      import('../locales/zh/course.json', { with: { type: 'json' } }),
     ]),
 }
 const loaded = new Map<AnyLang, Promise<Dictionary>>()

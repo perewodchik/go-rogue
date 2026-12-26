@@ -1,19 +1,14 @@
-// Практика и памятка занятия «Что срочно». Цены ходов посчитаны там же, где и для теории: см. lesson.ts.
-export type Grade = 'good' | 'fine' | 'weak'
-export interface Task {
-  setup: string
-  ask: string
-  answers: { point: string; grade: Grade; cost: string; why: string }[]
-}
+// Практика и памятка занятия «Что срочно».
+import type { Lesson } from './lesson.ts'
 
-export const CHECKS: [ask: string, answer: string][] = [
+export const CHECKS: Lesson['checks'] = [
   ['Камни касаются друг друга?', 'Скорее всего, нужен ответ рядом.'],
   ['Каким будет следующий ход соперника здесь?', 'Найдите его на доске. Не нашли, значит, не срочно.'],
   ['Что я потеряю от этого хода?', 'Угол, выход или стену терять нельзя. Пару очков у края можно.'],
   ['Всё спокойно?', 'Идите на самое большое место, пока туда не пошёл соперник.'],
 ]
 
-export const MISTAKES: [mistake: string, better: string][] = [
+export const MISTAKES: Lesson['mistakes'] = [
   [
     'Отвечать на каждый ход',
     'Соперник ходит куда хочет, а вы за ним. После каждого своего ответа проверяйте: был ли он нужен?',
@@ -28,7 +23,7 @@ export const MISTAKES: [mistake: string, better: string][] = [
   ],
 ]
 
-export const TASKS: Task[] = [
+export const TASKS: Lesson['tasks'] = [
   {
     setup: 'Q16 D16 Q4 D4 C6 F3 C10 R3',
     ask: 'Белые вошли в правый нижний угол. Куда пойдут чёрные?',

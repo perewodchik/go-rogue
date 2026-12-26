@@ -1,63 +1,58 @@
-.lessons {
+.course {
+  --page: 1160px;
+
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: var(--s-16);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: var(--s-24);
 }
 
-.lessons li {
-  position: relative;
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  align-content: start;
-  gap: var(--s-4) var(--s-14);
-  padding: var(--s-16);
-  border-radius: var(--r-20);
-  background: var(--paper2);
+.course h1 {
+  font-size: var(--t-title-l);
 }
 
-.lessons button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--r-round);
-  background: var(--paper);
-  font: 800 var(--t-lead) / 1 var(--font-display);
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--s-4);
+  min-height: 44px;
+  margin: 0 0 calc(-1 * var(--s-12)) calc(-1 * var(--s-8));
+  padding: var(--s-4) var(--s-14) var(--s-4) var(--s-6);
+  border-radius: var(--r-12);
+  color: var(--soft);
+  font-weight: 800;
+  text-decoration: none;
 }
 
-/* Нажимается вся карточка, а не только номер. */
-.lessons button::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--r-20);
+.back svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
 }
 
-.lessons .done button {
-  background: var(--cloth);
-  color: var(--cloth-ink);
+.back:hover {
+  background: var(--ground2);
+  color: var(--ink);
 }
 
-.lessons .now {
-  box-shadow: inset 0 0 0 var(--ring-4) var(--accent);
-}
-
-.lessons .now button {
-  background: var(--accent);
-  color: var(--accent-ink);
-}
-
-.lessons p {
+.about,
+.source {
   color: var(--soft);
   font-size: var(--t-ui);
-  line-height: 1.4;
 }
 
-.lesson {
-  scroll-margin-top: 128px;
+.about + .row {
+  margin-top: var(--s-24);
+}
+
+.source {
+  max-width: 760px;
+}
+
+.lead {
+  max-width: 760px;
+  margin: var(--s-8) 0 var(--s-32);
+  font-size: var(--t-lead);
+  line-height: 1.5;
 }
 
 .theory,
@@ -75,7 +70,7 @@
   border-top: 2px solid var(--line);
 }
 
-.theory h3 {
+.theory h2 {
   font: 800 var(--t-title-m) / 1.2 var(--font-display);
   text-wrap: balance;
 }
@@ -130,7 +125,8 @@
   grid-column: 1;
 }
 
-.row h4 {
+.row h3,
+.practice h4 {
   margin: 0;
   font: 800 var(--t-title-s) / 1.25 var(--font-display);
   text-wrap: balance;
@@ -277,10 +273,10 @@
 }
 
 .checks {
+  margin-top: var(--s-20);
   display: grid;
   gap: var(--s-14);
   max-width: 760px;
-  margin: 0;
   padding-left: var(--s-24);
 }
 
@@ -300,42 +296,5 @@
   .row > .board {
     grid-row: auto;
     width: min(100%, 520px);
-  }
-}
-
-@media (max-width: 760px) {
-  .lessons {
-    position: relative;
-    grid-template-columns: repeat(6, 1fr);
-    gap: var(--s-14) var(--s-6);
-  }
-
-  .lessons li {
-    position: static;
-    display: contents;
-  }
-
-  .lessons button {
-    position: relative;
-    justify-self: center;
-    grid-row: 1;
-    background: var(--paper2);
-  }
-
-  .lessons button::after {
-    inset: -4px;
-  }
-
-  .lessons li > div {
-    display: none;
-    grid-row: 2;
-    grid-column: 1 / -1;
-    padding: var(--s-14) var(--s-16);
-    border-radius: var(--r-16);
-    background: var(--paper2);
-  }
-
-  .lessons .now > div {
-    display: block;
   }
 }

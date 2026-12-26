@@ -1,0 +1,119 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: var(--s-16);
+  margin: var(--s-20) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards a {
+  display: flex;
+  gap: var(--s-14);
+  height: 100%;
+  padding: var(--s-16);
+  border-radius: var(--r-20);
+  background: var(--paper2);
+  text-decoration: none;
+}
+
+.cards i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-round);
+  background: var(--paper);
+  font: 800 var(--t-lead) / 1 var(--font-display);
+}
+
+.cards svg {
+  width: 24px;
+  height: 24px;
+}
+
+.cards span {
+  color: var(--soft);
+  font-size: var(--t-ui);
+  line-height: 1.4;
+}
+
+.cards b {
+  display: block;
+  margin-bottom: var(--s-4);
+  color: var(--ink);
+  font: 800 var(--t-title-s) / 1.25 var(--font-display);
+}
+
+.cards .done i {
+  background: var(--cloth);
+  color: var(--cloth-ink);
+}
+
+.cards .now {
+  box-shadow: inset 0 0 0 var(--ring-4) var(--accent);
+}
+
+.cards .now i {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.numbers {
+  display: flex;
+  gap: var(--s-4);
+  justify-content: space-between;
+  margin: var(--s-20) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.numbers li {
+  flex: 0 1 44px;
+}
+
+.numbers button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--r-round);
+  background: var(--paper2);
+  font: 800 var(--t-lead) / 1 var(--font-display);
+}
+
+.numbers .done {
+  background: var(--cloth);
+  color: var(--cloth-ink);
+}
+
+.numbers .now {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.words {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-14);
+  padding: var(--s-16);
+  border-radius: var(--r-20);
+  background: var(--paper2);
+}
+
+.words h3 {
+  margin: 0;
+  font: 800 var(--t-title-s) / 1.25 var(--font-display);
+}
+
+.words p {
+  margin-bottom: var(--s-10);
+  color: var(--soft);
+  font-size: var(--t-ui);
+  line-height: 1.4;
+}
+
+.words a {
+  background: var(--paper);
+}
