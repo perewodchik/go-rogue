@@ -29,7 +29,7 @@ export function buildLessons(): Lesson[] {
     sources: source.pages,
   }))
   const own = readOwn<OwnLesson[]>('own-lessons')
-  lessons.push(...own.map(toLesson))
+  lessons.push(...own.map((item) => toLesson(item, checks)))
   lessons.sort((a, b) => a.id.localeCompare(b.id))
   for (const { id, extras: steps } of own) extras[id] = steps
   for (const lesson of lessons) applyEdits(lesson, edits[lesson.id] ?? {})
@@ -43,7 +43,7 @@ export function buildLessons(): Lesson[] {
   return lessons
 }
 
-function toLesson({ id, idea, diagrams, trap, sources = [] }: OwnLesson): Lesson {
+function toLesson({ id, idea, diagrams, trap, sources = [] }: OwnLesson, checks: ChecksSource): Lesson {
   const name = lessonNames().get(id)
   if (!name) throw new Error(`Урока ${id} нет в программе`)
   return {
@@ -52,7 +52,7 @@ function toLesson({ id, idea, diagrams, trap, sources = [] }: OwnLesson): Lesson
     idea,
     diagrams: diagrams.map(readDrawing),
     trap: trap ? readDrawing(trap) : null,
-    checks: [],
+    checks: checks[id] ?? [],
     extras: [],
     sources,
   }

@@ -972,5 +972,7 @@
   "играть к центру": "play towards the center",
   "играть в углы": "play in the corners",
   "ни к чему особенно": "nothing in particular",
-  "В теме осталась {n} задача.|В теме осталось {n} задачи.|В теме осталось {n} задач.": "{n} problem left in this topic.|{n} problems left in this topic."
+  "В теме осталась {n} задача.|В теме осталось {n} задачи.|В теме осталось {n} задач.": "{n} problem left in this topic.|{n} problems left in this topic.",
+  "Источник:": "Source:",
+  "Источники:": "Sources:"
 }

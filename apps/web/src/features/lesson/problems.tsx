@@ -29,7 +29,7 @@ async function finish(
   return answer
 }
 
-/** Задачи одного урока. */
+/** Задачи одного урока (в каждом шаге problem.source показывается через SourceNote). */
 export async function solveLessonProblems(desk: Desk, lesson: string): Promise<void> {
   const district = homeOf(lesson)
   const topic = topicOfLesson(lesson)

@@ -1,9 +1,11 @@
+// Диаграммы показа: камни, ходы по руке или подряд, подпись источника.
 import type { Diagram } from '@tropa/content'
 import type { Color, Point } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import type { Mark } from '@tropa/board'
 import { type Desk, marksOf, type SheetContent } from '../../table/index.ts'
 import { countFoot } from './count-foot.tsx'
+import { SourceNote } from './SourceNote.tsx'
 import { standAfter } from './stand-after.ts'
 import type { Step, StepContext } from './teaching.ts'
 import { nextText, withDot } from './texts.ts'
@@ -23,12 +25,23 @@ function sheetOf(step: ShowStep, { desk, lesson, steps, mentor }: StepContext): 
   // Числа теперь стоят на доске и в таблице: повторять их словами незачем.
   const text = count ? '' : withDot(t(about))
   const opening = lesson && steps.at === 0
+  const tally = countFoot(step, desk)
+  const sources = lesson?.sources ?? []
+  const foot =
+    tally || sources.length
+      ? (choose: Parameters<NonNullable<SheetContent['foot']>>[0]) => (
+          <>
+            {tally?.(choose)}
+            {sources.length > 0 && <SourceNote sources={sources} />}
+          </>
+        )
+      : undefined
   return {
     mentor: { who: mentor, warning: step.trap && t('Осторожно') },
     title: lesson && t(lesson.title),
     body: opening ? t(lesson.idea) : text,
     note: opening ? text : '',
-    foot: countFoot(step, desk),
+    foot,
     steps,
   }
 }
@@ -64,7 +77,7 @@ async function playByHand(position: Diagram, sheet: SheetContent, { desk }: Step
   const { table } = desk
   for (const move of position.moves) {
     const [color, point] = [colorOf(move), pointOf(move)]
-    if (color !== colorOf(position.moves[0]!)) {
+    if (point === '--' || color !== colorOf(position.moves[0]!)) {
       await desk.sleep(420)
       await table.put(point, color)
       continue

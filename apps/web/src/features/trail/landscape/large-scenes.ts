@@ -80,9 +80,12 @@ function bestFor(
   const half = layout.frame.width / 2
   const w = scene.w * scale * shrink
   const h = scene.h * scale * shrink
+  // Не ставим крупные декорации под правую липкую карточку «Следующий шаг» и в боковое поле.
+  const minX = (layout.frame.left > 0 ? -half : left) + w / 2 + 10
+  const maxX = (layout.frame.right > 0 ? half : right) - w / 2 - 10
   let best = found
   for (let y = crest.y + Math.max(34, h * 0.5); y <= low; y += 24)
-    for (let x = left + w / 2 + 10; x <= right - w / 2 - 10; x += 32) {
+    for (let x = minX; x <= maxX; x += 32) {
       const box = { x: x - w / 2, y: y - h, w, h: h + 12 }
       const room = roomAround(box, walls)
       if (room <= 0) continue

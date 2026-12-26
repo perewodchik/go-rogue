@@ -121,6 +121,25 @@
   text-align: center;
 }
 
+/* Первоисточники урока и задачи. */
+.sources {
+  margin: 0;
+  color: var(--soft);
+  font-size: var(--t-caption);
+  line-height: 1.35;
+}
+
+.sources a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.sources a:hover {
+  color: var(--ink);
+}
+
 /* Камень с номером урока ложится рядом с учителем. */
 .laid {
   display: grid;

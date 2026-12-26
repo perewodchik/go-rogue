@@ -3,6 +3,7 @@ import { i18n } from '@tropa/i18n'
 import type { SheetContent } from '../../table/index.ts'
 import { finishQuestion } from './finish-question.tsx'
 import { refute } from './refute.ts'
+import { SourceNote } from './SourceNote.tsx'
 import { type Answered, type Step, type StepContext, tellAnswer } from './teaching.ts'
 import { taskText, turnText, withoutDot } from './texts.ts'
 
@@ -26,8 +27,10 @@ export async function solve(step: SolveStep, context: StepContext): Promise<Answ
   const { t } = i18n.now
   const { answers: me } = step
   const sheet = wordsOf(step)
+  const sources = step.source ? [step.source] : (lesson?.sources ?? [])
+  const foot = sources.length ? () => <SourceNote sources={sources} /> : undefined
   const card = (note?: string, tone?: 'ok' | 'bad') =>
-    desk.say({ mentor: { who: mentor }, steps, ...sheet, note, tone, act: turnText(me), stone: me })
+    desk.say({ mentor: { who: mentor }, steps, ...sheet, note, tone, act: turnText(me), stone: me, foot })
   let lines = [step.line, ...step.alternatives]
   const played: Move[] = []
   card()

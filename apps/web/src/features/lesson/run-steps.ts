@@ -1,8 +1,8 @@
 import { dropMistake } from '../../model/index.ts'
 import { choose, clearDead } from './questions.ts'
 import { revisit } from './revisit.ts'
-import { show } from './show.ts'
-import { solve } from './solve.ts'
+import { show } from './show.tsx'
+import { solve } from './solve.tsx'
 import type { Step, StepContext, StepResult, Teaching } from './teaching.ts'
 
 /** Сколько вопросов задали и на сколько ответили с первого раза. */

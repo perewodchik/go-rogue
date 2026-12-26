@@ -37,6 +37,8 @@ export interface Check {
   moves: number
   /** Кто отвечает. Нет поля: тот, кто ходит первым. */
   answers?: Color
+  /** Другие верные продолжения до поворота диаграммы. */
+  alternatives?: MoveText[][]
   goal: string
 }
 
@@ -130,6 +132,8 @@ export interface SolveStep extends StepBase {
   /** Условие. У проверки себя вместо него goal: одна цель без слов о том, чей ход. */
   task?: string
   goal?: string
+  /** Страница Sensei's Library, откуда взята задача. */
+  source?: string
 }
 export type LessonStep =
   | (StepBase & { kind: 'show'; trap?: true })

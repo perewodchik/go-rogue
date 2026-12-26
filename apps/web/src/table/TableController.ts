@@ -138,8 +138,12 @@ export class TableController {
   at(point: Point): Color | undefined {
     return this.stones.get(point)
   }
-  /** Ход по правилам. Отвечает, сколько камней снято, или −1, если сюда нельзя. */
+  /** Ход по правилам (или пас '--'). Отвечает, сколько камней снято, или −1, если сюда нельзя. */
   async put(point: Point, color: Color): Promise<number> {
+    if (point === '--') {
+      const passed = this.board.play({ color, point: null })
+      return passed.ok ? 0 : -1
+    }
     const played = this.board.play({ color, point })
     if (!played.ok) return -1
     const { captured } = played

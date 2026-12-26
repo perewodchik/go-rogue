@@ -1,5 +1,5 @@
 .drills {
-  --page: 1560px;
+  --page: 1120px;
 }
 
 .drills ul {
@@ -116,6 +116,13 @@
 }
 
 /* Темы и позиции. */
+.topics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--s-20);
+}
+
 .card {
   display: flex;
   align-items: center;
@@ -152,8 +159,9 @@ button.card:not(:disabled):hover {
 
 .closed {
   justify-content: space-between;
-  padding: var(--s-8) var(--s-12);
+  padding: var(--s-6) var(--s-12);
   color: var(--soft);
+  font-size: var(--t-small);
 }
 
 .closed b {
@@ -168,23 +176,27 @@ button.card:not(:disabled):hover {
 /* Позиции. */
 .positions {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: var(--s-16);
 }
 
+.far {
+  display: none;
+}
+
 .position {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-10);
+  flex-direction: row;
+  align-items: center;
+  gap: var(--s-14);
   height: 100%;
-  padding: var(--s-16) var(--s-16) var(--s-16);
+  padding: var(--s-14) var(--s-16);
   border-radius: var(--r-24);
   background: var(--paper);
   box-shadow: 0 var(--lift-4) 0 var(--edge);
 }
 
 .position span {
-  flex: none;
+  flex: 1;
 }
 
 .locked {
@@ -280,17 +292,13 @@ button.card:not(:disabled):hover {
     margin: 0;
   }
 
+  .topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-16);
+  }
+
   .positions {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .position {
-    flex-direction: row;
-    align-items: center;
-  }
-
-  .position span {
-    flex: 1;
   }
 }
 
@@ -325,13 +333,14 @@ button.card:not(:disabled):hover {
     flex: 1 1 100%;
   }
 
-  .positions {
+  .topics {
     grid-template-columns: 1fr;
     gap: var(--s-12);
   }
 
-  .far {
-    display: none;
+  .positions {
+    grid-template-columns: 1fr;
+    gap: var(--s-12);
   }
 
   .card {

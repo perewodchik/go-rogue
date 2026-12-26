@@ -2132,7 +2132,14 @@
       }
     ],
     "trap": null,
-    "checks": [{ "diagram": 0, "moves": 3, "goal": "Сузьте место снаружи, потом займите середину." }],
+    "checks": [
+      {
+        "diagram": 0,
+        "moves": 3,
+        "alternatives": [["Wab", "Bba", "Wca"]],
+        "goal": "Сузьте место снаружи, потом займите середину."
+      }
+    ],
     "extras": [],
     "sources": ["ThereIsDeathInTheHane", "KillingShapes"]
   },
@@ -3133,7 +3140,7 @@
         "explanation": "У шестёрки 2×3 два средних пункта. Займут один, чёрные займут другой."
       }
     ],
-    "sources": []
+    "sources": ["RabbitySix", "SixSpaceEye"]
   },
   {
     "id": "2.03",
@@ -3170,7 +3177,7 @@
       }
     ],
     "trap": null,
-    "checks": [],
+    "checks": [{ "diagram": 1, "moves": 2, "answers": "W", "goal": "Соперник сделал ханэ. Спасите группу." }],
     "extras": [
       {
         "kind": "choice",
@@ -3219,7 +3226,7 @@
         "text": "Четыре камня: поздно спасать",
         "size": 9,
         "black": ["ab", "bb", "cb", "db"],
-        "white": ["eb", "ac", "bc", "cc", "dc", "ec", "be", "ee", "he", "cg", "fg", "ig"],
+        "white": ["eb", "ac", "bc", "cc", "dc", "ec"],
         "moves": [],
         "labels": {},
         "marks": []
@@ -3228,7 +3235,7 @@
         "text": "Пять камней: чёрные успели расширить место и живут",
         "size": 9,
         "black": ["ab", "bb", "cb", "db", "eb"],
-        "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc", "be", "ee", "he", "cg", "fg", "ig"],
+        "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc"],
         "moves": ["Bea"],
         "labels": {},
         "marks": []
@@ -3237,7 +3244,7 @@
         "text": "Пять камней: белые зашли с края, и места не хватает",
         "size": 9,
         "black": ["ab", "bb", "cb", "db", "eb"],
-        "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc", "be", "ee", "he", "cg", "fg", "ig"],
+        "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc"],
         "moves": ["Wea"],
         "labels": {},
         "marks": []
@@ -3246,7 +3253,7 @@
         "text": "Шесть камней живы и без ответа",
         "size": 9,
         "black": ["ab", "bb", "cb", "db", "eb", "fb"],
-        "white": ["gb", "ac", "bc", "cc", "dc", "ec", "fc", "gc", "be", "ee", "he", "cg", "fg", "ig"],
+        "white": ["gb", "ac", "bc", "cc", "dc", "ec", "fc", "gc"],
         "moves": [],
         "labels": {},
         "marks": []
@@ -3261,7 +3268,7 @@
           "text": "",
           "size": 9,
           "black": ["ab", "bb", "cb", "db", "eb"],
-          "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc", "be", "ee", "he", "cg", "fg", "ig"],
+          "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc"],
           "moves": ["Bea"],
           "labels": {},
           "marks": []
@@ -3275,7 +3282,7 @@
           "text": "",
           "size": 9,
           "black": ["ab", "bb", "cb", "db", "eb"],
-          "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc", "be", "ee", "he", "cg", "fg", "ig"],
+          "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc"],
           "moves": ["Wea"],
           "labels": {},
           "marks": []
@@ -3289,7 +3296,7 @@
           "text": "",
           "size": 9,
           "black": ["ab", "bb", "cb", "db", "eb", "fb"],
-          "white": ["gb", "ac", "bc", "cc", "dc", "ec", "fc", "gc", "be", "ee", "he", "cg", "fg", "ig"],
+          "white": ["gb", "ac", "bc", "cc", "dc", "ec", "fc", "gc"],
           "moves": [],
           "labels": {},
           "marks": []
@@ -3301,7 +3308,7 @@
         "explanation": "После ханэ внутри ещё хватит места на два глаза. Лишний ход здесь ничего не даёт."
       }
     ],
-    "sources": []
+    "sources": ["SixDieButEightLive", "CornerShapes"]
   },
   {
     "id": "2.05",
@@ -3355,7 +3362,7 @@
       "labels": {},
       "marks": ["ea"]
     },
-    "checks": [],
+    "checks": [{ "diagram": 1, "moves": 2, "answers": "W", "goal": "Займите жизненный пункт." }],
     "extras": [
       {
         "kind": "choice",
@@ -3528,7 +3535,7 @@
         "explanation": "Даже после хода чёрных белые успевают ответить. Добивать незачем."
       }
     ],
-    "sources": []
+    "sources": ["SquareFour", "BasicLiveShapes"]
   },
   {
     "id": "2.08",
@@ -3573,7 +3580,7 @@
       "labels": {},
       "marks": ["da", "dc", "dd", "ae"]
     },
-    "checks": [],
+    "checks": [{ "diagram": 1, "moves": 1, "goal": "Одно внешнее дыхание. Начните ко." }],
     "extras": [
       {
         "kind": "choice",
@@ -3686,7 +3693,14 @@
       }
     ],
     "trap": null,
-    "checks": [{ "diagram": 1, "moves": 3, "goal": "Сначала сузьте место снаружи." }],
+    "checks": [
+      {
+        "diagram": 1,
+        "moves": 3,
+        "alternatives": [["Bba", "Wca", "Bea"]],
+        "goal": "Сначала сузьте место снаружи."
+      }
+    ],
     "extras": [],
     "sources": ["Unsettled"]
   },
@@ -3745,7 +3759,7 @@
         "task": "Белые ходят. Найдите жизненный пункт угла."
       }
     ],
-    "sources": []
+    "sources": ["21Point", "VitalPoint"]
   },
   {
     "id": "2.12",
@@ -3835,7 +3849,7 @@
         "text": "Два кандидата у белых: a снаружи и b внутри",
         "size": 9,
         "black": ["ab", "bb", "cb", "db", "eb"],
-        "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc", "be", "ee", "he", "cg", "fg", "ig"],
+        "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc"],
         "moves": [],
         "labels": { "ca": "b", "ea": "a" },
         "marks": []
@@ -3844,7 +3858,7 @@
         "text": "Ход внутрь. Чёрные отвечают на краю, и места на два глаза хватает",
         "size": 9,
         "black": ["ab", "bb", "cb", "db", "eb"],
-        "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc", "be", "ee", "he", "cg", "fg", "ig"],
+        "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc"],
         "moves": ["Wca", "Bea"],
         "labels": {},
         "marks": []
@@ -3853,7 +3867,7 @@
         "text": "Ход с края. Лучшего ответа у чёрных нет",
         "size": 9,
         "black": ["ab", "bb", "cb", "db", "eb"],
-        "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc", "be", "ee", "he", "cg", "fg", "ig"],
+        "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc"],
         "moves": ["Wea", "Bda", "Wba"],
         "labels": {},
         "marks": []
@@ -3868,7 +3882,7 @@
           "text": "",
           "size": 9,
           "black": ["ab", "bb", "cb", "db", "eb"],
-          "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc", "be", "ee", "he", "cg", "fg", "ig"],
+          "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc"],
           "moves": [],
           "labels": { "ca": "b", "ea": "a" },
           "marks": []
@@ -3885,16 +3899,16 @@
           "text": "",
           "size": 9,
           "black": ["ab", "bb", "cb", "db", "eb"],
-          "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc", "be", "ee", "he", "cg", "fg", "ig"],
+          "white": ["fb", "ac", "bc", "cc", "dc", "ec", "fc"],
           "moves": ["Wea", "Bda", "Wba"],
           "labels": {},
           "marks": []
         },
-        "alternatives": [["Wba", "Bea", "Wca"], ["Wea", "Bba", "Wda"], ["Wea", "Bca", "Wba"]],
+        "alternatives": [["Wba", "Bea", "Wca"]],
         "task": "Белые убивают. Дочитайте до конца, потом ходите."
       }
     ],
-    "sources": []
+    "sources": ["ALifePointsTheory", "BeginnersGuideToTsumego"]
   },
   {
     "id": "2.15",
@@ -4120,7 +4134,7 @@
         "explanation": "Без глаза общие дыхания служат обоим. Белые начинают первыми и успевают."
       }
     ],
-    "sources": []
+    "sources": ["EyeVsNoEye", "CapturingRace"]
   },
   {
     "id": "2.19",
@@ -4197,7 +4211,7 @@
         "explanation": "Пять пунктов дают восемь дыханий. В гонке такая группа почти непобедима."
       }
     ],
-    "sources": []
+    "sources": ["BigEyeLiberties", "CapturingRace"]
   },
   {
     "id": "2.20",
@@ -4271,7 +4285,7 @@
         "explanation": "Закрывая чужие, вы проиграете ровно на один ход. Добавленное дыхание меняет счёт."
       }
     ],
-    "sources": []
+    "sources": ["CapturingRace", "OutsideLiberties"]
   },
   {
     "id": "2.21",
@@ -4327,7 +4341,7 @@
         "explanation": "Пункт 2-2 даёт только крошечный угол. По оценке KataGo это около шести очков. Остальные три равны."
       }
     ],
-    "sources": []
+    "sources": ["9x9Board", "9x9Openings"]
   },
   {
     "id": "2.22",
@@ -4363,7 +4377,7 @@
       "labels": {},
       "marks": []
     },
-    "checks": [],
+    "checks": [{ "diagram": 1, "moves": 2, "answers": "W", "goal": "Ответьте в противоположном углу." }],
     "extras": [
       {
         "kind": "choice",
@@ -4383,7 +4397,7 @@
         "explanation": "В a белые получают свою половину. Касания b и c дают чёрным крепкие камни и темп."
       }
     ],
-    "sources": []
+    "sources": ["9x9Openings", "9x9Strategy"]
   },
   {
     "id": "2.23",
@@ -4411,7 +4425,7 @@
       }
     ],
     "trap": null,
-    "checks": [],
+    "checks": [{ "diagram": 0, "moves": 1, "goal": "Поделите доску симметричным ответом." }],
     "extras": [
       {
         "kind": "choice",
@@ -4459,7 +4473,7 @@
       }
     ],
     "trap": null,
-    "checks": [],
+    "checks": [{ "diagram": 1, "moves": 3, "goal": "Прижмите чужой угол, опираясь на свой." }],
     "extras": [
       {
         "kind": "choice",
@@ -4479,7 +4493,7 @@
         "explanation": "В a решается, чья середина. Ход b укрепляет то, что и так ваше, а в c камень слишком далеко от своих."
       }
     ],
-    "sources": []
+    "sources": ["9x9Openings", "9x9Strategy"]
   },
   {
     "id": "2.25",
@@ -4518,7 +4532,7 @@
         "explanation": "Загиб берёт центр и отнимает у белого камня дыхание. По оценке KataGo прилипание стоило белым почти два очка."
       }
     ],
-    "sources": []
+    "sources": ["9x9Openings", "9x9Strategy"]
   },
   {
     "id": "2.26",
@@ -4546,7 +4560,7 @@
       }
     ],
     "trap": null,
-    "checks": [],
+    "checks": [{ "diagram": 1, "moves": 2, "answers": "B", "goal": "Убейте вторгшийся камень внутри своего угла." }],
     "extras": [
       {
         "kind": "choice",
@@ -4566,7 +4580,7 @@
         "explanation": "Стенка чёрных крепкая, свои камни снаружи. Лишний камень внутри просто станет пленным."
       }
     ],
-    "sources": []
+    "sources": ["9x9Strategy", "Invasion"]
   },
   {
     "id": "2.27",
@@ -4662,7 +4676,7 @@
       }
     ],
     "trap": null,
-    "checks": [],
+    "checks": [{ "diagram": 1, "moves": 1, "goal": "Оставьте пробный камень под чужой стеной." }],
     "extras": [
       {
         "kind": "choice",
@@ -4808,7 +4822,7 @@
       }
     ],
     "trap": null,
-    "checks": [],
+    "checks": [{ "diagram": 0, "moves": 1, "goal": "Одно внешнее дыхание. Начните ко." }],
     "extras": [
       {
         "kind": "choice",
@@ -4845,7 +4859,7 @@
         "explanation": "Начав ко без угроз, вы отдаёте решение сопернику. На маленькой доске добавить угрозу уже негде."
       }
     ],
-    "sources": []
+    "sources": ["Ko", "9x9Strategy"]
   },
   {
     "id": "2.32",
@@ -4920,7 +4934,7 @@
         "explanation": "44 против 37 это семь очков разницы. При 43 против 38 было бы пять, и коми не хватит."
       }
     ],
-    "sources": []
+    "sources": ["Territory", "Counting"]
   },
   {
     "id": "2.33",
@@ -4982,7 +4996,7 @@
         "task": "Найдите ход, на который белые обязаны ответить."
       }
     ],
-    "sources": []
+    "sources": ["Endgame", "9x9Strategy"]
   },
   {
     "id": "2.34",
@@ -5023,11 +5037,20 @@
           "labels": {},
           "marks": []
         },
+        "alternatives": [["Wef"]],
         "task": "Вернитесь к перелому. Где белым было нужнее?"
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Партия шла ровно. Ход белых",
+          "size": 9,
+          "black": ["db", "cd", "dd", "ed", "gd", "fe", "df", "ff", "eg", "gg", "dh", "fh"],
+          "white": ["fc", "fd", "hd", "ce", "de", "ee", "ge", "gf", "dg", "hg", "gh"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Счёт перевернулся на 26-м ходу. С какой позиции начать разбор?",
         "options": ["С последнего хода партии", "С самого начала", "С хода 25, перед ошибкой"],
@@ -5035,7 +5058,7 @@
         "explanation": "Смотреть надо на выбор, который был у вас перед ошибкой. Всё, что после неё, уже следствие."
       }
     ],
-    "sources": []
+    "sources": ["TheArtOf9x9Go/game1", "GuideToReviewing"]
   },
   {
     "id": "3.01",
@@ -5082,7 +5105,7 @@
     },
     "checks": [
       { "diagram": 0, "moves": 1, "goal": "Внешних дыханий нет. Убейте группу." },
-      { "diagram": 1, "moves": 3, "goal": "Одно внешнее дыхание. Начните ко." }
+      { "diagram": 1, "moves": 1, "alternatives": [["Wbb"]], "goal": "Одно внешнее дыхание. Начните ко." }
     ],
     "extras": [
       {
@@ -5321,7 +5344,7 @@
         "explanation": "Белые займут пункт под двумя камнями у левого края, и второго глаза не будет."
       }
     ],
-    "sources": []
+    "sources": ["33PointInvasion", "CornerShapes"]
   },
   {
     "id": "3.05",
@@ -5382,7 +5405,7 @@
         "explanation": "У чёрных остаётся внешнее дыхание. Белые сначала закрывают его, и за этот ход чёрные успевают снова взять ко."
       }
     ],
-    "sources": []
+    "sources": ["BeginnerExercise17", "TwoStageKo"]
   },
   {
     "id": "3.06",
@@ -5396,8 +5419,7 @@
         "black": ["dc", "ec", "fc", "gc", "hc", "ic", "jc", "kc"],
         "white": [
           "cb", "lb", "ac", "cc", "lc", "cd", "dd", "ed", "fd", "gd", "hd", "id", "jd", "kd", "ld", "ae",
-          "be", "ce", "de", "ee", "fe", "ge", "he", "ie", "je", "ke", "le", "me", "bg", "dg", "fg", "hg",
-          "jg", "lg", "bj", "ej", "hj", "kj"
+          "be", "ce", "de", "ee", "fe", "ge", "he", "ie", "je", "ke", "le", "me"
         ],
         "moves": [],
         "labels": { "db": "a", "kb": "b" },
@@ -5409,8 +5431,7 @@
         "black": ["dc", "ec", "fc", "gc", "hc", "ic", "jc", "kc"],
         "white": [
           "cb", "lb", "ac", "cc", "lc", "cd", "dd", "ed", "fd", "gd", "hd", "id", "jd", "kd", "ld", "ae",
-          "be", "ce", "de", "ee", "fe", "ge", "he", "ie", "je", "ke", "le", "me", "bg", "dg", "fg", "hg",
-          "jg", "lg", "bj", "ej", "hj", "kj"
+          "be", "ce", "de", "ee", "fe", "ge", "he", "ie", "je", "ke", "le", "me"
         ],
         "moves": ["Bkb"],
         "labels": {},
@@ -5422,8 +5443,7 @@
         "black": ["ec", "fc", "gc", "hc", "ic", "jc"],
         "white": [
           "db", "kb", "bc", "dc", "kc", "mc", "dd", "ed", "fd", "gd", "hd", "id", "jd", "kd", "ae", "be",
-          "ce", "de", "ee", "fe", "ge", "he", "ie", "je", "ke", "le", "me", "bg", "dg", "fg", "hg", "jg",
-          "lg", "bj", "ej", "hj", "kj"
+          "ce", "de", "ee", "fe", "ge", "he", "ie", "je", "ke", "le", "me"
         ],
         "moves": [],
         "labels": {},
@@ -5441,8 +5461,7 @@
           "black": ["dc", "ec", "fc", "gc", "hc", "ic", "jc", "kc"],
           "white": [
             "cb", "lb", "ac", "cc", "lc", "cd", "dd", "ed", "fd", "gd", "hd", "id", "jd", "kd", "ld", "ae",
-            "be", "ce", "de", "ee", "fe", "ge", "he", "ie", "je", "ke", "le", "me", "bg", "dg", "fg", "hg",
-            "jg", "lg", "bj", "ej", "hj", "kj"
+            "be", "ce", "de", "ee", "fe", "ge", "he", "ie", "je", "ke", "le", "me"
           ],
           "moves": ["Bkb"],
           "labels": {},
@@ -5459,8 +5478,7 @@
           "black": ["ec", "fc", "gc", "hc", "ic", "jc"],
           "white": [
             "db", "kb", "bc", "dc", "kc", "mc", "dd", "ed", "fd", "gd", "hd", "id", "jd", "kd", "ae", "be",
-            "ce", "de", "ee", "fe", "ge", "he", "ie", "je", "ke", "le", "me", "bg", "dg", "fg", "hg", "jg",
-            "lg", "bj", "ej", "hj", "kj"
+            "ce", "de", "ee", "fe", "ge", "he", "ie", "je", "ke", "le", "me"
           ],
           "moves": [],
           "labels": {},
@@ -5473,7 +5491,7 @@
         "explanation": "Закроете один край, белые войдут с другого. Два глаза внутри не помещаются."
       }
     ],
-    "sources": []
+    "sources": ["SixDieButEightLive", "ThirdLine"]
   },
   {
     "id": "3.07",
@@ -5556,7 +5574,7 @@
         "task": "Белые ходят. Простой выход не работает, найдите клин."
       }
     ],
-    "sources": []
+    "sources": ["Wedge", "BeginnerExercise163"]
   },
   {
     "id": "3.09",
@@ -5639,10 +5657,11 @@
           "labels": {},
           "marks": []
         },
+        "alternatives": [["Bad"]],
         "task": "Чёрные ходят. Соедините две группы по краю."
       }
     ],
-    "sources": []
+    "sources": ["UnderTheStones", "FirstLine"]
   },
   {
     "id": "3.11",
@@ -5789,7 +5808,7 @@
         "explanation": "Второй камень не спасает первый. Он отнимает у белых ход: снимать придётся два."
       }
     ],
-    "sources": []
+    "sources": ["AddASecondStoneAndSacrificeBoth", "Sacrifice"]
   },
   {
     "id": "3.14",
@@ -5847,7 +5866,7 @@
         "task": "Белые спасли левый камень. Завершите приём."
       }
     ],
-    "sources": []
+    "sources": ["DoubleCut", "CuttingPoint"]
   },
   {
     "id": "3.15",
@@ -5936,7 +5955,7 @@
         "task": "Белые ходят. Найдите приём сами."
       }
     ],
-    "sources": []
+    "sources": ["Tesuji", "ProblemsAndExercises"]
   },
   {
     "id": "3.16",
@@ -6022,7 +6041,7 @@
         "explanation": "Четвёртый камень закрывает угол. Ходы b и c ставят камни вплотную к своим и места для глаза не добавляют."
       }
     ],
-    "sources": []
+    "sources": ["TableShape", "HorsesMouth", "Shape Up! (Matthews, Kim), CC BY-SA 4.0"]
   },
   {
     "id": "3.17",
@@ -6083,7 +6102,7 @@
         "task": "Здесь два чёрных камня режут белых. Такие камни стоит спасать. Как?"
       }
     ],
-    "sources": []
+    "sources": ["Light", "Heavy", "Shape Up! (Matthews, Kim), CC BY-SA 4.0"]
   },
   {
     "id": "3.18",
@@ -6140,7 +6159,7 @@
         "task": "Та же позиция, но ходят белые. Займите голову чёрного ряда."
       }
     ],
-    "sources": []
+    "sources": ["TripletOfTriplets", "Shape Up! (Matthews, Kim), CC BY-SA 4.0"]
   },
   {
     "id": "3.19",
@@ -6261,7 +6280,7 @@
         "task": "Чёрные ходят. Здесь резать нужно. Где?"
       }
     ],
-    "sources": []
+    "sources": ["Cut", "Connection", "Shape Up! (Matthews, Kim), CC BY-SA 4.0"]
   },
   {
     "id": "3.21",
@@ -6326,7 +6345,7 @@
         "explanation": "На чужую ошибку рассчитывать нельзя, а маленький ход оставит счёт прежним."
       }
     ],
-    "sources": []
+    "sources": ["TheArtOf9x9Go/9x9proverbs", "9x9Strategy"]
   },
   {
     "id": "3.22",
@@ -6424,7 +6443,7 @@
         "task": "Конец партии, ход белых. Угадайте его."
       }
     ],
-    "sources": []
+    "sources": ["TheArtOf9x9Go/LM02"]
   },
   {
     "id": "3.23",
@@ -6486,7 +6505,7 @@
         "explanation": "В a белые берут свою половину. В b они прилипают к сильному камню, а в c, в самом углу, группе негде вырасти."
       }
     ],
-    "sources": []
+    "sources": ["9x9Openings", "OpeningRepertoire"]
   },
   {
     "id": "3.24",
@@ -6551,7 +6570,7 @@
         "explanation": "Угрозы тратят по очереди, и начинаете вы. Три ваши и три его кончатся вместе, и ставить угрозу снова придётся вам."
       }
     ],
-    "sources": []
+    "sources": ["Ko", "KoThreat"]
   },
   {
     "id": "3.25",
@@ -6564,8 +6583,8 @@
         "size": 13,
         "black": ["db", "eb", "fb", "gb", "hb", "ib", "jb", "cl", "dl", "el", "fl", "gl", "hl", "il", "jl"],
         "white": [
-          "cb", "kb", "cc", "dc", "ec", "fc", "gc", "hc", "ic", "jc", "kc", "ce", "ge", "ke", "ci", "gi",
-          "ki", "bk", "ck", "dk", "ek", "fk", "gk", "hk", "ik", "jk", "kk", "bl", "kl"
+          "cb", "kb", "cc", "dc", "ec", "fc", "gc", "hc", "ic", "jc", "kc", "bk", "ck", "dk", "ek", "fk",
+          "gk", "hk", "ik", "jk", "kk", "bl", "kl"
         ],
         "moves": [],
         "labels": { "ja": "a", "jm": "b" },
@@ -6576,8 +6595,8 @@
         "size": 13,
         "black": ["db", "eb", "fb", "gb", "hb", "ib", "jb", "cl", "dl", "el", "fl", "gl", "hl", "il", "jl"],
         "white": [
-          "cb", "kb", "cc", "dc", "ec", "fc", "gc", "hc", "ic", "jc", "kc", "ce", "ge", "ke", "ci", "gi",
-          "ki", "bk", "ck", "dk", "ek", "fk", "gk", "hk", "ik", "jk", "kk", "bl", "kl"
+          "cb", "kb", "cc", "dc", "ec", "fc", "gc", "hc", "ic", "jc", "kc", "bk", "ck", "dk", "ek", "fk",
+          "gk", "hk", "ik", "jk", "kk", "bl", "kl"
         ],
         "moves": ["Wja", "Bia"],
         "labels": {},
@@ -6594,8 +6613,8 @@
           "size": 13,
           "black": ["db", "eb", "fb", "gb", "hb", "ib", "jb", "cl", "dl", "el", "fl", "gl", "hl", "il", "jl"],
           "white": [
-            "cb", "kb", "cc", "dc", "ec", "fc", "gc", "hc", "ic", "jc", "kc", "ce", "ge", "ke", "ci", "gi",
-            "ki", "bk", "ck", "dk", "ek", "fk", "gk", "hk", "ik", "jk", "kk", "bl", "kl"
+            "cb", "kb", "cc", "dc", "ec", "fc", "gc", "hc", "ic", "jc", "kc", "bk", "ck", "dk", "ek", "fk",
+            "gk", "hk", "ik", "jk", "kk", "bl", "kl"
           ],
           "moves": [],
           "labels": { "ja": "a", "jm": "b" },
@@ -6614,8 +6633,8 @@
           "size": 13,
           "black": ["db", "eb", "fb", "gb", "hb", "ib", "jb", "cl", "dl", "el", "fl", "gl", "hl", "il", "jl"],
           "white": [
-            "cb", "kb", "cc", "dc", "ec", "fc", "gc", "hc", "ic", "jc", "kc", "ce", "ge", "ke", "ci", "gi",
-            "ki", "bk", "ck", "dk", "ek", "fk", "gk", "hk", "ik", "jk", "kk", "bl", "kl"
+            "cb", "kb", "cc", "dc", "ec", "fc", "gc", "hc", "ic", "jc", "kc", "bk", "ck", "dk", "ek", "fk",
+            "gk", "hk", "ik", "jk", "kk", "bl", "kl"
           ],
           "moves": [],
           "labels": {},
@@ -6628,7 +6647,7 @@
         "explanation": "После ответа чёрные живут окончательно, и угрозы больше нет."
       }
     ],
-    "sources": []
+    "sources": ["LocalKoThreat", "KoThreat"]
   },
   {
     "id": "3.26",
@@ -6680,7 +6699,7 @@
         "explanation": "Когда чужих угроз больше, ко почти наверняка проиграно. Небольшая уступка дешевле."
       }
     ],
-    "sources": []
+    "sources": ["Ko", "KoFight"]
   },
   {
     "id": "3.27",
@@ -6744,7 +6763,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 19, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Угол",
+          "size": 19,
+          "black": ["ea", "pa", "qa", "eb", "pb", "ec", "pc", "ed", "pd", "qd", "rd", "sd", "ae", "be", "ce", "de"],
+          "white": ["ra", "qb", "sb", "qc", "rc", "sc"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Доска пуста. Где строить территорию сначала?",
         "options": ["В центре", "В углах", "Посередине стороны"],
@@ -6826,7 +6853,7 @@
         "explanation": "Два низких угла уже держат край. Не хватает камня, который смотрит в центр."
       }
     ],
-    "sources": []
+    "sources": ["GeneralOpeningPrinciples", "ThirdLine", "FourthLine"]
   },
   {
     "id": "3.29",
@@ -6887,7 +6914,7 @@
         "task": "Белые поставили два камня далеко друг от друга. Разделите их."
       }
     ],
-    "sources": []
+    "sources": ["Handicap", "TenCommandmentsOfHandicapGo"]
   },
   {
     "id": "3.30",
@@ -6953,7 +6980,7 @@
         "explanation": "Хоси меняет надёжный угол на скорость и влияние."
       }
     ],
-    "sources": []
+    "sources": ["44Point", "Hoshi"]
   },
   {
     "id": "3.31",
@@ -7024,7 +7051,7 @@
         "explanation": "Ход вплотную вниз почти не добавляет места. Усиление ставят с другой стороны угла."
       }
     ],
-    "sources": []
+    "sources": ["34Point", "Enclosure"]
   },
   {
     "id": "3.32",
@@ -7079,7 +7106,7 @@
         "explanation": "Под камнем на 3-3 сопернику негде построить два глаза."
       }
     ],
-    "sources": []
+    "sources": ["33Point", "SanSan"]
   },
   {
     "id": "3.33",
@@ -7161,7 +7188,7 @@
         "task": "Белые идут вдоль края. Вытяните стену, не ввязываясь в бой."
       }
     ],
-    "sources": []
+    "sources": ["33PointInvasion", "BlockOnTheWiderSide"]
   },
   {
     "id": "3.34",
@@ -7238,7 +7265,7 @@
         "task": "Угол белые закрыли. Дайте чёрным базу на нижней стороне."
       }
     ],
-    "sources": []
+    "sources": ["44PointLowApproach", "ApproachMove"]
   },
   {
     "id": "3.35",
@@ -7303,7 +7330,7 @@
         "explanation": "Высокая стена держит большое расстояние. Рядом с ней камень почти ничего не добавляет."
       }
     ],
-    "sources": []
+    "sources": ["TwoSpaceExtension", "ThreeSpaceExtension", "ExtensionFromAWall"]
   },
   {
     "id": "3.36",
@@ -7362,7 +7389,7 @@
         "task": "Белые залезли в крепкий угол. Ответьте просто."
       }
     ],
-    "sources": []
+    "sources": ["Overplay", "CornerShapes"]
   },
   {
     "id": "3.37",
@@ -7436,7 +7463,7 @@
         "explanation": "Белые не ответили и немного потеряли. Значит, заставить их ход не мог."
       }
     ],
-    "sources": []
+    "sources": ["Sente", "Gote"]
   },
   {
     "id": "3.38",
@@ -7482,7 +7509,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Белые почти сняли два камня. Пустой угол a намного больше",
+          "size": 19,
+          "black": ["jb", "kb", "dd", "pp"],
+          "white": ["ib", "jc", "kc", "lc", "dp"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Ответ спасает 6 очков. Ход в другом месте приносит 14. Что выбрать?",
         "options": ["Ответить", "Уйти в другое место"],
@@ -7490,7 +7525,7 @@
         "explanation": "Вы отдаёте 6 и получаете 14. Обмен в вашу пользу на 8 очков."
       }
     ],
-    "sources": []
+    "sources": ["Exchange", "Furikawari"]
   },
   {
     "id": "4.01",
@@ -7564,7 +7599,7 @@
         "explanation": "Правая сторона широкая, и она нужна обоим. Слева вверху место уже тесное: ход туда берёт немного очков и никому не мешает."
       }
     ],
-    "sources": []
+    "sources": ["BigPoint", "FusekiExercises"]
   },
   {
     "id": "4.02",
@@ -7638,7 +7673,7 @@
         "explanation": "Ход b разрезает белых и выводит угол наружу. После a белые закроют эту дырку, и угол останется один."
       }
     ],
-    "sources": []
+    "sources": ["AboutTheOpening", "PlayUrgentMovesBeforeBigMoves", "UrgentPoint"]
   },
   {
     "id": "4.03",
@@ -7703,7 +7738,7 @@
         "explanation": "Ход a держит угол и гонит белый камень вниз, к вашим. После b белые уйдут в угол и там оживут."
       }
     ],
-    "sources": []
+    "sources": ["Balance", "DirectionOfPlay"]
   },
   {
     "id": "4.04",
@@ -7777,7 +7812,7 @@
         "explanation": "После b камень смотрит в центр и мешает белым соединиться. Ход a добавляет чуть-чуть места у края, а центр остаётся белым."
       }
     ],
-    "sources": []
+    "sources": ["InTheBeginning/StudyNotes", "HighLowHarmony"]
   },
   {
     "id": "4.05",
@@ -7851,7 +7886,7 @@
         "explanation": "Ход a закрывает угол, и белому камню негде взять глаза. После b белые проскользнут в угол и оживут."
       }
     ],
-    "sources": []
+    "sources": ["AboutInfluence", "Moyo"]
   },
   {
     "id": "4.06",
@@ -7916,7 +7951,7 @@
         "explanation": "Ещё один белый ход, и угол будет закрыт со всех сторон. Такая потеря больше любой стороны."
       }
     ],
-    "sources": []
+    "sources": ["Tenuki", "Joseki"]
   },
   {
     "id": "4.07",
@@ -7983,7 +8018,7 @@
         "task": "Теперь зажали ваш камень. Уйдите в угол."
       }
     ],
-    "sources": []
+    "sources": ["44PointLowApproach", "Pincer"]
   },
   {
     "id": "4.08",
@@ -8044,7 +8079,7 @@
         "task": "Чёрные прилипли, белые отступили. Займите центр."
       }
     ],
-    "sources": []
+    "sources": ["DoubleApproach", "44Point"]
   },
   {
     "id": "4.09",
@@ -8112,7 +8147,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Спокойно: чёрные строят стену, белые выходят ходом коня",
+          "size": 19,
+          "black": ["dd", "pd"],
+          "white": ["dp", "pp"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Чёрные сыграли двойное ханэ. Чем кончится размен?",
         "options": ["Угол чёрным, сторона белым", "Угол белым, стена чёрным", "Угол и сторона чёрным"],
@@ -8120,7 +8163,7 @@
         "explanation": "За угол чёрные платят стороной. Поэтому двойное ханэ играют, когда эта сторона чёрным не нужна."
       }
     ],
-    "sources": []
+    "sources": ["33PointInvasion", "EarlySanSanInvasion"]
   },
   {
     "id": "4.10",
@@ -8189,7 +8232,7 @@
         "task": "Вы выбрали касание, белые вытянулись. Продолжите вдоль своей стороны."
       }
     ],
-    "sources": []
+    "sources": ["34PointLowApproach", "34Point"]
   },
   {
     "id": "4.11",
@@ -8251,7 +8294,7 @@
         "explanation": "Если уйти, белые разрежут в b. Тогда пропадут и камень, и весь угол."
       }
     ],
-    "sources": []
+    "sources": ["34PointHighApproach", "34Point"]
   },
   {
     "id": "4.12",
@@ -8314,7 +8357,7 @@
         "explanation": "После второго белого хода камень 3-3 окажется заперт в углу. Один раз вытянуться нужно обязательно."
       }
     ],
-    "sources": []
+    "sources": ["ShoulderHit", "33Point"]
   },
   {
     "id": "4.13",
@@ -8379,7 +8422,7 @@
         "explanation": "В b уже стоят три чёрных камня, и четвёртый делает ту же работу. В a чёрные начинают новое место."
       }
     ],
-    "sources": []
+    "sources": ["OverconcentratedShape", "Korigatachi"]
   },
   {
     "id": "4.14",
@@ -8437,7 +8480,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Чёрная стена смотрит вправо, внизу один белый камень. Откуда нападать?",
+          "size": 19,
+          "black": ["dd", "pj", "do", "dp", "dq"],
+          "white": ["pd", "bn", "cp", "pp", "cq", "jq"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Зачем нужна стена?",
         "options": ["Окружить очки вплотную к ней", "Гнать к ней чужие слабые камни", "Соединить её со всеми камнями"],
@@ -8445,7 +8496,7 @@
         "explanation": "Стена помогает в бою. Очки появляются с другой стороны, пока соперник спасается."
       }
     ],
-    "sources": []
+    "sources": ["Thickness", "Power"]
   },
   {
     "id": "4.15",
@@ -8519,7 +8570,7 @@
         "explanation": "Ход b опирается на чёрный угол слева. В a чёрный камень попадает между белым камнем и стеной."
       }
     ],
-    "sources": []
+    "sources": ["PlayAwayFromThickness", "Thickness"]
   },
   {
     "id": "4.16",
@@ -8593,7 +8644,7 @@
         "explanation": "Ход a держит правую сторону и отнимает место для глаз. После b белые войдут вправо, и сторона пропадёт."
       }
     ],
-    "sources": []
+    "sources": ["HowToAttack", "Attack"]
   },
   {
     "id": "4.17",
@@ -8634,6 +8685,7 @@
           "labels": {},
           "marks": []
         },
+        "alternatives": [["Bph"]],
         "task": "Отнимите у белых базу и сохраните угол."
       },
       {
@@ -8647,11 +8699,11 @@
           "labels": {},
           "marks": []
         },
-        "alternatives": [["Bbp", "Wcq", "Bcj"], ["Bbp", "Wcq", "Bcl"]],
+        "alternatives": [["Bcp"]],
         "task": "Сделайте базу своему камню: сначала к углу, потом вдоль края."
       }
     ],
-    "sources": []
+    "sources": ["Base", "RemovingTheBase"]
   },
   {
     "id": "4.18",
@@ -8725,7 +8777,7 @@
         "explanation": "Ход a проходит сбоку от белого камня и открывает дорогу. После b белые закроют выход, и придётся жить у края."
       }
     ],
-    "sources": []
+    "sources": ["OnePointJump", "Running", "Shape Up! (Matthews, Kim), CC BY-SA 4.0"]
   },
   {
     "id": "4.19",
@@ -8770,7 +8822,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Слева и справа от чёрных слабые белые камни. Ход 1 выводит чёрных и держит белых врозь",
+          "size": 19,
+          "black": ["ic", "oc", "qd", "ie", "qp", "jq", "oq"],
+          "white": ["ec", "cd", "fd", "kd", "ge", "ke", "cp", "eq"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Чем такой ход хорош?",
         "options": [
@@ -8782,7 +8842,7 @@
         "explanation": "Вы сделали один ход, а соперник должен два. Второй группе помощи уже не хватит."
       }
     ],
-    "sources": []
+    "sources": ["SplittingAttack", "Партия мастеров (Joe’s Go Database)"]
   },
   {
     "id": "4.20",
@@ -8843,7 +8903,7 @@
         "explanation": "В b можно отойти в обе стороны. В a и c белый угол рядом, и места на базу остаётся с одной стороны."
       }
     ],
-    "sources": []
+    "sources": ["Invasion", "InvasionAndReduction"]
   },
   {
     "id": "4.21",
@@ -8917,7 +8977,7 @@
         "explanation": "На стороне нет ни одного белого камня, базе места хватит. Ход b оставил бы белым всю сторону."
       }
     ],
-    "sources": []
+    "sources": ["InvasionAndReduction", "Reduction"]
   },
   {
     "id": "4.22",
@@ -8979,7 +9039,7 @@
         "explanation": "Шапка b закрывает центр и сама в безопасности. Внутри, в a, чёрному камню негде сделать глаза."
       }
     ],
-    "sources": []
+    "sources": ["ShoulderHit", "Cap"]
   },
   {
     "id": "4.23",
@@ -9044,7 +9104,7 @@
         "explanation": "За b угол уже закрыт двумя камнями, строить там нечего. Широкое место лежит за a."
       }
     ],
-    "sources": []
+    "sources": ["Invasion", "HowToAttack"]
   },
   {
     "id": "4.24",
@@ -9114,7 +9174,7 @@
         "explanation": "Белые снимут один камень: очко за камень и очко за пункт. Если успеют чёрные, белые не получат ничего."
       }
     ],
-    "sources": []
+    "sources": ["BasicEndgameTheory", "Yose"]
   },
   {
     "id": "4.25",
@@ -9168,7 +9228,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "В a чёрные играют с угрозой. В b спасают два камня, но ход теряют",
+          "size": 9,
+          "black": ["eb", "ec", "ed", "ee", "ge", "he", "ef", "eg", "eh", "ei"],
+          "white": ["fb", "fc", "fd", "gd", "hd", "ie", "ff", "gf", "hf", "fg", "fh", "fi"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Есть готэ на пять очков и обратное сэнтэ на три. Что раньше?",
         "options": ["Готэ на пять", "Обратное сэнтэ на три"],
@@ -9176,7 +9244,7 @@
         "explanation": "Обратное сэнтэ считают вдвое: три это как шесть. Иначе соперник сыграет там с угрозой и бесплатно."
       }
     ],
-    "sources": []
+    "sources": ["PrinciplesOfYose", "Sente", "ReverseSente"]
   },
   {
     "id": "4.26",
@@ -9246,7 +9314,7 @@
         "explanation": "На второй линии чёрные отодвигают границу сразу на двух линиях. Первая никуда не убежит."
       }
     ],
-    "sources": []
+    "sources": ["FirstLine", "HaneConnect"]
   },
   {
     "id": "4.27",
@@ -9315,7 +9383,7 @@
         "task": "Белые только готовят прыжок. Не пустите их."
       }
     ],
-    "sources": []
+    "sources": ["MonkeyJump", "Endgame"]
   },
   {
     "id": "4.28",
@@ -9374,7 +9442,7 @@
         "task": "Кажется, всё закрыто. Найдите дырку и почините её."
       }
     ],
-    "sources": []
+    "sources": ["Endgame", "Boundary"]
   },
   {
     "id": "4.29",
@@ -9473,7 +9541,7 @@
         "explanation": "Три нижних ряда дают тридцать девять. Полоса слева это три на девять, двадцать семь. И ещё четыре между ними."
       }
     ],
-    "sources": []
+    "sources": ["EstimatingTheScore", "Counting"]
   },
   {
     "id": "4.30",
@@ -9521,7 +9589,21 @@
     "extras": [
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "У чёрных 70 очков, у белых 63 и коми 6,5. Чёрные впереди на пол-очка",
+          "size": 13,
+          "black": [
+            "da", "db", "dc", "dd", "de", "df", "dg", "dh", "di", "ej", "fj", "gj", "hj", "ij", "jj", "kj",
+            "lj", "mj"
+          ],
+          "white": [
+            "ea", "eb", "ec", "ed", "jd", "ee", "ef", "eg", "eh", "ei", "fi", "gi", "hi", "ii", "ji", "ki",
+            "li", "mi"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "У чёрных 52 очка, у белых 46, коми 6,5. Кто впереди?",
         "options": ["Чёрные на 6", "Чёрные на пол-очка", "Белые на пол-очка"],
@@ -9559,7 +9641,7 @@
         "task": "Вы немного позади. Найдите острый ход."
       }
     ],
-    "sources": []
+    "sources": ["PositionalJudgement", "PositionalJudgment"]
   },
   {
     "id": "5.01",
@@ -9626,6 +9708,7 @@
           "labels": {},
           "marks": []
         },
+        "alternatives": [["Wbc"], ["Wcb"]],
         "task": "Белые ходят. Сыграйте главную атаку. Она ведёт к ко."
       },
       {
@@ -9722,7 +9805,7 @@
         "task": "Снаружи появился чужой камень. Добавьте ход и сохраните угол."
       }
     ],
-    "sources": []
+    "sources": ["BigCorner", "CornerShapes"]
   },
   {
     "id": "5.03",
@@ -10342,7 +10425,18 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Под ударом два чёрных камня внизу и четыре белых сверху. Ходят чёрные",
+          "size": 9,
+          "black": ["da", "ab", "bb", "cb", "db", "ad", "bd", "cd", "dd", "de", "df", "dg", "fg", "gg", "dh", "di"],
+          "white": [
+            "ea", "eb", "ac", "bc", "cc", "dc", "fc", "ed", "ee", "ef", "ff", "gf", "hg", "eh", "fh", "gh",
+            "ei"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Вы отдаёте пять камней на стороне и снимаете три камня, а с ними берёте ещё восемь пустых пунктов. Кто выиграл?",
         "options": ["Соперник", "Вы", "Поровну"],
@@ -10408,7 +10502,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Чёрные разрезали два белых камня. Атари здесь хватает на любой вкус",
+          "size": 19,
+          "black": ["ec", "cd", "fd", "dp"],
+          "white": ["fc", "ed", "pd", "pp", "jq"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Соперник ответил на ваше атари простым соединением. Что вы потеряли?",
         "options": ["Ничего, очередь снова моя", "Возможность сыграть там иначе", "Один камень"],
@@ -10702,7 +10804,7 @@
         "explanation": "Теперь ваш помощник со стороны b. Та же ветвь, но повёрнута к нему."
       }
     ],
-    "sources": []
+    "sources": ["Joseki", "WholeBoardThinking"]
   },
   {
     "id": "5.17",
@@ -10769,7 +10871,7 @@
         "task": "Белые поползли вместо хода конём. Ответьте."
       }
     ],
-    "sources": []
+    "sources": ["LeavingJoseki", "Joseki"]
   },
   {
     "id": "5.18",
@@ -10901,7 +11003,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Чёрный камень справа зажат. Белые сверху уже вышли в центр. Слабее чёрные",
+          "size": 19,
+          "black": ["fc", "dd", "qf", "cg", "dp", "pp", "nq"],
+          "white": ["nc", "jd", "pd", "jf", "jh", "qj", "cn", "qn", "fq"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Перед атакой посчитали: у вас один глаз и нет выхода, у соперника нет глаз, но есть выход. Кто слабее?",
         "options": ["Соперник: у него нет глаз", "Вы: вам некуда уйти"],
@@ -10909,7 +11019,7 @@
         "explanation": "Соперник может бежать и делать глаза по дороге. Вам остаётся только жить на месте."
       }
     ],
-    "sources": []
+    "sources": ["WeakGroup", "HowToAttack"]
   },
   {
     "id": "5.20",
@@ -10979,7 +11089,7 @@
         "task": "Обопритесь на белый камень и растите стену."
       }
     ],
-    "sources": []
+    "sources": ["LeaningAttack", "HowToAttack"]
   },
   {
     "id": "5.21",
@@ -11176,7 +11286,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Белые взяли угол, чёрные построили стену. KataGo считает размен равным",
+          "size": 19,
+          "black": ["dd", "pd", "jq"],
+          "white": ["dp", "pp"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Когда стена почти ничего не стоит?",
         "options": [
@@ -11188,7 +11306,7 @@
         "explanation": "Стене нужна цель: слабая группа или свободная сторона. Крепкие камни её не боятся."
       }
     ],
-    "sources": []
+    "sources": ["Furikawari", "Thickness"]
   },
   {
     "id": "5.24",
@@ -11220,7 +11338,15 @@
     "extras": [
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Обычная потеря. Чёрные пропустили слабое место и ушли, белые разрезали: минус восемь очков за один ход",
+          "size": 19,
+          "black": ["cc", "ec", "jc", "dd", "ee", "df", "qn", "dp", "pp"],
+          "white": ["db", "dc", "ed", "fd", "gd", "ld", "pd", "cn", "fq", "jq"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "В партии пять неточностей по одному очку и один пропущенный разрез на двенадцать. С чего начать разбор?",
         "options": ["С неточностей, их больше", "С разреза"],
@@ -11229,7 +11355,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Обычная потеря. Чёрные пропустили слабое место и ушли, белые разрезали: минус восемь очков за один ход",
+          "size": 19,
+          "black": ["cc", "ec", "jc", "dd", "ee", "df", "qn", "dp", "pp"],
+          "white": ["db", "dc", "ed", "fd", "gd", "ld", "pd", "cn", "fq", "jq"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Три партии подряд вы теряли группу, которую забыли защитить. Что делать?",
         "options": ["Выучить новое дзёсэки", "Перед каждым ходом проверять свои слабые группы", "Играть быстрее"],
@@ -11237,7 +11371,7 @@
         "explanation": "Ошибка повторяется, значит, нужна привычка. Один вопрос перед ходом помогает больше новой ветви."
       }
     ],
-    "sources": []
+    "sources": ["GuideToReviewing", "BadHabits"]
   },
   {
     "id": "5.25",
@@ -11304,7 +11438,21 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "В a чёрные снимут четыре камня. Разница восемь очков, но это готэ: четыре за ход",
+          "size": 13,
+          "black": [
+            "fa", "fb", "bc", "cc", "dc", "ec", "fc", "bd", "be", "ce", "de", "ee", "fe", "ff", "hf", "if",
+            "cg", "dg", "eg", "fg", "eh", "ci", "di", "ei", "fi", "fj", "hj", "fk", "fl", "fm"
+          ],
+          "white": [
+            "ga", "gb", "gc", "hc", "ic", "jc", "kc", "cd", "dd", "ed", "fd", "hd", "ge", "he", "ie", "je",
+            "jf", "gg", "hg", "ig", "jg", "fh", "hh", "gi", "hi", "ii", "ij", "gk", "hk", "ik", "gl", "gm"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Есть готэ с разницей семь и обратное сэнтэ с разницей четыре. Что дороже?",
         "options": ["Готэ", "Обратное сэнтэ"],
@@ -11510,7 +11658,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Граница закрыта, осталось одно ко. Чёрные закрывают его",
+          "size": 9,
+          "black": ["da", "db", "cc", "dc", "cd", "ed", "ce", "de", "df", "dg", "dh", "di"],
+          "white": ["ea", "eb", "ec", "fc", "fd", "ee", "fe", "ef", "eg", "eh", "ei"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Соперник взял последнее ко. У вас три угрозы, у него две. Кто закроет ко?",
         "options": ["Вы", "Соперник"],
@@ -11639,7 +11795,25 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Чёрные впереди примерно на 16 очков. Им достаточно ничего крупного не отдать",
+          "size": 19,
+          "black": [
+            "cc", "mc", "pc", "cd", "pd", "qd", "bf", "cf", "ef", "pf", "dg", "qg", "ch", "gh", "di", "gi",
+            "ji", "cj", "dj", "fj", "hj", "qj", "ck", "ek", "fk", "pk", "qk", "rk", "em", "fm", "pm", "cn",
+            "gn", "hn", "pn", "co", "do", "eo", "go", "qo", "ro", "ep", "jp", "op", "pp", "hq", "kq", "oq",
+            "lr", "pr"
+          ],
+          "white": [
+            "dc", "fc", "qc", "dd", "kd", "ce", "ge", "rf", "fg", "dh", "eh", "fh", "bi", "ci", "ei", "fi",
+            "qi", "ej", "pj", "rj", "dk", "hk", "jk", "bl", "cl", "dl", "gl", "am", "im", "qm", "dn", "in",
+            "qn", "ho", "bp", "cp", "dp", "fp", "gp", "eq", "fq", "jq", "lq", "mq", "nq", "pq", "qq", "kr",
+            "or", "qr"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Вы позади на 12 очков. Все границы вместе дадут вам около трёх. Что делать?",
         "options": ["Закрывать границы", "Искать бой"],
@@ -11648,7 +11822,25 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Чёрные впереди примерно на 16 очков. Им достаточно ничего крупного не отдать",
+          "size": 19,
+          "black": [
+            "cc", "mc", "pc", "cd", "pd", "qd", "bf", "cf", "ef", "pf", "dg", "qg", "ch", "gh", "di", "gi",
+            "ji", "cj", "dj", "fj", "hj", "qj", "ck", "ek", "fk", "pk", "qk", "rk", "em", "fm", "pm", "cn",
+            "gn", "hn", "pn", "co", "do", "eo", "go", "qo", "ro", "ep", "jp", "op", "pp", "hq", "kq", "oq",
+            "lr", "pr"
+          ],
+          "white": [
+            "dc", "fc", "qc", "dd", "kd", "ce", "ge", "rf", "fg", "dh", "eh", "fh", "bi", "ci", "ei", "fi",
+            "qi", "ej", "pj", "rj", "dk", "hk", "jk", "bl", "cl", "dl", "gl", "am", "im", "qm", "dn", "in",
+            "qn", "ho", "bp", "cp", "dp", "fp", "gp", "eq", "fq", "jq", "lq", "mq", "nq", "pq", "qq", "kr",
+            "or", "qr"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Вы впереди на 7 очков. Соперник вторгся и может выжить на малом месте. Что важнее?",
         "options": ["Не дать ему выйти наружу", "Убить любой ценой"],
@@ -11769,7 +11961,25 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Чёрные впереди на 16 очков. Их камни внизу ещё не соединены",
+          "size": 19,
+          "black": [
+            "cc", "mc", "pc", "cd", "pd", "qd", "bf", "cf", "ef", "pf", "dg", "qg", "ch", "gh", "di", "gi",
+            "ji", "cj", "dj", "fj", "hj", "qj", "ck", "ek", "fk", "pk", "qk", "rk", "em", "fm", "pm", "cn",
+            "gn", "hn", "pn", "co", "do", "eo", "go", "qo", "ro", "ep", "jp", "op", "pp", "hq", "kq", "oq",
+            "lr", "pr"
+          ],
+          "white": [
+            "dc", "fc", "qc", "dd", "kd", "ce", "ge", "rf", "fg", "dh", "eh", "fh", "bi", "ci", "ei", "fi",
+            "qi", "ej", "pj", "rj", "dk", "hk", "jk", "bl", "cl", "dl", "gl", "am", "im", "qm", "dn", "in",
+            "qn", "ho", "bp", "cp", "dp", "fp", "gp", "eq", "fq", "jq", "lq", "mq", "nq", "pq", "qq", "kr",
+            "or", "qr"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Соперник начал ко за пять очков. Проиграете ко и потеряете группу. Вы впереди на десять. Что делать?",
         "options": ["Уступить пять очков", "Играть ко"],
@@ -11778,7 +11988,25 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Чёрные впереди на 16 очков. Их камни внизу ещё не соединены",
+          "size": 19,
+          "black": [
+            "cc", "mc", "pc", "cd", "pd", "qd", "bf", "cf", "ef", "pf", "dg", "qg", "ch", "gh", "di", "gi",
+            "ji", "cj", "dj", "fj", "hj", "qj", "ck", "ek", "fk", "pk", "qk", "rk", "em", "fm", "pm", "cn",
+            "gn", "hn", "pn", "co", "do", "eo", "go", "qo", "ro", "ep", "jp", "op", "pp", "hq", "kq", "oq",
+            "lr", "pr"
+          ],
+          "white": [
+            "dc", "fc", "qc", "dd", "kd", "ce", "ge", "rf", "fg", "dh", "eh", "fh", "bi", "ci", "ei", "fi",
+            "qi", "ej", "pj", "rj", "dk", "hk", "jk", "bl", "cl", "dl", "gl", "am", "im", "qm", "dn", "in",
+            "qn", "ho", "bp", "cp", "dp", "fp", "gp", "eq", "fq", "jq", "lq", "mq", "nq", "pq", "qq", "kr",
+            "or", "qr"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Вы впереди на 20 очков. Соперник сыграл явно слабый ход. Что делать?",
         "options": ["Наказать как можно строже", "Ответить просто и надёжно"],
@@ -11930,7 +12158,27 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Чёрные позади почти на 30 очков, но белые камни в центре стоят редко",
+          "size": 19,
+          "black": [
+            "ra", "cb", "db", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd", "od", "pd",
+            "qd", "ee", "le", "ne", "ef", "nf", "fg", "ig", "jg", "fh", "qh", "fi", "gi", "oi", "pi", "cj",
+            "gj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk", "lk", "nk", "ol", "pl", "ql", "lm", "bn",
+            "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp", "np", "pp", "qp", "cq", "dq", "eq", "jq",
+            "oq", "qq", "rq", "fr"
+          ],
+          "white": [
+            "eb", "fb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de", "me", "oe",
+            "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di", "hi", "ni", "dj",
+            "fj", "oj", "ek", "gk", "ok", "rk", "gl", "ll", "ml", "nl", "rl", "im", "km", "nm", "om", "pm",
+            "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep", "lp", "op", "rp", "bq", "fq", "gq",
+            "iq", "cr", "gr"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Вы отстаёте. Где усложнять?",
         "options": ["Рядом со слабой группой соперника", "Рядом со своей слабой группой"],
@@ -11939,7 +12187,27 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Чёрные позади почти на 30 очков, но белые камни в центре стоят редко",
+          "size": 19,
+          "black": [
+            "ra", "cb", "db", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd", "od", "pd",
+            "qd", "ee", "le", "ne", "ef", "nf", "fg", "ig", "jg", "fh", "qh", "fi", "gi", "oi", "pi", "cj",
+            "gj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk", "lk", "nk", "ol", "pl", "ql", "lm", "bn",
+            "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp", "np", "pp", "qp", "cq", "dq", "eq", "jq",
+            "oq", "qq", "rq", "fr"
+          ],
+          "white": [
+            "eb", "fb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de", "me", "oe",
+            "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di", "hi", "ni", "dj",
+            "fj", "oj", "ek", "gk", "ok", "rk", "gl", "ll", "ml", "nl", "rl", "im", "km", "nm", "om", "pm",
+            "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep", "lp", "op", "rp", "bq", "fq", "gq",
+            "iq", "cr", "gr"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Вы отстаёте на три очка, впереди эндшпиль. Что делать?",
         "options": ["Начать отчаянный бой", "Точно играть границы"],
@@ -12071,7 +12339,23 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Чёрный камень сверху почти окружён, а белые с двух сторон не соединены",
+          "size": 19,
+          "black": [
+            "dc", "pc", "cd", "ld", "md", "nd", "qd", "ce", "ke", "le", "oe", "pe", "jf", "kg", "lh", "mh",
+            "ni", "qi", "kj", "oj", "pj", "qj", "nk", "nl", "nm", "co", "dp", "ep", "fp", "kp", "cq", "eq",
+            "nq", "cr", "er", "ds"
+          ],
+          "white": [
+            "kc", "mc", "nc", "oc", "kd", "de", "ie", "je", "cf", "kf", "lf", "of", "pf", "qf", "jg", "mg",
+            "ng", "qh", "oi", "pi", "mj", "nj", "mk", "kl", "ml", "cn", "pn", "do", "bp", "cp", "hp", "pp",
+            "bq", "br"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Вы нашли ход, который только защищает. Время ещё есть. Что дальше?",
         "options": ["Сразу сыграть", "Посмотреть соседние пункты"],
@@ -12215,7 +12499,25 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "До боя. Чёрные немного позади, около четырёх очков",
+          "size": 19,
+          "black": [
+            "qb", "rb", "bc", "nc", "qc", "gd", "id", "pd", "ce", "je", "oe", "pe", "qe", "re", "cf", "kf",
+            "nf", "ng", "ch", "dh", "fh", "mh", "oh", "qh", "oi", "jj", "pj", "jk", "kk", "pk", "qk", "bl",
+            "cl", "ql", "rl", "cm", "em", "jm", "nm", "om", "sm", "dn", "fn", "hn", "in", "co", "po", "ro",
+            "so", "cp", "ep", "ip", "np", "op", "qp", "hq", "nq", "fr", "nr", "or"
+          ],
+          "white": [
+            "qa", "pb", "sb", "dc", "gc", "hc", "ic", "pc", "rc", "ed", "qd", "rd", "df", "jf", "of", "pf",
+            "qf", "dg", "jg", "og", "qg", "kh", "ph", "li", "pi", "qi", "cj", "fj", "kj", "mj", "oj", "qj",
+            "rj", "ck", "rk", "dl", "el", "fl", "hl", "ml", "nl", "ol", "dm", "qm", "rm", "rn", "eo", "ho",
+            "dp", "gp", "rp", "sp", "bq", "cq", "fq", "oq", "pq", "qq", "rq", "er", "pr"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Вы отдали угол на 15 очков и получили толстую стену. Что сделать первым?",
         "options": ["Пересчитать всю доску", "Продолжить прежний план"],
@@ -12224,7 +12526,25 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "До боя. Чёрные немного позади, около четырёх очков",
+          "size": 19,
+          "black": [
+            "qb", "rb", "bc", "nc", "qc", "gd", "id", "pd", "ce", "je", "oe", "pe", "qe", "re", "cf", "kf",
+            "nf", "ng", "ch", "dh", "fh", "mh", "oh", "qh", "oi", "jj", "pj", "jk", "kk", "pk", "qk", "bl",
+            "cl", "ql", "rl", "cm", "em", "jm", "nm", "om", "sm", "dn", "fn", "hn", "in", "co", "po", "ro",
+            "so", "cp", "ep", "ip", "np", "op", "qp", "hq", "nq", "fr", "nr", "or"
+          ],
+          "white": [
+            "qa", "pb", "sb", "dc", "gc", "hc", "ic", "pc", "rc", "ed", "qd", "rd", "df", "jf", "of", "pf",
+            "qf", "dg", "jg", "og", "qg", "kh", "ph", "li", "pi", "qi", "cj", "fj", "kj", "mj", "oj", "qj",
+            "rj", "ck", "rk", "dl", "el", "fl", "hl", "ml", "nl", "ol", "dm", "qm", "rm", "rn", "eo", "ho",
+            "dp", "gp", "rp", "sp", "bq", "cq", "fq", "oq", "pq", "qq", "rq", "er", "pr"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "До боя вы отставали и искали осложнений. Бой удался, вы впереди. Что теперь?",
         "options": ["Искать новый бой", "Упрощать"],
@@ -12341,7 +12661,21 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Белые хотят разрезать чёрных. Кандидатов несколько",
+          "size": 19,
+          "black": [
+            "pa", "ra", "lb", "ob", "qb", "ic", "kc", "nc", "oc", "pc", "ie", "le", "me", "oe", "lf", "mf",
+            "ig", "ng", "og", "pg", "jh", "li", "mi", "oi"
+          ],
+          "white": [
+            "mb", "nb", "rb", "mc", "qc", "rc", "kd", "ld", "md", "qd", "ke", "qe", "kf", "of", "kg", "lg",
+            "mg", "qg", "qh"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Ход выигрывает при трёх ответах и проигрывает при одном. Что с ним делать?",
         "options": ["Играть: три против одного", "Отбросить"],
@@ -12453,7 +12787,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "У белых сверху глаз из четырёх пунктов. Чтобы его закрыть, нужно пять ходов",
+          "size": 19,
+          "black": ["ga", "la", "gb", "lb", "gc", "lc", "fd", "hd", "id", "kd", "ld", "ge", "je", "ke", "ef"],
+          "white": ["ha", "ka", "hb", "kb", "nb", "hc", "ic", "jc", "kc", "jd", "nd", "ie", "if", "jf", "kf", "mf"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "У вас в гонке глаз из пяти пустых пунктов. Сколько ходов нужно сопернику, чтобы его закрыть?",
         "options": ["5", "8", "12"],
@@ -12462,7 +12804,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "У белых сверху глаз из четырёх пунктов. Чтобы его закрыть, нужно пять ходов",
+          "size": 19,
+          "black": ["ga", "la", "gb", "lb", "gc", "lc", "fd", "hd", "id", "kd", "ld", "ge", "je", "ke", "ef"],
+          "white": ["ha", "ka", "hb", "kb", "nb", "hc", "ic", "jc", "kc", "jd", "nd", "ie", "if", "jf", "kf", "mf"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Гонку можно свести к ко, но угроз больше у соперника. Есть и ход без ко, он выигрывает меньше. Что выбрать?",
         "options": ["Ко", "Ход без ко"],
@@ -12533,7 +12883,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Чёрный камень сверху отрезан. Спасти его нельзя",
+          "size": 19,
+          "black": ["lc", "md", "od", "qd", "me", "ne", "dp", "jq"],
+          "white": ["kc", "mc", "nc", "dd", "ld", "nd", "cj", "pp"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Вы отдаёте два камня в углу и трижды ходите с темпом снаружи. Когда это выгодно?",
         "options": ["Когда снаружи пусто и стене есть что делать", "Когда снаружи уже стоит крепкая группа соперника"],
@@ -12542,7 +12900,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Чёрный камень сверху отрезан. Спасти его нельзя",
+          "size": 19,
+          "black": ["lc", "md", "od", "qd", "me", "ne", "dp", "jq"],
+          "white": ["kc", "mc", "nc", "dd", "ld", "nd", "cj", "pp"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Соперник ещё не снял ваш камень. Когда его добавлять?",
         "options": ["Пока ход грозит чем-то", "Когда угроза уже пропала"],
@@ -12630,7 +12996,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Первый путь: жизнь в углу. Белые входят под чёрный камень",
+          "size": 19,
+          "black": ["pd", "pj", "pp"],
+          "white": ["dd", "dp"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Внутри чужой области нет ни базы, ни друзей, ни выхода. Как играть?",
         "options": ["Войти глубоко и посмотреть", "Уменьшить область сверху"],
@@ -12743,7 +13117,25 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Здесь смерть читается до конца: ход 1 решает бой",
+          "size": 19,
+          "black": [
+            "db", "eb", "jb", "kb", "qb", "bc", "cc", "fc", "kc", "mc", "pc", "cd", "kd", "nd", "pd", "qd",
+            "be", "qe", "bf", "ni", "lj", "nj", "oj", "pj", "ck", "dk", "ek", "kk", "mk", "pk", "fl", "il",
+            "jl", "ql", "fm", "hm", "jn", "on", "co", "jo", "oo", "bp", "ip", "jp", "lp", "np", "op", "cq",
+            "mq", "pq", "br", "dr", "qr", "rr"
+          ],
+          "white": [
+            "ib", "ob", "pb", "ec", "hc", "jc", "lc", "qc", "bd", "dd", "fd", "id", "jd", "ce", "me", "cf",
+            "pf", "qf", "bg", "mg", "oh", "ci", "oi", "qi", "dj", "ej", "fj", "qj", "ik", "nk", "hl", "ll",
+            "ml", "cm", "em", "nm", "om", "pm", "bn", "kn", "mn", "pn", "bo", "io", "lo", "no", "po", "dp",
+            "mp", "qp", "fq", "hq", "qq", "er", "cs", "ds"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Вы впереди на 10 очков. Группу можно убить, но одна ветвь непонятна. Что делать?",
         "options": ["Убивать", "Дать жить и взять прибыль"],
@@ -12752,7 +13144,25 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Здесь смерть читается до конца: ход 1 решает бой",
+          "size": 19,
+          "black": [
+            "db", "eb", "jb", "kb", "qb", "bc", "cc", "fc", "kc", "mc", "pc", "cd", "kd", "nd", "pd", "qd",
+            "be", "qe", "bf", "ni", "lj", "nj", "oj", "pj", "ck", "dk", "ek", "kk", "mk", "pk", "fl", "il",
+            "jl", "ql", "fm", "hm", "jn", "on", "co", "jo", "oo", "bp", "ip", "jp", "lp", "np", "op", "cq",
+            "mq", "pq", "br", "dr", "qr", "rr"
+          ],
+          "white": [
+            "ib", "ob", "pb", "ec", "hc", "jc", "lc", "qc", "bd", "dd", "fd", "id", "jd", "ce", "me", "cf",
+            "pf", "qf", "bg", "mg", "oh", "ci", "oi", "qi", "dj", "ej", "fj", "qj", "ik", "nk", "hl", "ll",
+            "ml", "cm", "em", "nm", "om", "pm", "bn", "kn", "mn", "pn", "bo", "io", "lo", "no", "po", "dp",
+            "mp", "qp", "fq", "hq", "qq", "er", "cs", "ds"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Вы позади на 25 очков. Та же группа, та же непонятная ветвь. Что делать?",
         "options": ["Убивать", "Дать жить"],
@@ -12881,7 +13291,23 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Слева две группы без глаз, чёрная и белая",
+          "size": 19,
+          "black": [
+            "bc", "nc", "qd", "ce", "he", "je", "df", "ef", "gg", "ig", "ch", "dh", "gh", "fi", "hi", "li",
+            "ej", "fk", "gk", "jk", "cl", "em", "nm", "pm", "kn", "fo", "no", "ep", "fp", "dq", "iq", "jq",
+            "nq", "oq", "cr", "er"
+          ],
+          "white": [
+            "dc", "jc", "lc", "ed", "gd", "hd", "eg", "hg", "eh", "hh", "ih", "jh", "ci", "di", "fj", "kj",
+            "dk", "ek", "kk", "mk", "kl", "dm", "dn", "pn", "qn", "eo", "cp", "dp", "jp", "pp", "cq", "lq",
+            "pq", "br", "pr", "cs"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Обе группы бегут рядом. Ваша на шаг впереди. Что это даёт?",
         "options": ["Ничего, обе ещё слабые", "Соперник бежит за вами, и вы выбираете дорогу"],
@@ -12953,7 +13379,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Против двух хоси: чёрные строят правую сторону и растут вместе",
+          "size": 19,
+          "black": ["pd", "pj", "pp"],
+          "white": ["dd", "dp"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Ваши углы стоят на хоси. Что с ними естественнее всего?",
         "options": ["Строить стороны", "Сразу закрывать каждый угол"],
@@ -12962,7 +13396,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Против двух хоси: чёрные строят правую сторону и растут вместе",
+          "size": 19,
+          "black": ["pd", "pj", "pp"],
+          "white": ["dd", "dp"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Вы забыли последовательность, но помните план. Что делать?",
         "options": ["Сыграть по плану", "Вспоминать, пока не кончится время"],
@@ -13037,7 +13479,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Справа чёрное мойо, у белых углы. Граница мойо ещё открыта в углу",
+          "size": 19,
+          "black": ["nc", "jd", "pd", "pj", "jp", "pp", "nq"],
+          "white": ["fc", "qc", "dd", "cj", "dp", "fq"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "У соперника мойо на 60 пунктов. У вас на 20 очков больше, чем у него сейчас. Что делать?",
         "options": ["Уничтожить мойо целиком", "Уменьшить его и посчитать"],
@@ -13046,7 +13496,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Справа чёрное мойо, у белых углы. Граница мойо ещё открыта в углу",
+          "size": 19,
+          "black": ["nc", "jd", "pd", "pj", "jp", "pp", "nq"],
+          "white": ["fc", "qc", "dd", "cj", "dp", "fq"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Где в чужом мойо искать ход?",
         "options": ["Там, где вы и соперник хотите одного и того же пункта", "В самой середине"],
@@ -13117,7 +13575,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Когда-то так рано в угол не входили. Программа считает это обычным ходом",
+          "size": 19,
+          "black": ["pd", "pp"],
+          "white": ["dd", "dp"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Программа ставит ваш ход на 0,3 очка ниже лучшего. Что это значит для вас?",
         "options": ["Ход плохой, забыть", "Ход хороший, если вы понимаете, что дальше"],
@@ -13126,7 +13592,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Когда-то так рано в угол не входили. Программа считает это обычным ходом",
+          "size": 19,
+          "black": ["pd", "pp"],
+          "white": ["dd", "dp"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Вы увидели модный ход у сильных. С чего начать?",
         "options": ["Понять, на какой вопрос он отвечает", "Сыграть его сегодня же"],
@@ -13184,7 +13658,15 @@
     "extras": [
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Начало для тех, кто любит стороны: три хоси в ряд",
+          "size": 19,
+          "black": ["pd", "pj", "pp"],
+          "white": ["dd", "dp"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Вы трижды проиграли своим началом. Что сделать?",
         "options": ["Сменить начало", "Посмотреть, на каком ходу стало хуже"],
@@ -13193,7 +13675,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Начало для тех, кто любит стороны: три хоси в ряд",
+          "size": 19,
+          "black": ["pd", "pj", "pp"],
+          "white": ["dd", "dp"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Что записать после партии?",
         "options": ["Все ходы дебюта", "Один вопрос, на который не было ответа"],
@@ -13202,7 +13692,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Начало для тех, кто любит стороны: три хоси в ряд",
+          "size": 19,
+          "black": ["pd", "pj", "pp"],
+          "white": ["dd", "dp"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Соперник свернул с вашей дороги на пятом ходу. Что помогает?",
         "options": ["План начала", "Список вариантов"],
@@ -13353,7 +13851,25 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Знаменитая партия Сюсаку, 1846 год. Все смотрели вниз, на слабые камни",
+          "size": 19,
+          "black": [
+            "ja", "db", "jb", "qb", "fc", "jc", "kc", "pc", "ld", "md", "nd", "qd", "fe", "ke", "pe", "qe",
+            "pf", "qg", "rg", "sg", "oh", "sh", "mi", "pi", "qi", "ri", "oj", "qj", "pk", "qk", "pl", "rl",
+            "pm", "jn", "ln", "pn", "go", "lo", "no", "po", "cp", "ep", "hp", "lp", "op", "fq", "hq", "mq",
+            "nq", "oq", "pq", "gr", "nr", "or", "qr", "ns", "ps", "rs"
+          ],
+          "white": [
+            "ka", "la", "kb", "mb", "ob", "pb", "cc", "dc", "ic", "lc", "mc", "oc", "cf", "qf", "rf", "ng",
+            "og", "pg", "ph", "qh", "rh", "ni", "oi", "mj", "nj", "rj", "ck", "ok", "rk", "ol", "ql", "mm",
+            "om", "qm", "rm", "cn", "mn", "on", "io", "mo", "oo", "qo", "mp", "np", "pp", "qp", "gq", "iq",
+            "kq", "lq", "qq", "rq", "hr", "jr", "kr", "mr", "rr", "is", "ls"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Вы угадали пункт, но причину назвали другую. Что дальше?",
         "options": ["Засчитать и идти дальше", "Сравнить две причины"],
@@ -13527,7 +14043,15 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Партия двух мастеров, 245 ходов. Первое решение: белые закрывают край",
+          "size": 19,
+          "black": ["dc", "fd", "qd", "df", "ch", "eh", "fh", "di", "ei", "cj", "do", "cp", "fp", "gp", "hp", "pp"],
+          "white": ["oc", "kd", "ce", "dg", "dh", "bi", "ci", "fi", "bj", "cm", "em", "eq", "fq", "gq", "iq"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Какой ход партии разбирать первым?",
         "options": ["Последнюю мелкую ошибку в эндшпиле", "Место, где счёт резко изменился"],
@@ -13659,7 +14183,27 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Одно место из разбора. Белые впереди, сейчас их ход",
+          "size": 19,
+          "black": [
+            "ra", "cb", "db", "hb", "kb", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd",
+            "od", "pd", "qd", "ee", "le", "ne", "ef", "kf", "nf", "fg", "ig", "jg", "lg", "fh", "qh", "fi",
+            "gi", "ki", "oi", "pi", "cj", "gj", "hj", "kj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk",
+            "lk", "nk", "ol", "pl", "ql", "lm", "bn", "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp",
+            "np", "pp", "qp", "cq", "dq", "eq", "jq", "oq", "qq", "rq", "fr"
+          ],
+          "white": [
+            "eb", "fb", "gb", "jb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de",
+            "he", "me", "oe", "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di",
+            "hi", "ji", "ni", "dj", "fj", "lj", "oj", "ek", "gk", "mk", "ok", "rk", "gl", "ll", "ml", "nl",
+            "rl", "im", "km", "nm", "om", "pm", "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep",
+            "lp", "op", "rp", "bq", "fq", "gq", "iq", "cr", "gr"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "В партии новичка двадцать ошибок. Сколько показать?",
         "options": ["Все двадцать", "Две-три самые важные"],
@@ -13668,7 +14212,27 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Одно место из разбора. Белые впереди, сейчас их ход",
+          "size": 19,
+          "black": [
+            "ra", "cb", "db", "hb", "kb", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd",
+            "od", "pd", "qd", "ee", "le", "ne", "ef", "kf", "nf", "fg", "ig", "jg", "lg", "fh", "qh", "fi",
+            "gi", "ki", "oi", "pi", "cj", "gj", "hj", "kj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk",
+            "lk", "nk", "ol", "pl", "ql", "lm", "bn", "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp",
+            "np", "pp", "qp", "cq", "dq", "eq", "jq", "oq", "qq", "rq", "fr"
+          ],
+          "white": [
+            "eb", "fb", "gb", "jb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de",
+            "he", "me", "oe", "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di",
+            "hi", "ji", "ni", "dj", "fj", "lj", "oj", "ek", "gk", "mk", "ok", "rk", "gl", "ll", "ml", "nl",
+            "rl", "im", "km", "nm", "om", "pm", "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep",
+            "lp", "op", "rp", "bq", "fq", "gq", "iq", "cr", "gr"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "С чего начать разговор об ошибке?",
         "options": ["«Это плохой ход»", "«Что вы хотели здесь сделать?»"],
@@ -13833,7 +14397,33 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Конец партии мастеров. Сначала делим доску на области",
+          "size": 19,
+          "black": [
+            "da", "ea", "eb", "jb", "ob", "pb", "qb", "dc", "ec", "ic", "lc", "mc", "nc", "rc", "dd", "fd",
+            "gd", "hd", "ld", "pd", "qd", "rd", "de", "ee", "he", "ie", "je", "ke", "oe", "pe", "re", "cf",
+            "df", "rf", "fg", "hg", "rg", "sg", "eh", "fh", "hh", "ih", "kh", "lh", "mh", "sh", "di", "ei",
+            "gi", "ji", "ki", "qi", "ri", "si", "cj", "dj", "ej", "fj", "gj", "hj", "ij", "kj", "lj", "fk",
+            "jk", "al", "bl", "hl", "il", "kl", "am", "fm", "gm", "hm", "an", "bn", "cn", "hn", "ln", "mn",
+            "do", "ho", "io", "lo", "mo", "no", "po", "cp", "dp", "ep", "fp", "gp", "hp", "np", "op", "pp",
+            "rp", "sp", "cq", "kq", "lq", "nq", "oq", "qq", "sq", "cr", "dr", "kr", "mr", "rr", "cs", "ks",
+            "ls", "ss"
+          ],
+          "white": [
+            "ca", "bb", "cb", "db", "cc", "oc", "pc", "qc", "cd", "id", "jd", "kd", "md", "nd", "od", "ce",
+            "fe", "ge", "le", "ne", "qe", "bf", "ef", "ff", "gf", "hf", "if", "jf", "lf", "nf", "of", "pf",
+            "qf", "ag", "cg", "dg", "eg", "gg", "ig", "jg", "kg", "mg", "qg", "bh", "dh", "gh", "jh", "nh",
+            "qh", "rh", "bi", "ci", "li", "mi", "pi", "bj", "mj", "qj", "rj", "sj", "ak", "bk", "ck", "dk",
+            "ek", "gk", "hk", "ik", "lk", "cl", "el", "fl", "gl", "ll", "bm", "cm", "dm", "em", "km", "lm",
+            "mm", "dn", "fn", "gn", "in", "jn", "kn", "nn", "on", "pn", "qn", "eo", "jo", "ko", "oo", "qo",
+            "ro", "so", "ip", "kp", "lp", "mp", "qp", "dq", "eq", "fq", "gq", "hq", "iq", "jq", "mq", "er",
+            "jr", "ds", "es", "js"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Граница ещё не закрыта. Как считать спорные пункты?",
         "options": ["Все себе", "Пополам", "Все сопернику"],
@@ -13842,7 +14432,33 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Конец партии мастеров. Сначала делим доску на области",
+          "size": 19,
+          "black": [
+            "da", "ea", "eb", "jb", "ob", "pb", "qb", "dc", "ec", "ic", "lc", "mc", "nc", "rc", "dd", "fd",
+            "gd", "hd", "ld", "pd", "qd", "rd", "de", "ee", "he", "ie", "je", "ke", "oe", "pe", "re", "cf",
+            "df", "rf", "fg", "hg", "rg", "sg", "eh", "fh", "hh", "ih", "kh", "lh", "mh", "sh", "di", "ei",
+            "gi", "ji", "ki", "qi", "ri", "si", "cj", "dj", "ej", "fj", "gj", "hj", "ij", "kj", "lj", "fk",
+            "jk", "al", "bl", "hl", "il", "kl", "am", "fm", "gm", "hm", "an", "bn", "cn", "hn", "ln", "mn",
+            "do", "ho", "io", "lo", "mo", "no", "po", "cp", "dp", "ep", "fp", "gp", "hp", "np", "op", "pp",
+            "rp", "sp", "cq", "kq", "lq", "nq", "oq", "qq", "sq", "cr", "dr", "kr", "mr", "rr", "cs", "ks",
+            "ls", "ss"
+          ],
+          "white": [
+            "ca", "bb", "cb", "db", "cc", "oc", "pc", "qc", "cd", "id", "jd", "kd", "md", "nd", "od", "ce",
+            "fe", "ge", "le", "ne", "qe", "bf", "ef", "ff", "gf", "hf", "if", "jf", "lf", "nf", "of", "pf",
+            "qf", "ag", "cg", "dg", "eg", "gg", "ig", "jg", "kg", "mg", "qg", "bh", "dh", "gh", "jh", "nh",
+            "qh", "rh", "bi", "ci", "li", "mi", "pi", "bj", "mj", "qj", "rj", "sj", "ak", "bk", "ck", "dk",
+            "ek", "gk", "hk", "ik", "lk", "cl", "el", "fl", "gl", "ll", "bm", "cm", "dm", "em", "km", "lm",
+            "mm", "dn", "fn", "gn", "in", "jn", "kn", "nn", "on", "pn", "qn", "eo", "jo", "ko", "oo", "qo",
+            "ro", "so", "ip", "kp", "lp", "mp", "qp", "dq", "eq", "fq", "gq", "hq", "iq", "jq", "mq", "er",
+            "jr", "ds", "es", "js"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "У чёрных 58 очков, у белых 53, коми 6,5. Кто впереди?",
         "options": ["Чёрные", "Белые"],
@@ -13964,7 +14580,21 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Признак есть: чёрных держит одна тонкая связь",
+          "size": 19,
+          "black": [
+            "pa", "ra", "lb", "ob", "qb", "ic", "kc", "nc", "oc", "pc", "ie", "le", "me", "oe", "lf", "mf",
+            "ig", "ng", "og", "pg", "jh", "li", "mi", "oi"
+          ],
+          "white": [
+            "mb", "nb", "rb", "mc", "qc", "rc", "kd", "ld", "md", "qd", "ke", "qe", "kf", "of", "kg", "lg",
+            "mg", "qg", "qh"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Две минуты вы ищете приём и не видите ни одного признака. Что делать?",
         "options": ["Искать дальше", "Сыграть крупный ход в другом месте"],
@@ -14099,7 +14729,27 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Почти равная партия, ход 146. Белые торопятся начать бой в центре",
+          "size": 19,
+          "black": [
+            "ca", "bb", "db", "ib", "ob", "cc", "ic", "kc", "lc", "mc", "oc", "rc", "dd", "qd", "rd", "ce",
+            "de", "re", "cf", "qg", "lh", "nh", "oh", "qh", "ci", "di", "ii", "mi", "ri", "bj", "cj", "hj",
+            "ij", "rj", "ck", "gk", "pk", "rk", "bl", "el", "fl", "gl", "ll", "ml", "ql", "rl", "bm", "cm",
+            "dm", "em", "mm", "pm", "qm", "en", "fn", "mn", "nn", "qn", "no", "lp", "dq", "gq", "mq", "nq",
+            "oq", "pq", "qq", "br", "cr", "er", "fr", "gr"
+          ],
+          "white": [
+            "eb", "hb", "pb", "dc", "ec", "pc", "qc", "ed", "ld", "od", "pd", "ee", "he", "je", "ne", "qe",
+            "df", "dg", "mg", "bh", "dh", "gh", "mh", "ei", "fi", "hi", "ni", "qi", "dj", "ej", "gj", "oj",
+            "qj", "bk", "dk", "fk", "qk", "cl", "dl", "ol", "pl", "fm", "gm", "im", "km", "lm", "om", "gn",
+            "on", "pn", "rn", "do", "eo", "fo", "ko", "lo", "mo", "qo", "ro", "cp", "gp", "pp", "cq", "fq",
+            "hq", "kq", "lq", "hr", "mr", "nr", "or"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "У вас осталось пять минут. Где потратить две?",
         "options": ["На очевидный ответ в атари", "Перед ходом, который начинает бой"],
@@ -14108,7 +14758,27 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Почти равная партия, ход 146. Белые торопятся начать бой в центре",
+          "size": 19,
+          "black": [
+            "ca", "bb", "db", "ib", "ob", "cc", "ic", "kc", "lc", "mc", "oc", "rc", "dd", "qd", "rd", "ce",
+            "de", "re", "cf", "qg", "lh", "nh", "oh", "qh", "ci", "di", "ii", "mi", "ri", "bj", "cj", "hj",
+            "ij", "rj", "ck", "gk", "pk", "rk", "bl", "el", "fl", "gl", "ll", "ml", "ql", "rl", "bm", "cm",
+            "dm", "em", "mm", "pm", "qm", "en", "fn", "mn", "nn", "qn", "no", "lp", "dq", "gq", "mq", "nq",
+            "oq", "pq", "qq", "br", "cr", "er", "fr", "gr"
+          ],
+          "white": [
+            "eb", "hb", "pb", "dc", "ec", "pc", "qc", "ed", "ld", "od", "pd", "ee", "he", "je", "ne", "qe",
+            "df", "dg", "mg", "bh", "dh", "gh", "mh", "ei", "fi", "hi", "ni", "qi", "dj", "ej", "gj", "oj",
+            "qj", "bk", "dk", "fk", "qk", "cl", "dl", "ol", "pl", "fm", "gm", "im", "km", "lm", "om", "gn",
+            "on", "pn", "rn", "do", "eo", "fo", "ko", "lo", "mo", "qo", "ro", "cp", "gp", "pp", "cq", "fq",
+            "hq", "kq", "lq", "hr", "mr", "nr", "or"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Соперник ходит мгновенно. Как играть вам?",
         "options": ["Так же быстро", "В своём темпе"],
@@ -14208,7 +14878,27 @@
     "extras": [
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Пример. Первая партия, слово «чтение»: белые не заметили ответ 2",
+          "size": 19,
+          "black": [
+            "ra", "cb", "db", "hb", "kb", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd",
+            "od", "pd", "qd", "ee", "le", "ne", "ef", "kf", "nf", "fg", "ig", "jg", "lg", "fh", "qh", "fi",
+            "gi", "ki", "oi", "pi", "cj", "gj", "hj", "kj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk",
+            "lk", "nk", "ol", "pl", "ql", "lm", "bn", "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp",
+            "np", "pp", "qp", "cq", "dq", "eq", "jq", "oq", "qq", "rq", "fr"
+          ],
+          "white": [
+            "eb", "fb", "gb", "jb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de",
+            "he", "me", "oe", "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di",
+            "hi", "ji", "ni", "dj", "fj", "lj", "oj", "ek", "gk", "mk", "ok", "rk", "gl", "ll", "ml", "nl",
+            "rl", "im", "km", "nm", "om", "pm", "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep",
+            "lp", "op", "rp", "bq", "fq", "gq", "iq", "cr", "gr"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "В пяти партиях причины такие: чтение, спешка, чтение, счёт, чтение. С чего начать?",
         "options": ["Со всего понемногу", "С чтения"],
@@ -14217,7 +14907,27 @@
       },
       {
         "kind": "choice",
-        "position": { "text": "", "size": 9, "black": [], "white": [], "moves": [], "labels": {}, "marks": [] },
+        "position": {
+          "text": "Пример. Первая партия, слово «чтение»: белые не заметили ответ 2",
+          "size": 19,
+          "black": [
+            "ra", "cb", "db", "hb", "kb", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd",
+            "od", "pd", "qd", "ee", "le", "ne", "ef", "kf", "nf", "fg", "ig", "jg", "lg", "fh", "qh", "fi",
+            "gi", "ki", "oi", "pi", "cj", "gj", "hj", "kj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk",
+            "lk", "nk", "ol", "pl", "ql", "lm", "bn", "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp",
+            "np", "pp", "qp", "cq", "dq", "eq", "jq", "oq", "qq", "rq", "fr"
+          ],
+          "white": [
+            "eb", "fb", "gb", "jb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de",
+            "he", "me", "oe", "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di",
+            "hi", "ji", "ni", "dj", "fj", "lj", "oj", "ek", "gk", "mk", "ok", "rk", "gl", "ll", "ml", "nl",
+            "rl", "im", "km", "nm", "om", "pm", "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep",
+            "lp", "op", "rp", "bq", "fq", "gq", "iq", "cr", "gr"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
         "before": [],
         "question": "Как занятие лучше записать?",
         "options": ["«Играть внимательнее»", "«Десять задач на чтение каждый день»"],

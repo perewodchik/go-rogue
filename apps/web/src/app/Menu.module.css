@@ -10,6 +10,22 @@
   transition: transform var(--time-slide) cubic-bezier(0.3, 0.8, 0.3, 1);
 }
 
+/* Мягкая пелена под висячими плашками, когда страница прокручена ниже рисунка района. */
+@media (min-width: 761px) {
+  :global(body:not([data-art]):not([data-flying])) .menu::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 118px;
+    pointer-events: none;
+    background: linear-gradient(
+      var(--ground) 38%,
+      color-mix(in srgb, var(--ground) 82%, transparent) 68%,
+      transparent
+    );
+  }
+}
+
 .away {
   transform: translateY(-150px);
 }

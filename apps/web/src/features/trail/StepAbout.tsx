@@ -7,13 +7,22 @@ import styles from './StepAbout.module.css'
 /** Что внутри шага: чему научит урок, как играет соперник, кто в сцене. */
 export function StepAbout({ step }: { step: RouteStep }) {
   const { t } = useI18n()
-  if (step.kind === 'lesson')
+  if (step.kind === 'lesson') {
+    const lesson = findLesson(step.id)!
     return (
       <>
         <h3>{t(stepTitle(step))}</h3>
-        <p className={styles['soft']}>{t(findLesson(step.id)!.skill)}</p>
+        <p className={styles['soft']}>{t(lesson.skill)}</p>
+        {lesson.sources.length > 0 && (
+          <p className={styles['small']}>
+            {lesson.sources
+              .map((s) => (/^[A-Za-z0-9/%_-]+$/.test(s) ? decodeURIComponent(s) : t(s)))
+              .join(' · ')}
+          </p>
+        )}
       </>
     )
+  }
   if (step.kind === 'story')
     return (
       <div className={styles['row']}>

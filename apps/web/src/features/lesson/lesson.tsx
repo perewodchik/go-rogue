@@ -23,6 +23,7 @@ import { close, markFresh, open } from '../../nav/index.ts'
 import type { Desk } from '../../table/index.ts'
 import { CountedTopic } from './NamedTopic.tsx'
 import { runSteps } from './run-steps.ts'
+import { SourceNote } from './SourceNote.tsx'
 import { manualPage, type Step } from './teaching.ts'
 import { withDot } from './texts.ts'
 import styles from './lesson.module.css'
@@ -65,14 +66,23 @@ interface EndingProps extends Ending {
 async function showEnding(desk: Desk, stop: RouteStep, props: EndingProps): Promise<void> {
   const { fresh, next, topic, count } = props
   const { t } = i18n.now
+  const lesson = findLesson(stop.id)!
   const answer = await desk.ask({
     top: <LaidStone number={lessonNumber(stop)} />,
     mentor: { who: stop.district.teacher },
     // Все шаги пройдены, по кружкам к ним возвращаются.
     steps: { at: count, count },
     title: fresh ? t('Урок пройден') : t('Урок повторён'),
-    body: withDot(t(findLesson(stop.id)!.skill)),
-    foot: topic && (() => <CountedTopic brief topic={topic} />),
+    body: withDot(t(lesson.skill)),
+    foot:
+      topic || lesson.sources.length
+        ? () => (
+            <>
+              {topic && <CountedTopic brief topic={topic} />}
+              {lesson.sources.length > 0 && <SourceNote sources={lesson.sources} />}
+            </>
+          )
+        : undefined,
     links: [
       { choice: 'again', label: t('Пройти заново'), icon: 'again' },
       ...(topic ? [{ choice: 'alt', label: t('Страница учебника'), icon: 'page' } as const] : []),

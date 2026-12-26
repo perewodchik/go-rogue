@@ -16,7 +16,7 @@
       "black": ["qa", "ob", "rb", "sb", "oc", "pc", "qc", "rc"],
       "white": ["pa", "ra", "lb", "nb", "nc", "sc", "nd", "od", "pd", "qd", "rd"],
       "line": ["Bsa"],
-      "alternatives": [],
+      "alternatives": [["Bsd"]],
       "task": "Чёрные ходят. Снимите белый камень в углу",
       "source": "https://senseis.xmp.net/?BeginnerExercise49"
     }
@@ -125,7 +125,7 @@
       "black": ["aq", "cq", "ar", "cr", "cs"],
       "white": ["ao", "bo", "co", "dp", "dq", "dr", "ds"],
       "line": ["Bbp"],
-      "alternatives": [["Bbs"]],
+      "alternatives": [["Bbs"], ["Bcp"]],
       "task": "Чёрные ходят. Сделайте два глаза у левого края",
       "source": "https://senseis.xmp.net/?BeginnerExercise294"
     },

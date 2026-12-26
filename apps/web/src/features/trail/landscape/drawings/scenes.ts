@@ -15,6 +15,25 @@ import {
 } from './brush.ts'
 import { brokenFence } from './broken-fence.ts'
 import { goban } from './goban.ts'
+import {
+  anchor,
+  bell,
+  bookshelf,
+  buoy,
+  cairn,
+  clock,
+  compass,
+  ema,
+  fan,
+  incense,
+  kettle,
+  screen,
+  scrolls,
+  snowLantern,
+  stumpGoban,
+  toro,
+  tsukubai,
+} from './temple.ts'
 import { lantern, bowl, cup, cushion, pot, signpost, table } from './things.ts'
 import { bike, crate, crateBox, spool, vases } from './town.ts'
 
@@ -135,4 +154,21 @@ export const scenes: Record<string, () => Art> = {
     place(36, 0, 1, spool('#3E8F92', '#2C6E72')) +
     place(-18, -44, 1, spool('#7B5A78', '#5E4260')) +
     place(20, -42, 1, spool('#D98A9C', '#B96A7E')),
+  toro,
+  tsukubai,
+  bell,
+  cairn,
+  ema,
+  scrolls,
+  stumpGoban,
+  incense,
+  anchor,
+  buoy,
+  compass,
+  kettle,
+  snowLantern,
+  bookshelf,
+  clock,
+  screen,
+  fan,
 }

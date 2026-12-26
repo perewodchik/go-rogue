@@ -3,6 +3,7 @@ import type { Choice, SheetContent } from '../../table/index.ts'
 import { NamedTopic } from './NamedTopic.tsx'
 import { PlayOn } from './play-on.ts'
 import { PlayOnBar } from './PlayOnBar.tsx'
+import { SourceNote } from './SourceNote.tsx'
 import {
   type Answered,
   leaveFor,
@@ -31,10 +32,12 @@ export async function finishQuestion(
   mix?.onAnswer(result === 'clean')
   const topic = mix && topicOf(step)
   const game = played?.length ? new PlayOn(desk, step.position, played) : null
+  const sources = step.kind === 'solve' && step.source ? [step.source] : (context.lesson?.sources ?? [])
   const foot = (choose: (choice: Choice) => void) => (
     <>
       {topic ? <NamedTopic topic={topic} onRead={() => choose('page')} /> : sheet.foot?.(choose)}
       {game && <PlayOnBar game={game} />}
+      {sources.length > 0 && <SourceNote sources={sources} />}
     </>
   )
   const answer = await desk.ask({

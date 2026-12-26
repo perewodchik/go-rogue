@@ -4,7 +4,10 @@
     "name": "Чайная у станции",
     "stage": 0,
     "chapter": 0,
-    "people": ["mika", "goro"],
+    "people": [
+      "mika",
+      "goro"
+    ],
     "teacher": "goro",
     "scene": "tea",
     "picture": "place-tea",
@@ -228,7 +231,10 @@
     "name": "Старый рынок",
     "stage": 1,
     "chapter": 1,
-    "people": ["toma", "fumi"],
+    "people": [
+      "toma",
+      "fumi"
+    ],
     "teacher": "fumi",
     "scene": "market",
     "picture": "place-market",
@@ -514,7 +520,10 @@
     "name": "Бамбуковый храм",
     "stage": 2,
     "chapter": 2,
-    "people": ["ryoko", "enso"],
+    "people": [
+      "ryoko",
+      "enso"
+    ],
     "teacher": "ryoko",
     "scene": "temple",
     "picture": "place-temple",
@@ -691,7 +700,7 @@
     "branches": [
       {
         "at": "2.02",
-        "look": "tiles",
+        "look": "cairn",
         "title": "Пять и шесть",
         "stops": [
           {
@@ -704,7 +713,7 @@
       },
       {
         "at": "2.04",
-        "look": "pots",
+        "look": "scrolls",
         "title": "Ряд и угол",
         "stops": [
           {
@@ -717,7 +726,7 @@
       },
       {
         "at": "2.05",
-        "look": "masks",
+        "look": "toro",
         "title": "Группа L",
         "stops": [
           {
@@ -727,7 +736,7 @@
       },
       {
         "at": "2.09",
-        "look": "scales",
+        "look": "incense",
         "title": "Мир без глаз",
         "stops": [
           {
@@ -743,7 +752,7 @@
       },
       {
         "at": "2.12",
-        "look": "net",
+        "look": "ema",
         "title": "Угол и вброс",
         "stops": [
           {
@@ -756,7 +765,7 @@
       },
       {
         "at": "2.14",
-        "look": "board",
+        "look": "stumpGoban",
         "title": "Дочитать до конца",
         "stops": [
           {
@@ -769,7 +778,7 @@
       },
       {
         "at": "2.16",
-        "look": "ladder",
+        "look": "bell",
         "title": "Жить и считать",
         "stops": [
           {
@@ -782,7 +791,7 @@
       },
       {
         "at": "2.20",
-        "look": "bike",
+        "look": "tsukubai",
         "title": "Гонка дыханий",
         "stops": [
           {
@@ -798,7 +807,7 @@
       },
       {
         "at": "2.22",
-        "look": "tent",
+        "look": "sit",
         "title": "Первые ходы на 9×9",
         "stops": [
           {
@@ -814,7 +823,7 @@
       },
       {
         "at": "2.26",
-        "look": "masks",
+        "look": "eyes",
         "title": "Войти в чужое",
         "stops": [
           {
@@ -830,7 +839,7 @@
       },
       {
         "at": "2.33",
-        "look": "spools",
+        "look": "incense",
         "title": "Перед боссом",
         "stops": [
           {
@@ -848,7 +857,10 @@
     "name": "Порт",
     "stage": 3,
     "chapter": 3,
-    "people": ["zheng", "soyun"],
+    "people": [
+      "zheng",
+      "soyun"
+    ],
     "teacher": "soyun",
     "scene": "port",
     "picture": "place-port",
@@ -1051,7 +1063,7 @@
     "branches": [
       {
         "at": "3.02",
-        "look": "tiles",
+        "look": "anchor",
         "title": "Ещё раз угол",
         "stops": [
           {
@@ -1064,7 +1076,7 @@
       },
       {
         "at": "3.05",
-        "look": "pots",
+        "look": "buoy",
         "title": "Угол на пределе",
         "stops": [
           {
@@ -1077,7 +1089,7 @@
       },
       {
         "at": "3.07",
-        "look": "masks",
+        "look": "compass",
         "title": "Ближний бой",
         "stops": [
           {
@@ -1103,7 +1115,7 @@
       },
       {
         "at": "3.15",
-        "look": "scales",
+        "look": "anchor",
         "title": "Без подсказки темы",
         "stops": [
           {
@@ -1135,7 +1147,7 @@
       },
       {
         "at": "3.21",
-        "look": "board",
+        "look": "compass",
         "title": "9×9 всерьёз",
         "stops": [
           {
@@ -1177,7 +1189,7 @@
       },
       {
         "at": "3.31",
-        "look": "tiles",
+        "look": "buoy",
         "title": "Три угла",
         "stops": [
           {
@@ -1190,7 +1202,7 @@
       },
       {
         "at": "3.34",
-        "look": "ladder",
+        "look": "anchor",
         "title": "Гости в углу",
         "stops": [
           {
@@ -1213,7 +1225,7 @@
       },
       {
         "at": "3.37",
-        "look": "scales",
+        "look": "compass",
         "title": "Чей ход",
         "stops": [
           {
@@ -1231,46 +1243,168 @@
     "name": "Горная школа",
     "stage": 4,
     "chapter": 4,
-    "people": ["kei", "aoi"],
+    "people": [
+      "kei",
+      "aoi"
+    ],
     "teacher": "aoi",
     "scene": "school",
     "picture": "place-school",
     "steps": [
-      { "kind": "story", "id": "st-school", "title": "Снег на перевале" },
-      { "kind": "lesson", "id": "4.01" },
-      { "kind": "lesson", "id": "4.02" },
-      { "kind": "lesson", "id": "4.03" },
-      { "kind": "lesson", "id": "4.04" },
-      { "kind": "lesson", "id": "4.05" },
-      { "kind": "lesson", "id": "4.06" },
-      { "kind": "duel", "id": "kei", "title": "Глава первая: углы", "rival": "kei", "komi": 6.5, "size": 13 },
-      { "kind": "lesson", "id": "4.07" },
-      { "kind": "lesson", "id": "4.08" },
-      { "kind": "lesson", "id": "4.09" },
-      { "kind": "lesson", "id": "4.10" },
-      { "kind": "lesson", "id": "4.11" },
-      { "kind": "lesson", "id": "4.12" },
-      { "kind": "lesson", "id": "4.13" },
-      { "kind": "duel", "id": "nao5", "title": "Пятая встреча", "rival": "nao", "komi": 6.5, "size": 13 },
-      { "kind": "lesson", "id": "4.14" },
-      { "kind": "lesson", "id": "4.15" },
-      { "kind": "lesson", "id": "4.16" },
-      { "kind": "lesson", "id": "4.17" },
-      { "kind": "lesson", "id": "4.18" },
-      { "kind": "lesson", "id": "4.19" },
-      { "kind": "story", "id": "st-aoi", "title": "Вопрос на вопрос" },
-      { "kind": "lesson", "id": "4.20" },
-      { "kind": "lesson", "id": "4.21" },
-      { "kind": "lesson", "id": "4.22" },
-      { "kind": "lesson", "id": "4.23" },
-      { "kind": "duel", "id": "kei2", "title": "Полная доска", "rival": "kei", "komi": 6.5, "size": 19 },
-      { "kind": "lesson", "id": "4.24" },
-      { "kind": "lesson", "id": "4.25" },
-      { "kind": "lesson", "id": "4.26" },
-      { "kind": "lesson", "id": "4.27" },
-      { "kind": "lesson", "id": "4.28" },
-      { "kind": "lesson", "id": "4.29" },
-      { "kind": "lesson", "id": "4.30" },
+      {
+        "kind": "story",
+        "id": "st-school",
+        "title": "Снег на перевале"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.01"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.02"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.03"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.04"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.05"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.06"
+      },
+      {
+        "kind": "duel",
+        "id": "kei",
+        "title": "Глава первая: углы",
+        "rival": "kei",
+        "komi": 6.5,
+        "size": 13
+      },
+      {
+        "kind": "lesson",
+        "id": "4.07"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.08"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.09"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.10"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.11"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.12"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.13"
+      },
+      {
+        "kind": "duel",
+        "id": "nao5",
+        "title": "Пятая встреча",
+        "rival": "nao",
+        "komi": 6.5,
+        "size": 13
+      },
+      {
+        "kind": "lesson",
+        "id": "4.14"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.15"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.16"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.17"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.18"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.19"
+      },
+      {
+        "kind": "story",
+        "id": "st-aoi",
+        "title": "Вопрос на вопрос"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.20"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.21"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.22"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.23"
+      },
+      {
+        "kind": "duel",
+        "id": "kei2",
+        "title": "Полная доска",
+        "rival": "kei",
+        "komi": 6.5,
+        "size": 19
+      },
+      {
+        "kind": "lesson",
+        "id": "4.24"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.25"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.26"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.27"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.28"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.29"
+      },
+      {
+        "kind": "lesson",
+        "id": "4.30"
+      },
       {
         "kind": "duel",
         "id": "aoi",
@@ -1284,59 +1418,143 @@
     "branches": [
       {
         "at": "4.03",
-        "look": "scales",
+        "look": "kettle",
         "title": "Срочное или большое",
-        "stops": [{ "page": "urgent" }, { "page": "strong" }]
+        "stops": [
+          {
+            "page": "urgent"
+          },
+          {
+            "page": "strong"
+          }
+        ]
       },
       {
         "at": "4.06",
         "look": "sit",
         "title": "Прежде чем уйти",
-        "stops": [{ "page": "groups" }, { "page": "r-before" }]
+        "stops": [
+          {
+            "page": "groups"
+          },
+          {
+            "page": "r-before"
+          }
+        ]
       },
-      { "at": "4.07", "look": "net", "title": "Гость у вашего угла", "stops": [{ "page": "pincer" }] },
+      {
+        "at": "4.07",
+        "look": "snowLantern",
+        "title": "Гость у вашего угла",
+        "stops": [
+          {
+            "page": "pincer"
+          }
+        ]
+      },
       {
         "at": "4.11",
-        "look": "tiles",
+        "look": "bookshelf",
         "title": "Два других угла",
-        "stops": [{ "page": "komoku" }, { "page": "sansan" }]
+        "stops": [
+          {
+            "page": "komoku"
+          },
+          {
+            "page": "sansan"
+          }
+        ]
       },
-      { "at": "4.14", "look": "bowls", "title": "Сила издалека", "stops": [{ "page": "wall" }] },
+      {
+        "at": "4.14",
+        "look": "bowls",
+        "title": "Сила издалека",
+        "stops": [
+          {
+            "page": "wall"
+          }
+        ]
+      },
       {
         "at": "4.17",
-        "look": "masks",
+        "look": "snowLantern",
         "title": "Погоня с пользой",
-        "stops": [{ "page": "attack" }, { "page": "twice" }]
+        "stops": [
+          {
+            "page": "attack"
+          },
+          {
+            "page": "twice"
+          }
+        ]
       },
       {
         "at": "4.21",
-        "look": "pots",
+        "look": "kettle",
         "title": "Чужая сторона",
-        "stops": [{ "page": "invade" }, { "position": 9 }]
+        "stops": [
+          {
+            "page": "invade"
+          },
+          {
+            "position": 9
+          }
+        ]
       },
       {
         "at": "4.24",
-        "look": "scales",
+        "look": "bookshelf",
         "title": "Цена хода",
-        "stops": [{ "page": "price" }, { "problems": "4.24" }]
+        "stops": [
+          {
+            "page": "price"
+          },
+          {
+            "problems": "4.24"
+          }
+        ]
       },
       {
         "at": "4.26",
         "look": "count",
         "title": "По самому краю",
-        "stops": [{ "page": "hane1" }, { "problems": "4.26" }]
+        "stops": [
+          {
+            "page": "hane1"
+          },
+          {
+            "problems": "4.26"
+          }
+        ]
       },
       {
         "at": "4.28",
-        "look": "board",
+        "look": "snowLantern",
         "title": "Последний обход",
-        "stops": [{ "page": "monkey" }, { "problems": "4.28" }, { "page": "r-pass" }]
+        "stops": [
+          {
+            "page": "monkey"
+          },
+          {
+            "problems": "4.28"
+          },
+          {
+            "page": "r-pass"
+          }
+        ]
       },
       {
         "at": "4.30",
-        "look": "ladder",
+        "look": "kettle",
         "title": "Перед партией с Аои",
-        "stops": [{ "page": "ahead" }, { "page": "r-shape" }]
+        "stops": [
+          {
+            "page": "ahead"
+          },
+          {
+            "page": "r-shape"
+          }
+        ]
       }
     ]
   },
@@ -1345,39 +1563,136 @@
     "name": "Столичный салон",
     "stage": 5,
     "chapter": 5,
-    "people": ["viktor", "shizuka"],
+    "people": [
+      "viktor",
+      "shizuka"
+    ],
     "teacher": "viktor",
     "scene": "salon",
     "picture": "place-salon",
     "steps": [
-      { "kind": "story", "id": "st-salon", "title": "Первая доска" },
-      { "kind": "lesson", "id": "5.01" },
-      { "kind": "lesson", "id": "5.02" },
-      { "kind": "lesson", "id": "5.03" },
-      { "kind": "lesson", "id": "5.04" },
-      { "kind": "lesson", "id": "5.05" },
-      { "kind": "duel", "id": "viktor", "title": "Проба пера", "rival": "viktor", "komi": 6.5, "size": 19 },
-      { "kind": "lesson", "id": "5.06" },
-      { "kind": "lesson", "id": "5.07" },
-      { "kind": "lesson", "id": "5.08" },
-      { "kind": "lesson", "id": "5.09" },
-      { "kind": "lesson", "id": "5.10" },
-      { "kind": "lesson", "id": "5.11" },
-      { "kind": "lesson", "id": "5.12" },
-      { "kind": "duel", "id": "nao6", "title": "Шестая встреча", "rival": "nao", "komi": 6.5, "size": 19 },
-      { "kind": "lesson", "id": "5.13" },
-      { "kind": "lesson", "id": "5.14" },
-      { "kind": "lesson", "id": "5.15" },
-      { "kind": "lesson", "id": "5.16" },
-      { "kind": "lesson", "id": "5.17" },
-      { "kind": "lesson", "id": "5.18" },
-      { "kind": "story", "id": "st-shizuka", "title": "Вечер в салоне" },
-      { "kind": "lesson", "id": "5.19" },
-      { "kind": "lesson", "id": "5.20" },
-      { "kind": "lesson", "id": "5.21" },
-      { "kind": "lesson", "id": "5.22" },
-      { "kind": "lesson", "id": "5.23" },
-      { "kind": "lesson", "id": "5.24" },
+      {
+        "kind": "story",
+        "id": "st-salon",
+        "title": "Первая доска"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.01"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.02"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.03"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.04"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.05"
+      },
+      {
+        "kind": "duel",
+        "id": "viktor",
+        "title": "Проба пера",
+        "rival": "viktor",
+        "komi": 6.5,
+        "size": 19
+      },
+      {
+        "kind": "lesson",
+        "id": "5.06"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.07"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.08"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.09"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.10"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.11"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.12"
+      },
+      {
+        "kind": "duel",
+        "id": "nao6",
+        "title": "Шестая встреча",
+        "rival": "nao",
+        "komi": 6.5,
+        "size": 19
+      },
+      {
+        "kind": "lesson",
+        "id": "5.13"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.14"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.15"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.16"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.17"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.18"
+      },
+      {
+        "kind": "story",
+        "id": "st-shizuka",
+        "title": "Вечер в салоне"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.19"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.20"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.21"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.22"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.23"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.24"
+      },
       {
         "kind": "duel",
         "id": "viktor2",
@@ -1386,10 +1701,22 @@
         "komi": 6.5,
         "size": 19
       },
-      { "kind": "lesson", "id": "5.25" },
-      { "kind": "lesson", "id": "5.26" },
-      { "kind": "lesson", "id": "5.27" },
-      { "kind": "lesson", "id": "5.28" },
+      {
+        "kind": "lesson",
+        "id": "5.25"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.26"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.27"
+      },
+      {
+        "kind": "lesson",
+        "id": "5.28"
+      },
       {
         "kind": "duel",
         "id": "shizuka",
@@ -1405,73 +1732,157 @@
         "at": "5.02",
         "look": "sit",
         "title": "Точно ли угол жив",
-        "stops": [{ "page": "status" }, { "page": "r-groups" }]
+        "stops": [
+          {
+            "page": "status"
+          },
+          {
+            "page": "r-groups"
+          }
+        ]
       },
       {
         "at": "5.06",
-        "look": "net",
+        "look": "fan",
         "title": "Без камней на доске",
-        "stops": [{ "problems": "5.05" }, { "page": "three" }]
+        "stops": [
+          {
+            "problems": "5.05"
+          },
+          {
+            "page": "three"
+          }
+        ]
       },
       {
         "at": "5.08",
-        "look": "pots",
+        "look": "clock",
         "title": "Что можно отдать",
-        "stops": [{ "page": "worth" }, { "page": "give" }]
+        "stops": [
+          {
+            "page": "worth"
+          },
+          {
+            "page": "give"
+          }
+        ]
       },
       {
         "at": "5.09",
-        "look": "tiles",
+        "look": "screen",
         "title": "Лёгкая форма",
-        "stops": [{ "page": "contact" }, { "page": "good" }]
+        "stops": [
+          {
+            "page": "contact"
+          },
+          {
+            "page": "good"
+          }
+        ]
       },
       {
         "at": "5.12",
-        "look": "masks",
+        "look": "eyes",
         "title": "Куда гонит атари",
-        "stops": [{ "page": "side" }, { "page": "r-capture" }]
+        "stops": [
+          {
+            "page": "side"
+          },
+          {
+            "page": "r-capture"
+          }
+        ]
       },
       {
         "at": "5.15",
-        "look": "ladder",
+        "look": "bookshelf",
         "title": "Кто стоит на пути",
-        "stops": [{ "page": "ladder" }, { "page": "net" }]
+        "stops": [
+          {
+            "page": "ladder"
+          },
+          {
+            "page": "net"
+          }
+        ]
       },
       {
         "at": "5.17",
-        "look": "scales",
+        "look": "scrolls",
         "title": "Книжные ходы",
-        "stops": [{ "page": "pincer" }, { "page": "sansan" }]
+        "stops": [
+          {
+            "page": "pincer"
+          },
+          {
+            "page": "sansan"
+          }
+        ]
       },
       {
         "at": "5.20",
         "look": "bowls",
         "title": "Свои и чужие слабости",
-        "stops": [{ "page": "groups" }, { "page": "strong" }]
+        "stops": [
+          {
+            "page": "groups"
+          },
+          {
+            "page": "strong"
+          }
+        ]
       },
       {
         "at": "5.22",
-        "look": "board",
+        "look": "screen",
         "title": "Глубоко или с края",
-        "stops": [{ "page": "invade" }, { "position": 8 }]
+        "stops": [
+          {
+            "page": "invade"
+          },
+          {
+            "position": 8
+          }
+        ]
       },
       {
         "at": "5.24",
         "look": "sit",
         "title": "Разбор без обиды",
-        "stops": [{ "page": "r-loss" }, { "page": "attack" }]
+        "stops": [
+          {
+            "page": "r-loss"
+          },
+          {
+            "page": "attack"
+          }
+        ]
       },
       {
         "at": "5.26",
         "look": "count",
         "title": "Очки у самого края",
-        "stops": [{ "problems": "5.26" }, { "page": "hane1" }]
+        "stops": [
+          {
+            "problems": "5.26"
+          },
+          {
+            "page": "hane1"
+          }
+        ]
       },
       {
         "at": "5.28",
-        "look": "scales",
+        "look": "clock",
         "title": "Перед партией с Сидзукой",
-        "stops": [{ "page": "sente" }, { "page": "border" }]
+        "stops": [
+          {
+            "page": "sente"
+          },
+          {
+            "page": "border"
+          }
+        ]
       }
     ]
   },
@@ -1480,39 +1891,145 @@
     "name": "Верхний зал",
     "stage": 6,
     "chapter": 6,
-    "people": ["lin", "leon", "arata"],
+    "people": [
+      "lin",
+      "leon",
+      "arata"
+    ],
     "teacher": "lin",
     "scene": "hall",
     "picture": "place-hall",
     "steps": [
-      { "kind": "story", "id": "st-hall", "title": "Ключ от лестницы" },
-      { "kind": "lesson", "id": "6.01" },
-      { "kind": "lesson", "id": "6.02" },
-      { "kind": "lesson", "id": "6.03" },
-      { "kind": "lesson", "id": "6.04" },
-      { "kind": "lesson", "id": "6.05" },
-      { "kind": "duel", "id": "lin", "title": "Партия без эфира", "rival": "lin", "komi": 6.5, "size": 19 },
-      { "kind": "lesson", "id": "6.06" },
-      { "kind": "lesson", "id": "6.07" },
-      { "kind": "lesson", "id": "6.08" },
-      { "kind": "lesson", "id": "6.09" },
-      { "kind": "lesson", "id": "6.10" },
-      { "kind": "lesson", "id": "6.11" },
-      { "kind": "duel", "id": "leon", "title": "Умеренный риск", "rival": "leon", "komi": 6.5, "size": 19 },
-      { "kind": "lesson", "id": "6.12" },
-      { "kind": "lesson", "id": "6.13" },
-      { "kind": "lesson", "id": "6.14" },
-      { "kind": "lesson", "id": "6.15" },
-      { "kind": "duel", "id": "nao7", "title": "Седьмая встреча", "rival": "nao", "komi": 6.5, "size": 19 },
-      { "kind": "story", "id": "st-arata", "title": "Окно на восток" },
-      { "kind": "lesson", "id": "6.16" },
-      { "kind": "lesson", "id": "6.17" },
-      { "kind": "lesson", "id": "6.18" },
-      { "kind": "duel", "id": "lin2", "title": "Смена плана", "rival": "lin", "komi": 6.5, "size": 19 },
-      { "kind": "lesson", "id": "6.19" },
-      { "kind": "lesson", "id": "6.20" },
-      { "kind": "lesson", "id": "6.21" },
-      { "kind": "lesson", "id": "6.22" },
+      {
+        "kind": "story",
+        "id": "st-hall",
+        "title": "Ключ от лестницы"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.01"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.02"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.03"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.04"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.05"
+      },
+      {
+        "kind": "duel",
+        "id": "lin",
+        "title": "Партия без эфира",
+        "rival": "lin",
+        "komi": 6.5,
+        "size": 19
+      },
+      {
+        "kind": "lesson",
+        "id": "6.06"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.07"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.08"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.09"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.10"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.11"
+      },
+      {
+        "kind": "duel",
+        "id": "leon",
+        "title": "Умеренный риск",
+        "rival": "leon",
+        "komi": 6.5,
+        "size": 19
+      },
+      {
+        "kind": "lesson",
+        "id": "6.12"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.13"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.14"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.15"
+      },
+      {
+        "kind": "duel",
+        "id": "nao7",
+        "title": "Седьмая встреча",
+        "rival": "nao",
+        "komi": 6.5,
+        "size": 19
+      },
+      {
+        "kind": "story",
+        "id": "st-arata",
+        "title": "Окно на восток"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.16"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.17"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.18"
+      },
+      {
+        "kind": "duel",
+        "id": "lin2",
+        "title": "Смена плана",
+        "rival": "lin",
+        "komi": 6.5,
+        "size": 19
+      },
+      {
+        "kind": "lesson",
+        "id": "6.19"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.20"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.21"
+      },
+      {
+        "kind": "lesson",
+        "id": "6.22"
+      },
       {
         "kind": "duel",
         "id": "arata",
@@ -1526,57 +2043,120 @@
     "branches": [
       {
         "at": "6.02",
-        "look": "scales",
+        "look": "clock",
         "title": "Сколько стоит спокойствие",
-        "stops": [{ "page": "worth" }, { "page": "give" }]
+        "stops": [
+          {
+            "page": "worth"
+          },
+          {
+            "page": "give"
+          }
+        ]
       },
       {
         "at": "6.04",
-        "look": "tiles",
+        "look": "screen",
         "title": "Два дела сразу",
-        "stops": [{ "page": "contact" }, { "page": "good" }]
+        "stops": [
+          {
+            "page": "contact"
+          },
+          {
+            "page": "good"
+          }
+        ]
       },
       {
         "at": "6.07",
-        "look": "masks",
+        "look": "fan",
         "title": "Кто успеет раньше",
-        "stops": [{ "page": "race" }, { "page": "ko" }]
+        "stops": [
+          {
+            "page": "race"
+          },
+          {
+            "page": "ko"
+          }
+        ]
       },
       {
         "at": "6.09",
-        "look": "ladder",
+        "look": "scrolls",
         "title": "Вход и выход",
-        "stops": [{ "page": "invade" }, { "page": "sansan" }]
+        "stops": [
+          {
+            "page": "invade"
+          },
+          {
+            "page": "sansan"
+          }
+        ]
       },
       {
         "at": "6.10",
         "look": "bowls",
         "title": "Кто слабее",
-        "stops": [{ "page": "groups" }, { "page": "attack" }]
+        "stops": [
+          {
+            "page": "groups"
+          },
+          {
+            "page": "attack"
+          }
+        ]
       },
       {
         "at": "6.13",
-        "look": "board",
+        "look": "screen",
         "title": "Обещание очков",
-        "stops": [{ "page": "strong" }, { "page": "border" }]
+        "stops": [
+          {
+            "page": "strong"
+          },
+          {
+            "page": "border"
+          }
+        ]
       },
       {
         "at": "6.16",
         "look": "sit",
         "title": "Чужими глазами",
-        "stops": [{ "page": "side" }, { "page": "pincer" }]
+        "stops": [
+          {
+            "page": "side"
+          },
+          {
+            "page": "pincer"
+          }
+        ]
       },
       {
         "at": "6.18",
         "look": "count",
         "title": "Счёт до конца",
-        "stops": [{ "page": "hane1" }, { "page": "sente" }]
+        "stops": [
+          {
+            "page": "hane1"
+          },
+          {
+            "page": "sente"
+          }
+        ]
       },
       {
         "at": "6.21",
-        "look": "masks",
+        "look": "clock",
         "title": "Перед партией с Аратой",
-        "stops": [{ "page": "r-loss" }, { "page": "r-capture" }]
+        "stops": [
+          {
+            "page": "r-loss"
+          },
+          {
+            "page": "r-capture"
+          }
+        ]
       }
     ]
   }

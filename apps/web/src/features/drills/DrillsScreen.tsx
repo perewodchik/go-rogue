@@ -1,7 +1,7 @@
 // Задачи. Сверху то, что нужно сейчас, и что даст следующий урок. Ниже темы, позиции и старые сборники.
 import { districts, positions, problemCounts, route, topicGroups } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Columns, cx, Page } from '@tropa/ui'
+import { cx, Page } from '@tropa/ui'
 import { type ReactNode, useState } from 'react'
 import { getSaved, isDone, lessonOfPosition, type Saved } from '../../model/index.ts'
 import { chooseMain } from './choose-main.ts'
@@ -10,11 +10,6 @@ import { nextLesson } from './next-lesson.ts'
 import { PositionCard } from './TopicCard.tsx'
 import { TopicGroup } from './TopicGroup.tsx'
 import styles from './DrillsScreen.module.css'
-
-const COLUMNS = [
-  [1100, 3],
-  [680, 2],
-] as const
 
 /** courses: курсы другого экрана, их ставит app. */
 export function DrillsScreen({ courses }: { courses: ReactNode }) {
@@ -33,7 +28,7 @@ export function DrillsScreen({ courses }: { courses: ReactNode }) {
       <h2>{t('Курсы')}</h2>
       {courses}
       <h2>{t('По темам')}</h2>
-      <Columns widths={COLUMNS} items={groups} />
+      <div className={styles['topics']}>{groups}</div>
       <h2>{t('Доиграть позицию')}</h2>
       <Positions state={state} />
       <h2>{t('Старые сборники')}</h2>
