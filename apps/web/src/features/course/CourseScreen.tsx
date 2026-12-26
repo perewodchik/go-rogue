@@ -21,11 +21,11 @@ function Contents() {
         <Icon name="stepBack" />
         {t('Задачи')}
       </a>
-      <Card>
+      <header className={styles['intro']}>
         <h1>{t('Первые 20 ходов')}</h1>
-        <p className={styles['about']}>
-          {t('Как начать партию на большой доске. Шесть занятий, в каждом теория и практика.')}
-        </p>
+        <p>{t('Как начать партию на большой доске. Шесть занятий, в каждом теория и практика.')}</p>
+      </header>
+      <Card>
         <Lessons />
       </Card>
       <p className={styles['source']}>

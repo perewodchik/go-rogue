@@ -34,6 +34,18 @@
   color: var(--ink);
 }
 
+.intro h1 {
+  font-size: var(--t-title-xl);
+  line-height: 1.1;
+}
+
+.intro p {
+  max-width: 760px;
+  margin-top: var(--s-10);
+  font-size: var(--t-title-s);
+  line-height: 1.4;
+}
+
 .about,
 .source {
   color: var(--soft);
