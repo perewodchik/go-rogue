@@ -43,6 +43,20 @@ test('Замечание 7: разделы без «#», обновление с
   expect(failed).toEqual([])
 })
 
+test('Замечание 99: адрес урока /trail/0.02 без «#» открывает урок и переживает обновление', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('tropa.v1', JSON.stringify({ v: 1, done: { 'st-arrive': 1, '0.01': 1 } }))
+  })
+  await page.goto(`${server.url}trail/0.02`)
+  await expect(page.locator('[data-sheet] h2')).toContainText('Захват')
+  await page.reload()
+  await expect(page.locator('[data-sheet] h2')).toContainText('Захват')
+  await at(page, '/trail/0.02')
+  expect(failed).toEqual([])
+})
+
 test('Замечание 7: картинки и шрифты на глубоком адресе на месте', async ({ page }) => {
   await page.goto(`${server.url}trail/market`)
   await page.getByRole('main').waitFor()

@@ -26,6 +26,8 @@ test.each([
   ['/index.html', './'],
   ['/trail', './'],
   ['/trail/temple', '../'],
+  ['/trail/2.12', '../'],
+  ['/trail/temple/2.12', '../../'],
   ['/trail/', '../'],
   ['/g/k7m2xq9fbd', '../'],
   ['/book/manual/c2', '../../'],

@@ -61,10 +61,10 @@ function findFile(base: string, path: string): Found | null {
   return stats.isFile() ? { real, rel, type, stats } : null
 }
 
-/** Адрес вида /trail/temple: на нём ту же страницу рисует приложение. Возвращает путь от него к корню. */
+/** Адрес вида /trail/temple или /trail/2.12: ту же страницу рисует приложение. Путь от него к корню. */
 function rootFrom(path: string): string | null {
   const [first, ...rest] = path.slice(1).split('/')
-  const isPage = PAGES.includes(first!) && rest.every((part) => /^[\w%-]*$/.test(part))
+  const isPage = PAGES.includes(first!) && rest.every((part) => /^(?:[\w%-]*|\d+\.\d+)$/.test(part))
   return isPage ? '../'.repeat(rest.length) || './' : null
 }
 

@@ -82,7 +82,7 @@ write(join(OUT, 'config.json'), {
     },
     { src: '^/api(?:/.*)?$', dest: '/api' },
     { handle: 'filesystem' },
-    { src: `^/(?:${PAGES.join('|')})(?:/[\\w%-]*)*$`, dest: '/index.html' },
+    { src: `^/(?:${PAGES.join('|')})(?:/(?:[\\w%-]*|\\d+\\.\\d+))*$`, dest: '/index.html' },
   ],
 })
 console.log(`Готово: ${OUT}`)
