@@ -69,8 +69,10 @@ export const setOffer = (part: Partial<OfferTerms>): void =>
     return { offer: isUsual ? { ...next, komi: null } : next }
   })
 
-export const usualKomi = ({ rules, handicap }: Terms): number =>
-  handicap > 0 ? 0.5 : rules === 'japanese' ? 6.5 : 7.5
+const KOMI: Record<string, number> = { japanese: 6.5, korean: 6.5, nz: 7, ing: 8 }
+/** Коми, которое OGS ставит сам. С форой по силе она ещё неизвестна: это коми без форы. */
+export const usualKomi = ({ rules, handicap }: { rules: string; handicap: number }): number =>
+  handicap > 0 ? 0.5 : (KOMI[rules] ?? 7.5)
 
 /** То же, но так, чтобы бот согласился. Сам выбор не меняется: другой бот может и согласиться. */
 export function fitBot(bot: OgsBot, terms: Terms, rank: number): Terms {
@@ -89,6 +91,7 @@ export function fitBot(bot: OgsBot, terms: Terms, rank: number): Terms {
 const ANY = 1000
 const NEAR = 4
 /** Тело заявки или вызова. */
+/** Без форы цвет выпадает случайно. С форой чёрными играет тот, кто слабее. */
 export function gameBody(terms: Terms & Partial<OfferTerms>, rank: number, time?: OgsTime | null): object {
   const { size, pace, color, rules, handicap, ranked, komi = null, isNear, title } = terms
   const clock = time ?? clockFor(pace)
@@ -96,7 +99,7 @@ export function gameBody(terms: Terms & Partial<OfferTerms>, rank: number, time?
     initialized: false,
     min_ranking: isNear ? Math.max(0, Math.floor(rank) - NEAR) : -ANY,
     max_ranking: isNear ? Math.ceil(rank) + NEAR : ANY,
-    challenger_color: color === 'B' ? 'black' : color === 'W' ? 'white' : 'automatic',
+    challenger_color: color === 'B' ? 'black' : color === 'W' ? 'white' : handicap ? 'automatic' : 'random',
     rengo_auto_start: 0,
     invite_only: false,
     game: {

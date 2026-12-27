@@ -173,6 +173,8 @@ const feedback = {
     <circle cx={16} cy={17} r={4.5} />,
   ),
   enlarge: drawn(32, 3, path('M19 5h8v8M13 27H5v-8M27 5l-9 9M5 27l9-9')),
+  plus: drawn(24, 3.2, path('M12 5v14M5 12h14')),
+  person: drawn(24, 2.6, <circle cx={12} cy={8} r={4} />, path('M4.5 20c0-4 3-6.5 7.5-6.5s7.5 2.5 7.5 6.5')),
   close: drawn(32, 3, path('M8 8l16 16M24 8L8 24')),
   save: drawn(32, 3, path('M16 5v15M9.5 14l6.5 6.5 6.5-6.5M5 27h22')),
   done: drawn(32, 3, path('M7 17l6 6 12-14')),

@@ -10,6 +10,7 @@ import { Bots } from './Bots.tsx'
 import styles from './OgsDraft.module.css'
 import { People } from './People.tsx'
 import { Side } from './Side.tsx'
+import { Start } from './Start.tsx'
 import { Started } from './Started.tsx'
 import type { OgsUser } from '../core/types.ts'
 import type { Target } from './target.ts'
@@ -38,6 +39,7 @@ export default function OgsDraft({ past }: OgsDraftProps) {
       {isLogged && <Started />}
       <div className={styles['hall']} data-guest={!isLogged || undefined}>
         <div className={styles['list']}>
+          {isLogged && <Start onChoose={choose} />}
           <People choice={choice} onChoose={choose} />
           <Bots choice={choice} onChoose={choose} />
           <div className={styles['past']}>{past(isLogged ? user : null, <Account />)}</div>

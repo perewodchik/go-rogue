@@ -48,7 +48,7 @@ const side = (color: Color, name: string) => (
 const SIDES = [
   { value: 'B', label: side('B', 'Чёрные') },
   { value: 'W', label: side('W', 'Белые') },
-  { value: '', label: 'Любой' },
+  { value: '', label: 'Случайно' },
 ] as const
 const RULES = [
   { value: 'japanese', label: 'Японские' },

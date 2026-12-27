@@ -32,6 +32,8 @@ test('видно, кто ищет партию, и можно согласить
   const offer = panel(page, 'Заявка')
   await expect(offer.getByText('Белые', { exact: true })).toBeVisible()
   await expect(offer.getByText('Китайские')).toBeVisible()
+  for (const fact of [/Коми\s*7,5/, /Рейтинг\s*Да/])
+    await expect(offer.locator('dl > div').filter({ hasText: fact })).toBeVisible()
   await offer.getByRole('button', { name: 'Сыграть' }).click()
   await expect(new Table(page).sheet.getByText('Ваш ход.')).toBeVisible()
   expect(ogs.asked).toContain('POST /api/v1/challenges/61/accept/')
@@ -54,7 +56,7 @@ test('своя заявка со своими условиями, отмена �
   await pick(page, 'Китайские')
   await expect(own.getByRole('group', { name: 'Коми' })).toContainText('7,5')
   await own.getByRole('group', { name: 'Коми' }).getByRole('button', { name: 'Меньше' }).click()
-  await button(page, 'Создать заявку').click()
+  await own.getByRole('button', { name: 'Создать' }).click()
   await expect(page.getByText('Ждём соперника')).toBeVisible()
   expect(ogs.sent).toMatchObject({
     challenger_color: 'black',
@@ -68,7 +70,7 @@ test('своя заявка со своими условиями, отмена �
 
   // По дню на ход ждать не надо: заявка висит сама.
   await pick(page, 'День')
-  await button(page, 'Создать заявку').click()
+  await own.getByRole('button', { name: 'Создать' }).click()
   await expect(page.getByText('Заявка создана, ждать не нужно')).toBeVisible()
   expect(ogs.sent).toMatchObject({
     game: { time_control_parameters: { system: 'simple', per_move: 86_400 } },
@@ -188,8 +190,8 @@ test('телефон: условия в листе снизу, ожидание 
   ogs.decline('No', 'other')
   await button(page, 'Понятно').click()
   await expect(button(page, 'Понятно')).toHaveCount(0)
-  await button(page, 'Своя заявка').click()
-  await sheet.getByRole('button', { name: 'Создать заявку' }).click()
+  await button(page, 'Создать заявку').click()
+  await sheet.getByRole('button', { name: 'Создать' }).click()
   await sheet.getByRole('button', { name: 'Закрыть' }).click()
   ogs.accept()
   await expect(new Table(page).sheet.getByText('Ходит Boris.')).toBeVisible()
@@ -200,7 +202,7 @@ test('телефон: лист закрывается, если потянуть
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })
   const page = await context.newPage()
   await enter(page, site)
-  await button(page, 'Своя заявка').tap()
+  await button(page, 'Создать заявку').tap()
   const sheet = page.getByRole('dialog', { name: 'Условия партии' })
   await expect(sheet).toBeVisible()
   const { x, y, width } = (await sheet.boundingBox())!

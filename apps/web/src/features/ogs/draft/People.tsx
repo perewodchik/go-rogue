@@ -11,25 +11,11 @@ import { timeText } from './words.ts'
 
 const SHOWN = 5
 export function People({ choice, onChoose }: ListProps) {
-  const isLogged = useOgs((state) => state.isLogged)
   const rows = useRows()
   const [isWhole, setWhole] = useState(false)
-  const pick = (kind: 'own' | 'call', name: string) => (
-    <Button aria-pressed={choice.kind === kind} onClick={() => onChoose({ kind })}>
-      {name}
-    </Button>
-  )
   return (
     <section className={styles['people']} aria-label="Ищут партию">
-      <header>
-        <h2>Ищут партию</h2>
-        {isLogged && (
-          <div>
-            {pick('own', 'Своя заявка')}
-            {pick('call', 'Позвать по нику')}
-          </div>
-        )}
-      </header>
+      <h2>Ищут партию</h2>
       {rows?.length ? (
         <ul>
           {(isWhole ? rows : rows.slice(0, SHOWN)).map((offer) => (

@@ -2,12 +2,10 @@
 import { Button, NoteBox, TextInput } from '@tropa/ui'
 import { type ReactNode, useState } from 'react'
 import { makeOffer } from '../core/offers.ts'
-import { findRival } from '../core/seek.ts'
 import { useOgs } from '../core/session.ts'
 import { gameBody, NEWCOMER, setOffer, TITLE, useChoice, usualKomi } from './choice.ts'
 import { Panel } from './Panel.tsx'
 import { Count, Line, Pick, TermsRows } from './Rows.tsx'
-import styles from './Setup.module.css'
 import type { Wait } from './use-wait.ts'
 import { komiText } from './words.ts'
 
@@ -16,16 +14,11 @@ export function OwnOffer({ wait }: { wait: Wait }) {
   const rank = useOgs(({ user }) => user?.rank ?? NEWCOMER)
   const isOffline = useOgs(({ status }) => status !== 'on')
   const [isSent, setSent] = useState(false)
-  const { pace, size } = offer
-  const isLive = pace !== 'correspondence'
-  const isLocked = isOffline || wait.isBusy
+  const isLive = offer.pace !== 'correspondence'
   const make = async () => {
     setSent(false)
     const isMade = await wait.start('Ждём соперника', () => makeOffer(null, gameBody(offer, rank), isLive))
     setSent(isMade && !isLive)
-  }
-  const find = () => {
-    if (isLive) void wait.start('Ищем соперника', () => findRival({ n: size, speed: pace }))
   }
   return (
     <Panel
@@ -36,20 +29,9 @@ export function OwnOffer({ wait }: { wait: Wait }) {
       buttons={
         <>
           {isSent && <NoteBox small>Заявка создана, ждать не нужно</NoteBox>}
-          <div className={styles['buttons']}>
-            <Button variant="primary" wide disabled={isLocked} onClick={() => void make()}>
-              Создать заявку
-            </Button>
-            {isLive && (
-              <Button
-                disabled={isLocked}
-                title="OGS сам найдёт соперника на этой доске. Цвет, правила и фору выберет он."
-                onClick={find}
-              >
-                Подобрать
-              </Button>
-            )}
-          </div>
+          <Button variant="primary" wide disabled={isOffline || wait.isBusy} onClick={() => void make()}>
+            Создать
+          </Button>
         </>
       }
     >
@@ -88,7 +70,7 @@ export function OfferRows({ children }: { children?: ReactNode }) {
       <TermsRows terms={offer} onChange={setOffer}>
         <Count
           label="Коми"
-          text={offer.handicap < 0 ? 'По силе' : komiText(komi)}
+          text={komiText(komi, offer.handicap)}
           canLess={isOwn && komi > 0.5}
           canMore={isOwn && komi < 20.5}
           onStep={(by) => setOffer({ komi: komi + by })}

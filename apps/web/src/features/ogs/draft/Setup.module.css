@@ -153,16 +153,6 @@
   background: var(--paper);
 }
 
-.buttons {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--s-10);
-}
-
-.buttons > :only-child {
-  grid-column: 1 / -1;
-}
-
 .waiting {
   display: flex;
   align-items: center;

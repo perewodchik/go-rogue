@@ -1,3 +1,4 @@
+import { usualKomi } from './choice.ts'
 import type { Offer } from '../core/offers.ts'
 import { Refusal } from '../core/seek.ts'
 import type { OgsTime, Pace } from '../core/types.ts'
@@ -37,7 +38,9 @@ export const paceText: Record<Pace, string> = {
 }
 export const handicapText = (n: number): string =>
   n < 0 ? 'По силе' : n === 0 ? 'Нет' : n === 1 ? 'Без коми' : n < 5 ? `${n} камня` : `${n} камней`
-export const komiText = number
+/** Фору по силе OGS посчитает, когда сядут за доску, и коми тогда будет другое. */
+export const komiText = (komi: number, handicap: number): string =>
+  number(komi) + (handicap < 0 ? ' без форы' : '')
 
 const RULES: Record<string, string> = {
   japanese: 'Японские',
@@ -48,14 +51,15 @@ const RULES: Record<string, string> = {
   ing: 'Инга',
 }
 /** Всё, на что соглашаешься. */
-export function offerFacts({ rules, handicap, komi, color, ranked, time }: Offer): [string, string][] {
+export function offerFacts(offer: Offer): [string, string][] {
+  const { rules, handicap, komi, color, ranked, time } = offer
   return [
     ['Время', timeText(time)],
-    ['Ваш цвет', color === 'B' ? 'Чёрные' : color === 'W' ? 'Белые' : 'Решит OGS'],
+    ['Ваш цвет', color === 'B' ? 'Чёрные' : color === 'W' ? 'Белые' : 'Случайно'],
     ['Правила', RULES[rules] ?? rules],
     ['Фора', handicapText(handicap)],
-    ['Коми', komi === null ? 'Обычное' : number(komi)],
-    ['Рейтинг', ranked ? 'Изменится' : 'Не изменится'],
+    ['Коми', komi === null ? komiText(usualKomi(offer), handicap) : number(komi)],
+    ['Рейтинг', ranked ? 'Да' : 'Нет'],
   ]
 }
 
