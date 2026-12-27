@@ -1,6 +1,6 @@
 // Об условиях партии: с кем, на какой доске, до чего играют.
 import { type District, districts, type PersonId, positions } from '@tropa/content'
-import type { Color } from '@tropa/go'
+import type { Color, Point } from '@tropa/go'
 import { currentDistrict, findStep, getSaved, type OpenGame, openGame } from '../../model/index.ts'
 import type { Activity, FreeTerms, StartPosition } from '../../nav/index.ts'
 
@@ -41,6 +41,9 @@ export interface Terms {
   start: StartPosition | null
   district: Pick<District, 'id' | 'scene'>
   stored: StoredTerms
+  /** Симуляция в «Разработке»: не пишет в прогресс и историю партий. */
+  simulated?: boolean
+  onDone?: (again: boolean) => void
 }
 
 export const DEFAULT_KOMI = 6.5
@@ -159,6 +162,24 @@ export function rematch({ id, rival, size, stored, start, district }: Terms): Ac
   }
   return start ? { kind: 'position', index: positionIndex(id)! } : { kind: 'step', step: id }
 }
+/** Место за столом для симуляции в «Разработке»: настоящая партия без записи в прогресс. */
+export function simSeat(
+  options: FreeTerms & { log?: { c: Color; p: Point | null }[]; onDone?: (again: boolean) => void },
+): Seat {
+  const { log, onDone, ...rest } = options
+  const terms: Terms = { ...freeTerms(rest), simulated: true, ...(onDone && { onDone }) }
+  if (!log?.length) return { terms, saved: null }
+  return {
+    terms,
+    saved: {
+      D: { ...terms.stored },
+      ho: terms.handicap,
+      log: log.map((move) => ({ ...move })),
+      help: { tea: 3, sand: 3, fan: 3 },
+    },
+  }
+}
+
 /** Номер позиции из учебника: pos-3. */
 export function positionIndex(id: string): number | null {
   const found = /^pos-(\d+)$/.exec(id)

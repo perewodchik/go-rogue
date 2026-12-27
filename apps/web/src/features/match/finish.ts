@@ -40,6 +40,14 @@ export function finishMatch(match: Match, score: Score | null): Outcome {
   const { terms, me } = game
   const { won, tie, margin } = resultOf(match, score)
   const outcome = { won, tie, margin, score, sum: sumOf(match, score, won) }
+  if (terms.simulated)
+    return {
+      ...outcome,
+      handicap: '',
+      note: won ? nextNote(getSaved(), terms.rival) : undefined,
+      signed: false,
+      cleared: false,
+    }
   const handicap = tie ? '' : countResult(match, won)
   const index = positionIndex(terms.id)
   addGame({

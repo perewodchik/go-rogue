@@ -20,9 +20,10 @@ export function App() {
   const { lang } = useI18n()
   const isDebug = useDebug()
   const { route, activity, visit, sitting } = usePlace()
+  const inDevMatch = route.screen === 'dev' && route.tool === 'match' && !!route.page
   return (
     <>
-      <Menu hidden={!!activity} />
+      <Menu hidden={!!activity || inDevMatch} />
       <main
         key={`${visit} ${lang}`}
         className={cx(styles['frame'], route.screen === 'trail' && styles['whole'])}

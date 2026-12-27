@@ -1,5 +1,6 @@
 export { type Choice, Desk, type RightAnswer, type SheetContent } from './desk.ts'
 export type * from './insight.ts'
+export { Cheer } from './Cheer.tsx'
 export { clockText } from './clock-text.ts'
 export { currentDesk, watchDesk } from './current.ts'
 export { LangPicker } from './LangPicker.tsx'

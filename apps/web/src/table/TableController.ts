@@ -216,6 +216,7 @@ export class TableController {
     const { waiting } = this
     if (!point || !waiting) return
     this.waiting = null
+    this.cursor = null
     this.aim()
     this.scene?.ghost(null)
     note('stone', { point, color: waiting.color })
@@ -246,6 +247,18 @@ export class TableController {
     const within = (value: number, from: number, to: number) => Math.min(to, Math.max(from, value))
     this.cursor = pointAt(within(x + dx, x0, x1), within(y + dy, y0, y1))
     this.scene?.ghost(this.cursor, this.waiting?.color ?? 'B')
+    return this.cursor
+  }
+  /** Ставит прицел в пункт без немедленного хода (для подтверждения кнопкой на телефоне). */
+  aimAt(point: Point | null): Point | null {
+    if (!this.waiting) return null
+    const color = this.waiting.color
+    if (point && color && this.board.refusal(color, point)) return this.cursor
+    this.cursor = point
+    this.scene?.ghost(point, color ?? 'B')
+    return point
+  }
+  get aimed(): Point | null {
     return this.cursor
   }
   chooseCursor(): boolean {

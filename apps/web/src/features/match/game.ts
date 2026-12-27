@@ -94,6 +94,7 @@ export class Game {
 
   save(): void {
     const { terms, handicap, log, help } = this
+    if (terms.simulated) return
     saveOpenGame(terms.seat, {
       D: { ...terms.stored },
       ho: handicap,

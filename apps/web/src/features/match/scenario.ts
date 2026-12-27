@@ -14,12 +14,12 @@ import { showResult } from './result.tsx'
 import { rivalTurn } from './rival-turn.ts'
 
 export async function playMatch(match: Match): Promise<void> {
-  const { id } = match.game.terms
-  setDuelRecord(id, duelRecord(getSaved(), id))
+  const { id, simulated } = match.game.terms
+  if (!simulated) setDuelRecord(id, duelRecord(getSaved(), id))
   tellStart(match)
   sitDown(match)
   const score = await play(match)
-  saveOpenGame(match.game.terms.seat, null)
+  if (!simulated) saveOpenGame(match.game.terms.seat, null)
   await showResult(match, finishMatch(match, score))
 }
 

@@ -45,6 +45,7 @@ export async function showResult(match: Match, outcome: Outcome): Promise<void> 
 }
 
 function leave({ game: { terms } }: Match, again: boolean): void {
+  if (terms.onDone) return terms.onDone(again)
   if (!again) return close(terms.free || terms.start ? undefined : { screen: 'trail' })
   close()
   open(rematch(terms))
