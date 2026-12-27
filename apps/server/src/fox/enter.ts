@@ -46,7 +46,7 @@ function readPass({ type, body }: Frame): Pass | undefined {
   const code = answer.signed(1)
   if (code || !uid || !token.length) throw new FoxRefusal(code === WRONG_PASSWORD ? 'password' : 'refused')
   const name = account.text(2).trim() || account.text(3).trim()
-  return { uid, token, user: { name, grade: account.has(4) ? account.signed(4) : null, bot: false } }
+  return { uid, token, user: { name, grade: account.has(4) ? account.signed(4) : null, bot: false, uid } }
 }
 
 function readGateway({ type, body }: Frame): Address | undefined {

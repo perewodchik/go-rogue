@@ -27,6 +27,8 @@ export interface PastPage {
 }
 export interface PastSource {
   page(name: string, after: string | null): Promise<PastPage>
+  /** С чего начать, если номер игрока известен: искать его по нику не придётся. */
+  first(id: number): string
   /** Запись партии в SGF. */
   record(id: string): Promise<string>
 }

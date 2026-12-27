@@ -91,7 +91,7 @@
 | `POST /api/ogs/logout` | | `{}` |
 | `POST /api/ogs/ask` | `{ method, path, body? }` | `{ status, answer }`, запрос к OGS от имени вошедшего, только из короткого списка |
 | `POST /api/fox/do` | `{ type, … }`: `find { hall }`, `stop`, `move { k, p }`, `pass { k }`, `count { k }`, `answer { yes }`, `undo { k }`, `draw { k }`, `reply { yes }` (ответ на просьбу соперника), `resign` | `{}`, что вышло, видно в потоке |
-| `GET /api/fox/games?name&after` | | `FoxPast`: законченные партии игрока по нику, по сто штук. `after` это `more` из прошлого ответа. Входить не нужно |
+| `GET /api/fox/games?name&uid&after` | | `FoxPast`: законченные партии игрока по нику или номеру аккаунта `uid`, по сто штук. Ники недавних аккаунтов сайт Fox не находит, поэтому свои партии просим по номеру. `after` это `more` из прошлого ответа. Входить не нужно |
 | `GET /api/fox/record?id` | | `{ sgf }`, запись партии из этого списка |
 
 `type` в `/do`: `move { p }`, `pass`, `resign`, `undo`, `undo-yes`, `undo-no`, `dead { p }`, `agree`, `resume`, `say { t }`, `again`, `cancel` (отменить приглашение). `k` это число ходов, которое видел игрок.

@@ -7,10 +7,6 @@
   gap: var(--s-20);
 }
 
-.play {
-  display: contents;
-}
-
 .pane h1 {
   font-size: var(--t-title-l);
 }
@@ -293,39 +289,38 @@
   transform-origin: left;
 }
 
-/* Поиск справа и на виду, пока листают партии. */
+/* Поиск или вход справа и на виду, всё остальное слева одно под другим. */
 .wide {
   --card-pad: var(--s-20) var(--s-24) var(--s-24);
 
+  grid-template-rows: repeat(3, auto) 1fr;
   grid-template-columns: minmax(0, 1fr) 480px;
-  gap: var(--s-24);
+  gap: var(--s-20) var(--s-24);
+}
+
+.wide > * {
+  grid-column: 1;
+}
+
+.wide > :first-child {
+  position: sticky;
+  top: 20px;
+  grid-row: 1 / 5;
+  grid-column: 2;
 }
 
 .wide h1 {
   font-size: var(--t-title-s);
 }
 
-.wide .play {
-  display: grid;
-  grid-row: 1;
-  grid-column: 2;
-  gap: var(--s-14);
+/* Слева места много: пояснения в два столбца. */
+.wide .hints {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-14) var(--s-24);
 }
 
-/* До входа справа только сам вход, пояснения под поиском партий. */
-@media (min-width: 981px) {
-  .wide.guest {
-    grid-template-rows: repeat(3, auto) 1fr;
-  }
-
-  .wide.guest .play {
-    display: contents;
-  }
-
-  .wide.guest .play > :first-child {
-    grid-row: 1 / 5;
-    grid-column: 2;
-  }
+.wide .hints > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 @media (max-width: 1239px) {
@@ -335,25 +330,28 @@
 
   .wide {
     grid-template-columns: minmax(0, 1fr) 440px;
-    gap: var(--s-20);
+    column-gap: var(--s-20);
   }
 }
 
 @media (max-width: 980px) {
   .wide {
+    grid-template-rows: none;
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .wide .play {
+  .wide > :first-child {
+    position: static;
+    grid-row: auto;
     grid-column: 1;
-  }
-
-  .wide > :last-child {
-    grid-row: 2;
   }
 }
 
 @media (max-width: 760px) {
+  .wide .hints {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .pane {
     --card-pad: var(--s-20) var(--s-16) var(--s-24);
 

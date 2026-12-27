@@ -36,7 +36,7 @@
   }
 }
 
-/* Одним столбцом: с кем играть, условия, потом законченные и чужие партии. */
+/* Одним столбцом. Условия партии выезжают листом, а гостю сверху предлагают войти. */
 @media (max-width: 980px) {
   .hall {
     grid-template-columns: minmax(0, 1fr);
@@ -47,18 +47,13 @@
   }
 
   .side {
-    position: static;
-    order: 1;
-    scroll-margin-top: 110px;
+    display: contents;
   }
 
   .hall[data-guest] .side {
+    position: static;
+    display: block;
     order: -1;
-  }
-
-  .past,
-  .past ~ * {
-    order: 2;
   }
 }
 
@@ -70,9 +65,5 @@
   .ogs,
   .hall {
     gap: var(--s-14);
-  }
-
-  .side {
-    scroll-margin-top: 12px;
   }
 }

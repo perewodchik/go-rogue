@@ -153,3 +153,66 @@ test('гость видит заявки, но играть может толь�
   await expect(page.getByRole('heading', { name: 'Партия с живым человеком' })).toBeVisible()
   await expect(button(page, 'Сыграть')).toHaveCount(0)
 })
+
+test('телефон: условия в листе снизу, ожидание сворачивается в полоску', async ({ page, site }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  const ogs = await enter(page, site)
+  const sheet = page.getByRole('dialog', { name: 'Условия партии' })
+  const address = page.url()
+  await button(page, /Kohai/).click()
+  await expect(sheet.getByRole('button', { name: 'Сыграть' })).toBeInViewport()
+  // «Назад» закрывает лист, а страница остаётся.
+  await page.goBack()
+  await expect(sheet).toBeHidden()
+  expect(page.url()).toBe(address)
+
+  await button(page, 'Позвать по нику').click()
+  await sheet.getByLabel('Ник на OGS').fill('boris')
+  await sheet.getByRole('button', { name: 'Найти' }).click()
+  await expect(sheet.getByRole('button', { name: 'Позвать Boris' })).toBeInViewport()
+  await page.mouse.click(195, 8)
+  await expect(sheet).toBeHidden()
+  // Найденный игрок не забыт.
+  await button(page, 'Позвать по нику').click()
+  await sheet.getByRole('button', { name: 'Позвать Boris' }).click()
+  await expect(sheet.getByText('Зовём Boris')).toBeVisible()
+  await sheet.getByRole('button', { name: 'Закрыть' }).click()
+  await expect(button(page, 'Отменить')).toBeInViewport()
+
+  // Пока ждём, можно посмотреть другого, а полоска вернёт к своему.
+  await panel(page, 'Боты').getByRole('button', { name: /Spoon/ }).click()
+  await page.keyboard.press('Escape')
+  await button(page, /Зовём Boris/).click()
+  await expect(sheet.getByRole('heading', { name: 'Позвать игрока' })).toBeVisible()
+  await sheet.getByRole('button', { name: 'Закрыть' }).click()
+  ogs.decline('No', 'other')
+  await button(page, 'Понятно').click()
+  await expect(button(page, 'Понятно')).toHaveCount(0)
+  await button(page, 'Своя заявка').click()
+  await sheet.getByRole('button', { name: 'Создать заявку' }).click()
+  await sheet.getByRole('button', { name: 'Закрыть' }).click()
+  ogs.accept()
+  await expect(new Table(page).sheet.getByText('Ходит Boris.')).toBeVisible()
+  await expect(sheet).toBeHidden()
+})
+
+test('телефон: лист закрывается, если потянуть его вниз', async ({ browser, site }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true })
+  const page = await context.newPage()
+  await enter(page, site)
+  await button(page, 'Своя заявка').tap()
+  const sheet = page.getByRole('dialog', { name: 'Условия партии' })
+  await expect(sheet).toBeVisible()
+  const { x, y, width } = (await sheet.boundingBox())!
+  const cdp = await context.newCDPSession(page)
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', by = 0) =>
+    cdp.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: type === 'touchEnd' ? [] : [{ x: x + width / 2, y: y + 14 + by }],
+    })
+  await touch('touchStart')
+  for (const by of [20, 60, 110, 160]) await touch('touchMove', by)
+  await touch('touchEnd')
+  await expect(sheet).toBeHidden()
+  await context.close()
+})

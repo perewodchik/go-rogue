@@ -1,0 +1,66 @@
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialog);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgb(15 20 30 / 36%);
+}
+
+.veil[hidden] {
+  display: none;
+}
+
+.sheet {
+  width: min(560px, 100%);
+  max-height: calc(100% - 28px);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border-radius: var(--r-28) var(--r-28) 0 0;
+  background: var(--paper);
+  scrollbar-width: none;
+  animation: rise var(--time-move) ease-out;
+}
+
+.sheet:focus {
+  outline: 0;
+}
+
+@keyframes rise {
+  from {
+    translate: 0 80px;
+    opacity: 0;
+  }
+}
+
+/* За неё тянут вниз. Нажатие тоже закрывает. */
+.handle {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-raised);
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 28px;
+  background: var(--paper);
+  touch-action: none;
+}
+
+.handle::before {
+  content: '';
+  width: 44px;
+  height: 5px;
+  border-radius: var(--r-6);
+  background: var(--line);
+}
+
+/* Карточка в листе своих краёв не имеет. */
+.sheet > section {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.sheet > section > header {
+  padding-top: var(--s-4);
+}

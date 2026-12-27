@@ -104,7 +104,10 @@ export interface Api {
   'POST /api/fox/forget': Route<Nothing, Nothing>
   'POST /api/fox/logout': Route<Nothing, Nothing>
   'POST /api/fox/do': Route<FoxAction, Nothing>
-  /** Законченные партии любого игрока: ?name=ник&after=номер. Входить для этого не надо. */
+  /**
+   * Законченные партии любого игрока: ?name=ник или uid=номер аккаунта, after=номер партии.
+   * Входить для этого не надо.
+   */
   'GET /api/fox/games': Route<null, FoxPast>
   /** Запись одной партии: ?id=номер. */
   'GET /api/fox/record': Route<null, { sgf: string }>

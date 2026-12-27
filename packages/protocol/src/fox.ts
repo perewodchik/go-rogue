@@ -31,6 +31,8 @@ export interface FoxPlayer {
   /** Сила в счёте Fox: 0 это 18 кю, 18 это 1 дан. */
   grade: number | null
   bot: boolean
+  /** Номер аккаунта. Знаем только свой, после входа. */
+  uid?: number
 }
 /** Сколько осталось игроку, в секундах. */
 export interface FoxTime {
@@ -115,6 +117,8 @@ export interface FoxPastGame {
 }
 /** Партии игрока, новые сверху. */
 export interface FoxPast {
+  /** Номер аккаунта: по нему спрашивают продолжение. */
+  uid: number
   /** Как Fox пишет этот ник. */
   name: string
   games: FoxPastGame[]

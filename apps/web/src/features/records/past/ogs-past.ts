@@ -95,5 +95,6 @@ export const ogsPast: PastSource = {
       more: next ? `${player.id}:${Number(page ?? 1) + 1}` : null,
     }
   },
+  first: (id) => `${id}:1`,
   record: async (id) => (await ask(`games/${id}/sgf`)).text(),
 }

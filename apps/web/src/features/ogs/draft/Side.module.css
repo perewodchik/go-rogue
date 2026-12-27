@@ -1,0 +1,45 @@
+/* Полоска висит над меню, а в конце страницы для неё оставлено место. */
+.place {
+  order: 3;
+  height: 64px;
+}
+
+.strip {
+  position: fixed;
+  right: 100px;
+  bottom: calc(var(--foot) + 14px);
+  left: 24px;
+  z-index: var(--z-tray);
+  max-width: 560px;
+  border-radius: var(--r-16);
+  background: var(--paper);
+  box-shadow:
+    0 0 0 var(--ring-3) var(--accent),
+    0 var(--lift-5) 0 var(--edge);
+}
+
+.strip > div {
+  background: none;
+}
+
+.flaw {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-12);
+  padding: var(--s-10) var(--s-10) var(--s-10) var(--s-16);
+  line-height: 1.25;
+}
+
+.flaw button {
+  flex: none;
+}
+
+@media (max-width: 760px) {
+  .strip {
+    right: 12px;
+    bottom: calc(var(--foot) + 12px);
+    left: 12px;
+    max-width: none;
+  }
+}

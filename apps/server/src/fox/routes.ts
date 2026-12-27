@@ -63,8 +63,10 @@ export function foxRoutes({ foxes, foxWeb, limit }: Services): Routes<FoxEndpoin
     'GET /api/fox/games': async ({ query, ip }) => {
       need(foxWeb, 'none', 404)
       limit(`fox-web:${ip}`, 60, 60)
-      const [name, after] = [query.get('name'), query.get('after')]
-      need(isLine(name, 64) && (after === null || isNumber(after)), 'json')
+      const [name, uid, after] = [query.get('name'), query.get('uid'), query.get('after')]
+      need(after === null || isNumber(after), 'json')
+      if (isNumber(uid)) return foxWeb.games(Number(uid), after)
+      need(isLine(name, 64), 'json')
       return foxWeb.games(name.trim(), after)
     },
     'GET /api/fox/record': async ({ query, ip }) => {

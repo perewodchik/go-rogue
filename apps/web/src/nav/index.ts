@@ -1,4 +1,5 @@
 export { fullAddress, hrefOf, readAddress } from './address-bar.ts'
+export { useBack } from './back.ts'
 export { escape, useEscape } from './escape.ts'
 export {
   arrive,

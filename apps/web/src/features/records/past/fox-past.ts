@@ -18,13 +18,20 @@ const toGame = ({ id, n, komi, players: { B, W }, count, result, at }: FoxPastGa
   count,
 })
 
-/** Браузеру сайт Fox не отвечает, поэтому спрашивает наш сервер. */
+/**
+ * Браузеру сайт Fox не отвечает, поэтому спрашивает наш сервер.
+ * after: «номер аккаунта:номер последней партии».
+ */
 export const foxPast: PastSource = {
   async page(name, after) {
-    const past = await request('GET /api/fox/games', undefined, {
-      query: { name, after: after ?? undefined },
-    })
-    return { ...past, games: past.games.map(toGame) }
+    const [uid, last] = after ? after.split(':') : []
+    const past = await request('GET /api/fox/games', undefined, { query: { name, uid, after: last } })
+    return {
+      name: past.name || name,
+      games: past.games.map(toGame),
+      more: past.more && `${past.uid}:${past.more}`,
+    }
   },
+  first: (id) => `${id}:0`,
   record: async (id) => (await request('GET /api/fox/record', undefined, { query: { id } })).sgf,
 }

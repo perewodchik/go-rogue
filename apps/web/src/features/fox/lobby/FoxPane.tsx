@@ -14,7 +14,7 @@ const isInside = (status: FoxStatus) => status === 'on' || status === 'lost'
 
 export interface FoxPaneProps {
   /** Карточка законченных партий. Входить для неё не надо. */
-  past(name: string): ReactNode
+  past(name: string, uid?: number): ReactNode
   /** Партии слева во всю высоту, всё остальное справа узким столбцом. */
   isWide?: boolean
 }
@@ -42,16 +42,17 @@ export function FoxPane({ past, isWide }: FoxPaneProps) {
         )}
       </Closed>
     )
-  if (isInside(view.status))
+  if (isInside(view.status)) {
+    const { name = '', uid } = view.user ?? {}
     return (
       <div className={pane}>
-        <div className={styles['play']}>
-          <SearchCard view={view} />
-          <HowItGoes />
-        </div>
-        {past(view.user?.name ?? '')}
+        <SearchCard view={view} />
+        {isWide && past(name, uid)}
+        <HowItGoes isOpen={isWide} />
+        {!isWide && past(name, uid)}
       </div>
     )
+  }
   if (!isSafeSite())
     return (
       <Closed more={past('')}>
@@ -61,11 +62,9 @@ export function FoxPane({ past, isWide }: FoxPaneProps) {
       </Closed>
     )
   return (
-    <div className={cx(pane, styles['guest'])}>
-      <div className={styles['play']}>
-        <LoginCard view={view} />
-        <BeforeLogin />
-      </div>
+    <div className={pane}>
+      <LoginCard view={view} />
+      <BeforeLogin />
       {past('')}
     </div>
   )

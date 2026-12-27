@@ -15,6 +15,7 @@ const ENDS = [
 /** Партия с номером 1000 + k, новые первыми. */
 const game = (k: number) => ({
   chessid: String(1000 + k),
+  blackuid: FOX_UID,
   blacknick: '小狐',
   blackenname: 'tester',
   blackdan: 20,
@@ -34,6 +35,8 @@ export class FakeFoxWeb {
   readonly heard: string[] = []
   /** Сайт сломался. */
   isBroken = false
+  /** Партий ещё не играли. */
+  isEmpty = false
   private readonly server: Server
 
   private constructor() {
@@ -63,7 +66,7 @@ export class FakeFoxWeb {
     }
     if (pathname.endsWith('/YHWQFetchChessList')) {
       const last = Number(query.get('lastCode')) || Infinity
-      const all = Array.from({ length: ALL }, (_, i) => game(ALL - i))
+      const all = Array.from({ length: this.isEmpty ? 0 : ALL }, (_, i) => game(ALL - i))
       return { result: 0, chesslist: all.filter(({ chessid }) => Number(chessid) < last).slice(0, PAGE) }
     }
     return query.get('chessid') === '1' ? { result: 101200, chess: '' } : { result: 0, chess: SGF }

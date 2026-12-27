@@ -11,7 +11,7 @@ test('вход, залы и выход', async () => {
   await tab.until(({ status, flaw }) => status === 'off' && flaw === 'password')
   await tab.login()
   const { user, halls, step } = await tab.until(({ status }) => status === 'on')
-  expect(user).toEqual({ name: '小狐', grade: 20, bot: false })
+  expect(user).toEqual({ name: '小狐', grade: 20, bot: false, uid: 501 })
   expect(step).toBeNull()
   // Залы без часов, с захватом и со ставками не показываем.
   expect(halls.map(({ id, n, people }) => [id, n, people])).toEqual([

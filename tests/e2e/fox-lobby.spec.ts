@@ -23,10 +23,15 @@ test('вошли: свои партии уже в списке, чужая от�
   await expect(rows).toHaveCount(10)
   await expect(rows.first()).toContainText('Победа')
   await expect(rows.nth(1)).toContainText('Поражение')
+  // Себя ищем по номеру аккаунта: ники недавних аккаунтов сайт Fox не находит.
+  expect(web.heard.filter((url) => url.includes('personal_info'))).toEqual([])
   await games.getByRole('button', { name: 'Показать ещё' }).click()
   await expect(rows).toHaveCount(20)
 
   await games.getByRole('button', { name: 'Чужие партии' }).click()
+  await games.getByLabel('Ник или ссылка на партию').fill('nobody')
+  await games.getByRole('button', { name: 'Показать', exact: true }).click()
+  await expect(games.getByText(/Такого ника на Fox нет.*попробуйте ссылку/)).toBeVisible()
   await games.getByLabel('Ник или ссылка на партию').fill('https://h5.foxwq.com/x.html?chessid=1130')
   await games.getByRole('button', { name: 'Показать', exact: true }).click()
   const { sheet } = new Table(page)

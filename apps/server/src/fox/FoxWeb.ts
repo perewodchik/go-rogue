@@ -19,14 +19,12 @@ export class FoxWeb {
     this.site = site
   }
 
-  /** after: номер партии, после которой продолжать. */
-  async games(name: string, after: string | null): Promise<FoxPast> {
-    const player = await this.ask('getFechInfo/wxnseed/txwq_fetch_personal_info', {
-      srcuid: '0',
-      username: name,
-    })
-    const uid = Number(player['uid'])
-    need(uid > 0, 'fox_unknown', 404)
+  /**
+   * who: ник или номер аккаунта. Ники недавних аккаунтов сайт Fox не находит, а партии по номеру отдаёт.
+   * after: номер партии, после которой продолжать.
+   */
+  async games(who: string | number, after: string | null): Promise<FoxPast> {
+    const { uid, name } = typeof who === 'number' ? { uid: who, name: '' } : await this.find(who)
     const { chesslist } = await this.ask('yehuDiamond/chessbook_local/YHWQFetchChessList', {
       srcuid: '0',
       dstuid: String(uid),
@@ -38,10 +36,21 @@ export class FoxWeb {
     const list = Array.isArray(chesslist) ? chesslist.filter(isRaw) : []
     const last = list.at(-1)?.['chessid']
     return {
-      name: line(player['username']) || name,
+      uid,
+      name: name || nameIn(list, uid),
       games: list.flatMap(readGame),
       more: list.length >= PAGE && typeof last === 'string' ? last : null,
     }
+  }
+
+  private async find(name: string): Promise<{ uid: number; name: string }> {
+    const player = await this.ask('getFechInfo/wxnseed/txwq_fetch_personal_info', {
+      srcuid: '0',
+      username: name,
+    })
+    const uid = Number(player['uid'])
+    need(uid > 0, 'fox_unknown', 404)
+    return { uid, name: line(player['username']) || name }
   }
 
   async record(id: string): Promise<string> {
@@ -61,10 +70,18 @@ export class FoxWeb {
   }
 }
 
+const nameOf = (raw: Raw, side: 'black' | 'white') => line(raw[`${side}nick`]) || line(raw[`${side}enname`])
+/** Как игрок подписан в своих партиях. */
+function nameIn(list: Raw[], uid: number): string {
+  const [last] = list
+  if (!last) return ''
+  return nameOf(last, Number(last['whiteuid']) === uid ? 'white' : 'black')
+}
+
 function readGame(raw: Raw): FoxPastGame[] {
   const number = (name: string) => Number(raw[name]) || 0
   const player = (side: 'black' | 'white'): FoxPlayer => ({
-    name: line(raw[`${side}nick`]) || line(raw[`${side}enname`]),
+    name: nameOf(raw, side),
     grade: typeof raw[`${side}dan`] === 'number' ? number(`${side}dan`) : null,
     bot: false,
   })

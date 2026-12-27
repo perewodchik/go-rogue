@@ -44,18 +44,33 @@ export function Panel({ label, title, about, photo, children, buttons, wait }: P
   )
 }
 
-function WaitingLine({ waiting, onStop }: { waiting: Waiting; onStop(): void }) {
+interface WaitingLineProps {
+  waiting: Waiting
+  onStop(): void
+  /** Вернуться к условиям, на которых ждём. */
+  onOpen?: () => void
+}
+export function WaitingLine({ waiting, onStop, onOpen }: WaitingLineProps) {
   const [passed, setPassed] = useState('0:00')
   useEffect(() => {
     const timer = setInterval(() => setPassed(clockText((Date.now() - waiting.since) / 1000)), 500)
     return () => clearInterval(timer)
   }, [waiting])
+  const text = (
+    <>
+      <b>{waiting.text}</b>
+      <span aria-hidden>{passed}</span>
+    </>
+  )
   return (
     <div className={styles['waiting']} role="status">
-      <p>
-        <b>{waiting.text}</b>
-        <span aria-hidden>{passed}</span>
-      </p>
+      {onOpen ? (
+        <button type="button" className={styles['open']} onClick={onOpen}>
+          {text}
+        </button>
+      ) : (
+        <p>{text}</p>
+      )}
       <Button onClick={onStop}>Отменить</Button>
     </div>
   )

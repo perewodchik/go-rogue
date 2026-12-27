@@ -10,22 +10,28 @@ import { DAY, type Past, pasts } from '../past/past.ts'
 import styles from './GamesDraft.module.css'
 import { gameIn, isOddLink, openLink } from './links.ts'
 
+const FOX_HINT = '. Fox находит по нику не всех, попробуйте ссылку на партию.'
+
 export interface GamesDraftProps {
   from: PastServer
   /** Ник вошедшего. Пустой: гость. */
   own: string
+  /** Его номер там: по нему партии находятся всегда, а по нику не всегда. */
+  id?: number | undefined
   /** Кто вошёл и кнопка «Выйти». */
   account?: ReactNode
 }
-export function GamesDraft({ from, own, account }: GamesDraftProps) {
+export function GamesDraft({ from, own, id, account }: GamesDraftProps) {
   const past = pasts[from]
   const { asked, found, busy, flaw } = useStore(past.state)
   const [isOther, setOther] = useState(!!asked && asked !== own)
   const isSearch = isOther || !own
   const needsOwn = !isSearch && asked !== own && !busy && !flaw
   useEffect(() => {
-    if (needsOwn) void past.find(own)
-  }, [past, own, needsOwn])
+    if (needsOwn) void past.find(own, id)
+  }, [past, own, id, needsOwn])
+  // Вошли, вышли или сменили список: прежняя ошибка уже не о том.
+  useEffect(() => () => past.state.setState({ flaw: '' }), [past, own, isSearch])
   // Вернулись из партии: список на месте, новые партии подставятся сами.
   useEffect(() => void past.refresh(), [past])
   const whose = isSearch ? (found && asked !== own ? `Партии: ${found.name}` : 'Чужие партии') : 'Мои партии'
@@ -35,16 +41,13 @@ export function GamesDraft({ from, own, account }: GamesDraftProps) {
       <header>
         <h2>{own ? whose : isShown ? whose : 'Посмотреть партии'}</h2>
         {!isSearch && account}
-        {own && (
-          <Button onClick={() => (past.state.setState({ flaw: '' }), setOther(!isOther))}>
-            {isOther ? 'Мои партии' : 'Чужие партии'}
-          </Button>
-        )}
+        {own && <Button onClick={() => setOther(!isOther)}>{isOther ? 'Мои партии' : 'Чужие партии'}</Button>}
       </header>
       {isSearch && <Search from={from} past={past} isBusy={!!busy} />}
       {flaw && (
-        <NoteBox small tone="bad" role="alert">
+        <NoteBox small role="alert">
           {flaw}
+          {isSearch && from === 'fox' && /ника/.test(flaw) && FOX_HINT}
         </NoteBox>
       )}
       {isShown ? (
@@ -53,7 +56,7 @@ export function GamesDraft({ from, own, account }: GamesDraftProps) {
         busy === 'list' && <p className={styles['empty']}>Загружаем партии…</p>
       )}
       {!isShown && !busy && flaw && !isSearch && (
-        <Button onClick={() => void past.find(own)}>Попробовать ещё раз</Button>
+        <Button onClick={() => void past.find(own, id)}>Попробовать ещё раз</Button>
       )}
     </section>
   )
@@ -100,7 +103,10 @@ function List({ past }: { past: Past }) {
   const { found, shown, busy } = useStore(past.state)
   if (!found) return null
   const games = found.games.slice(0, shown)
-  if (!games.length) return <p className={styles['empty']}>Законченных партий пока нет.</p>
+  if (!games.length)
+    return (
+      <p className={styles['empty']}>Законченных партий пока нет. Как только сыграете, они появятся здесь.</p>
+    )
   return (
     <>
       <ul>

@@ -108,11 +108,12 @@
   .people header > div {
     display: grid;
     flex: 1 0 100%;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: 1fr 1fr;
   }
 
   .people header button {
     padding-inline: var(--s-4);
+    white-space: nowrap;
     font-size: var(--t-small);
   }
 
@@ -124,5 +125,15 @@
 
   .tags {
     display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .people header > div {
+    grid-template-columns: auto auto;
+  }
+
+  .people header button {
+    font-size: var(--t-caption);
   }
 }

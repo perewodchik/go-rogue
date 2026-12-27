@@ -15,6 +15,8 @@ const SHOWN = 10
 interface PastState {
   /** Как просили ник, чьи партии в found. */
   asked: string
+  /** Номер игрока, если его знали заранее. */
+  id: number | undefined
   /** null: ещё не искали. */
   found: PastPage | null
   /** Сколько партий на экране: остальные уже пришли и ждут. */
@@ -27,6 +29,7 @@ interface PastState {
 export class Past {
   readonly state: StoreApi<PastState> = createStore(() => ({
     asked: '',
+    id: undefined,
     found: null,
     shown: SHOWN,
     busy: null,
@@ -38,19 +41,23 @@ export class Past {
     this.source = source
   }
 
-  find(name: string): Promise<void> {
+  private first(name: string, id: number | undefined) {
+    return this.source.page(name, id ? this.source.first(id) : null)
+  }
+  /** id: номер игрока, если известен. */
+  find(name: string, id?: number): Promise<void> {
     return this.work('list', async () => {
-      const found = await this.source.page(name, null)
-      this.state.setState({ asked: name, found, shown: SHOWN })
+      const found = await this.first(name, id)
+      this.state.setState({ asked: name, id, found, shown: SHOWN })
     })
   }
 
   /** Список уже на экране: новые партии подставятся в него сами, без ожидания. */
   async refresh(): Promise<void> {
-    const { asked, found, shown } = this.state.getState()
+    const { asked, id, found, shown } = this.state.getState()
     // Долистали до старых партий: не сбиваем.
     if (!found || shown > SHOWN) return
-    const fresh = await this.source.page(asked, null).catch(() => null)
+    const fresh = await this.first(asked, id).catch(() => null)
     // Пока спрашивали, список сменили или дочитали дальше.
     if (fresh && this.state.getState().found === found) this.state.setState({ found: fresh })
   }

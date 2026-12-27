@@ -25,8 +25,14 @@ export const DEV_TOOLS: readonly DevTool[] = [
       <LobbyDraft
         page={page}
         noServer={<FriendPane />}
-        ogs={<OgsDraft past={(name, account) => <GamesDraft from="ogs" own={name} account={account} />} />}
-        fox={<FoxPane isWide past={(name) => <GamesDraft from="fox" own={name} />} />}
+        ogs={
+          <OgsDraft
+            past={(user, account) => (
+              <GamesDraft from="ogs" own={user?.name ?? ''} id={user?.id} account={account} />
+            )}
+          />
+        }
+        fox={<FoxPane isWide past={(name, uid) => <GamesDraft from="fox" own={name} id={uid} />} />}
       />
     ),
   },
