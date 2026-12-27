@@ -1,9 +1,11 @@
 // Партия: соперники с тропы, друг по ссылке, OGS, Fox. Стол у них один и тот же.
+import type { PersonId } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Page } from '@tropa/ui'
-import { type ReactNode, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
+import { getSaved, hasMet } from '../../model/index.ts'
 import { type Route, turnTo } from '../../nav/index.ts'
-import { seatLatest } from './choice.ts'
+import { chooseRival, seatLatest } from './choice.ts'
 import { Crowd } from './Crowd.tsx'
 import styles from './PlayScreen.module.css'
 import { Versus } from './Versus.tsx'
@@ -12,14 +14,21 @@ import { WaitingGames } from './WaitingGames.tsx'
 type Section = Extract<Route, { screen: 'play' }>['section']
 export interface PlayScreenProps {
   section: Section
+  rival?: PersonId
   /** Содержимое разделов дают другие экраны. */
   friend: ReactNode
   live: ReactNode
   fox: ReactNode
 }
 
-export function PlayScreen({ section, ...panes }: PlayScreenProps) {
-  useState(seatLatest)
+export function PlayScreen({ section, rival, ...panes }: PlayScreenProps) {
+  useState(() => {
+    if (rival && hasMet(getSaved(), rival)) chooseRival(rival)
+    else seatLatest()
+  })
+  useEffect(() => {
+    if (rival && hasMet(getSaved(), rival)) chooseRival(rival)
+  }, [rival])
   const modes = <Modes section={section} />
   if (section)
     return (

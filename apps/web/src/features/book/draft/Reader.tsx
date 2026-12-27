@@ -5,7 +5,7 @@ import type { Diagram, Note } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx, Icon, Portrait } from '@tropa/ui'
 import { type CSSProperties, useEffect, useRef, useState } from 'react'
-import { faceOf, getSaved, markRead } from '../../../model/index.ts'
+import { faceOf, getSaved, markRead, setBookmark } from '../../../model/index.ts'
 import book from '../Book.module.css'
 import { collected, colorOf, giverOf } from '../notes/collected.ts'
 import { Source } from '../notes/Source.tsx'
@@ -13,16 +13,23 @@ import { DiagramBoard } from '../player/DiagramBoard.tsx'
 import { MovePlayer } from '../player/MovePlayer.ts'
 import { PlayerBar } from '../player/PlayerBar.tsx'
 import { useMoveKeys } from '../player/use-move-keys.ts'
-import { type DraftPlace, openDraft } from './draft-chapters.ts'
+import { type DraftPlace, openBookNote } from './draft-chapters.ts'
 import styles from './Reader.module.css'
 import { LIGHT_PAPER } from './Themed.tsx'
 
-export function Reader({ chapter, note }: DraftPlace) {
+export function Reader({
+  chapter,
+  note,
+  onOpen = openBookNote,
+}: DraftPlace & { onOpen?: (note?: Note) => void }) {
   const { t } = useI18n()
   const room = useRef<HTMLDivElement>(null)
   // Чужую записку из режима «Все готовые» прочитанной не считаем: в прогрессе её ещё нет.
   useEffect(() => {
-    if (collected(getSaved()).includes(note)) markRead(note.id)
+    if (collected(getSaved()).includes(note)) {
+      setBookmark({ last: 'notes', note: note.id })
+      markRead(note.id)
+    }
   }, [note])
   useEffect(() => {
     const page = room.current?.closest('main')
@@ -34,7 +41,7 @@ export function Reader({ chapter, note }: DraftPlace) {
   return (
     <div ref={room} className={cx(styles['frame'], !hasBoard && styles['narrow'])}>
       <div className={styles['bar']}>
-        <button type="button" className={book['back']} onClick={() => openDraft()}>
+        <button type="button" className={book['back']} onClick={() => onOpen()}>
           <Icon name="stepBack" />
           <span>{t('Все записки')}</span>
         </button>
@@ -45,8 +52,8 @@ export function Reader({ chapter, note }: DraftPlace) {
       <NoteSheet key={note.id} note={note} />
       {(before || after) && (
         <nav className={styles['nav']} aria-label={t('Записки')}>
-          <Neighbour note={before} kind="back" />
-          <Neighbour note={after} kind="next" />
+          <Neighbour note={before} kind="back" onOpen={onOpen} />
+          <Neighbour note={after} kind="next" onOpen={onOpen} />
         </nav>
       )}
     </div>
@@ -148,12 +155,13 @@ function FigureButton(props: { diagram: Diagram; isShown: boolean; onShow(): voi
   )
 }
 
-function Neighbour({ note, kind }: { note: Note | undefined; kind: 'back' | 'next' }) {
+function Neighbour(props: { note: Note | undefined; kind: 'back' | 'next'; onOpen(note: Note): void }) {
+  const { note, kind, onOpen } = props
   const { t } = useI18n()
   if (!note) return null
   const words = t(note.title).split(' ')
   return (
-    <button type="button" className={cx(styles['neighbour'], styles[kind])} onClick={() => openDraft(note)}>
+    <button type="button" className={cx(styles['neighbour'], styles[kind])} onClick={() => onOpen(note)}>
       <Icon name={kind === 'next' ? 'stepForward' : 'stepBack'} />
       <b>
         {words.map((word, i) => (

@@ -17,11 +17,11 @@ export function Crowd() {
         <Neighbours key={district.id} district={district} />
       ))}
       <Seat who="nao" className={styles['companion']}>
-        <span>
+        <span className={styles['about']}>
           <b>{t(name)}</b>
           <small>{t(role)}</small>
+          <small className={styles['style']}>{t(style)}</small>
         </span>
-        <small>{t(style)}</small>
       </Seat>
     </div>
   )

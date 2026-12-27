@@ -5,6 +5,18 @@
   margin: 0 auto;
 }
 
+.back {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-12);
+}
+
+.back svg {
+  width: 24px;
+  height: 24px;
+}
+
 .wall > header {
   display: flex;
   flex-wrap: wrap;

@@ -10,12 +10,12 @@ import book from '../Book.module.css'
 import { colorOf, giverOf } from '../notes/collected.ts'
 import { remainingAt } from '../notes/remaining.ts'
 import { framesOf } from '../player/frames.ts'
-import { openDraft } from './draft-chapters.ts'
 import { LIGHT_PAPER } from './Themed.tsx'
 import styles from './NoteCard.module.css'
 
 /** Карточка записки: рисунок или слова того, кто отдал, под ними название. */
-export function NoteCard({ note, isFresh }: { note: Note; isFresh: boolean }) {
+export function NoteCard(props: { note: Note; isFresh: boolean; onOpen(note: Note): void }) {
+  const { note, isFresh, onOpen } = props
   const { t } = useI18n()
   const diagram = note.parts!.find((part) => typeof part !== 'string')
   return (
@@ -25,7 +25,7 @@ export function NoteCard({ note, isFresh }: { note: Note; isFresh: boolean }) {
       data-tone="light"
       style={{ ...LIGHT_PAPER, '--c': colorOf(note) } as CSSProperties}
       data-note={note.id}
-      onClick={() => openDraft(note)}
+      onClick={() => onOpen(note)}
     >
       <span className={styles['top']}>
         {diagram ? <MiniBoard position={played(diagram)} size={96} /> : <q>{t(note.words ?? '')}</q>}
@@ -44,10 +44,11 @@ export function NoteCard({ note, isFresh }: { note: Note; isFresh: boolean }) {
 /** Неоткрытые записки у соперника: приглушённая карточка с замком в той же сетке. */
 export function LockedCard({ who, count }: { who: string; count: number }) {
   const i18n = useI18n()
+  const rival = personByName(who)!
   return (
-    <button type="button" className={styles['locked']} onClick={() => go({ screen: 'play' })}>
+    <button type="button" className={styles['locked']} onClick={() => go({ screen: 'play', rival })}>
       <span className={styles['lock']}>
-        <Portrait {...faceOf(personByName(who)!)} />
+        <Portrait {...faceOf(rival)} />
         <Icon name="lock" />
       </span>
       <b>{remainingAt(who, count, i18n)}</b>

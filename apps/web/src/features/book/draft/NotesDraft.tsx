@@ -4,7 +4,7 @@ import { Segmented } from '@tropa/ui'
 import { useState } from 'react'
 import { getSaved } from '../../../model/index.ts'
 import { toNote } from '../links.ts'
-import { chapterAt, chaptersOf } from './draft-chapters.ts'
+import { chapterAt, chaptersOf, openDraft } from './draft-chapters.ts'
 import styles from './NotesDraft.module.css'
 import { Reader } from './Reader.tsx'
 import { Wall } from './Wall.tsx'
@@ -27,16 +27,16 @@ export default function NotesDraft({ page }: { page?: string }) {
     lastScope = scope
     setScope(scope)
   }
-  if (place) return <Reader {...place} />
+  if (place) return <Reader {...place} onOpen={openDraft} />
   return (
     <div>
       <div className={styles['about']}>
         <p>
-          Черновик вместо разворота книги, сама «Книга» не тронута. <a {...toNote()}>Сравнить с нынешней</a>
+          Черновик вместо разворота книги, сама «Книга» не тронута. <a {...toNote()}>Открыть в «Книге»</a>
         </p>
         <Segmented label="Чьи записки" options={SCOPES} value={scope} onChange={pick} />
       </div>
-      <Wall chapters={chapters} state={state} />
+      <Wall chapters={chapters} state={state} onOpen={openDraft} />
     </div>
   )
 }

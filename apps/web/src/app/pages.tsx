@@ -22,9 +22,10 @@ const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) =
   book: ({ place }) => <BookScreen place={place} />,
   drills: ({ course, lesson }) =>
     course ? <CourseScreen lesson={lesson} /> : <DrillsScreen courses={<CourseCard />} />,
-  play: ({ section }) => (
+  play: ({ section, rival }) => (
     <PlayScreen
       section={section}
+      rival={rival}
       friend={<FriendPane />}
       live={<OgsPane past={(name) => <PastGames from="ogs" own={name} />} />}
       fox={<FoxPane past={(name) => <PastGames from="fox" own={name} />} />}

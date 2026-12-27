@@ -15,7 +15,7 @@ export type Route =
   | { screen: 'book'; place: BookPlace }
   /** course: курс «Первые 20 ходов», lesson: его занятие. */
   | { screen: 'drills'; course?: true; lesson?: string }
-  | { screen: 'play'; section?: 'friend' | 'live' | 'fox' }
+  | { screen: 'play'; section?: 'friend' | 'live' | 'fox'; rival?: PersonId }
   | { screen: 'account'; tab?: AccountTab; kind?: HistoryKind }
   /** Инструменты разработчика. page: страница внутри инструмента, её понимает он сам. */
   | { screen: 'dev'; tool?: string; page?: string }

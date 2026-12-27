@@ -1,5 +1,5 @@
 // Какой экран открывает адрес и какой адрес у экрана. Старые ссылки вида #g/<партия> должны открываться.
-import { type DistrictId, districts } from '@tropa/content'
+import { type DistrictId, districts, people, type PersonId } from '@tropa/content'
 import type { HistoryKind } from '@tropa/protocol'
 import { isDebug } from '../platform/index.ts'
 import type { AccountTab, BookPlace, Route } from './places.ts'
@@ -59,7 +59,8 @@ function parseRoute(screen: string, [first, second]: string[]): Route | null {
       return first === 'course' ? { screen, course: true, ...(second && { lesson: second }) } : { screen }
     case 'play': {
       const section = PLAY_SECTIONS.find((known) => known === first)
-      return { screen, ...(section && { section }) }
+      const rival = first && first in people ? (first as PersonId) : undefined
+      return { screen, ...(section && { section }), ...(rival && { rival }) }
     }
     case 'me': {
       const tab = ACCOUNT_TABS.find((known) => known === first)
@@ -99,7 +100,7 @@ function partsOf(route: Route): [string, ...(string | undefined)[]] {
     case 'drills':
       return ['drills', route.course && 'course', route.lesson]
     case 'play':
-      return ['play', route.section]
+      return ['play', route.section ?? route.rival]
     case 'account':
       return ['me', route.tab, route.kind]
     case 'dev':

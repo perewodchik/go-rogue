@@ -1,11 +1,12 @@
 // Все записки на одной странице: каждая глава сворачивается, как группы тем в «Задачах».
+import type { Note } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx, Icon } from '@tropa/ui'
-import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { type ReactNode, useId, useLayoutEffect, useRef, useState } from 'react'
 import { artUrl, type Saved } from '../../../model/index.ts'
 import { readJson, writeJson } from '../../../platform/index.ts'
 import { collected, isFresh } from '../notes/collected.ts'
-import type { DraftChapter } from './draft-chapters.ts'
+import { type DraftChapter, openBookNote } from './draft-chapters.ts'
 import { LockedCard, NoteCard } from './NoteCard.tsx'
 import { Themed } from './Themed.tsx'
 import styles from './Wall.module.css'
@@ -20,7 +21,14 @@ const foldedNow = (): number[] => {
 /** Где остановились: из записки возвращаемся к тому же месту. */
 let lastTop = 0
 
-export function Wall({ chapters, state }: { chapters: DraftChapter[]; state: Saved }) {
+interface WallProps {
+  chapters: DraftChapter[]
+  state: Saved
+  back?: ReactNode
+  onOpen?: (note?: Note) => void
+}
+
+export function Wall({ chapters, state, back, onOpen = openBookNote }: WallProps) {
   const { t } = useI18n()
   const place = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -38,6 +46,7 @@ export function Wall({ chapters, state }: { chapters: DraftChapter[]; state: Sav
   const far = chapters.filter(({ isReached }) => !isReached)
   return (
     <div ref={place} className={styles['wall']}>
+      {back && <div className={styles['back']}>{back}</div>}
       <header>
         <h1>{t('Записки')}</h1>
         <p>
@@ -47,7 +56,7 @@ export function Wall({ chapters, state }: { chapters: DraftChapter[]; state: Sav
         </p>
       </header>
       {near.map((chapter) => (
-        <Chapter key={chapter.no} chapter={chapter} state={state} />
+        <Chapter key={chapter.no} chapter={chapter} state={state} onOpen={onOpen} />
       ))}
       <ul className={styles['far']}>
         {far.map(({ no, name, district }) => (
@@ -68,7 +77,8 @@ export function Wall({ chapters, state }: { chapters: DraftChapter[]; state: Sav
   )
 }
 
-function Chapter({ chapter, state }: { chapter: DraftChapter; state: Saved }) {
+function Chapter(props: { chapter: DraftChapter; state: Saved; onOpen(note: Note): void }) {
+  const { chapter, state, onOpen } = props
   const { t } = useI18n()
   const { no, name, district, all, have } = chapter
   const [isOpen, setIsOpen] = useState(() => !foldedNow().includes(no))
@@ -101,7 +111,7 @@ function Chapter({ chapter, state }: { chapter: DraftChapter; state: Saved }) {
             <ul className={styles['cards']} aria-label={t(name)}>
               {have.map((note) => (
                 <li key={note.id}>
-                  <NoteCard note={note} isFresh={isFresh(state, note)} />
+                  <NoteCard note={note} isFresh={isFresh(state, note)} onOpen={onOpen} />
                 </li>
               ))}
               {left.map(([who, count]) => (

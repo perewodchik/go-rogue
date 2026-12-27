@@ -38,11 +38,19 @@ export function chapterAt(chapters: DraftChapter[], page: string | undefined): D
   return null
 }
 
-const routeOf = (note?: Note): Route => ({
+const draftRoute = (note?: Note): Route => ({
   screen: 'dev',
   tool: 'notes',
   ...(note && { page: String(numberOf(note)) }),
 })
 
-/** Открывает записку или всю стену. Адрес новый, а вкладка не открывается заново. */
-export const openDraft = (note?: Note) => turnTo(routeOf(note))
+const bookRoute = (note?: Note): Route => ({
+  screen: 'book',
+  place: { shelf: 'notes', ...(note && { at: String(numberOf(note)) }) },
+})
+
+/** Открывает записку или всю стену в «Книге». */
+export const openBookNote = (note?: Note) => turnTo(bookRoute(note))
+
+/** Открывает записку или всю стену в черновике. Адрес новый, а вкладка не открывается заново. */
+export const openDraft = (note?: Note) => turnTo(draftRoute(note))
