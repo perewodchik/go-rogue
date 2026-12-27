@@ -1,24 +1,25 @@
+/* Слой поверх сцены партии (--z-over: 60 > --z-stage: 15), чтобы сайдбар всегда открывался и кликался. */
 .backdrop {
   position: fixed;
   inset: 0;
-  z-index: var(--z-tray);
+  z-index: var(--z-over);
   display: flex;
   justify-content: flex-end;
-  background: rgb(15 20 30 / 48%);
+  background: rgb(15 20 30 / 52%);
 }
 
 .sidebar {
   display: flex;
   flex-direction: column;
-  gap: var(--s-16);
-  width: min(380px, 90vw);
+  gap: var(--s-14);
+  width: min(380px, 92vw);
   height: 100%;
-  padding: var(--s-16) var(--s-18) calc(var(--s-20) + var(--home));
+  padding: var(--s-16) var(--s-16) calc(var(--s-20) + var(--home));
   overflow-y: auto;
   overscroll-behavior: contain;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: -6px 0 24px rgb(0 0 0 / 22%);
+  box-shadow: -8px 0 28px rgb(0 0 0 / 28%);
 }
 
 .head {
@@ -69,6 +70,13 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--s-10);
+  font-size: var(--t-ui);
+  font-weight: 700;
+}
+
+.stack {
+  display: grid;
+  gap: var(--s-6);
   font-size: var(--t-ui);
   font-weight: 700;
 }

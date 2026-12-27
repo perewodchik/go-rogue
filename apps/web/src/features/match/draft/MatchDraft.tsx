@@ -1,10 +1,9 @@
-// Симуляция экранов настоящей партии во вкладке «Разработка».
-// Внутри сценария работает настоящий движок, сцена и звуки, а в сайдбаре переключаются доски и прицел.
+// Симуляция экранов партии во вкладке «Разработка»: Бот с тропы, С другом по ссылке, OGS и Fox.
 import { people } from '@tropa/content'
 import { Portrait } from '@tropa/ui'
 import { faceOf } from '../../../model/index.ts'
 import { turnTo } from '../../../nav/index.ts'
-import { findScenario, SCENARIOS } from './scenarios.ts'
+import { findScenario, MODE_META, SCENARIOS } from './scenarios.ts'
 import { SimStage } from './SimStage.tsx'
 import styles from './MatchDraft.module.css'
 
@@ -14,11 +13,11 @@ export default function MatchDraft({ page }: { page?: string }) {
   return (
     <div className={styles['wrap']}>
       <header className={styles['head']}>
-        <h1>Симуляция экрана партии (1-в-1)</h1>
+        <h1>Симуляция партии (Бот, По ссылке, OGS, Fox)</h1>
         <p>
-          Настоящая партия со сценой, движком, помощью, подсчётом и разбором (без записи в прогресс). На
-          телефоне доска занимает всю ширину, а в сайдбаре «Опции» включаются доски 9×9 / 13×13 / 19×19,
-          стрелки ← ↑ ↓ → и кнопка подтверждения хода.
+          Доска на мобилке опущена вниз под пальцы и занимает всю ширину, прямо под ней — клавиатура ← ↑ ↓ →
+          для переставления камня и кнопка подтверждения хода. В сайдбаре «Опции» можно на лету менять режим
+          соперника (Бот / Друг / OGS / Fox), размер доски (9×9 / 13×13 / 19×19) и способ прицела.
         </p>
       </header>
       <ul className={styles['grid']}>
@@ -34,7 +33,8 @@ export default function MatchDraft({ page }: { page?: string }) {
                 <span>
                   <b>{item.title}</b>
                   <small>
-                    {people[item.rival].name} · {item.size}×{item.size}
+                    {item.onlineName || people[item.rival].name} · {MODE_META[item.mode].label} · {item.size}×
+                    {item.size}
                   </small>
                 </span>
               </span>

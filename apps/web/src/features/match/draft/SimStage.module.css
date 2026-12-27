@@ -1,6 +1,7 @@
 /*
- * Полноэкранный стол симуляции партии (1-в-1 со сценой TableScreen).
- * На десктопе — настоящая сцена + лист справа; на телефоне — доска во всю ширину экрана и управление снизу.
+ * Полноэкранный стол симуляции партии.
+ * На телефоне доска опущена ВНИЗ под большие пальцы и занимает всю ширину (100vw),
+ * над доской — карточка соперника/таймеров/помощи, прямо под доской — стрелки ← ↑ ↓ →, подтверждение и Пас.
  */
 .stage {
   --gap: 24px;
@@ -79,7 +80,7 @@
   box-shadow: 0 var(--lift-5) 0 var(--edge);
 }
 
-/* Панель прицела со стрелками ← ↑ ↓ → и кнопкой подтверждения хода. */
+/* Клавиатура ← ↑ ↓ → для переставления камня и кнопка подтверждения хода. */
 .aimBar {
   display: flex;
   align-items: center;
@@ -98,16 +99,16 @@
   place-items: center;
   height: 44px;
   border-radius: var(--r-12);
-  background: var(--paper2);
+  background: var(--paper);
   color: var(--ink);
   font-size: var(--t-lead);
   font-weight: 800;
-  box-shadow: 0 var(--lift-3) 0 var(--line);
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
 }
 
 .dpad button:active:not(:disabled) {
   transform: translateY(2px);
-  box-shadow: none;
+  box-shadow: 0 var(--lift-1) 0 var(--edge);
 }
 
 .dpad button:disabled {
@@ -117,15 +118,17 @@
 
 .confirmBtn {
   flex: 1;
-  min-width: 148px;
+  min-width: 0;
   min-height: 44px;
-  padding: var(--s-8) var(--s-16);
-  border-radius: var(--r-14);
+  padding: var(--s-8) var(--s-12);
+  border-radius: var(--r-12);
   background: var(--accent);
   color: var(--accent-ink);
   font-size: var(--t-ui);
   font-weight: 800;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   box-shadow: 0 var(--lift-4) 0 var(--accent-2);
 }
 
@@ -135,9 +138,33 @@
 }
 
 .confirmBtn:disabled {
-  background: var(--paper2);
+  background: var(--paper);
   color: var(--soft);
   box-shadow: none;
+}
+
+.actions {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: var(--s-8);
+  width: 100%;
+}
+
+/* Пять компактных кнопок в ряд, как на Fox. */
+.foxActions {
+  --secondary-pad: var(--s-4);
+  --primary-pad: var(--s-6);
+
+  display: flex;
+  gap: var(--s-4);
+  width: 100%;
+}
+
+.foxActions > * {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--t-small);
 }
 
 @media (min-width: 1560px) and (min-height: 900px) {
@@ -159,29 +186,33 @@
   }
 }
 
-/* Телефон: компактная шапка сверху, доска ВО ВСЮ ШИРИНУ (100vw) без потери места, все кнопки снизу. */
+/*
+ * Телефон: доска ВНИЗУ (над компактным нижним доком) и ВО ВСЮ ШИРИНУ (100vw).
+ * Всё информационное (соперник, часы, реплика, Чай/Песок/Веер) стоит НАД доской.
+ */
 @media (max-width: 760px) {
   .stage {
-    --top-h: 84px;
-    --side: min(100vw, calc((100dvh - var(--top-h) - 184px) / 1.036));
-    --board-inset: var(--top-h) auto auto calc(50% - var(--side) / 2);
+    --top-bar: 50px;
+    --dock: calc(60px + var(--home));
+    --side: min(100vw, calc((100dvh - var(--top-bar) - 140px - var(--dock)) / 1.036));
+    --board-inset: auto auto var(--dock) calc(50% - var(--side) / 2);
     --board-width: var(--side);
     --board-height: calc(var(--side) * 1.036);
+  }
+
+  .withAim {
+    --dock: calc(112px + var(--home));
   }
 
   .phoneTop {
     position: absolute;
     inset: 0 0 auto;
     z-index: var(--z-corner);
-    display: grid;
-    gap: var(--s-4);
-    padding: var(--s-6) var(--s-8) var(--s-4);
-  }
-
-  .topRow {
     display: flex;
     align-items: center;
     gap: var(--s-6);
+    height: var(--top-bar);
+    padding: var(--s-6) var(--s-8) 0;
   }
 
   .topBtn {
@@ -192,7 +223,7 @@
     gap: var(--s-6);
     min-width: 40px;
     height: 40px;
-    padding: 0 var(--s-10);
+    padding: 0 var(--s-12);
     border-radius: var(--r-12);
     background: var(--paper);
     color: var(--ink);
@@ -206,81 +237,114 @@
     height: 20px;
   }
 
-  .rivalMini {
-    --portrait: 34px;
-
-    display: flex;
-    flex: 1;
-    align-items: center;
-    gap: var(--s-8);
-    min-width: 0;
-    height: 40px;
-    padding: 0 var(--s-10) 0 var(--s-4);
-    border-radius: var(--r-12);
-    background: var(--paper);
-    box-shadow: 0 var(--lift-3) 0 var(--edge);
+  .unread {
+    min-width: 20px;
+    padding: var(--s-2) var(--s-6);
+    border-radius: var(--r-round);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: var(--t-caption);
+    text-align: center;
   }
 
-  .rivalMini > div {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-6);
-    min-width: 0;
-  }
-
-  .rivalMini b {
-    font: 800 var(--t-ui) / 1.1 var(--font-display);
-    white-space: nowrap;
-  }
-
-  .speech {
+  .modeBadge {
+    margin-right: auto;
     padding: var(--s-4) var(--s-10);
-    border-radius: var(--r-10);
-    background: var(--paper);
+    border-radius: var(--r-round);
+    background: color-mix(in srgb, var(--paper), transparent 22%);
     color: var(--ink);
     font-size: var(--t-caption);
-    font-weight: 700;
-    line-height: 1.25;
+    font-weight: 800;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    box-shadow: 0 var(--lift-2) 0 var(--edge);
   }
 
-  .phoneBottom {
+  .chatToast {
     position: absolute;
-    top: calc(var(--top-h) + var(--side) * 1.036 + 4px);
-    right: 0;
-    bottom: 0;
-    left: 0;
+    top: 56px;
+    right: var(--s-8);
+    z-index: var(--z-tray);
+    display: grid;
+    gap: var(--s-2);
+    max-width: min(300px, 84vw);
+    padding: var(--s-10) var(--s-14);
+    border-radius: var(--r-16) var(--r-6) var(--r-16) var(--r-16);
+    background: var(--paper);
+    font-size: var(--t-small);
+    line-height: 1.3;
+    text-align: left;
+    box-shadow:
+      0 0 0 var(--ring-3) var(--accent),
+      0 var(--lift-5) 0 var(--edge);
+  }
+
+  /* Верхняя карточка: занимает место между шапкой и опущенной вниз доской. */
+  .upperCard {
+    position: absolute;
+    top: calc(var(--top-bar) + 4px);
+    right: var(--s-8);
+    bottom: calc(var(--dock) + var(--side) * 1.036 + 6px);
+    left: var(--s-8);
     z-index: var(--z-sheet);
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
     gap: var(--s-6);
-    padding: var(--s-8) var(--s-10) calc(var(--s-12) + var(--home));
+    padding: var(--s-8) var(--s-12);
     overflow-y: auto;
-    border-radius: var(--r-24) var(--r-24) 0 0;
+    border-radius: var(--r-20);
     background: var(--paper);
-    box-shadow: 0 -2px 12px rgb(0 0 0 / 10%);
+    box-shadow: 0 var(--lift-4) 0 var(--edge);
+  }
+
+  .botHead {
+    --portrait: 44px;
+
+    display: flex;
+    align-items: center;
+    gap: var(--s-10);
+    min-width: 0;
+  }
+
+  .botSay {
+    display: grid;
+    flex: 1;
+    gap: var(--s-2);
+    min-width: 0;
+  }
+
+  .botTitle {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4) var(--s-8);
+  }
+
+  .botTitle b {
+    font: 800 var(--t-body) / 1.15 var(--font-display);
+  }
+
+  .botSay p {
+    color: var(--soft);
+    font-size: var(--t-small);
+    font-weight: 700;
+    line-height: 1.25;
   }
 
   .plates {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--s-8);
+    gap: var(--s-6);
   }
 
   .plate {
-    --stone: 22px;
+    --stone: 20px;
 
     display: flex;
     align-items: center;
-    gap: var(--s-8);
-    min-height: 40px;
-    padding: var(--s-4) var(--s-10);
+    gap: var(--s-6);
+    min-height: 36px;
+    padding: var(--s-4) var(--s-8);
     border-radius: var(--r-12);
     background: var(--paper2);
     line-height: 1.1;
@@ -296,7 +360,7 @@
 
   .plate b {
     display: block;
-    font-size: var(--t-small);
+    font-size: var(--t-caption);
     font-weight: 800;
   }
 
@@ -311,39 +375,59 @@
   }
 
   .taken {
-    --stone: 13px;
+    --stone: 12px;
 
     display: inline-flex;
     align-items: center;
     gap: var(--s-4);
-    font-size: var(--t-small);
+    font-size: var(--t-caption);
     font-style: normal;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
   }
 
-  .actions {
-    display: grid;
-    grid-auto-columns: 1fr;
-    grid-auto-flow: column;
+  /* Нижний док прямо под доской: прицел ← ↑ ↓ → + Поставить ход + основные кнопки. */
+  .phoneDock {
+    --secondary-paper: var(--paper);
+    --secondary-height: 44px;
+    --primary-height: 44px;
+    --secondary-lift: 0 var(--lift-4) 0 var(--edge);
+
+    position: absolute;
+    right: var(--s-8);
+    bottom: calc(var(--s-8) + var(--home));
+    left: var(--s-8);
+    z-index: var(--z-corner);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
     gap: var(--s-8);
   }
 
-  .talkBox {
-    justify-content: space-between;
+  .dpad {
+    grid-auto-columns: 42px;
+    gap: var(--s-4);
+  }
+
+  .dpad button {
+    height: 44px;
+  }
+
+  .talkUpper {
+    justify-content: flex-start;
   }
 
   .talkWords {
     display: grid;
-    gap: var(--s-6);
+    gap: var(--s-4);
   }
 
   .talkWords h2 {
-    font-size: var(--t-title-s);
+    font-size: var(--t-lead);
   }
 
   .talkWords p {
     font-size: var(--t-small);
-    line-height: 1.35;
+    line-height: 1.3;
   }
 }

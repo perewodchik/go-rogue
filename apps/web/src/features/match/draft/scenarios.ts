@@ -1,8 +1,9 @@
-// Сценарии настоящей партии для симуляции во вкладке «Разработка».
+// Сценарии и режимы симуляции партии: Бот с тропы, С другом по ссылке, OGS и Fox.
 import type { DistrictId, PersonId } from '@tropa/content'
 import { type Color, coordsOf, type Point, pointAt } from '@tropa/go'
 
 export type BoardSize = 9 | 13 | 19
+export type SimMode = 'bot' | 'friend' | 'ogs' | 'fox'
 
 export interface SimOptions {
   arrows: boolean
@@ -11,9 +12,13 @@ export interface SimOptions {
 
 export interface SimScenario {
   id: string
+  mode: SimMode
   title: string
   summary: string
   rival: PersonId
+  onlineName?: string
+  onlineRank?: string
+  myRank?: string
   district: DistrictId
   size: BoardSize
   handicap?: number
@@ -35,18 +40,6 @@ const MID_9: readonly [number, number][] = [
   [5, 3],
   [4, 5],
   [3, 2],
-]
-
-const END_9: readonly [number, number][] = [
-  ...MID_9,
-  [1, 3],
-  [1, 2],
-  [1, 4],
-  [2, 1],
-  [6, 4],
-  [6, 3],
-  [7, 4],
-  [7, 3],
 ]
 
 const MID_13: readonly [number, number][] = [
@@ -86,48 +79,66 @@ const MID_19: readonly [number, number][] = [
 export const SCENARIOS: readonly SimScenario[] = [
   {
     id: 'play',
-    title: 'Партия 9×9 (середина игры)',
-    summary: 'Настоящий движок, сцена и помощь (Чай, Песок, Веер) на доске 9×9 во всю ширину экрана.',
+    mode: 'bot',
+    title: 'С соперником с тропы (9×9)',
+    summary:
+      'Доска снизу во всю ширину под палец, сверху портрет, реплика и Чай/Песок/Веер, снизу прицел и Пас.',
     rival: 'ryoko',
     district: 'temple',
     size: 9,
     moves: MID_9,
   },
   {
-    id: 'b13',
-    title: 'Партия 13×13',
-    summary: 'Средняя доска 13×13 с живым соперником — удобно проверить стрелки и подтверждение хода.',
-    rival: 'enso',
-    district: 'salon',
-    size: 13,
-    moves: MID_13,
-  },
-  {
     id: 'b19',
-    title: 'Партия 19×19 (полный гобан)',
-    summary: 'Большая доска 19×19 во всю ширину мобилки: точный прицел стрелками ← ↑ ↓ → и кнопкой хода.',
+    mode: 'bot',
+    title: 'Полный гобан 19×19 + прицел',
+    summary:
+      'Большая доска 19×19 внизу экрана: стрелки ← ↑ ↓ → переставляют камень, кнопка подтверждает ход.',
     rival: 'nao',
     district: 'tea',
     size: 19,
     moves: MID_19,
   },
   {
-    id: 'fresh9',
-    title: 'Чистая доска 9×9 (с 1-го хода)',
-    summary: 'Начало партии с пустой доски и приветственной репликой соперника.',
+    id: 'friend',
+    mode: 'friend',
+    title: 'С другом по ссылке (13×13)',
+    summary:
+      'Живой соперник по ссылке: таймеры, кнопка «Чат» с сообщением, «Вернуть ход», «Пас» и «Сдаться».',
     rival: 'mika',
+    onlineName: 'Алексей',
+    onlineRank: 'По ссылке',
+    myRank: 'Вы',
     district: 'market',
-    size: 9,
-    moves: [],
+    size: 13,
+    moves: MID_13,
   },
   {
-    id: 'end9',
-    title: 'Концовка 9×9 (пас, подсчёт и итог)',
-    summary: 'Поздняя стадия партии: можно нажать «Пас», отметить мёртвые камни, увидеть счёт и разбор.',
+    id: 'ogs',
+    mode: 'ogs',
+    title: 'Онлайн OGS (19×19, рейтинг)',
+    summary: 'Партия с реальным игроком на OGS: ранги, идущие часы + бё-ёми 3×30 с, без подсказок.',
+    rival: 'enso',
+    onlineName: 'akira_k',
+    onlineRank: '8 кю',
+    myRank: '9 кю',
+    district: 'salon',
+    size: 19,
+    moves: MID_19,
+  },
+  {
+    id: 'fox',
+    mode: 'fox',
+    title: 'Онлайн Fox (19×19, 5 кнопок)',
+    summary:
+      'Партия на сервере Fox: быстрый отсчёт секунд бё-ёми и ряд из 5 кнопок (Сдаться, Счёт, Назад, Ничья, Пас).',
     rival: 'goro',
+    onlineName: '星阵小狐',
+    onlineRank: '7 кю',
+    myRank: '8 кю',
     district: 'port',
-    size: 9,
-    moves: END_9,
+    size: 19,
+    moves: MID_19,
   },
 ]
 
@@ -145,6 +156,13 @@ export const DEFAULT_MOVES: Record<BoardSize, readonly [number, number][]> = {
   9: MID_9,
   13: MID_13,
   19: MID_19,
+}
+
+export const MODE_META: Record<SimMode, { label: string; foe: string; foeRank: string; myRank: string }> = {
+  bot: { label: 'Бот', foe: '', foeRank: '', myRank: '' },
+  friend: { label: 'Друг', foe: 'Алексей', foeRank: 'По ссылке', myRank: 'Вы' },
+  ogs: { label: 'OGS', foe: 'akira_k', foeRank: '8 кю', myRank: '9 кю' },
+  fox: { label: 'Fox', foe: '星阵小狐', foeRank: '7 кю', myRank: '8 кю' },
 }
 
 const COLS = 'ABCDEFGHJKLMNOPQRST'

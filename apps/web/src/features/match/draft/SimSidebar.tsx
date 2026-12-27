@@ -1,8 +1,15 @@
 import { Button, Icon, Segmented, Switch } from '@tropa/ui'
 import { useState } from 'react'
 import { LookPicker, LookSwitches } from '../../../table/index.ts'
-import type { BoardSize, SimOptions } from './scenarios.ts'
+import type { BoardSize, SimMode, SimOptions } from './scenarios.ts'
 import styles from './SimSidebar.module.css'
+
+const MODES: { value: SimMode; label: string }[] = [
+  { value: 'bot', label: 'Бот' },
+  { value: 'friend', label: 'Друг' },
+  { value: 'ogs', label: 'OGS' },
+  { value: 'fox', label: 'Fox' },
+]
 
 const SIZES: { value: BoardSize; label: string }[] = [
   { value: 9, label: '9×9' },
@@ -19,36 +26,46 @@ const LOOK_TABS = [
 const SWITCHES = ['coords', 'land', 'light', 'sound'] as const
 
 export interface SimSidebarProps {
+  mode: SimMode
   size: BoardSize
   options: SimOptions
+  onMode(mode: SimMode): void
   onSize(size: BoardSize): void
   onOptions(next: SimOptions): void
   onClose(): void
 }
 
-/** Сайдбар с разделом настроек (размер доски, стрелки, подтверждение хода) и оформлением стола. */
+/** Сайдбар поверх стола (z-index выше сцены): режим соперника, размер доски, стрелки и подтверждение хода. */
 export function SimSidebar(props: SimSidebarProps) {
-  const { size, options, onSize, onOptions, onClose } = props
+  const { mode, size, options, onMode, onSize, onOptions, onClose } = props
   const [kind, setKind] = useState<'scene' | 'board' | 'stones'>('board')
   return (
     <div className={styles['backdrop']} onClick={onClose}>
       <aside className={styles['sidebar']} onClick={(event) => event.stopPropagation()}>
         <header className={styles['head']}>
-          <h2>Настройки и вид</h2>
+          <h2>Настройки партии</h2>
           <button type="button" className={styles['close']} aria-label="Закрыть" onClick={onClose}>
             <Icon name="close" />
           </button>
         </header>
 
         <section className={styles['section']}>
-          <h3>Настройки партии</h3>
+          <h3>Режим и доска</h3>
+          <div className={styles['stack']}>
+            <span>Против кого</span>
+            <Segmented label="Режим партии" options={MODES} value={mode} onChange={onMode} />
+          </div>
           <div className={styles['row']}>
             <span>Доска</span>
             <Segmented label="Размер доски" options={SIZES} value={size} onChange={onSize} />
           </div>
+        </section>
+
+        <section className={styles['section']}>
+          <h3>Управление на телефоне</h3>
           <div className={styles['switches']}>
             <Switch
-              label="Кнопки-стрелки (← ↑ ↓ →)"
+              label="Клавиатура-стрелки (← ↑ ↓ →)"
               on={options.arrows}
               onChange={(arrows) => onOptions({ ...options, arrows })}
             />

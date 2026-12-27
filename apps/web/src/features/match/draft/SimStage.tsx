@@ -1,8 +1,8 @@
-// Полноэкранный стол симуляции: 1-в-1 настоящая партия (движок, сцена, подсчёт, разбор) + сайдбар.
+// Полноэкранный стол симуляции: доска внизу под пальцами, прицел ← ↑ ↓ →, режимы Бот / Друг / OGS / Fox.
 import { findScene } from '@tropa/board'
 import { districts, type District } from '@tropa/content'
 import type { Point } from '@tropa/go'
-import { Icon } from '@tropa/ui'
+import { cx } from '@tropa/ui'
 import { type MouseEvent, useEffect, useLayoutEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useStore } from 'zustand'
@@ -13,18 +13,26 @@ import { Cheer, SceneHost, useDesk, useIsPhone } from '../../../table/index.ts'
 import { insightOf } from '../control.ts'
 import { Game } from '../game.ts'
 import { Match } from '../match.ts'
-import { MatchSheet } from '../MatchSheet.tsx'
 import { playMatch } from '../scenario.ts'
 import { simSeat } from '../terms.ts'
-import { type BoardSize, buildLog, DEFAULT_MOVES, type SimOptions, type SimScenario } from './scenarios.ts'
-import { AimBar, PhoneBottom, PhoneTop } from './SimControls.tsx'
+import {
+  type BoardSize,
+  buildLog,
+  DEFAULT_MOVES,
+  type SimMode,
+  type SimOptions,
+  type SimScenario,
+} from './scenarios.ts'
+import { PhoneChrome } from './SimControls.tsx'
+import { DesktopChrome } from './SimOnline.tsx'
 import { SimSidebar } from './SimSidebar.tsx'
 import styles from './SimStage.module.css'
 
-const OPT_KEY = 'tropa.sim.options'
+const OPT_KEY = 'tropa.sim.v2'
+/** По умолчанию включаем стрелки и подтверждение хода, чтобы их сразу было видно и удобно тестировать. */
 const readOptions = (): SimOptions => {
   const saved = readJson<Partial<SimOptions>>(OPT_KEY)
-  return { arrows: !!saved?.arrows, confirm: !!saved?.confirm }
+  return { arrows: saved?.arrows ?? true, confirm: saved?.confirm ?? true }
 }
 
 function useTablePaint(district: Pick<District, 'id' | 'scene'>): void {
@@ -34,6 +42,7 @@ function useTablePaint(district: Pick<District, 'id' | 'scene'>): void {
 }
 
 export function SimStage({ scenario }: { scenario: SimScenario }) {
+  const [mode, setMode] = useState<SimMode>(scenario.mode)
   const [size, setSize] = useState<BoardSize>(scenario.size)
   const [run, setRun] = useState(0)
   const [sidebar, setSidebar] = useState(false)
@@ -54,6 +63,7 @@ export function SimStage({ scenario }: { scenario: SimScenario }) {
       <SimInstance
         key={`${scenario.id}-${size}-${run}`}
         scenario={scenario}
+        mode={mode}
         size={size}
         options={options}
         sidebar={sidebar}
@@ -64,8 +74,10 @@ export function SimStage({ scenario }: { scenario: SimScenario }) {
       />
       {sidebar && (
         <SimSidebar
+          mode={mode}
           size={size}
           options={options}
+          onMode={setMode}
           onSize={changeSize}
           onOptions={saveOptions}
           onClose={() => setSidebar(false)}
@@ -78,6 +90,7 @@ export function SimStage({ scenario }: { scenario: SimScenario }) {
 
 interface InstanceProps {
   scenario: SimScenario
+  mode: SimMode
   size: BoardSize
   options: SimOptions
   sidebar: boolean
@@ -88,11 +101,10 @@ interface InstanceProps {
 }
 
 function SimInstance(props: InstanceProps) {
-  const { scenario, size, options, sidebar, onOpenSidebar, onCloseSidebar, onRestart, onLeave } = props
+  const { scenario, mode, size, options, sidebar, onOpenSidebar, onCloseSidebar, onRestart, onLeave } = props
   const isPhone = useIsPhone()
   const { land } = useSettings()
   const [match, setMatch] = useState<Match | null>(null)
-  const [aimed, setAimed] = useState<Point | null>(null)
   const home = districts.find(({ id }) => id === scenario.district)!
 
   const desk = useDesk(async (opened) => {
@@ -127,112 +139,90 @@ function SimInstance(props: InstanceProps) {
   return (
     <StageView
       match={match}
+      scenario={scenario}
+      mode={mode}
       home={home}
       isPhone={isPhone}
       options={options}
-      aimed={aimed}
-      setAimed={setAimed}
       onOpenSidebar={onOpenSidebar}
       onExit={exit}
     />
   )
 }
 
+function useAimState(match: Match, options: SimOptions, canAim: boolean) {
+  const { desk } = match
+  const [aimed, setAimed] = useState<Point | null>(null)
+  useEffect(() => {
+    if (!canAim) return setAimed(null)
+    if (options.arrows && !desk.table.aimed) setAimed(desk.table.moveCursor(0, 0))
+  }, [canAim, options.arrows, desk])
+  const capture = (event: MouseEvent) => {
+    if (!options.confirm || !canAim) return
+    event.stopPropagation()
+    setAimed(desk.table.aimAt(desk.table.pick(event.clientX, event.clientY)))
+  }
+  const move = (dx: number, dy: number) => setAimed(desk.table.moveCursor(dx, dy))
+  const confirm = () => {
+    if (desk.table.chooseCursor()) setAimed(null)
+  }
+  return { aimed, capture, move, confirm }
+}
+
 function StageView(props: {
   match: Match
+  scenario: SimScenario
+  mode: SimMode
   home: District
   isPhone: boolean
   options: SimOptions
-  aimed: Point | null
-  setAimed(point: Point | null): void
   onOpenSidebar(): void
   onExit(): void
 }) {
-  const { match, home, isPhone, options, aimed, setAimed, onOpenSidebar, onExit } = props
-  const { desk } = match
-  const cheers = useStore(desk.state, (state) => state.cheers)
+  const { match, scenario, mode, home, isPhone, options, onOpenSidebar, onExit } = props
+  const [notice, setNotice] = useState('')
+  const cheers = useStore(match.desk.state, (state) => state.cheers)
   const card = useStore(match.state, (state) => state.card)
   const canAim = !!card && !card.busy && card.turn === match.game.me
-
-  const onBoardCapture = (event: MouseEvent) => {
-    if (!options.confirm || !canAim) return
-    event.stopPropagation()
-    const picked = desk.table.pick(event.clientX, event.clientY)
-    setAimed(desk.table.aimAt(picked))
-  }
-  const moveAim = (dx: number, dy: number) => setAimed(desk.table.moveCursor(dx, dy))
-  const confirmAim = () => {
-    if (desk.table.chooseCursor()) setAimed(null)
-  }
+  const hasAimRow = !!card && (options.arrows || options.confirm)
+  const aim = useAimState(match, options, canAim)
 
   return (
-    <div className={styles['stage']} data-stage>
-      <div className={styles['sceneBox']} onClickCapture={onBoardCapture}>
-        <SceneHost table={desk.table} home={home.scene} takesFocus />
+    <div className={cx(styles['stage'], hasAimRow && styles['withAim'])} data-stage>
+      <div className={styles['sceneBox']} onClickCapture={aim.capture}>
+        <SceneHost table={match.desk.table} home={home.scene} takesFocus />
       </div>
       {isPhone ? (
-        <>
-          <PhoneTop match={match} onLeave={onExit} onOpenSettings={onOpenSidebar} />
-          <PhoneBottom
-            match={match}
-            options={options}
-            aimed={aimed}
-            onMove={moveAim}
-            onConfirm={confirmAim}
-          />
-        </>
+        <PhoneChrome
+          match={match}
+          scenario={scenario}
+          mode={mode}
+          options={options}
+          aimed={aim.aimed}
+          notice={notice}
+          onNotice={setNotice}
+          onMove={aim.move}
+          onConfirm={aim.confirm}
+          onLeave={onExit}
+          onOpenSettings={onOpenSidebar}
+        />
       ) : (
         <DesktopChrome
           match={match}
+          scenario={scenario}
+          mode={mode}
           options={options}
-          aimed={aimed}
+          aimed={aim.aimed}
           canAim={canAim}
-          onMove={moveAim}
-          onConfirm={confirmAim}
+          notice={notice}
+          onNotice={setNotice}
+          onMove={aim.move}
+          onConfirm={aim.confirm}
           onOpenSidebar={onOpenSidebar}
           onExit={onExit}
         />
       )}
       {cheers > 0 && <Cheer key={cheers} />}
     </div>
-  )
-}
-
-function DesktopChrome(props: {
-  match: Match
-  options: SimOptions
-  aimed: Point | null
-  canAim: boolean
-  onMove(dx: number, dy: number): void
-  onConfirm(): void
-  onOpenSidebar(): void
-  onExit(): void
-}) {
-  const { match, options, aimed, canAim, onMove, onConfirm, onOpenSidebar, onExit } = props
-  const card = useStore(match.state, (state) => state.card)
-  return (
-    <>
-      <button type="button" className={styles['leave']} onClick={onExit}>
-        <Icon name="leave" />
-        <span>Выйти</span>
-      </button>
-      <button type="button" className={styles['look']} onClick={onOpenSidebar}>
-        <Icon name="palette" />
-        <span>Опции</span>
-      </button>
-      {card && (
-        <div className={styles['deskAim']}>
-          <AimBar
-            options={options}
-            aimed={aimed}
-            size={match.game.board.size}
-            disabled={!canAim}
-            onMove={onMove}
-            onConfirm={onConfirm}
-          />
-        </div>
-      )}
-      <MatchSheet match={match} />
-    </>
   )
 }
