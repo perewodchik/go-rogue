@@ -11,7 +11,7 @@ import { type FriendTerms, setFriend, type Side, useChoice, usualKomi } from './
 import preview from './Preview.module.css'
 import styles from './Setup.module.css'
 import { Count, Row, TermsForm } from './TermsForm.tsx'
-import { komiText, openingText } from './words.ts'
+import { komiText } from './words.ts'
 
 const LONGEST_NAME = 24
 
@@ -27,7 +27,6 @@ export function FriendGame() {
       <section className={styles['card']} aria-label="Условия партии">
         <header className={styles['title']}>
           <h2>Партия по ссылке</h2>
-          <p>Отправьте ссылку: друг откроет её и сразу сядет за доску.</p>
         </header>
         <div className={styles['terms']}>
           <TermsForm terms={friend} sizes={[9, 13, 19]} onChange={setFriend}>
@@ -50,7 +49,6 @@ export function FriendGame() {
             onStep={(by) => setFriend({ komi: komi + by })}
           />
           {isGuest && <NameRow name={name} onChange={setName} />}
-          <p className={styles['opening']}>{openingText(friend, komi)}</p>
         </div>
         <div className={styles['foot']}>
           {flaw && (

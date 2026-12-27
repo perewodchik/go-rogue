@@ -41,7 +41,7 @@ export function QuickGame() {
   )
 }
 
-function Account() {
+export function Account() {
   const { t } = useI18n()
   const { status, user } = useOgs()
   return (
@@ -57,7 +57,7 @@ function Account() {
 }
 
 const MOST = 4
-function StartedGames() {
+export function StartedGames() {
   const { t } = useI18n()
   const own = useOwnGame((state) => state.game)
   const games = useMyGames().filter(({ id }) => id !== own?.id)

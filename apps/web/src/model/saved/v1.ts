@@ -22,6 +22,7 @@ export const blank = (): Saved => ({
     coords: false,
     sound: true,
     light: true,
+    tone: 'auto',
     land: true,
   },
 })

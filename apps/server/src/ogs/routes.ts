@@ -19,7 +19,7 @@ const PASS = /^([\w-]{10,200})\.([\w-]{10,200})$/
 /** Только то, чем пользуется вкладка OGS. */
 const ALLOWED: Record<OgsAsk['method'], RegExp> = {
   GET: /^(ui\/config|ui\/overview|games\/\d+\/|players\/\?username=[\w%.~!*'()-]{1,200})$/,
-  POST: /^players\/\d+\/challenge\/$/,
+  POST: /^(players\/\d+\/challenge\/|challenges\/(\d+\/accept\/)?)$/,
   DELETE: /^me\/challenges\/\d+\/$/,
 }
 

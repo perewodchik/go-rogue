@@ -53,6 +53,8 @@ export interface OpenGame {
   /** Сколько помощи осталось. */
   help?: Record<string, number> | null
 }
+/** auto: как в телефоне или на компьютере. */
+export type Tone = 'auto' | 'light' | 'dark'
 export interface Settings {
   /** Район, по цветам которого красить приложение, или auto. */
   theme: string
@@ -62,6 +64,8 @@ export interface Settings {
   coords: boolean
   sound: boolean
   light: boolean
+  /** Тёмный стол, чтобы играть ночью. */
+  tone: Tone
   /** Закрашивать территорию в партиях. В уроках она видна всегда. */
   land: boolean
 }

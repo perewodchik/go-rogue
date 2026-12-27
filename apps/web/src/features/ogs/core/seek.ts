@@ -2,8 +2,10 @@
 import { i18n } from '@tropa/i18n'
 import { api } from './api.ts'
 import { on, onOnline, send } from './link.ts'
+import { takesSize } from './bot-rules.ts'
 import { enterGame, watchGame } from './rooms.ts'
 import { useOgs } from './session.ts'
+import { clockFor } from './time.ts'
 import type { OgsBot, Speed } from './types.ts'
 
 export interface SeekTerms {
@@ -43,12 +45,15 @@ export function findRival({ n, speed }: SeekTerms): Seek {
   return { go, stop }
 }
 
-/** Запас, добавка за ход и предел, в секундах. */
-const TIME: Record<Speed, [number, number, number]> = {
-  blitz: [30, 5, 60],
-  rapid: [180, 10, 600],
-  live: [600, 20, 1800],
+/** Бот или человек отказался. code: причина, если её назвал бот. */
+export class Refusal extends Error {
+  readonly code: string | undefined
+  constructor(message: string, code?: string) {
+    super(message)
+    this.code = code
+  }
 }
+
 const fischerOf = (bot: OgsBot | undefined, speed: Speed) =>
   bot?.config?.[`allowed_${speed}_settings`]?.fischer
 const within = (value: number, range?: [number, number]) =>
@@ -56,7 +61,7 @@ const within = (value: number, range?: [number, number]) =>
 
 function gameTerms(rival: number, { n, speed }: SeekTerms) {
   const limits = fischerOf(useOgs.getState().bots[rival], speed)
-  const [initial, increment, most] = TIME[speed]
+  const time = clockFor(speed)
   return {
     name: 'Tropa',
     rules: 'japanese',
@@ -74,13 +79,10 @@ function gameTerms(rival: number, { n, speed }: SeekTerms) {
     pause_on_weekends: false,
     time_control: 'fischer',
     time_control_parameters: {
-      system: 'fischer',
-      time_control: 'fischer',
-      speed,
-      initial_time: within(initial, limits?.initial_time_range),
-      time_increment: within(increment, limits?.time_increment_range),
-      max_time: within(most, limits?.max_time_range),
-      pause_on_weekends: false,
+      ...time,
+      initial_time: within(time.initial_time!, limits?.initial_time_range),
+      time_increment: within(time.time_increment!, limits?.time_increment_range),
+      max_time: within(time.max_time!, limits?.max_time_range),
     },
   }
 }
@@ -102,9 +104,15 @@ export async function challenge(rival: number, terms: SeekTerms): Promise<Seek> 
   return awaitAnswer(made.challenge, typeof made.game === 'object' ? made.game.id : made.game)
 }
 
+interface Rejection {
+  type?: string
+  game_id?: number
+  message?: string
+  rejection_details?: { rejection_code?: string }
+}
 const KEEP_ALIVE = 1000
 /** Вызов живёт, пока мы подтверждаем его каждую секунду. Согласие это начало партии. */
-function awaitAnswer(challenge: number, game: number): Seek {
+export function awaitAnswer(challenge: number, game: number): Seek {
   let stop = () => {}
   const go = new Promise<number>((resolve, reject) => {
     const leave = watchGame(game)
@@ -122,11 +130,16 @@ function awaitAnswer(challenge: number, game: number): Seek {
         resolve(game)
       }),
       onOnline(() => enterGame(game)),
-      on<{ type?: string; game_id?: number; message?: string }>('notification', (news) => {
+      on<Rejection>('notification', (news) => {
         if (news?.type !== 'gameOfferRejected' || news.game_id !== game) return
         end()
         leave()
-        reject(new Error(news.message || i18n.now.t('Соперник отказался')))
+        reject(
+          new Refusal(
+            news.message || i18n.now.t('Соперник отказался'),
+            news.rejection_details?.rejection_code,
+          ),
+        )
       }),
     ]
     enterGame(game)
@@ -162,12 +175,8 @@ const NEWCOMER = 8
 /** Боты, которые точно согласятся, ближайшие по силе. */
 export function botsFor(bots: Record<string, OgsBot>, { n, speed }: SeekTerms, rank = NEWCOMER): BotChoice[] {
   const accepts = (bot: OgsBot) => {
-    const { hidden, allowed_board_sizes: sizes = 'all', allow_unranked } = bot.config ?? {}
-    const fits =
-      sizes === 'all' ||
-      sizes === n ||
-      (Array.isArray(sizes) && sizes.some((size) => size === n || size === 'all'))
-    return !hidden && fits && !!fischerOf(bot, speed) && allow_unranked !== false
+    const { hidden, allow_unranked } = bot.config ?? {}
+    return !hidden && takesSize(bot, n) && !!fischerOf(bot, speed) && allow_unranked !== false
   }
   return Object.values(bots)
     .filter(accepts)

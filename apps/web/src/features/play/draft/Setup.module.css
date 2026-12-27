@@ -22,12 +22,6 @@
   font-size: var(--t-title-m);
 }
 
-.title p {
-  margin-top: var(--s-4);
-  color: var(--soft);
-  line-height: 1.35;
-}
-
 /* Соперник: имя слева на бумаге его цвета, портрет справа. */
 .figure {
   position: relative;
@@ -108,12 +102,6 @@
   gap: var(--s-6);
 }
 
-.opening {
-  color: var(--soft);
-  font-size: var(--t-small);
-  line-height: 1.35;
-}
-
 /* Кнопка видна всегда, даже когда условия длиннее экрана. */
 .foot {
   position: sticky;
@@ -192,10 +180,6 @@
 
   .title h2 {
     font-size: var(--t-title-s);
-  }
-
-  .title p {
-    font-size: var(--t-small);
   }
 
   .figure {

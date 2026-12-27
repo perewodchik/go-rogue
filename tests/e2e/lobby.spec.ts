@@ -49,7 +49,7 @@ test('соперник с тропы: условия помнятся, парт�
   await open(page)
   await page.getByRole('radio', { name: '13×13' }).click()
   await page.getByRole('radio', { name: 'Китайские' }).click()
-  await expect(page.getByText('Белым 7,5 очка коми.')).toBeVisible()
+  await expect(page.getByRole('radio', { name: 'Китайские' })).toBeChecked()
   await page.reload()
   await expect(page.getByRole('radio', { name: '13×13' })).toBeChecked()
   await expect(page.getByRole('radio', { name: 'Китайские' })).toBeChecked()

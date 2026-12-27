@@ -5,13 +5,17 @@ import { useI18n } from '@tropa/i18n'
 import { cx, Icon } from '@tropa/ui'
 import { type ReactNode, useEffect, useId, useState } from 'react'
 import { currentDistrict, getSaved } from '../../model/index.ts'
+import { useDebug } from '../../platform/index.ts'
 import {
   ChosenLook,
   type LookKind,
   LookPicker,
   LookSwitches,
+  nightStyle,
   SceneHost,
   TableController,
+  TonePicker,
+  useIsNight,
 } from '../../table/index.ts'
 import styles from './StudioScreen.module.css'
 
@@ -27,10 +31,18 @@ const SAMPLE: Diagram = {
 
 export function StudioScreen() {
   const { t } = useI18n()
+  // Тёмным пока умеет быть только новый стол из «Разработки», остальным выбор ничего бы не менял.
+  const hasTone = useDebug()
   return (
     <div className={styles['studio']}>
-      <Showcase />
+      <Showcase hasTone={hasTone} />
       <div className={styles['racks']}>
+        {hasTone && (
+          <section className={styles['tone']}>
+            <h2>Тема</h2>
+            <TonePicker />
+          </section>
+        )}
         <Rack kind="scene" title={t('Сцена')} note={t('Всё окно с доской. Меняется и посреди партии.')}>
           <p className={styles['slot']}>
             <b>{t('Место для вашей сцены')}</b>
@@ -97,7 +109,8 @@ async function tryStones(table: TableController): Promise<void> {
   }
 }
 
-function Showcase() {
+function Showcase({ hasTone }: { hasTone: boolean }) {
+  const isNight = useIsNight() && hasTone
   const [home] = useState(() => currentDistrict(getSaved()).scene)
   const [table, setTable] = useState<TableController | null>(null)
   useEffect(() => {
@@ -111,5 +124,9 @@ function Showcase() {
   useEffect(() => {
     if (table) tryStones(table).catch(() => {})
   }, [table])
-  return <div className={styles['show']}>{table && <SceneHost table={table} home={home} />}</div>
+  return (
+    <div className={styles['show']} {...(isNight && { 'data-tone': 'dark', style: nightStyle })}>
+      {table && <SceneHost table={table} home={home} />}
+    </div>
+  )
 }

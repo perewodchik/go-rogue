@@ -49,6 +49,11 @@ test('вход, запросы от своего имени и выход', asyn
   expect(ogs.heard.at(-1)!.headers).toMatchObject({ 'x-csrftoken': 'csrf-second-0002' })
   expect(ogs.heard.at(-1)!.headers.referer).toMatch(/^http:\/\/127\.0\.0\.1:\d+\/$/)
 
+  for (const path of ['challenges/', 'challenges/61/accept/']) {
+    await person.post('/api/ogs/ask', { method: 'POST', path, body: {} })
+    expect(ogs.heard.at(-1)!.what).toBe(`POST /api/v1/${path}`)
+  }
+
   await person.post('/api/ogs/logout')
   expect(ogs.heard.at(-1)!.what).toBe('GET /api/v0/logout')
   expect((await person.post('/api/ogs/ask', { method: 'GET', path: 'ui/config' })).error).toBe('auth')
@@ -64,6 +69,8 @@ test('через нас можно спросить только то, что н
     ['GET', '../v0/logout'],
     ['GET', 'games/1/../../v0/logout'],
     ['PUT', 'ui/config'],
+    ['POST', 'challenges/61/'],
+    ['DELETE', 'challenges/61/accept/'],
     ['POST', 'players/8/challenge/?x=1'],
   ]
   for (const [method, path] of wrong)

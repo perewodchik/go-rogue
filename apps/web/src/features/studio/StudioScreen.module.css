@@ -32,6 +32,7 @@
 }
 
 .rack,
+.tone,
 .comfort {
   border-radius: var(--r-28);
   background: var(--paper);
@@ -40,6 +41,27 @@
 
 .comfort {
   padding: var(--s-20) var(--s-24);
+}
+
+.tone {
+  --segment-pad: var(--s-12);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-8) var(--s-16);
+  min-height: 72px;
+  padding: var(--s-12) var(--s-24);
+}
+
+/* Выбор стоит в строке с названием, а не сеткой, как образцы. */
+.racks .tone [role='radiogroup'] {
+  margin-top: 0;
+}
+
+.racks .tone [role='radio'][aria-checked='false'] {
+  background: none;
 }
 
 .comfort h2 {

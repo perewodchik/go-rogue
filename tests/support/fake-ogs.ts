@@ -1,5 +1,6 @@
 // OGS понарошку: отвечает на те же сообщения, что настоящий, но партии и соперник в руках у проверки.
 // Настоящий сайт проверки не трогают.
+import { OFFERS } from './ogs-offers.ts'
 import { PAST, PAST_SGF } from './ogs-past.ts'
 import type { BrowserContext, WebSocketRoute } from '@playwright/test'
 
@@ -88,6 +89,8 @@ export class FakeOgs {
   readonly heard: [string, Record<string, unknown>][] = []
   /** Что просили обычными запросами. */
   readonly asked: string[] = []
+  /** Тело последнего запроса, который что-то меняет. */
+  sent: Record<string, unknown> | null = null
   readonly games = new Map<number, Game>()
   private readonly now: () => number
   private socket: WebSocketRoute | null = null
@@ -113,6 +116,7 @@ export class FakeOgs {
       const request = route.request()
       const path = new URL(request.url()).pathname
       this.asked.push(`${request.method()} ${path}`)
+      if (request.method() === 'POST') this.sent = request.postDataJSON() as Record<string, unknown>
       const answer = this.answer(path)
       const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' }
       if (/\/games\/\d+\/sgf$/.test(path)) return route.fulfill({ headers, body: PAST_SGF })
@@ -143,6 +147,8 @@ export class FakeOgs {
       }
     if (path === '/api/v1/players/') return { results: [{ id: FOE.id, username: FOE.username }] }
     if (/^\/api\/v1\/players\/\d+\/challenge\/$/.test(path)) return { challenge: 31, game: 800 }
+    if (path === '/api/v1/challenges/') return { challenge: 31, game: 800 }
+    if (path === '/api/v1/challenges/61/accept/') return {}
     if (path === '/api/v1/me/challenges/31/') return {}
     if (/^\/api\/v1\/players\/\d+\/games\/$/.test(path)) return PAST
     return null
@@ -154,6 +160,7 @@ export class FakeOgs {
     if (name === 'net/ping') this.say('net/pong', { client: data['client'], server: this.now() })
     if (name === 'authenticate') this.reply(id!, data['jwt'] ? { id: ME.id } : null)
     if (name === 'gamelist/query') this.reply(id!, { results: LIVE })
+    if (name === 'seek_graph/connect') this.say('seekgraph/global', OFFERS)
     if (name === 'game/connect' && game) this.show(game)
     if (name === 'game/move' && game) {
       const move = data['move'] as string
@@ -220,8 +227,9 @@ export class FakeOgs {
     this.games.set(800, newGame(800, 9, 'white'))
     this.show(this.games.get(800)!)
   }
-  decline(message: string): void {
-    this.say('notification', { type: 'gameOfferRejected', game_id: 800, message })
+  decline(message: string, code?: string): void {
+    const more = code && { rejection_details: { rejection_code: code } }
+    this.say('notification', { type: 'gameOfferRejected', game_id: 800, message, ...more })
   }
   last(name: string): Record<string, unknown> | undefined {
     return this.heard.findLast(([heard]) => heard === name)?.[1]

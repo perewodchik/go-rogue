@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest'
 import { contrast, READABLE, TEXT_PAIRS } from '@tropa/ui/catalog'
-import { dimmed, NIGHT } from './night.ts'
+import { NIGHT } from '../../../table/index.ts'
+import { dimmed } from './night.ts'
 
 test.each(TEXT_PAIRS)('ночью %s читается на %s', (text, surface) => {
   expect(contrast(NIGHT[text as keyof typeof NIGHT], NIGHT[surface as keyof typeof NIGHT])).toBeGreaterThan(

@@ -6,13 +6,13 @@ import { createPortal } from 'react-dom'
 import { setSetting, useSettings } from '../../../model/index.ts'
 import { paintAs, turnTo, useEscape, usePlace } from '../../../nav/index.ts'
 import { readJson, writeJson } from '../../../platform/index.ts'
-import { useDesk } from '../../../table/index.ts'
+import { useDesk, useIsNight } from '../../../table/index.ts'
 import { insightOf } from '../control.ts'
 import { Game } from '../game.ts'
 import { Match } from '../match.ts'
 import { playMatch } from '../scenario.ts'
 import { simSeat } from '../terms.ts'
-import { dimmed, paperOf, useIsNight } from './night.ts'
+import { dimmed, paperOf } from './night.ts'
 import { buildLog, DEFAULT_MOVES, type SimOptions, type SimScenario } from './scenarios.ts'
 import type { SettingsProps, SettingsTab } from './Settings.tsx'
 import { foeInfo } from './sides.ts'
@@ -20,7 +20,7 @@ import { type DrawerName, type SimGameProps, Table } from './Table.tsx'
 import { useLayout } from './use-room.ts'
 
 const OPT_KEY = 'tropa.sim.v4'
-const DEFAULTS: SimOptions = { night: 'auto', arrows: false, confirm: true, letters: true, hurry: true }
+const DEFAULTS: SimOptions = { arrows: false, confirm: true, letters: true, hurry: true }
 const readOptions = (): SimOptions => ({ ...DEFAULTS, ...readJson<Partial<SimOptions>>(OPT_KEY) })
 
 function useTablePaint(district: Pick<District, 'id' | 'scene'>, isNight: boolean): void {
@@ -94,7 +94,7 @@ function SimGame(props: SimGameProps) {
     setMatch(started)
     await playMatch(started)
   })
-  useTablePaint(home, useIsNight(settings.options.night))
+  useTablePaint(home, useIsNight())
   useEffect(() => desk?.table.setLandShown(land), [desk, land])
   const exit = () => {
     desk?.leave()

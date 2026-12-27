@@ -9,7 +9,7 @@ import { chooseRival, setBot, useChoice, usualKomi } from './choice.ts'
 import rail from './Rivals.module.css'
 import styles from './Setup.module.css'
 import { TermsForm } from './TermsForm.tsx'
-import { equalRival, openingText, rivalsFor, strengthText } from './words.ts'
+import { equalRival, rivalsFor, strengthText } from './words.ts'
 
 const colorOf = (who: PersonId) => ({ '--c': people[who].color }) as CSSProperties
 
@@ -30,7 +30,6 @@ export function BotGame() {
         <Figure who={rival} size={bot.size} />
         <div className={styles['terms']}>
           <TermsForm terms={bot} sizes={[9, 13]} onChange={setBot} />
-          <p className={styles['opening']}>{openingText(bot, komi)}</p>
         </div>
         <div className={styles['foot']}>
           <Button variant="primary" wide onClick={sit}>

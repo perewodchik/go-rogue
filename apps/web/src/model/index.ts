@@ -35,6 +35,7 @@ export type {
   Saved,
   SavedGame,
   Settings,
+  Tone,
 } from './saved/types.ts'
 export { chime, getSettings, knock, setSetting, useSettings } from './settings.ts'
 export * from './skills/index.ts'

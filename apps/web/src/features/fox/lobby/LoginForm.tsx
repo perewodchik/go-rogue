@@ -34,7 +34,7 @@ export function LoginForm({ login, flaw, onChange }: LoginFormProps) {
   }
   return (
     <form ref={form} className={styles['form']} noValidate onSubmit={submit}>
-      <p>{t('Fox это китайский сервер го, живой соперник находится быстро. Войдите аккаунтом Fox.')}</p>
+      <p>{t('Большой китайский сервер го. Живой соперник находится быстро, нужен только аккаунт Fox.')}</p>
       {warning && (
         <NoteBox small tone="bad" role="alert">
           {warning}
@@ -61,9 +61,6 @@ export function LoginForm({ login, flaw, onChange }: LoginFormProps) {
         onChange={(event) => onChange({ password: event.target.value })}
       />
       <Switch label={t('Запомнить пароль')} on={keep} onChange={(on) => onChange({ keep: on })} />
-      <p className={styles['small']}>
-        {t('Fox запрещает чужие программы и может закрыть аккаунт. Лучше войти запасным.')}
-      </p>
       <Button type="submit" variant="primary" wide disabled={isAsking}>
         {t('Войти в Fox')}
       </Button>

@@ -36,12 +36,13 @@ test('строка с часами цвета верхнего листа, а п
   await expect.poll(bar).not.toBe(paper)
 })
 
-test('чат: готовая фраза уходит сразу, над клавиатурой видно всё', async ({ open }) => {
+test('чат: сообщение уходит, над клавиатурой видно всё', async ({ open }) => {
   const page = await open({ hash: 'dev/match/fox' })
   await page.setViewportSize({ width: 390, height: 844 })
   await button(page, /^Чат/).click()
   const drawer = page.getByRole('dialog', { name: /Чат/ })
-  await drawer.getByRole('button', { name: 'Удачи!' }).click()
+  await drawer.getByRole('textbox').fill('Удачи!')
+  await page.keyboard.press('Enter')
   await expect(drawer.getByRole('listitem').filter({ hasText: 'Удачи!' })).toBeVisible()
   // Айфон: клавиатура забрала низ, а страницу сдвинуло вверх.
   await page.evaluate(() => {
@@ -52,11 +53,10 @@ test('чат: готовая фраза уходит сразу, над клав
   for (const part of [
     drawer.getByRole('heading'),
     drawer.getByRole('listitem').last(),
-    drawer.getByRole('button', { name: 'Привет!' }),
     drawer.getByRole('textbox'),
   ]) {
+    await expect.poll(async () => (await boxOf(part)).y).toBeGreaterThanOrEqual(300)
     const { y, height } = await boxOf(part)
-    expect(y).toBeGreaterThanOrEqual(300)
     expect(y + height).toBeLessThanOrEqual(710)
   }
 })
@@ -79,9 +79,15 @@ test('тёмная тема: по настройке телефона, по вы
 
   await button(page, 'Настройки').click()
   await page.getByRole('tab', { name: 'Вид' }).click()
-  await page.getByRole('radio', { name: 'Нет' }).click()
+  await page.getByRole('radio', { name: 'Светлая' }).click()
   await expect(stage).not.toHaveAttribute('data-tone', 'dark')
   await page.emulateMedia({ colorScheme: 'light' })
-  await page.getByRole('radio', { name: 'Да', exact: true }).click()
+  await page.getByRole('radio', { name: 'Тёмная' }).click()
   await expect(stage).toHaveAttribute('data-tone', 'dark')
+  // Тот же выбор в мастерской.
+  await page.goto(page.url().replace(/#.*|dev\/.*/, '') + '#me/studio')
+  await expect(page.getByRole('radio', { name: 'Тёмная' })).toBeChecked()
+  await expect(page.getByRole('main').locator('[data-tone=dark]')).toBeVisible()
+  await page.getByRole('radio', { name: 'Светлая' }).click()
+  await expect(page.getByRole('main').locator('[data-tone=dark]')).toHaveCount(0)
 })

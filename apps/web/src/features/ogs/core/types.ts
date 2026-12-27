@@ -76,20 +76,53 @@ export interface LiveGame {
   rengo?: boolean
   private?: boolean
 }
-type Range = [from: number, to: number]
+export type Range = [from: number, to: number]
 interface FischerLimits {
   initial_time_range?: Range
   time_increment_range?: Range
   max_time_range?: Range
 }
+/** Какие часы бот согласен поставить. */
+export interface ClockLimits {
+  fischer?: FischerLimits
+  byoyomi?: { main_time_range: Range; period_time_range: Range; periods_range: Range }
+  simple?: { per_move_time_range: Range }
+}
+export type Pace = Speed | 'correspondence'
+/** Часы партии, в секундах. */
+export interface OgsTime {
+  system: string
+  time_control: string
+  speed?: Pace
+  pause_on_weekends?: boolean
+  initial_time?: number
+  time_increment?: number
+  max_time?: number
+  main_time?: number
+  period_time?: number
+  periods?: number
+  stones_per_period?: number
+  total_time?: number
+  per_move?: number
+}
+type BoardSizes = 'all' | 'square' | number | (number | 'all')[] | { width_range: Range; height_range: Range }
 /** Бот сам пишет, какие доски и часы берёт. */
 export interface OgsBot {
   id: number
   username: string
   ranking: number
   config?: {
+    /** 0: бот ничего о себе не сказал. */
+    _config_version?: number
     hidden?: boolean
-    allowed_board_sizes?: 'all' | number | (number | 'all')[]
+    decline_new_challenges?: boolean
+    allowed_time_control_systems?: string[]
+    allowed_board_sizes?: BoardSizes
+    allow_ranked?: boolean
     allow_unranked?: boolean
-  } & { [Key in `allowed_${Speed}_settings`]?: { fischer?: FischerLimits } }
+    allow_ranked_handicap?: boolean
+    allow_unranked_handicap?: boolean
+    /** С кем играет на рейтинг, например ['30k', '9p']. */
+    allowed_rank_range?: [string, string]
+  } & { [Key in `allowed_${Pace}_settings`]?: ClockLimits }
 }

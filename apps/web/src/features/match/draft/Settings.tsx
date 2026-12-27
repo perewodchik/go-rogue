@@ -1,9 +1,9 @@
 import { Button, Icon, Segmented, Switch } from '@tropa/ui'
 import { useState } from 'react'
 import { readJson, writeJson } from '../../../platform/index.ts'
-import { ChosenLook, LookPicker, LookSwitches } from '../../../table/index.ts'
+import { ChosenLook, LookPicker, LookSwitches, TonePicker } from '../../../table/index.ts'
 import styles from './Drawer.module.css'
-import type { BoardSize, NightChoice, SimMode, SimOptions } from './scenarios.ts'
+import type { BoardSize, SimMode, SimOptions } from './scenarios.ts'
 
 const MODES: { value: SimMode; label: string }[] = [
   { value: 'bot', label: 'Бот' },
@@ -46,13 +46,7 @@ export function Settings(props: SettingsProps) {
         value={tab}
         onChange={onTab}
       />
-      {tab === 'game' ? (
-        <GameSettings {...props} />
-      ) : tab === 'sim' ? (
-        <SimSettings {...props} />
-      ) : (
-        <Looks {...props} />
-      )}
+      {tab === 'game' ? <GameSettings {...props} /> : tab === 'sim' ? <SimSettings {...props} /> : <Looks />}
     </>
   )
 }
@@ -62,15 +56,10 @@ const LOOKS = [
   { kind: 'board', label: 'Доска' },
   { kind: 'stones', label: 'Камни' },
 ] as const
-const NIGHTS: { value: NightChoice; label: string }[] = [
-  { value: 'auto', label: 'Авто' },
-  { value: 'on', label: 'Да' },
-  { value: 'off', label: 'Нет' },
-]
 const FOLDED = 'tropa.sim.folded'
 
 /** Всё оформление подряд. Свёрнутое остаётся свёрнутым, а выбранное видно и так. */
-function Looks({ options, onOptions }: SettingsProps) {
+function Looks() {
   const [folded, setFolded] = useState(() => readJson<string[]>(FOLDED) ?? [])
   const fold = (kind: string, isOpen: boolean) => {
     const rest = folded.filter((other) => other !== kind)
@@ -81,13 +70,8 @@ function Looks({ options, onOptions }: SettingsProps) {
   return (
     <div className={styles['looks']}>
       <div className={styles['night']}>
-        <b>Тёмная тема</b>
-        <Segmented
-          label="Тёмная тема"
-          options={NIGHTS}
-          value={options.night}
-          onChange={(night) => onOptions({ ...options, night })}
-        />
+        <b>Тема</b>
+        <TonePicker />
       </div>
       {LOOKS.map(({ kind, label }) => {
         const isOpen = !folded.includes(kind)

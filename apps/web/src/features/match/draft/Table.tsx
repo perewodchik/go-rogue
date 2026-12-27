@@ -72,7 +72,7 @@ export function Table({ match, scenario, settings, drawer, onDrawer, home, onExi
   const plates = { match, card, foe, clocks }
   const openChat = () => onDrawer('chat')
   return (
-    <div className={styles['stage']} data-stage data-space={layout.space} {...useStageLook(options.night)}>
+    <div className={styles['stage']} data-stage data-space={layout.space} {...useStageLook()}>
       <div {...hands}>
         <SceneHost table={match.table} home={home} takesFocus />
       </div>

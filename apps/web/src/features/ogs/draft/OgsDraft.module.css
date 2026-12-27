@@ -1,0 +1,82 @@
+.ogs {
+  --card-pad: var(--s-24);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-20);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-8) var(--s-16);
+}
+
+.top > p {
+  min-width: 0;
+}
+
+.top > p > b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top > p > span {
+  white-space: nowrap;
+}
+
+.started {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--s-10);
+}
+
+.started:empty {
+  display: none;
+}
+
+.started button {
+  background: var(--paper);
+}
+
+/* Партии, которые идут и прошли: ниже и спокойнее, чем новая. */
+.more {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--s-20);
+}
+
+/* Гость сначала входит: на узком окне вход выше списка. */
+@media (max-width: 980px) {
+  .guest > :last-child {
+    order: -1;
+  }
+
+  .more {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .ogs {
+    --card-pad: var(--s-16);
+
+    gap: var(--s-14);
+  }
+
+  .top {
+    flex-wrap: nowrap;
+  }
+
+  .top > p {
+    font-size: var(--t-small);
+  }
+
+  .more {
+    gap: var(--s-14);
+  }
+}

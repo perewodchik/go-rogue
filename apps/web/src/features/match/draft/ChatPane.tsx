@@ -28,28 +28,10 @@ export function ChatPane({ chat, canWrite }: { chat: Chat; canWrite: boolean }) 
           </li>
         ))}
       </ol>
-      {canWrite && <Phrases onSend={send} />}
       {canWrite && <Compose onSend={send} />}
     </div>
   )
 }
-
-const PHRASES = ['Привет!', 'Удачи!', 'Хороший ход', 'Минутку', 'Промахнулся', 'Спасибо за игру']
-/** Готовые фразы: нажали, и сообщение ушло. Клавиатура при этом остаётся как была. */
-const Phrases = ({ onSend }: { onSend(text: string): void }) => (
-  <div className={styles['phrases']} role="group" aria-label="Готовые фразы">
-    {PHRASES.map((text) => (
-      <button
-        key={text}
-        type="button"
-        onPointerDown={(event) => event.preventDefault()}
-        onClick={() => onSend(text)}
-      >
-        {text}
-      </button>
-    ))}
-  </div>
-)
 
 function Compose({ onSend }: { onSend(text: string): void }) {
   const [draft, setDraft] = useState('')

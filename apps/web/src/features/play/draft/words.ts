@@ -1,21 +1,9 @@
 import { people, type PersonId } from '@tropa/content'
 import { getSaved, hasMet, kyuOf, rivalKyu, WEAKEST_KYU } from '../../../model/index.ts'
-import type { Terms } from './choice.ts'
 
 const number = (value: number) => String(value).replace('.', ',')
 
 const stones = (n: number) => (n < 5 ? `${n} камня` : `${n} камней`)
-/** Кто начинает и что получают белые. */
-export function openingText({ color, handicap }: Terms, komi: number): string {
-  const extra = `Белым ${number(komi)} очка коми.`
-  if (handicap > 1) {
-    const whose = color === 'B' ? 'У вас' : 'У соперника'
-    return `${whose} уже стоят ${stones(handicap)}, первыми ходят белые. ${extra}`
-  }
-  if (color === '?') return `Кто ходит первым, решит жребий. ${extra}`
-  return `${color === 'B' ? 'Вы ходите первыми.' : 'Первым ходит соперник.'} ${extra}`
-}
-
 export const handicapText = (n: number): string => (n === 0 ? 'Нет' : n === 1 ? 'Без коми' : stones(n))
 export const komiText = number
 
