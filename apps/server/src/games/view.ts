@@ -2,6 +2,7 @@
 import { type Color } from '@tropa/go'
 import type { GameBrief, GameClock, GameView, Seat } from '@tropa/protocol'
 import type { Player, PlayerKey } from '../accounts/player.ts'
+import { patience } from './clock.ts'
 import { canUndo } from './rules.ts'
 import { CLOCKS, type GameState, turnOf } from './state.ts'
 
@@ -52,6 +53,7 @@ export function viewGame(game: GameState, keys: PlayerKey[], room?: Presence): G
     id: game.id,
     n: game.n,
     komi: game.komi,
+    counting: game.counting ?? 'area',
     handicap: game.handicap,
     color: game.color,
     setup: game.setup,
@@ -81,19 +83,18 @@ export function viewGame(game: GameState, keys: PlayerKey[], room?: Presence): G
 }
 
 export function briefGame(game: GameState, keys: PlayerKey[], room?: Presence): GameBrief {
-  const { id, n, komi, handicap, color, phase, you, mine, again, turn, moves, players, host } = viewGame(
-    game,
-    keys,
-    room,
-  )
+  const { id, n, komi, counting, handicap, color, phase, you, mine, again, turn, moves, players, host } =
+    viewGame(game, keys, room)
   const clock = game.clock
   return {
     id,
     n,
     komi,
+    counting,
     handicap,
     color,
     clock,
+    left: patience(game, Date.now()),
     phase,
     you,
     mine,

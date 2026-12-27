@@ -9,6 +9,7 @@ export function MatchTally({ match, score }: { match: Match; score: Score }) {
   return (
     <Tally
       score={score}
+      counting={match.game.terms.counting}
       players={[
         { color: me, name: i18n.now.t('Вы') },
         { color: rival, name: match.foeName },

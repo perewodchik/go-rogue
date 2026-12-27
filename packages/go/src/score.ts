@@ -1,14 +1,15 @@
-// Подсчёт по площади: пустые пункты своего цвета, свои камни на доске и коми белым.
+// Подсчёт партии. По площади складывают территорию и свои камни, по территории пункты и пленников.
+import type { Counting } from './blocks.ts'
 import type { Board } from './board.ts'
 import { colorOf } from './board.ts'
 import { EMPTY } from './grid.ts'
-import type { Color, Point } from './types.ts'
+import { type Color, otherColor, type Point } from './types.ts'
 
 /** Имена полей такие же, как в ответах сервера и в сохранённых партиях. */
 export interface Tally {
   /** Окружённые пустые пункты. */
   land: number
-  /** Живые камни на доске. */
+  /** Живые камни на доске, а при счёте по территории пленники вместе с мёртвыми. */
   st: number
   komi: number
   all: number
@@ -20,9 +21,15 @@ export interface Score {
   territory: Record<Color, Point[]>
 }
 
-export function score(board: Board, dead: Iterable<Point>, komi: number): Score {
+export function score(board: Board, dead: Iterable<Point>, komi: number, counting: Counting = 'area'): Score {
   const final = board.copy()
-  final.remove(dead)
+  const lost = { B: 0, W: 0 }
+  const gone = new Set(dead)
+  for (const point of gone) {
+    const color = board.at(point)
+    if (color) lost[color]++
+  }
+  final.remove(gone)
   const { grid } = final
   const owner = grid.area()
   const result: Score = {
@@ -41,6 +48,7 @@ export function score(board: Board, dead: Iterable<Point>, komi: number): Score 
   }
   for (const color of ['B', 'W'] as const) {
     const tally = result[color]
+    if (counting === 'territory') tally.st = board.capturedBy(color) + lost[otherColor(color)]
     tally.all = tally.land + tally.st + tally.komi
   }
   return result

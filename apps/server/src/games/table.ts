@@ -62,7 +62,9 @@ export class GameTable {
   }
 
   playing(): string[] {
-    return this.store.all<{ id: string }>("SELECT id FROM games WHERE phase = 'play'").map(({ id }) => id)
+    return this.store
+      .all<{ id: string }>("SELECT id FROM games WHERE phase IN ('play', 'score')")
+      .map(({ id }) => id)
   }
 
   /** Убирает приглашения, на которые две недели никто не пришёл, и отменённые партии. */

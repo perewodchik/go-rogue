@@ -34,3 +34,12 @@ test('территория диаграмм', () => {
   for (const { n, b, w, land } of samples)
     expect(enclosedLand(Board.from({ size: n, black: b, white: w }))).toEqual(land)
 })
+
+test('по японским правилам считаются пленники: снятые и мёртвые', () => {
+  const board = Board.from({ size: 9, black: ['ab', 'ba', 'ee'], white: [] })
+  board.play({ color: 'W', point: 'ii' })
+  const { B, W } = score(board, ['ii'], 6.5, 'territory')
+  expect(B).toEqual({ land: 78, st: 1, komi: 0, all: 79 })
+  expect(W).toEqual({ land: 0, st: 0, komi: 6.5, all: 6.5 })
+  expect(score(board, ['ii'], 6.5).B.all).toBe(81)
+})

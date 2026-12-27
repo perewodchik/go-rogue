@@ -62,6 +62,7 @@ export function GameTally({ game }: { game: GameView }) {
     <PairTally
       className={styles['tally']}
       score={scoreOf(game)}
+      counting={game.counting}
       first={you ?? 'B'}
       nameOf={(color) => (color === you ? t('Вы') : seatName(players[color]))}
     />

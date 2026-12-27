@@ -3,7 +3,7 @@ import { judge } from '@tropa/engine'
 import type { Board } from '@tropa/go'
 import { type Color, otherColor, type Point, replay, score, sideOf } from '@tropa/go'
 import type { SideCount, Stones } from '@tropa/protocol'
-import type { GameState } from './state.ts'
+import { finishGame, type GameState } from './state.ts'
 
 const PLAYOUTS: Record<number, number> = { 9: 600, 13: 400, 19: 240 }
 
@@ -23,8 +23,15 @@ export function finalStones(size: number, setup: Stones, log: Log): { b: string;
 }
 
 export function countGame(game: GameState): Record<Color, SideCount> {
-  const { B, W } = score(boardOf(game), game.dead, game.komi)
+  const { B, W } = score(boardOf(game), game.dead, game.komi, game.counting)
   return { B, W }
+}
+/** Партия закончена по отметкам, которые сейчас стоят. */
+export function finishCounted(game: GameState, now: number): void {
+  const count = countGame(game)
+  const lead = count.B.all - count.W.all
+  const winner = lead > 0 ? 'B' : lead < 0 ? 'W' : null
+  finishGame(game, { winner, by: 'score', diff: Math.abs(lead), count }, now)
 }
 
 /** Подсказка, с которой удобнее начать отмечать мёртвых. Решают игроки. */

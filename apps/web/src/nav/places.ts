@@ -1,6 +1,6 @@
 // Куда можно попасть: экраны со своим адресом и занятия поверх них.
 import type { DistrictId, ExerciseRef, PersonId } from '@tropa/content'
-import type { Color, Move, Point, Position } from '@tropa/go'
+import type { Color, Counting, Move, Point, Position } from '@tropa/go'
 import type { HistoryKind, RecordPlayer, Words } from '@tropa/protocol'
 
 export type BookPlace =
@@ -37,6 +37,8 @@ export interface FreeTerms {
   color?: Color
   handicap?: number
   komi?: number
+  /** territory: японские правила. Без него китайские, как на тропе. */
+  counting?: Counting
   start?: StartPosition
   /** Чей стол и цвета. Без него район, где человек сейчас. */
   district?: DistrictId

@@ -3,7 +3,12 @@
 import { lazy } from 'react'
 import { NotesDraft } from '../features/book/index.ts'
 import type { DevTool } from '../features/dev/index.ts'
+import { FoxPane } from '../features/fox/index.ts'
+import { FriendPane } from '../features/friend/index.ts'
 import { MatchDraft } from '../features/match/index.ts'
+import { OgsPane } from '../features/ogs/index.ts'
+import { LobbyDraft } from '../features/play/index.ts'
+import { PastGames } from '../features/records/index.ts'
 
 const DesignScreen = lazy(() => import('../features/design/index.ts'))
 const JourneyScreen = lazy(() => import('../features/journey/index.ts'))
@@ -13,6 +18,18 @@ const BotsScreen = lazy(() => import('../features/bots/index.ts'))
 export const DEV_TOOLS: readonly DevTool[] = [
   { id: 'design', name: 'Дизайн', show: (page) => <DesignScreen page={page} /> },
   { id: 'notes', name: 'Записки', show: (page) => <NotesDraft {...(page && { page })} /> },
+  {
+    id: 'play',
+    name: 'Главная партий',
+    show: (page) => (
+      <LobbyDraft
+        page={page}
+        noServer={<FriendPane />}
+        ogs={<OgsPane past={(name) => <PastGames from="ogs" own={name} />} />}
+        fox={<FoxPane past={(name) => <PastGames from="fox" own={name} />} />}
+      />
+    ),
+  },
   { id: 'match', name: 'Партия', show: (page) => <MatchDraft {...(page && { page })} /> },
   { id: 'journey', name: 'Люди', show: (page) => <JourneyScreen {...(page && { page })} /> },
   { id: 'remarks', name: 'Замечания', show: () => <RemarksScreen /> },

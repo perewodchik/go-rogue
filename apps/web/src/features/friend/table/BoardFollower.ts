@@ -3,7 +3,7 @@ import { type Point, type Score, score } from '@tropa/go'
 import type { GameView } from '@tropa/protocol'
 import { boardOf, MoveFollower, type TableController } from '../../../table/index.ts'
 
-export const scoreOf = (game: GameView): Score => score(boardOf(game), game.dead, game.komi)
+export const scoreOf = (game: GameView): Score => score(boardOf(game), game.dead, game.komi, game.counting)
 /** На доске и на дощечках счёт: договариваются о мёртвых или партия досчитана. */
 export const isCounted = ({ phase, result }: GameView): boolean =>
   phase === 'score' || (phase === 'end' && result?.by === 'score')

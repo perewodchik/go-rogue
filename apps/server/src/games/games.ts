@@ -88,11 +88,12 @@ export class Games {
     const foe = game.seats[otherColor(side)]
     need(me && foe && foe.who !== GONE, 'phase', 409)
     this.checkCount(me.who)
-    const { n, komi, handicap, clock } = game
+    const { n, komi, counting, handicap, clock } = game
     const color = handicap ? side : otherColor(side)
     const next = this.rooms.open({
       n,
       komi,
+      ...(counting && { counting }),
       handicap,
       clock,
       color,

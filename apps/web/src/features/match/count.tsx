@@ -9,7 +9,7 @@ import { MatchTally } from './MatchTally.tsx'
 /** Счёт или null, если решили доиграть. */
 export async function countTogether(match: Match): Promise<Score | null> {
   const { game, desk, table } = match
-  const { board, turn, komi } = game
+  const { board, turn, komi, terms } = game
   const { t } = i18n.now
   match.talk()
   desk.say({ title: t('Считаем вместе'), body: t('Ищу камни, которым не спастись.') })
@@ -18,7 +18,7 @@ export async function countTogether(match: Match): Promise<Score | null> {
   match.signal.throwIfAborted()
   let dead = new Set(found)
   for (;;) {
-    const result = score(board, dead, komi)
+    const result = score(board, dead, komi, terms.counting)
     const disagrees = !match.hasArgued && !isSame(dead, found)
     showCount(match, dead, result)
     const answer = await desk.askOrPoint(sheetOf(match, result, dead.size, disagrees), match.signal)

@@ -1,0 +1,154 @@
+.continue {
+  --portrait: 48px;
+
+  display: grid;
+  gap: var(--s-10);
+}
+
+.continue header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.continue h2 {
+  font-size: var(--t-title-s);
+}
+
+.continue header button {
+  min-height: 36px;
+  padding: 0 var(--s-12);
+  border-radius: var(--r-12);
+  font-weight: 800;
+}
+
+.continue ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: var(--s-10) var(--s-14);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.continue li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 72px;
+  padding: var(--s-6);
+  border-radius: var(--r-20);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+}
+
+.open {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--s-12);
+  min-width: 0;
+  padding: var(--s-6) var(--s-8);
+  border-radius: var(--r-16);
+  line-height: 1.25;
+  text-align: left;
+}
+
+.open > span {
+  display: grid;
+  flex: 1;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: var(--s-8);
+  min-width: 0;
+}
+
+.open b {
+  overflow: hidden;
+  font: 800 var(--t-body) / 1.25 var(--font-display);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.open small {
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.open em {
+  grid-column: 1 / -1;
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.mine em {
+  color: var(--ok);
+}
+
+.urgent em {
+  color: var(--bad);
+}
+
+.continue svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.drop {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-12);
+  color: var(--soft);
+}
+
+.asking {
+  gap: var(--s-8);
+}
+
+.asking b {
+  flex: 1;
+  padding-left: var(--s-10);
+  line-height: 1.2;
+}
+
+@media (hover: hover) {
+  .open:hover,
+  .drop:hover {
+    background: var(--paper2);
+  }
+
+  .continue header button:hover {
+    background: var(--ground2);
+  }
+}
+
+@media (max-width: 760px) {
+  .continue {
+    --portrait: 44px;
+
+    gap: var(--s-8);
+  }
+
+  .continue h2 {
+    font-size: var(--t-lead);
+  }
+
+  .continue li {
+    min-height: 64px;
+    padding: var(--s-2) var(--s-4);
+  }
+}
+
+@media (max-width: 380px) {
+  .open > svg {
+    display: none;
+  }
+}

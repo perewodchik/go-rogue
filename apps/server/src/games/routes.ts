@@ -27,7 +27,7 @@ export function gameRoutes({ rooms, games, history, limit }: Services): Routes<G
     },
     'GET /api/games/:id': ({ visitor, id }) => {
       const game = rooms.load(id)
-      if (game) return answer(game, visitor.keys)
+      if (game) return answer(rooms.settle(game), visitor.keys)
       const found = history.record(id, visitor.owner)
       need(found, 'none', 404)
       const { owner, ...record } = found

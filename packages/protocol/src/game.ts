@@ -1,9 +1,10 @@
 // Партия по ссылке. Имена полей короткие, как в базе:
 // менять их нельзя, пока живы старые партии.
-import type { Color, Point } from '@tropa/go'
+import type { Color, Counting, Point } from '@tropa/go'
 import type { ErrorBody } from './errors.ts'
 
-export type ClockKind = 'none' | '10+5' | '20+10'
+/** day: сутки на каждый ход. */
+export type ClockKind = 'none' | 'day' | '10+5' | '20+10'
 export type Phase = 'wait' | 'play' | 'score' | 'end'
 export interface WireMove {
   c: Color
@@ -26,6 +27,7 @@ export interface Seat {
 
 export interface SideCount {
   land: number
+  /** Камни на доске, а по японским правилам пленники. */
   st: number
   komi: number
   all: number
@@ -63,6 +65,8 @@ export interface GameView {
   id: string
   n: number
   komi: number
+  /** territory: японские правила, area: китайские. */
+  counting: Counting
   handicap: number
   /** Цвет хозяина, «?» это жребий. */
   color: Color | '?'
@@ -100,6 +104,7 @@ export type GameBrief = Pick<
   | 'id'
   | 'n'
   | 'komi'
+  | 'counting'
   | 'handicap'
   | 'color'
   | 'phase'
@@ -109,7 +114,12 @@ export type GameBrief = Pick<
   | 'turn'
   | 'players'
   | 'host'
-> & { clock: ClockKind; len: number }
+> & {
+  clock: ClockKind
+  len: number
+  /** Сколько мс осталось тому, кого ждут. null: ждать можно сколько угодно. */
+  left: number | null
+}
 
 /** Кто садится за доску. Для вошедшего сервер берёт имя из аккаунта. */
 export interface Introduction {
@@ -119,6 +129,7 @@ export interface Introduction {
 export interface NewGame extends Introduction {
   n: number
   komi: number
+  counting?: Counting
   handicap?: number
   color?: 'black' | 'white' | 'random' | Color | '?'
   clock?: ClockKind

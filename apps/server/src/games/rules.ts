@@ -4,7 +4,7 @@ import type { ErrorBody, GameAction } from '@tropa/protocol'
 import { Fault, need } from '../fault.ts'
 import type { Untrusted } from '../http/messages.ts'
 import { checkClock, switchClock } from './clock.ts'
-import { boardOf, countGame, suggestDead } from './position.ts'
+import { boardOf, finishCounted, suggestDead } from './position.ts'
 import { finishGame, type GameState, turnOf } from './state.ts'
 
 /** Действия, о которых знают правила. Разговор и «ещё раз» решает Games. */
@@ -95,7 +95,7 @@ function refuseUndo({ game, side }: Turn): void {
 }
 
 function markDead(turn: Turn): void {
-  const { game } = turn
+  const { game, now } = turn
   inPhase(game, 'score')
   isFresh(turn)
   const point = readPoint(turn)
@@ -105,6 +105,7 @@ function markDead(turn: Turn): void {
   game.dead = game.dead.includes(point)
     ? game.dead.filter((stone) => !group.includes(stone))
     : [...new Set([...game.dead, ...group])]
+  game.since = now
   game.marks++
   game.agreed = nobody()
 }
@@ -116,11 +117,9 @@ function agree(turn: Turn): void {
   // Согласие действует только на те отметки, которые человек видел.
   need(request.marks === game.marks, 'stale', 409)
   game.agreed[side] = true
+  game.since = now
   if (!game.agreed[otherColor(side)]) return
-  const count = countGame(game)
-  const lead = count.B.all - count.W.all
-  const winner = lead > 0 ? 'B' : lead < 0 ? 'W' : null
-  finishGame(game, { winner, by: 'score', diff: Math.abs(lead), count }, now)
+  finishCounted(game, now)
 }
 
 function resume(turn: Turn): void {

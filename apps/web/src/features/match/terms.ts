@@ -1,6 +1,6 @@
 // Об условиях партии: с кем, на какой доске, до чего играют.
 import { type District, districts, type PersonId, positions } from '@tropa/content'
-import type { Color, Point } from '@tropa/go'
+import type { Color, Counting, Point } from '@tropa/go'
 import { currentDistrict, findStep, getSaved, type OpenGame, openGame } from '../../model/index.ts'
 import type { Activity, FreeTerms, StartPosition } from '../../nav/index.ts'
 
@@ -19,6 +19,7 @@ interface StoredTerms {
   t?: string
   color?: Color
   handicap?: number
+  counting?: Counting
 }
 
 export interface Terms {
@@ -30,6 +31,7 @@ export interface Terms {
   size: number
   /** Коми без форы. */
   komi: number
+  counting: Counting
   color: Color
   /** Фора, о которой договорились в свободной партии. На тропе её назначает авто-фора. */
   handicap: number
@@ -59,6 +61,7 @@ function readTerms(stored: StoredTerms): Terms {
     rival: foe,
     size: stored.n || 9,
     komi: stored.komi ?? DEFAULT_KOMI,
+    counting: stored.counting ?? 'area',
     color: pos?.side ?? stored.color ?? 'B',
     handicap: stored.handicap || 0,
     first: !!stored.first,
@@ -111,7 +114,8 @@ function positionTerms(index: number): Terms | null {
   })
 }
 
-function freeTerms({ rival, size, start, district, color, handicap, komi }: FreeTerms): Terms {
+function freeTerms(asked: FreeTerms): Terms {
+  const { rival, size, start, district, color, handicap, komi, counting } = asked
   const home = districts.find(({ id }) => id === district) ?? currentDistrict(getSaved())
   return readTerms({
     id: `${FREE}-${Date.now().toString(36)}`,
@@ -123,6 +127,7 @@ function freeTerms({ rival, size, start, district, color, handicap, komi }: Free
     free: true,
     ...(start && { pos: start }),
     ...(color && { color }),
+    ...(counting && { counting }),
     ...(handicap !== undefined && { handicap }),
   })
 }
@@ -157,9 +162,9 @@ export function seatOf(activity: Activity): Seat | null {
 
 /** Ещё одна партия на тех же условиях. */
 export function rematch({ id, rival, size, stored, start, district }: Terms): Activity {
-  const { komi, color, handicap } = stored
+  const { komi, color, handicap, counting } = stored
   if (stored.free) {
-    const terms: FreeTerms = { rival, size, komi, color, handicap, start: start ?? undefined }
+    const terms: FreeTerms = { rival, size, komi, color, handicap, counting, start: start ?? undefined }
     return { kind: 'free', terms: { ...terms, district: district.id } }
   }
   return start ? { kind: 'position', index: positionIndex(id)! } : { kind: 'step', step: id }

@@ -1,0 +1,39 @@
+.preview {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--s-12);
+  height: clamp(420px, calc(100vh - 340px), 680px);
+  padding: var(--s-20) var(--s-24);
+  border-radius: var(--r-28);
+  background: var(--ground2);
+}
+
+.board {
+  min-height: 0;
+}
+
+.preview p {
+  --stone: 28px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--s-10);
+  min-width: 0;
+  font: 800 var(--t-lead) / 1.2 var(--font-display);
+}
+
+.preview b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.preview p > i:first-child {
+  flex: none;
+}
+
+@media (max-width: 980px) {
+  .preview {
+    display: none;
+  }
+}

@@ -1,0 +1,120 @@
+.rivals {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: var(--s-14);
+}
+
+.rivals button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: var(--s-8) var(--s-8) var(--s-12);
+  border-radius: var(--r-24);
+  background: var(--paper);
+  line-height: 1.2;
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+  transition: background var(--time-hover);
+}
+
+.rivals i {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 108px;
+  margin-bottom: var(--s-8);
+  overflow: hidden;
+  border-radius: var(--r-16);
+  background: var(--c);
+}
+
+.rivals img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.rivals b {
+  font: 800 var(--t-body) / 1.2 var(--font-display);
+}
+
+.rivals small {
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-weight: 700;
+}
+
+.rivals .equal small {
+  color: var(--ok);
+}
+
+.rivals button[aria-checked='true'] {
+  box-shadow:
+    0 0 0 var(--ring-4) var(--accent),
+    0 var(--lift-4) 0 var(--ring-4) var(--accent-2);
+}
+
+.rivals button:disabled {
+  background: none;
+  box-shadow: inset 0 0 0 var(--ring-2) var(--line);
+}
+
+.rivals button:disabled img {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.rivals button:disabled i {
+  background: var(--ground2);
+}
+
+.rivals svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+}
+
+@media (hover: hover) {
+  .rivals button:not(:disabled, [aria-checked='true']):hover {
+    background: var(--paper2);
+  }
+}
+
+/* Планшет стоя и телефон: одна строка, её листают пальцем. */
+@media (max-width: 980px) {
+  .rivals {
+    grid-template-columns: none;
+    grid-auto-columns: 84px;
+    grid-auto-flow: column;
+    gap: var(--s-8);
+    margin: 0 calc(-1 * var(--s-14));
+    padding: var(--s-4) var(--s-14) var(--s-8);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .rivals button {
+    padding: var(--s-4) var(--s-4) var(--s-8);
+    border-radius: var(--r-20);
+  }
+
+  .rivals i {
+    height: 64px;
+    margin-bottom: var(--s-4);
+  }
+
+  .rivals b {
+    font-size: var(--t-small);
+  }
+
+  .rivals small {
+    font-size: var(--t-caption);
+    white-space: nowrap;
+  }
+}

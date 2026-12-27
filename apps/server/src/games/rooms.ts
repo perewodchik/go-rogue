@@ -50,7 +50,14 @@ export class Rooms {
   openOf(keys: PlayerKey[]): GameBrief[] {
     return this.table
       .openOf(keys)
-      .map((game) => briefGame(this.live.get(game.id) ?? game, keys, this.presence(game.id)))
+      .map((saved) => this.settle(this.live.get(saved.id) ?? saved))
+      .filter(({ phase }) => phase !== 'end')
+      .map((game) => briefGame(game, keys, this.presence(game.id)))
+  }
+  /** Время могло выйти, пока партию никто не открывал. */
+  settle(game: GameState): GameState {
+    if (checkClock(game, Date.now())) this.commit(game)
+    return game
   }
 
   open(opening: Omit<Opening, 'id' | 'now'>): GameState {
@@ -126,8 +133,9 @@ export class Rooms {
   watchClock(game: GameState): void {
     clearTimeout(this.timers.get(game.id))
     this.timers.delete(game.id)
-    if (game.phase !== 'play' || !game.run) return
-    const wait = Math.max(20, timeLeft(game, Date.now()) + 30)
+    const left = timeLeft(game, Date.now())
+    if (!Number.isFinite(left)) return
+    const wait = Math.max(20, left + 30)
     const check = () => {
       const now = this.load(game.id)
       if (!now) return

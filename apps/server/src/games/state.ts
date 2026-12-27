@@ -1,6 +1,6 @@
 // Партия так, как она лежит в базе. Имена полей менять нельзя: в базе есть старые партии.
 import { randomInt } from 'node:crypto'
-import { type Color, handicapPoints, maxHandicap, otherColor, type Point } from '@tropa/go'
+import { type Color, type Counting, handicapPoints, maxHandicap, otherColor, type Point } from '@tropa/go'
 import type { ClockKind, GameResult, Phase, Stones, TalkLine } from '@tropa/protocol'
 import type { Player } from '../accounts/player.ts'
 import { need } from '../fault.ts'
@@ -10,6 +10,8 @@ export interface GameState {
   id: string
   n: number
   komi: number
+  /** В старых партиях поля нет: их считали по площади. */
+  counting?: Counting
   handicap: number
   /** Цвет хозяина, «?» это жребий. */
   color: Color | '?'
@@ -44,14 +46,17 @@ export interface GameState {
   next: string | null
 }
 
+/** Столько ждём хода в партии по дню на ход, а в остальных того, кто бросил её без часов. */
+export const DAY = 864e5
 export const SIZES = [9, 13, 19]
 export const CLOCKS: Record<ClockKind, { main: number; inc: number } | null> = {
   none: null,
+  day: { main: DAY, inc: 0 },
   '10+5': { main: 600e3, inc: 5e3 },
   '20+10': { main: 1200e3, inc: 10e3 },
 }
 
-export type Terms = Pick<GameState, 'n' | 'komi' | 'handicap' | 'color' | 'clock'>
+export type Terms = Pick<GameState, 'n' | 'komi' | 'counting' | 'handicap' | 'color' | 'clock'>
 const COLORS: Record<string, Terms['color']> = {
   black: 'B',
   white: 'W',
@@ -63,14 +68,15 @@ const COLORS: Record<string, Terms['color']> = {
 
 /** Условия из запроса: всё, чего не понимаем, отклоняем. */
 export function readTerms(terms: Untrusted<Terms>): Terms {
-  const { n, komi, handicap = 0, color = '?', clock = 'none' } = terms
+  const { n, komi, counting = 'area', handicap = 0, color = '?', clock = 'none' } = terms
   need(typeof n === 'number' && SIZES.includes(n), 'terms')
   need(typeof komi === 'number' && Number.isInteger(komi * 2) && Math.abs(komi) <= 60, 'terms')
+  need(counting === 'area' || counting === 'territory', 'terms')
   need(typeof handicap === 'number' && Number.isInteger(handicap), 'terms')
   need(handicap >= 0 && handicap <= maxHandicap(n), 'terms')
   need(typeof color === 'string' && Object.hasOwn(COLORS, color), 'terms')
   need(typeof clock === 'string' && Object.hasOwn(CLOCKS, clock), 'terms')
-  return { n, komi, handicap, color: COLORS[color]!, clock: clock as ClockKind }
+  return { n, komi, counting, handicap, color: COLORS[color]!, clock: clock as ClockKind }
 }
 
 export interface Opening extends Terms {
@@ -119,6 +125,8 @@ export function startGame(game: GameState, second: Player, now: number): void {
   game.seats[otherColor(mine)] = second
   game.phase = 'play'
   game.started = now
+  game.since = now
+  if (game.clock === 'day') game.run = turnOf(game)
 }
 
 export function finishGame(game: GameState, result: GameResult, now: number): void {

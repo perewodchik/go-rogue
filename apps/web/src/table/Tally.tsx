@@ -1,14 +1,19 @@
-import type { Color, Score } from '@tropa/go'
+import type { Color, Counting, Score } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
 import { StoneDot } from '@tropa/ui'
 import styles from './Tally.module.css'
 
+interface TallyProps {
+  score: Score
+  counting?: Counting
+  players: { color: Color; name: string }[]
+}
 /** Из чего сложился счёт. */
-export function Tally({ score, players }: { score: Score; players: { color: Color; name: string }[] }) {
+export function Tally({ score, counting = 'area', players }: TallyProps) {
   const { t } = useI18n()
   return (
     <SumTable
-      head={[t('Территория'), t('Камни'), t('Коми'), t('Всего')]}
+      head={[t('Территория'), counting === 'area' ? t('Камни') : t('Пленники'), t('Коми'), t('Всего')]}
       rows={players.map(({ color, name }) => {
         const { land, st, komi, all } = score[color]
         return { color, name, cells: [land, st, komi, all] }

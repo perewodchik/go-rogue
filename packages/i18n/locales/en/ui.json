@@ -219,6 +219,8 @@
   "Скачать все": "Download all",
   "Замечания к «Тропе го»": "Go Trail feedback",
   "Подробности": "Details",
+  "День на ход": "A day per move",
+  "На каждый ход есть сутки. Кто не сходил за день, проиграл.": "You have 24 hours for each move. Miss a day and you lose.",
   "Без часов": "No clock",
   "10 мин + 5 с за ход": "10 min + 5 s per move",
   "20 мин + 10 с за ход": "20 min + 10 s per move",
