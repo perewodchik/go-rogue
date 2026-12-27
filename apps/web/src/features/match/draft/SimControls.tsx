@@ -1,17 +1,17 @@
-// Мобильная и десктопная раскладка симуляции: доска ВНИЗУ под пальцами, прицел ← ↑ ↓ → и онлайн-режимы.
+// Мобильная раскладка симуляции: доска внизу во всю ширину, один ряд кнопок, чат с бейджем сверху.
 import { people } from '@tropa/content'
 import { type Color, otherColor, type Point } from '@tropa/go'
 import { Button, Chips, cx, Icon, NoteBox, Portrait, StoneDot } from '@tropa/ui'
-import { useState } from 'react'
 import { useStore } from 'zustand'
 import { faceOf } from '../../../model/index.ts'
 import { Act, GoButton } from '../../../table/index.ts'
 import { HelpButtons } from '../HelpButtons.tsx'
 import type { Match, PlayCard } from '../match.ts'
 import { nameOf } from '../texts.ts'
-import { AimBar } from './AimBar.tsx'
-import { MODE_META, type SimMode, type SimOptions, type SimScenario } from './scenarios.ts'
-import { OnlineBottomKeys, OnlineUpperCard } from './SimOnline.tsx'
+import { SingleBottomRow } from './AimBar.tsx'
+import type { SimMode, SimOptions, SimScenario } from './scenarios.ts'
+import { OnlineUpperCard } from './SimOnline.tsx'
+import type { ChatMsg } from './SimSidebar.tsx'
 import styles from './SimStage.module.css'
 
 function lineText(card: PlayCard, who: string): string {
@@ -25,43 +25,33 @@ function lineText(card: PlayCard, who: string): string {
 
 function PhoneHeader(props: {
   mode: SimMode
-  size: number
-  foeName: string
+  unread: number
+  toast: ChatMsg | null
   onLeave(): void
-  onOpenSettings(): void
+  onOpenSidebar(): void
 }) {
-  const { mode, size, foeName, onLeave, onOpenSettings } = props
-  const [chatOpen, setChatOpen] = useState(false)
+  const { mode, unread, toast, onLeave, onOpenSidebar } = props
+  const hasChat = mode !== 'bot'
   return (
     <>
       <header className={styles['phoneTop']}>
         <button type="button" className={styles['topBtn']} aria-label="Выйти" onClick={onLeave}>
           <Icon name="leave" />
         </button>
-        <span className={styles['modeBadge']}>
-          {MODE_META[mode].label} · {size}×{size}
-        </span>
-        {mode === 'friend' && (
-          <button
-            type="button"
-            className={styles['topBtn']}
-            aria-expanded={chatOpen}
-            onClick={() => setChatOpen((v) => !v)}
-          >
-            <Icon name="talk" />
-            <span>Чат</span>
-            {!chatOpen && <b className={styles['unread']}>1</b>}
-          </button>
-        )}
-        <button type="button" className={styles['topBtn']} onClick={onOpenSettings}>
-          <Icon name="palette" />
-          <span>Опции</span>
+        <button type="button" className={styles['topBtn']} onClick={onOpenSidebar}>
+          <Icon name={hasChat ? 'talk' : 'palette'} />
+          <span>{hasChat ? 'Чат' : 'Опции'}</span>
+          {hasChat && unread > 0 && (
+            <b className={styles['unread']} aria-label={`Новых сообщений: ${unread}`}>
+              {unread}
+            </b>
+          )}
         </button>
       </header>
-      {chatOpen && mode === 'friend' && (
-        <button type="button" className={styles['chatToast']} onClick={() => setChatOpen(false)}>
-          <b>{foeName}</b>
-          <span>Хороший ход в углу! Попробуем доиграть до подсчёта :)</span>
+      {hasChat && toast && (
+        <button type="button" className={styles['chatToast']} role="alert" onClick={onOpenSidebar}>
+          <b>{toast.author}</b>
+          <span>{toast.text}</span>
         </button>
       )}
     </>
@@ -74,14 +64,15 @@ export function PhoneChrome(props: {
   mode: SimMode
   options: SimOptions
   aimed: Point | null
+  unread: number
+  toast: ChatMsg | null
   notice: string
-  onNotice(text: string): void
   onMove(dx: number, dy: number): void
   onConfirm(): void
   onLeave(): void
-  onOpenSettings(): void
+  onOpenSidebar(): void
 }) {
-  const { match, scenario, mode, options, aimed, notice, onNotice, onMove, onConfirm } = props
+  const { match, scenario, mode, options, aimed, unread, toast, notice, onMove, onConfirm } = props
   const { card } = useStore(match.state)
   const canAim = !!card && !card.busy && card.turn === match.game.me
   const size = match.game.board.size
@@ -89,40 +80,46 @@ export function PhoneChrome(props: {
     <>
       <PhoneHeader
         mode={mode}
-        size={size}
-        foeName={scenario.onlineName || 'Алексей'}
+        unread={unread}
+        toast={toast}
         onLeave={props.onLeave}
-        onOpenSettings={props.onOpenSettings}
+        onOpenSidebar={props.onOpenSidebar}
       />
       {!card ? (
         <PhoneTalk match={match} />
       ) : mode === 'bot' ? (
-        <BotUpperCard match={match} card={card} />
+        <BotUpperCard match={match} card={card} showInlinePass={options.arrows} />
       ) : (
-        <OnlineUpperCard mode={mode} scenario={scenario} card={card} notice={notice} />
+        <OnlineUpperCard
+          mode={mode}
+          scenario={scenario}
+          card={card}
+          match={match}
+          notice={notice}
+          showInlinePass={options.arrows}
+        />
       )}
       {card && (
         <footer className={styles['phoneDock']}>
-          <AimBar
+          <SingleBottomRow
+            mode={mode}
+            card={card}
+            match={match}
             options={options}
             aimed={aimed}
             size={size}
-            disabled={!canAim}
+            canAim={canAim}
             onMove={onMove}
             onConfirm={onConfirm}
           />
-          {mode === 'bot' ? (
-            <BotBottomKeys card={card} match={match} />
-          ) : (
-            <OnlineBottomKeys mode={mode} card={card} match={match} onNotice={onNotice} />
-          )}
         </footer>
       )}
     </>
   )
 }
 
-function BotUpperCard({ match, card }: { match: Match; card: PlayCard }) {
+function BotUpperCard(props: { match: Match; card: PlayCard; showInlinePass: boolean }) {
+  const { match, card, showInlinePass } = props
   const { under } = useStore(match.state)
   const { me, rival } = match.game
   const who = nameOf(match.rival)
@@ -135,7 +132,14 @@ function BotUpperCard({ match, card }: { match: Match; card: PlayCard }) {
             <b>{people[match.rival].name}</b>
             <Chips items={under} />
           </div>
-          <p>{lineText(card, who)}</p>
+          <div className={styles['statusRow']}>
+            <p>{lineText(card, who)}</p>
+            {showInlinePass && !card.resigning && (
+              <Button disabled={card.busy} onClick={() => match.press('pass')}>
+                Пас
+              </Button>
+            )}
+          </div>
         </div>
       </div>
       <div className={styles['plates']}>
@@ -144,26 +148,6 @@ function BotUpperCard({ match, card }: { match: Match; card: PlayCard }) {
       </div>
       {card.help && <HelpButtons card={card} help={card.help} onPress={match.press} />}
     </section>
-  )
-}
-
-function BotBottomKeys({ card, match }: { card: PlayCard; match: Match }) {
-  if (card.resigning)
-    return (
-      <div className={styles['actions']}>
-        <Button onClick={() => match.press('stay')}>Играть дальше</Button>
-        <Button variant="primary" onClick={() => match.press('flag')}>
-          Сдаться
-        </Button>
-      </div>
-    )
-  return (
-    <div className={styles['actions']}>
-      <Button onClick={() => match.press('resign')}>Сдаться</Button>
-      <Button variant="primary" disabled={card.busy} onClick={() => match.press('pass')}>
-        Пас
-      </Button>
-    </div>
   )
 }
 
@@ -187,8 +171,10 @@ function MiniPlate(props: { card: PlayCard; color: Color; name: string; status: 
 }
 
 function PhoneTalk({ match }: { match: Match }) {
-  const content = useStore(match.desk.state, (state) => state.content)
-  const { title, body, note, act, stone, foot, go, onward, alt } = content
+  const { title, body, note, act, stone, foot, go, onward, alt } = useStore(
+    match.desk.state,
+    (state) => state.content,
+  )
   return (
     <>
       <section className={cx(styles['upperCard'], styles['talkUpper'])}>

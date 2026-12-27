@@ -13,9 +13,19 @@ import {
 } from '../../../table/index.ts'
 import { MatchSheet } from '../MatchSheet.tsx'
 import type { Match, PlayCard } from '../match.ts'
-import { MODE_META, type SimMode, type SimOptions, type SimScenario } from './scenarios.ts'
 import { AimBar } from './AimBar.tsx'
+import { MODE_META, type SimMode, type SimOptions, type SimScenario } from './scenarios.ts'
 import styles from './SimStage.module.css'
+
+export function foeInfo(mode: SimMode, scenario: SimScenario) {
+  const meta = MODE_META[mode]
+  const same = mode === scenario.mode
+  return {
+    name: (same && scenario.onlineName) || meta.foe,
+    rank: (same && scenario.onlineRank) || meta.foeRank,
+    myRank: (same && scenario.myRank) || meta.myRank,
+  }
+}
 
 export function useSimClocks(mode: SimMode, active: Color | null) {
   const initial = mode === 'fox' ? { B: 26, W: 29 } : { B: 278, W: 254 }
@@ -28,8 +38,7 @@ export function useSimClocks(mode: SimMode, active: Color | null) {
     const id = setInterval(() => {
       setLeft((old) => {
         const next = old[active] - 1
-        const reset = mode === 'fox' ? 30 : 30
-        return { ...old, [active]: next <= 0 ? reset : next }
+        return { ...old, [active]: next <= 0 ? 30 : next }
       })
     }, 1000)
     return () => clearInterval(id)
@@ -43,22 +52,19 @@ function buildPlates(
   card: PlayCard,
   seconds: Record<Color, number>,
 ): Record<Color, PlayerPlate> {
-  const meta = MODE_META[mode]
-  const foeName = scenario.onlineName || meta.foe
-  const foeRank = scenario.onlineRank || meta.foeRank
-  const myRank = scenario.myRank || meta.myRank
+  const foe = foeInfo(mode, scenario)
   const extra = mode === 'friend' ? '10 мин' : '3×30 с'
   return {
     W: {
-      name: foeName,
-      note: `${foeRank} · снято ${card.captured.W}`,
+      name: foe.name,
+      note: `${foe.rank} · снято ${card.captured.W}`,
       time: clockText(seconds.W),
       extra,
       low: card.turn === 'W' && seconds.W <= 10,
     },
     B: {
       name: 'Вы',
-      note: `${myRank} · снято ${card.captured.B}`,
+      note: `${foe.myRank} · снято ${card.captured.B}`,
       time: clockText(seconds.B),
       extra,
       low: card.turn === 'B' && seconds.B <= 10,
@@ -77,9 +83,11 @@ export function OnlineUpperCard(props: {
   mode: SimMode
   scenario: SimScenario
   card: PlayCard
+  match: Match
   notice: string
+  showInlinePass: boolean
 }) {
-  const { mode, scenario, card, notice } = props
+  const { mode, scenario, card, match, notice, showInlinePass } = props
   const clocks = useSimClocks(mode, card.busy ? 'W' : card.turn)
   const plates = buildPlates(mode, scenario, card, clocks)
   const foe = plates.W.name
@@ -92,57 +100,16 @@ export function OnlineUpperCard(props: {
         : `Ход ${card.moves + 1}. Ваша очередь.`
   return (
     <section className={styles['upperCard']}>
-      <Players plates={plates} bottom="B" active={card.turn}>
+      <Players plates={plates} bottom="B" active={card.turn} />
+      <div className={styles['statusRow']}>
         <PlayersStatus>{status}</PlayersStatus>
-      </Players>
+        {showInlinePass && !card.resigning && (
+          <Button disabled={card.busy} onClick={() => match.press('pass')}>
+            Пас
+          </Button>
+        )}
+      </div>
     </section>
-  )
-}
-
-export function OnlineBottomKeys(props: {
-  mode: SimMode
-  card: PlayCard
-  match: Match
-  onNotice(text: string): void
-}) {
-  const { mode, card, match, onNotice } = props
-  if (card.resigning)
-    return (
-      <div className={styles['actions']}>
-        <Button onClick={() => match.press('stay')}>Играть дальше</Button>
-        <Button variant="primary" onClick={() => match.press('flag')}>
-          Сдаться
-        </Button>
-      </div>
-    )
-  if (mode === 'fox')
-    return (
-      <div className={styles['foxActions']}>
-        <Button onClick={() => match.press('resign')}>Сдаться</Button>
-        <Button disabled={card.busy} onClick={() => match.press('fan')}>
-          Посчитать
-        </Button>
-        <Button disabled={card.busy || !card.canTakeBack} onClick={() => match.press('sand')}>
-          Назад
-        </Button>
-        <Button disabled={card.busy} onClick={() => onNotice('Запрос на ничью отправлен сопернику.')}>
-          Ничья
-        </Button>
-        <Button variant="primary" disabled={card.busy} onClick={() => match.press('pass')}>
-          Пас
-        </Button>
-      </div>
-    )
-  return (
-    <div className={styles['actions']}>
-      <Button onClick={() => match.press('resign')}>Сдаться</Button>
-      <Button disabled={card.busy || !card.canTakeBack} onClick={() => match.press('sand')}>
-        Вернуть ход
-      </Button>
-      <Button variant="primary" disabled={card.busy} onClick={() => match.press('pass')}>
-        Пас
-      </Button>
-    </div>
   )
 }
 
@@ -153,6 +120,7 @@ export function DesktopChrome(props: {
   options: SimOptions
   aimed: Point | null
   canAim: boolean
+  unread: number
   notice: string
   onNotice(text: string): void
   onMove(dx: number, dy: number): void
@@ -160,8 +128,9 @@ export function DesktopChrome(props: {
   onOpenSidebar(): void
   onExit(): void
 }) {
-  const { match, scenario, mode, options, aimed, canAim, notice, onNotice, onMove, onConfirm } = props
+  const { match, scenario, mode, options, aimed, canAim, unread, notice, onNotice, onMove, onConfirm } = props
   const card = useStore(match.state, (state) => state.card)
+  const hasChat = mode !== 'bot'
   return (
     <>
       <button type="button" className={styles['leave']} onClick={props.onExit}>
@@ -169,8 +138,9 @@ export function DesktopChrome(props: {
         <span>Выйти</span>
       </button>
       <button type="button" className={styles['look']} onClick={props.onOpenSidebar}>
-        <Icon name="palette" />
-        <span>Опции</span>
+        <Icon name={hasChat ? 'talk' : 'palette'} />
+        <span>{hasChat ? 'Чат и опции' : 'Опции'}</span>
+        {hasChat && unread > 0 && <b className={styles['unread']}>{unread}</b>}
       </button>
       {card && (options.arrows || options.confirm) && (
         <div className={styles['deskAim']}>
@@ -219,7 +189,23 @@ export function OnlineDesktopSheet(props: {
       </Players>
       <Chips items={onlineChips(mode, match.game.board.size)} />
       <SheetEnd row>
-        <OnlineBottomKeys mode={mode} card={card} match={match} onNotice={onNotice} />
+        <Button onClick={() => match.press('resign')}>Сдаться</Button>
+        {mode === 'fox' && (
+          <Button disabled={card.busy} onClick={() => match.press('fan')}>
+            Посчитать
+          </Button>
+        )}
+        <Button disabled={card.busy || !card.canTakeBack} onClick={() => match.press('sand')}>
+          Вернуть ход
+        </Button>
+        {mode === 'fox' && (
+          <Button disabled={card.busy} onClick={() => onNotice('Запрос на ничью отправлен.')}>
+            Ничья
+          </Button>
+        )}
+        <Button variant="primary" disabled={card.busy} onClick={() => match.press('pass')}>
+          Пас
+        </Button>
       </SheetEnd>
     </PairSheet>
   )
