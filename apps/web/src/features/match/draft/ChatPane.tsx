@@ -8,8 +8,14 @@ export function ChatPane({ chat, canWrite }: { chat: Chat; canWrite: boolean }) 
   const { messages, send } = chat
   const log = useRef<HTMLOListElement>(null)
   useLayoutEffect(() => {
-    log.current!.scrollTop = log.current!.scrollHeight
-  }, [messages.length, canWrite])
+    const list = log.current!
+    const toEnd = () => void (list.scrollTop = list.scrollHeight)
+    toEnd()
+    // Открылась клавиатура: последнее сообщение не прячется под строку ответа.
+    const observer = new ResizeObserver(toEnd)
+    observer.observe(list)
+    return () => observer.disconnect()
+  }, [messages.length])
   return (
     <div className={styles['chat']}>
       <ol ref={log} aria-live="polite" aria-label="Чат">
@@ -22,10 +28,28 @@ export function ChatPane({ chat, canWrite }: { chat: Chat; canWrite: boolean }) 
           </li>
         ))}
       </ol>
+      {canWrite && <Phrases onSend={send} />}
       {canWrite && <Compose onSend={send} />}
     </div>
   )
 }
+
+const PHRASES = ['Привет!', 'Удачи!', 'Хороший ход', 'Минутку', 'Промахнулся', 'Спасибо за игру']
+/** Готовые фразы: нажали, и сообщение ушло. Клавиатура при этом остаётся как была. */
+const Phrases = ({ onSend }: { onSend(text: string): void }) => (
+  <div className={styles['phrases']} role="group" aria-label="Готовые фразы">
+    {PHRASES.map((text) => (
+      <button
+        key={text}
+        type="button"
+        onPointerDown={(event) => event.preventDefault()}
+        onClick={() => onSend(text)}
+      >
+        {text}
+      </button>
+    ))}
+  </div>
+)
 
 function Compose({ onSend }: { onSend(text: string): void }) {
   const [draft, setDraft] = useState('')

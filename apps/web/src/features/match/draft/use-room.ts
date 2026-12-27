@@ -36,7 +36,7 @@ export function useLayout(): Layout {
 /** Что помещается в середине листа на широком окне. */
 export type Room = 'line' | 'some' | 'full'
 const SOME = 84
-const FULL = 200
+const FULL = 300
 export function useRoom(part: RefObject<HTMLElement | null>, isShown: boolean): Room {
   const [room, setRoom] = useState<Room>('line')
   useLayoutEffect(() => {

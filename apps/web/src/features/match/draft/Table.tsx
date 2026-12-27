@@ -2,7 +2,6 @@
 import { otherColor } from '@tropa/go'
 import { useEffect, useRef, useState } from 'react'
 import { useStore } from 'zustand'
-import { useSettings } from '../../../model/index.ts'
 import { Cheer, SceneHost } from '../../../table/index.ts'
 import type { Match, PlayCard } from '../match.ts'
 import { actionsOf } from './actions.ts'
@@ -12,12 +11,12 @@ import { Drawer } from './Drawer.tsx'
 import { Header } from './Header.tsx'
 import { Ask, Keys, TalkKeys } from './Keys.tsx'
 import { Menu } from './Menu.tsx'
+import { useStageLook } from './night.ts'
 import type { SimMode, SimScenario } from './scenarios.ts'
 import { Settings, type SettingsProps } from './Settings.tsx'
 import { allTerms, foeInfo, kindText, type PlateData, plateOf, shortTerms } from './sides.ts'
 import { FoeSide, MySide } from './Sides.tsx'
 import styles from './SimStage.module.css'
-import { stonePaint } from './stone-paint.ts'
 import { type Aim, useAim } from './use-aim.ts'
 import { useBoardSlot } from './use-board-slot.ts'
 import { useClocks, useHurry } from './use-clocks.ts'
@@ -73,12 +72,7 @@ export function Table({ match, scenario, settings, drawer, onDrawer, home, onExi
   const plates = { match, card, foe, clocks }
   const openChat = () => onDrawer('chat')
   return (
-    <div
-      className={styles['stage']}
-      data-stage
-      data-space={layout.space}
-      style={stonePaint(useSettings().stones)}
-    >
+    <div className={styles['stage']} data-stage data-space={layout.space} {...useStageLook(options.night)}>
       <div {...hands}>
         <SceneHost table={match.table} home={home} takesFocus />
       </div>

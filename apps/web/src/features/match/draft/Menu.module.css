@@ -56,8 +56,10 @@
   text-align: left;
 }
 
-.menu button:hover:not(:disabled) {
-  background: var(--paper2);
+@media (hover: hover) {
+  .menu button:hover:not(:disabled) {
+    background: var(--paper2);
+  }
 }
 
 .menu button:disabled {

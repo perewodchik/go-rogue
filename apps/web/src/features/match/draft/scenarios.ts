@@ -5,7 +5,11 @@ import { type Color, coordsOf, type Point, pointAt } from '@tropa/go'
 export type BoardSize = 9 | 13 | 19
 export type SimMode = 'bot' | 'friend' | 'ogs' | 'fox'
 
+/** auto: как в телефоне или на компьютере. */
+export type NightChoice = 'auto' | 'on' | 'off'
+
 export interface SimOptions {
+  night: NightChoice
   arrows: boolean
   /** Камень и пас ставят в два шага. */
   confirm: boolean

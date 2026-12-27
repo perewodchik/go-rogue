@@ -16,8 +16,9 @@ export function useScreenEdges(): void {
   const isTrail = !activity && route.screen === 'trail'
   // Без списка: район и цвета меняются и без перехода. Тот же цвет второй раз не ставится.
   useEffect(() => {
-    // Под занятием не страница, а стол или место: их цвет называют они сами.
-    if (activity) return top ? paintStatusBar(top) : undefined
+    // Стол и место лежат поверх страницы и цвет называют сами. Стол бывает и без занятия: симуляция партии.
+    if (top) return paintStatusBar(top)
+    if (activity) return
     if (!isTrail) return paintStatusBar('ground')
     const page = document.querySelector('main')!
     const look = () => {

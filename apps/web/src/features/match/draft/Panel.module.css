@@ -41,8 +41,10 @@
   transition: background var(--time-hover);
 }
 
-.headButton:hover {
-  background: var(--paper2);
+@media (hover: hover) {
+  .headButton:hover {
+    background: var(--paper2);
+  }
 }
 
 .headButton svg {
@@ -187,8 +189,10 @@
   background: var(--paper2);
 }
 
-button.line:hover {
-  background: var(--line);
+@media (hover: hover) {
+  button.line:hover {
+    background: var(--line);
+  }
 }
 
 .line span {
@@ -219,6 +223,10 @@ button.line:hover {
   overflow: hidden;
   border-radius: var(--r-20);
   background: var(--c);
+}
+
+[data-tone='dark'] .face {
+  filter: brightness(0.8);
 }
 
 .face img {

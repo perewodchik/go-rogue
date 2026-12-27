@@ -5,6 +5,8 @@ import styles from './Drawer.module.css'
 
 const SWIPE_FROM = 10
 const SWIPE_CLOSES = 72
+/** Панели браузера ниже, клавиатура выше. */
+const KEYBOARD = 120
 
 function useSwipe(onClose: () => void) {
   const start = useRef<{ x: number; y: number } | null>(null)
@@ -31,6 +33,32 @@ function useSwipe(onClose: () => void) {
   }
 }
 
+/**
+ * Клавиатура телефона закрывает низ страницы, а айфон ещё и сдвигает её вверх. Шторка занимает
+ * ровно то, что видно, поэтому заголовок и строка ответа остаются на экране.
+ */
+function useKeyboardRoom() {
+  const veil = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const view = visualViewport
+    if (!view) return
+    const fit = () => {
+      const { style, dataset } = veil.current!
+      const isKeyboard = innerHeight - view.height > KEYBOARD && view.scale < 1.05
+      if (isKeyboard) dataset['keyboard'] = ''
+      else delete dataset['keyboard']
+      style.inset = isKeyboard ? `${Math.round(view.offsetTop)}px 0 auto` : ''
+      style.height = isKeyboard ? `${Math.round(view.height)}px` : ''
+    }
+    fit()
+    for (const name of ['resize', 'scroll']) view.addEventListener(name, fit)
+    return () => {
+      for (const name of ['resize', 'scroll']) view.removeEventListener(name, fit)
+    }
+  }, [])
+  return veil
+}
+
 /** Шторка справа. Закрывается крестиком, щелчком мимо, Esc и смахиванием. */
 export function Drawer({
   title,
@@ -43,6 +71,7 @@ export function Drawer({
 }) {
   const drawer = useRef<HTMLElement>(null)
   const { drag, on } = useSwipe(onClose)
+  const veil = useKeyboardRoom()
   useEscape(onClose)
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null
@@ -50,7 +79,7 @@ export function Drawer({
     return () => before?.focus({ preventScroll: true })
   }, [])
   return (
-    <div className={styles['veil']} onClick={onClose}>
+    <div ref={veil} className={styles['veil']} onClick={onClose}>
       <aside
         ref={drawer}
         className={styles['drawer']}

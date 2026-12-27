@@ -31,8 +31,10 @@
   transition: background var(--time-hover);
 }
 
-.keys > button:not(:disabled):hover {
-  background: var(--paper2);
+@media (hover: hover) {
+  .keys > button:not(:disabled):hover {
+    background: var(--paper2);
+  }
 }
 
 /* Раскрыто: кнопка остаётся светлой над затемнением, меню растёт из неё. */
@@ -100,6 +102,8 @@
   --primary-pad: var(--s-8);
   --primary-height: 46px;
   --secondary-line: 1.15;
+  --secondary-height: 46px;
+  --secondary-lift: 0 var(--lift-5) 0 var(--line);
 
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
@@ -115,6 +119,12 @@
   container-type: inline-size;
 }
 
+/* Толщина как у подтверждения: весь ряд одного роста. */
+.drop,
+.arrows {
+  box-shadow: 0 var(--lift-4) 0 var(--line);
+}
+
 .drop {
   display: grid;
   flex: none;
@@ -124,8 +134,10 @@
   background: var(--paper2);
 }
 
-.drop:hover {
-  background: var(--line);
+@media (hover: hover) {
+  .drop:hover {
+    background: var(--line);
+  }
 }
 
 .drop svg {

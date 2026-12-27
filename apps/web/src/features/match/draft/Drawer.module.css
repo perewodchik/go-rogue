@@ -66,8 +66,10 @@
   background: var(--paper2);
 }
 
-.drawer header button:hover {
-  background: var(--line);
+@media (hover: hover) {
+  .drawer header button:hover {
+    background: var(--line);
+  }
 }
 
 .drawer header svg {
@@ -114,6 +116,18 @@
   scrollbar-width: thin;
 }
 
+.night {
+  --segment-pad: var(--s-10);
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-8);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
 .looks section {
   flex: none;
 }
@@ -132,8 +146,10 @@
   text-align: left;
 }
 
-.looks h3 button:hover {
-  background: var(--paper2);
+@media (hover: hover) {
+  .looks h3 button:hover {
+    background: var(--paper2);
+  }
 }
 
 .looks h3 button > span:last-child:not(:nth-child(2)) {
@@ -151,8 +167,33 @@
   rotate: 90deg;
 }
 
+/* Выбранное обведено по самому образцу: рамка не задевает ни подпись, ни заголовок. */
+.looks [role='radio'][aria-checked] {
+  box-shadow: none;
+}
+
+.looks [role='radio'][aria-checked='true'] > i {
+  box-shadow:
+    0 0 0 var(--ring-2) var(--paper),
+    0 0 0 5px var(--accent);
+}
+
+@media (hover: hover) {
+  .looks [role='radio'][aria-checked='false']:hover > i {
+    box-shadow:
+      0 0 0 var(--ring-2) var(--paper),
+      0 0 0 5px var(--line);
+  }
+}
+
 .game .sim {
   gap: var(--s-8);
+}
+
+/* Клавиатура открыта: шторка занимает то, что над ней. */
+.veil[data-keyboard] .drawer {
+  gap: var(--s-8);
+  padding-block: var(--s-8);
 }
 
 @media (max-height: 800px) {

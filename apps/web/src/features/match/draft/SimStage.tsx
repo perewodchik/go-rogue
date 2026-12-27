@@ -4,7 +4,7 @@ import { districts, type District } from '@tropa/content'
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { setSetting, useSettings } from '../../../model/index.ts'
-import { paintAs, turnTo, useEscape } from '../../../nav/index.ts'
+import { paintAs, turnTo, useEscape, usePlace } from '../../../nav/index.ts'
 import { readJson, writeJson } from '../../../platform/index.ts'
 import { useDesk } from '../../../table/index.ts'
 import { insightOf } from '../control.ts'
@@ -12,6 +12,7 @@ import { Game } from '../game.ts'
 import { Match } from '../match.ts'
 import { playMatch } from '../scenario.ts'
 import { simSeat } from '../terms.ts'
+import { dimmed, paperOf, useIsNight } from './night.ts'
 import { buildLog, DEFAULT_MOVES, type SimOptions, type SimScenario } from './scenarios.ts'
 import type { SettingsProps, SettingsTab } from './Settings.tsx'
 import { foeInfo } from './sides.ts'
@@ -19,16 +20,27 @@ import { type DrawerName, type SimGameProps, Table } from './Table.tsx'
 import { useLayout } from './use-room.ts'
 
 const OPT_KEY = 'tropa.sim.v4'
-const DEFAULTS: SimOptions = { arrows: false, confirm: true, letters: true, hurry: true }
+const DEFAULTS: SimOptions = { night: 'auto', arrows: false, confirm: true, letters: true, hurry: true }
 const readOptions = (): SimOptions => ({ ...DEFAULTS, ...readJson<Partial<SimOptions>>(OPT_KEY) })
 
-function useTablePaint(district: Pick<District, 'id' | 'scene'>): void {
+function useTablePaint(district: Pick<District, 'id' | 'scene'>, isNight: boolean): void {
   const { scene } = useSettings()
   const { isWide } = useLayout()
   // На высоком окне верхний лист доходит до самого края, и строка с часами его продолжает.
   const table = findScene(scene === 'auto' ? district.scene : scene).top?.[0] ?? 'ground2'
-  const top = isWide ? table : 'paper'
+  const paper = paperOf(district.id, isNight)
+  const top = !isWide ? paper : isNight ? dimmed(table) : table
   useLayoutEffect(() => paintAs(district.id, top), [district.id, district.scene, top])
+  // За краем страницы, например вокруг клавиатуры, айфон показывает её подложку.
+  useLayoutEffect(() => {
+    const layers = [document.documentElement, document.body]
+    for (const { style } of layers) style.background = paper
+    return () => {
+      for (const { style } of layers) style.background = ''
+    }
+  }, [paper])
+  // Встали из-за стола: строка с часами снова цвета страницы.
+  useLayoutEffect(() => () => usePlace.setState({ top: null }), [])
 }
 
 export function SimStage({ scenario }: { scenario: SimScenario }) {
@@ -82,7 +94,7 @@ function SimGame(props: SimGameProps) {
     setMatch(started)
     await playMatch(started)
   })
-  useTablePaint(home)
+  useTablePaint(home, useIsNight(settings.options.night))
   useEffect(() => desk?.table.setLandShown(land), [desk, land])
   const exit = () => {
     desk?.leave()

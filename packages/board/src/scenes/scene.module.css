@@ -1,6 +1,7 @@
 /*
  * Где стоит доска, решает экран: --board-inset, --board-width, --board-height,
- * --board-outline для рамки фокуса, --scene-at какую часть рисунка видно.
+ * --board-outline для рамки фокуса, --scene-at какую часть рисунка видно,
+ * --scene-filter и --board-filter приглушают стол и доску ночью.
  */
 .scene {
   position: absolute;
@@ -13,6 +14,7 @@
   inset: 0;
   background: var(--ground2) var(--scene-at, 50%) / cover no-repeat;
   transition: left 0.4s;
+  filter: var(--scene-filter, none);
 }
 
 /* Чаши стоят слева, поэтому рисунок стола сдвигается вместе с доской. */
@@ -26,6 +28,7 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
+  filter: var(--scene-filter, none);
 }
 
 .bowls {
@@ -33,6 +36,7 @@
   top: 0;
   left: 0;
   pointer-events: none;
+  filter: var(--board-filter, none);
 }
 
 .board {
@@ -43,6 +47,7 @@
   border-radius: 16px;
   outline: var(--board-outline, none);
   outline-offset: 6px;
+  filter: var(--board-filter, none);
 }
 
 .light {

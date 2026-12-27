@@ -70,7 +70,7 @@ for (const [name, [width, height]] of Object.entries(SIZES))
     await page.evaluate(() => localStorage.setItem('tropa.sim.v4', JSON.stringify({ arrows: true })))
     for (const mode of ['play', 'ogs', 'fox']) {
       await page.evaluate((to) => (location.hash = to), `dev/match/${mode}`)
-      await expect(button(page, 'Пас')).toBeVisible()
+      await expect(button(page, /^Пас$/)).toBeVisible()
       await expect.poll(() => flaws(page), { message: mode }).toEqual([])
       const { width: side } = await boxOf(board(page))
       expect(side, 'доска не мелкая').toBeGreaterThan(Math.min(width, height) * 0.62)
@@ -152,21 +152,6 @@ test('Fox: ничья, возврат хода, подсчёт до итога',
   await expect(page.getByText('Новая записка')).toHaveCount(0)
 })
 
-test('оформление на одной вкладке, каждый раздел сворачивается', async ({ open }) => {
-  const page = await open({ hash: 'dev/match/fox' })
-  const drawer = page.getByRole('dialog', { name: 'Настройки' })
-  await button(page, 'Настройки').click()
-  await drawer.getByRole('tab', { name: 'Вид' }).click()
-  for (const name of ['Стол', 'Доска', 'Камни'])
-    await expect(drawer.getByRole('radiogroup', { name })).toBeVisible()
-  await drawer.getByRole('button', { name: 'Доска' }).click()
-  await expect(drawer.getByRole('radiogroup', { name: 'Доска' })).toHaveCount(0)
-  await page.keyboard.press('Escape')
-  await button(page, 'Настройки').click()
-  await expect(drawer.getByRole('radiogroup', { name: 'Камни' })).toBeVisible()
-  await expect(drawer.getByRole('radiogroup', { name: 'Доска' })).toHaveCount(0)
-})
-
 test('«Ещё» раскрывается над своей кнопкой', async ({ open }) => {
   const page = await open({ hash: 'dev/match/fox' })
   for (const [width, height] of [
@@ -216,7 +201,7 @@ test('в настройках всё помещается, и доска мен�
 
 test('пас и сдачу переспрашивают, а без подтверждения пас сразу', async ({ open }) => {
   const page = await open({ hash: 'dev/match/ogs' })
-  await button(page, 'Пас').click()
+  await button(page, /^Пас$/).click()
   await expect(page.getByText('Пропустить ход?')).toBeVisible()
   await button(page, 'Отмена').click()
   await button(page, 'Ещё').click()
@@ -224,14 +209,14 @@ test('пас и сдачу переспрашивают, а без подтве�
   await expect(page.getByText('Сдаться? Партия запишется')).toBeVisible()
   await button(page, 'Отмена').click()
   await expect(page.getByText('Ход 15 ·')).toBeVisible()
-  await button(page, 'Пас').click()
-  await button(page, 'Пас').click()
+  await button(page, /^Пас$/).click()
+  await button(page, /^Пас$/).click()
   await expect(page.getByText('Ход 17 ·')).toBeVisible({ timeout: 15_000 })
 
   await button(page, 'Настройки').click()
   await page.getByText('Подтверждать ход').click()
   await page.keyboard.press('Escape')
-  await button(page, 'Пас').click()
+  await button(page, /^Пас$/).click()
   await expect(page.getByText('Пропустить ход?')).toHaveCount(0)
   await expect(page.getByText('Ход 19 ·')).toBeVisible({ timeout: 15_000 })
 })

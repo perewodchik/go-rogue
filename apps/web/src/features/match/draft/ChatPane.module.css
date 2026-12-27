@@ -52,6 +52,34 @@
   font-size: var(--t-caption);
 }
 
+.phrases {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--s-6);
+}
+
+.phrases button {
+  flex: none;
+  height: 36px;
+  padding: 0 var(--s-12);
+  border-radius: var(--r-12);
+  background: var(--paper2);
+  font-size: var(--t-small);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.phrases button:active {
+  background: var(--line);
+}
+
+/* Клавиатура забрала полэкрана: остаётся один ряд фраз. */
+[data-keyboard] .phrases {
+  height: 36px;
+  overflow: hidden;
+}
+
 .chat form {
   display: flex;
   flex: none;
