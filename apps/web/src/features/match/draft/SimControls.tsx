@@ -9,9 +9,9 @@ import { HelpButtons } from '../HelpButtons.tsx'
 import type { Match, PlayCard } from '../match.ts'
 import { nameOf } from '../texts.ts'
 import { SingleBottomRow } from './AimBar.tsx'
-import type { SimMode, SimOptions, SimScenario } from './scenarios.ts'
+import { MODE_META, type SimMode, type SimOptions, type SimScenario } from './scenarios.ts'
 import { OnlineUpperCard } from './SimOnline.tsx'
-import type { ChatMsg } from './SimSidebar.tsx'
+import type { ChatMsg, SidebarTab } from './SimSidebar.tsx'
 import styles from './SimStage.module.css'
 
 function lineText(card: PlayCard, who: string): string {
@@ -25,31 +25,53 @@ function lineText(card: PlayCard, who: string): string {
 
 function PhoneHeader(props: {
   mode: SimMode
+  size: number
+  moves: number
   unread: number
   toast: ChatMsg | null
   onLeave(): void
-  onOpenSidebar(): void
+  onOpenSidebar(tab: SidebarTab): void
 }) {
-  const { mode, unread, toast, onLeave, onOpenSidebar } = props
+  const { mode, size, moves, unread, toast, onLeave, onOpenSidebar } = props
   const hasChat = mode !== 'bot'
+  const info = `${MODE_META[mode].label} · ${size}×${size} · Ход ${moves + 1}`
   return (
     <>
       <header className={styles['phoneTop']}>
         <button type="button" className={styles['topBtn']} aria-label="Выйти" onClick={onLeave}>
           <Icon name="leave" />
         </button>
-        <button type="button" className={styles['topBtn']} onClick={onOpenSidebar}>
-          <Icon name={hasChat ? 'talk' : 'palette'} />
-          <span>{hasChat ? 'Чат' : 'Опции'}</span>
-          {hasChat && unread > 0 && (
-            <b className={styles['unread']} aria-label={`Новых сообщений: ${unread}`}>
-              {unread}
-            </b>
+        <span className={styles['topInfo']}>{info}</span>
+        <div className={styles['topRight']}>
+          {hasChat && (
+            <button type="button" className={styles['topBtn']} onClick={() => onOpenSidebar('chat')}>
+              <Icon name="talk" />
+              <span>Чат</span>
+              {unread > 0 && (
+                <b className={styles['unread']} aria-label={`Новых сообщений: ${unread}`}>
+                  {unread}
+                </b>
+              )}
+            </button>
           )}
-        </button>
+          <button
+            type="button"
+            className={styles['topBtn']}
+            aria-label="Настройки"
+            onClick={() => onOpenSidebar('settings')}
+          >
+            <Icon name="palette" />
+            {!hasChat && <span>Опции</span>}
+          </button>
+        </div>
       </header>
       {hasChat && toast && (
-        <button type="button" className={styles['chatToast']} role="alert" onClick={onOpenSidebar}>
+        <button
+          type="button"
+          className={styles['chatToast']}
+          role="alert"
+          onClick={() => onOpenSidebar('chat')}
+        >
           <b>{toast.author}</b>
           <span>{toast.text}</span>
         </button>
@@ -70,7 +92,7 @@ export function PhoneChrome(props: {
   onMove(dx: number, dy: number): void
   onConfirm(): void
   onLeave(): void
-  onOpenSidebar(): void
+  onOpenSidebar(tab: SidebarTab): void
 }) {
   const { match, scenario, mode, options, aimed, unread, toast, notice, onMove, onConfirm } = props
   const { card } = useStore(match.state)
@@ -79,9 +101,8 @@ export function PhoneChrome(props: {
   return (
     <>
       <PhoneHeader
-        mode={mode}
-        unread={unread}
-        toast={toast}
+        {...{ mode, size, unread, toast }}
+        moves={card?.moves ?? 0}
         onLeave={props.onLeave}
         onOpenSidebar={props.onOpenSidebar}
       />
@@ -90,28 +111,11 @@ export function PhoneChrome(props: {
       ) : mode === 'bot' ? (
         <BotUpperCard match={match} card={card} showInlinePass={options.arrows} />
       ) : (
-        <OnlineUpperCard
-          mode={mode}
-          scenario={scenario}
-          card={card}
-          match={match}
-          notice={notice}
-          showInlinePass={options.arrows}
-        />
+        <OnlineUpperCard {...{ mode, scenario, card, match, notice }} showInlinePass={options.arrows} />
       )}
       {card && (
         <footer className={styles['phoneDock']}>
-          <SingleBottomRow
-            mode={mode}
-            card={card}
-            match={match}
-            options={options}
-            aimed={aimed}
-            size={size}
-            canAim={canAim}
-            onMove={onMove}
-            onConfirm={onConfirm}
-          />
+          <SingleBottomRow {...{ mode, card, match, options, aimed, size, canAim, onMove, onConfirm }} />
         </footer>
       )}
     </>

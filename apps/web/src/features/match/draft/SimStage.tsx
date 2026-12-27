@@ -24,14 +24,15 @@ import {
 } from './scenarios.ts'
 import { PhoneChrome } from './SimControls.tsx'
 import { DesktopChrome } from './SimOnline.tsx'
-import { SimSidebar } from './SimSidebar.tsx'
+import { type SidebarTab, SimSidebar } from './SimSidebar.tsx'
 import { useSimChat } from './use-sim-chat.ts'
 import styles from './SimStage.module.css'
 
 const OPT_KEY = 'tropa.sim.v2'
 const readOptions = (): SimOptions => {
   const saved = readJson<Partial<SimOptions>>(OPT_KEY)
-  return { arrows: saved?.arrows ?? true, confirm: saved?.confirm ?? true }
+  const arrows = saved?.arrows ?? true
+  return { arrows, confirm: arrows ? true : (saved?.confirm ?? true) }
 }
 
 function useTablePaint(district: Pick<District, 'id' | 'scene'>): void {
@@ -44,13 +45,14 @@ export function SimStage({ scenario }: { scenario: SimScenario }) {
   const [mode, setMode] = useState<SimMode>(scenario.mode)
   const [size, setSize] = useState<BoardSize>(scenario.size)
   const [run, setRun] = useState(0)
-  const [sidebar, setSidebar] = useState(false)
+  const [sidebarTab, setSidebarTab] = useState<SidebarTab | null>(null)
   const [options, setOptions] = useState<SimOptions>(readOptions)
 
   const leave = () => turnTo({ screen: 'dev', tool: 'match' })
   const saveOptions = (next: SimOptions) => {
-    writeJson(OPT_KEY, next)
-    setOptions(next)
+    const normalized: SimOptions = { arrows: next.arrows, confirm: next.arrows ? true : next.confirm }
+    writeJson(OPT_KEY, normalized)
+    setOptions(normalized)
   }
   const changeSize = (next: BoardSize) => {
     setSize(next)
@@ -64,12 +66,12 @@ export function SimStage({ scenario }: { scenario: SimScenario }) {
       mode={mode}
       size={size}
       options={options}
-      sidebar={sidebar}
+      sidebarTab={sidebarTab}
       onMode={setMode}
       onSize={changeSize}
       onOptions={saveOptions}
-      onOpenSidebar={() => setSidebar(true)}
-      onCloseSidebar={() => setSidebar(false)}
+      onOpenSidebar={setSidebarTab}
+      onCloseSidebar={() => setSidebarTab(null)}
       onRestart={() => setRun((n) => n + 1)}
       onLeave={leave}
     />,
@@ -82,18 +84,19 @@ interface InstanceProps {
   mode: SimMode
   size: BoardSize
   options: SimOptions
-  sidebar: boolean
+  sidebarTab: SidebarTab | null
   onMode(mode: SimMode): void
   onSize(size: BoardSize): void
   onOptions(next: SimOptions): void
-  onOpenSidebar(): void
+  onOpenSidebar(tab: SidebarTab): void
   onCloseSidebar(): void
   onRestart(): void
   onLeave(): void
 }
 
 function SimInstance(props: InstanceProps) {
-  const { scenario, mode, size, options, sidebar, onOpenSidebar, onCloseSidebar, onRestart, onLeave } = props
+  const { scenario, mode, size, options, sidebarTab, onOpenSidebar, onCloseSidebar, onRestart, onLeave } =
+    props
   const isPhone = useIsPhone()
   const { land } = useSettings()
   const [match, setMatch] = useState<Match | null>(null)
@@ -125,7 +128,7 @@ function SimInstance(props: InstanceProps) {
     onLeave()
   }
   useEscape(exit)
-  useEscape(sidebar ? onCloseSidebar : null)
+  useEscape(sidebarTab ? onCloseSidebar : null)
 
   if (!desk || !match) return null
   return (
@@ -137,7 +140,7 @@ function SimInstance(props: InstanceProps) {
       home={home}
       isPhone={isPhone}
       options={options}
-      sidebar={sidebar}
+      sidebarTab={sidebarTab}
       onMode={props.onMode}
       onSize={props.onSize}
       onOptions={props.onOptions}
@@ -151,12 +154,13 @@ function SimInstance(props: InstanceProps) {
 function useAimState(match: Match, options: SimOptions, canAim: boolean) {
   const { desk } = match
   const [aimed, setAimed] = useState<Point | null>(null)
+  const needsConfirm = options.confirm || options.arrows
   useEffect(() => {
     if (!canAim) return setAimed(null)
     if (options.arrows && !desk.table.aimed) setAimed(desk.table.moveCursor(0, 0))
   }, [canAim, options.arrows, desk])
   const capture = (event: MouseEvent) => {
-    if (!options.confirm || !canAim) return
+    if (!needsConfirm || !canAim) return
     event.stopPropagation()
     setAimed(desk.table.aimAt(desk.table.pick(event.clientX, event.clientY)))
   }
@@ -175,24 +179,24 @@ interface StageProps {
   home: District
   isPhone: boolean
   options: SimOptions
-  sidebar: boolean
+  sidebarTab: SidebarTab | null
   onMode(mode: SimMode): void
   onSize(size: BoardSize): void
   onOptions(next: SimOptions): void
-  onOpenSidebar(): void
+  onOpenSidebar(tab: SidebarTab): void
   onCloseSidebar(): void
   onExit(): void
 }
 
 function StageView(props: StageProps) {
-  const { match, scenario, mode, size, home, isPhone, options, sidebar, onOpenSidebar, onCloseSidebar } =
+  const { match, scenario, mode, size, home, isPhone, options, sidebarTab, onOpenSidebar, onCloseSidebar } =
     props
   const [notice, setNotice] = useState('')
   const cheers = useStore(match.desk.state, (state) => state.cheers)
   const card = useStore(match.state, (state) => state.card)
   const canAim = !!card && !card.busy && card.turn === match.game.me
   const aim = useAimState(match, options, canAim)
-  const chat = useSimChat(mode, scenario, sidebar, card?.moves ?? 0)
+  const chat = useSimChat(mode, scenario, sidebarTab === 'chat', card?.moves ?? 0)
   const shared = {
     match,
     scenario,
@@ -203,7 +207,6 @@ function StageView(props: StageProps) {
     notice,
     onMove: aim.move,
     onConfirm: aim.confirm,
-    onOpenSidebar,
   }
   return (
     <>
@@ -212,15 +215,22 @@ function StageView(props: StageProps) {
           <SceneHost table={match.desk.table} home={home.scene} takesFocus />
         </div>
         {isPhone ? (
-          <PhoneChrome {...shared} toast={chat.toast} onLeave={props.onExit} />
+          <PhoneChrome {...shared} toast={chat.toast} onLeave={props.onExit} onOpenSidebar={onOpenSidebar} />
         ) : (
-          <DesktopChrome {...shared} canAim={canAim} onNotice={setNotice} onExit={props.onExit} />
+          <DesktopChrome
+            {...shared}
+            canAim={canAim}
+            onNotice={setNotice}
+            onOpenSidebar={() => onOpenSidebar(mode === 'bot' ? 'settings' : 'chat')}
+            onExit={props.onExit}
+          />
         )}
         {cheers > 0 && <Cheer key={cheers} />}
       </div>
-      {sidebar && (
+      {sidebarTab && (
         <SimSidebar
           {...{ mode, size, options, match, card }}
+          initialTab={sidebarTab}
           messages={chat.messages}
           onSend={chat.send}
           onNotice={setNotice}

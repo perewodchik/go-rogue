@@ -101,6 +101,7 @@ export function OnlineUpperCard(props: {
   return (
     <section className={styles['upperCard']}>
       <Players plates={plates} bottom="B" active={card.turn} />
+      <Chips items={onlineChips(mode, match.game.board.size)} />
       <div className={styles['statusRow']}>
         <PlayersStatus>{status}</PlayersStatus>
         {showInlinePass && !card.resigning && (

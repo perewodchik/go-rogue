@@ -31,10 +31,13 @@ const LOOK_TABS = [
 ] as const
 const SWITCHES = ['coords', 'land', 'light', 'sound'] as const
 
+export type SidebarTab = 'chat' | 'settings'
+
 export interface SimSidebarProps {
   mode: SimMode
   size: BoardSize
   options: SimOptions
+  initialTab: SidebarTab
   match: Match
   card: PlayCard | null
   messages: readonly ChatMsg[]
@@ -46,17 +49,16 @@ export interface SimSidebarProps {
   onClose(): void
 }
 
+const SIDEBAR_TABS = [
+  { value: 'chat', label: 'Чат и партия' },
+  { value: 'settings', label: 'Настройки' },
+] as const
+
 /** Сайдбар: для OGS / Fox / Друга открывается сразу на чате и действиях партии, для Бота — на настройках. */
 export function SimSidebar(props: SimSidebarProps) {
-  const { mode, size, options, match, card, messages, onSend, onNotice, onMode, onSize, onOptions, onClose } =
-    props
+  const { mode, initialTab, onClose } = props
   const hasChat = mode !== 'bot'
-  const [tab, setTab] = useState<'chat' | 'settings'>(hasChat ? 'chat' : 'settings')
-  const tabs = [
-    { value: 'chat', label: 'Чат и партия' },
-    { value: 'settings', label: 'Настройки' },
-  ] as const
-
+  const [tab, setTab] = useState<SidebarTab>(hasChat ? initialTab : 'settings')
   return (
     <div className={styles['backdrop']} onClick={onClose}>
       <aside className={styles['sidebar']} onClick={(event) => event.stopPropagation()}>
@@ -66,28 +68,17 @@ export function SimSidebar(props: SimSidebarProps) {
             <Icon name="close" />
           </button>
         </header>
-        {hasChat && <Segmented tabs label="Раздел" options={tabs} value={tab} onChange={setTab} />}
-        {hasChat && tab === 'chat' ? (
-          <ChatPane
-            mode={mode}
-            match={match}
-            card={card}
-            messages={messages}
-            onSend={onSend}
-            onNotice={onNotice}
-            onClose={onClose}
-          />
-        ) : (
-          <SettingsPane
-            mode={mode}
-            size={size}
-            options={options}
-            onMode={onMode}
-            onSize={onSize}
-            onOptions={onOptions}
-            onClose={onClose}
+        {hasChat && (
+          <Segmented
+            tabs
+            label="Раздел"
+            className={styles['tabs']}
+            options={SIDEBAR_TABS}
+            value={tab}
+            onChange={setTab}
           />
         )}
+        {hasChat && tab === 'chat' ? <ChatPane {...props} /> : <SettingsPane {...props} />}
       </aside>
     </div>
   )
@@ -122,7 +113,7 @@ function PartyActions(props: {
               disabled={card.busy}
               onClick={() => act(() => onNotice('Запрос на ничью отправлен сопернику.'))}
             >
-              Предложить ничью
+              Ничья
             </Button>
           </>
         )}
@@ -209,12 +200,12 @@ function SettingsPane(props: {
           <Switch
             label="Клавиатура-стрелки (← ↑ ↓ →)"
             on={options.arrows}
-            onChange={(arrows) => onOptions({ ...options, arrows })}
+            onChange={(arrows) => onOptions({ arrows, confirm: arrows ? true : options.confirm })}
           />
           <Switch
             label="Подтверждение хода кнопкой"
-            on={options.confirm}
-            onChange={(confirm) => onOptions({ ...options, confirm })}
+            on={options.confirm || options.arrows}
+            onChange={(confirm) => onOptions({ arrows: confirm ? options.arrows : false, confirm })}
           />
         </div>
       </section>

@@ -220,12 +220,32 @@
     min-width: 42px;
     height: 42px;
     padding: 0 var(--s-12);
-    border-radius: var(--r-14);
+    border-radius: var(--r-16);
     background: var(--paper);
     color: var(--ink);
     font-size: var(--t-small);
     font-weight: 800;
     box-shadow: 0 var(--lift-3) 0 var(--edge);
+  }
+
+  .topInfo {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--ink);
+    font-size: var(--t-small);
+    font-weight: 800;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.82;
+  }
+
+  .topRight {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--s-6);
   }
 
   .topBtn svg {
@@ -262,7 +282,7 @@
     z-index: var(--z-sheet);
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
+    justify-content: space-between;
     gap: var(--s-8);
     padding: var(--s-10) var(--s-12);
     overflow-y: auto;
