@@ -2,7 +2,7 @@
 import type { Translator } from '@tropa/i18n'
 import type { GameShot } from '../core/OgsGame.ts'
 import { nameOf } from '../core/record.ts'
-import type { SessionState } from './LiveSession.ts'
+import type { SessionState } from './session-state.ts'
 
 export const isMyTurn = ({ me, turn, phase }: GameShot): boolean => phase === 'play' && me === turn
 /** Пока сделано меньше двух ходов, партию можно отменить. */
@@ -14,13 +14,14 @@ export const isAskedUndo = ({ undo, phase, me, data }: GameShot): boolean => {
   return phase === 'play' && !!me && !!undo && undo.requested_by !== myId
 }
 
-export function statusText(
-  shot: GameShot,
-  state: SessionState,
-  isLinked: boolean,
-  { t }: Translator,
-): string {
-  const { me, phase, undo, data, turn } = shot
+/** Обычная строка: чей ход. */
+export function usualText({ me, turn, phase, data }: GameShot, { t }: Translator): string {
+  if (!me) return t('Вы смотрите партию.')
+  return phase === 'play' && me === turn ? t('Ваш ход.') : t('Ходит {foe}.', { foe: nameOf(data, turn) })
+}
+export function statusText(shot: GameShot, state: SessionState, isLinked: boolean, i18n: Translator): string {
+  const { t } = i18n
+  const { me, phase, undo } = shot
   if (state.flash) return state.flash
   if (!isLinked) return t('Связь пропала. Подключаюсь снова…')
   if (undo && phase === 'play')
@@ -33,5 +34,5 @@ export function statusText(
   if (state.isResigning)
     return isEarly(shot) ? t('Отменить партию? Пока это можно.') : t('Сдаться? Партия закончится сразу.')
   if (state.isSent) return t('Ход отправлен…')
-  return isMyTurn(shot) ? t('Ваш ход.') : t('Ходит {foe}.', { foe: nameOf(data, turn) })
+  return usualText(shot, i18n)
 }

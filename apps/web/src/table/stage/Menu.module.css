@@ -1,0 +1,100 @@
+/* «Ещё» раскрывается вверх прямо от своей кнопки, остальное темнеет. */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-corner);
+  background: rgb(15 20 30 / 36%);
+}
+
+.menu {
+  position: absolute;
+  bottom: calc(100% + var(--s-10));
+  left: 0;
+  z-index: var(--z-tray);
+  display: grid;
+  gap: var(--s-2);
+  width: min(320px, 100%);
+  padding: var(--s-8);
+  border-radius: var(--r-20);
+  background: var(--paper);
+  transform-origin: 40px 100%;
+  animation: grow var(--time-hover) ease-out;
+}
+
+/* Хвостик к кнопке. */
+.menu::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 28px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--s-4);
+  background: var(--paper);
+  rotate: 45deg;
+}
+
+.menu:focus {
+  outline: 0;
+}
+
+@keyframes grow {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+.menu :is(button, a) {
+  display: flex;
+  align-items: center;
+  gap: var(--s-14);
+  min-height: 56px;
+  padding: var(--s-6) var(--s-12);
+  border-radius: var(--r-16);
+  line-height: 1.2;
+  text-align: left;
+}
+
+@media (hover: hover) {
+  .menu :is(button:not(:disabled), a):hover {
+    background: var(--paper2);
+  }
+}
+
+.menu button:disabled {
+  color: var(--soft);
+}
+
+.menu svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+.menu :is(b, small) {
+  display: block;
+}
+
+.menu b {
+  font-size: var(--t-ui);
+  font-weight: 800;
+}
+
+.menu small,
+.menu p {
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-weight: 700;
+}
+
+.menu .grave :is(b, svg) {
+  color: var(--bad);
+}
+
+.menu p {
+  margin: var(--s-4) var(--s-12) 0;
+  padding: var(--s-10) 0 var(--s-6);
+  border-top: var(--ring-2) solid var(--line);
+  line-height: 1.35;
+}

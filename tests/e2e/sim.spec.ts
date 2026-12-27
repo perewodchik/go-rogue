@@ -67,7 +67,8 @@ for (const [name, [width, height]] of Object.entries(SIZES))
     const page = await open({ hash: 'dev/match' })
     await page.setViewportSize({ width, height })
     // Со стрелками теснее всего.
-    await page.evaluate(() => localStorage.setItem('tropa.sim.v4', JSON.stringify({ arrows: true })))
+    await page.evaluate(() => localStorage.setItem('tropa.table', JSON.stringify({ arrows: true })))
+    await page.reload()
     for (const mode of ['play', 'ogs', 'fox']) {
       await page.evaluate((to) => (location.hash = to), `dev/match/${mode}`)
       await expect(button(page, /^Пас$/)).toBeVisible()
@@ -207,7 +208,7 @@ test('пас и сдачу переспрашивают, а без подтве�
   await button(page, 'Ещё').click()
   await button(page, 'Сдаться').click()
   await expect(page.getByText('Сдаться? Партия запишется')).toBeVisible()
-  await button(page, 'Отмена').click()
+  await button(page, 'Играть дальше').click()
   await expect(page.getByText('Ход 15 ·')).toBeVisible()
   await button(page, /^Пас$/).click()
   await button(page, /^Пас$/).click()

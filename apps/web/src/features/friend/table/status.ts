@@ -10,6 +10,11 @@ export const isMyTurn = ({ phase, you, turn }: GameView): boolean => phase === '
 /** Пока сделано меньше двух ходов, партию можно отменить. */
 export const isEarly = ({ moves }: GameView): boolean => moves.length < 2
 
+/** Обычная строка: чей ход. */
+export function usualText(game: GameView, { t }: Translator): string {
+  if (!game.you) return t('Вы смотрите партию.')
+  return isMyTurn(game) ? t('Ваш ход.') : t('Ходит {foe}.', { foe: seatName(foeOf(game)) })
+}
 export function statusText(state: SessionState, i18n: Translator): string {
   const { t } = i18n
   const { game, flash, isLinked, isResigning } = state
@@ -23,12 +28,10 @@ export function statusText(state: SessionState, i18n: Translator): string {
   }
   if (isResigning)
     return isEarly(game) ? t('Отменить партию? Пока это можно.') : t('Сдаться? Партия закончится сразу.')
-  if (!you) return t('Вы смотрите партию.')
-  if (isMyTurn(game)) return t('Ваш ход.')
   const foe = foeOf(game)
-  return isEarly(game) && !foe?.on
+  return you && !isMyTurn(game) && isEarly(game) && !foe?.on
     ? t('Ждём, пока {foe} вернётся за доску.', { foe: seatName(foe) })
-    : t('Ходит {foe}.', { foe: seatName(foe) })
+    : usualText(game, i18n)
 }
 
 function countText(game: GameView, { t }: Translator): string {

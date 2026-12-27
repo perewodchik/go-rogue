@@ -19,8 +19,14 @@
 
 .head h2 {
   font-size: var(--t-title-s);
-  line-height: 1.15;
-  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+
+/* Имя соперника в одну строку: от длинного карточка не растёт. */
+.head > :first-child:not(:last-child) + div h2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .head p {

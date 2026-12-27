@@ -1,19 +1,9 @@
 // Сценарии и режимы симуляции партии: Бот с тропы, С другом по ссылке, OGS и Fox.
 import type { DistrictId, PersonId } from '@tropa/content'
-import { type Color, coordsOf, type Point, pointAt } from '@tropa/go'
+import { type Color, type Point, pointAt } from '@tropa/go'
 
 export type BoardSize = 9 | 13 | 19
 export type SimMode = 'bot' | 'friend' | 'ogs' | 'fox'
-
-export interface SimOptions {
-  arrows: boolean
-  /** Камень и пас ставят в два шага. */
-  confirm: boolean
-  /** Показывать, что пишет соперник. */
-  letters: boolean
-  /** Стучать последние секунды. */
-  hurry: boolean
-}
 
 export interface SimScenario {
   id: string
@@ -163,11 +153,4 @@ export const MODE_META: Record<SimMode, { label: string; foe: string; foeRank: s
   friend: { label: 'Друг', foe: 'Алексей', foeRank: '', myRank: '' },
   ogs: { label: 'OGS', foe: 'akira_k', foeRank: '8 кю', myRank: '9 кю' },
   fox: { label: 'Fox', foe: '星阵小狐', foeRank: '7 кю', myRank: '8 кю' },
-}
-
-const COLS = 'ABCDEFGHJKLMNOPQRST'
-export function formatPoint(point: Point | null, size: number): string {
-  if (!point) return ''
-  const [x, y] = coordsOf(point)
-  return `${COLS[x] ?? ''}${size - y}`
 }

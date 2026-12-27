@@ -1,4 +1,4 @@
-// Телефон. Урок и задачи: доска сверху, лист под ней. OGS и Fox: доска внизу, лист над ней, кнопки под ней.
+// Телефон. Урок и задачи: доска сверху, лист под ней. OGS и Fox: соперник над доской, кнопки под ней.
 import { mkdirSync } from 'node:fs'
 import { FakeFox, FOX_LOGIN } from '../support/fake-fox.ts'
 import { FakeOgs, LOGGED } from '../support/fake-ogs.ts'
@@ -8,7 +8,7 @@ import { HALLS } from '../../apps/server/src/fox/names.ts'
 import { keepFonts, prepare } from '../support/browser.ts'
 import { mixState } from '../support/drills.ts'
 import { lessonOf } from '../support/lessons.ts'
-import { boxOf, expectHighBoard, expectLowBoard } from '../support/phone.ts'
+import { expectHighBoard, expectStage } from '../support/phone.ts'
 import { portFor, startServer } from '../support/server.ts'
 import { startStep } from '../support/start.ts'
 import { passStep, Table } from '../support/table.ts'
@@ -66,15 +66,12 @@ test('OGS', async ({ page, site }) => {
   await page.goto(`${site}#play/live`)
   await page.getByRole('button', { name: /Boris.*Ваш ход/ }).click()
   const table = new Table(page)
-  await expect(table.sheet.getByText('Ваш ход.')).toBeVisible()
-  const board = await expectLowBoard(table, 280)
+  await expect(table.button('Пас')).toBeEnabled()
+  const board = await expectStage(table, 280)
   await snap(table, 'ogs')
-  for (const name of ['Пас', 'Вернуть ход', 'Сдаться'])
-    if (await table.button(name).count())
-      expect((await boxOf(table.button(name))).y).toBeGreaterThanOrEqual(board.y + board.height)
   await table.tap('ee')
-  await expect(table.sheet.getByText('Ходит Boris.')).toBeVisible()
-  expect(await expectLowBoard(table, 280), 'доска не прыгает от хода').toEqual(board)
+  await expect(table.button('Пас')).toBeDisabled()
+  expect(await expectStage(table, 280), 'доска не прыгает от хода').toEqual(board)
 })
 
 test('Fox', async ({ browser }, info) => {
@@ -90,11 +87,11 @@ test('Fox', async ({ browser }, info) => {
     await expect.poll(() => fox.last(HALLS.search)).toBeTruthy()
     fox.startMatch()
     const table = new Table(page)
-    await expect(table.sheet.getByText('Ваш ход.')).toBeVisible()
-    const board = await expectLowBoard(table, 280)
+    await expect(table.button('Пас')).toBeEnabled()
+    const board = await expectStage(table, 280)
     await snap(table, 'fox')
-    await table.button('Сдаться').click()
-    expect(await expectLowBoard(table, 280)).toEqual(board)
+    await table.more(/^Сдаться/)
+    expect(await expectStage(table, 280)).toEqual(board)
   } finally {
     await server.stop()
     await fox.close()

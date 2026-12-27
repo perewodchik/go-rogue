@@ -198,7 +198,7 @@ test('П-8 с итога партии записка открывается в �
   const page = await open({ state: { ...stateWith(finished(true)), notes: [] }, hurry: 8 })
   await page.getByRole('button', { name: RESUME }).first().dispatchEvent('click')
   const table = new Table(page)
-  await table.button('Пас').click()
+  await table.pass()
   await table.button('Всё верно').click()
   await table.sheet
     .getByText(/Записка|записк/)

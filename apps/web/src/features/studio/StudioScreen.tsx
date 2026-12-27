@@ -5,7 +5,6 @@ import { useI18n } from '@tropa/i18n'
 import { cx, Icon } from '@tropa/ui'
 import { type ReactNode, useEffect, useId, useState } from 'react'
 import { currentDistrict, getSaved } from '../../model/index.ts'
-import { useDebug } from '../../platform/index.ts'
 import {
   ChosenLook,
   type LookKind,
@@ -31,11 +30,9 @@ const SAMPLE: Diagram = {
 
 export function StudioScreen() {
   const { t } = useI18n()
-  // Тёмным пока умеет быть только новый стол из «Разработки», остальным выбор ничего бы не менял.
-  const hasTone = useDebug()
   return (
     <div className={styles['studio']}>
-      <Showcase hasTone={hasTone} />
+      <Showcase />
       <div className={styles['racks']}>
         <Rack kind="scene" title={t('Сцена')} note={t('Всё окно с доской. Меняется и посреди партии.')}>
           <p className={styles['slot']}>
@@ -45,12 +42,10 @@ export function StudioScreen() {
             </span>
           </p>
         </Rack>
-        {hasTone && (
-          <section className={styles['tone']}>
-            <h2>{t('Тема')}</h2>
-            <TonePicker />
-          </section>
-        )}
+        <section className={styles['tone']}>
+          <h2>{t('Тема')}</h2>
+          <TonePicker />
+        </section>
         <Rack kind="board" title={t('Доска')} />
         <Rack kind="stones" title={t('Камни')} />
         <Rack kind="theme" title={t('Цвета приложения')} note={t('На тропе цвет всегда задаёт район.')} />
@@ -109,8 +104,8 @@ async function tryStones(table: TableController): Promise<void> {
   }
 }
 
-function Showcase({ hasTone }: { hasTone: boolean }) {
-  const isNight = useIsNight() && hasTone
+function Showcase() {
+  const isNight = useIsNight()
   const [home] = useState(() => currentDistrict(getSaved()).scene)
   const [table, setTable] = useState<TableController | null>(null)
   useEffect(() => {

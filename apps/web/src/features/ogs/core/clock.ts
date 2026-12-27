@@ -7,6 +7,8 @@ export interface TimeLeft {
   seconds: number
   /** «и 5 × 30 с», «последний период». */
   note: string
+  /** «3×30»: столько периодов в запасе. */
+  brief?: string
   isRunning: boolean
 }
 type Reserve = Exclude<PlayerTime, number>
@@ -33,7 +35,7 @@ const MOMENT = 1e11
 const resting = (time: number, { last_move }: OgsClock) =>
   Math.max(0, (time > MOMENT ? time - last_move : time) / 1000)
 
-function reserveLeft(time: Reserve, spent: number): Pick<TimeLeft, 'seconds' | 'note'> {
+function reserveLeft(time: Reserve, spent: number): Omit<TimeLeft, 'isRunning'> {
   const { t } = i18n.now
   const main = time.thinking_time - spent
   if (time.periods !== undefined) return periodsLeft(time, main, spent)
@@ -44,14 +46,20 @@ function reserveLeft(time: Reserve, spent: number): Pick<TimeLeft, 'seconds' | '
     }
   return { seconds: Math.max(0, main), note: '' }
 }
-function periodsLeft(time: Reserve, main: number, spent: number): Pick<TimeLeft, 'seconds' | 'note'> {
+function periodsLeft(time: Reserve, main: number, spent: number): Omit<TimeLeft, 'isRunning'> {
   const { t } = i18n.now
   const { periods = 0, period_time: period = 1 } = time
-  if (main > 0) return { seconds: main, note: t('и {p} × {s} с', { p: periods, s: Math.round(period) }) }
+  if (main > 0)
+    return {
+      seconds: main,
+      note: t('и {p} × {s} с', { p: periods, s: Math.round(period) }),
+      brief: `${periods}×${Math.round(period)}`,
+    }
   const over = time.thinking_time > 0 ? -main : spent
   const n = Math.max(0, periods - Math.floor(over / period))
   return {
     seconds: n ? period - (over % period) : 0,
     note: n > 1 ? t('ещё {n} период|ещё {n} периода|ещё {n} периодов', { n }) : t('последний период'),
+    brief: `${n}×${Math.round(period)}`,
   }
 }

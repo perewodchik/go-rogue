@@ -33,7 +33,7 @@ const SCREENS = [
   { width: 1100, height: 800, most: 2 },
   { width: 820, height: 1180, most: 2 },
   { width: 390, height: 844, most: 2 },
-  { width: 320, height: 568, most: 3 },
+  { width: 320, height: 720, most: 3 },
 ]
 
 for (const lang of ['ru', 'en', 'zh'] as const)
@@ -47,10 +47,11 @@ for (const lang of ['ru', 'en', 'zh'] as const)
     for (const { most, ...size } of SCREENS) {
       await page.setViewportSize(size)
       // Стол перестраивается не сразу: ждём, пока лист займёт своё место.
-      const width = () => page.locator('aside p[class*="bubble"]').evaluate((bubble) => bubble.clientWidth)
+      const width = () =>
+        page.locator('aside :is(p[class*="said"], p[class*="line"])').evaluate((bubble) => bubble.clientWidth)
       await expect.poll(async () => (await width()) === (await width()) && (await width()) > 200).toBe(true)
       const measured = await page.evaluate((lines) => {
-        const bubble = document.querySelector<HTMLElement>('aside p[class*="bubble"]')!
+        const bubble = document.querySelector<HTMLElement>('aside :is(p[class*="said"], p[class*="line"])')!
         const line = parseFloat(getComputedStyle(bubble).lineHeight)
         return lines.map((text) => {
           bubble.textContent = text

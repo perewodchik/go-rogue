@@ -1,6 +1,7 @@
 // Замечания с телефона, 402 на 690: вывеска, полка, вкладки и стол партии по ссылке.
 import { expect, test, type Browser, type Page } from '@playwright/test'
 import { invite, sit, visitor } from '../support/friend.ts'
+import { expectStage } from '../support/phone.ts'
 import { portFor, startServer, type OwnServer } from '../support/server.ts'
 import { Table } from '../support/table.ts'
 
@@ -50,47 +51,43 @@ for (const size of PHONES) {
     expect(last.x + last.width).toBeLessThanOrEqual(width)
   })
 
-  test(`партия по ссылке: доска внизу, чат справа, ${width}×${height}`, async ({ browser }) => {
+  test(`партия по ссылке: соперник сверху, кнопки снизу, чат в шторке, ${width}×${height}`, async ({
+    browser,
+  }) => {
     const host = await phone(browser, `${server.url}#play/friend`, size)
     const guest = await visitor(browser, await invite(host, 'Аня'))
     await sit(guest, 'Боря')
     const [black, white] = [new Table(host), new Table(guest)]
-    const pass = host.getByRole('button', { name: 'Пас' })
-    await expect(host.getByText('Ваш ход.')).toBeVisible({ timeout: 9000 })
-    const board = await boxOf(host.locator('[data-scene] canvas').last().locator('..'))
-    const key = await boxOf(pass)
-    expect(key.y + key.height, '«Пас» над доской').toBeLessThanOrEqual(board.y)
-    expect(board.y + board.height, 'под доской место для кнопок').toBeLessThanOrEqual(height - 60)
+    const pass = black.button('Пас')
+    await expect(pass).toBeEnabled({ timeout: 9000 })
+    const board = await expectStage(black, 240)
     await expect(host.getByRole('button', { name: 'Замечание' })).toHaveCount(0)
-    expect(board.width).toBeGreaterThan(240)
 
     await black.tap('cc')
     await expect(white.sheet.getByText('Ваш ход.')).toBeVisible()
-    await white.sheet.getByLabel('Реплика').fill('Привет')
+    await white.sheet.getByLabel('Сообщение').fill('Привет')
     await white.button('Отправить').click()
-    await expect(host.getByRole('alert')).toContainText('Привет')
-    await expect(host.getByLabel('Новых сообщений: 1')).toBeVisible()
-    await host.getByRole('alert').click()
-    const chat = host.getByRole('dialog', { name: 'Чат' })
+    await expect(host.getByRole('button', { name: /Новых сообщений: 1|Привет/ }).first()).toBeVisible()
+    await black.button(/^Чат/).click()
+    const chat = host.getByRole('dialog', { name: /Чат/ })
     await expect(chat.getByText('Привет')).toBeVisible()
-    await chat.getByLabel('Реплика').fill('И вам')
+    await chat.getByLabel('Сообщение').fill('И вам')
     await chat.getByRole('button', { name: 'Отправить' }).click()
     await expect(white.sheet.getByText('И вам')).toBeVisible()
-    await expect(host.getByRole('alert')).toHaveCount(0)
+    await host.keyboard.press('Escape')
 
-    await chat.getByRole('button', { name: 'Вид' }).click()
+    await host.getByRole('button', { name: 'Настройки' }).click()
+    await host.getByRole('tab', { name: 'Вид' }).click()
     await expect(host.getByRole('radiogroup').first()).toBeVisible()
-    await host.getByRole('button', { name: 'Готово' }).click()
+    await host.keyboard.press('Escape')
     await expect(pass).toBeVisible()
 
     await white.tap('gg')
-    await host.getByRole('button', { name: /^Чат/ }).click()
-    await chat.getByRole('button', { name: 'Вернуть ход' }).click()
+    await black.button('Вернуть').click()
     await white.button('Не возвращать').click()
-    await host.getByRole('button', { name: /^Чат/ }).click()
-    await chat.getByRole('button', { name: 'Сдаться' }).click()
-    await expect(chat).toHaveCount(0)
-    await host.getByRole('button', { name: 'Сдаться' }).click()
+    await expect(pass).toBeVisible()
+    expect(await expectStage(black, 240), 'доска не сдвинулась').toEqual(board)
+    await black.resign()
     await expect(host.getByRole('heading', { name: 'Не в этот раз' })).toBeVisible()
     await expect(host.getByRole('button', { name: 'Ещё раз' })).toBeVisible()
   })

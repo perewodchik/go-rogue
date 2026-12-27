@@ -46,19 +46,19 @@
   min-width: 0;
 }
 
-/* Имена ботов длинные и без пробелов: переносим, а не прячем. */
-.bots b {
-  display: -webkit-box;
+/* Всё в одну строку, чтобы карточки были одной высоты. Полное имя в подсказке. */
+.bots :is(b, small) {
+  display: block;
   overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bots b {
   font-size: var(--t-ui);
-  line-height: 1.15;
-  overflow-wrap: anywhere;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 
 .bots small {
-  display: block;
   color: var(--soft);
   font-size: var(--t-caption);
 }

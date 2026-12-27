@@ -52,7 +52,12 @@ test('часы: основное время, периоды, остановка'
     ...more,
   })
   const at = (seconds: number) => 1000 + seconds * 1000
-  expect(timeLeft(clock(60, 20), 'B', at(10))).toEqual({ seconds: 50, note: 'и 3 × 20 с', isRunning: true })
+  expect(timeLeft(clock(60, 20), 'B', at(10))).toEqual({
+    seconds: 50,
+    note: 'и 3 × 20 с',
+    brief: '3×20',
+    isRunning: true,
+  })
   expect(timeLeft(clock(60, 20), 'W', at(10))).toMatchObject({ seconds: 40, isRunning: false })
   // Основное время вышло 5 секунд назад: идёт первый период из трёх.
   expect(timeLeft(clock(60, 20), 'B', at(65))).toMatchObject({ seconds: 15, note: 'ещё 3 периода' })

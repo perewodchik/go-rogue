@@ -60,7 +60,7 @@ test('Находка 37: сдаться можно, пока соперник д
     await table.tap(point)
     await expect.poll(async () => (await openGames(page))[0]?.log.length ?? 0).toBeGreaterThan(i * 2)
   }
-  await table.button('Сдаться').click()
+  await table.more(/^Сдаться/)
   const start = Date.now()
   await table.button('Сдаться').click()
   await expect(table.sheet.getByRole('heading', { name: 'Не в этот раз' })).toBeVisible()

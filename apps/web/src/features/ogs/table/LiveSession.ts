@@ -4,38 +4,22 @@ import { wholeBoard } from '@tropa/board'
 import { type Color, type Move, otherColor, type Point } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import { createStore } from 'zustand'
+import { knock } from '../../../model/index.ts'
 import { type Desk, gameTeller } from '../../../table/index.ts'
 import { type GameShot, OgsGame } from '../core/OgsGame.ts'
 import { forgetOwnGame, setOwnGame } from '../core/own-game.ts'
 import { isCounted, nameOf, rememberOgsGame, winnerOf } from '../core/record.ts'
 import { tellShot } from '../core/tell-shot.ts'
 import { showCount } from './count.ts'
+import { OPENING, type SessionState } from './session-state.ts'
+import { hasNews, saidByPlayers } from './talk.ts'
 
-export interface SessionState {
-  stage: 'opening' | 'failed' | 'game' | 'over'
-  /** Почему партия не открылась. */
-  failure: string
-  shot: GameShot | null
-  /** Сообщение, которое держится несколько секунд. */
-  flash: string
-  /** Ход ушёл, сервер его ещё не вернул. */
-  isSent: boolean
-  /** Спросили, точно ли сдаётся. */
-  isResigning: boolean
-}
 const FLASH = 5000
 const TOO_LONG = 6000
 
 export class LiveSession {
   readonly id: number
-  readonly state = createStore<SessionState>(() => ({
-    stage: 'opening',
-    failure: '',
-    shot: null,
-    flash: '',
-    isSent: false,
-    isResigning: false,
-  }))
+  readonly state = createStore<SessionState>(() => OPENING)
   private readonly desk: Desk
   private readonly game: OgsGame
   private readonly told
@@ -56,6 +40,7 @@ export class LiveSession {
       onRemoved: () => this.recount(),
       onUndo: () => this.publish(),
       onClock: () => this.publish(),
+      onTalk: (talk) => this.hear(talk),
       onError: (text) => this.fail(text),
     })
     desk.signal.addEventListener('abort', () => {
@@ -215,6 +200,20 @@ export class LiveSession {
     clearTimeout(this.sentTimer)
     if (this.state.getState().isSent) this.desk.table.preview(null)
     this.state.setState({ isSent: false })
+  }
+
+  // Переписка
+
+  private hear(all: SessionState['talk']): void {
+    const talk = saidByPlayers(all, this.game.shot)
+    if (hasNews(this.state.getState().talk, talk, this.game.shot)) knock(0.3)
+    this.state.setState({ talk })
+  }
+  /** Ушла ли реплика. На экран она попадёт, когда её вернёт сервер. */
+  talk(text: string): Promise<boolean> {
+    const isSent = this.game.say(text)
+    if (!isSent) this.say(i18n.now.t('Нет связи, сообщение не ушло.'))
+    return Promise.resolve(isSent)
   }
 
   // Кнопки

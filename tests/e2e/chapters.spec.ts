@@ -55,7 +55,7 @@ test('Х-3 партия на полной доске доходит до под�
   await page.getByRole('button', { name: RESUME }).first().click()
   const table = new Table(page)
   await expect(table.sheet.getByText('Побед 1 из 2')).toBeVisible()
-  await table.button('Пас').click()
+  await table.pass()
   // Чёрным 11 линий по 19, белым 8 линий и коми.
   await expect(table.sheet.getByRole('row').nth(1)).toHaveText(/Вы.*209$/)
   await expect(table.sheet.getByRole('row').nth(2)).toHaveText(/Аои.*158,5$/)

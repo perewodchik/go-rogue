@@ -1,0 +1,58 @@
+.extras {
+  display: grid;
+  gap: var(--s-12);
+
+  --secondary-line: 1.2;
+  --secondary-pad-y: var(--s-8);
+}
+
+.slip {
+  position: relative;
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-10);
+  padding: var(--s-10) var(--s-14);
+  border-radius: var(--r-6) var(--r-16) var(--r-16) var(--r-16);
+  background: var(--paper2);
+  line-height: 1.25;
+  text-align: left;
+  box-shadow: 0 var(--lift-4) 0 var(--line);
+}
+
+@media (hover: hover) {
+  .slip:hover {
+    background: var(--line);
+  }
+}
+
+.slip span {
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-weight: 500;
+}
+
+/* Записку только что получили: ярлык лежит на её углу. */
+.slip i {
+  position: absolute;
+  top: -12px;
+  right: 8px;
+  padding: var(--s-2) var(--s-10);
+  border-radius: var(--r-12);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--t-caption);
+  font-style: normal;
+  font-weight: 800;
+}
+
+.sum {
+  font-weight: 800;
+}
+
+/* Последние слова соперника. */
+.parting {
+  padding: var(--s-6) var(--s-12);
+  border-radius: var(--r-6) var(--r-16) var(--r-16) var(--r-16);
+  background: var(--paper2);
+  font-weight: 700;
+}

@@ -220,8 +220,6 @@ test('кнопка на компьютере есть везде и не леж�
   await expect(table.button('Пас')).toBeVisible()
   const [key, sheet] = [(await feedback.opener.boundingBox())!, (await table.sheet.boundingBox())!]
   expect(key.x + key.width).toBeLessThan(sheet.x)
-  const look = (await page.getByRole('button', { name: 'Вид' }).boundingBox())!
-  expect(key.y + key.height, 'не лежит на «Виде»').toBeLessThan(look.y)
   await feedback.opener.click()
   await expect(feedback.form).toBeVisible()
 })

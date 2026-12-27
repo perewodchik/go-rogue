@@ -6,7 +6,7 @@ import { hold, isOnline, on, onOnline, send } from './link.ts'
 import { boardAfter, colorAt, setupOf, toMove, toPoints } from './position.ts'
 import { enterGame, watchGame } from './rooms.ts'
 import { useOgs } from './session.ts'
-import type { GameData, OgsClock, OgsPhase, RawMove, UndoRequest } from './types.ts'
+import type { GameData, OgsClock, OgsLine, OgsPhase, RawMove, UndoRequest } from './types.ts'
 
 export interface GameEvents {
   /** Партию прислали целиком. */
@@ -16,6 +16,8 @@ export interface GameEvents {
   onRemoved?(): void
   onUndo?(): void
   onClock?(): void
+  /** Переписка игроков целиком. */
+  onTalk?(talk: readonly OgsLine['line'][]): void
   onError?(text: string): void
 }
 /** Партия на этот миг. Каждый раз новая. */
@@ -40,6 +42,8 @@ export class OgsGame {
   private removed = ''
   private clock: OgsClock | null = null
   private undo: UndoRequest | null = null
+  /** Переписку присылают заново при каждом входе, поэтому по номерам. */
+  private readonly talk = new Map<string, OgsLine['line']>()
   private readonly events: GameEvents
   private readonly offs: (() => void)[]
   private readonly slow: ReturnType<typeof setTimeout>
@@ -109,8 +113,15 @@ export class OgsGame {
         this.undo = null
         this.reload()
       }),
+      this.on<OgsLine>('chat', (said) => this.hear(said)),
       this.on('error', (text) => events.onError?.(String(text))),
     ]
+  }
+  /** Зрителей не слушаем: они могут подсказать. */
+  private hear({ channel, line }: OgsLine): void {
+    if (channel !== 'main' || typeof line?.body !== 'string') return
+    this.talk.set(line.chat_id, line)
+    this.events.onTalk?.([...this.talk.values()])
   }
   private listenCount(): (() => void)[] {
     const { events } = this
@@ -158,6 +169,9 @@ export class OgsGame {
   /** null: пас. Возвращает, ушло ли. */
   play(point: Point | null): boolean {
     return this.send('move', { move: point ?? '..' })
+  }
+  say(text: string): boolean {
+    return this.send('chat', { type: 'main', body: text, move_number: this.moves.length })
   }
   resign(): void {
     this.send('resign')

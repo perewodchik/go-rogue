@@ -47,7 +47,7 @@ test('П-11 партия ждёт на вкладке и продолжаетс�
   const page = await open({ hash: 'play', state: { ...FAR, open: { goro: savedGame(OPEN.goro) } } })
   const waiting = main(page).getByRole('region', { name: 'Продолжить' })
   await waiting.getByRole('button', { name: /^Горо.*Ваш ход/ }).click()
-  await expect(new Table(page).sheet.getByText('Продолжаем с хода 9.')).toBeVisible()
+  await expect(new Table(page).sheet.getByText(/^Ход 9 ·/)).toBeVisible()
 })
 
 test('кого ещё не встретили, за доску не посадить', async ({ open }) => {

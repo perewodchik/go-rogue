@@ -60,6 +60,11 @@ export interface GameData {
   end_time?: number
   players: { black: OgsPlayer; white: OgsPlayer }
 }
+/** Реплика за доской. body бывает и разбором, такие пропускаем. */
+export interface OgsLine {
+  channel: string
+  line: { chat_id: string; player_id: number; username: string; date: number; body: unknown }
+}
 export interface UndoRequest {
   move_number: number
   requested_by?: number

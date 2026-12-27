@@ -9,16 +9,17 @@ import {
   type Desk,
   PairSheet,
   SheetText,
+  Stage,
   TableScreen,
   useDesk,
-  useIsPhone,
   useTitleCall,
 } from '../../../table/index.ts'
 import { FriendSession } from './FriendSession.ts'
-import { GameSheet } from './GameSheet.tsx'
 import { GuestCard } from './GuestCard.tsx'
 import { HostCard } from './HostCard.tsx'
+import { useRematch } from './Outcome.tsx'
 import { isMyTurn } from './status.ts'
+import { useStageGame } from './use-stage-game.tsx'
 import styles from './FriendSheet.module.css'
 
 export interface FriendScreenProps {
@@ -42,37 +43,42 @@ interface FriendTableProps extends Omit<FriendScreenProps, 'game'> {
 }
 function FriendTable({ desk, session, back, onLook }: FriendTableProps) {
   const { t } = useI18n()
-  const isPhone = useIsPhone()
-  const isLow = useStore(session.state, ({ game }) => isPhone && !!game.you && game.phase !== 'wait')
+  const game = useStore(session.state, (state) => state.game)
+  useTitleCall(isMyTurn(game))
   const leave = () => {
     desk.leave()
     close(back)
   }
+  if (game.phase !== 'wait')
+    return <FriendGame {...{ desk, session, leave }} onLook={() => onLook(session.game)} />
   return (
     <TableScreen
       desk={desk}
       district={currentDistrict(getSaved())}
       leaveLabel={t('Выйти')}
-      low={isLow ? 'strip' : undefined}
       onLeave={() => close(back)}
     >
-      <FriendSheet session={session} isLow={isLow} onLeave={leave} onLook={() => onLook(session.game)} />
+      {game.mine ? (
+        <HostCard session={session} onLeave={leave} />
+      ) : game.free ? (
+        <GuestCard session={session} />
+      ) : (
+        <Full />
+      )}
     </TableScreen>
   )
 }
 
-interface FriendSheetProps {
+interface FriendGameProps {
+  desk: Desk
   session: FriendSession
-  isLow: boolean
-  onLeave(): void
+  leave(): void
   onLook(): void
 }
-function FriendSheet({ session, ...rest }: FriendSheetProps) {
-  const game = useStore(session.state, (state) => state.game)
-  useTitleCall(isMyTurn(game))
-  if (game.phase !== 'wait') return <GameSheet session={session} {...rest} />
-  if (game.mine) return <HostCard session={session} onLeave={rest.onLeave} />
-  return game.free ? <GuestCard session={session} /> : <Full />
+function FriendGame({ desk, session, leave, onLook }: FriendGameProps) {
+  const { play, isCalled } = useRematch(session)
+  const game = useStageGame({ session, isCalled, onPlay: play, onLeave: leave, onLook })
+  return <Stage desk={desk} district={currentDistrict(getSaved())} game={game} isOnline onLeave={leave} />
 }
 
 /** Приглашение не нам. */

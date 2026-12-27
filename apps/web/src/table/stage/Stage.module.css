@@ -1,0 +1,218 @@
+/*
+ * Стол партии. Две раскладки, порог один:
+ * высокое окно: сверху лист соперника, снизу лист человека с кнопками, между ними доска;
+ * широкое: доска во всю высоту, справа один лист.
+ * Место доске отдаёт сетка (.slot), остаток достаётся столу вокруг неё или середине листа.
+ * --m поля, --lap высота места под доску, --panel ширина листа, --side сторона доски, --bowls место под чаши.
+ */
+.stage {
+  --m: 8px;
+  --gap: var(--s-6);
+  /* Телефон: доска от края до края. Маленький планшет: как лёжа, во всю короткую сторону с полями. */
+  --lap: min(100vw * 1.068, max(560px, 100vw - 32px));
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-stage);
+  overflow: clip;
+  background: var(--ground2);
+  color: var(--ink);
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-sheet);
+  display: grid;
+  grid-template: 'top' auto 'slot' minmax(0, 1fr) 'bottom' auto / minmax(0, 1fr);
+  pointer-events: none;
+}
+
+.slot {
+  grid-area: slot;
+  align-self: center;
+  height: min(100%, var(--lap));
+}
+
+.panel {
+  display: contents;
+}
+
+.top,
+.bottom {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+  background: var(--paper);
+  pointer-events: auto;
+}
+
+.top {
+  grid-area: top;
+  padding: var(--s-4) var(--m) var(--s-8);
+  border-radius: 0 0 var(--r-24) var(--r-24);
+}
+
+.bottom {
+  grid-area: bottom;
+  padding: var(--s-8) var(--m) calc(var(--s-6) + var(--home));
+  border-radius: var(--r-24) var(--r-24) 0 0;
+}
+
+/* Разбор без кнопок: пустой полоски снизу нет. */
+.bottom:empty {
+  display: none;
+}
+
+[data-space='airy'] {
+  --gap: var(--s-10);
+}
+
+@media (max-aspect-ratio: 23/20) {
+  .top {
+    box-shadow: 0 var(--lift-4) 0 var(--edge);
+  }
+
+  .bottom {
+    box-shadow: 0 calc(-1 * var(--lift-3)) 0 var(--edge);
+  }
+
+  .top[data-part],
+  .bottom[data-part] {
+    padding-inline: max(var(--m), 50vw - 380px);
+  }
+}
+
+.toast {
+  position: absolute;
+  top: 60px;
+  right: var(--m);
+  z-index: var(--z-tray);
+  display: grid;
+  gap: var(--s-2);
+  max-width: min(320px, 84vw);
+  padding: var(--s-10) var(--s-14);
+  border-radius: var(--r-16) var(--r-6) var(--r-16) var(--r-16);
+  background: var(--paper);
+  font-size: var(--t-small);
+  line-height: 1.3;
+  text-align: left;
+  box-shadow:
+    0 0 0 var(--ring-3) var(--accent),
+    0 var(--lift-5) 0 var(--edge);
+}
+
+/* Планшет стоя: доска той же величины, что и лёжа. */
+@media (min-width: 761px) and (max-aspect-ratio: 23/20) {
+  .stage {
+    --m: 16px;
+    --lap: calc(100vw - 2 * var(--m));
+  }
+
+  .slot {
+    margin-inline: var(--m);
+  }
+}
+
+@media (min-aspect-ratio: 23/20) {
+  .stage {
+    --m: clamp(8px, 2dvh, 22px);
+    --least: clamp(272px, 26vw, 340px);
+    --bowls: 0px;
+    --most: 440px;
+    --side: min((100dvh - 2 * var(--m)) / 1.036, 100vw - var(--least) - 3 * var(--m));
+    --panel: clamp(var(--least), 100vw - var(--side) - 3 * var(--m) - var(--bowls), var(--most));
+  }
+
+  .frame {
+    grid-template: 'bowls slot panel' minmax(0, 1fr) / var(--bowls) var(--side) var(--panel);
+    justify-content: center;
+    column-gap: 0;
+    padding: var(--m);
+  }
+
+  .panel {
+    grid-area: panel;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    min-height: 0;
+    margin-left: var(--m);
+    margin-right: calc(-1 * var(--m));
+    padding: var(--s-14);
+    border-radius: var(--r-24);
+    background: var(--paper);
+    box-shadow: 0 var(--lift-7) 0 var(--edge);
+    pointer-events: auto;
+  }
+
+  .top,
+  .bottom {
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .top {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .bottom {
+    flex: none;
+  }
+
+  /* Ни переписки, ни портрета: лист не тянется, пустого места на нём нет. */
+  .panel[data-short] {
+    align-self: center;
+    max-height: 100%;
+  }
+
+  .panel[data-short] .top {
+    flex: 0 1 auto;
+  }
+
+  .toast {
+    top: calc(var(--m) + 66px);
+    right: calc(var(--m) + var(--s-14));
+  }
+}
+
+@media (min-aspect-ratio: 23/20) and (height > 560px) {
+  .stage {
+    --gap: var(--s-12);
+  }
+
+  .panel {
+    padding: var(--s-16);
+  }
+}
+
+/* Компьютер: слева от доски помещаются чаши со снятыми камнями. */
+@media (min-width: 1240px) and (height > 560px) and (min-aspect-ratio: 8/5) {
+  .stage {
+    --bowls: 132px;
+  }
+}
+
+@media (min-width: 1560px) and (min-height: 900px) and (min-aspect-ratio: 8/5) {
+  .stage {
+    --bowls: 172px;
+    --most: 500px;
+  }
+}
+
+/* Телефон на боку. */
+@media (min-aspect-ratio: 23/20) and (max-height: 560px) {
+  .stage {
+    --gap: var(--s-6);
+  }
+
+  .panel {
+    padding: var(--s-8);
+    border-radius: var(--r-20);
+  }
+}

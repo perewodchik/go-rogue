@@ -28,7 +28,7 @@ export function Panel({ label, title, about, photo, children, buttons, wait }: P
       <header className={styles['head']}>
         {photo !== undefined && <Photo src={photo} name={title} />}
         <div>
-          <h2>{title}</h2>
+          <h2 title={title}>{title}</h2>
           {about && <p>{about}</p>}
         </div>
       </header>

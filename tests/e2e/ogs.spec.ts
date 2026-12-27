@@ -40,7 +40,7 @@ test('Л-14 партия, возврат хода, подсчёт, истори�
   await table.tap('gc')
   await expect(table.sheet.getByText('Ходит Boris.')).toBeVisible()
 
-  await table.button('Вернуть ход').click()
+  await table.button('Вернуть').click()
   await expect(table.sheet.getByText('Просьба вернуть ход отправлена.')).toBeVisible()
   expect(ogs.last('game/undo/request')).toMatchObject({ game_id: 700, move_number: 3 })
   ogs.play(700, [6, 6])
@@ -55,7 +55,7 @@ test('Л-14 партия, возврат хода, подсчёт, истори�
 
   ogs.play(700, [-1, -1])
   await expect(table.sheet.getByText('Boris пасует.')).toBeVisible()
-  await table.button('Пас').click()
+  await table.pass()
   await expect.poll(() => ogs.last('game/move')).toMatchObject({ move: '..' })
   ogs.setPhase(700, 'stone removal')
   await expect(table.sheet.getByText(/Крестиком отмечены мёртвые камни/)).toBeVisible()
@@ -69,12 +69,32 @@ test('Л-14 партия, возврат хода, подсчёт, истори�
   await expect(table.sheet.getByRole('heading', { name: 'Победа' })).toBeVisible()
   await expect(table.sheet.getByText('Чёрные выиграли, разница 74,5')).toBeVisible()
 
-  await table.button('Пролистать партию').click()
+  await table.button('Пролистать').click()
   await expect(page.getByRole('slider')).toBeVisible()
   const game = await page.evaluate(
     () => (JSON.parse(localStorage.getItem('tropa.v1')!) as { games: Record<string, unknown>[] }).games[0],
   )
   expect(game).toMatchObject({ kind: 'ogs', id: 'ogs-700', ogs: 700, who: 'Boris', won: true, n: 9, me: 'B' })
+})
+
+test('Л-14 переписка: реплики без повторов, зрителей не слышно, своя уходит', async ({ page, site }) => {
+  const ogs = await enter(page, site)
+  await button(page, /Boris.*Ваш ход/).click()
+  const table = new Table(page)
+  await expect(table.button('Пас')).toBeEnabled()
+  const say = (id: string, player: number, body: string) =>
+    ogs.tell(700, 'chat', {
+      channel: 'main',
+      line: { chat_id: id, player_id: player, username: 'x', date: Date.now() / 1000, body },
+    })
+  say('1', 88, 'Привет')
+  say('1', 88, 'Привет')
+  say('2', 99, 'Ходи в угол')
+  await expect(table.sheet.getByText('Привет')).toHaveCount(1)
+  await expect(table.sheet.getByText('Ходи в угол')).toHaveCount(0)
+  await table.sheet.getByLabel('Сообщение').fill('Удачи')
+  await table.button('Отправить').click()
+  await expect.poll(() => ogs.last('game/chat')).toMatchObject({ game_id: 700, type: 'main', body: 'Удачи' })
 })
 
 test('Л-14 партия с ботом: подсказок нет, вышли и вернулись', async ({ page, site }) => {
@@ -85,7 +105,9 @@ test('Л-14 партия с ботом: подсказок нет, вышли и
   ogs.accept()
   const table = new Table(page)
   await expect(table.sheet.getByText('Ходит Boris.')).toBeVisible()
-  await expect(page.getByText('Подсказок нет ни у кого')).toBeVisible()
+  await table.button('Ещё').click()
+  await expect(page.getByText('Подсказок нет ни у кого').last()).toBeVisible()
+  await table.button('Ещё').click()
   await button(page, 'Выйти').last().click()
   await button(page, /Boris.*Вернуться за доску/).click()
   await expect(table.sheet.getByText('Ходит Boris.')).toBeVisible()
@@ -102,15 +124,14 @@ test('Л-14 связь пропала и вернулась, ход дошёл, 
   await expect(table.sheet.getByText('Нет связи, ход не ушёл.')).toBeVisible()
   ogs.restore()
   await expect(table.sheet.getByText('Ваш ход.')).toBeVisible({ timeout: 20_000 })
-  await table.button('Отменить партию').click()
+  await table.more(/^Отменить партию/)
   await expect(table.sheet.getByText('Отменить партию? Пока это можно.')).toBeVisible()
-  await table.expectTwins('Играть дальше', 'Отменить')
+  await table.expectTwins('Играть дальше', 'Отменить партию')
   await table.button('Играть дальше').click()
   await table.tap('ee')
   await expect(table.sheet.getByText('Ходит Boris.')).toBeVisible()
   ogs.play(700, [2, 2])
-  await table.button('Сдаться').click()
-  await table.button('Сдаться').click()
+  await table.resign()
   await expect.poll(() => ogs.last('game/resign')).toBeTruthy()
   ogs.finish(700, 'Resignation', 'white')
   await expect(table.sheet.getByRole('heading', { name: 'Не в этот раз' })).toBeVisible()

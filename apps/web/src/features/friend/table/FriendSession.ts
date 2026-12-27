@@ -25,6 +25,8 @@ export class FriendSession {
   private readonly board: MoveFollower<GameView>
   private readonly told
   private asking = new AbortController()
+  /** О чём доску уже спросили. */
+  private asked = ''
   private closeStream: (() => void) | null = null
   private flashTimer?: ReturnType<typeof setTimeout>
   private lostTimer?: ReturnType<typeof setTimeout>
@@ -113,14 +115,22 @@ export class FriendSession {
   // Ход на доске
 
   private askMove(): void {
+    const { game, isBusy } = this.state.getState()
+    const isCounting = game.phase === 'score'
+    const canAct = !isBusy && !!game.you && (isCounting || isMyTurn(game))
+    const question = canAct ? `${game.phase} ${game.moves.length}` : ''
+    // Пришла реплика, а не ход: прицел на доске остаётся на месте.
+    if (question && question === this.asked && !this.asking.signal.aborted) return
     this.asking.abort()
     this.asking = new AbortController()
-    const { game, isBusy } = this.state.getState()
-    if (isBusy || this.desk.signal.aborted || !game.you) return
-    const isCounting = game.phase === 'score'
-    if (!isCounting && !isMyTurn(game)) return
+    this.asked = question
+    if (!canAct || this.desk.signal.aborted) return
     this.desk.table.askMove(isCounting ? null : game.you, this.asking.signal).then(
-      (point) => (isCounting ? this.toggleDead(point) : this.move(point, game.you!)),
+      (point) => {
+        this.asked = ''
+        if (isCounting) this.toggleDead(point)
+        else this.move(point, game.you!)
+      },
       () => {},
     )
   }

@@ -21,10 +21,6 @@ async function resume(page: Page): Promise<Table> {
   await expect(table.button('Пас')).toBeEnabled()
   return table
 }
-async function resign(table: Table): Promise<void> {
-  await table.button('Сдаться').click()
-  await table.button('Сдаться').click()
-}
 const heading = (table: Table, name: string) => table.sheet.getByRole('heading', { name })
 
 for (const { game, point, words } of [
@@ -42,7 +38,7 @@ for (const { game, point, words } of [
 
 async function startCount(page: Page): Promise<Table> {
   const table = await resume(page)
-  await table.button('Пас').click()
+  await table.pass()
   await expect(table.sheet.getByText(/^Крестиком отмечены/)).toBeVisible()
   return table
 }
@@ -79,7 +75,7 @@ test('П-7 соперник спорит один раз, второй раз с
   // Соперник может ещё походить. Пасуем, пока не дойдёт до подсчёта.
   const counting = heading(table, 'Считаем вместе')
   for (let i = 0; i < 12 && !(await counting.isVisible()); i++) {
-    await table.button('Пас').click()
+    await table.pass()
     await expect(counting.or(table.sheet.getByText('думает', { exact: true }))).toBeVisible()
     await expect(counting.or(table.button('Пас').and(page.locator(':enabled')))).toBeVisible()
   }
@@ -101,7 +97,7 @@ test('П-4 Т-15 вторая победа над Горо: подпись, и �
   await expect(table.sheet.getByText('Побед 1 из 2')).toBeVisible()
   await expect(table.sheet.getByText('Без подсказок')).toBeVisible()
   await expect(table.button(/Чай|Песок|Веер/)).toHaveCount(0)
-  await table.button('Пас').click()
+  await table.pass()
   await table.button('Всё верно').click()
   await expect(heading(table, 'Горо ставит подпись')).toBeVisible()
   expect((await savedOf(page)).done.goro).toBe(1)
@@ -114,19 +110,19 @@ test('П-4 одной победы над боссом мало: зовут на
   const game: UnfinishedGame = { ...OPEN.goro, log: finished(true).log }
   const page = await open({ state: stateWith(game, {}, ROUTE.indexOf('goro')), hurry: 8 })
   const table = await resume(page)
-  await table.button('Пас').click()
+  await table.pass()
   await table.button('Всё верно').click()
   await expect(table.sheet.getByText('Побед 1 из 2. Для подписи нужны две.')).toBeVisible()
   await table.button('Ещё партию').click()
   await expect(table.sheet.getByText('Побед 1 из 2')).toBeVisible()
-  await expect(table.button('Сдаться')).toBeVisible()
+  await expect(table.button('Пас')).toBeVisible()
   expect((await savedOf(page)).done.goro).toBeUndefined()
 })
 
 test('П-9 третье поражение подряд даёт фору', async ({ open }) => {
   const page = await open({ state: stateWith(OPEN.nao1, { nao1: { w: 0, l: 2, s: -2 } }), hurry: 8 })
   const table = await resume(page)
-  await resign(table)
+  await table.resign()
   await expect(table.sheet.getByText(/в следующей партии у вас фора 2 камня/)).toBeVisible()
   expect((await savedOf(page)).beat.nao1).toEqual({ w: 0, l: 3, s: 0, h: 2 })
   await table.button('Ещё партию').click()
@@ -136,7 +132,7 @@ test('П-9 третье поражение подряд даёт фору', asyn
 test('П-10 разбор находит ошибку, показывает продолжение, отсюда можно сыграть', async ({ open }) => {
   const page = await open({ state: stateWith(BLUNDER), hurry: 8 })
   const table = await resume(page)
-  await resign(table)
+  await table.resign()
   await expect(table.sheet.getByText(/Перелом случился на ходу 19\./)).toBeVisible({ timeout: 15_000 })
   await table.button('Разобрать 1 важный ход').click()
   await expect(table.sheet.getByText('Важное место 1 из 1')).toBeVisible()
@@ -160,11 +156,14 @@ test('Замечания 32 и 33: от «Сдаться» ничего не п�
   await page.setViewportSize({ width: 1920, height: 911 })
   const table = await resume(page)
   const tops = async () => [
-    (await table.button('Сдаться').boundingBox())!.y,
+    (await table.sheet
+      .getByText('Ваш ход.')
+      .or(table.sheet.getByText(/^Сдаться\?/))
+      .boundingBox())!.y,
     (await table.sheet.boundingBox())!.height,
   ]
   const before = await tops()
-  await table.button('Сдаться').click()
+  await table.more(/^Сдаться/)
   await expect(table.button('Играть дальше')).toBeVisible()
   expect(await tops()).toEqual(before)
   await table.button('Сдаться').click()

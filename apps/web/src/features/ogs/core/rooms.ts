@@ -9,7 +9,7 @@ on('opened', () => inside.clear())
 /** Входит в партию или просит прислать её заново. */
 export function enterGame(id: number): void {
   if (inside.has(id)) send('game/disconnect', { game_id: id })
-  if (send('game/connect', { game_id: id, chat: false })) inside.add(id)
+  if (send('game/connect', { game_id: id, chat: true })) inside.add(id)
 }
 /** Возвращает функцию «я больше не смотрю». */
 export function watchGame(id: number): () => void {

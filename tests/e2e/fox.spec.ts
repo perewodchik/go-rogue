@@ -44,13 +44,7 @@ test('вход, залы, поиск, партия с подсчётом и за
   await expect(page.getByText('小狐')).toBeVisible()
   await expect(page.getByText('3 дан')).toBeVisible()
 
-  // Пояснения свёрнуты, пока их не откроют.
-  const help = page.getByText('Соперника выбирает Fox')
-  await expect(help).toBeHidden()
-  await page.getByRole('heading', { name: 'Как это проходит' }).click()
-  await expect(help).toBeVisible()
-  await page.getByRole('heading', { name: 'Как это проходит' }).click()
-  await expect(help).toBeHidden()
+  await expect(page.getByText('Соперника выбирает Fox')).toBeVisible()
 
   await page.getByRole('radio', { name: '19×19' }).click()
   await expect(page.getByRole('radio', { name: /Обычная.*5 мин, потом 3 × 30 с/ })).toBeVisible()
@@ -94,7 +88,7 @@ test('вход, залы, поиск, партия с подсчётом и за
   fox.finish(1, 825, 1)
   await expect(table.sheet.getByRole('heading', { name: 'Победа' })).toBeVisible()
   await expect(table.sheet.getByText('Чёрные выиграли, разница 16,5')).toBeVisible()
-  await table.button('Пролистать партию').click()
+  await table.button('Пролистать').click()
   await expect(page.getByRole('slider')).toBeVisible()
   const games = await page.evaluate(
     () => (JSON.parse(localStorage.getItem('tropa.v1')!) as { games: Record<string, unknown>[] }).games,
@@ -113,7 +107,7 @@ test('обрыв, возвращение на вкладку, сдача и вх
   fox.playSilently(2, 2)
   fox.drop()
   await expect(table.sheet.getByText('Связь с Fox пропала. Подключаемся снова…')).toBeVisible()
-  await expect(table.button('Сдаться')).toBeDisabled()
+  await expect(table.button('Пас')).toBeDisabled()
   await expect(table.sheet.getByText('Ваш ход.')).toBeVisible()
   expect(fox.logins).toBe(2)
 
@@ -124,7 +118,7 @@ test('обрыв, возвращение на вкладку, сдача и вх
   await button(page, 'Остаться').click()
   await button(page, 'Вернуться за доску').click()
   await expect(table.sheet.getByText('Ваш ход.')).toBeVisible()
-  await table.button('Сдаться').click()
+  await table.more(/^Сдаться/)
   await expect(table.sheet.getByText('Выйти из партии? Пока ходов мало, Fox её не засчитает.')).toBeVisible()
   await table.expectTwins('Играть дальше', 'Сдаться')
   await table.button('Сдаться').click()
@@ -171,14 +165,14 @@ test('возврат хода и ничья: просит соперник, пр
   const page = await visitor(browser, `${server.url}#play/fox`)
   await login(page)
   const table = await play(page)
-  await expect(table.button('Вернуть ход')).toBeDisabled()
+  await expect(table.button('Вернуть')).toBeDisabled()
   await table.tap('ee')
   await expect(table.sheet.getByText('Ходит 围棋爱好者.')).toBeVisible()
-  await table.button('Вернуть ход').click()
+  await table.button('Вернуть').click()
   await expect(table.sheet.getByText('Просьба вернуть ход отправлена.')).toBeVisible()
   fox.replyUndo(false)
   await expect(table.sheet.getByText('Соперник не согласился вернуть ход.')).toBeVisible()
-  await table.button('Вернуть ход').click()
+  await table.button('Вернуть').click()
   await expect(table.sheet.getByText('Просьба вернуть ход отправлена.')).toBeVisible()
   fox.replyUndo(true)
   await expect(table.sheet.getByText('Ваш ход.')).toBeVisible()
@@ -193,7 +187,7 @@ test('возврат хода и ничья: просит соперник, пр
   await table.button('Вернуть ход').click()
   await expect(table.sheet.getByText('Ходит 围棋爱好者.')).toBeVisible()
 
-  await table.button('Ничья').click()
+  await table.more(/^Ничья/)
   await expect(table.sheet.getByText('Вы предложили ничью. Ждём соперника.')).toBeVisible()
   fox.replyDraw(false)
   await expect(table.sheet.getByText('Соперник не согласился на ничью.')).toBeVisible()

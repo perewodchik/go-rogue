@@ -14,6 +14,10 @@ export const canAsk = ({ phase, busy, count, paused, ask, plea }: FoxGame): bool
 /** Такую партию Fox ещё не засчитает. */
 export const isEarly = ({ moves, valid }: FoxGame): boolean => moves.length < valid
 
+/** Обычная строка: чей ход. */
+export const usualText = (game: FoxGame, { t }: Translator): string =>
+  game.turn === game.me ? t('Ваш ход.') : t('Ходит {foe}.', { foe: foeOf(game) })
+
 export interface Links {
   /** Со своим сервером. */
   own: boolean
@@ -51,9 +55,9 @@ export function statusText(
     return ask === 'undo' ? t('Просьба вернуть ход отправлена.') : t('Вы предложили ничью. Ждём соперника.')
   if (busy === 'ask' || busy === 'reply') return t('Ждём ответа Fox…')
   if (busy) return t('Ход отправлен…')
-  if (turn !== me) return t('Ходит {foe}.', { foe })
+  if (turn !== me) return usualText(game, i18n)
   const last = moves.at(-1)
-  return last && !last.p ? t('{foe} пасует. Ваш пас закончит партию.', { foe }) : t('Ваш ход.')
+  return last && !last.p ? t('{foe} пасует. Ваш пас закончит партию.', { foe }) : usualText(game, i18n)
 }
 
 function countText({ stage, winner }: FoxCount, { t }: Translator): string {

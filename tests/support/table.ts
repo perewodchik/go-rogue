@@ -36,6 +36,22 @@ export class Table {
     return this.sheet.getByRole('button', { name })
   }
 
+  /** Действие из «Ещё». */
+  async more(name: string | RegExp): Promise<void> {
+    await this.button(/^Ещё/).first().click()
+    await this.sheet.getByRole('dialog', { name: 'Ещё' }).getByRole('button', { name }).click()
+  }
+  /** Пас просит подтверждения. */
+  async pass(): Promise<void> {
+    await this.button('Пас').click()
+    await expect(this.sheet.getByText('Пропустить ход?')).toBeVisible()
+    await this.button('Пас').click()
+  }
+  async resign(): Promise<void> {
+    await this.more(/^Сдаться/)
+    await this.button('Сдаться').click()
+  }
+
   /** Выбор из двух кнопок: стоят рядом, одного размера. */
   async expectTwins(one: string, other: string): Promise<void> {
     const boxes = await Promise.all([one, other].map((name) => this.button(name).boundingBox()))
