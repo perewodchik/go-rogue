@@ -1,93 +1,57 @@
-// Кнопки партии: какие есть у соперника с тропы, по ссылке, на OGS и на Fox.
+// Один ряд кнопок: главное на виду, остальное в «Ещё». Вопрос или прицел занимают тот же ряд.
 import { Button, cx, Icon, type IconName } from '@tropa/ui'
+import type { ReactNode } from 'react'
 import { useStore } from 'zustand'
 import { GoButton } from '../../../table/index.ts'
-import { FULL_HELP, type HelpKind } from '../game.ts'
-import type { Match, PlayCard } from '../match.ts'
+import { FULL_HELP } from '../game.ts'
+import type { Match } from '../match.ts'
+import type { Action } from './actions.ts'
 import styles from './Keys.module.css'
-import type { SimMode } from './scenarios.ts'
-import type { RequestKind } from './use-requests.ts'
 
-interface Key {
+interface KeysProps {
+  actions: readonly Action[]
+  isMenuOpen: boolean
+  onMenu(): void
+  /** «Ещё» раскрывается прямо над своей кнопкой. */
+  menu: ReactNode
+}
+export const Keys = ({ actions, isMenuOpen, onMenu, menu }: KeysProps) => (
+  <div className={styles['keys']}>
+    <Key icon="more" label="Ещё" expanded={isMenuOpen} onClick={onMenu} />
+    {menu}
+    {actions.map(({ id, icon, label, about, left, badge, disabled, press }) => (
+      <Key key={id} {...{ icon, label, about, left, badge, disabled }} onClick={press} />
+    ))}
+  </div>
+)
+
+interface KeyProps {
   icon: IconName
   label: string
-  /** Что делает, если одного слова мало. */
-  about: string
-  disabled: boolean
-  /** Сколько раз ещё можно. */
-  left?: number
-  press(): void
+  about?: string
+  left?: number | undefined
+  badge?: number | undefined
+  disabled?: boolean
+  expanded?: boolean
+  onClick(): void
 }
-export interface KeysProps {
-  mode: SimMode
-  match: Match
-  card: PlayCard
-  requests: { ask(kind: RequestKind): void; isAsking: boolean }
-}
-
-function helpKeys({ match, card }: KeysProps): Key[] {
-  const all: { kind: HelpKind; label: string; about: string }[] = [
-    { kind: 'tea', label: 'Чай', about: 'Показать ход' },
-    { kind: 'sand', label: 'Песок', about: 'Ход назад' },
-    { kind: 'fan', label: 'Веер', about: 'Оценить счёт' },
-  ]
-  return all.flatMap(({ kind, ...words }) => {
-    const left = card.help?.[kind]
-    if (left === undefined) return []
-    const isUseless = left <= 0 || (kind === 'sand' && !card.canTakeBack)
-    return { ...words, icon: kind, left, disabled: card.busy || isUseless, press: () => match.press(kind) }
-  })
-}
-
-function keysOf(props: KeysProps): Key[] {
-  const { mode, match, card, requests } = props
-  const isStuck = card.busy || requests.isAsking
-  const request = (kind: RequestKind, icon: IconName, label: string, about: string, can = true): Key => ({
-    ...{ icon, label, about },
-    disabled: isStuck || !can,
-    press: () => requests.ask(kind),
-  })
-  const resign: Key = {
-    ...{ icon: 'resign', label: 'Сдаться', about: 'Сдаться' },
-    disabled: requests.isAsking,
-    press: () => match.press('resign'),
-  }
-  const pass: Key = {
-    ...{ icon: 'pass', label: 'Пас', about: 'Пропустить ход' },
-    disabled: isStuck,
-    press: () => match.press('pass'),
-  }
-  if (mode === 'bot') return [...helpKeys(props), resign, pass]
-  const undo = request('undo', 'undo', 'Назад', 'Попросить вернуть ход', card.canTakeBack)
-  if (mode !== 'fox') return [resign, undo, pass]
-  const count = request('count', 'count', 'Счёт', 'Предложить посчитать')
-  return [resign, count, undo, request('draw', 'draw', 'Ничья', 'Предложить ничью'), pass]
-}
-
-export function Keys(props: KeysProps) {
-  const { match, card } = props
-  if (card.resigning)
-    return (
-      <div className={styles['choice']} data-part>
-        <Button onClick={() => match.press('stay')}>Играть дальше</Button>
-        <Button variant="primary" onClick={() => match.press('flag')}>
-          Сдаться
-        </Button>
-      </div>
-    )
-  const keys = keysOf(props)
-  return (
-    <div className={cx(styles['keys'], keys.length > 3 && styles['many'])} data-part>
-      {keys.map(({ icon, label, about, left, disabled, press }) => (
-        <button key={label} type="button" title={about} disabled={disabled} onClick={press}>
-          <Icon name={icon} />
-          <span>{label}</span>
-          {left !== undefined && <Left count={left} />}
-        </button>
-      ))}
-    </div>
-  )
-}
+const Key = ({ icon, label, about, left, badge, disabled, expanded, onClick }: KeyProps) => (
+  <button
+    type="button"
+    title={about}
+    disabled={disabled}
+    aria-label={badge ? `${label}, новых сообщений: ${badge}` : undefined}
+    aria-expanded={expanded}
+    onClick={onClick}
+  >
+    <span className={styles['icon']}>
+      <Icon name={icon} />
+      {!!badge && <strong>{badge}</strong>}
+    </span>
+    <span>{label}</span>
+    {left !== undefined && <Left count={left} />}
+  </button>
+)
 
 const Left = ({ count }: { count: number }) => (
   <i aria-label={`осталось: ${Math.max(0, count)}`}>
@@ -97,12 +61,27 @@ const Left = ({ count }: { count: number }) => (
   </i>
 )
 
+interface AskProps {
+  yes: string
+  onYes(): void
+  onNo(): void
+}
+/** Точно ли. Сам вопрос написан строкой выше. */
+export const Ask = ({ yes, onYes, onNo }: AskProps) => (
+  <div className={styles['choice']}>
+    <Button onClick={onNo}>Отмена</Button>
+    <Button variant="primary" onClick={onYes}>
+      {yes}
+    </Button>
+  </div>
+)
+
 /** Кнопки подсчёта, итога и разбора. */
 export function TalkKeys({ match: { desk } }: { match: Match }) {
   const { go, onward, alt, isBusy } = useStore(desk.state, (state) => state.content)
   if (!go && !alt) return null
   return (
-    <div className={styles['choice']} data-part>
+    <div className={styles['choice']}>
       {alt && (
         <Button disabled={isBusy} onClick={() => desk.choose('alt')}>
           {alt}

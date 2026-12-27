@@ -1,117 +1,152 @@
-/* Кнопки партии, прицел и подтверждение. --key цвет кнопки: на столе бумага, на листе темнее. */
+/* Один ряд на нижнем листе: кнопки партии, вопрос или прицел. Высота одна, поэтому доска не прыгает. */
 .keys,
 .choice,
 .aim {
-  --key: var(--paper);
-  --key-lift: 0 var(--lift-4) 0 var(--edge);
-
   flex: none;
   min-width: 0;
   min-height: 52px;
 }
 
 .keys {
-  grid-area: keys;
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
-  gap: var(--s-6);
+  gap: var(--s-4);
+  position: relative;
 }
 
-.keys button {
+.keys > button {
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--s-8);
+  gap: var(--s-2);
   min-width: 0;
   padding: var(--s-4) var(--s-2);
   border-radius: var(--r-16);
-  background: var(--key);
-  font-size: var(--t-small);
+  font-size: var(--t-caption);
   font-weight: 800;
   line-height: 1.1;
-  box-shadow: var(--key-lift);
   transition: background var(--time-hover);
 }
 
-.keys button:not(:disabled):hover {
+.keys > button:not(:disabled):hover {
+  background: var(--paper2);
+}
+
+/* Раскрыто: кнопка остаётся светлой над затемнением, меню растёт из неё. */
+.keys > [aria-expanded='true'] {
+  z-index: var(--z-tray);
+  background: var(--paper);
+}
+
+.keys > button:not(:disabled):active {
   background: var(--line);
 }
 
-.keys button:disabled {
+.keys > button:disabled {
   color: color-mix(in srgb, var(--soft), transparent 35%);
 }
 
-.keys svg {
-  flex: none;
-  width: 22px;
-  height: 22px;
+.icon {
+  position: relative;
+  display: grid;
 }
 
-/* Пять кнопок в ряду: слово под значком. */
-.many button {
-  flex-direction: column;
-  gap: var(--s-2);
-  font-size: var(--t-caption);
-  letter-spacing: -0.02em;
+.icon svg {
+  width: 26px;
+  height: 26px;
 }
 
-/* Сколько раз ещё можно, точками в углу. */
-.keys i {
+/* Сколько новых сообщений. */
+.icon strong {
   position: absolute;
-  top: 7px;
-  right: 7px;
+  bottom: 12px;
+  left: 16px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-12);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--t-caption);
+  line-height: 20px;
+  text-align: center;
+}
+
+/* Сколько раз ещё можно, точками рядом со значком. */
+.keys > button i {
+  position: absolute;
+  top: 9px;
+  left: calc(50% + 18px);
   display: grid;
   gap: var(--s-2);
 }
 
-.keys i b {
+.keys > button i b {
   width: 6px;
   height: 6px;
   border-radius: var(--r-round);
   background: var(--accent);
 }
 
-.keys i .gone {
+.keys > button i .gone {
   background: var(--line);
 }
 
 .choice {
-  --secondary-paper: var(--key);
-  --secondary-lift: var(--key-lift);
   --secondary-pad: var(--s-8);
   --primary-pad: var(--s-8);
+  --primary-height: 46px;
   --secondary-line: 1.15;
 
-  grid-area: keys;
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
   gap: var(--s-8);
+  padding-bottom: var(--s-6);
 }
 
 .aim {
-  grid-area: aim;
   display: flex;
   gap: var(--s-8);
+  padding-bottom: var(--s-6);
   container-type: inline-size;
 }
 
+.drop {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  border-radius: var(--r-16);
+  background: var(--paper2);
+}
+
+.drop:hover {
+  background: var(--line);
+}
+
+.drop svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Четыре стрелки одной плашкой. */
 .arrows {
   display: grid;
-  flex: 0 1 216px;
-  grid-auto-columns: minmax(40px, 1fr);
+  flex: 0 1 200px;
+  grid-auto-columns: minmax(34px, 1fr);
   grid-auto-flow: column;
-  gap: var(--s-6);
+  overflow: hidden;
+  border-radius: var(--r-16);
+  background: var(--paper2);
 }
 
 .arrows button {
   display: grid;
   place-items: center;
-  border-radius: var(--r-16);
-  background: var(--key);
-  box-shadow: var(--key-lift);
   touch-action: none;
 }
 
@@ -166,51 +201,47 @@
 }
 
 .confirm:disabled {
-  background: var(--key);
+  background: var(--paper2);
   color: var(--soft);
   font-size: var(--t-small);
-  box-shadow: var(--key-lift);
+  box-shadow: none;
 }
 
 /* Рядом со стрелками тесно: остаётся сам пункт. */
-@container (max-width: 380px) {
+@container (max-width: 480px) {
   .arrows + .confirm em {
     display: none;
   }
 }
 
-/* Самый узкий телефон: место стрелок отдаём словам. */
+@container (max-width: 380px) {
+  .arrows {
+    flex-basis: 160px;
+  }
+}
+
 @container (max-width: 320px) {
   .arrows {
-    flex-basis: 178px;
+    flex-basis: 136px;
+  }
+
+  .arrows + .confirm svg {
+    display: none;
+  }
+}
+
+/* Узкий лист рядом с доской, например на планшете лёжа. */
+@container (max-width: 260px) {
+  .arrows {
+    flex-basis: 116px;
+    grid-auto-columns: minmax(28px, 1fr);
+  }
+
+  .drop {
+    width: 38px;
   }
 
   .confirm.confirm {
     padding-inline: var(--s-2);
-  }
-}
-
-@media (max-aspect-ratio: 23/20) {
-  .aim {
-    margin-bottom: var(--s-2);
-  }
-}
-
-@media (min-aspect-ratio: 23/20) {
-  .keys,
-  .choice,
-  .aim {
-    --key: var(--paper2);
-    --key-lift: 0 var(--lift-3) 0 var(--line);
-
-    margin-bottom: var(--s-4);
-  }
-}
-
-@media (min-aspect-ratio: 23/20) and (max-height: 560px) {
-  .keys,
-  .choice,
-  .aim {
-    min-height: 46px;
   }
 }

@@ -11,12 +11,21 @@ export interface Aim {
   isMine: boolean
   move(dx: number, dy: number): void
   confirm(): void
+  /** Передумал: прицел снят, снова видны кнопки партии. */
+  drop(): void
 }
 
 /** Ход в два шага: прицел и подтверждение. Мышью второй щелчок по тому же пункту тоже ставит камень. */
-export function useAim({ game, table }: Match, card: PlayCard | null, options: SimOptions) {
+export function useAim(
+  { game, table }: Match,
+  card: PlayCard | null,
+  {
+    options,
+    isHeld,
+  }: { options: SimOptions; /** Рядом о чём-то спрашивают: доска подождёт. */ isHeld: boolean },
+) {
   const [point, setPoint] = useState<Point | null>(null)
-  const isMine = !!card && !card.busy && !card.resigning && card.turn === game.me
+  const isMine = !!card && !card.busy && !isHeld && card.turn === game.me
   const isOn = options.confirm && isMine
   // Помощь и пас сбрасывают прицел на столе.
   useEffect(() => setPoint(isOn ? table.aimed : null), [card, isOn, table])
@@ -33,6 +42,7 @@ export function useAim({ game, table }: Match, card: PlayCard | null, options: S
     isMine,
     move: (dx, dy) => isMine && aimAt(table.moveCursor(dx, dy)),
     confirm,
+    drop: () => aimAt(null),
   }
   return {
     aim,

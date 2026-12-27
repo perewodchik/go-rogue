@@ -145,6 +145,10 @@ const game = {
     <circle cx={15.2} cy={7.5} r={2.8} />,
     <circle cx={8.8} cy={16.5} r={2.8} />,
   ),
+  more: {
+    box: 24,
+    body: [5, 12, 19].map((x) => <circle key={x} cx={x} cy={12} r={2.3} fill="currentColor" stroke="none" />),
+  } as Shape,
   resign: drawn(24, 2.4, path('M6 21V4M6 5c4-2.5 7 2.5 12 0v9c-5 2.5-8-2.5-12 0')),
   pass: drawn(24, 2.4, path('M4 12h10M10 7.5l4.5 4.5-4.5 4.5M19.5 5.5v13')),
   draw: drawn(24, 2.8, path('M5 9h14M5 15h14')),

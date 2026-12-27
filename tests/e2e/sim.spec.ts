@@ -49,8 +49,8 @@ const flaws = (page: Page) =>
     }
     for (const part of parts)
       for (const inner of [part, ...part.querySelectorAll<HTMLElement>('*')]) {
-        // Счётчик сообщений нарочно висит на углу кнопки.
-        if (inner.matches('button:has(> b)')) continue
+        // Счётчик сообщений и камень у портрета нарочно висят на углу.
+        if (inner.matches('span:has(> strong), span:has(> i + i)')) continue
         if (inner.closest('svg, ol') || inner.tagName === 'IMG' || inner.querySelector('img')) continue
         const { overflowX } = getComputedStyle(inner)
         const isWide = inner.scrollWidth > inner.clientWidth + 1 && inner.clientWidth > 0
@@ -67,15 +67,22 @@ for (const [name, [width, height]] of Object.entries(SIZES))
     const page = await open({ hash: 'dev/match' })
     await page.setViewportSize({ width, height })
     // Со стрелками теснее всего.
-    await page.evaluate(() =>
-      localStorage.setItem('tropa.sim.v3', JSON.stringify({ arrows: true, confirm: true })),
-    )
+    await page.evaluate(() => localStorage.setItem('tropa.sim.v4', JSON.stringify({ arrows: true })))
     for (const mode of ['play', 'ogs', 'fox']) {
       await page.evaluate((to) => (location.hash = to), `dev/match/${mode}`)
       await expect(button(page, 'Пас')).toBeVisible()
       await expect.poll(() => flaws(page), { message: mode }).toEqual([])
       const { width: side } = await boxOf(board(page))
       expect(side, 'доска не мелкая').toBeGreaterThan(Math.min(width, height) * 0.62)
+      if (width < 400 && height > 800)
+        expect(side, 'на телефоне доска от края до края').toBeGreaterThanOrEqual(width)
+      // Прицел встаёт на место кнопок, и доска не сдвигается.
+      const seat = await boxOf(board(page))
+      await page.mouse.click(seat.x + seat.width / 4, seat.y + seat.height * 0.86)
+      await expect(button(page, 'Отмена')).toBeVisible()
+      await expect.poll(() => flaws(page), { message: `${mode}, прицел` }).toEqual([])
+      expect(await boxOf(board(page))).toEqual(seat)
+      await button(page, 'Отмена').click()
       await button(page, 'Выйти').click()
     }
   })
@@ -97,7 +104,7 @@ test('на планшете доска одной величины стоя и �
 
 test('ход подтверждают кнопкой и на компьютере, а подтверждение можно выключить', async ({ open }) => {
   const page = await open({ hash: 'dev/match/ogs' })
-  await expect(button(page, 'Выберите пункт')).toBeDisabled()
+  await expect(button(page, /Поставить/)).toHaveCount(0)
   await tap(page, 6, 6)
   await expect(page.getByText('Ход 15 ·')).toBeVisible()
   // Прицел ждёт, где бы ни была мышь, и переезжает по щелчку.
@@ -106,9 +113,8 @@ test('ход подтверждают кнопкой и на компьютер�
   await expect(page.getByText('Ход 17 ·')).toBeVisible({ timeout: 15_000 })
 
   await button(page, 'Настройки').click()
-  await page.getByText('Подтверждать ход кнопкой').click()
+  await page.getByText('Подтверждать ход').click()
   await page.getByRole('dialog').getByRole('button', { name: 'Закрыть' }).click()
-  await expect(button(page, 'Выберите пункт')).toHaveCount(0)
   await tap(page, 11, 11)
   await expect(page.getByText('Ход 19 ·')).toBeVisible({ timeout: 15_000 })
 })
@@ -116,7 +122,7 @@ test('ход подтверждают кнопкой и на компьютер�
 test('стрелки двигают прицел, на занятый пункт поставить нельзя', async ({ open }) => {
   const page = await open({ hash: 'dev/match/ogs' })
   await button(page, 'Настройки').click()
-  await page.getByText('Стрелки для прицела').click()
+  await page.getByText('Стрелки для хода').click()
   await page.keyboard.press('Escape')
   await tap(page, 10, 9)
   await expect(button(page, 'Поставить L10')).toBeEnabled()
@@ -131,12 +137,14 @@ test('стрелки двигают прицел, на занятый пункт
 
 test('Fox: ничья, возврат хода, подсчёт до итога', async ({ open }) => {
   const page = await open({ hash: 'dev/match/fox', hurry: 4 })
+  await button(page, 'Ещё').click()
   await button(page, 'Ничья').click()
   await expect(page.getByText('Предложили ничью')).toBeVisible()
   await expect(page.getByText('отказался от ничьей')).toBeVisible()
-  await button(page, 'Назад').click()
+  await button(page, 'Вернуть').click()
   await expect(page.getByText('Ход 13 ·')).toBeVisible()
-  await button(page, 'Счёт').click()
+  await button(page, 'Ещё').click()
+  await button(page, 'Посчитать').click()
   await expect(page.getByRole('heading', { name: 'Считаем вместе' })).toBeVisible()
   await expect(page.getByRole('row', { name: /星阵小狐/ })).toBeVisible()
   await button(page, 'Всё верно').click()
@@ -144,8 +152,46 @@ test('Fox: ничья, возврат хода, подсчёт до итога',
   await expect(page.getByText('Новая записка')).toHaveCount(0)
 })
 
+test('оформление на одной вкладке, каждый раздел сворачивается', async ({ open }) => {
+  const page = await open({ hash: 'dev/match/fox' })
+  const drawer = page.getByRole('dialog', { name: 'Настройки' })
+  await button(page, 'Настройки').click()
+  await drawer.getByRole('tab', { name: 'Вид' }).click()
+  for (const name of ['Стол', 'Доска', 'Камни'])
+    await expect(drawer.getByRole('radiogroup', { name })).toBeVisible()
+  await drawer.getByRole('button', { name: 'Доска' }).click()
+  await expect(drawer.getByRole('radiogroup', { name: 'Доска' })).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await button(page, 'Настройки').click()
+  await expect(drawer.getByRole('radiogroup', { name: 'Камни' })).toBeVisible()
+  await expect(drawer.getByRole('radiogroup', { name: 'Доска' })).toHaveCount(0)
+})
+
+test('«Ещё» раскрывается над своей кнопкой', async ({ open }) => {
+  const page = await open({ hash: 'dev/match/fox' })
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [844, 390],
+    [1376, 1032],
+    [1440, 900],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await button(page, 'Ещё').click()
+    const menu = await boxOf(page.getByRole('dialog', { name: 'Ещё' }))
+    const key = await boxOf(button(page, 'Ещё'))
+    expect(menu.y, 'не выше окна').toBeGreaterThanOrEqual(0)
+    expect(menu.y + menu.height, 'над кнопкой').toBeLessThanOrEqual(key.y)
+    expect(key.y - menu.y - menu.height, 'вплотную к ней').toBeLessThan(20)
+    expect(Math.abs(menu.x - key.x), 'от её края').toBeLessThan(2)
+    // Вторым нажатием закрывается.
+    await button(page, 'Ещё').click()
+    await expect(page.getByRole('dialog', { name: 'Ещё' })).toHaveCount(0)
+  }
+})
+
 test('в настройках всё помещается, и доска меняется, не закрывая их', async ({ open }) => {
-  const page = await open({ hash: 'dev/match/play' })
+  const page = await open({ hash: 'dev/match/fox' })
   const drawer = page.getByRole('dialog', { name: 'Настройки' })
   await button(page, 'Настройки').click()
   for (const [width, height] of [
@@ -157,7 +203,7 @@ test('в настройках всё помещается, и доска мен�
     [1440, 900],
   ] as const) {
     await page.setViewportSize({ width, height })
-    for (const tab of ['Стол', 'Доска', 'Камни', 'Игра']) {
+    for (const tab of ['Игра', 'Тест']) {
       await drawer.getByRole('tab', { name: tab }).click()
       const extra = await drawer.evaluate((it) => it.scrollHeight - it.clientHeight)
       expect(extra, `${tab} ${width}×${height}`).toBeLessThanOrEqual(1)
@@ -166,4 +212,26 @@ test('в настройках всё помещается, и доска мен�
   await drawer.getByRole('radio', { name: '13×13' }).click()
   await expect(page.getByText('· 13×13 ·')).toBeVisible()
   await expect(drawer).toBeVisible()
+})
+
+test('пас и сдачу переспрашивают, а без подтверждения пас сразу', async ({ open }) => {
+  const page = await open({ hash: 'dev/match/ogs' })
+  await button(page, 'Пас').click()
+  await expect(page.getByText('Пропустить ход?')).toBeVisible()
+  await button(page, 'Отмена').click()
+  await button(page, 'Ещё').click()
+  await button(page, 'Сдаться').click()
+  await expect(page.getByText('Сдаться? Партия запишется')).toBeVisible()
+  await button(page, 'Отмена').click()
+  await expect(page.getByText('Ход 15 ·')).toBeVisible()
+  await button(page, 'Пас').click()
+  await button(page, 'Пас').click()
+  await expect(page.getByText('Ход 17 ·')).toBeVisible({ timeout: 15_000 })
+
+  await button(page, 'Настройки').click()
+  await page.getByText('Подтверждать ход').click()
+  await page.keyboard.press('Escape')
+  await button(page, 'Пас').click()
+  await expect(page.getByText('Пропустить ход?')).toHaveCount(0)
+  await expect(page.getByText('Ход 19 ·')).toBeVisible({ timeout: 15_000 })
 })

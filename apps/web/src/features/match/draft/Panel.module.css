@@ -1,23 +1,16 @@
-/* Шапка, игроки и середина. На высоком окне это отдельные карточки, на широком они лежат на листе. */
+/* Что лежит на листах: шапка, игроки, слова, лицо и итог. Своих подложек почти нет, лист и так белый. */
 .head {
-  grid-area: head;
   display: grid;
   flex: none;
   grid-template-columns: 44px minmax(0, 1fr) 44px;
   align-items: center;
-  gap: var(--s-8);
-}
-
-.twoKeys {
-  grid-template-columns: 44px minmax(0, 1fr) 44px 44px;
+  gap: var(--s-4);
 }
 
 .head p {
   min-width: 0;
-  padding: var(--s-2) var(--s-14) var(--s-4);
-  border-radius: var(--r-16);
-  background: var(--paper);
   line-height: 1.2;
+  text-align: center;
 }
 
 .head :is(p b, p small) {
@@ -40,13 +33,11 @@
 }
 
 .headButton {
-  position: relative;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
   border-radius: var(--r-16);
-  background: var(--paper);
   transition: background var(--time-hover);
 }
 
@@ -59,198 +50,211 @@
   height: 24px;
 }
 
-.headButton b {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 var(--s-4);
-  border-radius: var(--r-12);
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-size: var(--t-caption);
-  line-height: 20px;
-  text-align: center;
-}
-
-.plates {
-  grid-area: plates;
-  display: grid;
-  flex: none;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-8);
-  container-type: inline-size;
-}
-
 .plate {
-  display: grid;
-  grid-template:
-    'stone name time' auto
-    'stone facts extra' auto / auto minmax(0, 1fr) auto;
+  display: flex;
+  flex: none;
   align-items: center;
-  column-gap: var(--s-8);
-  min-height: 52px;
-  padding: var(--s-6) var(--s-12);
-  border-radius: var(--r-16);
-  background: var(--paper);
+  gap: var(--s-10);
+  min-height: 48px;
+  padding-inline: var(--s-8) var(--s-4);
   line-height: 1.2;
-  box-shadow: inset 0 0 0 var(--ring-2) var(--line);
-  transition: box-shadow var(--time-hover);
 }
 
-.active {
-  box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
+.who {
+  --stone: 32px;
+  --portrait: 44px;
+
+  position: relative;
+  flex: none;
 }
 
-.plate .stone {
-  --stone: 26px;
+.hasFace .stone {
+  --stone: 18px;
 
-  grid-area: stone;
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  outline: 2px solid var(--paper);
 }
 
-.plate > b {
-  grid-area: name;
+.name {
+  flex: 1;
+  min-width: 0;
+}
+
+.name > b {
+  display: block;
   overflow: hidden;
-  font-size: var(--t-ui);
+  font-size: var(--t-body);
   font-weight: 800;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.plate time {
-  grid-area: time;
-  font: 800 var(--t-body) / 1.2 var(--font-display);
-  font-variant-numeric: tabular-nums;
-}
-
-.hurry time {
-  color: var(--bad);
-}
-
-.plate :is(em, small, .facts) {
-  color: var(--soft);
-  font-size: var(--t-caption);
-  font-style: normal;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-/* Без часов вместо них стоит чей ход, во второй строке. */
-.plate em {
-  grid-area: extra;
-}
-
-.plate small {
-  grid-area: extra;
-  font-variant-numeric: tabular-nums;
-}
-
 .facts {
-  grid-area: facts;
   display: flex;
   align-items: center;
-  gap: var(--s-8);
-  min-width: 0;
-}
-
-.facts > span:first-child:not(.taken) {
-  overflow: hidden;
-  text-overflow: ellipsis;
+  gap: var(--s-10);
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .taken {
   --stone: 13px;
 
   display: inline-flex;
-  flex: none;
   align-items: center;
   gap: var(--s-4);
-  color: var(--ink);
-  font-weight: 800;
 }
 
-/* Середина забирает всё, что осталось. Её содержимое лежит поверх, поэтому доску не двигает. */
+.words {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--t-caption);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.plate em {
+  flex: none;
+  padding: var(--s-4) var(--s-12);
+  border-radius: var(--r-12);
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-style: normal;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.clock {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s-8);
+}
+
+.clock small {
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.clock time {
+  min-width: 76px;
+  padding: var(--s-6) var(--s-10);
+  border-radius: var(--r-12);
+  background: var(--paper2);
+  color: var(--soft);
+  font: 800 var(--t-title-s) / 1.2 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  transition: background var(--time-hover);
+}
+
+/* Чей ход, видно по часам: у того они тёмные, под конец времени красные. */
+.active time,
+.active em {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.hurry time {
+  background: var(--bad);
+  color: white;
+}
+
+/* Строка под соперником: что он сказал. Под человеком: что от него ждут. */
+.line,
+.status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-width: 0;
+  min-height: 40px;
+  margin: 0;
+  padding: var(--s-4) var(--s-12);
+  font-size: var(--t-small);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.line {
+  border-radius: var(--r-6) var(--r-16) var(--r-16) var(--r-16);
+  background: var(--paper2);
+}
+
+button.line:hover {
+  background: var(--line);
+}
+
+.line span {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.status {
+  padding-inline: var(--s-8);
+}
+
 .middle {
-  position: relative;
-  grid-area: middle;
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
   gap: var(--s-8);
-  min-width: 0;
-  min-height: 48px;
-  padding: var(--s-4);
-  border-radius: var(--r-20);
-  background: var(--paper);
-  contain: size;
-}
-
-.middle[data-talk] {
-  contain: none;
-  container-type: inline-size;
-}
-
-/* Место на две строки есть всегда. */
-.status.status {
-  display: flex;
-  flex: none;
-  align-items: center;
-  min-height: 40px;
-  margin: 0;
-  padding: var(--s-2) var(--s-12);
-  background: none;
-  box-shadow: none;
-  color: var(--ink);
-  font-size: var(--t-small);
-  line-height: 1.2;
-}
-
-.status.status::before {
-  display: none;
-}
-
-.status:only-child {
-  flex: 1;
-}
-
-.middle:has(.face) {
-  flex-direction: row;
-  align-items: stretch;
-  gap: var(--s-12);
+  min-height: 0;
+  overflow: hidden;
 }
 
 .face {
   position: relative;
-  flex: 0 0 38%;
-  max-width: 200px;
+  flex: 1 1 0;
+  min-height: 0;
   overflow: hidden;
-  border-radius: var(--r-16);
+  border-radius: var(--r-20);
   background: var(--c);
 }
 
 .face img {
   position: absolute;
-  top: var(--s-6);
+  top: max(4px, calc(100% - 480px));
   left: 50%;
-  height: max(100%, 170px);
+  height: clamp(150px, 100%, 480px);
   translate: -50% 0;
 }
 
 .said.said {
-  flex: 1;
-  padding-inline: var(--s-14);
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: 60px;
+  margin: 0;
+  padding: var(--s-8) var(--s-14);
   font-size: var(--t-body);
-  line-height: 1.35;
+  line-height: 1.3;
+}
+
+.talkRoom {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--s-8);
+  min-height: 0;
+  container-type: inline-size;
 }
 
 .talk {
   display: grid;
   align-content: center;
   gap: var(--s-6);
-  min-height: 100%;
   max-height: 46dvh;
-  padding: var(--s-8) var(--s-12);
+  padding: var(--s-4) var(--s-12);
   overflow: hidden auto;
   font-size: var(--t-small);
   line-height: 1.35;
@@ -268,11 +272,6 @@
   font-weight: 800;
 }
 
-/* Лицо у итога стоит только на листе, где для него есть высота. */
-.middle[data-talk] .face {
-  display: none;
-}
-
 @container (max-width: 320px) {
   .talk {
     padding-inline: var(--s-6);
@@ -285,160 +284,53 @@
   }
 }
 
-/* Маленький телефон: пока считают, игроки уже есть в таблице. */
-@media (max-aspect-ratio: 23/20) and (max-height: 800px) {
-  .plates:has(+ [data-talk]) {
-    display: none;
-  }
+/* Места много: игроки крупнее. */
+[data-space='airy'] .plate {
+  min-height: 56px;
 }
 
-/* Узкие дощечки: поля и камень меньше, чтобы имя и сила читались целиком. */
-@container (max-width: 380px) {
-  .plate.plate {
-    column-gap: var(--s-6);
-    padding-inline: var(--s-8);
-  }
-
-  .plate .stone {
-    --stone: 20px;
-  }
-
-  .plate > b {
-    font-size: var(--t-small);
-  }
-
-  .plate time {
-    font-size: var(--t-ui);
-  }
-
-  .facts {
-    gap: var(--s-6);
-  }
+[data-space='airy'] .who {
+  --stone: 38px;
+  --portrait: 52px;
 }
 
-@container (max-width: 320px) {
-  .plate.plate {
-    column-gap: var(--s-4);
-    padding-inline: var(--s-6);
-  }
-
-  .plate .stone {
-    --stone: 16px;
-  }
-
-  .facts,
-  .taken {
-    gap: var(--s-2);
-  }
-
-  .plate :is(small, .facts) {
-    letter-spacing: -0.03em;
-  }
+[data-space='airy'] .hasFace .stone {
+  --stone: 20px;
 }
 
 @media (max-aspect-ratio: 23/20) {
-  .head :is(p, .headButton),
-  .plate,
-  .middle {
-    --own-lift: 0 var(--lift-3) 0 var(--edge);
-
-    box-shadow: var(--own-lift);
+  [data-space='airy'] .name > b {
+    font-size: var(--t-lead);
   }
 
-  .active {
-    box-shadow:
-      inset 0 0 0 var(--ring-3) var(--accent),
-      var(--own-lift);
+  [data-space='airy'] .clock time {
+    min-width: 92px;
+    font-size: var(--t-title-m);
   }
 }
 
 @media (min-aspect-ratio: 23/20) {
-  .head p {
-    padding-inline: var(--s-4);
-  }
-
-  .headButton {
-    background: var(--paper2);
-  }
-
-  .headButton:hover {
-    background: var(--line);
-  }
-
-  .plate {
-    padding-inline: var(--s-10);
-  }
-
-  .middle {
-    padding: 0;
-  }
-
-  .status.status {
-    min-height: 48px;
-    border-radius: var(--r-16);
-    background: var(--paper2);
-  }
-
   .talk {
     max-height: 100%;
     padding-inline: var(--s-4);
   }
 
-  .middle[data-talk] {
-    min-height: 0;
+  .plate {
+    padding-inline: var(--s-4) 0;
   }
 }
 
-/* На листе хватает высоты: лицо сверху, слова под ним. */
-@media (min-aspect-ratio: 23/20) and (height > 560px) {
-  .plate {
-    min-height: 60px;
-  }
-
-  .middle:has(.face) {
-    flex-direction: column;
-  }
-
+/* Телефон на боку: лицу места нет, остаются слова. */
+@media (min-aspect-ratio: 23/20) and (max-height: 560px) {
   .face {
-    flex: 1 1 0;
-    max-width: none;
-    border-radius: var(--r-20);
-  }
-
-  .face img {
-    top: max(4px, calc(100% - 480px));
-    height: clamp(150px, 100%, 480px);
+    display: none;
   }
 
   .said.said {
-    flex: none;
-    min-height: 68px;
-    padding-inline: var(--s-14);
+    flex: 1;
   }
 
-  .talk {
-    font-size: var(--t-ui);
-  }
-
-  .middle[data-talk] .face {
-    display: block;
-    min-height: 0;
-  }
-
-  .face + .talk {
-    flex: none;
-    min-height: 0;
-  }
-}
-
-/* Телефон на боку: листу дорога каждая строка. */
-@media (min-aspect-ratio: 23/20) and (max-height: 560px) {
   .plate {
-    min-height: 46px;
-    padding-block: var(--s-4);
-  }
-
-  .status.status {
-    min-height: 40px;
+    min-height: 44px;
   }
 }

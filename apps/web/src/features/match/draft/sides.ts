@@ -34,7 +34,7 @@ const komiText = (komi: number) => `Коми ${String(komi).replace('.', ',')}`
 export const shortTerms = ({ game }: Match, moves: number): string =>
   [`Ход ${moves + 1}`, `${game.board.size}×${game.board.size}`, komiText(game.komi)].join(' · ')
 
-/** Все условия целиком, для настроек. */
+/** Все условия целиком, для «Ещё». */
 export function allTerms(mode: SimMode, { game }: Match): string[] {
   const { size } = game.board
   const common = [`${size}×${size}`, komiText(game.komi)]
@@ -57,27 +57,24 @@ export interface PlateData {
 const HURRY = 10
 export const isHurry = ({ clock, active }: PlateData): boolean => active && !!clock && clock.left <= HURRY
 
-/** Сначала соперник, потом человек. */
-export function platesOf(
-  match: Match,
-  card: PlayCard | null,
-  foe: Foe | null,
-  clocks: Record<Color, Clock> | null,
-): [PlateData, PlateData] {
-  const { me, rival, board } = match.game
-  const plate = (color: Color): PlateData => {
-    const isMe = color === me
-    const active = card?.turn === color
-    const turn = isMe ? 'ваш ход' : 'думает'
-    return {
-      color,
-      name: isMe ? 'Вы' : match.foeName,
-      rank: foe ? (isMe ? foe.myRank : foe.rank) : '',
-      captured: card?.captured[color] ?? board.capturedBy(color),
-      status: active ? turn : card?.passed === color ? 'пас' : '',
-      clock: clocks?.[color] ?? null,
-      active,
-    }
+export function plateOf(color: Color, { match, card, foe, clocks }: PlatesFrom): PlateData {
+  const { me, board } = match.game
+  const isMe = color === me
+  const active = card?.turn === color
+  const turn = isMe ? 'ваш ход' : 'думает'
+  return {
+    color,
+    name: isMe ? 'Вы' : match.foeName,
+    rank: foe ? (isMe ? foe.myRank : foe.rank) : '',
+    captured: card?.captured[color] ?? board.capturedBy(color),
+    status: active ? turn : card?.passed === color ? 'пас' : '',
+    clock: clocks?.[color] ?? null,
+    active,
   }
-  return [plate(rival), plate(me)]
+}
+interface PlatesFrom {
+  match: Match
+  card: PlayCard | null
+  foe: Foe | null
+  clocks: Record<Color, Clock> | null
 }

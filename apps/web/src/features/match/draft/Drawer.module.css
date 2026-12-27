@@ -38,7 +38,7 @@
   flex: none;
 }
 
-.drawer > :last-child:not(.game, [role='radiogroup']) {
+.drawer > :last-child:not(.game) {
   flex: 1 1 0;
 }
 
@@ -100,6 +100,57 @@
   font-weight: 800;
 }
 
+/* Заголовок и вкладки на месте, прокручивается только оформление. */
+.looks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+  min-height: 0;
+  margin-inline: calc(-1 * var(--s-8));
+  padding: 0 var(--s-16) var(--s-16);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
+}
+
+.looks section {
+  flex: none;
+}
+
+.looks h3 button {
+  display: flex;
+  align-items: center;
+  gap: var(--s-10);
+  width: calc(100% + 2 * var(--s-8));
+  min-height: 48px;
+  margin-inline: calc(-1 * var(--s-8));
+  padding: var(--s-4) var(--s-8);
+  border-radius: var(--r-12);
+  font-size: var(--t-body);
+  font-weight: 800;
+  text-align: left;
+}
+
+.looks h3 button:hover {
+  background: var(--paper2);
+}
+
+.looks h3 button > span:last-child:not(:nth-child(2)) {
+  margin-left: auto;
+}
+
+.looks h3 svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  transition: rotate var(--time-hover);
+}
+
+.looks [aria-expanded='true'] > svg {
+  rotate: 90deg;
+}
+
 .game .sim {
   gap: var(--s-8);
 }
@@ -128,14 +179,10 @@
   }
 }
 
-/* Самый маленький экран: условия партии есть и в шапке стола. */
+/* Самый маленький экран: шторка во всю ширину. */
 @media (max-width: 380px) and (max-height: 800px) {
   .drawer {
     width: min(420px, 100vw);
-  }
-
-  .game .terms {
-    display: none;
   }
 }
 
@@ -149,10 +196,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     column-gap: var(--s-24);
-  }
-
-  .game .terms {
-    display: none;
   }
 
   .game .sim {

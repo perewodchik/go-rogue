@@ -1,31 +1,35 @@
 // Партия на экране. Кусочки одни и те же везде, расставляет их SimStage.module.css.
-import { useRef } from 'react'
+import { otherColor } from '@tropa/go'
+import { useEffect, useRef, useState } from 'react'
 import { useStore } from 'zustand'
+import { useSettings } from '../../../model/index.ts'
 import { Cheer, SceneHost } from '../../../table/index.ts'
-import type { Match } from '../match.ts'
+import type { Match, PlayCard } from '../match.ts'
+import { actionsOf } from './actions.ts'
 import { AimRow } from './AimRow.tsx'
 import { ChatPane } from './ChatPane.tsx'
 import { Drawer } from './Drawer.tsx'
 import { Header } from './Header.tsx'
-import { Keys, TalkKeys } from './Keys.tsx'
-import { MatchPlates } from './MatchPlates.tsx'
-import { BotMiddle, OnlineMiddle, TalkMiddle } from './Middle.tsx'
-import panel from './Panel.module.css'
-import type { SimScenario } from './scenarios.ts'
+import { Ask, Keys, TalkKeys } from './Keys.tsx'
+import { Menu } from './Menu.tsx'
+import type { SimMode, SimScenario } from './scenarios.ts'
 import { Settings, type SettingsProps } from './Settings.tsx'
-import { allTerms, foeInfo, kindText, platesOf, shortTerms } from './sides.ts'
+import { allTerms, foeInfo, kindText, type PlateData, plateOf, shortTerms } from './sides.ts'
+import { FoeSide, MySide } from './Sides.tsx'
 import styles from './SimStage.module.css'
-import { useAim } from './use-aim.ts'
-import { useBoardSlot, useRoom } from './use-board-slot.ts'
-import { useClocks } from './use-clocks.ts'
+import { stonePaint } from './stone-paint.ts'
+import { type Aim, useAim } from './use-aim.ts'
+import { useBoardSlot } from './use-board-slot.ts'
+import { useClocks, useHurry } from './use-clocks.ts'
 import { useRequests } from './use-requests.ts'
+import { type Layout, useLayout } from './use-room.ts'
 import { type Chat, useSimChat } from './use-sim-chat.ts'
 
 export type DrawerName = 'chat' | 'settings'
 
 export interface SimGameProps {
   scenario: SimScenario
-  settings: Omit<SettingsProps, 'terms'>
+  settings: SettingsProps
   /** Живёт дольше партии: в настройках меняют доску, и они остаются открытыми. */
   drawer: DrawerName | null
   onDrawer(name: DrawerName | null): void
@@ -37,52 +41,69 @@ interface TableProps extends SimGameProps {
   onExit(): void
 }
 
+/** Пас с подтверждением: спросили, но ещё не спасовали. Походили или сдаются: вопрос снят. */
+function usePass(match: Match, card: PlayCard | null, needsAsk: boolean) {
+  const [isAsking, setAsking] = useState(false)
+  const { moves, resigning } = card ?? {}
+  useEffect(() => setAsking(false), [moves, resigning])
+  const pass = () => {
+    setAsking(false)
+    match.press('pass')
+  }
+  return { isAsking, pass, ask: () => (needsAsk ? setAsking(true) : pass()), stay: () => setAsking(false) }
+}
+
 export function Table({ match, scenario, settings, drawer, onDrawer, home, onExit }: TableProps) {
   const { mode, options } = settings
+  const { me, log } = match.game
   const card = useStore(match.state, (state) => state.card)
   const cheers = useStore(match.desk.state, (state) => state.cheers)
   const frame = useRef<HTMLDivElement>(null)
-  const middle = useRef<HTMLDivElement>(null)
   useBoardSlot(frame)
-  const room = useRoom(middle, !!card)
-  const moves = card?.moves ?? match.game.log.length
+  const layout = useLayout()
+  const moves = card?.moves ?? log.length
   const foe = mode === 'bot' ? null : foeInfo(mode, scenario)
-  const seesChat = (!!card && room !== 'line') || drawer === 'chat'
-  const chat = useSimChat(foe && foe.name, seesChat, moves)
+  const seesChat = (!!card && (layout.isWide || layout.space !== 'tight')) || drawer === 'chat'
+  const chat = useSimChat(foe && foe.name, { isSeen: seesChat, hears: options.letters }, moves)
   const clocks = useClocks(mode, card?.turn ?? null)
-  const requests = useRequests(match, card)
-  const { aim, ...hands } = useAim(match, card, options)
+  useHurry(clocks?.[me] ?? null, options.hurry && card?.turn === me)
+  const pass = usePass(match, card, options.confirm)
+  const isHeld = pass.isAsking || !!card?.resigning
+  const { aim, ...hands } = useAim(match, card, { options, isHeld })
+  const plates = { match, card, foe, clocks }
   const openChat = () => onDrawer('chat')
   return (
-    <div className={styles['stage']} data-stage>
+    <div
+      className={styles['stage']}
+      data-stage
+      data-space={layout.space}
+      style={stonePaint(useSettings().stones)}
+    >
       <div {...hands}>
         <SceneHost table={match.table} home={home} takesFocus />
       </div>
       <div ref={frame} className={styles['frame']}>
         <div className={styles['slot']} data-slot />
         <div className={styles['panel']}>
-          <Header
-            title={kindText(mode, moves)}
-            terms={shortTerms(match, moves)}
-            unread={chat.unread}
-            onChat={foe && !(card && room === 'full') ? openChat : null}
-            onSettings={() => onDrawer('settings')}
-            onLeave={onExit}
-          />
-          <MatchPlates plates={platesOf(match, card, foe, clocks)} />
-          <div ref={middle} className={panel['middle']} data-part data-talk={!card || undefined}>
-            {!card ? (
-              <TalkMiddle match={match} />
-            ) : foe ? (
-              <OnlineMiddle {...{ card, chat, room }} foe={foe.name} words={requests.words} />
+          <div className={styles['top']} data-part>
+            <Theirs
+              {...{ match, card, layout, mode, onExit, onDrawer }}
+              plate={plateOf(otherColor(me), plates)}
+              chat={foe && chat}
+            />
+          </div>
+          <div className={styles['bottom']} data-part>
+            {card ? (
+              <Mine
+                {...{ match, card, settings, aim, pass, layout }}
+                plate={plateOf(me, plates)}
+                chat={foe && !(layout.isWide && layout.space !== 'tight') ? chat : null}
+                onChat={openChat}
+              />
             ) : (
-              <BotMiddle {...{ card, match, room }} />
+              <TalkKeys match={match} />
             )}
           </div>
-          {card ? <Keys {...{ mode, match, card, requests }} /> : <TalkKeys match={match} />}
-          {card && options.confirm && (
-            <AimRow aim={aim} options={options} size={match.game.board.size} isAsked={card.resigning} />
-          )}
         </div>
       </div>
       <Overlays {...{ match, settings, drawer, onDrawer, chat }} />
@@ -91,10 +112,89 @@ export function Table({ match, scenario, settings, drawer, onDrawer, home, onExi
   )
 }
 
+interface TheirsProps extends Pick<TableProps, 'match' | 'onExit' | 'onDrawer'> {
+  card: PlayCard | null
+  mode: SimMode
+  layout: Layout
+  plate: PlateData
+  chat: Chat | null
+}
+/** Верхний лист: шапка и соперник. */
+function Theirs({ mode, onExit, onDrawer, ...foeSide }: TheirsProps) {
+  const { match, card } = foeSide
+  const moves = card?.moves ?? match.game.log.length
+  return (
+    <>
+      <Header
+        title={kindText(mode, moves)}
+        terms={shortTerms(match, moves)}
+        onSettings={() => onDrawer('settings')}
+        onLeave={onExit}
+      />
+      <FoeSide {...foeSide} onChat={() => onDrawer('chat')} />
+    </>
+  )
+}
+
+interface MineProps extends Pick<TableProps, 'match' | 'settings'> {
+  card: PlayCard
+  aim: Aim
+  pass: ReturnType<typeof usePass>
+  layout: Layout
+  plate: PlateData
+  chat: Chat | null
+  onChat(): void
+}
+/** Нижний лист: человек, что от него ждут, и ряд кнопок. */
+function Mine({ match, card, settings, aim, pass, layout, plate, chat, onChat }: MineProps) {
+  const { mode, options } = settings
+  const [isMenuOpen, setMenuOpen] = useState(false)
+  const requests = useRequests(match, card)
+  const actions = actionsOf({
+    ...{ mode, match, card, requests },
+    chat: chat && { unread: chat.unread, open: onChat },
+    onPass: pass.ask,
+  })
+  // «Продолжаем с хода 15» написано и в шапке: место нужнее имени.
+  const [greeting] = useState(card.tip)
+  const tip = card.tip === greeting ? '' : card.tip
+  const news = card.resigning
+    ? 'Сдаться? Партия запишется как поражение.'
+    : pass.isAsking
+      ? 'Пропустить ход?'
+      : requests.words || tip
+  return (
+    <>
+      <MySide {...{ plate, layout, news }} />
+      {card.resigning ? (
+        <Ask yes="Сдаться" onYes={() => match.press('flag')} onNo={() => match.press('stay')} />
+      ) : pass.isAsking ? (
+        <Ask yes="Пас" onYes={pass.pass} onNo={pass.stay} />
+      ) : options.confirm && aim.point ? (
+        <AimRow aim={aim} hasArrows={options.arrows} size={match.game.board.size} />
+      ) : (
+        <Keys
+          actions={actions.filter(({ place }) => place === 'row')}
+          isMenuOpen={isMenuOpen}
+          onMenu={() => setMenuOpen(!isMenuOpen)}
+          menu={
+            isMenuOpen && (
+              <Menu
+                actions={actions.filter(({ place }) => place === 'menu')}
+                terms={allTerms(mode, match)}
+                onClose={() => setMenuOpen(false)}
+              />
+            )
+          }
+        />
+      )}
+    </>
+  )
+}
+
 /** Поверх стола: шторки и сообщение, которое пришло, пока переписки не видно. */
 function Overlays(props: Pick<TableProps, 'match' | 'settings' | 'drawer' | 'onDrawer'> & { chat: Chat }) {
   const { match, settings, drawer, onDrawer, chat } = props
-  const { mode } = settings
   const close = () => onDrawer(null)
   return (
     <>
@@ -106,10 +206,10 @@ function Overlays(props: Pick<TableProps, 'match' | 'settings' | 'drawer' | 'onD
       )}
       {drawer === 'settings' && (
         <Drawer title="Настройки" onClose={close}>
-          <Settings {...settings} terms={allTerms(mode, match)} />
+          <Settings {...settings} />
         </Drawer>
       )}
-      {drawer === 'chat' && mode !== 'bot' && (
+      {drawer === 'chat' && settings.mode !== 'bot' && (
         <Drawer title={`Чат · ${match.foeName}`} onClose={close}>
           <ChatPane chat={chat} canWrite />
         </Drawer>

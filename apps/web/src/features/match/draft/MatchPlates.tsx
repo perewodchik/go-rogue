@@ -1,22 +1,20 @@
 import { otherColor } from '@tropa/go'
 import { cx, StoneDot } from '@tropa/ui'
+import type { ReactNode } from 'react'
 import { clockText } from '../../../table/index.ts'
 import styles from './Panel.module.css'
 import { isHurry, type PlateData } from './sides.ts'
 import { PERIOD } from './use-clocks.ts'
 
-/** Два игрока рядом: имя, часы, сила, снятые камни. Высота не меняется, что бы ни случилось. */
-export function MatchPlates({ plates }: { plates: readonly PlateData[] }) {
-  return (
-    <div className={styles['plates']} data-part>
-      {plates.map((plate) => (
-        <Plate key={plate.color} {...plate} />
-      ))}
-    </div>
-  )
+interface PlateProps {
+  plate: PlateData
+  /** Лицо вместо камня, камень тогда в углу. */
+  face?: ReactNode
+  /** Важное, для которого нет своей строки: встаёт на место имени. */
+  words?: string
 }
-
-function Plate(plate: PlateData) {
+/** Игрок: камень, имя, сила, снятые камни и часы. Высота не меняется, что бы ни случилось. */
+export function Plate({ plate, face, words }: PlateProps) {
   const { color, name, rank, captured, status, clock, active } = plate
   const taken = `Снято камней: ${captured}`
   return (
@@ -24,20 +22,35 @@ function Plate(plate: PlateData) {
       className={cx(styles['plate'], active && styles['active'], isHurry(plate) && styles['hurry'])}
       data-side={color}
     >
-      <StoneDot color={color} className={styles['stone']} />
-      <b>{name}</b>
-      {clock ? <time>{clockText(clock.left)}</time> : <em>{status}</em>}
-      <span className={styles['facts']}>
-        {rank && <span>{rank}</span>}
-        <span className={styles['taken']} title={taken} aria-label={taken}>
-          <StoneDot color={otherColor(color)} />
-          {captured}
-        </span>
+      <span className={cx(styles['who'], !!face && styles['hasFace'])}>
+        {face}
+        <StoneDot color={color} className={styles['stone']} />
       </span>
-      {clock && (
-        <small title={`Бё-ёми: ${clock.periods} по ${PERIOD} секунд`}>
-          {clock.periods}×{PERIOD}
-        </small>
+      {words ? (
+        <p className={styles['words']} role="status">
+          {words}
+        </p>
+      ) : (
+        <div className={styles['name']}>
+          <b>{name}</b>
+          <span className={styles['facts']}>
+            {rank && <span>{rank}</span>}
+            <span className={styles['taken']} title={taken} aria-label={taken}>
+              <StoneDot color={otherColor(color)} />
+              {captured}
+            </span>
+          </span>
+        </div>
+      )}
+      {clock ? (
+        <span className={styles['clock']}>
+          <small title={`Бё-ёми: ${clock.periods} по ${PERIOD} секунд`}>
+            {clock.periods}×{PERIOD}
+          </small>
+          <time>{clockText(clock.left)}</time>
+        </span>
+      ) : (
+        status && <em>{status}</em>
       )}
     </div>
   )

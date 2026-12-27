@@ -1,7 +1,9 @@
-import { type RefObject, useLayoutEffect, useState } from 'react'
+import { type RefObject, useLayoutEffect } from 'react'
 
 /** Доска выше своей ширины: снизу видна её толщина. */
 const THICKNESS = 1.036
+/** Сцена оставляет вокруг дерева место под тень. */
+const SHADOW = 1.03
 
 /**
  * Место под доску держит сетка, а рисует её сцена во весь экран. Меряем место и кладём туда
@@ -13,7 +15,9 @@ export function useBoardSlot(frame: RefObject<HTMLElement | null>): void {
     const { style } = root.closest<HTMLElement>('[data-stage]')!
     const measure = () => {
       const slot = root.querySelector('[data-slot]')!.getBoundingClientRect()
-      const side = Math.floor(Math.min(slot.width, slot.height / THICKNESS))
+      // Телефон: дерево от края до края экрана, а тень по бокам за экраном. Так пункты крупнее.
+      const width = slot.width >= innerWidth ? slot.width * SHADOW : slot.width
+      const side = Math.round(Math.min(width, slot.height / THICKNESS))
       const height = Math.round(side * THICKNESS)
       const top = Math.round(slot.top + (slot.height - height) / 2)
       const left = Math.round(slot.left + (slot.width - side) / 2)
@@ -36,24 +40,4 @@ export function useBoardSlot(frame: RefObject<HTMLElement | null>): void {
       parts.disconnect()
     }
   }, [frame])
-}
-
-/** Что помещается в середине листа. */
-export type Room = 'line' | 'some' | 'full'
-const SOME = 112
-const FULL = 236
-export function useRoom(part: RefObject<HTMLElement | null>, isShown: boolean): Room {
-  const [room, setRoom] = useState<Room>('line')
-  useLayoutEffect(() => {
-    if (!isShown) return
-    const measure = () => {
-      const { clientHeight } = part.current!
-      setRoom(clientHeight >= FULL ? 'full' : clientHeight >= SOME ? 'some' : 'line')
-    }
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(part.current!)
-    return () => observer.disconnect()
-  }, [part, isShown])
-  return room
 }

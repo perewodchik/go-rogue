@@ -13,21 +13,21 @@ import { Match } from '../match.ts'
 import { playMatch } from '../scenario.ts'
 import { simSeat } from '../terms.ts'
 import { buildLog, DEFAULT_MOVES, type SimOptions, type SimScenario } from './scenarios.ts'
-import type { SettingsProps } from './Settings.tsx'
+import type { SettingsProps, SettingsTab } from './Settings.tsx'
 import { foeInfo } from './sides.ts'
 import { type DrawerName, type SimGameProps, Table } from './Table.tsx'
+import { useLayout } from './use-room.ts'
 
-const OPT_KEY = 'tropa.sim.v3'
-/** Пока не выбрали: ход подтверждают везде, стрелки нужны пальцу. */
-const readOptions = (): SimOptions => {
-  const saved = readJson<Partial<SimOptions>>(OPT_KEY)
-  const arrows = saved?.arrows ?? matchMedia('(pointer: coarse)').matches
-  return { arrows, confirm: arrows || (saved?.confirm ?? true) }
-}
+const OPT_KEY = 'tropa.sim.v4'
+const DEFAULTS: SimOptions = { arrows: false, confirm: true, letters: true, hurry: true }
+const readOptions = (): SimOptions => ({ ...DEFAULTS, ...readJson<Partial<SimOptions>>(OPT_KEY) })
 
 function useTablePaint(district: Pick<District, 'id' | 'scene'>): void {
   const { scene } = useSettings()
-  const top = findScene(scene === 'auto' ? district.scene : scene).top?.[0] ?? 'ground2'
+  const { isWide } = useLayout()
+  // На высоком окне верхний лист доходит до самого края, и строка с часами его продолжает.
+  const table = findScene(scene === 'auto' ? district.scene : scene).top?.[0] ?? 'ground2'
+  const top = isWide ? table : 'paper'
   useLayoutEffect(() => paintAs(district.id, top), [district.id, district.scene, top])
 }
 
@@ -36,11 +36,13 @@ export function SimStage({ scenario }: { scenario: SimScenario }) {
   const [size, setSize] = useState(scenario.size)
   const [run, setRun] = useState(0)
   const [drawer, setDrawer] = useState<DrawerName | null>(null)
+  const [tab, setTab] = useState<SettingsTab>('game')
   const [options, setOptions] = useState(readOptions)
   // Живой свет всегда включён.
   useEffect(() => setSetting('light', true), [])
-  const settings: Omit<SettingsProps, 'terms'> = {
-    ...{ mode, size, options },
+  const settings: SettingsProps = {
+    ...{ mode, size, options, tab },
+    onTab: setTab,
     onMode: setMode,
     onSize: setSize,
     onOptions(next) {

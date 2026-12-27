@@ -1,5 +1,6 @@
 import { otherColor, type Color } from '@tropa/go'
 import { useEffect, useState } from 'react'
+import { knock } from '../../../model/index.ts'
 import type { SimMode } from './scenarios.ts'
 
 /** Часы с бё-ёми: сначала основное время, потом periods раз по PERIOD секунд. */
@@ -44,4 +45,13 @@ export function useClocks(mode: SimMode, turn: Color | null): Clocks | null {
     return () => clearInterval(timer)
   }, [mode, turn])
   return clocks
+}
+
+const LAST = 5
+/** Последние секунды своего хода слышно, даже если смотришь на доску. */
+export function useHurry(clock: Clock | null, isOn: boolean): void {
+  const left = clock?.left ?? 0
+  useEffect(() => {
+    if (isOn && left > 0 && left <= LAST) knock(0.35)
+  }, [isOn, left])
 }

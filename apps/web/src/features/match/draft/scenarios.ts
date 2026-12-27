@@ -7,7 +7,12 @@ export type SimMode = 'bot' | 'friend' | 'ogs' | 'fox'
 
 export interface SimOptions {
   arrows: boolean
+  /** Камень и пас ставят в два шага. */
   confirm: boolean
+  /** Показывать, что пишет соперник. */
+  letters: boolean
+  /** Стучать последние секунды. */
+  hurry: boolean
 }
 
 export interface SimScenario {
@@ -90,8 +95,9 @@ export const SCENARIOS: readonly SimScenario[] = [
   {
     id: 'b19',
     mode: 'bot',
-    title: 'Полный гобан 19×19 + прицел',
-    summary: 'Полная доска, на которой пальцем легко промахнуться: прицел, стрелки и подтверждение.',
+    title: 'Полный гобан 19×19',
+    summary:
+      'Полная доска, на которой пальцем легко промахнуться: ход подтверждают, а камень можно сдвинуть стрелками.',
     rival: 'nao',
     district: 'tea',
     size: 19,
@@ -124,8 +130,8 @@ export const SCENARIOS: readonly SimScenario[] = [
   {
     id: 'fox',
     mode: 'fox',
-    title: 'Онлайн Fox (19×19, 5 кнопок)',
-    summary: 'Бё-ёми с первой секунды и пять кнопок Fox: сдаться, счёт, назад, ничья, пас.',
+    title: 'Онлайн Fox (19×19, в зачёт)',
+    summary: 'Бё-ёми с первой секунды, чат, а в «Ещё» подсчёт, ничья и сдача.',
     rival: 'goro',
     onlineName: '星阵小狐',
     onlineRank: '7 кю',

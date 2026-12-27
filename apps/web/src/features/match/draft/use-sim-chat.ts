@@ -35,7 +35,11 @@ const EVERY = 4
 const TOAST_FOR = 6000
 
 /** Переписка с выдуманным соперником: здоровается и что-нибудь пишет раз в несколько ходов. */
-export function useSimChat(foe: string | null, isSeen: boolean, moves: number): Chat {
+export function useSimChat(
+  foe: string | null,
+  { isSeen, hears }: { isSeen: boolean; /** Сообщения соперника не выключены. */ hears: boolean },
+  moves: number,
+): Chat {
   const [messages, setMessages] = useState<ChatMsg[]>(() =>
     foe ? [letter('foe', foe, 'Приятной партии! Удачной игры.')] : [],
   )
@@ -66,5 +70,6 @@ export function useSimChat(foe: string | null, isSeen: boolean, moves: number): 
     return () => clearTimeout(timer)
   }, [toast])
   const send = (text: string) => setMessages((old) => [...old, letter('me', 'Вы', text)])
+  if (!hears) return { messages: messages.filter(({ from }) => from === 'me'), unread: 0, toast: null, send }
   return { messages, unread, toast, send }
 }

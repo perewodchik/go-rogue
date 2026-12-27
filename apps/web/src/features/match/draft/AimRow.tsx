@@ -1,7 +1,7 @@
 import { Icon } from '@tropa/ui'
 import { type MouseEvent, useEffect, useRef } from 'react'
 import styles from './Keys.module.css'
-import { formatPoint, type SimOptions } from './scenarios.ts'
+import { formatPoint } from './scenarios.ts'
 import type { Aim } from './use-aim.ts'
 
 const HOLD = 350
@@ -15,36 +15,31 @@ const ARROWS = [
 
 interface AimRowProps {
   aim: Aim
-  options: SimOptions
+  hasArrows: boolean
   size: number
-  /** Рядом спрашивают, точно ли сдаётся: ход подождёт. */
-  isAsked: boolean
 }
-/** Стрелки, если их включили, и подтверждение хода. */
-export function AimRow({ aim, options, size, isAsked }: AimRowProps) {
-  const { point, canPut, isMine, confirm } = aim
+/** Прицел стоит: поставить камень, подвинуть или передумать. */
+export function AimRow({ aim, hasArrows, size }: AimRowProps) {
+  const { point, canPut, confirm, drop } = aim
   const place = formatPoint(point, size)
-  const wait = isAsked
-    ? 'Сначала ответьте'
-    : !isMine
-      ? 'Ход соперника'
-      : point
-        ? `${place}: сюда нельзя`
-        : 'Выберите пункт'
   return (
-    <div className={styles['aim']} data-part data-aim>
-      {options.arrows && <Arrows aim={aim} />}
+    <div className={styles['aim']}>
+      <button type="button" className={styles['drop']} aria-label="Отмена" title="Отмена" onClick={drop}>
+        <Icon name="close" />
+      </button>
+      {hasArrows && <Arrows aim={aim} />}
       <button
         type="button"
         className={styles['confirm']}
         disabled={!canPut}
-        aria-label={canPut ? `Поставить ${place}` : wait}
+        aria-label={canPut ? `Поставить ${place}` : `${place}: сюда нельзя`}
         onClick={confirm}
       >
         {canPut && <Icon name="tick" />}
         <span>
           {canPut && <em>Поставить </em>}
-          {canPut ? place : wait}
+          {place}
+          {!canPut && <em>: сюда нельзя</em>}
         </span>
       </button>
     </div>
@@ -67,7 +62,7 @@ function Arrows({ aim }: { aim: Aim }) {
     go(HOLD)
   }
   return (
-    <div className={styles['arrows']} role="group" aria-label="Стрелки прицела">
+    <div className={styles['arrows']} role="group" aria-label="Сдвинуть камень">
       {ARROWS.map(({ label, dx, dy, turn }) => (
         <button
           key={label}
