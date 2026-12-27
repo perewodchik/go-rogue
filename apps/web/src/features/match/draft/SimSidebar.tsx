@@ -107,6 +107,18 @@ export function SimSidebar(props: SimSidebarProps) {
   )
 }
 
+function SendIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden="true">
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M21 3 10 14M21 3l-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1L21 3z"
+      />
+    </svg>
+  )
+}
+
 export function ChatPane({ messages, onSend }: Pick<SimSidebarProps, 'messages' | 'onSend'>) {
   const [draft, setDraft] = useState('')
   const submit = (event: FormEvent) => {
@@ -136,9 +148,9 @@ export function ChatPane({ messages, onSend }: Pick<SimSidebarProps, 'messages' 
           placeholder="Написать сопернику…"
           onChange={(event) => setDraft(event.target.value)}
         />
-        <Button variant="primary" type="submit" disabled={!draft.trim()}>
-          Отпр.
-        </Button>
+        <button type="submit" className={styles['sendBtn']} aria-label="Отправить" disabled={!draft.trim()}>
+          <SendIcon />
+        </button>
       </form>
     </div>
   )

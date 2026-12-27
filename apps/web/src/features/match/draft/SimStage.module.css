@@ -246,25 +246,59 @@
 
 @media (min-width: 1560px) and (min-height: 900px) {
   .stage {
-    --sheet: 520px;
+    --sheet: 500px;
     --pad: 28px;
+  }
+}
+
+/* Планшет в альбоме (iPad Pro 13" 4:3 и похожие): убираем широкое левое поле, чтобы доска стала максимальной. */
+@media (min-width: 901px) and (max-aspect-ratio: 145/100) {
+  .stage {
+    --gap: 16px;
+    --low: 16px;
+    --sheet: 396px;
+    --pad: 20px;
+    --board-inset: 72px calc(var(--sheet) + var(--gap) * 2) 72px 16px;
+  }
+
+  .leave {
+    top: 16px;
+    left: 16px;
+  }
+
+  .look {
+    bottom: 16px;
+    left: 16px;
   }
 }
 
 @media (max-width: 1239px) {
   .stage {
-    --sheet: 396px;
+    --gap: 16px;
+    --low: 16px;
+    --sheet: 372px;
     --pad: 20px;
-    --board-inset: 84px calc(var(--sheet) + var(--gap) + 16px) 84px 24px;
+    --board-inset: 72px calc(var(--sheet) + var(--gap) * 2) 72px 16px;
+  }
+
+  .leave {
+    top: 16px;
+    left: 16px;
+  }
+
+  .look {
+    bottom: 16px;
+    left: 16px;
   }
 }
 
-/* Телефон, планшет и любые узкие/квадратные окна: чистая вертикальная раскладка без наложений. */
+/* Телефон, планшет и любые узкие/квадратные окна: чистая вертикальная раскладка без скролла и наложений. */
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .stage {
-    --top-bar: 52px;
-    --dock: calc(64px + var(--home));
-    --side: min(100vw, calc((100dvh - var(--top-bar) - 164px - var(--dock)) / 1.036));
+    --top-bar: 50px;
+    --dock: calc(62px + var(--home));
+    --upper-room: 184px;
+    --side: min(100vw, calc((100dvh - var(--top-bar) - var(--upper-room) - var(--dock)) / 1.036));
     --board-inset: auto auto var(--dock) calc(50% - var(--side) / 2);
     --board-width: var(--side);
     --board-height: calc(var(--side) * 1.036);
@@ -374,11 +408,11 @@
     z-index: var(--z-sheet);
     display: flex;
     flex-direction: column;
-    gap: var(--s-8);
-    max-width: 640px;
-    max-height: calc(100dvh - var(--top-bar) - var(--dock) - var(--side) * 1.036 - 14px);
+    gap: var(--s-6);
+    max-width: min(var(--side), 640px);
+    max-height: calc(100dvh - var(--top-bar) - var(--dock) - var(--side) * 1.036 - 12px);
     margin: 0 auto;
-    padding: var(--s-10) var(--s-12);
+    padding: var(--s-8) var(--s-12);
     overflow-y: auto;
     border-radius: var(--r-20);
     background: var(--paper);
@@ -429,7 +463,7 @@
     bottom: calc(var(--s-8) + var(--home));
     left: var(--s-8);
     z-index: var(--z-corner);
-    max-width: 640px;
+    max-width: min(var(--side), 640px);
     margin: 0 auto;
   }
 
