@@ -15,53 +15,110 @@
   font-weight: 700;
 }
 
-/* Район: спокойная плашка его цвета, сверху название, ниже ровная сетка карточек. */
+/* Глава района: объёмная плашка без примитивной обводки, сворачивается по нажатию на заголовок. */
 .chapter {
-  display: grid;
-  gap: var(--s-16);
-  padding: var(--s-16) var(--s-20) var(--s-20);
+  padding: var(--s-10) var(--s-14) var(--s-14);
   border-radius: var(--r-24);
-  background: var(--ground);
+  background: color-mix(in srgb, var(--ground), var(--paper) 22%);
   color: var(--ink);
-  box-shadow: inset 0 0 0 var(--ring-2) color-mix(in srgb, var(--ink), transparent 88%);
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
 }
 
-.chapter header {
+.chapter h2 {
+  margin: 0;
+}
+
+.chapter h2 button {
   display: flex;
   align-items: center;
   gap: var(--s-12);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--s-6) var(--s-10);
+  border-radius: var(--r-16);
+  color: inherit;
+  text-align: left;
+  transition: background var(--time-hover);
 }
 
-.chapter header img {
+.chapter h2 button:hover {
+  background: color-mix(in srgb, var(--paper), transparent 62%);
+}
+
+.chapter h2 img {
   flex: none;
   width: 56px;
-  height: 40px;
+  height: 38px;
   border-radius: var(--r-10);
   object-fit: cover;
 }
 
-.chapter h2 {
-  font-size: var(--t-title-s);
+.title {
+  flex: 1;
+  min-width: 0;
+  font: 800 var(--t-title-s) / 1.2 var(--font-display);
 }
 
-.chapter header p {
+.chapter h2 small {
   display: flex;
+  flex: none;
   align-items: center;
   gap: var(--s-6);
-  margin-left: auto;
   color: var(--soft);
-  font-size: var(--t-small);
-  font-weight: 700;
+  font: 700 var(--t-small) / 1.2 var(--font-text);
   white-space: nowrap;
 }
 
-.chapter header .full {
+.chapter h2 small svg {
+  width: 18px;
+  height: 18px;
+}
+
+.chapter h2 .full {
   color: var(--ink);
 }
 
-.chapter header svg {
-  width: 20px;
-  height: 20px;
+.chevron {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--soft);
+  rotate: 90deg;
+  transition: rotate var(--time-move);
+}
+
+.chevron svg {
+  width: 22px;
+  height: 22px;
+}
+
+.open .chevron {
+  rotate: -90deg;
+}
+
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--time-move) cubic-bezier(0.3, 0.8, 0.3, 1),
+    visibility var(--time-move);
+}
+
+.open .fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.inner {
+  display: grid;
+  gap: var(--s-12);
+  overflow: hidden;
+  padding: 0 var(--s-4);
+}
+
+.open .inner {
+  padding: var(--s-12) var(--s-4) var(--s-6);
 }
 
 .cards {
@@ -73,7 +130,7 @@
   list-style: none;
 }
 
-/* Кто ещё держит записки этой главы: одна строка вместо пустых карточек. */
+/* Кто ещё держит записки этой главы: спокойная плашка без пунктирной рамки. */
 .left {
   --portrait: 32px;
 
@@ -81,18 +138,19 @@
   align-items: center;
   gap: var(--s-12);
   width: 100%;
-  padding: var(--s-8) var(--s-16) var(--s-8) var(--s-8);
-  border: var(--ring-2) dashed color-mix(in srgb, var(--ink), transparent 70%);
+  padding: var(--s-8) var(--s-16) var(--s-8) var(--s-10);
   border-radius: var(--r-16);
+  background: color-mix(in srgb, var(--paper), transparent 45%);
   color: var(--soft);
   font-size: var(--t-small);
   font-weight: 700;
   text-align: left;
-  transition: border-color var(--time-hover);
+  transition: background var(--time-hover);
 }
 
 .left:hover {
-  border-color: var(--ink);
+  background: color-mix(in srgb, var(--paper), transparent 20%);
+  color: var(--ink);
 }
 
 .left > span:nth-child(2) {
@@ -154,10 +212,15 @@
 
 @media (max-width: 760px) {
   .chapter {
-    padding: var(--s-12) var(--s-12) var(--s-14);
+    padding: var(--s-8) var(--s-10) var(--s-10);
   }
 
-  .chapter header img {
+  .chapter h2 button {
+    gap: var(--s-8);
+    padding: var(--s-6) var(--s-6);
+  }
+
+  .chapter h2 img {
     display: none;
   }
 

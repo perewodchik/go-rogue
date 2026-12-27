@@ -13,6 +13,12 @@ test('Замечания 51 и 52: карточки лежат ровно, а з
   const [one, two] = [(await cards.nth(0).boundingBox())!, (await cards.nth(1).boundingBox())!]
   expect(two.x).toBeGreaterThanOrEqual(one.x + one.width)
   expect(Math.abs(two.y - one.y)).toBeLessThan(1)
+  // Глава сворачивается по нажатию на заголовок и снова раскрывается.
+  const toggle = main(page).getByRole('button', { name: /Старый рынок/ })
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
   await cards.nth(0).getByRole('button').click()
   const title = main(page).getByRole('heading', { level: 1 })
   const first = await title.textContent()
