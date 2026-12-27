@@ -5,7 +5,6 @@ import { knock } from '../../model/index.ts'
 import { countedLand, type SheetContent } from '../../table/index.ts'
 import type { Match } from './match.ts'
 import { MatchTally } from './MatchTally.tsx'
-import { nameOf } from './texts.ts'
 
 /** Счёт или null, если решили доиграть. */
 export async function countTogether(match: Match): Promise<Score | null> {
@@ -68,7 +67,7 @@ function sheetOf(match: Match, result: Score, dead: number, disagrees: boolean):
   if (disagrees)
     return {
       title: t('Доиграем и проверим?'),
-      body: t('{foe} видит это иначе. Сыграйте с этого места, и станет ясно.', { foe: nameOf(match.rival) }),
+      body: t('{foe} видит это иначе. Сыграйте с этого места, и станет ясно.', { foe: match.foeName }),
       foot,
       go: t('Играть дальше'),
       alt: t('Вернуть отметки'),

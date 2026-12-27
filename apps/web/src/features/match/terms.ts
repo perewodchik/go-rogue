@@ -44,6 +44,8 @@ export interface Terms {
   /** Симуляция в «Разработке»: не пишет в прогресс и историю партий. */
   simulated?: boolean
   onDone?: (again: boolean) => void
+  /** Симуляция игры с человеком: как его зовут. Ходит за него персонаж. */
+  foeName?: string
 }
 
 export const DEFAULT_KOMI = 6.5
@@ -164,10 +166,15 @@ export function rematch({ id, rival, size, stored, start, district }: Terms): Ac
 }
 /** Место за столом для симуляции в «Разработке»: настоящая партия без записи в прогресс. */
 export function simSeat(
-  options: FreeTerms & { log?: { c: Color; p: Point | null }[]; onDone?: (again: boolean) => void },
+  options: FreeTerms & Pick<Terms, 'onDone' | 'foeName'> & { log?: { c: Color; p: Point | null }[] },
 ): Seat {
-  const { log, onDone, ...rest } = options
-  const terms: Terms = { ...freeTerms(rest), simulated: true, ...(onDone && { onDone }) }
+  const { log, onDone, foeName, ...rest } = options
+  const terms: Terms = {
+    ...freeTerms(rest),
+    simulated: true,
+    ...(onDone && { onDone }),
+    ...(foeName && { foeName }),
+  }
   if (!log?.length) return { terms, saved: null }
   return {
     terms,

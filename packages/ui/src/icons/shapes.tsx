@@ -130,6 +130,27 @@ const tools = {
   copied: drawn(24, 2.6, path('M5 12.5l4.5 4.5L19 7.5')),
 }
 
+/** Партия с человеком. */
+const game = {
+  chat: drawn(
+    24,
+    2.4,
+    path('M4 7a3 3 0 013-3h10a3 3 0 013 3v6a3 3 0 01-3 3h-5l-4.5 4v-4H7a3 3 0 01-3-3zM8.5 8.5h7M8.5 12h4'),
+  ),
+  send: drawn(24, 2.4, path('M20.5 3.5L10.5 13.5M20.5 3.5L14 20.5l-3.5-7-7-3.5z')),
+  settings: drawn(
+    24,
+    2.4,
+    path('M4 7.5h8M18.5 7.5H20M4 16.5h1.5M12 16.5h8'),
+    <circle cx={15.2} cy={7.5} r={2.8} />,
+    <circle cx={8.8} cy={16.5} r={2.8} />,
+  ),
+  resign: drawn(24, 2.4, path('M6 21V4M6 5c4-2.5 7 2.5 12 0v9c-5 2.5-8-2.5-12 0')),
+  pass: drawn(24, 2.4, path('M4 12h10M10 7.5l4.5 4.5-4.5 4.5M19.5 5.5v13')),
+  draw: drawn(24, 2.8, path('M5 9h14M5 15h14')),
+  count: drawn(24, 2.4, path('M4.5 4.5h15v15h-15zM12 4.5v15M4.5 12h15')),
+}
+
 /** Замечание. */
 const feedback = {
   note: drawn(
@@ -153,7 +174,7 @@ const feedback = {
   done: drawn(32, 3, path('M7 17l6 6 12-14')),
 }
 
-export const shapes = { ...arrows, ...sections, ...steps, ...reading, ...tools, ...feedback }
+export const shapes = { ...arrows, ...sections, ...steps, ...reading, ...tools, ...game, ...feedback }
 
 const names = <Group extends Partial<typeof shapes>>(group: Group) => Object.keys(group) as (keyof Group)[]
 /** Для каталога: какие значки рядом по смыслу. */
@@ -163,5 +184,6 @@ export const iconGroups: Record<string, readonly (keyof typeof shapes)[]> = {
   'Шаги тропы': names(steps),
   'Страница учебника': names(reading),
   'За столом и в аккаунте': names(tools),
+  'Партия с человеком': names(game),
   Замечание: names(feedback),
 }

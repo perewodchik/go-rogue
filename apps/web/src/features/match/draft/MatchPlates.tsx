@@ -1,47 +1,44 @@
-// Компактные, ровные карточки игроков: всегда показывают имя, ранг, пленников и часы без резких скачков.
-import { type Color, otherColor } from '@tropa/go'
+import { otherColor } from '@tropa/go'
 import { cx, StoneDot } from '@tropa/ui'
-import styles from './SimStage.module.css'
+import { clockText } from '../../../table/index.ts'
+import styles from './Panel.module.css'
+import { isHurry, type PlateData } from './sides.ts'
+import { PERIOD } from './use-clocks.ts'
 
-export interface PlateData {
-  color: Color
-  name: string
-  rank: string
-  captured: number
-  time?: string
-  extra?: string
-  low?: boolean
-  status?: string
-  active: boolean
+/** Два игрока рядом: имя, часы, сила, снятые камни. Высота не меняется, что бы ни случилось. */
+export function MatchPlates({ plates }: { plates: readonly PlateData[] }) {
+  return (
+    <div className={styles['plates']} data-part>
+      {plates.map((plate) => (
+        <Plate key={plate.color} {...plate} />
+      ))}
+    </div>
+  )
 }
 
-export function MatchPlates({ plates }: { plates: readonly [PlateData, PlateData] }) {
+function Plate(plate: PlateData) {
+  const { color, name, rank, captured, status, clock, active } = plate
+  const taken = `Снято камней: ${captured}`
   return (
-    <div className={styles['mPlates']}>
-      {plates.map((plate) => (
-        <div
-          key={plate.color}
-          className={cx(styles['mPlate'], plate.active && styles['mActive'], plate.low && styles['mLow'])}
-        >
-          <div className={styles['mTop']}>
-            <StoneDot color={plate.color} />
-            <b>{plate.name}</b>
-            {plate.time ? (
-              <time>{plate.time}</time>
-            ) : (
-              plate.status && <em className={styles['mStat']}>{plate.status}</em>
-            )}
-          </div>
-          <div className={styles['mSub']}>
-            <span>{plate.rank}</span>
-            <span className={styles['mCap']} title={`Снято камней: ${plate.captured}`}>
-              <StoneDot color={otherColor(plate.color)} />
-              {plate.captured}
-            </span>
-            {plate.extra && <small>{plate.extra}</small>}
-          </div>
-        </div>
-      ))}
+    <div
+      className={cx(styles['plate'], active && styles['active'], isHurry(plate) && styles['hurry'])}
+      data-side={color}
+    >
+      <StoneDot color={color} className={styles['stone']} />
+      <b>{name}</b>
+      {clock ? <time>{clockText(clock.left)}</time> : <em>{status}</em>}
+      <span className={styles['facts']}>
+        {rank && <span>{rank}</span>}
+        <span className={styles['taken']} title={taken} aria-label={taken}>
+          <StoneDot color={otherColor(color)} />
+          {captured}
+        </span>
+      </span>
+      {clock && (
+        <small title={`Бё-ёми: ${clock.periods} по ${PERIOD} секунд`}>
+          {clock.periods}×{PERIOD}
+        </small>
+      )}
     </div>
   )
 }

@@ -1,22 +1,29 @@
 import { useEffect, useRef, useState } from 'react'
-import type { SimMode, SimScenario } from './scenarios.ts'
-import { foeInfo } from './SimOnline.tsx'
-import type { ChatMsg } from './SimSidebar.tsx'
 
-const STACKED_QUERY = '(max-width: 900px), (max-aspect-ratio: 1/1)'
-/** Узкие и квадратные окна используют вертикальную раскладку без наложений. */
-export function useIsStacked(): boolean {
-  const [stacked, setStacked] = useState(() => matchMedia(STACKED_QUERY).matches)
-  useEffect(() => {
-    const query = matchMedia(STACKED_QUERY)
-    const update = () => setStacked(query.matches)
-    query.addEventListener('change', update)
-    return () => query.removeEventListener('change', update)
-  }, [])
-  return stacked
+export interface ChatMsg {
+  id: number
+  from: 'me' | 'foe'
+  author: string
+  text: string
+  at: string
+}
+export interface Chat {
+  messages: readonly ChatMsg[]
+  unread: number
+  /** Только что пришло, а переписки не видно. */
+  toast: ChatMsg | null
+  send(text: string): void
 }
 
 const nowTime = () => new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+let count = 0
+const letter = (from: ChatMsg['from'], author: string, text: string): ChatMsg => ({
+  id: ++count,
+  from,
+  author,
+  text,
+  at: nowTime(),
+})
 
 const REPLIES = [
   'Хороший ход!',
@@ -24,53 +31,40 @@ const REPLIES = [
   'Подумаю секунду…',
   'Упорная партия получается!',
 ]
+const EVERY = 4
+const TOAST_FOR = 6000
 
-/** Имитация чата с реальным соперником (OGS / Fox / По ссылке) с пометкой непрочитанных сообщений. */
-export function useSimChat(mode: SimMode, scenario: SimScenario, sidebarOpen: boolean, moves: number) {
-  const foe = foeInfo(mode, scenario).name || 'Соперник'
-  const [messages, setMessages] = useState<ChatMsg[]>(() => [
-    { id: 1, from: 'foe', author: foe, text: 'Приятной партии! Удачной игры.', at: nowTime() },
-  ])
-  const [unread, setUnread] = useState(mode === 'bot' ? 0 : 1)
+/** Переписка с выдуманным соперником: здоровается и что-нибудь пишет раз в несколько ходов. */
+export function useSimChat(foe: string | null, isSeen: boolean, moves: number): Chat {
+  const [messages, setMessages] = useState<ChatMsg[]>(() =>
+    foe ? [letter('foe', foe, 'Приятной партии! Удачной игры.')] : [],
+  )
+  const [unread, setUnread] = useState(messages.length)
   const [toast, setToast] = useState<ChatMsg | null>(null)
-  const startMoves = useRef(moves)
-
+  const start = useRef(moves)
+  const seen = useRef(isSeen)
   useEffect(() => {
-    const fresh: ChatMsg = {
-      id: Date.now(),
-      from: 'foe',
-      author: foe,
-      text: mode === 'fox' ? '你好! Хорошей партии.' : 'Приятной партии! Удачной игры.',
-      at: nowTime(),
-    }
-    setMessages([fresh])
-    setUnread(mode === 'bot' ? 0 : 1)
+    seen.current = isSeen
+    if (!isSeen) return
+    setUnread(0)
     setToast(null)
-    startMoves.current = moves
-  }, [mode, foe])
-
+  }, [isSeen])
   useEffect(() => {
-    if (sidebarOpen) {
-      setUnread(0)
-      setToast(null)
-    }
-  }, [sidebarOpen])
-
-  // После нового хода соперника в онлайн-режиме присылаем короткую реплику в чат, чтобы проверить бейдж.
+    // Партия расставлена не сразу: считаем с первого показанного хода.
+    if (!start.current) start.current = moves
+    const played = moves - start.current
+    if (!foe || played <= 0 || played % EVERY) return
+    const message = letter('foe', foe, REPLIES[(played / EVERY - 1) % REPLIES.length]!)
+    setMessages((old) => [...old, message])
+    if (seen.current) return
+    setUnread((old) => old + 1)
+    setToast(message)
+  }, [moves, foe])
   useEffect(() => {
-    if (mode === 'bot' || moves <= startMoves.current || (moves - startMoves.current) % 2 !== 0) return
-    const text = REPLIES[((moves - startMoves.current) / 2 - 1) % REPLIES.length]!
-    const msg: ChatMsg = { id: Date.now(), from: 'foe', author: foe, text, at: nowTime() }
-    setMessages((old) => [...old, msg])
-    if (!sidebarOpen) {
-      setUnread((n) => n + 1)
-      setToast(msg)
-    }
-  }, [moves, mode, foe, sidebarOpen])
-
-  const send = (text: string) => {
-    const mine: ChatMsg = { id: Date.now(), from: 'me', author: 'Вы', text, at: nowTime() }
-    setMessages((old) => [...old, mine])
-  }
+    if (!toast) return
+    const timer = setTimeout(() => setToast(null), TOAST_FOR)
+    return () => clearTimeout(timer)
+  }, [toast])
+  const send = (text: string) => setMessages((old) => [...old, letter('me', 'Вы', text)])
   return { messages, unread, toast, send }
 }

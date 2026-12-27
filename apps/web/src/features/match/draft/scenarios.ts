@@ -81,8 +81,7 @@ export const SCENARIOS: readonly SimScenario[] = [
     id: 'play',
     mode: 'bot',
     title: 'С соперником с тропы (9×9)',
-    summary:
-      'Доска снизу во всю ширину под палец, сверху портрет, реплика и Чай/Песок/Веер, снизу прицел и Пас.',
+    summary: 'Портрет, реплики, чай, песок и веер с остатком, пас и сдача.',
     rival: 'ryoko',
     district: 'temple',
     size: 9,
@@ -92,8 +91,7 @@ export const SCENARIOS: readonly SimScenario[] = [
     id: 'b19',
     mode: 'bot',
     title: 'Полный гобан 19×19 + прицел',
-    summary:
-      'Большая доска 19×19 внизу экрана: стрелки ← ↑ ↓ → переставляют камень, кнопка подтверждает ход.',
+    summary: 'Полная доска, на которой пальцем легко промахнуться: прицел, стрелки и подтверждение.',
     rival: 'nao',
     district: 'tea',
     size: 19,
@@ -103,12 +101,9 @@ export const SCENARIOS: readonly SimScenario[] = [
     id: 'friend',
     mode: 'friend',
     title: 'С другом по ссылке (13×13)',
-    summary:
-      'Живой соперник по ссылке: таймеры, кнопка «Чат» с сообщением, «Вернуть ход», «Пас» и «Сдаться».',
+    summary: 'Живой соперник: часы, чат, просьба вернуть ход, пас и сдача.',
     rival: 'mika',
     onlineName: 'Алексей',
-    onlineRank: 'По ссылке',
-    myRank: 'Вы',
     district: 'market',
     size: 13,
     moves: MID_13,
@@ -117,7 +112,7 @@ export const SCENARIOS: readonly SimScenario[] = [
     id: 'ogs',
     mode: 'ogs',
     title: 'Онлайн OGS (19×19, рейтинг)',
-    summary: 'Партия с реальным игроком на OGS: ранги, идущие часы + бё-ёми 3×30 с, без подсказок.',
+    summary: 'Ранги, основное время и бё-ёми, чат, возврат хода с согласия соперника, без подсказок.',
     rival: 'enso',
     onlineName: 'akira_k',
     onlineRank: '8 кю',
@@ -130,8 +125,7 @@ export const SCENARIOS: readonly SimScenario[] = [
     id: 'fox',
     mode: 'fox',
     title: 'Онлайн Fox (19×19, 5 кнопок)',
-    summary:
-      'Партия на сервере Fox: быстрый отсчёт секунд бё-ёми и ряд из 5 кнопок (Сдаться, Счёт, Назад, Ничья, Пас).',
+    summary: 'Бё-ёми с первой секунды и пять кнопок Fox: сдаться, счёт, назад, ничья, пас.',
     rival: 'goro',
     onlineName: '星阵小狐',
     onlineRank: '7 кю',
@@ -160,7 +154,7 @@ export const DEFAULT_MOVES: Record<BoardSize, readonly [number, number][]> = {
 
 export const MODE_META: Record<SimMode, { label: string; foe: string; foeRank: string; myRank: string }> = {
   bot: { label: 'Бот', foe: '', foeRank: '', myRank: '' },
-  friend: { label: 'Друг', foe: 'Алексей', foeRank: 'По ссылке', myRank: 'Вы' },
+  friend: { label: 'Друг', foe: 'Алексей', foeRank: '', myRank: '' },
   ogs: { label: 'OGS', foe: 'akira_k', foeRank: '8 кю', myRank: '9 кю' },
   fox: { label: 'Fox', foe: '星阵小狐', foeRank: '7 кю', myRank: '8 кю' },
 }

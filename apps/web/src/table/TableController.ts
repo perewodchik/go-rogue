@@ -44,6 +44,8 @@ export class TableController {
   private seated: Color | null = null
   private waiting: Waiting | null = null
   private cursor: Point | null = null
+  /** Прицел поставлен и ждёт подтверждения: указатель его не сдвигает. */
+  private isPinned = false
   private pointer: Point | null = null
 
   constructor(signal: AbortSignal) {
@@ -194,6 +196,8 @@ export class TableController {
     return new Promise((resolve, reject) => {
       const give = () => {
         if (this.waiting === asked) this.waiting = null
+        if (this.isPinned) this.cursor = null
+        this.isPinned = false
         this.aim()
         this.scene?.ghost(null)
         reject(stop.reason as Error)
@@ -217,6 +221,7 @@ export class TableController {
     if (!point || !waiting) return
     this.waiting = null
     this.cursor = null
+    this.isPinned = false
     this.aim()
     this.scene?.ghost(null)
     note('stone', { point, color: waiting.color })
@@ -232,6 +237,7 @@ export class TableController {
   hover(point: Point | null): void {
     this.pointer = point
     this.aim()
+    if (this.isPinned) return
     const color = this.waiting?.color
     if (point === null) this.scene?.ghost(null)
     else if (color) this.scene?.ghost(this.stones.has(point) ? null : point, color)
@@ -249,20 +255,20 @@ export class TableController {
     this.scene?.ghost(this.cursor, this.waiting?.color ?? 'B')
     return this.cursor
   }
-  /** Ставит прицел в пункт без немедленного хода (для подтверждения кнопкой на телефоне). */
+  /** Ставит прицел и ждёт подтверждения. На занятом пункте метка видна, но ход туда не примут. */
   aimAt(point: Point | null): Point | null {
     if (!this.waiting) return null
-    const color = this.waiting.color
-    if (point && color && this.board.refusal(color, point)) return this.cursor
     this.cursor = point
-    this.scene?.ghost(point, color ?? 'B')
+    this.isPinned = !!point
+    this.scene?.ghost(point, this.waiting.color ?? 'B')
     return point
   }
   get aimed(): Point | null {
     return this.cursor
   }
   chooseCursor(): boolean {
-    this.choose(this.cursor)
-    return !!this.cursor
+    const { cursor } = this
+    this.choose(cursor)
+    return !!cursor
   }
 }

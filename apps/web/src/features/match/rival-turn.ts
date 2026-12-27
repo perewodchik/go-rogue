@@ -7,7 +7,6 @@ import { decide } from './decide.ts'
 import { lineOf } from './lines.ts'
 import type { Match } from './match.ts'
 import { threatens } from './near.ts'
-import { nameOf } from './texts.ts'
 
 export async function rivalTurn(match: Match): Promise<void> {
   match.draw()
@@ -30,7 +29,7 @@ function pass(match: Match): void {
   game.save()
   if (game.board.passes < 2)
     match.tip = i18n.now.t('{foe} пасует. Если выгодных ходов нет, пасуйте тоже.', {
-      foe: nameOf(match.rival),
+      foe: match.foeName,
     })
 }
 

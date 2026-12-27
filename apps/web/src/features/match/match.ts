@@ -8,7 +8,7 @@ import { note } from '../../platform/index.ts'
 import type { Decision, Desk, PlayOptions } from '../../table/index.ts'
 import type { Game, Help, HelpKind } from './game.ts'
 import { styleOf } from './style.ts'
-import { goalOf } from './texts.ts'
+import { goalOf, nameOf } from './texts.ts'
 
 export type PlayButton = HelpKind | 'pass' | 'resign' | 'stay' | 'flag'
 /** Чем кончилось. */
@@ -76,6 +76,9 @@ export class Match {
 
   get rival(): PersonId {
     return this.game.terms.rival
+  }
+  get foeName(): string {
+    return this.game.terms.foeName ?? nameOf(this.rival)
   }
   get table() {
     return this.desk.table

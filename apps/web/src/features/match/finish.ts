@@ -44,7 +44,7 @@ export function finishMatch(match: Match, score: Score | null): Outcome {
     return {
       ...outcome,
       handicap: '',
-      note: won ? nextNote(getSaved(), terms.rival) : undefined,
+      note: won && !terms.foeName ? nextNote(getSaved(), terms.rival) : undefined,
       signed: false,
       cleared: false,
     }
@@ -79,7 +79,7 @@ function resultOf({ game, ending }: Match, score: Score | null) {
 
 /** Итог словами: его читают и в истории партий, поэтому лежит ключ и значения. */
 function sumOf({ game, ending, rival }: Match, score: Score | null, won: boolean): Message {
-  const foe = people[rival].name
+  const foe = game.terms.foeName ?? people[rival].name
   if (score) return { t: 'Вы {a}, {foe} {b}', v: { a: score[game.me].all, foe, b: score[game.rival].all } }
   if (ending === 'flag') return { t: 'Вы сдались' }
   if (ending === 'resign') return { t: '{foe} сдаётся', v: { foe } }

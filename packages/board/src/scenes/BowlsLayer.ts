@@ -7,6 +7,9 @@ import type { Bowls } from './types.ts'
 type Place = [x: number, y: number]
 type Who = 'me' | 'foe'
 
+/** Доска ближе к краю: чаша вышла бы с пуговицу. */
+const LEAST_ROOM = 100
+
 export class BowlsLayer {
   readonly canvas = document.createElement('canvas')
   private readonly host: HTMLElement
@@ -26,7 +29,8 @@ export class BowlsLayer {
 
   /** На узком окне чашам нет места. */
   private get fits(): boolean {
-    return this.host.clientWidth > 1100 && this.host.clientHeight > 640
+    const { clientWidth, clientHeight } = this.host
+    return clientWidth > 1100 && clientHeight > 640 && this.seat.offsetLeft >= LEAST_ROOM
   }
   private layout() {
     const { offsetLeft } = this.seat

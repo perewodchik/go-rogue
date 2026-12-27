@@ -1,0 +1,444 @@
+/* Шапка, игроки и середина. На высоком окне это отдельные карточки, на широком они лежат на листе. */
+.head {
+  grid-area: head;
+  display: grid;
+  flex: none;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: var(--s-8);
+}
+
+.twoKeys {
+  grid-template-columns: 44px minmax(0, 1fr) 44px 44px;
+}
+
+.head p {
+  min-width: 0;
+  padding: var(--s-2) var(--s-14) var(--s-4);
+  border-radius: var(--r-16);
+  background: var(--paper);
+  line-height: 1.2;
+}
+
+.head :is(p b, p small) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.head p b {
+  font-size: var(--t-small);
+  font-weight: 800;
+}
+
+.head p small {
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.headButton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-16);
+  background: var(--paper);
+  transition: background var(--time-hover);
+}
+
+.headButton:hover {
+  background: var(--paper2);
+}
+
+.headButton svg {
+  width: 24px;
+  height: 24px;
+}
+
+.headButton b {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-12);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--t-caption);
+  line-height: 20px;
+  text-align: center;
+}
+
+.plates {
+  grid-area: plates;
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-8);
+  container-type: inline-size;
+}
+
+.plate {
+  display: grid;
+  grid-template:
+    'stone name time' auto
+    'stone facts extra' auto / auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--s-8);
+  min-height: 52px;
+  padding: var(--s-6) var(--s-12);
+  border-radius: var(--r-16);
+  background: var(--paper);
+  line-height: 1.2;
+  box-shadow: inset 0 0 0 var(--ring-2) var(--line);
+  transition: box-shadow var(--time-hover);
+}
+
+.active {
+  box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
+}
+
+.plate .stone {
+  --stone: 26px;
+
+  grid-area: stone;
+}
+
+.plate > b {
+  grid-area: name;
+  overflow: hidden;
+  font-size: var(--t-ui);
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.plate time {
+  grid-area: time;
+  font: 800 var(--t-body) / 1.2 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.hurry time {
+  color: var(--bad);
+}
+
+.plate :is(em, small, .facts) {
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-style: normal;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Без часов вместо них стоит чей ход, во второй строке. */
+.plate em {
+  grid-area: extra;
+}
+
+.plate small {
+  grid-area: extra;
+  font-variant-numeric: tabular-nums;
+}
+
+.facts {
+  grid-area: facts;
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  min-width: 0;
+}
+
+.facts > span:first-child:not(.taken) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.taken {
+  --stone: 13px;
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s-4);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* Середина забирает всё, что осталось. Её содержимое лежит поверх, поэтому доску не двигает. */
+.middle {
+  position: relative;
+  grid-area: middle;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--s-8);
+  min-width: 0;
+  min-height: 48px;
+  padding: var(--s-4);
+  border-radius: var(--r-20);
+  background: var(--paper);
+  contain: size;
+}
+
+.middle[data-talk] {
+  contain: none;
+  container-type: inline-size;
+}
+
+/* Место на две строки есть всегда. */
+.status.status {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-height: 40px;
+  margin: 0;
+  padding: var(--s-2) var(--s-12);
+  background: none;
+  box-shadow: none;
+  color: var(--ink);
+  font-size: var(--t-small);
+  line-height: 1.2;
+}
+
+.status.status::before {
+  display: none;
+}
+
+.status:only-child {
+  flex: 1;
+}
+
+.middle:has(.face) {
+  flex-direction: row;
+  align-items: stretch;
+  gap: var(--s-12);
+}
+
+.face {
+  position: relative;
+  flex: 0 0 38%;
+  max-width: 200px;
+  overflow: hidden;
+  border-radius: var(--r-16);
+  background: var(--c);
+}
+
+.face img {
+  position: absolute;
+  top: var(--s-6);
+  left: 50%;
+  height: max(100%, 170px);
+  translate: -50% 0;
+}
+
+.said.said {
+  flex: 1;
+  padding-inline: var(--s-14);
+  font-size: var(--t-body);
+  line-height: 1.35;
+}
+
+.talk {
+  display: grid;
+  align-content: center;
+  gap: var(--s-6);
+  min-height: 100%;
+  max-height: 46dvh;
+  padding: var(--s-8) var(--s-12);
+  overflow: hidden auto;
+  font-size: var(--t-small);
+  line-height: 1.35;
+}
+
+.talk h2 {
+  font-size: var(--t-title-s);
+}
+
+.talk p {
+  text-wrap: pretty;
+}
+
+.sum {
+  font-weight: 800;
+}
+
+/* Лицо у итога стоит только на листе, где для него есть высота. */
+.middle[data-talk] .face {
+  display: none;
+}
+
+@container (max-width: 320px) {
+  .talk {
+    padding-inline: var(--s-6);
+    letter-spacing: -0.04em;
+  }
+
+  .talk table :is(th, td) {
+    padding-left: var(--s-4);
+    font-size: var(--t-caption);
+  }
+}
+
+/* Маленький телефон: пока считают, игроки уже есть в таблице. */
+@media (max-aspect-ratio: 23/20) and (max-height: 800px) {
+  .plates:has(+ [data-talk]) {
+    display: none;
+  }
+}
+
+/* Узкие дощечки: поля и камень меньше, чтобы имя и сила читались целиком. */
+@container (max-width: 380px) {
+  .plate.plate {
+    column-gap: var(--s-6);
+    padding-inline: var(--s-8);
+  }
+
+  .plate .stone {
+    --stone: 20px;
+  }
+
+  .plate > b {
+    font-size: var(--t-small);
+  }
+
+  .plate time {
+    font-size: var(--t-ui);
+  }
+
+  .facts {
+    gap: var(--s-6);
+  }
+}
+
+@container (max-width: 320px) {
+  .plate.plate {
+    column-gap: var(--s-4);
+    padding-inline: var(--s-6);
+  }
+
+  .plate .stone {
+    --stone: 16px;
+  }
+
+  .facts,
+  .taken {
+    gap: var(--s-2);
+  }
+
+  .plate :is(small, .facts) {
+    letter-spacing: -0.03em;
+  }
+}
+
+@media (max-aspect-ratio: 23/20) {
+  .head :is(p, .headButton),
+  .plate,
+  .middle {
+    --own-lift: 0 var(--lift-3) 0 var(--edge);
+
+    box-shadow: var(--own-lift);
+  }
+
+  .active {
+    box-shadow:
+      inset 0 0 0 var(--ring-3) var(--accent),
+      var(--own-lift);
+  }
+}
+
+@media (min-aspect-ratio: 23/20) {
+  .head p {
+    padding-inline: var(--s-4);
+  }
+
+  .headButton {
+    background: var(--paper2);
+  }
+
+  .headButton:hover {
+    background: var(--line);
+  }
+
+  .plate {
+    padding-inline: var(--s-10);
+  }
+
+  .middle {
+    padding: 0;
+  }
+
+  .status.status {
+    min-height: 48px;
+    border-radius: var(--r-16);
+    background: var(--paper2);
+  }
+
+  .talk {
+    max-height: 100%;
+    padding-inline: var(--s-4);
+  }
+
+  .middle[data-talk] {
+    min-height: 0;
+  }
+}
+
+/* На листе хватает высоты: лицо сверху, слова под ним. */
+@media (min-aspect-ratio: 23/20) and (height > 560px) {
+  .plate {
+    min-height: 60px;
+  }
+
+  .middle:has(.face) {
+    flex-direction: column;
+  }
+
+  .face {
+    flex: 1 1 0;
+    max-width: none;
+    border-radius: var(--r-20);
+  }
+
+  .face img {
+    top: max(4px, calc(100% - 480px));
+    height: clamp(150px, 100%, 480px);
+  }
+
+  .said.said {
+    flex: none;
+    min-height: 68px;
+    padding-inline: var(--s-14);
+  }
+
+  .talk {
+    font-size: var(--t-ui);
+  }
+
+  .middle[data-talk] .face {
+    display: block;
+    min-height: 0;
+  }
+
+  .face + .talk {
+    flex: none;
+    min-height: 0;
+  }
+}
+
+/* Телефон на боку: листу дорога каждая строка. */
+@media (min-aspect-ratio: 23/20) and (max-height: 560px) {
+  .plate {
+    min-height: 46px;
+    padding-block: var(--s-4);
+  }
+
+  .status.status {
+    min-height: 40px;
+  }
+}

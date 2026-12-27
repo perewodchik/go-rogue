@@ -369,6 +369,22 @@
   }
 }
 
+/* Симуляция партии: слева от доски место есть только там, где стоят чаши. */
+.atSim .opener {
+  right: auto;
+  left: var(--side);
+}
+
+@media not ((min-width: 1240px) and (height > 560px) and (min-aspect-ratio: 8/5)) {
+  .feedback.atSim {
+    --above: 24px;
+  }
+
+  .atSim .opener {
+    display: none;
+  }
+}
+
 @media (hover: none) {
   .feedback kbd {
     display: none;

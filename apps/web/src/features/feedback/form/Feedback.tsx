@@ -28,6 +28,8 @@ function onF2(event: KeyboardEvent): void {
 export function Feedback({ sectionName }: { sectionName(id: string): string | undefined }) {
   const { t } = useI18n()
   const isAtTable = usePlace(({ activity }) => !!activity)
+  /** Симуляция партии открыта адресом, а не занятием, но стол там такой же. */
+  const isAtSim = usePlace(({ route }) => route.screen === 'dev' && route.tool === 'match' && !!route.page)
   const isOnTrail = usePlace(({ activity, route }) => !activity && route.screen === 'trail')
   /** На телефоне кнопка летает только над тропой, на остальных экранах его трясут. */
   const isPhone = useMedia('(max-width: 760px)')
@@ -40,7 +42,12 @@ export function Feedback({ sectionName }: { sectionName(id: string): string | un
   useEffect(() => onShake(openForm), [])
   return (
     <div
-      className={cx(styles['feedback'], isAtTable && styles['atTable'], !hasOpener && styles['alone'])}
+      className={cx(
+        styles['feedback'],
+        isAtTable && styles['atTable'],
+        isAtSim && styles['atSim'],
+        !hasOpener && styles['alone'],
+      )}
       data-noshot
       data-own-escape
     >

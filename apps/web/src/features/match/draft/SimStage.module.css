@@ -1,487 +1,173 @@
 /*
- * Полноэкранный стол симуляции партии.
- * Десктоп (ландшафт > 900px): расширенный правый лист (460px/520px) со встроенным чатом, без клавиатуры.
- * Телефон и узкие/квадратные окна (<= 900px или max-aspect-ratio: 1/1): доска снизу во всю ширину.
+ * Стол симуляции. Две раскладки, порог один:
+ * широкое окно: доска во всю высоту, справа лист;
+ * высокое и почти квадратное: доска во всю ширину, над ней игроки, под ней кнопки.
+ * Место доске отдаёт сетка (.slot), остаток забирает середина листа, поэтому дыр и наложений нет.
+ * --m поля, --panel ширина листа, --side сторона доски, --bowls место под чаши.
  */
 .stage {
-  --gap: 24px;
-  --low: 24px;
-  --sheet: 460px;
-  --pad: 24px;
-  --board-inset: 30px calc(var(--sheet) + var(--gap) * 2) 30px 168px;
+  --m: 8px;
+  --gap: var(--s-8);
+  /* Маленький планшет: как лёжа, во всю короткую сторону с полями. */
+  --lap: min((100vw - 2 * var(--m)) * 1.036, max(560px, 100vw - 32px));
 
   position: fixed;
   inset: 0;
   z-index: var(--z-stage);
-  overflow: hidden;
+  overflow: clip;
   background: var(--ground2);
   color: var(--ink);
   user-select: none;
   -webkit-touch-callout: none;
 }
 
-.sceneBox {
+.frame {
   position: absolute;
   inset: 0;
+  z-index: var(--z-sheet);
+  display: grid;
+  grid-template:
+    'head' auto
+    'plates' auto
+    'middle' minmax(min-content, 1fr)
+    'slot' minmax(0, var(--lap))
+    'keys' auto
+    'aim' auto / minmax(0, 1fr);
+  gap: var(--gap);
+  padding: var(--m) var(--m) calc(var(--m) + var(--s-6) + var(--home));
+  pointer-events: none;
 }
 
-.leave,
-.look {
+.slot {
+  grid-area: slot;
+  min-height: 0;
+}
+
+.panel {
+  display: contents;
+}
+
+.panel > * {
+  pointer-events: auto;
+}
+
+.toast {
   position: absolute;
-  left: 24px;
-  z-index: var(--z-corner);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-8);
-  min-height: 46px;
-  padding: var(--s-8) var(--s-20) var(--s-8) var(--s-14);
-  border-radius: var(--r-16);
-  background: var(--paper);
-  color: var(--ink);
-  font-weight: 800;
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
-}
-
-.leave {
-  top: 24px;
-}
-
-.look {
-  bottom: 24px;
-}
-
-.leave svg,
-.look svg {
-  width: 22px;
-  height: 22px;
-}
-
-.leave:hover,
-.look:hover {
-  background: var(--paper2);
-}
-
-/* Правый лист на десктопе: компактные игроки, чипы, встроенный чат на всю высоту и кнопки внизу. */
-.deskSheet {
-  gap: var(--s-12);
-}
-
-.deskChat {
-  display: flex;
-  flex: 1 1 0;
-  min-height: 180px;
-}
-
-/* Новые компактные карточки игроков: всегда показывают имя, ранг, пленников и время без скачков. */
-.mPlates {
+  top: 60px;
+  right: var(--m);
+  z-index: var(--z-tray);
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--s-8);
-}
-
-.mPlate {
-  display: grid;
-  gap: var(--s-4);
-  padding: var(--s-8) var(--s-10);
-  border-radius: var(--r-16);
-  background: var(--paper2);
-  box-shadow: inset 0 0 0 var(--ring-2) var(--line);
-}
-
-.mActive {
+  gap: var(--s-2);
+  max-width: min(320px, 84vw);
+  padding: var(--s-10) var(--s-14);
+  border-radius: var(--r-16) var(--r-6) var(--r-16) var(--r-16);
   background: var(--paper);
-  box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
-}
-
-.mTop {
-  --stone: 20px;
-
-  display: flex;
-  align-items: center;
-  gap: var(--s-6);
-  min-width: 0;
-}
-
-.mTop b {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
   font-size: var(--t-small);
-  font-weight: 800;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.3;
+  text-align: left;
+  box-shadow:
+    0 0 0 var(--ring-3) var(--accent),
+    0 var(--lift-5) 0 var(--edge);
 }
 
-.mTop time {
-  flex: none;
-  font-size: var(--t-body);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-.mLow .mTop time {
-  color: var(--danger);
-}
-
-.mStat {
-  flex: none;
-  color: var(--soft);
-  font-size: var(--t-caption);
-  font-style: normal;
-  font-weight: 700;
-}
-
-.mSub {
-  display: flex;
-  align-items: center;
-  gap: var(--s-8);
-  color: var(--soft);
-  font-size: var(--t-caption);
-  font-weight: 700;
-  line-height: 1.1;
-}
-
-.mSub > span:first-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.mCap {
-  --stone: 12px;
-
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  gap: var(--s-4);
-  color: var(--ink);
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-.mSub small {
-  flex: none;
-  margin-left: auto;
-  font-size: var(--t-caption);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Клавиатура ← ↑ ↓ → для переставления камня и кнопка подтверждения хода (только телефон). */
-.aimBar {
-  display: flex;
-  align-items: center;
-  gap: var(--s-8);
-}
-
-.dpad {
-  display: grid;
-  grid-auto-columns: 42px;
-  grid-auto-flow: column;
-  gap: var(--s-4);
-}
-
-.dpad button {
-  display: grid;
-  place-items: center;
-  height: 46px;
-  border-radius: var(--r-12);
-  background: var(--paper);
-  color: var(--ink);
-  font-size: var(--t-lead);
-  font-weight: 800;
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
-}
-
-.dpad button:active:not(:disabled) {
-  transform: translateY(2px);
-  box-shadow: 0 var(--lift-1) 0 var(--edge);
-}
-
-.dpad button:disabled {
-  opacity: 0.45;
-  box-shadow: none;
-}
-
-.confirmBtn {
-  flex: 1;
-  min-width: 0;
-  min-height: 46px;
-  padding: var(--s-8) var(--s-12);
-  border-radius: var(--r-12);
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-size: var(--t-ui);
-  font-weight: 800;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  box-shadow: 0 var(--lift-4) 0 var(--accent-2);
-}
-
-.confirmBtn:active:not(:disabled) {
-  transform: translateY(2px);
-  box-shadow: 0 var(--lift-1) 0 var(--accent-2);
-}
-
-.confirmBtn:disabled {
-  background: var(--paper);
-  color: var(--soft);
-  box-shadow: none;
-}
-
-.actions {
-  display: grid;
-  grid-auto-columns: 1fr;
-  grid-auto-flow: column;
-  gap: var(--s-8);
-  width: 100%;
-}
-
-.confirmRow {
-  display: grid;
-  grid-template-columns: minmax(76px, 1fr) 2.2fr;
-  gap: var(--s-8);
-  width: 100%;
-}
-
-@media (min-width: 1560px) and (min-height: 900px) {
+/* Планшет стоя: доска той же величины, что и лёжа, а кнопки и прицел в одном ряду. */
+@media (min-width: 761px) and (max-aspect-ratio: 23/20) {
   .stage {
-    --sheet: 500px;
-    --pad: 28px;
+    --m: 16px;
+    --gap: var(--s-10);
+    --lap: calc(100vw - 2 * var(--m));
+  }
+
+  .frame {
+    grid-template:
+      'head head' auto
+      'plates plates' auto
+      'middle middle' minmax(min-content, 1fr)
+      'slot slot' minmax(0, var(--lap))
+      'aim keys' auto / minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  /* Прицела нет: кнопкам весь ряд. */
+  .frame:not(:has([data-aim])) {
+    grid-template:
+      'head' auto
+      'plates' auto
+      'middle' minmax(min-content, 1fr)
+      'slot' minmax(0, var(--lap))
+      'keys' auto / minmax(0, 1fr);
   }
 }
 
-/* Планшет в альбоме (iPad Pro 13" 4:3 и похожие): убираем широкое левое поле, чтобы доска стала максимальной. */
-@media (min-width: 901px) and (max-aspect-ratio: 145/100) {
+@media (min-aspect-ratio: 23/20) {
   .stage {
-    --gap: 16px;
-    --low: 16px;
-    --sheet: 396px;
-    --pad: 20px;
-    --board-inset: 72px calc(var(--sheet) + var(--gap) * 2) 72px 16px;
+    --m: clamp(8px, 2dvh, 22px);
+    --least: clamp(272px, 26vw, 340px);
+    --bowls: 0px;
+    --most: 440px;
+    --side: min((100dvh - 2 * var(--m)) / 1.036, 100vw - var(--least) - 3 * var(--m));
+    --panel: clamp(var(--least), 100vw - var(--side) - 3 * var(--m) - var(--bowls), var(--most));
   }
 
-  .leave {
-    top: 16px;
-    left: 16px;
-  }
-
-  .look {
-    bottom: 16px;
-    left: 16px;
-  }
-}
-
-@media (max-width: 1239px) {
-  .stage {
-    --gap: 16px;
-    --low: 16px;
-    --sheet: 372px;
-    --pad: 20px;
-    --board-inset: 72px calc(var(--sheet) + var(--gap) * 2) 72px 16px;
-  }
-
-  .leave {
-    top: 16px;
-    left: 16px;
-  }
-
-  .look {
-    bottom: 16px;
-    left: 16px;
-  }
-}
-
-/* Телефон, планшет и любые узкие/квадратные окна: чистая вертикальная раскладка без скролла и наложений. */
-@media (max-width: 900px), (max-aspect-ratio: 1/1) {
-  .stage {
-    --top-bar: 50px;
-    --dock: calc(62px + var(--home));
-    --upper-room: 184px;
-    --side: min(100vw, calc((100dvh - var(--top-bar) - var(--upper-room) - var(--dock)) / 1.036));
-    --board-inset: auto auto var(--dock) calc(50% - var(--side) / 2);
-    --board-width: var(--side);
-    --board-height: calc(var(--side) * 1.036);
-  }
-
-  .phoneTop {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: var(--z-corner);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-8);
-    height: var(--top-bar);
-    padding: var(--s-6) var(--s-8) 0;
-  }
-
-  .topBtn {
-    position: relative;
-    display: inline-flex;
-    flex: none;
-    align-items: center;
+  .frame {
+    grid-template: 'bowls slot panel' minmax(0, 1fr) / var(--bowls) var(--side) var(--panel);
     justify-content: center;
-    gap: var(--s-6);
-    min-width: 42px;
-    height: 42px;
-    padding: 0 var(--s-12);
-    border-radius: var(--r-16);
-    background: var(--paper);
-    color: var(--ink);
-    font-size: var(--t-small);
-    font-weight: 800;
-    box-shadow: 0 var(--lift-3) 0 var(--edge);
+    column-gap: 0;
+    padding: var(--m);
   }
 
-  .topBtn svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  /* Кнопка «Чат» всегда фиксированной ширины, бейдж висит в углу и не меняет размер кнопки. */
-  .chatBtn {
-    width: 92px;
-    padding: 0 var(--s-10);
-  }
-
-  .unreadBadge {
-    position: absolute;
-    top: -4px;
-    right: -4px;
-    min-width: 20px;
-    height: 20px;
-    padding: 0 var(--s-4);
-    border-radius: var(--r-round);
-    background: var(--accent);
-    color: var(--accent-ink);
-    font-size: var(--t-caption);
-    line-height: 20px;
-    text-align: center;
-    box-shadow: 0 0 0 2px var(--paper);
-  }
-
-  .topInfo {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    color: var(--ink);
-    font-size: var(--t-small);
-    font-weight: 800;
-    text-align: center;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    opacity: 0.85;
-  }
-
-  .topRight {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: var(--s-6);
-  }
-
-  .chatToast {
-    position: absolute;
-    top: 58px;
-    right: var(--s-8);
-    z-index: var(--z-tray);
-    display: grid;
-    gap: var(--s-2);
-    max-width: min(300px, 84vw);
-    padding: var(--s-10) var(--s-14);
-    border-radius: var(--r-16) var(--r-6) var(--r-16) var(--r-16);
-    background: var(--paper);
-    font-size: var(--t-small);
-    line-height: 1.3;
-    text-align: left;
-    box-shadow:
-      0 0 0 var(--ring-3) var(--accent),
-      0 var(--lift-5) 0 var(--edge);
-  }
-
-  .upperCard {
-    position: absolute;
-    right: var(--s-8);
-    bottom: calc(var(--dock) + var(--side) * 1.036 + 8px);
-    left: var(--s-8);
-    z-index: var(--z-sheet);
+  .panel {
+    grid-area: panel;
     display: flex;
     flex-direction: column;
-    gap: var(--s-6);
-    max-width: min(var(--side), 640px);
-    max-height: calc(100dvh - var(--top-bar) - var(--dock) - var(--side) * 1.036 - 12px);
-    margin: 0 auto;
-    padding: var(--s-8) var(--s-12);
-    overflow-y: auto;
-    border-radius: var(--r-20);
+    gap: var(--gap);
+    min-height: 0;
+    margin-left: var(--m);
+    margin-right: calc(-1 * var(--m));
+    padding: var(--s-14);
+    border-radius: var(--r-24);
     background: var(--paper);
-    box-shadow: 0 var(--lift-4) 0 var(--edge);
+    box-shadow: 0 var(--lift-7) 0 var(--edge);
+    pointer-events: auto;
   }
 
-  .statusRow {
-    display: flex;
-    align-items: stretch;
-    gap: var(--s-8);
+  .toast {
+    top: calc(var(--m) + 66px);
+    right: calc(var(--m) + var(--s-14));
+  }
+}
+
+@media (min-aspect-ratio: 23/20) and (height > 560px) {
+  .stage {
+    --gap: var(--s-12);
   }
 
-  .statusRow > :first-child {
-    flex: 1;
-    min-width: 0;
+  .panel {
+    padding: var(--s-16);
+  }
+}
+
+/* Компьютер: слева от доски помещаются чаши со снятыми камнями. */
+@media (min-width: 1240px) and (height > 560px) and (min-aspect-ratio: 8/5) {
+  .stage {
+    --bowls: 132px;
+  }
+}
+
+@media (min-width: 1560px) and (min-height: 900px) and (min-aspect-ratio: 8/5) {
+  .stage {
+    --bowls: 172px;
+    --most: 500px;
+  }
+}
+
+/* Телефон на боку. */
+@media (min-aspect-ratio: 23/20) and (max-height: 560px) {
+  .stage {
+    --gap: var(--s-6);
   }
 
-  .statusRow > button {
-    --secondary-height: 44px;
-    --secondary-pad: var(--s-12);
-
-    flex: none;
-    min-width: 72px;
-  }
-
-  .botHead {
-    --portrait: 38px;
-
-    display: flex;
-    align-items: center;
-    gap: var(--s-8);
-    min-width: 0;
-  }
-
-  .botHead b {
-    margin-right: auto;
-    font: 800 var(--t-body) / 1.15 var(--font-display);
-  }
-
-  .phoneDock {
-    --secondary-paper: var(--paper);
-    --secondary-height: 46px;
-    --primary-height: 46px;
-    --secondary-lift: 0 var(--lift-4) 0 var(--edge);
-
-    position: absolute;
-    right: var(--s-8);
-    bottom: calc(var(--s-8) + var(--home));
-    left: var(--s-8);
-    z-index: var(--z-corner);
-    max-width: min(var(--side), 640px);
-    margin: 0 auto;
-  }
-
-  .talkUpper {
-    justify-content: flex-start;
-  }
-
-  .talkWords {
-    display: grid;
-    gap: var(--s-4);
-  }
-
-  .talkWords h2 {
-    font-size: var(--t-lead);
-  }
-
-  .talkWords p {
-    font-size: var(--t-small);
-    line-height: 1.3;
+  .panel {
+    padding: var(--s-8);
+    border-radius: var(--r-20);
   }
 }
