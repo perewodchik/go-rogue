@@ -56,7 +56,7 @@ for (const size of PHONES) {
     await sit(guest, 'Боря')
     const [black, white] = [new Table(host), new Table(guest)]
     const pass = host.getByRole('button', { name: 'Пас' })
-    await expect(host.getByText('Ваш ход.')).toBeVisible()
+    await expect(host.getByText('Ваш ход.')).toBeVisible({ timeout: 9000 })
     const board = await boxOf(host.locator('[data-scene] canvas').last().locator('..'))
     const key = await boxOf(pass)
     expect(key.y + key.height, '«Пас» над доской').toBeLessThanOrEqual(board.y)

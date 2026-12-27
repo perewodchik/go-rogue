@@ -5,7 +5,6 @@ import { OGS, errorText, ServerError } from '../../../platform/index.ts'
 import { canLogin, isFramed, isSafeSite, login } from '../core/login.ts'
 import { useOgs } from '../core/session.ts'
 import styles from './LoginCard.module.css'
-import pane from './OgsPane.module.css'
 
 /** Предложение войти. Без аккаунта на OGS можно только смотреть. */
 export function LoginCard() {
@@ -36,7 +35,7 @@ export function LoginCard() {
     return <LoginForm />
   }
   return (
-    <Card className={pane['card']}>
+    <Card className={styles['card']}>
       <h1>{t('Партия с живым человеком')}</h1>
       <p>{t('Играем через OGS, это бесплатный сервер online-go.com. Войдите логином и паролем OGS.')}</p>
       {ways()}
@@ -67,7 +66,7 @@ function LoginForm() {
     })
   }
   return (
-    <form ref={form} className={pane['card']} noValidate onSubmit={(event) => void submit(event)}>
+    <form ref={form} className={styles['card']} noValidate onSubmit={(event) => void submit(event)}>
       {warning && (
         <NoteBox small tone="bad" role="alert">
           {warning}

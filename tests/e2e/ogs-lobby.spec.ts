@@ -1,4 +1,4 @@
-// Новая страница OGS из «Разработки»: заявки людей, своя заявка и боты с настройками.
+// Вкладка «OGS»: заявки людей, своя заявка и боты с настройками.
 import type { Page } from '@playwright/test'
 import { expect, test } from '../support/fixtures.ts'
 import { keepFonts, prepare } from '../support/browser.ts'
@@ -12,7 +12,7 @@ async function enter(page: Page, site: string, isLogged = true): Promise<FakeOgs
   await prepare(page, { lang: 'ru' })
   if (isLogged)
     await page.addInitScript((kept) => localStorage.setItem('tropa.ogs', kept), JSON.stringify(LOGGED))
-  await page.goto(`${site}?debug=1#dev/play/ogs`)
+  await page.goto(`${site}#play/live`)
   return ogs
 }
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name })
@@ -89,7 +89,7 @@ test('вызов по нику: сначала видно, кого зовём, 
   await expect(button(page, 'Сначала найдите игрока')).toBeDisabled()
   await call.getByLabel('Ник на OGS').fill('nobody')
   await call.getByRole('button', { name: 'Найти' }).click()
-  await expect(page.getByText('Такого ника на OGS нет.')).toBeVisible()
+  await expect(page.getByText('Такого ника на OGS нет')).toBeVisible()
   await call.getByLabel('Ник на OGS').fill('boris')
   await call.getByLabel('Ник на OGS').press('Enter')
   await call.getByRole('button', { name: 'Позвать Boris' }).click()

@@ -1,4 +1,4 @@
-// Вкладка «Партия»: соперники, условия свободной партии, ожидающие партии и разделы.
+// Вкладка «Партия»: соперники, условия свободной партии, начатые партии и разделы.
 import type { Page } from '@playwright/test'
 import { openGame } from '../support/bot.ts'
 import { expect, test } from '../support/fixtures.ts'
@@ -9,39 +9,32 @@ import { Table } from '../support/table.ts'
 const main = (page: Page) => page.getByRole('main')
 const pick = (page: Page, row: string, name: string) =>
   main(page).getByRole('radiogroup', { name: row }).getByRole('radio', { name, exact: true })
+const handicap = (page: Page) => main(page).getByRole('group', { name: 'Фора' })
+const more = async (page: Page, times: number) => {
+  for (let i = 0; i < times; i++) await handicap(page).getByRole('button', { name: 'Больше' }).click()
+}
 const FAR = progressAt(30, 1)
 
-test('П-12 цвет и фора: пояснение меняется вместе с выбором', async ({ open }) => {
+test('П-12 с форой жребия нет, а на 9×9 лишняя фора убирается', async ({ open }) => {
   const page = await open({ hash: 'play', state: FAR })
-  const says = (text: string) => expect(main(page).getByText(text)).toBeVisible()
-  await says('Вы ходите первыми, поэтому соперник получает 6,5 очка коми.')
-  await pick(page, 'Ваш цвет', 'Белые').click()
-  await says('Вы ходите вторыми и получаете за это 6,5 очка коми.')
-  await pick(page, 'Фора', '1').click()
-  await says('Соперник ходит первым, а коми всего 0,5. Камень заранее не ставится.')
-  await pick(page, 'Фора', '3').click()
-  await says('3 камня соперника уже стоят на доске, первыми ходите вы. Коми 0,5.')
-  await pick(page, 'Ваш цвет', 'Чёрные').click()
-  await says('3 ваших камня уже стоят на доске, первым ходит соперник. Коми 0,5.')
-  await expect(pick(page, 'Фора', '3')).toHaveAttribute('aria-checked', 'true')
-})
-
-test('П-12 на 13×13 больше форы, на 9×9 лишняя убирается', async ({ open }) => {
-  const page = await open({ hash: 'play', state: FAR })
-  await expect(pick(page, 'Фора', '6')).toHaveCount(0)
+  await pick(page, 'Цвет', 'Жребий').click()
   await pick(page, 'Доска', '13×13').click()
-  await pick(page, 'Фора', '9').click()
+  await more(page, 9)
+  await expect(handicap(page)).toContainText('9 камней')
+  await expect(pick(page, 'Цвет', 'Жребий')).toBeDisabled()
+  await expect(pick(page, 'Цвет', 'Чёрные')).toBeChecked()
   await pick(page, 'Доска', '9×9').click()
-  await expect(pick(page, 'Фора', '5')).toHaveAttribute('aria-checked', 'true')
+  await expect(handicap(page)).toContainText('5 камней')
+  await expect(handicap(page).getByRole('button', { name: 'Больше' })).toBeDisabled()
 })
 
 test('П-12 партия открывается с выбранными условиями', async ({ open }) => {
   const page = await open({ hash: 'play', state: FAR, hurry: 8 })
-  await main(page).getByRole('button', { name: 'Горо' }).click()
-  await expect(main(page).getByRole('heading', { level: 1, name: 'Горо' })).toBeVisible()
+  await main(page).getByRole('radio', { name: /^Горо/ }).click()
+  await expect(main(page).getByRole('heading', { level: 2, name: 'Горо' })).toBeVisible()
   await pick(page, 'Доска', '13×13').click()
-  await pick(page, 'Ваш цвет', 'Белые').click()
-  await pick(page, 'Фора', '2').click()
+  await pick(page, 'Цвет', 'Белые').click()
+  await more(page, 2)
   await main(page).getByRole('button', { name: 'Сесть за доску' }).click()
   const table = new Table(page)
   await expect(table.sheet.getByText('Горо', { exact: true }).first()).toBeVisible()
@@ -52,30 +45,34 @@ test('П-12 партия открывается с выбранными усло
 
 test('П-11 партия ждёт на вкладке и продолжается оттуда', async ({ open }) => {
   const page = await open({ hash: 'play', state: { ...FAR, open: { goro: savedGame(OPEN.goro) } } })
-  await main(page)
-    .getByRole('button', { name: /Горо ждёт за доской/ })
-    .click()
+  const waiting = main(page).getByRole('region', { name: 'Продолжить' })
+  await waiting.getByRole('button', { name: /^Горо.*Ваш ход/ }).click()
   await expect(new Table(page).sheet.getByText('Продолжаем с хода 9.')).toBeVisible()
 })
 
 test('кого ещё не встретили, за доску не посадить', async ({ open }) => {
   const page = await open({ hash: 'play', state: progressAt(0, 1) })
-  await expect(main(page).getByRole('button', { name: 'Фуми' })).toBeDisabled()
-  await expect(main(page).getByRole('button', { name: 'Виктор' })).toBeDisabled()
+  await expect(main(page).getByRole('radio', { name: /^Фуми/ })).toBeDisabled()
+  await expect(main(page).getByRole('radio', { name: /^Виктор/ })).toBeDisabled()
 })
 
-test('разделы меняют адрес, «Назад» возвращает к соперникам', async ({ open }) => {
+test('соперник из адреса уже выбран', async ({ open }) => {
+  const page = await open({ hash: 'play/goro', state: FAR })
+  await expect(main(page).getByRole('radio', { name: /^Горо/ })).toBeChecked()
+  await page.evaluate(() => (location.hash = 'play/mika'))
+  await expect(main(page).getByRole('radio', { name: /^Мика/ })).toBeChecked()
+})
+
+test('разделы меняют адрес, «Назад» возвращает к прежнему', async ({ open }) => {
   const page = await open({ hash: 'play', state: FAR })
-  await main(page).getByRole('tab', { name: 'С другом' }).click()
+  const tab = (name: RegExp) => main(page).getByRole('tab', { name })
+  await tab(/^С другом/).click()
   await expect(page).toHaveURL(/#play\/friend$/)
-  await expect(main(page).getByRole('tab', { name: 'С другом' })).toHaveAttribute('aria-selected', 'true')
-  await main(page).getByRole('tab', { name: 'OGS', exact: true }).click()
+  await expect(tab(/^С другом/)).toHaveAttribute('aria-selected', 'true')
+  await tab(/^OGS/).click()
   await expect(page).toHaveURL(/#play\/live$/)
-  await main(page).getByRole('tab', { name: 'Соперники' }).click()
+  await tab(/^Соперники/).click()
   await expect(page).toHaveURL(/#play$/)
   await page.goBack()
-  await expect(main(page).getByRole('tab', { name: 'OGS', exact: true })).toHaveAttribute(
-    'aria-selected',
-    'true',
-  )
+  await expect(tab(/^OGS/)).toHaveAttribute('aria-selected', 'true')
 })

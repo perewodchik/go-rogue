@@ -97,7 +97,10 @@ export class Past {
 }
 
 function flawText(error: unknown): string {
-  if (error instanceof ServerError) return errorText(error)
+  if (error instanceof ServerError) {
+    if (error.code !== 'fox_unknown') return errorText(error)
+    return `${errorText(error)}. ${i18n.now.t('Fox находит по нику не всех, попробуйте ссылку на партию.')}`
+  }
   return error instanceof SgfError ? sgfProblem(error) : (error as Error).message
 }
 

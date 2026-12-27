@@ -13,6 +13,11 @@ export function TonePicker() {
   const { tone } = useSettings()
   const options = TONES.map(({ value, label }) => ({ value, label: t(label) }))
   return (
-    <Segmented label="Тема" options={options} value={tone} onChange={(tone) => setSetting('tone', tone)} />
+    <Segmented
+      label={t('Тема')}
+      options={options}
+      value={tone}
+      onChange={(tone) => setSetting('tone', tone)}
+    />
   )
 }

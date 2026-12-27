@@ -1,4 +1,4 @@
-// Новая главная страница «Партии» в «Разработке»: свой сервер с пустой базой.
+// Главная страница «Партии» со своим сервером: база пустая.
 import { expect, type Page, test } from '@playwright/test'
 import { visitor } from '../support/friend.ts'
 import { boxOf } from '../support/phone.ts'
@@ -12,7 +12,7 @@ test.beforeAll(async ({}, info) => {
 test.afterAll(() => server.stop())
 
 const open = async (page: Page, mode = '') => {
-  await page.goto(`${server.url}?debug=1#dev/play${mode && `/${mode}`}`)
+  await page.goto(`${server.url}#play${mode && `/${mode}`}`)
   await expect(page.getByRole('tab', { name: /^С другом/ })).toBeVisible()
 }
 
@@ -28,7 +28,7 @@ test('ссылка другу: правила и день на ход доход
   await expect(host.getByRole('group', { name: 'Коми' })).toContainText('6,5')
   await host.getByLabel('Имя').fill('Аня')
   await host.getByRole('button', { name: 'Создать ссылку' }).click()
-  await expect(host.getByText('Ждём друга')).toBeVisible()
+  await expect(host.getByRole('heading', { name: 'Ждём друга' })).toBeVisible()
   await expect(host.getByText('Японские правила')).toBeVisible()
   await expect(host.getByText('День на ход')).toBeVisible()
 
@@ -71,7 +71,7 @@ for (const [width, height] of SIZES)
   test(`${width}×${height}: ничего не обрезано и страница не ездит вбок`, async ({ browser }) => {
     const page = await visitor(browser, server.url)
     await page.setViewportSize({ width, height })
-    for (const mode of ['bots', 'friend']) {
+    for (const mode of ['', 'friend']) {
       await open(page, mode)
       const main = page.getByRole('main')
       expect(await main.evaluate((node) => node.scrollWidth - node.clientWidth)).toBeLessThanOrEqual(0)

@@ -1,0 +1,44 @@
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  font-weight: 800;
+}
+
+.account span {
+  color: var(--soft);
+}
+
+/* Подчёркнутая кнопка: второстепенное действие. */
+.account button {
+  margin-left: var(--s-4);
+  padding: var(--s-8);
+  color: var(--soft);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.account button:hover {
+  color: var(--ink);
+}
+
+/* На связи ли мы. */
+.lamp {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--r-round);
+  background: var(--lamp-off);
+}
+
+.on {
+  background: var(--ok);
+}
+
+.wait {
+  background: var(--lamp-wait);
+}
+
+.lost {
+  background: var(--lamp-lost);
+}

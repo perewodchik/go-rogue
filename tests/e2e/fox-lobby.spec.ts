@@ -1,4 +1,4 @@
-// Новая страница Fox из «Разработки»: поиск справа, свои партии сразу, чужие по нику или ссылке.
+// Вкладка «Fox»: поиск справа, свои партии сразу, чужие по нику или ссылке.
 import { expect, test } from '@playwright/test'
 import { FakeFox, FOX_LOGIN } from '../support/fake-fox.ts'
 import { FakeFoxWeb } from '../support/fake-fox-web.ts'
@@ -11,7 +11,7 @@ test('вошли: свои партии уже в списке, чужая от�
   const server = await startServer(portFor(info), {
     env: { TROPA_FOX: fox.address, TROPA_FOX_WEB: web.url },
   })
-  const page = await visitor(browser, `${server.url}?debug=1#dev/play/fox`)
+  const page = await visitor(browser, `${server.url}#play/fox`)
   const games = page.getByRole('region', { name: 'Законченные партии' })
   await expect(games.getByRole('heading', { name: 'Посмотреть партии' })).toBeVisible()
   await page.getByLabel('Логин Fox').fill(FOX_LOGIN.name)

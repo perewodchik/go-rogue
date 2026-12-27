@@ -7,17 +7,9 @@ import { chosenName, useAccount, useSaved } from '../../../model/index.ts'
 import { PlainBoard } from '../../../table/index.ts'
 import { Face } from '../Face.tsx'
 import { StoneOf } from '../StoneOf.tsx'
-import { colorOf, useChoice, useInvite } from './choice.ts'
 import styles from './Preview.module.css'
 
-/** Доска, какой она будет: размер, фора, кто каким цветом. */
-export function InvitePreview() {
-  const choice = useChoice()
-  const invite = useInvite((state) => state.invite)
-  const { n, handicap, color } = invite ?? choice
-  return <Preview size={n} handicap={handicap} mine={colorOf({ color })} />
-}
-
+/** Доска, за которой сядут вдвоём. */
 export function Preview({ size, handicap, mine }: { size: number; handicap: number; mine: Color | '?' }) {
   const { t } = useI18n()
   useAccount((account) => account.user?.name)

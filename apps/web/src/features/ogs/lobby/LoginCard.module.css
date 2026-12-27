@@ -1,3 +1,8 @@
+.card {
+  display: grid;
+  gap: var(--s-16);
+}
+
 .small {
   color: var(--soft);
   font-size: var(--t-small);

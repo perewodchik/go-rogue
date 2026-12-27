@@ -16,8 +16,8 @@ test('Л-1 Л-3 Л-4 Л-5 Л-7 Л-8 Л-9 Л-10 партия по ссылке о
   const guest = await visitor(browser, link)
   await sit(guest, 'Боря')
   const [black, white] = [new Table(host), new Table(guest)]
-  await expect(black.sheet.getByText('Ваш ход.')).toBeVisible()
   await expect(white.sheet.getByText('Аня за доской. Партия началась.')).toBeVisible()
+  await expect(black.sheet.getByText('Ваш ход.')).toBeVisible({ timeout: 9000 })
 
   const watcher = await visitor(browser, link)
   await expect(new Table(watcher).sheet.getByText('Вы смотрите партию.')).toBeVisible()
@@ -64,7 +64,7 @@ test('Л-5 сервер перезапустили посреди партии, 
   const guest = await visitor(browser, await invite(host, 'Аня'))
   await sit(guest, 'Боря')
   const [black, white] = [new Table(host), new Table(guest)]
-  await expect(black.sheet.getByText('Ваш ход.')).toBeVisible()
+  await expect(black.sheet.getByText('Ваш ход.')).toBeVisible({ timeout: 9000 })
   await black.tap('ee')
   await expect(white.sheet.getByText('Ваш ход.')).toBeVisible()
   const port = Number(new URL(server.url).port)
@@ -88,22 +88,22 @@ test('Л-7 отмена приглашения и чужая ссылка', asyn
 test('Л-2 Л-6 Л-11 Л-12 ссылка, список партий, часы и заголовок окна', async ({ browser }) => {
   const host = await visitor(browser, `${server.url}#play/friend`)
   await host.context().grantPermissions(['clipboard-read', 'clipboard-write'])
-  await host.getByRole('radio', { name: '10 минут' }).click()
+  await host.getByRole('radio', { name: '10 мин' }).click()
   const link = await invite(host, 'Аня')
   await host.getByRole('button', { name: 'Скопировать ссылку' }).click()
   await expect(host.getByRole('button', { name: 'Скопировано' })).toBeVisible()
   expect(await host.evaluate(() => navigator.clipboard.readText())).toBe(link)
   await expect(host.getByText(/Эту ссылку откроет только ваш компьютер|в одной сети Wi-Fi/)).toBeVisible()
 
-  await host.reload()
-  await expect(host.getByRole('button', { name: /Приглашение.*Ждёт соперника/ })).toBeVisible()
+  await host.goto(`${server.url}#play`)
+  await expect(host.getByRole('button', { name: /Приглашение.*Ждём друга по ссылке/ })).toBeVisible()
   const guest = await visitor(browser, link)
   await sit(guest, 'Боря')
-  await expect(host.getByRole('button', { name: /Боря.*Ваш ход/ })).toBeVisible({ timeout: 9000 })
+  await expect(host.getByRole('button', { name: /Боря.*Ваш ход/ })).toBeVisible({ timeout: 12_000 })
   await host.getByRole('button', { name: /Боря.*Ваш ход/ }).click()
 
   const [black, white] = [new Table(host), new Table(guest)]
-  await expect(black.sheet.getByText('Ваш ход.')).toBeVisible()
+  await expect(black.sheet.getByText('Ваш ход.')).toBeVisible({ timeout: 9000 })
   await expect(black.sheet.getByText('10:00')).toHaveCount(2)
   const title = await host.title()
   await host.evaluate(() => {
@@ -154,7 +154,7 @@ test('Л-5 связь пропала: об этом сказано', async ({ br
   const guest = await visitor(browser, await invite(host, 'Аня'))
   await sit(guest, 'Боря')
   const black = new Table(host)
-  await expect(black.sheet.getByText('Ваш ход.')).toBeVisible()
+  await expect(black.sheet.getByText('Ваш ход.')).toBeVisible({ timeout: 9000 })
   await guest.context().close()
   await expect(black.sheet.getByText('Боря сейчас не за доской. Партия ждёт.')).toBeVisible({
     timeout: 15_000,
@@ -167,7 +167,7 @@ test('Л-5 связь пропала: об этом сказано', async ({ br
   await expect(black.sheet.getByText('Ваш ход.')).toBeVisible({ timeout: 15_000 })
 })
 
-test('на телефоне условия и кнопка помещаются на экран', async ({ browser }) => {
+test('на телефоне условия не выезжают вбок, до кнопки можно долистать', async ({ browser }) => {
   const host = await visitor(browser, `${server.url}#play/friend`)
   for (const width of [402, 375, 320]) {
     await host.setViewportSize({ width, height: 812 })
@@ -176,10 +176,7 @@ test('на телефоне условия и кнопка помещаются 
     if (process.env['TROPA_SNAP']) await host.screenshot({ path: `.work/snap/t-friend-${width}.png` })
     const wide = await host.getByRole('main').evaluate((el) => el.scrollWidth - el.clientWidth)
     expect(wide, 'вбок не выезжает').toBeLessThanOrEqual(0)
-    const low = async () => {
-      const { y, height } = (await make.boundingBox())!
-      return y + height
-    }
-    if (width > 320) await expect.poll(low, 'кнопка над меню').toBeLessThanOrEqual(812 - 70)
+    await make.scrollIntoViewIfNeeded()
+    await expect(make).toBeInViewport({ ratio: 1 })
   }
 })

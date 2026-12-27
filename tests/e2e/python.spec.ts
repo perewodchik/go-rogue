@@ -25,7 +25,7 @@ test('В-5 В-6 готовая сборка через Python: занятия и
     await page.goto('http://127.0.0.1:8154/#play/friend')
     await expect(page.getByRole('main')).toContainText('start.cmd')
     await page.goto('http://127.0.0.1:8154/#play')
-    await page.getByRole('button', { name: /Нао ждёт за доской/ }).click()
+    await page.getByRole('button', { name: /Нао.*Ваш ход/ }).click()
     const table = new Table(page)
     await expect(table.button('Пас')).toBeEnabled()
     await table.tap('hh')

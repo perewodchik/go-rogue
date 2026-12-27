@@ -1,49 +1,69 @@
-.pane {
-  --card-pad: var(--s-28) var(--s-32) var(--s-32);
+.ogs {
+  --card-pad: var(--s-24);
 
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-20);
 }
 
-.pane h1 {
-  font-size: var(--t-title-l);
-}
-
-.card {
+/* Слева соперники и партии, справа карточка: она на виду, пока листают список. */
+.hall {
   display: grid;
-  gap: var(--s-16);
+  grid-template-columns: minmax(0, 1fr) 480px;
+  align-items: start;
+  gap: var(--s-24);
 }
 
-/* Подчёркнутая кнопка: второстепенное действие. */
-.link {
-  justify-self: start;
-  padding: var(--s-8);
-  color: var(--soft);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-20);
 }
 
-.link:hover {
-  color: var(--ink);
+.side {
+  position: sticky;
+  top: 20px;
+}
+
+.side h1 {
+  font-size: var(--t-title-m);
 }
 
 @media (max-width: 1239px) {
-  .pane {
-    grid-template-columns: 1fr;
+  .hall {
+    grid-template-columns: minmax(0, 1fr) 440px;
+    gap: var(--s-20);
+  }
+}
+
+/* Одним столбцом. Условия партии выезжают листом, а гостю сверху предлагают войти. */
+@media (max-width: 980px) {
+  .hall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .list {
+    display: contents;
+  }
+
+  .side {
+    display: contents;
+  }
+
+  .hall[data-guest] .side {
+    position: static;
+    display: block;
+    order: -1;
   }
 }
 
 @media (max-width: 760px) {
-  .pane {
-    --card-pad: var(--s-20) var(--s-16) var(--s-24);
-
-    gap: var(--s-14);
+  .ogs {
+    --card-pad: var(--s-16);
   }
 
-  .pane h1 {
-    font-size: var(--t-title-m);
+  .ogs,
+  .hall {
+    gap: var(--s-14);
   }
 }

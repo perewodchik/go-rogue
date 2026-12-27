@@ -47,7 +47,7 @@ export function StudioScreen() {
         </Rack>
         {hasTone && (
           <section className={styles['tone']}>
-            <h2>Тема</h2>
+            <h2>{t('Тема')}</h2>
             <TonePicker />
           </section>
         )}

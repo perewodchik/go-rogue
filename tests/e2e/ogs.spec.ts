@@ -21,22 +21,11 @@ async function enter(page: Page, site: string, isLogged = true): Promise<FakeOgs
 }
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name })
 
-test('Л-14 поиск соперника, партия, возврат хода, подсчёт, история', async ({ page, site }) => {
+test('Л-14 партия, возврат хода, подсчёт, история', async ({ page, site }) => {
   const ogs = await enter(page, site)
-  await expect(page.getByRole('heading', { name: 'Быстрая партия' })).toBeVisible()
-  await expect(button(page, /Boris, 9×9.*Ваш ход/)).toBeVisible()
-  await button(page, 'Найти соперника').click()
-  await expect(page.getByText('Ищем соперника')).toBeVisible()
-  expect(ogs.last('automatch/find_match')).toMatchObject({
-    size_speed_options: [{ size: '9x9', speed: 'rapid', system: 'fischer' }],
-    lower_rank_diff: 4,
-    upper_rank_diff: 4,
-  })
-  await button(page, 'Отменить').click()
-  await expect.poll(() => ogs.last('automatch/cancel')).toBeTruthy()
-  await button(page, 'Найти соперника').click()
-  await expect(page.getByText('Ищем соперника')).toBeVisible()
-  ogs.startMatch()
+  await expect(page.getByRole('heading', { name: 'Ищут партию' })).toBeVisible()
+  await expect(button(page, /Boris.*Ваш ход.*9×9/)).toBeVisible()
+  await button(page, /Boris.*Ваш ход/).click()
 
   const table = new Table(page)
   await expect(table.sheet.getByText('Ваш ход.')).toBeVisible()
@@ -88,33 +77,23 @@ test('Л-14 поиск соперника, партия, возврат хода
   expect(game).toMatchObject({ kind: 'ogs', id: 'ogs-700', ogs: 700, who: 'Boris', won: true, n: 9, me: 'B' })
 })
 
-test('Л-14 вызов по нику и боты', async ({ page, site }) => {
+test('Л-14 партия с ботом: подсказок нет, вышли и вернулись', async ({ page, site }) => {
   const ogs = await enter(page, site)
-  await expect(button(page, 'Найти соперника')).toBeEnabled()
-  await expect(button(page, /Spoon/)).toBeVisible()
-  await expect(button(page, /only19/)).toHaveCount(0)
-  await page.getByLabel('Позвать по нику OGS').fill('nobody')
-  await button(page, 'Позвать').click()
-  await expect(page.getByText('Такого ника на OGS нет')).toBeVisible()
-  await page.getByLabel('Позвать по нику OGS').fill('boris')
-  await page.keyboard.press('Enter')
-  await expect(page.getByText('Зовём boris')).toBeVisible()
-  await expect.poll(() => ogs.last('challenge/keepalive')).toMatchObject({ challenge_id: 31, game_id: 800 })
-  ogs.decline('Busy now')
-  await expect(page.getByText('Busy now')).toBeVisible()
   await button(page, /Spoon/).click()
+  await button(page, 'Сыграть с ботом').click()
   await expect(page.getByText('Зовём Spoon')).toBeVisible()
   ogs.accept()
   const table = new Table(page)
   await expect(table.sheet.getByText('Ходит Boris.')).toBeVisible()
   await expect(page.getByText('Подсказок нет ни у кого')).toBeVisible()
   await button(page, 'Выйти').last().click()
-  await expect(button(page, /Партия идёт: Boris/)).toBeVisible()
+  await button(page, /Boris.*Вернуться за доску/).click()
+  await expect(table.sheet.getByText('Ходит Boris.')).toBeVisible()
 })
 
 test('Л-14 связь пропала и вернулась, ход дошёл, партию сдали', async ({ page, site }) => {
   const ogs = await enter(page, site)
-  await button(page, /Boris, 9×9/).click()
+  await button(page, /Boris.*Ваш ход/).click()
   const table = new Table(page)
   await expect(table.sheet.getByText('Ваш ход.')).toBeVisible()
   await ogs.cut()
@@ -137,16 +116,16 @@ test('Л-14 связь пропала и вернулась, ход дошёл, 
   await expect(table.sheet.getByRole('heading', { name: 'Не в этот раз' })).toBeVisible()
   await expect(table.sheet.getByText('anya сдаётся')).toBeVisible()
   await table.button('Дальше').click()
-  await expect(page.getByRole('heading', { name: 'Быстрая партия' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Ищут партию' })).toBeVisible()
 })
 
-test('Л-15 чужая партия: живая доска в списке и просмотр', async ({ page, site }) => {
+test('Л-15 чужая партия: список и просмотр', async ({ page, site }) => {
   const ogs = await enter(page, site, false)
   await expect(page.getByRole('heading', { name: 'Партия с живым человеком' })).toBeVisible()
-  await expect(page.getByText('Можно зайти и посмотреть')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Сейчас играют сильные' })).toBeVisible()
   await expect(button(page, /Hoshino/)).toBeVisible()
   await expect(button(page, /Secret/)).toHaveCount(0)
-  await button(page, 'Смотреть партию: kata-fan и moyo9').click()
+  await button(page, /kata-fan.*moyo9/).click()
   const table = new Table(page)
   await expect(table.sheet.getByText('Вы смотрите партию.')).toBeVisible()
   await expect(table.sheet.getByRole('link', { name: 'Открыть на OGS' })).toHaveAttribute(
@@ -158,7 +137,7 @@ test('Л-15 чужая партия: живая доска в списке и п
   await expect(table.sheet.getByRole('heading', { name: 'Партия окончена' })).toBeVisible()
   await expect(table.sheet.getByText('Белые выиграли по времени')).toBeVisible()
   await table.button('Дальше').click()
-  await expect(page.getByRole('heading', { name: 'Сейчас играют' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Сейчас играют сильные' })).toBeVisible()
 })
 
 test('Л-14 вход логином и паролем, свои партии и выход', async ({ browser }, info) => {
@@ -185,16 +164,16 @@ test('Л-14 вход логином и паролем, свои партии и 
     await password.fill(OGS_LOGIN.password)
     await page.keyboard.press('Enter')
 
-    await expect(page.getByRole('heading', { name: 'Быстрая партия' })).toBeVisible()
-    await expect(button(page, /Boris, 9×9.*Ваш ход/)).toBeVisible()
-    await expect(button(page, 'Найти соперника')).toBeEnabled()
+    await expect(page.getByRole('heading', { name: 'Ищут партию' })).toBeVisible()
+    await expect(button(page, /Boris.*Ваш ход.*9×9/)).toBeVisible()
+    await expect(button(page, /^Создать$/)).toBeEnabled()
     // Соединение начали заново, уже от своего имени.
     await expect.poll(() => ogs.last('authenticate')).toMatchObject({ jwt: 'jwt-1' })
     const kept = await page.evaluate(() => JSON.stringify(localStorage) + document.cookie)
     for (const secret of [OGS_LOGIN.password, OGS_SESSION]) expect(kept).not.toContain(secret)
 
     await page.reload()
-    await expect(button(page, 'Найти соперника')).toBeEnabled()
+    await expect(button(page, /^Создать$/)).toBeEnabled()
     await button(page, 'Выйти').click()
     await expect(page.getByLabel('Логин OGS')).toBeVisible()
     await expect.poll(() => far.heard.at(-1)?.what).toBe('GET /api/v0/logout')
@@ -203,7 +182,7 @@ test('Л-14 вход логином и паролем, свои партии и 
     await page.getByLabel('Логин OGS').fill(OGS_LOGIN.name)
     await password.fill(OGS_LOGIN.password)
     await page.keyboard.press('Enter')
-    await expect(page.getByRole('heading', { name: 'Быстрая партия' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Ищут партию' })).toBeVisible()
     far.isKept = false
     await page.reload()
     await expect(page.getByLabel('Логин OGS')).toBeVisible()
@@ -216,12 +195,12 @@ test('Л-14 вход логином и паролем, свои партии и 
 
 test('Л-14 прежний вход через приложение OGS работает, ключ продлевается', async ({ page, site }) => {
   const ogs = await enter(page, site)
-  await expect(button(page, 'Найти соперника')).toBeEnabled()
+  await expect(button(page, /^Создать$/)).toBeEnabled()
   await page.evaluate(
     (text) => localStorage.setItem('tropa.ogs', text),
     JSON.stringify({ ...LOGGED, till: 1 }),
   )
   await page.reload()
-  await expect(button(page, 'Найти соперника')).toBeEnabled()
+  await expect(button(page, /^Создать$/)).toBeEnabled()
   expect(ogs.asked).toContain('POST /oauth2/token/')
 })

@@ -26,9 +26,15 @@ const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) =
     <PlayScreen
       section={section}
       rival={rival}
-      friend={<FriendPane />}
-      live={<OgsPane past={(name) => <PastGames from="ogs" own={name} />} />}
-      fox={<FoxPane past={(name) => <PastGames from="fox" own={name} />} />}
+      noServer={<FriendPane />}
+      live={
+        <OgsPane
+          past={(user, account) => (
+            <PastGames from="ogs" own={user?.name ?? ''} id={user?.id} account={account} />
+          )}
+        />
+      }
+      fox={<FoxPane past={(name, uid) => <PastGames from="fox" own={name} id={uid} />} />}
     />
   ),
   dev: ({ tool, page }) => <DevScreen tools={DEV_TOOLS} tool={tool} page={page} />,

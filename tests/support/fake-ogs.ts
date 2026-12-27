@@ -220,10 +220,6 @@ export class FakeOgs {
     this.change(id, { phase: 'finished', removed: stones, ...more })
     this.tell(id, 'removed_stones_accepted', { phase: 'finished', stones, players: {}, ...more })
   }
-  startMatch(): void {
-    const uuid = this.last('automatch/find_match')!['uuid']
-    this.say('automatch/start', { uuid, game_id: 700 })
-  }
   /** Соперник согласился на вызов: партия появилась. */
   accept(): void {
     this.games.set(800, newGame(800, 9, 'white'))

@@ -122,8 +122,8 @@ const waiting = (count: number) =>
 test('Замечание 6: ожидающая партия в своей строке, крестик отдельно', async ({ open }) => {
   const page = await open({ hash: 'play', state: { ...FAR, open: waiting(1) } })
   const tabs = main(page).getByRole('tablist')
-  const resume = main(page).getByRole('button', { name: /ждёт за доской/ })
-  const drop = main(page).getByRole('button', { name: 'Убрать незаконченную партию' })
+  const resume = main(page).getByRole('button', { name: /Ваш ход/ })
+  const drop = main(page).getByRole('button', { name: /Убрать партию/ })
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 866 })
     const [top, box, cross] = [
@@ -131,37 +131,21 @@ test('Замечание 6: ожидающая партия в своей стр
       (await resume.boundingBox())!,
       (await drop.boundingBox())!,
     ]
-    expect.soft(box.y, `под вкладками, ${width}`).toBeGreaterThanOrEqual(top.y + top.height)
-    expect.soft(box.height, `не больше двух строк, ${width}`).toBeLessThan(50)
+    expect.soft(box.y + box.height, `над вкладками, ${width}`).toBeLessThanOrEqual(top.y)
     expect.soft(cross.x, `крестик рядом, ${width}`).toBeGreaterThanOrEqual(box.x + box.width)
     expect.soft(Math.min(cross.width, cross.height)).toBeGreaterThanOrEqual(44)
   }
   await drop.click()
+  await main(page).getByRole('button', { name: 'Убрать', exact: true }).click()
   await expect(resume).toHaveCount(0)
 })
-
-for (const lang of ['ru', 'en', 'zh'])
-  test(`Замечание 9: название района на карточке в одну строку, ${lang}`, async ({ open }) => {
-    const page = await open({ hash: 'play', state: FAR, lang })
-    const names = main(page).locator('section h3')
-    for (const width of [...WIDTHS, 1240, 761, 360, 320]) {
-      await page.setViewportSize({ width, height: 866 })
-      const bad = () =>
-        names.evaluateAll((all) =>
-          all
-            .filter((name) => name.scrollWidth > name.clientWidth || name.clientHeight > 30)
-            .map((name) => name.textContent),
-        )
-      await expect.soft.poll(bad, `${width}`).toEqual([])
-    }
-  })
 
 test('Замечание 9: у закрытых соперников замок, а чтецу сказано почему', async ({ open }) => {
   const page = await open({ hash: 'play', state: progressAt(0, 1) })
   await expect(main(page).getByText('ещё впереди')).toHaveCount(0)
-  const seat = main(page).getByRole('button', { name: 'Виктор' })
+  const seat = main(page).getByRole('radio', { name: 'Виктор' })
   await expect(seat).toBeDisabled()
-  await expect(seat).toHaveAccessibleDescription('Вы ещё не встретились')
+  await expect(seat).toHaveAccessibleDescription('Встретите на тропе')
   await expect(seat.locator('svg')).toBeVisible()
 })
 

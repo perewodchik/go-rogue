@@ -1,58 +1,84 @@
-import type { Color } from '@tropa/go'
-import { useI18n } from '@tropa/i18n'
-import { Button, Card, StoneDot, TextInput } from '@tropa/ui'
-import { useId, useRef, useState } from 'react'
+// Законченные партии на OGS и Fox: сразу свои, чужие по нику или ссылке, если попросят.
+import { type Color, otherColor } from '@tropa/go'
+import { i18n, useI18n } from '@tropa/i18n'
+import type { Words } from '@tropa/protocol'
+import { Button, cx, NoteBox, Photo, StoneDot, TextInput } from '@tropa/ui'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { useStore } from 'zustand'
-import { rankText, sumText } from '../../../model/index.ts'
+import { phraseText, rankText } from '../../../model/index.ts'
 import type { PastGame, PastServer } from './past-game.ts'
-import { DAY, pasts } from './past.ts'
+import { DAY, type Past, pasts } from './past.ts'
 import styles from './PastGames.module.css'
+import { gameIn, isOddLink, openLink } from './links.ts'
 
-/** Законченные партии любого игрока Fox или OGS. own: ник вошедшего. */
-export function PastGames({ from, own }: { from: PastServer; own: string }) {
+export interface PastGamesProps {
+  from: PastServer
+  /** Ник вошедшего. Пустой: гость. */
+  own: string
+  /** Его номер там: по нему партии находятся всегда, а по нику не всегда. */
+  id?: number | undefined
+  /** Кто вошёл и кнопка «Выйти». */
+  account?: ReactNode
+}
+export function PastGames({ from, own, id, account }: PastGamesProps) {
   const { t } = useI18n()
   const past = pasts[from]
-  const { found, shown, busy, flaw } = useStore(past.state)
-  const games = found?.games.slice(0, shown) ?? []
+  const { asked, found, busy, flaw } = useStore(past.state)
+  const [isOther, setOther] = useState(!!asked && asked !== own)
+  const isSearch = isOther || !own
+  const needsOwn = !isSearch && asked !== own && !busy && !flaw
+  useEffect(() => {
+    if (needsOwn) void past.find(own, id)
+  }, [past, own, id, needsOwn])
+  // Вошли, вышли или сменили список: прежняя ошибка уже не о том.
+  useEffect(() => () => past.state.setState({ flaw: '' }), [past, own, isSearch])
+  // Вернулись из партии: список на месте, новые партии подставятся сами.
+  useEffect(() => void past.refresh(), [past])
+  const whose = isSearch
+    ? found && asked !== own
+      ? t('Партии: {who}', { who: found.name })
+      : t('Чужие партии')
+    : t('Мои партии')
+  const isShown = !!found && (isSearch ? asked !== own : asked === own)
   return (
-    <Card className={styles['card']}>
+    <section className={styles['card']} aria-label={t('Законченные партии')}>
       <header>
-        <h2>{from === 'fox' ? t('Партии на Fox') : t('Партии на OGS')}</h2>
-        <p>{t('Свои или любого игрока по нику. Партия откроется здесь, на доске.')}</p>
+        <h2>{own ? whose : isShown ? whose : t('Посмотреть партии')}</h2>
+        {!isSearch && account}
+        {own && (
+          <Button onClick={() => setOther(!isOther)}>{isOther ? t('Мои партии') : t('Чужие партии')}</Button>
+        )}
       </header>
-      {/* Вошли позже, чем открыли вкладку: поле начинается заново с ником. */}
-      <Search key={own} name={found?.name ?? own} isBusy={!!busy} onFind={(name) => void past.find(name)} />
-      {flaw && <p role="alert">{flaw}</p>}
-      {found && !games.length && <p>{t('Законченных партий у {who} нет.', { who: found.name })}</p>}
-      {games.length > 0 && (
-        <ul>
-          {games.map((game) => (
-            <li key={game.id}>
-              <Row game={game} isOpening={busy === game.id} onOpen={() => void past.open(game)} />
-            </li>
-          ))}
-        </ul>
+      {isSearch && <Search from={from} past={past} isBusy={!!busy} />}
+      {flaw && (
+        <NoteBox small role="alert">
+          {flaw}
+        </NoteBox>
       )}
-      {found && (found.more || found.games.length > shown) && (
-        <Button disabled={!!busy} onClick={() => void past.more()}>
-          {busy === 'list' ? t('Загружаем партии') : t('Показать ещё')}
-        </Button>
+      {isShown ? (
+        <List past={past} />
+      ) : (
+        busy === 'list' && <p className={styles['empty']}>{t('Загружаем партии…')}</p>
       )}
-    </Card>
+      {!isShown && !busy && flaw && !isSearch && (
+        <Button onClick={() => void past.find(own, id)}>{t('Попробовать ещё раз')}</Button>
+      )}
+    </section>
   )
 }
 
-interface SearchProps {
-  name: string
-  isBusy: boolean
-  onFind(name: string): void
-}
-function Search({ name: known, isBusy, onFind }: SearchProps) {
+function Search({ from, past, isBusy }: { from: PastServer; past: Past; isBusy: boolean }) {
   const { t } = useI18n()
-  const id = useId()
-  const [name, setName] = useState(known)
+  const [text, setText] = useState('')
   const field = useRef<HTMLInputElement>(null)
-  const find = () => (name.trim() ? onFind(name.trim()) : field.current!.focus())
+  const find = () => {
+    const wanted = text.trim()
+    if (!wanted) return field.current!.focus()
+    const id = gameIn(from, wanted)
+    if (id) return void past.work('link', () => openLink(from, id))
+    if (isOddLink(wanted)) return past.state.setState({ flaw: t('В этой ссылке нет партии.') })
+    void past.find(wanted)
+  }
   return (
     <form
       className={styles['search']}
@@ -61,44 +87,111 @@ function Search({ name: known, isBusy, onFind }: SearchProps) {
         find()
       }}
     >
-      <label htmlFor={id}>{t('Ник игрока')}</label>
       <TextInput
         ref={field}
-        id={id}
+        aria-label={t('Ник или ссылка на партию')}
+        placeholder={t('Ник или ссылка на партию')}
         autoComplete="off"
+        autoCapitalize="none"
         spellCheck={false}
-        maxLength={40}
-        value={name}
-        onChange={(event) => setName(event.target.value)}
+        maxLength={300}
+        value={text}
+        onChange={(event) => setText(event.target.value)}
       />
       <Button type="submit" disabled={isBusy}>
-        {t('Показать партии')}
+        {t('Показать')}
       </Button>
     </form>
   )
 }
 
-function Row({ game, isOpening, onOpen }: { game: PastGame; isOpening: boolean; onOpen(): void }) {
-  const { t, date } = useI18n()
-  const { players, n, count, at, result } = game
-  const player = (color: Color) => (
-    <span className={styles['player']}>
-      <StoneDot color={color} />
-      <b>{players[color].name}</b>
-      <small>{rankText(players[color].rank)}</small>
-    </span>
+function List({ past }: { past: Past }) {
+  const { t } = useI18n()
+  const { found, shown, busy } = useStore(past.state)
+  if (!found) return null
+  const games = found.games.slice(0, shown)
+  if (!games.length)
+    return (
+      <p className={styles['empty']}>
+        {t('Законченных партий пока нет. Как только сыграете, они появятся здесь.')}
+      </p>
+    )
+  return (
+    <>
+      <ul>
+        {games.map((game) => (
+          <li key={game.id}>
+            <Row
+              game={game}
+              of={found.name}
+              isOpening={busy === game.id}
+              onOpen={() => void past.open(game)}
+            />
+          </li>
+        ))}
+      </ul>
+      {(found.more || found.games.length > shown) && (
+        <Button disabled={!!busy} onClick={() => void past.more()}>
+          {busy === 'list' ? t('Загружаем…') : t('Показать ещё')}
+        </Button>
+      )}
+    </>
   )
-  const facts = [
-    sumText({ sum: result }),
-    `${n}×${n}`,
-    count ? t('{n} ход|{n} хода|{n} ходов', { n: count }) : '',
-    at ? date(at, DAY) : '',
-  ]
+}
+
+/** Победа это или поражение, уже сказано рядом: остаётся, как именно. */
+function howText(result: Words): string {
+  if (typeof result === 'string') return phraseText(result)
+  const { t: key, v } = result
+  const { t, num } = i18n.now
+
+  if (key === '{foe} сдаётся') return t('сдача')
+  if (key.endsWith(' по времени')) return t('по времени')
+  if (/^(Чёрные|Белые) выиграли/.test(key)) return v ? t('разница {k}', { k: num(Number(v['k'])) }) : ''
+  return phraseText(result)
+}
+
+const sideOf = ({ players }: PastGame, name: string): Color =>
+  players.W.name.toLowerCase() === name.toLowerCase() ? 'W' : 'B'
+
+interface RowProps {
+  game: PastGame
+  /** Чьими глазами смотрим: от этого зависит, победа это или поражение. */
+  of: string
+  isOpening: boolean
+  onOpen(): void
+}
+function Row({ game, of, isOpening, onOpen }: RowProps) {
+  const { t } = useI18n()
+  const { date } = useI18n()
+  const { players, n, count, at, result, winner } = game
+  const me = sideOf(game, of)
+  const foe = players[otherColor(me)]
+  const outcome = !winner ? t('Без победителя') : winner === me ? t('Победа') : t('Поражение')
   return (
     <button type="button" className={styles['row']} aria-busy={isOpening} onClick={onOpen}>
-      {player('B')}
-      {player('W')}
-      <small>{isOpening ? t('Открываем…') : facts.filter(Boolean).join(' · ')}</small>
+      <span className={styles['face']}>
+        <Photo src={foe.icon} name={foe.name} />
+        <StoneDot color={otherColor(me)} />
+      </span>
+      <span className={styles['foe']}>
+        <b>{foe.name}</b>
+        <small>{rankText(foe.rank)}</small>
+      </span>
+      <span className={styles['sum']}>
+        <b className={cx(winner && styles[winner === me ? 'won' : 'lost'])}>
+          {isOpening ? t('Открываем…') : outcome}
+        </b>
+        <small>{howText(result)}</small>
+      </span>
+      <span className={styles['when']}>
+        <b>{`${n}×${n}`}</b>
+        <small>
+          {[at ? date(at, DAY) : '', count ? t('{n} ход|{n} хода|{n} ходов', { n: count }) : '']
+            .filter(Boolean)
+            .join(' · ')}
+        </small>
+      </span>
     </button>
   )
 }

@@ -15,14 +15,12 @@ const isInside = (status: FoxStatus) => status === 'on' || status === 'lost'
 export interface FoxPaneProps {
   /** Карточка законченных партий. Входить для неё не надо. */
   past(name: string, uid?: number): ReactNode
-  /** Партии слева во всю высоту, всё остальное справа узким столбцом. */
-  isWide?: boolean
 }
-export function FoxPane({ past, isWide }: FoxPaneProps) {
+export function FoxPane({ past }: FoxPaneProps) {
   const { t } = useI18n()
   const view = useFox((state) => state.view)
   const isLinked = useFox((state) => state.isLinked)
-  const pane = cx(styles['pane'], isWide && styles['wide'])
+  const pane = cx(styles['pane'], styles['wide'])
   useEffect(hold, [])
   useEffect(() => dropSearch, [])
   if (!hasServer())
@@ -47,9 +45,8 @@ export function FoxPane({ past, isWide }: FoxPaneProps) {
     return (
       <div className={pane}>
         <SearchCard view={view} />
-        {isWide && past(name, uid)}
-        <HowItGoes isOpen={isWide} />
-        {!isWide && past(name, uid)}
+        {past(name, uid)}
+        <HowItGoes />
       </div>
     )
   }

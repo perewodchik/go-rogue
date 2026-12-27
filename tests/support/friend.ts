@@ -16,9 +16,9 @@ export async function visitor(browser: Browser, url: string): Promise<Page> {
 /** Хозяин играет чёрными. Возвращает ссылку. */
 export async function invite(host: Page, name: string): Promise<string> {
   await host.getByRole('radio', { name: 'Чёрные' }).click()
-  await host.getByLabel('Ваше имя').fill(name)
+  await host.getByLabel('Имя').fill(name)
   await host.getByRole('button', { name: 'Создать ссылку' }).click()
-  await expect(host.getByRole('heading', { name: 'Отправьте ссылку другу' })).toBeVisible()
+  await expect(host.getByRole('heading', { name: 'Ждём друга' })).toBeVisible()
   return (await host.getByText(/[#/]g\//).innerText()).trim()
 }
 
@@ -26,4 +26,5 @@ export async function sit(guest: Page, name: string): Promise<void> {
   await expect(guest.getByText('Вы играете белыми')).toBeVisible()
   await guest.getByLabel('Как вас называть').fill(name)
   await new Table(guest).button('Сесть за доску').click()
+  await expect(new Table(guest).button('Пас')).toBeVisible()
 }

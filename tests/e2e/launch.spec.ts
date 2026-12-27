@@ -32,7 +32,7 @@ async function playMove(page: Page, address: string): Promise<number> {
   )
   await page.goto(`${address}#play`)
   await page.reload()
-  await page.getByRole('button', { name: /Нао ждёт за доской/ }).click({ timeout: 5000 })
+  await page.getByRole('button', { name: /^Нао.*Ваш ход/ }).click({ timeout: 5000 })
   const table = new Table(page)
   await expect(table.button('Пас')).toBeEnabled()
   await table.tap('hh')

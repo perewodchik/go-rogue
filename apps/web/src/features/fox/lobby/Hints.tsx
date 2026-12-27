@@ -50,11 +50,10 @@ export function BeforeLogin() {
 }
 
 /** Чего ждать от поиска и партии. */
-export function HowItGoes({ isOpen }: { isOpen?: boolean | undefined }) {
+export function HowItGoes() {
   const { t } = useI18n()
   return (
     <Hint
-      isFolded={!isOpen}
       title={t('Как это проходит')}
       lines={[
         [
