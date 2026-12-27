@@ -1,10 +1,11 @@
-// Записка как верхний лист стопки: следующая лежит под ней и выглядывает справа.
-import type { Diagram, Note } from '@tropa/content'
+// Экран одной записки: чистый белый лист без стопки под ним.
+// С доской — две колонки (доска и текст); без доски — одна читабельная колонка с компактной цитатой.
 import { MiniBoard } from '@tropa/board'
+import type { Diagram, Note } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx, Icon, Portrait } from '@tropa/ui'
-import { type CSSProperties, useEffect, useState } from 'react'
-import { artUrl, faceOf, getSaved, markRead } from '../../../model/index.ts'
+import { type CSSProperties, useEffect, useRef, useState } from 'react'
+import { faceOf, getSaved, markRead } from '../../../model/index.ts'
 import book from '../Book.module.css'
 import { collected, colorOf, giverOf } from '../notes/collected.ts'
 import { Source } from '../notes/Source.tsx'
@@ -14,91 +15,78 @@ import { PlayerBar } from '../player/PlayerBar.tsx'
 import { useMoveKeys } from '../player/use-move-keys.ts'
 import { type DraftPlace, openDraft } from './draft-chapters.ts'
 import styles from './Reader.module.css'
-import { type Leaf, useLeafing } from './leafing.ts'
 import { LIGHT_PAPER, Themed } from './Themed.tsx'
 
 export function Reader({ chapter, note }: DraftPlace) {
   const { t } = useI18n()
+  const room = useRef<HTMLDivElement>(null)
   // Чужую записку из режима «Все готовые» прочитанной не считаем: в прогрессе её ещё нет.
   useEffect(() => {
     if (collected(getSaved()).includes(note)) markRead(note.id)
   }, [note])
+  useEffect(() => {
+    const page = room.current?.closest('main')
+    if (page) page.scrollTop = 0
+  }, [note.id])
   const at = chapter.have.indexOf(note)
   const [before, after] = [chapter.have[at - 1], chapter.have[at + 1]]
-  const { stack, turn, hand } = useLeafing({
-    id: note.id,
-    next: after && (() => openDraft(after)),
-    back: before && (() => openDraft(before)),
-  })
-  // Ключ у листа свой: сосед поднимается наверх тем же самым листом, и доска на нём не мигает.
-  const sheets = [
-    { sheet: before, place: 'before' },
-    { sheet: note, place: 'upper' },
-    { sheet: after, place: 'under' },
-  ]
+  const hasBoard = note.parts!.some((part) => typeof part !== 'string')
   return (
     <Themed district={chapter.district} className={styles['room']}>
-      <div className={styles['bar']}>
-        <button type="button" className={book['back']} onClick={() => openDraft()}>
-          <Icon name="stepBack" />
-          <span>{t('Все записки')}</span>
-        </button>
-        <p>
-          <b>{t(chapter.name)}</b> <span>{t('{k} из {n}', { k: at + 1, n: chapter.have.length })}</span>
-        </p>
-      </div>
-      <div className={styles['stack']}>
-        <div ref={stack} className={styles['sheets']} data-tone="light" style={LIGHT_PAPER} {...hand}>
-          {sheets.map(
-            ({ sheet, place }) =>
-              sheet && (
-                <div
-                  key={sheet.id}
-                  className={styles[place]}
-                  {...{ [`data-${place}`]: true }}
-                  {...(place !== 'upper' && { inert: true, 'aria-hidden': true })}
-                >
-                  <NoteSheet note={sheet} isIdle={place !== 'upper'} />
-                </div>
-              ),
-          )}
+      <div ref={room} className={cx(styles['frame'], !hasBoard && styles['narrow'])}>
+        <div className={styles['bar']}>
+          <button type="button" className={book['back']} onClick={() => openDraft()}>
+            <Icon name="stepBack" />
+            <span>{t('Все записки')}</span>
+          </button>
+          <p>
+            <b>{t(chapter.name)}</b> <span>{t('{k} из {n}', { k: at + 1, n: chapter.have.length })}</span>
+          </p>
         </div>
-        <nav aria-label={t('Записки')}>
-          <Neighbour note={before} leaf="back" onTurn={turn} />
-          <Neighbour note={after} leaf="next" onTurn={turn} />
-        </nav>
+        <NoteSheet key={note.id} note={note} />
+        {(before || after) && (
+          <nav className={styles['nav']} aria-label={t('Записки')}>
+            <Neighbour note={before} kind="back" />
+            <Neighbour note={after} kind="next" />
+          </nav>
+        )}
       </div>
     </Themed>
   )
 }
 
-/** isIdle: лист лежит рядом с верхним, его пока не читают. */
-function NoteSheet({ note, isIdle }: { note: Note; isIdle: boolean }) {
-  const desk = useDesk(note, isIdle)
+function NoteSheet({ note }: { note: Note }) {
+  const desk = useDesk(note)
   return (
-    <article className={styles['sheet']} style={{ '--c': colorOf(note) } as CSSProperties}>
-      <div className={styles['side']}>
-        {desk.shown ? <Table {...desk} shown={desk.shown} /> : <Giver note={note} />}
-      </div>
+    <article
+      className={cx(styles['sheet'], desk.shown ? styles['wide'] : styles['plain'])}
+      data-tone="light"
+      style={{ ...LIGHT_PAPER, '--c': colorOf(note) } as CSSProperties}
+    >
+      {desk.shown && (
+        <div className={styles['side']}>
+          <Table {...desk} shown={desk.shown} />
+        </div>
+      )}
       <NoteBody note={note} desk={desk} />
     </article>
   )
 }
 
 /** Доска записки: какой рисунок на ней стоит. Записка без рисунков обходится без доски. */
-function useDesk(note: Note, isIdle: boolean) {
+function useDesk(note: Note) {
   const [diagrams] = useState(() => note.parts!.filter((part) => typeof part !== 'string'))
   const [player] = useState(() => new MovePlayer(diagrams[0]))
   const [shown, setShown] = useState(diagrams[0])
-  useEffect(() => () => player.stop(), [player, isIdle])
+  useEffect(() => () => player.stop(), [player])
   const show = (diagram: Diagram) => {
     setShown(diagram)
     player.show(diagram)
   }
   useMoveKeys(
-    () => (shown && !isIdle ? player : null),
+    () => (shown ? player : null),
     (by) => {
-      const next = !isIdle && shown && diagrams[diagrams.indexOf(shown) + by]
+      const next = shown && diagrams[diagrams.indexOf(shown) + by]
       if (next) show(next)
     },
   )
@@ -121,14 +109,19 @@ function NoteBody({ note, desk: { diagrams, shown, show } }: { note: Note; desk:
   const { t } = useI18n()
   return (
     <div className={styles['text']}>
-      {shown && (
-        <p className={styles['quote']}>
+      <header className={styles['head']}>
+        <h1>{t(note.title)}</h1>
+        <p className={styles['lead']}>{t(note.about)}</p>
+      </header>
+      {note.words && (
+        <blockquote className={styles['quote']}>
           <Portrait {...faceOf(giverOf(note))} />
-          <span>{t(note.words ?? '')}</span>
-        </p>
+          <div>
+            <b>{t(note.giver)}</b>
+            <p>{t(note.words)}</p>
+          </div>
+        </blockquote>
       )}
-      <h1>{t(note.title)}</h1>
-      <p className={styles['lead']}>{t(note.about)}</p>
       <div className={styles['body']}>
         {note.parts!.map((part, i) =>
           typeof part === 'string' ? (
@@ -157,34 +150,12 @@ function FigureButton(props: { diagram: Diagram; isShown: boolean; onShow(): voi
   )
 }
 
-/** Доски в записке нет: её рассказывает тот, кто отдал. */
-function Giver({ note }: { note: Note }) {
-  const { t } = useI18n()
-  return (
-    <div className={styles['giver']}>
-      <p>{t(note.words ?? '')}</p>
-      <img src={artUrl(giverOf(note))} alt="" />
-    </div>
-  )
-}
-
-interface NeighbourProps {
-  note: Note | undefined
-  leaf: Leaf
-  onTurn(leaf: Leaf): void
-}
-/** Край соседнего листа: нажали, и стопку перелистнули. На телефоне это кнопки внизу экрана. */
-function Neighbour({ note, leaf, onTurn }: NeighbourProps) {
+function Neighbour({ note, kind }: { note: Note | undefined; kind: 'back' | 'next' }) {
   const { t } = useI18n()
   if (!note) return null
   return (
-    <button
-      type="button"
-      className={cx(styles['neighbour'], styles[leaf])}
-      title={t(note.title)}
-      onClick={() => onTurn(leaf)}
-    >
-      <Icon name={leaf === 'next' ? 'stepForward' : 'stepBack'} />
+    <button type="button" className={cx(styles['neighbour'], styles[kind])} onClick={() => openDraft(note)}>
+      <Icon name={kind === 'next' ? 'stepForward' : 'stepBack'} />
       <b>{t(note.title)}</b>
     </button>
   )

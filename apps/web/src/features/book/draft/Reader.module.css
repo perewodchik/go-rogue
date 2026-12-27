@@ -1,10 +1,28 @@
+/* Комната в цветах района, внутри один белый лист записки и кнопки перехода под ним. */
+.room {
+  padding: var(--s-16) var(--s-20) var(--s-32);
+  border-radius: var(--r-28);
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.frame {
+  display: grid;
+  gap: var(--s-16);
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* Записка без доски: узкая колонка для спокойного чтения. */
+.narrow {
+  max-width: 740px;
+}
+
 .bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-16);
-  max-width: 1240px;
-  margin: 0 auto var(--s-16);
 }
 
 .bar button {
@@ -28,102 +46,36 @@
   font-weight: 800;
 }
 
-/* Комната в цветах района, в ней лежит стопка листов. */
-.room {
-  overflow: clip;
-  padding: var(--s-14) var(--s-20) var(--s-40);
-  border-radius: var(--r-28);
-  background: var(--ground);
-  color: var(--ink);
-}
-
 .sheet {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--s-40);
-  min-height: min(620px, calc(100dvh - var(--top) - 120px));
-  padding: var(--s-28);
-  border-radius: var(--r-28);
+  padding: var(--s-28) var(--s-32);
+  border-radius: var(--r-24);
   background: var(--paper);
-  box-shadow: 0 var(--lift-7) 0 var(--edge);
+  color: var(--ink);
+  box-shadow: 0 var(--lift-5) 0 var(--edge);
 }
 
-/* Слева и справа место для соседних листов: у них виден только край. */
-.stack {
-  --peek: 68px;
-
-  position: relative;
-  isolation: isolate;
-  max-width: 1376px;
-  margin: 0 auto;
-  padding: 0 var(--peek);
+.wide {
+  display: grid;
+  grid-template-columns: minmax(300px, 440px) minmax(0, 1fr);
+  gap: var(--s-36);
+  align-items: start;
 }
 
-.sheets {
-  position: relative;
-}
-
-.upper {
-  position: relative;
-  z-index: var(--z-content);
-  touch-action: pan-y pinch-zoom; /* вбок лист ведут пальцем */
-  border-radius: var(--r-28);
-  box-shadow: 6px 0 22px rgb(0 0 0 / 16%);
-}
-
-.under {
-  --x: 36px;
-  --y: 0px;
-
-  position: absolute;
-  inset: 0;
-  border-radius: var(--r-28);
-  transform: translate(var(--x), var(--y));
-  overflow: clip; /* он может быть длиннее верхнего: лишнее не показываем */
-  overflow-clip-margin: 8px;
-  opacity: 0.9;
-  transition: translate var(--time-move) ease-out;
-}
-
-/* Прежний лист ждёт слева за краем: его видно, только пока он возвращается. */
-.before {
-  position: absolute;
-  inset: 0 0 auto;
-  min-height: 100%;
-  border-radius: var(--r-28);
-  visibility: hidden;
-  box-shadow: 6px 0 22px rgb(0 0 0 / 16%);
-}
-
-/* Пока лист летит, он выше подписей и кнопок. */
-.sheets[data-turning='next'] .upper,
-.sheets[data-turning='back'] .before {
-  z-index: var(--z-sheet);
-  visibility: visible;
-  will-change: transform;
-}
-
-/* Лист сдвинут целиком, и доска на нём стоит на своём месте. */
-.under .side > *,
-.before .side > * {
-  position: static;
+.plain {
+  padding: var(--s-32) var(--s-40);
 }
 
 .side {
-  position: relative;
-}
-
-/* Доска остаётся на месте, пока текст листают. */
-.table {
   position: sticky;
   top: var(--s-16);
+}
+
+.table {
   display: flex;
   flex-direction: column;
   gap: var(--s-12);
-  max-width: min(100%, 100dvh - var(--top) - 260px);
+  max-width: min(100%, 100dvh - var(--top) - 240px);
   margin: 0 auto;
-  padding-bottom: var(--s-10);
 }
 
 .table > p {
@@ -138,26 +90,12 @@
 .text {
   display: flex;
   flex-direction: column;
-  padding: var(--s-12) var(--s-32) 0 0;
+  min-width: 0;
 }
 
-.quote {
-  display: flex;
-  align-items: center;
-  gap: var(--s-14);
-  margin-bottom: var(--s-20);
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.quote span {
-  padding: var(--s-12) var(--s-16);
-  border-radius: var(--r-6) var(--r-16) var(--r-16);
-  background: var(--paper2);
-}
-
-.text h1 {
+.head h1 {
   font-size: var(--t-title-l);
+  line-height: 1.15;
 }
 
 .lead {
@@ -167,16 +105,42 @@
   line-height: 1.4;
 }
 
+/* Компактная реплика того, кто отдал записку: одинаково аккуратна с доской и без неё. */
+.quote {
+  --portrait: 48px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--s-14);
+  margin: var(--s-20) 0 0;
+  padding: var(--s-12) var(--s-16);
+  border-radius: var(--r-16);
+  background: color-mix(in srgb, var(--c), var(--paper) 78%);
+}
+
+.quote > div {
+  min-width: 0;
+}
+
+.quote b {
+  display: block;
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-weight: 800;
+}
+
+.quote p {
+  margin-top: var(--s-2);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
 .body {
   display: grid;
   gap: var(--s-16);
   max-width: 62ch;
-  margin: var(--s-20) 0 var(--s-28);
+  margin: var(--s-20) 0 var(--s-24);
   line-height: 1.6;
-}
-
-.text details {
-  margin-top: auto;
 }
 
 .figure {
@@ -206,245 +170,137 @@
   box-shadow: inset 0 0 0 var(--ring-4) var(--accent);
 }
 
-.giver {
-  position: sticky;
-  top: var(--s-16);
+/* Простая навигация под запиской: назад слева, следующая справа. */
+.nav {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--s-28);
-  min-height: min(560px, 100dvh - var(--top) - 160px);
-  padding: var(--s-28) var(--s-28) 0;
-  overflow: hidden;
-  border-radius: var(--r-20);
-  background: var(--c);
+  align-items: stretch;
+  gap: var(--s-12);
 }
 
-.giver p {
-  position: relative;
-  max-width: 34ch;
-  margin-bottom: auto;
-  padding: var(--s-16) var(--s-20);
-  border-radius: var(--r-20);
-  background: var(--paper);
-  font-size: var(--t-lead);
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.giver p::after {
-  content: '';
-  position: absolute;
-  bottom: -8px;
-  left: calc(50% - 10px);
-  width: 20px;
-  height: 20px;
-  border-radius: 0 0 var(--r-6);
-  background: inherit;
-  transform: rotate(45deg);
-}
-
-.giver img {
-  width: min(86%, 380px);
-}
-
-/* Край соседнего листа: круглая кнопка со стрелкой, название в подсказке. */
 .neighbour {
-  position: absolute;
-  z-index: var(--z-raised);
-  top: min(280px, 40%);
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border-radius: var(--r-round);
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 var(--lift-3) 0 var(--edge);
-  transition: transform var(--time-press);
+  display: flex;
+  align-items: center;
+  gap: var(--s-10);
+  min-height: 52px;
+  max-width: 48%;
+  padding: var(--s-10) var(--s-16);
+  border-radius: var(--r-16);
+  font-size: var(--t-ui);
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: left;
+  transition:
+    transform var(--time-press),
+    box-shadow var(--time-press);
 }
 
 .neighbour svg {
   flex: none;
-  width: 24px;
-  height: 24px;
-}
-
-.neighbour b {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.neighbour:hover {
-  transform: scale(1.06);
-}
-
-.next {
-  right: 0;
-}
-
-/* Навели на край: нижний лист мягко выдвигается навстречу, пока стопка не в полёте. */
-.stack:not(:has([data-turning])):has(.next:hover) .under {
-  translate: 6px 0;
+  width: 22px;
+  height: 22px;
 }
 
 .back {
-  left: 0;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
 }
 
-/* Одна колонка: сначала доска, под ней текст. */
-@media (max-width: 980px) {
-  .room {
-    padding: var(--s-14) var(--s-20) var(--s-28);
-  }
+.next {
+  flex-direction: row-reverse;
+  margin-left: auto;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-align: right;
+  box-shadow: 0 var(--lift-4) 0 var(--accent-2);
+}
 
-  .sheet {
+.back:active {
+  transform: translateY(3px);
+  box-shadow: 0 var(--lift-1) 0 var(--edge);
+}
+
+.next:active {
+  transform: translateY(3px);
+  box-shadow: 0 var(--lift-1) 0 var(--accent-2);
+}
+
+@media (max-width: 960px) {
+  .wide {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--s-20);
-    min-height: 100%;
-    padding: var(--s-20);
+    gap: var(--s-24);
   }
 
-  .table,
-  .giver {
+  .side {
     position: static;
-    max-width: 560px;
   }
 
-  .giver {
-    min-height: 0;
-  }
-
-  .giver img {
-    width: min(60%, 240px);
-  }
-
-  .text {
-    padding: 0;
+  .table {
+    max-width: 480px;
   }
 }
 
 @media (max-width: 760px) {
   .room {
-    padding: var(--s-10) var(--s-8) var(--s-20);
-  }
-
-  /* Краям листов на телефоне места нет: нижний чуть виден, а листают кнопками под стопкой. */
-  .stack {
-    --peek: 0;
-
-    padding-right: var(--s-12);
-  }
-
-  .under {
-    --x: 8px;
-    --y: 0px;
+    padding: var(--s-10) var(--s-10) var(--s-20);
   }
 
   .bar > p > b {
     display: none;
   }
 
-  .giver {
-    gap: var(--s-16);
-    padding-top: var(--s-16);
+  .sheet,
+  .plain {
+    padding: var(--s-16);
+    border-radius: var(--r-20);
   }
 
-  .giver p {
-    font-size: var(--t-ui);
+  .head h1 {
+    font-size: var(--t-title-m);
   }
 
-  .giver img {
-    width: min(44%, 170px);
+  .quote {
+    --portrait: 40px;
+
+    padding: var(--s-10) var(--s-12);
   }
 
-  /* Кнопки под большим пальцем: прежняя круглая, следующая широкая с названием. */
-  .stack nav {
+  .nav {
     position: sticky;
     z-index: var(--z-raised);
     bottom: 0;
-    display: flex;
-    gap: var(--s-10);
-    margin: var(--s-8) calc(-1 * var(--s-20)) calc(-1 * var(--s-20)) calc(-1 * var(--s-8));
-    padding: var(--s-12) var(--s-20) var(--s-16) var(--s-8);
+    margin: 0 calc(-1 * var(--s-10)) calc(-1 * var(--s-20));
+    padding: var(--s-10) var(--s-10) var(--s-14);
     background: var(--ground);
   }
 
-  /* Полка цвета комнаты: лист мягко уходит под неё, а не торчит вокруг кнопок. */
-  .stack nav::before {
+  .nav::before {
     content: '';
     position: absolute;
     right: 0;
     bottom: 100%;
     left: 0;
-    height: var(--s-20);
+    height: var(--s-16);
     background: linear-gradient(to top, var(--ground), transparent);
     pointer-events: none;
   }
 
   .neighbour {
-    position: static;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    width: auto;
-    height: auto;
-    min-height: 54px;
-    padding: 0;
-    border-radius: var(--r-16);
-    transition:
-      transform var(--time-press),
-      box-shadow var(--time-press);
-  }
-
-  .neighbour:hover {
-    transform: none;
-  }
-
-  .neighbour b {
-    position: static;
-    width: auto;
-    height: auto;
-    clip-path: none;
-    font-size: var(--t-ui);
-    font-weight: 800;
-    line-height: 1.2;
-    text-align: left;
-    text-wrap: balance;
-    white-space: normal;
+    max-width: none;
+    padding: var(--s-10) var(--s-14);
   }
 
   .next {
     flex: 1;
-    flex-direction: row-reverse;
     justify-content: space-between;
-    min-width: 0;
-    padding: 0 var(--s-14) 0 var(--s-20);
-    background: var(--accent);
-    color: var(--accent-ink);
-    box-shadow: 0 var(--lift-5) 0 var(--accent-2);
+    text-align: left;
   }
 
   .back {
     flex: none;
-    width: 54px;
-    background: var(--paper2);
-    box-shadow: 0 var(--lift-5) 0 var(--edge);
-  }
-
-  .next:active {
-    transform: translateY(4px);
-    box-shadow: 0 var(--lift-1) 0 var(--accent-2);
-  }
-
-  .back:active {
-    transform: translateY(4px);
-    box-shadow: 0 var(--lift-1) 0 var(--edge);
+    justify-content: center;
+    width: 52px;
+    padding: 0;
   }
 
   /* Есть следующая: у прежней только стрелка, имя остаётся для чтения вслух. */
@@ -452,6 +308,7 @@
     position: absolute;
     width: 1px;
     height: 1px;
+    overflow: hidden;
     clip-path: inset(50%);
   }
 
@@ -459,22 +316,7 @@
   .back:last-child {
     flex: 1;
     justify-content: flex-start;
-    gap: var(--s-12);
     width: auto;
-    min-width: 0;
-    padding: 0 var(--s-20) 0 var(--s-14);
-  }
-
-  .sheet {
-    padding: var(--s-12);
-    border-radius: var(--r-24);
-  }
-
-  .text {
-    padding: 0 var(--s-4) var(--s-8);
-  }
-
-  .text h1 {
-    font-size: var(--t-title-m);
+    padding: var(--s-10) var(--s-16);
   }
 }
