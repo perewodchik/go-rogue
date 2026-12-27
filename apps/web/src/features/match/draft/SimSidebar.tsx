@@ -1,5 +1,5 @@
 import { Button, Icon, Segmented, Switch } from '@tropa/ui'
-import { type FormEvent, type TouchEvent, useRef, useState } from 'react'
+import { type FormEvent, type TouchEvent, useEffect, useRef, useState } from 'react'
 import { LookPicker, LookSwitches } from '../../../table/index.ts'
 import type { Match, PlayCard } from '../match.ts'
 import type { BoardSize, SimMode, SimOptions } from './scenarios.ts'
@@ -31,13 +31,15 @@ const LOOK_TABS = [
   { value: 'board', label: 'Доска' },
   { value: 'stones', label: 'Камни' },
 ] as const
-const SWITCHES = ['coords', 'land', 'light', 'sound'] as const
+/** Живой свет всегда включён и убран из опций. */
+const SWITCHES = ['coords', 'land', 'sound'] as const
 
 export interface SimSidebarProps {
   mode: SimMode
   size: BoardSize
   options: SimOptions
   initialTab: SidebarTab
+  isPhone: boolean
   match: Match
   card: PlayCard | null
   messages: readonly ChatMsg[]
@@ -49,7 +51,6 @@ export interface SimSidebarProps {
   onClose(): void
 }
 
-/** Свайп вправо по шторке закрывает сайдбар на мобилке. */
 function useSwipeClose(onClose: () => void) {
   const start = useRef<{ x: number; y: number } | null>(null)
   const [drag, setDrag] = useState(0)
@@ -72,14 +73,21 @@ function useSwipeClose(onClose: () => void) {
   return { drag, onTouchStart, onTouchMove, onTouchEnd }
 }
 
-/** Сайдбар без табов: кнопка «Чат» открывает только чат, кнопка «⋯» — действия партии и настройки. */
+/** Сайдбар без табов: «Чат» открывает чат, «⋯» / «Вид» — меню (на мобилке прокручено к действиям). */
 export function SimSidebar(props: SimSidebarProps) {
-  const { initialTab, onClose } = props
+  const { initialTab, isPhone, onClose } = props
   const isChat = initialTab === 'chat' && props.mode !== 'bot'
   const swipe = useSwipeClose(onClose)
+  const panel = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (!isChat && isPhone && panel.current) panel.current.scrollTop = panel.current.scrollHeight
+  }, [isChat, isPhone])
+
   return (
     <div className={styles['backdrop']} onClick={onClose}>
       <aside
+        ref={panel}
         className={styles['sidebar']}
         style={swipe.drag ? { transform: `translateX(${swipe.drag}px)`, transition: 'none' } : undefined}
         onClick={(event) => event.stopPropagation()}
@@ -88,18 +96,18 @@ export function SimSidebar(props: SimSidebarProps) {
         onTouchEnd={swipe.onTouchEnd}
       >
         <header className={styles['head']}>
-          <h2>{isChat ? 'Чат' : 'Меню и настройки'}</h2>
+          <h2>{isChat ? 'Чат' : isPhone ? 'Меню' : 'Вид'}</h2>
           <button type="button" className={styles['close']} aria-label="Закрыть" onClick={onClose}>
             <Icon name="close" />
           </button>
         </header>
-        {isChat ? <ChatPane {...props} /> : <SettingsPane {...props} />}
+        {isChat ? <ChatPane {...props} /> : <MenuPane {...props} />}
       </aside>
     </div>
   )
 }
 
-function ChatPane({ messages, onSend }: Pick<SimSidebarProps, 'messages' | 'onSend'>) {
+export function ChatPane({ messages, onSend }: Pick<SimSidebarProps, 'messages' | 'onSend'>) {
   const [draft, setDraft] = useState('')
   const submit = (event: FormEvent) => {
     event.preventDefault()
@@ -177,52 +185,44 @@ function PartyActions(props: {
   )
 }
 
-function SettingsPane(props: SimSidebarProps) {
-  const { mode, size, options, match, card, onNotice, onMode, onSize, onOptions, onClose } = props
+function MenuPane(props: SimSidebarProps) {
+  const { mode, size, options, isPhone, match, card, onNotice, onMode, onSize, onOptions, onClose } = props
   const [kind, setKind] = useState<'scene' | 'board' | 'stones'>('board')
+  const eq = styles['equalTabs']
   return (
     <>
-      {card && <PartyActions mode={mode} match={match} card={card} onNotice={onNotice} onClose={onClose} />}
       <section className={styles['section']}>
-        <h3>Режим и доска</h3>
-        <div className={styles['stack']}>
-          <span>Против кого</span>
-          <Segmented label="Режим партии" options={MODES} value={mode} onChange={onMode} />
-        </div>
-        <div className={styles['row']}>
-          <span>Доска</span>
-          <Segmented label="Размер доски" options={SIZES} value={size} onChange={onSize} />
-        </div>
-      </section>
-      <section className={styles['section']}>
-        <h3>Управление на телефоне</h3>
-        <div className={styles['switches']}>
-          <Switch
-            label="Клавиатура-стрелки (← ↑ ↓ →)"
-            on={options.arrows}
-            onChange={(arrows) => onOptions({ arrows, confirm: arrows ? true : options.confirm })}
-          />
-          <Switch
-            label="Подтверждение хода кнопкой"
-            on={options.confirm || options.arrows}
-            onChange={(confirm) => onOptions({ arrows: confirm ? options.arrows : false, confirm })}
-          />
-        </div>
+        <h3>Оформление стола</h3>
+        <Segmented tabs label="Вид" className={eq} options={LOOK_TABS} value={kind} onChange={setKind} />
+        <LookPicker compact kind={kind} label="Оформление" />
       </section>
       <section className={styles['section']}>
         <h3>Поле и звук</h3>
         <LookSwitches only={SWITCHES} className={styles['switches']} />
       </section>
       <section className={styles['section']}>
-        <h3>Оформление стола</h3>
-        <Segmented tabs label="Вид" options={LOOK_TABS} value={kind} onChange={setKind} />
-        <LookPicker compact kind={kind} label="Оформление" />
+        <h3>Режим и доска</h3>
+        <Segmented label="Режим партии" className={eq} options={MODES} value={mode} onChange={onMode} />
+        <Segmented label="Размер доски" className={eq} options={SIZES} value={size} onChange={onSize} />
       </section>
-      <div className={styles['foot']}>
-        <Button variant="primary" wide onClick={onClose}>
-          Готово
-        </Button>
-      </div>
+      {isPhone && (
+        <section className={styles['section']}>
+          <h3>Управление на телефоне</h3>
+          <div className={styles['switches']}>
+            <Switch
+              label="Клавиатура-стрелки (← ↑ ↓ →)"
+              on={options.arrows}
+              onChange={(arrows) => onOptions({ arrows, confirm: arrows ? true : options.confirm })}
+            />
+            <Switch
+              label="Подтверждение хода кнопкой"
+              on={options.confirm || options.arrows}
+              onChange={(confirm) => onOptions({ arrows: confirm ? options.arrows : false, confirm })}
+            />
+          </div>
+        </section>
+      )}
+      {isPhone && card && <PartyActions {...{ mode, match, card, onNotice, onClose }} />}
     </>
   )
 }

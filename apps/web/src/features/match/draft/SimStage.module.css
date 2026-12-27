@@ -1,13 +1,14 @@
 /*
  * Полноэкранный стол симуляции партии.
- * На телефоне доска стоит внизу во всю ширину (100vw), а под ней строго ОДИН ряд кнопок.
+ * Десктоп (ландшафт > 900px): расширенный правый лист (460px/520px) со встроенным чатом, без клавиатуры.
+ * Телефон и узкие/квадратные окна (<= 900px или max-aspect-ratio: 1/1): доска снизу во всю ширину.
  */
 .stage {
   --gap: 24px;
   --low: 24px;
-  --sheet: 404px;
-  --pad: 26px;
-  --board-inset: 34px calc(var(--sheet) + var(--gap) * 2) 30px 176px;
+  --sheet: 460px;
+  --pad: 24px;
+  --board-inset: 30px calc(var(--sheet) + var(--gap) * 2) 30px 168px;
 
   position: fixed;
   inset: 0;
@@ -60,37 +61,112 @@
   background: var(--paper2);
 }
 
-.unread {
-  min-width: 22px;
-  padding: var(--s-2) var(--s-6);
-  border-radius: var(--r-round);
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-size: var(--t-caption);
-  line-height: 1.2;
-  text-align: center;
+/* Правый лист на десктопе: компактные игроки, чипы, встроенный чат на всю высоту и кнопки внизу. */
+.deskSheet {
+  gap: var(--s-12);
 }
 
-.deskAim {
-  position: absolute;
-  bottom: 24px;
-  left: 180px;
-  right: calc(var(--sheet) + var(--gap) * 2);
-  z-index: var(--z-corner);
+.deskChat {
   display: flex;
-  justify-content: center;
-  pointer-events: none;
+  flex: 1 1 0;
+  min-height: 180px;
 }
 
-.deskAim > * {
-  pointer-events: auto;
-  padding: var(--s-8) var(--s-12);
-  border-radius: var(--r-20);
+/* Новые компактные карточки игроков: всегда показывают имя, ранг, пленников и время без скачков. */
+.mPlates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-8);
+}
+
+.mPlate {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-8) var(--s-10);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  box-shadow: inset 0 0 0 var(--ring-2) var(--line);
+}
+
+.mActive {
   background: var(--paper);
-  box-shadow: 0 var(--lift-5) 0 var(--edge);
+  box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
 }
 
-/* Клавиатура ← ↑ ↓ → для переставления камня и кнопка подтверждения хода. */
+.mTop {
+  --stone: 20px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+.mTop b {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--t-small);
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mTop time {
+  flex: none;
+  font-size: var(--t-body);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.mLow .mTop time {
+  color: var(--danger);
+}
+
+.mStat {
+  flex: none;
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.mSub {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.mSub > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mCap {
+  --stone: 12px;
+
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--s-4);
+  color: var(--ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.mSub small {
+  flex: none;
+  margin-left: auto;
+  font-size: var(--t-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Клавиатура ← ↑ ↓ → для переставления камня и кнопка подтверждения хода (только телефон). */
 .aimBar {
   display: flex;
   align-items: center;
@@ -99,9 +175,9 @@
 
 .dpad {
   display: grid;
-  grid-auto-columns: 44px;
+  grid-auto-columns: 42px;
   grid-auto-flow: column;
-  gap: var(--s-6);
+  gap: var(--s-4);
 }
 
 .dpad button {
@@ -161,39 +237,34 @@
   width: 100%;
 }
 
-/* Когда стрелки выключены, а подтверждение включено: Пас слева (компактно), Поставить справа (главная). */
 .confirmRow {
   display: grid;
-  grid-template-columns: minmax(96px, 1fr) 2fr;
+  grid-template-columns: minmax(76px, 1fr) 2.2fr;
   gap: var(--s-8);
   width: 100%;
 }
 
 @media (min-width: 1560px) and (min-height: 900px) {
   .stage {
-    --sheet: 468px;
-    --pad: 32px;
+    --sheet: 520px;
+    --pad: 28px;
   }
 }
 
 @media (max-width: 1239px) {
   .stage {
-    --sheet: 344px;
+    --sheet: 396px;
     --pad: 20px;
-    --board-inset: 84px calc(var(--sheet) + var(--gap) + 18px) 84px 24px;
-  }
-
-  .deskAim {
-    left: 24px;
+    --board-inset: 84px calc(var(--sheet) + var(--gap) + 16px) 84px 24px;
   }
 }
 
-/* Телефон: доска максимально низко над одним рядом кнопок и во всю ширину (100vw). */
-@media (max-width: 760px) {
+/* Телефон, планшет и любые узкие/квадратные окна: чистая вертикальная раскладка без наложений. */
+@media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .stage {
-    --top-bar: 50px;
+    --top-bar: 52px;
     --dock: calc(64px + var(--home));
-    --side: min(100vw, calc((100dvh - var(--top-bar) - 140px - var(--dock)) / 1.036));
+    --side: min(100vw, calc((100dvh - var(--top-bar) - 164px - var(--dock)) / 1.036));
     --board-inset: auto auto var(--dock) calc(50% - var(--side) / 2);
     --board-width: var(--side);
     --board-height: calc(var(--side) * 1.036);
@@ -212,6 +283,7 @@
   }
 
   .topBtn {
+    position: relative;
     display: inline-flex;
     flex: none;
     align-items: center;
@@ -228,6 +300,33 @@
     box-shadow: 0 var(--lift-3) 0 var(--edge);
   }
 
+  .topBtn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Кнопка «Чат» всегда фиксированной ширины, бейдж висит в углу и не меняет размер кнопки. */
+  .chatBtn {
+    width: 92px;
+    padding: 0 var(--s-10);
+  }
+
+  .unreadBadge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 var(--s-4);
+    border-radius: var(--r-round);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: var(--t-caption);
+    line-height: 20px;
+    text-align: center;
+    box-shadow: 0 0 0 2px var(--paper);
+  }
+
   .topInfo {
     flex: 1;
     min-width: 0;
@@ -238,7 +337,7 @@
     text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
-    opacity: 0.82;
+    opacity: 0.85;
   }
 
   .topRight {
@@ -248,14 +347,9 @@
     gap: var(--s-6);
   }
 
-  .topBtn svg {
-    width: 20px;
-    height: 20px;
-  }
-
   .chatToast {
     position: absolute;
-    top: 56px;
+    top: 58px;
     right: var(--s-8);
     z-index: var(--z-tray);
     display: grid;
@@ -272,7 +366,6 @@
       0 var(--lift-5) 0 var(--edge);
   }
 
-  /* Верхняя карточка: плотно прилегает к доске сверху, без пустых дыр на низких экранах. */
   .upperCard {
     position: absolute;
     right: var(--s-8);
@@ -281,8 +374,10 @@
     z-index: var(--z-sheet);
     display: flex;
     flex-direction: column;
-    gap: var(--s-10);
+    gap: var(--s-8);
+    max-width: 640px;
     max-height: calc(100dvh - var(--top-bar) - var(--dock) - var(--side) * 1.036 - 14px);
+    margin: 0 auto;
     padding: var(--s-10) var(--s-12);
     overflow-y: auto;
     border-radius: var(--r-20);
@@ -302,104 +397,27 @@
   }
 
   .statusRow > button {
-    --secondary-height: 46px;
-    --secondary-pad: var(--s-16);
+    --secondary-height: 44px;
+    --secondary-pad: var(--s-12);
 
     flex: none;
-    min-width: 92px;
+    min-width: 72px;
   }
 
   .botHead {
-    --portrait: 44px;
+    --portrait: 38px;
 
     display: flex;
     align-items: center;
-    gap: var(--s-10);
+    gap: var(--s-8);
     min-width: 0;
   }
 
-  .botSay {
-    display: grid;
-    flex: 1;
-    gap: var(--s-4);
-    min-width: 0;
-  }
-
-  .botTitle {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-4) var(--s-8);
-  }
-
-  .botTitle b {
+  .botHead b {
+    margin-right: auto;
     font: 800 var(--t-body) / 1.15 var(--font-display);
   }
 
-  .botSay p {
-    color: var(--soft);
-    font-size: var(--t-small);
-    font-weight: 700;
-    line-height: 1.25;
-  }
-
-  .plates {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--s-6);
-  }
-
-  .plate {
-    --stone: 20px;
-
-    display: flex;
-    align-items: center;
-    gap: var(--s-6);
-    min-height: 36px;
-    padding: var(--s-4) var(--s-8);
-    border-radius: var(--r-12);
-    background: var(--paper2);
-    line-height: 1.1;
-  }
-
-  .plate > span {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .plate b {
-    display: block;
-    font-size: var(--t-caption);
-    font-weight: 800;
-  }
-
-  .plate small {
-    color: var(--soft);
-    font-size: var(--t-caption);
-    font-weight: 700;
-  }
-
-  .turn {
-    box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
-  }
-
-  .taken {
-    --stone: 12px;
-
-    display: inline-flex;
-    align-items: center;
-    gap: var(--s-4);
-    font-size: var(--t-caption);
-    font-style: normal;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Строго один ряд кнопок прямо под доской. */
   .phoneDock {
     --secondary-paper: var(--paper);
     --secondary-height: 46px;
@@ -411,11 +429,8 @@
     bottom: calc(var(--s-8) + var(--home));
     left: var(--s-8);
     z-index: var(--z-corner);
-  }
-
-  .dpad {
-    grid-auto-columns: 42px;
-    gap: var(--s-4);
+    max-width: 640px;
+    margin: 0 auto;
   }
 
   .talkUpper {

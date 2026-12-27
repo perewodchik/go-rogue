@@ -1,14 +1,15 @@
-// Мобильная раскладка симуляции: доска внизу во всю ширину, один ряд кнопок, чат с бейджем сверху.
+// Вертикальная раскладка (телефон и узкие/квадратные окна): доска внизу во всю ширину, один ряд снизу.
 import { people } from '@tropa/content'
-import { type Color, otherColor, type Point } from '@tropa/go'
-import { Button, Chips, cx, Icon, NoteBox, Portrait, StoneDot } from '@tropa/ui'
+import type { Point } from '@tropa/go'
+import { Button, Chips, cx, Icon, NoteBox, Portrait } from '@tropa/ui'
 import { useStore } from 'zustand'
 import { faceOf } from '../../../model/index.ts'
-import { Act, GoButton } from '../../../table/index.ts'
+import { Act, GoButton, PlayersStatus } from '../../../table/index.ts'
 import { HelpButtons } from '../HelpButtons.tsx'
 import type { Match, PlayCard } from '../match.ts'
 import { nameOf } from '../texts.ts'
 import { SingleBottomRow } from './AimBar.tsx'
+import { MatchPlates, type PlateData } from './MatchPlates.tsx'
 import { MODE_META, type SimMode, type SimOptions, type SimScenario } from './scenarios.ts'
 import { OnlineUpperCard } from './SimOnline.tsx'
 import type { ChatMsg, SidebarTab } from './SimSidebar.tsx'
@@ -23,7 +24,6 @@ function lineText(card: PlayCard, who: string): string {
   return 'Поставьте камень на любое пересечение линий.'
 }
 
-/** Значок чата (облачко), чтобы отличать от троеточия меню «⋯». */
 function ChatIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} aria-hidden="true">
@@ -57,11 +57,15 @@ function PhoneHeader(props: {
         <span className={styles['topInfo']}>{info}</span>
         <div className={styles['topRight']}>
           {hasChat && (
-            <button type="button" className={styles['topBtn']} onClick={() => onOpenSidebar('chat')}>
+            <button
+              type="button"
+              className={cx(styles['topBtn'], styles['chatBtn'])}
+              onClick={() => onOpenSidebar('chat')}
+            >
               <ChatIcon />
               <span>Чат</span>
               {unread > 0 && (
-                <b className={styles['unread']} aria-label={`Новых сообщений: ${unread}`}>
+                <b className={styles['unreadBadge']} aria-label={`Новых сообщений: ${unread}`}>
                   {unread}
                 </b>
               )}
@@ -70,7 +74,7 @@ function PhoneHeader(props: {
           <button
             type="button"
             className={styles['topBtn']}
-            aria-label="Меню и настройки"
+            aria-label="Меню"
             onClick={() => onOpenSidebar('settings')}
           >
             <Icon name="talk" />
@@ -139,50 +143,42 @@ function BotUpperCard(props: { match: Match; card: PlayCard; showInlinePass: boo
   const { under } = useStore(match.state)
   const { me, rival } = match.game
   const who = nameOf(match.rival)
+  const plates: readonly [PlateData, PlateData] = [
+    {
+      color: rival,
+      name: who,
+      rank: 'Соперник',
+      captured: card.captured[rival],
+      status: card.turn === rival ? 'думает' : card.passed === rival ? 'пас' : '',
+      active: card.turn === rival,
+    },
+    {
+      color: me,
+      name: 'Вы',
+      rank: 'Игрок',
+      captured: card.captured[me],
+      status: card.turn === me ? 'ваш ход' : card.passed === me ? 'пас' : '',
+      active: card.turn === me,
+    },
+  ]
   return (
     <section className={styles['upperCard']}>
       <div className={styles['botHead']}>
         <Portrait {...faceOf(match.rival)} />
-        <div className={styles['botSay']}>
-          <div className={styles['botTitle']}>
-            <b>{people[match.rival].name}</b>
-            <Chips items={under} />
-          </div>
-          <div className={styles['statusRow']}>
-            <p>{lineText(card, who)}</p>
-            {showInlinePass && !card.resigning && (
-              <Button disabled={card.busy} onClick={() => match.press('pass')}>
-                Пас
-              </Button>
-            )}
-          </div>
-        </div>
+        <b>{people[match.rival].name}</b>
+        <Chips items={under} />
       </div>
-      <div className={styles['plates']}>
-        <MiniPlate card={card} color={rival} name={who} status="думает" />
-        <MiniPlate card={card} color={me} name="Вы" status="ваш ход" />
+      <div className={styles['statusRow']}>
+        <PlayersStatus>{lineText(card, who)}</PlayersStatus>
+        {showInlinePass && !card.resigning && (
+          <Button disabled={card.busy} onClick={() => match.press('pass')}>
+            Пас
+          </Button>
+        )}
       </div>
+      <MatchPlates plates={plates} />
       {card.help && <HelpButtons card={card} help={card.help} onPress={match.press} />}
     </section>
-  )
-}
-
-function MiniPlate(props: { card: PlayCard; color: Color; name: string; status: string }) {
-  const { card, color, name, status } = props
-  const isTurn = card.turn === color
-  const sub = isTurn ? status : card.passed === color ? 'пас' : ''
-  return (
-    <div className={cx(styles['plate'], isTurn && styles['turn'])}>
-      <StoneDot color={color} />
-      <span>
-        <b>{name}</b>
-        {sub && <small>{sub}</small>}
-      </span>
-      <em className={styles['taken']}>
-        <StoneDot color={otherColor(color)} />
-        {card.captured[color]}
-      </em>
-    </div>
   )
 }
 

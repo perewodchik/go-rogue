@@ -3,6 +3,19 @@ import type { SimMode, SimScenario } from './scenarios.ts'
 import { foeInfo } from './SimOnline.tsx'
 import type { ChatMsg } from './SimSidebar.tsx'
 
+const STACKED_QUERY = '(max-width: 900px), (max-aspect-ratio: 1/1)'
+/** Узкие и квадратные окна используют вертикальную раскладку без наложений. */
+export function useIsStacked(): boolean {
+  const [stacked, setStacked] = useState(() => matchMedia(STACKED_QUERY).matches)
+  useEffect(() => {
+    const query = matchMedia(STACKED_QUERY)
+    const update = () => setStacked(query.matches)
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+  return stacked
+}
+
 const nowTime = () => new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
 
 const REPLIES = [

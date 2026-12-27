@@ -53,6 +53,18 @@
   height: 22px;
 }
 
+.equalTabs {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  width: 100%;
+}
+
+.equalTabs button {
+  justify-content: center;
+  text-align: center;
+}
+
 .chatWrap {
   display: flex;
   flex: 1;

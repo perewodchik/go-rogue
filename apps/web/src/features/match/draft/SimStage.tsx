@@ -1,11 +1,11 @@
-// Полноэкранный стол симуляции: доска внизу под пальцами, 1 ряд кнопок снизу, сайдбар с приоритетом чата.
+// Полноэкранный стол симуляции: адаптация под телефон, квадратные окна и широкий десктоп с чатом.
 import { findScene } from '@tropa/board'
 import { districts, type District } from '@tropa/content'
 import type { Point } from '@tropa/go'
 import { type MouseEvent, useEffect, useLayoutEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useStore } from 'zustand'
-import { useSettings } from '../../../model/index.ts'
+import { setSetting, useSettings } from '../../../model/index.ts'
 import { paintAs, turnTo, useEscape } from '../../../nav/index.ts'
 import { readJson, writeJson } from '../../../platform/index.ts'
 import { Cheer, SceneHost, useDesk, useIsPhone } from '../../../table/index.ts'
@@ -25,7 +25,7 @@ import {
 import { PhoneChrome } from './SimControls.tsx'
 import { DesktopChrome } from './SimOnline.tsx'
 import { type SidebarTab, SimSidebar } from './SimSidebar.tsx'
-import { useSimChat } from './use-sim-chat.ts'
+import { useIsStacked, useSimChat } from './use-sim-chat.ts'
 import styles from './SimStage.module.css'
 
 const OPT_KEY = 'tropa.sim.v2'
@@ -36,8 +36,8 @@ const readOptions = (): SimOptions => {
 }
 
 function useTablePaint(district: Pick<District, 'id' | 'scene'>): void {
-  const { scene, light } = useSettings()
-  const top = findScene(scene === 'auto' ? district.scene : scene).top?.[light ? 0 : 1] ?? 'ground2'
+  const { scene } = useSettings()
+  const top = findScene(scene === 'auto' ? district.scene : scene).top?.[0] ?? 'ground2'
   useLayoutEffect(() => paintAs(district.id, top), [district.id, district.scene, top])
 }
 
@@ -47,6 +47,9 @@ export function SimStage({ scenario }: { scenario: SimScenario }) {
   const [run, setRun] = useState(0)
   const [sidebarTab, setSidebarTab] = useState<SidebarTab | null>(null)
   const [options, setOptions] = useState<SimOptions>(readOptions)
+
+  // Живой свет всегда включён.
+  useEffect(() => setSetting('light', true), [])
 
   const leave = () => turnTo({ screen: 'dev', tool: 'match' })
   const saveOptions = (next: SimOptions) => {
@@ -98,6 +101,7 @@ function SimInstance(props: InstanceProps) {
   const { scenario, mode, size, options, sidebarTab, onOpenSidebar, onCloseSidebar, onRestart, onLeave } =
     props
   const isPhone = useIsPhone()
+  const isStacked = useIsStacked()
   const { land } = useSettings()
   const [match, setMatch] = useState<Match | null>(null)
   const home = districts.find(({ id }) => id === scenario.district)!
@@ -139,6 +143,7 @@ function SimInstance(props: InstanceProps) {
       size={size}
       home={home}
       isPhone={isPhone}
+      isStacked={isStacked}
       options={options}
       sidebarTab={sidebarTab}
       onMode={props.onMode}
@@ -151,14 +156,15 @@ function SimInstance(props: InstanceProps) {
   )
 }
 
-function useAimState(match: Match, options: SimOptions, canAim: boolean) {
+function useAimState(match: Match, options: SimOptions, canAim: boolean, enabled: boolean) {
   const { desk } = match
   const [aimed, setAimed] = useState<Point | null>(null)
-  const needsConfirm = options.confirm || options.arrows
+  const activeArrows = enabled && options.arrows
+  const needsConfirm = enabled && (options.confirm || options.arrows)
   useEffect(() => {
-    if (!canAim) return setAimed(null)
-    if (options.arrows && !desk.table.aimed) setAimed(desk.table.moveCursor(0, 0))
-  }, [canAim, options.arrows, desk])
+    if (!canAim || !enabled) return setAimed(null)
+    if (activeArrows && !desk.table.aimed) setAimed(desk.table.moveCursor(0, 0))
+  }, [canAim, enabled, activeArrows, desk])
   const capture = (event: MouseEvent) => {
     if (!needsConfirm || !canAim) return
     event.stopPropagation()
@@ -178,6 +184,7 @@ interface StageProps {
   size: BoardSize
   home: District
   isPhone: boolean
+  isStacked: boolean
   options: SimOptions
   sidebarTab: SidebarTab | null
   onMode(mode: SimMode): void
@@ -189,39 +196,39 @@ interface StageProps {
 }
 
 function StageView(props: StageProps) {
-  const { match, scenario, mode, size, home, isPhone, options, sidebarTab, onOpenSidebar, onCloseSidebar } =
-    props
+  const { match, scenario, mode, size, home, isPhone, isStacked, options, sidebarTab } = props
   const [notice, setNotice] = useState('')
   const cheers = useStore(match.desk.state, (state) => state.cheers)
   const card = useStore(match.state, (state) => state.card)
   const canAim = !!card && !card.busy && card.turn === match.game.me
-  const aim = useAimState(match, options, canAim)
-  const chat = useSimChat(mode, scenario, sidebarTab === 'chat', card?.moves ?? 0)
-  const shared = {
-    match,
-    scenario,
-    mode,
-    options,
-    aimed: aim.aimed,
-    unread: chat.unread,
-    notice,
-    onMove: aim.move,
-    onConfirm: aim.confirm,
-  }
+  const effectiveOpts: SimOptions = isPhone ? options : { arrows: false, confirm: false }
+  const aim = useAimState(match, effectiveOpts, canAim, isPhone)
+  const chat = useSimChat(mode, scenario, !isStacked || sidebarTab === 'chat', card?.moves ?? 0)
   return (
     <>
       <div className={styles['stage']} data-stage>
         <div className={styles['sceneBox']} onClickCapture={aim.capture}>
           <SceneHost table={match.desk.table} home={home.scene} takesFocus />
         </div>
-        {isPhone ? (
-          <PhoneChrome {...shared} toast={chat.toast} onLeave={props.onExit} onOpenSidebar={onOpenSidebar} />
+        {isStacked ? (
+          <PhoneChrome
+            {...{ match, scenario, mode, notice }}
+            options={effectiveOpts}
+            aimed={aim.aimed}
+            unread={chat.unread}
+            toast={chat.toast}
+            onMove={aim.move}
+            onConfirm={aim.confirm}
+            onLeave={props.onExit}
+            onOpenSidebar={props.onOpenSidebar}
+          />
         ) : (
           <DesktopChrome
-            {...shared}
-            canAim={canAim}
+            {...{ match, scenario, mode, notice }}
+            messages={chat.messages}
+            onSend={chat.send}
             onNotice={setNotice}
-            onOpenSidebar={() => onOpenSidebar(mode === 'bot' ? 'settings' : 'chat')}
+            onOpenLook={() => props.onOpenSidebar('settings')}
             onExit={props.onExit}
           />
         )}
@@ -229,7 +236,7 @@ function StageView(props: StageProps) {
       </div>
       {sidebarTab && (
         <SimSidebar
-          {...{ mode, size, options, match, card }}
+          {...{ mode, size, options, isPhone, match, card }}
           initialTab={sidebarTab}
           messages={chat.messages}
           onSend={chat.send}
@@ -237,7 +244,7 @@ function StageView(props: StageProps) {
           onMode={props.onMode}
           onSize={props.onSize}
           onOptions={props.onOptions}
-          onClose={onCloseSidebar}
+          onClose={props.onCloseSidebar}
         />
       )}
     </>
