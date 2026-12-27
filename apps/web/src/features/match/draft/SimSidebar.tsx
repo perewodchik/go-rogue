@@ -1,9 +1,11 @@
 import { Button, Icon, Segmented, Switch } from '@tropa/ui'
-import { type FormEvent, useState } from 'react'
+import { type FormEvent, type TouchEvent, useRef, useState } from 'react'
 import { LookPicker, LookSwitches } from '../../../table/index.ts'
 import type { Match, PlayCard } from '../match.ts'
 import type { BoardSize, SimMode, SimOptions } from './scenarios.ts'
 import styles from './SimSidebar.module.css'
+
+export type SidebarTab = 'chat' | 'settings'
 
 export interface ChatMsg {
   id: number
@@ -31,8 +33,6 @@ const LOOK_TABS = [
 ] as const
 const SWITCHES = ['coords', 'land', 'light', 'sound'] as const
 
-export type SidebarTab = 'chat' | 'settings'
-
 export interface SimSidebarProps {
   mode: SimMode
   size: BoardSize
@@ -49,90 +49,57 @@ export interface SimSidebarProps {
   onClose(): void
 }
 
-const SIDEBAR_TABS = [
-  { value: 'chat', label: 'Чат и партия' },
-  { value: 'settings', label: 'Настройки' },
-] as const
+/** Свайп вправо по шторке закрывает сайдбар на мобилке. */
+function useSwipeClose(onClose: () => void) {
+  const start = useRef<{ x: number; y: number } | null>(null)
+  const [drag, setDrag] = useState(0)
+  const onTouchStart = (event: TouchEvent) => {
+    const touch = event.touches[0]
+    if (touch) start.current = { x: touch.clientX, y: touch.clientY }
+  }
+  const onTouchMove = (event: TouchEvent) => {
+    const touch = event.touches[0]
+    if (!start.current || !touch) return
+    const dx = touch.clientX - start.current.x
+    const dy = Math.abs(touch.clientY - start.current.y)
+    if (dx > 10 && dx > dy) setDrag(dx)
+  }
+  const onTouchEnd = () => {
+    if (drag > 72) onClose()
+    setDrag(0)
+    start.current = null
+  }
+  return { drag, onTouchStart, onTouchMove, onTouchEnd }
+}
 
-/** Сайдбар: для OGS / Fox / Друга открывается сразу на чате и действиях партии, для Бота — на настройках. */
+/** Сайдбар без табов: кнопка «Чат» открывает только чат, кнопка «⋯» — действия партии и настройки. */
 export function SimSidebar(props: SimSidebarProps) {
-  const { mode, initialTab, onClose } = props
-  const hasChat = mode !== 'bot'
-  const [tab, setTab] = useState<SidebarTab>(hasChat ? initialTab : 'settings')
+  const { initialTab, onClose } = props
+  const isChat = initialTab === 'chat' && props.mode !== 'bot'
+  const swipe = useSwipeClose(onClose)
   return (
     <div className={styles['backdrop']} onClick={onClose}>
-      <aside className={styles['sidebar']} onClick={(event) => event.stopPropagation()}>
+      <aside
+        className={styles['sidebar']}
+        style={swipe.drag ? { transform: `translateX(${swipe.drag}px)`, transition: 'none' } : undefined}
+        onClick={(event) => event.stopPropagation()}
+        onTouchStart={swipe.onTouchStart}
+        onTouchMove={swipe.onTouchMove}
+        onTouchEnd={swipe.onTouchEnd}
+      >
         <header className={styles['head']}>
-          <h2>{hasChat ? (tab === 'chat' ? 'Чат' : 'Настройки') : 'Настройки партии'}</h2>
+          <h2>{isChat ? 'Чат' : 'Меню и настройки'}</h2>
           <button type="button" className={styles['close']} aria-label="Закрыть" onClick={onClose}>
             <Icon name="close" />
           </button>
         </header>
-        {hasChat && (
-          <Segmented
-            tabs
-            label="Раздел"
-            className={styles['tabs']}
-            options={SIDEBAR_TABS}
-            value={tab}
-            onChange={setTab}
-          />
-        )}
-        {hasChat && tab === 'chat' ? <ChatPane {...props} /> : <SettingsPane {...props} />}
+        {isChat ? <ChatPane {...props} /> : <SettingsPane {...props} />}
       </aside>
     </div>
   )
 }
 
-function PartyActions(props: {
-  mode: SimMode
-  match: Match
-  card: PlayCard
-  onNotice(text: string): void
-  onClose(): void
-}) {
-  const { mode, match, card, onNotice, onClose } = props
-  const act = (fn: () => void) => {
-    fn()
-    onClose()
-  }
-  const title = mode === 'fox' ? 'Fox' : mode === 'ogs' ? 'OGS' : 'По ссылке'
-  return (
-    <section className={styles['partyActs']}>
-      <h3>Действия партии ({title})</h3>
-      <div className={styles['actGrid']}>
-        <Button disabled={card.busy || !card.canTakeBack} onClick={() => act(() => match.press('sand'))}>
-          Вернуть ход
-        </Button>
-        {mode === 'fox' && (
-          <>
-            <Button disabled={card.busy} onClick={() => act(() => match.press('fan'))}>
-              Посчитать
-            </Button>
-            <Button
-              disabled={card.busy}
-              onClick={() => act(() => onNotice('Запрос на ничью отправлен сопернику.'))}
-            >
-              Ничья
-            </Button>
-          </>
-        )}
-        <Button onClick={() => act(() => match.press('resign'))}>Сдаться</Button>
-      </div>
-    </section>
-  )
-}
-
-function ChatPane(props: {
-  mode: SimMode
-  match: Match
-  card: PlayCard | null
-  messages: readonly ChatMsg[]
-  onSend(text: string): void
-  onNotice(text: string): void
-  onClose(): void
-}) {
-  const { mode, match, card, messages, onSend, onNotice, onClose } = props
+function ChatPane({ messages, onSend }: Pick<SimSidebarProps, 'messages' | 'onSend'>) {
   const [draft, setDraft] = useState('')
   const submit = (event: FormEvent) => {
     event.preventDefault()
@@ -165,24 +132,57 @@ function ChatPane(props: {
           Отпр.
         </Button>
       </form>
-      {card && <PartyActions mode={mode} match={match} card={card} onNotice={onNotice} onClose={onClose} />}
     </div>
   )
 }
 
-function SettingsPane(props: {
+function PartyActions(props: {
   mode: SimMode
-  size: BoardSize
-  options: SimOptions
-  onMode(mode: SimMode): void
-  onSize(size: BoardSize): void
-  onOptions(next: SimOptions): void
+  match: Match
+  card: PlayCard
+  onNotice(text: string): void
   onClose(): void
 }) {
-  const { mode, size, options, onMode, onSize, onOptions, onClose } = props
+  const { mode, match, card, onNotice, onClose } = props
+  const act = (fn: () => void) => {
+    fn()
+    onClose()
+  }
+  const title = mode === 'fox' ? 'Fox' : mode === 'ogs' ? 'OGS' : mode === 'friend' ? 'По ссылке' : 'С ботом'
+  return (
+    <section className={styles['section']}>
+      <h3>Действия партии ({title})</h3>
+      <div className={styles['actGrid']}>
+        {mode !== 'bot' && (
+          <Button disabled={card.busy || !card.canTakeBack} onClick={() => act(() => match.press('sand'))}>
+            Вернуть ход
+          </Button>
+        )}
+        {mode === 'fox' && (
+          <>
+            <Button disabled={card.busy} onClick={() => act(() => match.press('fan'))}>
+              Посчитать
+            </Button>
+            <Button
+              disabled={card.busy}
+              onClick={() => act(() => onNotice('Запрос на ничью отправлен сопернику.'))}
+            >
+              Ничья
+            </Button>
+          </>
+        )}
+        <Button onClick={() => act(() => match.press('resign'))}>Сдаться</Button>
+      </div>
+    </section>
+  )
+}
+
+function SettingsPane(props: SimSidebarProps) {
+  const { mode, size, options, match, card, onNotice, onMode, onSize, onOptions, onClose } = props
   const [kind, setKind] = useState<'scene' | 'board' | 'stones'>('board')
   return (
     <>
+      {card && <PartyActions mode={mode} match={match} card={card} onNotice={onNotice} onClose={onClose} />}
       <section className={styles['section']}>
         <h3>Режим и доска</h3>
         <div className={styles['stack']}>

@@ -272,18 +272,17 @@
       0 var(--lift-5) 0 var(--edge);
   }
 
-  /* Верхняя карточка между шапкой и опущенной вниз доской. */
+  /* Верхняя карточка: плотно прилегает к доске сверху, без пустых дыр на низких экранах. */
   .upperCard {
     position: absolute;
-    top: calc(var(--top-bar) + 4px);
     right: var(--s-8);
-    bottom: calc(var(--dock) + var(--side) * 1.036 + 6px);
+    bottom: calc(var(--dock) + var(--side) * 1.036 + 8px);
     left: var(--s-8);
     z-index: var(--z-sheet);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: var(--s-8);
+    gap: var(--s-10);
+    max-height: calc(100dvh - var(--top-bar) - var(--dock) - var(--side) * 1.036 - 14px);
     padding: var(--s-10) var(--s-12);
     overflow-y: auto;
     border-radius: var(--r-20);
@@ -293,7 +292,7 @@
 
   .statusRow {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     gap: var(--s-8);
   }
 
@@ -303,10 +302,11 @@
   }
 
   .statusRow > button {
-    --secondary-height: 40px;
-    --secondary-pad: var(--s-12);
+    --secondary-height: 46px;
+    --secondary-pad: var(--s-16);
 
     flex: none;
+    min-width: 92px;
   }
 
   .botHead {

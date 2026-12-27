@@ -20,6 +20,7 @@
   background: var(--paper);
   color: var(--ink);
   box-shadow: -8px 0 28px rgb(0 0 0 / 28%);
+  transition: transform var(--time-move) ease-out;
 }
 
 .head {
@@ -50,17 +51,6 @@
 .close svg {
   width: 22px;
   height: 22px;
-}
-
-.tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: 100%;
-}
-
-.tabs button {
-  justify-content: center;
-  text-align: center;
 }
 
 .chatWrap {
@@ -153,19 +143,6 @@
   border-color: var(--accent);
   background: var(--paper);
   outline: 0;
-}
-
-.partyActs {
-  display: grid;
-  gap: var(--s-8);
-  padding-top: var(--s-12);
-  border-top: 2px solid var(--line);
-}
-
-.partyActs h3 {
-  color: var(--soft);
-  font-size: var(--t-small);
-  font-weight: 800;
 }
 
 .actGrid {
