@@ -4,7 +4,8 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--s-10) var(--s-24);
-  margin-bottom: var(--s-24);
+  max-width: 1120px;
+  margin: 0 auto var(--s-24);
   color: var(--soft);
 }
 

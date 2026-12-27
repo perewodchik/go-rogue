@@ -1,12 +1,14 @@
 import { MiniBoard } from '@tropa/board'
-import type { Diagram, Note } from '@tropa/content'
+import { type Diagram, type Note, personByName } from '@tropa/content'
 import type { Color } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
-import { Portrait } from '@tropa/ui'
+import { Icon, Portrait } from '@tropa/ui'
 import type { CSSProperties } from 'react'
 import { faceOf } from '../../../model/index.ts'
+import { go } from '../../../nav/index.ts'
 import book from '../Book.module.css'
 import { colorOf, giverOf } from '../notes/collected.ts'
+import { remainingAt } from '../notes/remaining.ts'
 import { framesOf } from '../player/frames.ts'
 import { openDraft } from './draft-chapters.ts'
 import { LIGHT_PAPER } from './Themed.tsx'
@@ -35,6 +37,20 @@ export function NoteCard({ note, isFresh }: { note: Note; isFresh: boolean }) {
         <span>{t(note.giver)}</span>
         {isFresh && <span className={book['hidden']}>{t('Ещё не прочитана')}</span>}
       </span>
+    </button>
+  )
+}
+
+/** Неоткрытые записки у соперника: приглушённая карточка с замком в той же сетке. */
+export function LockedCard({ who, count }: { who: string; count: number }) {
+  const i18n = useI18n()
+  return (
+    <button type="button" className={styles['locked']} onClick={() => go({ screen: 'play' })}>
+      <span className={styles['lock']}>
+        <Portrait {...faceOf(personByName(who)!)} />
+        <Icon name="lock" />
+      </span>
+      <b>{remainingAt(who, count, i18n)}</b>
     </button>
   )
 }

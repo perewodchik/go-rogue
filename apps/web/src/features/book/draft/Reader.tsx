@@ -15,7 +15,7 @@ import { PlayerBar } from '../player/PlayerBar.tsx'
 import { useMoveKeys } from '../player/use-move-keys.ts'
 import { type DraftPlace, openDraft } from './draft-chapters.ts'
 import styles from './Reader.module.css'
-import { LIGHT_PAPER, Themed } from './Themed.tsx'
+import { LIGHT_PAPER } from './Themed.tsx'
 
 export function Reader({ chapter, note }: DraftPlace) {
   const { t } = useI18n()
@@ -32,26 +32,24 @@ export function Reader({ chapter, note }: DraftPlace) {
   const [before, after] = [chapter.have[at - 1], chapter.have[at + 1]]
   const hasBoard = note.parts!.some((part) => typeof part !== 'string')
   return (
-    <Themed district={chapter.district} className={styles['room']}>
-      <div ref={room} className={cx(styles['frame'], !hasBoard && styles['narrow'])}>
-        <div className={styles['bar']}>
-          <button type="button" className={book['back']} onClick={() => openDraft()}>
-            <Icon name="stepBack" />
-            <span>{t('Все записки')}</span>
-          </button>
-          <p>
-            <b>{t(chapter.name)}</b> <span>{t('{k} из {n}', { k: at + 1, n: chapter.have.length })}</span>
-          </p>
-        </div>
-        <NoteSheet key={note.id} note={note} />
-        {(before || after) && (
-          <nav className={styles['nav']} aria-label={t('Записки')}>
-            <Neighbour note={before} kind="back" />
-            <Neighbour note={after} kind="next" />
-          </nav>
-        )}
+    <div ref={room} className={cx(styles['frame'], !hasBoard && styles['narrow'])}>
+      <div className={styles['bar']}>
+        <button type="button" className={book['back']} onClick={() => openDraft()}>
+          <Icon name="stepBack" />
+          <span>{t('Все записки')}</span>
+        </button>
+        <p>
+          <b>{t(chapter.name)}</b> <span>{t('{k} из {n}', { k: at + 1, n: chapter.have.length })}</span>
+        </p>
       </div>
-    </Themed>
+      <NoteSheet key={note.id} note={note} />
+      {(before || after) && (
+        <nav className={styles['nav']} aria-label={t('Записки')}>
+          <Neighbour note={before} kind="back" />
+          <Neighbour note={after} kind="next" />
+        </nav>
+      )}
+    </div>
   )
 }
 
@@ -153,10 +151,18 @@ function FigureButton(props: { diagram: Diagram; isShown: boolean; onShow(): voi
 function Neighbour({ note, kind }: { note: Note | undefined; kind: 'back' | 'next' }) {
   const { t } = useI18n()
   if (!note) return null
+  const words = t(note.title).split(' ')
   return (
     <button type="button" className={cx(styles['neighbour'], styles[kind])} onClick={() => openDraft(note)}>
       <Icon name={kind === 'next' ? 'stepForward' : 'stepBack'} />
-      <b>{t(note.title)}</b>
+      <b>
+        {words.map((word, i) => (
+          <span key={i}>
+            {word}
+            {i < words.length - 1 ? ' ' : ''}
+          </span>
+        ))}
+      </b>
     </button>
   )
 }

@@ -1,15 +1,12 @@
 // Все записки на одной странице: каждая глава сворачивается, как группы тем в «Задачах».
-import { personByName } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { cx, Icon, Portrait } from '@tropa/ui'
+import { cx, Icon } from '@tropa/ui'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
-import { artUrl, faceOf, type Saved } from '../../../model/index.ts'
-import { go } from '../../../nav/index.ts'
+import { artUrl, type Saved } from '../../../model/index.ts'
 import { readJson, writeJson } from '../../../platform/index.ts'
 import { collected, isFresh } from '../notes/collected.ts'
-import { remainingAt } from '../notes/remaining.ts'
 import type { DraftChapter } from './draft-chapters.ts'
-import { NoteCard } from './NoteCard.tsx'
+import { LockedCard, NoteCard } from './NoteCard.tsx'
 import { Themed } from './Themed.tsx'
 import styles from './Wall.module.css'
 
@@ -72,13 +69,11 @@ export function Wall({ chapters, state }: { chapters: DraftChapter[]; state: Sav
 }
 
 function Chapter({ chapter, state }: { chapter: DraftChapter; state: Saved }) {
-  const i18n = useI18n()
-  const { t } = i18n
+  const { t } = useI18n()
   const { no, name, district, all, have } = chapter
   const [isOpen, setIsOpen] = useState(() => !foldedNow().includes(no))
   const body = useId()
   const left = waiting(chapter)
-  const isFull = have.length === all.length
   const toggle = () => {
     const others = foldedNow().filter((id) => id !== no)
     writeJson(FOLDED_KEY, isOpen ? [...others, no] : others)
@@ -94,15 +89,7 @@ function Chapter({ chapter, state }: { chapter: DraftChapter; state: Saved }) {
         <button type="button" aria-expanded={isOpen} aria-controls={body} onClick={toggle}>
           <img src={artUrl(district.picture)} alt="" />
           <span className={styles['title']}>{t(name)}</span>
-          <small className={cx(isFull && styles['full'])}>
-            {isFull && <Icon name="tick" />}
-            {isFull
-              ? t('Глава собрана')
-              : t('{k} из {n} записки|{k} из {n} записок|{k} из {n} записок', {
-                  k: have.length,
-                  n: all.length,
-                })}
-          </small>
+          <ChapterCount have={have.length} all={all.length} />
           <span className={styles['chevron']} aria-hidden="true">
             <Icon name="next" />
           </span>
@@ -110,34 +97,47 @@ function Chapter({ chapter, state }: { chapter: DraftChapter; state: Saved }) {
       </h2>
       <div id={body} className={styles['fold']} inert={!isOpen}>
         <div className={styles['inner']}>
-          {have.length > 0 && (
+          {(have.length > 0 || left.length > 0) && (
             <ul className={styles['cards']} aria-label={t(name)}>
               {have.map((note) => (
                 <li key={note.id}>
                   <NoteCard note={note} isFresh={isFresh(state, note)} />
                 </li>
               ))}
+              {left.map(([who, count]) => (
+                <li key={who}>
+                  <LockedCard who={who} count={count} />
+                </li>
+              ))}
             </ul>
           )}
-          {left.length > 0 && <WaitingBar left={left} />}
         </div>
       </div>
     </Themed>
   )
 }
 
-function WaitingBar({ left }: { left: [who: string, count: number][] }) {
-  const i18n = useI18n()
+function ChapterCount({ have, all }: { have: number; all: number }) {
+  const { t } = useI18n()
+  const isFull = have === all
   return (
-    <button type="button" className={styles['left']} onClick={() => go({ screen: 'play' })}>
-      <span className={styles['faces']}>
-        {left.map(([who]) => (
-          <Portrait key={who} {...faceOf(personByName(who)!)} />
-        ))}
-      </span>
-      <span>{left.map(([who, count]) => remainingAt(who, count, i18n)).join(' · ')}</span>
-      <Icon name="stepForward" />
-    </button>
+    <small className={cx(isFull && styles['full'])} aria-label={isFull ? t('Глава собрана') : undefined}>
+      {isFull ? (
+        <>
+          <Icon name="tick" />
+          <span className={styles['wide']}>{t('Глава собрана')}</span>
+        </>
+      ) : (
+        <>
+          <span className={styles['wide']}>
+            {t('{k} из {n} записки|{k} из {n} записок|{k} из {n} записок', { k: have, n: all })}
+          </span>
+          <span className={styles['short']}>
+            {have}/{all}
+          </span>
+        </>
+      )}
+    </small>
   )
 }
 
