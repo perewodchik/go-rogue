@@ -1,0 +1,66 @@
+.watch {
+  display: grid;
+  gap: var(--s-14);
+  padding: var(--s-20) var(--s-24) var(--s-24);
+  border-radius: var(--r-28);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-7) 0 var(--edge);
+}
+
+.watch h2 {
+  font-size: var(--t-title-s);
+}
+
+.watch ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--s-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.watch button {
+  --stone: 18px;
+
+  display: grid;
+  gap: var(--s-4);
+  width: 100%;
+  padding: var(--s-10) var(--s-14);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  text-align: left;
+}
+
+.watch span {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-8);
+}
+
+.watch b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.watch small,
+.watch em {
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-style: normal;
+}
+
+@media (hover: hover) {
+  .watch button:hover {
+    background: var(--line);
+  }
+}
+
+@media (max-width: 760px) {
+  .watch {
+    padding: var(--s-16);
+    border-radius: var(--r-24);
+  }
+}

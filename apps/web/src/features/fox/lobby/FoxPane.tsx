@@ -1,7 +1,7 @@
 // Вкладка «Fox»: вход, выбор зала и поиск соперника.
 import { useI18n } from '@tropa/i18n'
 import type { FoxStatus } from '@tropa/protocol'
-import { Card } from '@tropa/ui'
+import { Card, cx } from '@tropa/ui'
 import { type ReactNode, useEffect } from 'react'
 import { hasServer } from '../../../platform/index.ts'
 import { dropSearch, hold, isSafeSite, useFox } from '../core/session.ts'
@@ -12,11 +12,17 @@ import { SearchCard } from './SearchCard.tsx'
 
 const isInside = (status: FoxStatus) => status === 'on' || status === 'lost'
 
-/** past: карточка законченных партий. Входить для неё не надо. */
-export function FoxPane({ past }: { past(name: string): ReactNode }) {
+export interface FoxPaneProps {
+  /** Карточка законченных партий. Входить для неё не надо. */
+  past(name: string): ReactNode
+  /** Партии слева во всю высоту, всё остальное справа узким столбцом. */
+  isWide?: boolean
+}
+export function FoxPane({ past, isWide }: FoxPaneProps) {
   const { t } = useI18n()
   const view = useFox((state) => state.view)
   const isLinked = useFox((state) => state.isLinked)
+  const pane = cx(styles['pane'], isWide && styles['wide'])
   useEffect(hold, [])
   useEffect(() => dropSearch, [])
   if (!hasServer())
@@ -38,9 +44,11 @@ export function FoxPane({ past }: { past(name: string): ReactNode }) {
     )
   if (isInside(view.status))
     return (
-      <div className={styles['pane']}>
-        <SearchCard view={view} />
-        <HowItGoes />
+      <div className={pane}>
+        <div className={styles['play']}>
+          <SearchCard view={view} />
+          <HowItGoes />
+        </div>
         {past(view.user?.name ?? '')}
       </div>
     )
@@ -53,9 +61,11 @@ export function FoxPane({ past }: { past(name: string): ReactNode }) {
       </Closed>
     )
   return (
-    <div className={styles['pane']}>
-      <LoginCard view={view} />
-      <BeforeLogin />
+    <div className={cx(pane, styles['guest'])}>
+      <div className={styles['play']}>
+        <LoginCard view={view} />
+        <BeforeLogin />
+      </div>
       {past('')}
     </div>
   )

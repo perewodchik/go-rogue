@@ -37,12 +37,6 @@ export function StudioScreen() {
     <div className={styles['studio']}>
       <Showcase hasTone={hasTone} />
       <div className={styles['racks']}>
-        {hasTone && (
-          <section className={styles['tone']}>
-            <h2>Тема</h2>
-            <TonePicker />
-          </section>
-        )}
         <Rack kind="scene" title={t('Сцена')} note={t('Всё окно с доской. Меняется и посреди партии.')}>
           <p className={styles['slot']}>
             <b>{t('Место для вашей сцены')}</b>
@@ -51,6 +45,12 @@ export function StudioScreen() {
             </span>
           </p>
         </Rack>
+        {hasTone && (
+          <section className={styles['tone']}>
+            <h2>Тема</h2>
+            <TonePicker />
+          </section>
+        )}
         <Rack kind="board" title={t('Доска')} />
         <Rack kind="stones" title={t('Камни')} />
         <Rack kind="theme" title={t('Цвета приложения')} note={t('На тропе цвет всегда задаёт район.')} />

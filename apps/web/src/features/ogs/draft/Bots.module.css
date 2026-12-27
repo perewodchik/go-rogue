@@ -1,68 +1,100 @@
-.side {
-  display: grid;
-  gap: var(--s-14);
-}
-
 .bots {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: var(--s-12);
+  gap: var(--s-14);
+  padding: var(--s-20) var(--s-24) var(--s-24);
+  border-radius: var(--r-28);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-7) 0 var(--edge);
 }
 
-.bots button {
+.bots header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-16);
+}
+
+.bots h2 {
+  font-size: var(--t-title-s);
+}
+
+.bots > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--s-10);
+}
+
+.bots > div button {
+  --photo: 64px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
   min-width: 0;
-  min-height: 68px;
-  padding: var(--s-10) var(--s-16);
+  padding: var(--s-8);
   border-radius: var(--r-20);
-  background: var(--paper);
+  background: var(--paper2);
   line-height: 1.25;
   text-align: left;
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
-  transition: background var(--time-hover);
 }
 
+.bots > div button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
+}
+
+.bots span {
+  min-width: 0;
+}
+
+/* Имена ботов длинные и без пробелов: переносим, а не прячем. */
 .bots b {
-  display: block;
+  display: -webkit-box;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  font-size: var(--t-ui);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .bots small {
+  display: block;
   color: var(--soft);
-  font-size: var(--t-small);
-}
-
-.bots button[aria-checked='true'] {
-  box-shadow:
-    0 0 0 var(--ring-4) var(--accent),
-    0 var(--lift-4) 0 var(--ring-4) var(--accent-2);
-}
-
-.empty {
-  padding: var(--s-20) var(--s-24);
-  border-radius: var(--r-24);
-  background: var(--paper);
+  font-size: var(--t-caption);
 }
 
 @media (hover: hover) {
-  .bots button:not([aria-checked='true']):hover {
-    background: var(--paper2);
+  .bots > div button:not([aria-pressed='true']):hover {
+    background: var(--line);
   }
 }
 
 @media (max-width: 760px) {
   .bots {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-10);
+    padding: var(--s-16);
+    border-radius: var(--r-24);
   }
 
-  .bots button {
-    padding: var(--s-8) var(--s-12);
+  .bots > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-8);
+  }
+
+  .bots > div button {
+    --photo: 48px;
+
+    gap: var(--s-8);
+    padding: var(--s-6);
     border-radius: var(--r-16);
   }
 
-  .bots small {
-    font-size: var(--t-caption);
+  .bots b {
+    font-size: var(--t-small);
+  }
+}
+
+@media (max-width: 380px) {
+  .bots > div {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

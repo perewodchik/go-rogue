@@ -117,7 +117,7 @@ export class FakeOgs {
       const path = new URL(request.url()).pathname
       this.asked.push(`${request.method()} ${path}`)
       if (request.method() === 'POST') this.sent = request.postDataJSON() as Record<string, unknown>
-      const answer = this.answer(path)
+      const answer = this.answer(path, new URL(request.url()).searchParams.get('username'))
       const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' }
       if (/\/games\/\d+\/sgf$/.test(path)) return route.fulfill({ headers, body: PAST_SGF })
       await route.fulfill({ status: answer ? 200 : 404, headers, json: answer ?? { detail: 'Not found.' } })
@@ -129,7 +129,7 @@ export class FakeOgs {
       this.say('active-bots', BOTS)
     })
   }
-  answer(path: string): object | null {
+  answer(path: string, name: string | null = null): object | null {
     if (path === '/oauth2/token/') return { access_token: 'fresh-token', refresh_token: 'r', expires_in: 3e6 }
     if (path === '/api/v1/ui/config') return { user_jwt: 'jwt', user: { ...ME, anonymous: false } }
     if (path === '/api/v1/ui/overview')
@@ -145,12 +145,14 @@ export class FakeOgs {
           },
         ],
       }
-    if (path === '/api/v1/players/') return { results: [{ id: FOE.id, username: FOE.username }] }
+    if (path === '/api/v1/players/')
+      return { results: [name === ME.username ? ME : { id: FOE.id, username: FOE.username }] }
     if (/^\/api\/v1\/players\/\d+\/challenge\/$/.test(path)) return { challenge: 31, game: 800 }
     if (path === '/api/v1/challenges/') return { challenge: 31, game: 800 }
     if (path === '/api/v1/challenges/61/accept/') return {}
     if (path === '/api/v1/me/challenges/31/') return {}
-    if (/^\/api\/v1\/players\/\d+\/games\/$/.test(path)) return PAST
+    if (/^\/api\/v1\/(players\/\d+\/games|games\/901)\/?$/.test(path))
+      return path.includes('901') ? PAST.results[0]! : PAST
     return null
   }
 

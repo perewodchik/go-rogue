@@ -3,7 +3,8 @@ const CONTENT_POLICY = [
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  "img-src 'self' data: blob:",
+  // Картинки игроков OGS: свои и те, что они завели на Gravatar.
+  "img-src 'self' data: blob: https://user-uploads.online-go.com https://secure.gravatar.com",
   "media-src 'self' data: blob:",
   // Шрифты и data: нужны снимку страницы для замечания.
   "connect-src 'self' data: blob: https://online-go.com wss://online-go.com",

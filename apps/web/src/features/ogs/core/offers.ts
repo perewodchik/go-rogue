@@ -10,6 +10,8 @@ export interface Offer {
   id: number
   game: number
   author: OgsUser
+  /** Как автор назвал партию. */
+  title: string
   n: number
   time: OgsTime
   /** За доску садятся сразу, а не ходят раз в день. */
@@ -29,6 +31,7 @@ export interface RawOffer {
   challenge_id: number
   game_id: number
   user_id: number
+  name?: string
   username: string
   rank?: number
   ranking?: number
@@ -58,6 +61,7 @@ function readOffer(raw: RawOffer): Offer | null {
     id: raw.challenge_id,
     game: raw.game_id,
     author: { id: raw.user_id, name: raw.username, rank: raw.rank ?? raw.ranking ?? NaN },
+    title: raw.name ?? '',
     n,
     time,
     isLive: raw.time_per_move > 0 && raw.time_per_move <= HOUR,

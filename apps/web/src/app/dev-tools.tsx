@@ -8,7 +8,7 @@ import { FriendPane } from '../features/friend/index.ts'
 import { MatchDraft } from '../features/match/index.ts'
 import { OgsDraft } from '../features/ogs/index.ts'
 import { LobbyDraft } from '../features/play/index.ts'
-import { PastGames } from '../features/records/index.ts'
+import { GamesDraft } from '../features/records/index.ts'
 
 const DesignScreen = lazy(() => import('../features/design/index.ts'))
 const JourneyScreen = lazy(() => import('../features/journey/index.ts'))
@@ -25,8 +25,8 @@ export const DEV_TOOLS: readonly DevTool[] = [
       <LobbyDraft
         page={page}
         noServer={<FriendPane />}
-        ogs={<OgsDraft past={(name) => <PastGames from="ogs" own={name} />} />}
-        fox={<FoxPane past={(name) => <PastGames from="fox" own={name} />} />}
+        ogs={<OgsDraft past={(name, account) => <GamesDraft from="ogs" own={name} account={account} />} />}
+        fox={<FoxPane isWide past={(name) => <GamesDraft from="fox" own={name} />} />}
       />
     ),
   },

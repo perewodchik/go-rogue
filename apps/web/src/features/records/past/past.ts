@@ -13,6 +13,8 @@ import type { PastGame, PastPage, PastServer, PastSource } from './past-game.ts'
 const SHOWN = 10
 
 interface PastState {
+  /** Как просили ник, чьи партии в found. */
+  asked: string
   /** null: ещё не искали. */
   found: PastPage | null
   /** Сколько партий на экране: остальные уже пришли и ждут. */
@@ -24,6 +26,7 @@ interface PastState {
 
 export class Past {
   readonly state: StoreApi<PastState> = createStore(() => ({
+    asked: '',
     found: null,
     shown: SHOWN,
     busy: null,
@@ -38,8 +41,18 @@ export class Past {
   find(name: string): Promise<void> {
     return this.work('list', async () => {
       const found = await this.source.page(name, null)
-      this.state.setState({ found, shown: SHOWN })
+      this.state.setState({ asked: name, found, shown: SHOWN })
     })
+  }
+
+  /** Список уже на экране: новые партии подставятся в него сами, без ожидания. */
+  async refresh(): Promise<void> {
+    const { asked, found, shown } = this.state.getState()
+    // Долистали до старых партий: не сбиваем.
+    if (!found || shown > SHOWN) return
+    const fresh = await this.source.page(asked, null).catch(() => null)
+    // Пока спрашивали, список сменили или дочитали дальше.
+    if (fresh && this.state.getState().found === found) this.state.setState({ found: fresh })
   }
 
   more(): Promise<void> {
@@ -63,7 +76,7 @@ export class Past {
     })
   }
 
-  private async work(busy: string, job: () => Promise<void>): Promise<void> {
+  async work(busy: string, job: () => Promise<void>): Promise<void> {
     if (this.state.getState().busy) return
     this.state.setState({ busy, flaw: '' })
     try {

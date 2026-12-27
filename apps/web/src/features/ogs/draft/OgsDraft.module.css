@@ -6,77 +6,73 @@
   gap: var(--s-20);
 }
 
-.top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-8) var(--s-16);
-}
-
-.top > p {
-  min-width: 0;
-}
-
-.top > p > b {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.top > p > span {
-  white-space: nowrap;
-}
-
-.started {
+/* Слева соперники и партии, справа карточка: она на виду, пока листают список. */
+.hall {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--s-10);
-}
-
-.started:empty {
-  display: none;
-}
-
-.started button {
-  background: var(--paper);
-}
-
-/* Партии, которые идут и прошли: ниже и спокойнее, чем новая. */
-.more {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) 480px;
   align-items: start;
+  gap: var(--s-24);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s-20);
 }
 
-/* Гость сначала входит: на узком окне вход выше списка. */
+.side {
+  position: sticky;
+  top: 20px;
+}
+
+.side h1 {
+  font-size: var(--t-title-m);
+}
+
+@media (max-width: 1239px) {
+  .hall {
+    grid-template-columns: minmax(0, 1fr) 440px;
+    gap: var(--s-20);
+  }
+}
+
+/* Одним столбцом: с кем играть, условия, потом законченные и чужие партии. */
 @media (max-width: 980px) {
-  .guest > :last-child {
+  .hall {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .list {
+    display: contents;
+  }
+
+  .side {
+    position: static;
+    order: 1;
+    scroll-margin-top: 110px;
+  }
+
+  .hall[data-guest] .side {
     order: -1;
   }
 
-  .more {
-    grid-template-columns: minmax(0, 1fr);
+  .past,
+  .past ~ * {
+    order: 2;
   }
 }
 
 @media (max-width: 760px) {
   .ogs {
     --card-pad: var(--s-16);
+  }
 
+  .ogs,
+  .hall {
     gap: var(--s-14);
   }
 
-  .top {
-    flex-wrap: nowrap;
-  }
-
-  .top > p {
-    font-size: var(--t-small);
-  }
-
-  .more {
-    gap: var(--s-14);
+  .side {
+    scroll-margin-top: 12px;
   }
 }

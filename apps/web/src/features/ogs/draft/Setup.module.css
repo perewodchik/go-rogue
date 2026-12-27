@@ -1,28 +1,100 @@
-/* Слева соперники, справа условия. На узком окне одно под другим. */
-.hall {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 480px;
-  align-items: start;
-  gap: var(--s-24);
-}
-
 .card {
-  position: sticky;
-  top: 20px;
   border-radius: var(--r-28);
   background: var(--paper);
   box-shadow: 0 var(--lift-7) 0 var(--edge);
 }
 
-.card h2 {
+.head {
+  --photo: 64px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--s-14);
   padding: var(--s-20) var(--s-24) 0;
+}
+
+.head div {
+  min-width: 0;
+}
+
+.head h2 {
   font-size: var(--t-title-s);
+  line-height: 1.15;
   overflow-wrap: anywhere;
 }
 
-.card h2 small {
+.head p {
+  margin-top: var(--s-2);
   color: var(--soft);
-  font: 700 var(--t-small) / 1.2 var(--font-text);
+  font-size: var(--t-small);
+}
+
+/* Найденный игрок, которого зовём. */
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  padding: var(--s-8);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  line-height: 1.25;
+}
+
+.person span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.person small {
+  display: block;
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.person button {
+  background: var(--paper);
+}
+
+.find {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s-6) var(--s-10);
+}
+
+.find p {
+  grid-column: 1 / -1;
+  color: var(--bad);
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+
+.facts {
+  display: grid;
+  gap: var(--s-6);
+  margin: 0;
+}
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-16);
+  padding: var(--s-10) var(--s-14);
+  border-radius: var(--r-12);
+  background: var(--paper2);
+  line-height: 1.25;
+}
+
+.facts dt {
+  color: var(--soft);
+}
+
+.facts dd {
+  min-width: 0;
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
 }
 
 .terms {
@@ -37,7 +109,7 @@
   --stepper-button: 48px;
 
   display: grid;
-  grid-template-columns: 76px minmax(0, 1fr);
+  grid-template-columns: 84px minmax(0, 1fr);
   align-items: center;
   gap: var(--s-4) var(--s-12);
   font-weight: 700;
@@ -112,21 +184,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 1239px) {
-  .hall {
-    grid-template-columns: minmax(0, 1fr) 440px;
-    gap: var(--s-20);
-  }
-}
-
 @media (max-width: 980px) {
-  .hall {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--s-14);
-  }
-
-  /* Карточка ниже списка: кнопка не должна выглядывать раньше неё самой. */
-  .card,
   .foot {
     position: static;
   }
@@ -139,7 +197,9 @@
     border-bottom-left-radius: var(--r-24);
   }
 
-  .card h2 {
+  .head {
+    --photo: 52px;
+
     padding: var(--s-16) var(--s-16) 0;
   }
 
@@ -150,7 +210,7 @@
   .row {
     --segment-font: var(--t-small);
 
-    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-columns: 70px minmax(0, 1fr);
     gap: var(--s-4) var(--s-6);
     font-size: var(--t-small);
   }

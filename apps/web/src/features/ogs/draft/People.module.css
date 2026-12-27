@@ -1,0 +1,128 @@
+.people {
+  display: grid;
+  gap: var(--s-14);
+  padding: var(--s-20) var(--s-24) var(--s-24);
+  border-radius: var(--r-28);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-7) 0 var(--edge);
+}
+
+.people header,
+.people header > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-10) var(--s-16);
+}
+
+.people header > div {
+  gap: var(--s-10);
+}
+
+.people h2 {
+  flex: 1;
+  font-size: var(--t-title-s);
+  white-space: nowrap;
+}
+
+.people header button[aria-pressed='true'] {
+  background: var(--cloth);
+  color: var(--cloth-ink);
+}
+
+.people ul {
+  display: grid;
+  gap: var(--s-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.people li > button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.2fr) minmax(0, 1fr) minmax(150px, auto);
+  align-items: center;
+  gap: var(--s-14);
+  width: 100%;
+  min-height: 60px;
+  padding: var(--s-8) var(--s-16) var(--s-8) var(--s-8);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  line-height: 1.25;
+  text-align: left;
+}
+
+.people li > button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
+}
+
+.people li b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.people li small {
+  display: block;
+  white-space: nowrap;
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.tags {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--s-6);
+}
+
+.tags em {
+  padding: var(--s-4) var(--s-10);
+  border-radius: var(--r-12);
+  background: var(--paper);
+  color: var(--soft);
+  font-size: var(--t-caption);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.empty {
+  padding: var(--s-16);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  color: var(--soft);
+}
+
+@media (hover: hover) {
+  .people li > button:not([aria-pressed='true']):hover {
+    background: var(--line);
+  }
+}
+
+@media (max-width: 760px) {
+  .people {
+    padding: var(--s-16);
+    border-radius: var(--r-24);
+  }
+
+  .people header > div {
+    display: grid;
+    flex: 1 0 100%;
+    grid-template-columns: auto 1fr;
+  }
+
+  .people header button {
+    padding-inline: var(--s-4);
+    font-size: var(--t-small);
+  }
+
+  .people li > button {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--s-10);
+    padding-right: var(--s-10);
+  }
+
+  .tags {
+    display: none;
+  }
+}

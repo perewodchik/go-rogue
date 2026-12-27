@@ -11,6 +11,7 @@ interface Player {
   id: number
   username: string
   ranking?: number
+  icon?: string
 }
 type Pair = Record<'black' | 'white', Player>
 export interface OgsPastGame {
@@ -24,7 +25,8 @@ export interface OgsPastGame {
   outcome: string
   black_lost: boolean
   white_lost: boolean
-  ended: string
+  /** null: ещё играют. */
+  ended: string | null
 }
 
 async function ask(path: string): Promise<Response> {
@@ -33,7 +35,7 @@ async function ask(path: string): Promise<Response> {
   if (!response.ok) throw new Error(i18n.now.t('OGS ответил {k}', { k: response.status }))
   return response
 }
-const askJson = async <T>(path: string): Promise<T> => (await ask(path)).json() as Promise<T>
+export const askJson = async <T>(path: string): Promise<T> => (await ask(path)).json() as Promise<T>
 
 function resultOf({ outcome, black_lost, white_lost, players }: OgsPastGame): Words {
   if (/cancel/i.test(outcome)) return { t: 'Партию отменили' }
@@ -53,8 +55,9 @@ export function readOgsGame(game: OgsPastGame): PastGame[] {
   // На других досках листать у нас нельзя.
   if (width !== height || width < 2 || width > 19) return []
   const player = (side: keyof Pair) => {
+    const { icon } = players[side]
     const rank = then?.[side]?.ranking ?? players[side].ranking
-    return { name: players[side].username, ...(rank !== undefined && { rank }) }
+    return { name: players[side].username, ...(rank !== undefined && { rank }), ...(icon && { icon }) }
   }
   return [
     {
@@ -63,7 +66,8 @@ export function readOgsGame(game: OgsPastGame): PastGame[] {
       komi: komi === null ? null : Number(komi),
       players: { B: player('black'), W: player('white') },
       result: resultOf(game),
-      at: Date.parse(ended),
+      winner: game.black_lost === game.white_lost ? null : game.white_lost ? 'B' : 'W',
+      at: Date.parse(ended ?? ''),
       count: null,
       url: `${OGS}/game/${id}`,
     },

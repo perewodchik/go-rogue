@@ -8,8 +8,10 @@ export interface PastGame {
   id: string
   n: number
   komi: number | null
-  players: Record<Color, RecordPlayer & { name: string }>
+  players: Record<Color, RecordPlayer & { name: string; icon?: string }>
   result: Words
+  /** null: ничья или партию не засчитали. */
+  winner: Color | null
   at: number
   /** Сколько ходов. null: сервер не сказал. */
   count: number | null

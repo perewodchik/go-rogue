@@ -8,6 +8,8 @@ import type { OgsBot, OgsTime, Pace } from '../core/types.ts'
 
 export const SIZES = [9, 13, 19] as const
 export const PACES: readonly Pace[] = ['blitz', 'rapid', 'live', 'correspondence']
+/** Сила, пока OGS не назвал настоящую: 22 кю. */
+export const NEWCOMER = 8
 /** OGS сам подберёт фору по силе. */
 export const AUTO = -1
 
@@ -25,7 +27,10 @@ export interface OfferTerms extends Terms {
   komi: number | null
   /** Только соперники примерно моей силы. */
   isNear: boolean
+  /** Название партии. Пустое: подставим своё. */
+  title: string
 }
+export const TITLE = 'Tropa'
 interface Choice {
   bot: Terms
   offer: OfferTerms
@@ -44,7 +49,7 @@ function readChoice(): Choice {
   const saved = readJson<Partial<Choice>>(KEY)
   return {
     bot: { ...FRESH, ...saved?.bot },
-    offer: { ...FRESH, komi: null, isNear: true, ...saved?.offer },
+    offer: { ...FRESH, komi: null, isNear: true, title: '', ...saved?.offer },
   }
 }
 export const useChoice = create<Choice>()(readChoice)
@@ -85,7 +90,7 @@ const ANY = 1000
 const NEAR = 4
 /** Тело заявки или вызова. */
 export function gameBody(terms: Terms & Partial<OfferTerms>, rank: number, time?: OgsTime | null): object {
-  const { size, pace, color, rules, handicap, ranked, komi = null, isNear } = terms
+  const { size, pace, color, rules, handicap, ranked, komi = null, isNear, title } = terms
   const clock = time ?? clockFor(pace)
   return {
     initialized: false,
@@ -95,7 +100,7 @@ export function gameBody(terms: Terms & Partial<OfferTerms>, rank: number, time?
     rengo_auto_start: 0,
     invite_only: false,
     game: {
-      name: 'Tropa',
+      name: title?.trim() || TITLE,
       rules,
       ranked,
       width: size,

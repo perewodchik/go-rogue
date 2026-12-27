@@ -111,6 +111,7 @@ export interface OgsBot {
   id: number
   username: string
   ranking: number
+  'icon-url'?: string
   config?: {
     /** 0: бот ничего о себе не сказал. */
     _config_version?: number

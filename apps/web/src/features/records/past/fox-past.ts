@@ -13,6 +13,7 @@ const toGame = ({ id, n, komi, players: { B, W }, count, result, at }: FoxPastGa
   komi,
   players: { B: toPlayer(B), W: toPlayer(W) },
   result: foxSum(result, { B: B.name, W: W.name }),
+  winner: result.winner,
   at,
   count,
 })

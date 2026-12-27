@@ -1,0 +1,53 @@
+.started {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: var(--s-10) var(--s-14);
+}
+
+.started button {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  min-width: 0;
+  min-height: 64px;
+  padding: var(--s-8) var(--s-16) var(--s-8) var(--s-8);
+  border-radius: var(--r-20);
+  background: var(--paper);
+  line-height: 1.25;
+  text-align: left;
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+}
+
+.started span {
+  flex: 1;
+  min-width: 0;
+}
+
+.started b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.started small {
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+
+.started .mine {
+  color: var(--ok);
+}
+
+.started svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+@media (hover: hover) {
+  .started button:hover {
+    background: var(--paper2);
+  }
+}
