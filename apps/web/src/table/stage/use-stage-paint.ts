@@ -1,28 +1,26 @@
-import { findScene } from '@tropa/board'
 import type { District } from '@tropa/content'
+import { findTheme } from '@tropa/ui'
 import { useLayoutEffect } from 'react'
-import { useSettings } from '../../model/index.ts'
+import { useIsNight } from '../../model/index.ts'
 import { paintAs, usePlace } from '../../nav/index.ts'
-import { useIsNight } from '../night.ts'
-import { dimmed, paperOf } from './look.ts'
+import { useTableEdge } from '../night.ts'
+import type { Layout } from './use-room.ts'
 
 /** Цвета района, а строка с часами цвета того, что под ней. */
-export function useStagePaint({ id, scene: home }: Pick<District, 'id' | 'scene'>, isWide: boolean): void {
-  const { scene, light } = useSettings()
+export function useStagePaint({ id, scene }: Pick<District, 'id' | 'scene'>, { form }: Layout): void {
   const isNight = useIsNight()
-  const table = findScene(scene === 'auto' ? home : scene).top?.[light ? 0 : 1] ?? 'ground2'
-  const paper = paperOf(id, isNight)
-  // На высоком окне верхний лист доходит до самого края, и строка с часами его продолжает.
-  const top = !isWide ? paper : isNight ? dimmed(table) : table
+  const table = useTableEdge(id, scene)
+  // Лист доходит до самого верха только на телефоне. На планшете и компьютере вокруг листов виден стол.
+  const top = form === 'phone' ? findTheme(id, isNight).colors.paper : table
   useLayoutEffect(() => paintAs(id, top), [id, top])
   // За краем страницы, например вокруг клавиатуры, айфон показывает её подложку.
   useLayoutEffect(() => {
     const layers = [document.documentElement, document.body]
-    for (const { style } of layers) style.background = paper
+    for (const { style } of layers) style.background = top
     return () => {
       for (const { style } of layers) style.background = ''
     }
-  }, [paper])
+  }, [top])
   // Встали из-за стола: строка с часами снова цвета страницы.
   useLayoutEffect(() => () => usePlace.setState({ top: null }), [])
 }

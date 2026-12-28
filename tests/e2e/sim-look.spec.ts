@@ -74,8 +74,8 @@ test('тёмная тема: по настройке телефона, по вы
   await expect(stage).not.toHaveAttribute('data-tone', 'dark')
   await page.emulateMedia({ colorScheme: 'dark' })
   await expect(stage).toHaveAttribute('data-tone', 'dark')
-  await expect.poll(sheet).toBe('rgb(34, 38, 51)')
-  await expect.poll(bar).toBe('#222633')
+  await expect.poll(sheet).toBe('rgb(33, 54, 74)')
+  await expect.poll(bar).toBe('#21364A')
 
   await button(page, 'Настройки').click()
   await page.getByRole('tab', { name: 'Вид' }).click()

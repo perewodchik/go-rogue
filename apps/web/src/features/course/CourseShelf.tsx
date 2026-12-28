@@ -1,0 +1,52 @@
+// Полка курсов на странице «Задачи». Один курс занимает всю строку, несколько стоят одинаковыми карточками.
+import { MiniBoard } from '@tropa/board'
+import { useI18n } from '@tropa/i18n'
+import { ButtonLink, cx, Meter } from '@tropa/ui'
+import { useSaved } from '../../model/index.ts'
+import { contentsOf, type Course, COURSES } from './courses.ts'
+import { toCourse } from './links.ts'
+import { framesOf } from './positions.ts'
+import { nextIn, passedIn } from './progress.ts'
+import styles from './CourseShelf.module.css'
+
+export function CourseShelf({ courses = COURSES }: { courses?: readonly Course[] }) {
+  const { t } = useI18n()
+  const sections = [...new Set(courses.map(({ section }) => section))]
+  return sections.map((section) => {
+    const own = courses.filter((course) => course.section === section)
+    return (
+      <section key={section} className={styles['section']}>
+        {sections.length > 1 && <h3>{t(section)}</h3>}
+        <ul className={cx(styles['shelf'], own.length === 1 && styles['single'])}>
+          {own.map((course) => (
+            <CourseCard key={course.id} course={course} />
+          ))}
+        </ul>
+      </section>
+    )
+  })
+}
+
+/** О чём курс и сколько пройдено. */
+function CourseCard({ course }: { course: Course }) {
+  const { t } = useI18n()
+  const state = useSaved()
+  const passed = passedIn(state, course)
+  const next = nextIn(state, course)
+  const label = !next ? t('Открыть курс') : passed ? t('Продолжить курс') : t('Начать курс')
+  const all = course.lessons.length
+  return (
+    <li className={styles['card']}>
+      <MiniBoard position={{ size: 19, ...framesOf(course.picture)[0]! }} size={112} />
+      <div className={styles['words']}>
+        <h4>{t(course.title)}</h4>
+        <p>{t(course.about)}</p>
+      </div>
+      <div className={styles['progress']}>
+        <Meter done={passed} of={all} />
+        <small>{t('Пройдено занятий: {k} из {n}', { k: passed, n: all })}</small>
+      </div>
+      <ButtonLink {...toCourse(passed && next ? next.id : contentsOf(course))}>{label}</ButtonLink>
+    </li>
+  )
+}

@@ -1,0 +1,16 @@
+.meter {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--r-6);
+  background: var(--line);
+}
+
+.meter::before {
+  content: '';
+  display: block;
+  width: var(--part);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ok);
+}

@@ -72,7 +72,7 @@ export function Stage({ desk, district, game, onLeave, isOnline = false, extra, 
   const frame = useRef<HTMLDivElement>(null)
   useBoardSlot(frame)
   const layout = useLayout()
-  useStagePaint(district, layout.isWide)
+  useStagePaint(district, layout)
   useSeat(desk)
   const showsChat = layout.isWide ? layout.space !== 'tight' && !game.talk : layout.space !== 'tight'
   const chat = useLetters(game.chat, {

@@ -3,7 +3,7 @@
 import type { District } from '@tropa/content'
 import { findTheme } from '@tropa/ui'
 import { type CSSProperties, useId } from 'react'
-import { artUrl } from '../../../model/index.ts'
+import { artUrl, themeNow } from '../../../model/index.ts'
 import { bush } from '../landscape/drawings/greenery.ts'
 import { lantern } from '../landscape/drawings/things.ts'
 import { looks } from '../landscape/looks.ts'
@@ -26,6 +26,7 @@ export const archPlace = ({ x, y, scale }: GatePlace): CSSProperties => ({
 export function Arch({ here, next }: { here: District; next: District }) {
   const door = useId()
   const foot = { __html: looks[here.id].foot?.() ?? bush(112, 3) }
+  const { dusk } = themeNow(next.id)
   const lamp = { __html: lantern('var(--lamp)', 'var(--lamp2)') }
   return (
     <svg className={styles['arch']} viewBox="-170 -70 340 290" aria-hidden="true">
@@ -35,16 +36,21 @@ export function Arch({ here, next }: { here: District; next: District }) {
       </clipPath>
       <g clipPath={`url(#${door})`}>
         <Beyond next={next} />
+        {dusk && <rect className={styles['dusk']} x="-93" y="0" width={DOOR} height="187" fill={dusk} />}
       </g>
       <rect data-door x="-93" y="57" width={DOOR} height="130" fill="none" />
       <Cloth next={next} />
-      <Frame />
+      <g className={styles['frame']}>
+        <Frame />
+      </g>
       <g className={styles['lamps']}>
         <g transform="translate(-136 58) scale(.86)" dangerouslySetInnerHTML={lamp} />
         <g transform="translate(136 58) scale(.86)" dangerouslySetInnerHTML={lamp} />
       </g>
-      <g transform="translate(-140 194) scale(.8)" dangerouslySetInnerHTML={foot} />
-      <g transform="translate(142 196) scale(.72)" dangerouslySetInnerHTML={foot} />
+      <g className={styles['frame']}>
+        <g transform="translate(-140 194) scale(.8)" dangerouslySetInnerHTML={foot} />
+        <g transform="translate(142 196) scale(.72)" dangerouslySetInnerHTML={foot} />
+      </g>
     </svg>
   )
 }
@@ -66,7 +72,7 @@ function Beyond({ next }: { next: District }) {
   )
 }
 function Cloth({ next }: { next: District }) {
-  const { cloth, cloth2 } = findTheme(next.id).colors
+  const { cloth, cloth2 } = themeNow(next.id).colors
   return [0, 1, 2, 3].map((i) => (
     <path
       key={i}

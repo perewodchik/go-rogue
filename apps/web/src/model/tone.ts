@@ -1,0 +1,18 @@
+// Светло или темно: по выбору человека, а в режиме «Авто» как в телефоне или на компьютере.
+import { findTheme, type Theme } from '@tropa/ui'
+import { useMedia } from '../platform/index.ts'
+import { getSettings, useSettings } from './settings.ts'
+
+const DARK = '(prefers-color-scheme: dark)'
+
+export function useIsNight(): boolean {
+  const { tone } = useSettings()
+  const isDarkOutside = useMedia(DARK)
+  return tone === 'auto' ? isDarkOutside : tone === 'dark'
+}
+export function isNightNow(): boolean {
+  const { tone } = getSettings()
+  return tone === 'auto' ? matchMedia(DARK).matches : tone === 'dark'
+}
+/** Цвета района такими, какие они сейчас: днём или ночью. */
+export const themeNow = (id: string): Theme => findTheme(id, isNightNow())

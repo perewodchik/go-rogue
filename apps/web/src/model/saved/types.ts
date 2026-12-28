@@ -64,7 +64,7 @@ export interface Settings {
   coords: boolean
   sound: boolean
   light: boolean
-  /** Тёмный стол, чтобы играть ночью. */
+  /** Тёмное приложение, чтобы играть ночью. */
   tone: Tone
   /** Закрашивать территорию в партиях. В уроках она видна всегда. */
   land: boolean

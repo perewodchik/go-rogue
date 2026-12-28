@@ -30,7 +30,11 @@ export function layBranches(stops: PlacedStop[], ground: Ground): PlacedBranch[]
     const glade = gladeOf(from, ground)
     const { side, x, y, box } = findPlace(from, glade, ground)
     ground.hard.push(box)
-    return furnish(from, glade, { side, x, y }, ground)
+    const placed = furnish(from, glade, { side, x, y }, ground)
+    // Дощечку отодвигает от края телефона, и она выходит за свою поляну.
+    const { board } = placed
+    ground.hard.push({ x: board.x - board.w / 2, y: board.y, w: board.w, h: glade.label.h + 16 })
+    return placed
   })
 }
 
@@ -52,7 +56,11 @@ function gladeOf({ branch }: BranchStop, { frame: { phone }, sizes, ruler }: Gro
   }
 }
 
-function findPlace(from: PlacedStop, { wide, up, down }: Glade, { frame, hard, soft }: Ground) {
+function findPlace(
+  from: PlacedStop,
+  { wide, up, down, label, row }: Glade,
+  { frame, sizes, hard, soft }: Ground,
+) {
   const half = halfOf(frame)
   const inside = -Math.sign(Math.abs(from.x) > 24 ? from.x : from.tx) || 1
   const softNear = near(soft, from.y, 360)
@@ -63,13 +71,22 @@ function findPlace(from: PlacedStop, { wide, up, down }: Glade, { frame, hard, s
       for (let dy = -150; dy <= 170; dy += 10) {
         const x = from.x + side * (from.r + away + wide / 2)
         const box = { x: x - wide / 2, y: from.y + dy - up, w: wide, h: up + down }
+        // Дощечка не заходит за край телефона вместе с поляной, поэтому может лечь на камень дороги.
+        const reach = half - label.w / 2 - 14
+        const board = {
+          ...{ x: clamp(x, -reach, reach) - label.w / 2 - 14, y: from.y + dy + sizes.branch + 14 },
+          ...{ w: label.w + 28, h: label.h + 16 },
+        }
         const cost =
+          // Камни ветки видны целиком: по ним попадают пальцем.
+          (frame.phone ? Math.max(0, Math.abs(x) + row / 2 + sizes.branch + 4 - half) * 60 : 0) +
           Math.abs(dy) * 0.4 +
           away * 0.5 +
           (side === inside ? 0 : 130) +
           (Math.max(0, -half - box.x) + Math.max(0, box.x + wide - half)) * 6 +
           softNear.reduce((sum, other) => sum + cross(other, box), 0) * 0.012 +
-          hardNear.reduce((sum, other) => sum + cross(other, box), 0) * 0.06
+          hardNear.reduce((sum, other) => sum + cross(other, box), 0) * 0.06 +
+          (frame.phone ? hardNear.reduce((sum, other) => sum + cross(other, board), 0) * 0.4 : 0)
         if (cost < best.cost) best = { cost, side, x, y: from.y + dy, box }
       }
   return best

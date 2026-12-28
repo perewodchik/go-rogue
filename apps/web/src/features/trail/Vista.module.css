@@ -12,6 +12,18 @@
   inset: 0;
   overflow: hidden;
 }
+/* Ночь: поверх рисунка тёмное стекло. Под ним дневное небо, чтобы верх сошёлся с цветом страницы. */
+[data-night] .window {
+  isolation: isolate;
+  background: var(--day-sky);
+}
+[data-night] .window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--dusk);
+  mix-blend-mode: multiply;
+}
 .art {
   position: absolute;
   max-width: none;
@@ -62,6 +74,12 @@
 }
 .flying .art {
   mask: none;
+}
+.vista.flying .window {
+  background: none;
+}
+.vista.flying .window::after {
+  inset: 0 -100vw;
 }
 
 @media (min-width: 1240px) {

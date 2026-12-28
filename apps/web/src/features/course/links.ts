@@ -13,6 +13,6 @@ function linkTo(route: Route) {
   }
 }
 export const toDrills = () => linkTo({ screen: 'drills' })
-/** Без занятия: оглавление курса. */
+/** Занятие или курс. Без имени: оглавление первого курса. */
 export const toCourse = (lesson?: string) =>
   linkTo({ screen: 'drills', course: true, ...(lesson && { lesson }) })

@@ -1,20 +1,24 @@
-// Курс «Первые 20 ходов»: оглавление, а по адресу занятия само занятие.
+// Курс: оглавление, а по адресу занятия само занятие.
 import { useI18n } from '@tropa/i18n'
 import { Card, Icon, Page } from '@tropa/ui'
+import { type Course, findPlace } from './courses.ts'
 import { LessonPage } from './LessonPage.tsx'
 import { Lessons, NextLesson } from './Lessons.tsx'
-import { LESSONS } from './lessons/index.ts'
 import { toDrills } from './links.ts'
 import { CourseSource } from './Source.tsx'
 import styles from './course.module.css'
 
-/** lesson из адреса. Незнакомое открывает оглавление. */
+/** lesson из адреса: занятие или курс. Незнакомое открывает оглавление первого курса. */
 export function CourseScreen({ lesson }: { lesson?: string | undefined }) {
-  const at = LESSONS.findIndex(({ id }) => id === lesson)
-  return <Page className={styles['course']}>{at < 0 ? <Contents /> : <LessonPage at={at} />}</Page>
+  const { course, at } = findPlace(lesson)
+  return (
+    <Page className={styles['course']}>
+      {at < 0 ? <Contents course={course} /> : <LessonPage course={course} at={at} />}
+    </Page>
+  )
 }
 
-function Contents() {
+function Contents({ course }: { course: Course }) {
   const { t } = useI18n()
   return (
     <>
@@ -23,14 +27,14 @@ function Contents() {
         {t('Задачи')}
       </a>
       <header className={styles['intro']}>
-        <h1>{t('Первые 20 ходов')}</h1>
-        <p>{t('Как начать партию на большой доске. Шесть занятий, в каждом теория и практика.')}</p>
+        <h1>{t(course.title)}</h1>
+        <p>{t(course.about)}</p>
       </header>
       <Card>
-        <Lessons />
+        <Lessons course={course} />
         <CourseSource />
       </Card>
-      <NextLesson />
+      <NextLesson course={course} />
     </>
   )
 }

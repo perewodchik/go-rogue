@@ -1074,5 +1074,8 @@
   "Fox · в зачёт с хода {n}": "Fox · counts from move {n}",
   "Fox · в зачёт": "Fox · counts",
   "Если соперник согласен": "If the opponent agrees",
-  "Fox её не засчитает: ходов мало": "Fox won’t count it: too few moves"
+  "Fox её не засчитает: ходов мало": "Fox won’t count it: too few moves",
+  "Партии и сборники": "Games and collections",
+  "Откроются позже": "Opening later",
+  "Начало партии": "Opening"
 }

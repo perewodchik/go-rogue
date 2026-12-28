@@ -7,7 +7,7 @@ const TONES: { value: Tone; label: string }[] = [
   { value: 'dark', label: 'Тёмная' },
   { value: 'auto', label: 'Авто' },
 ]
-/** Светлый или тёмный стол. */
+/** Светлое или тёмное приложение вместе со столом. */
 export function TonePicker() {
   const { t } = useI18n()
   const { tone } = useSettings()

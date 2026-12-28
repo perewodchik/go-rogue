@@ -1,2 +1,2 @@
-export { CourseCard } from './CourseCard.tsx'
+export { CourseShelf } from './CourseShelf.tsx'
 export { CourseScreen } from './CourseScreen.tsx'

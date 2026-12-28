@@ -8,9 +8,18 @@ import {
   type StoryAnswer,
 } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Button, cx } from '@tropa/ui'
+import { Button, cx, multiply } from '@tropa/ui'
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { artUrl, finishStep, getSaved, isDone, skipTo, usePlayerName } from '../../model/index.ts'
+import {
+  artUrl,
+  finishStep,
+  getSaved,
+  isDone,
+  skipTo,
+  themeNow,
+  useIsNight,
+  usePlayerName,
+} from '../../model/index.ts'
 import { close, markFresh, paintAs, useEscape } from '../../nav/index.ts'
 import { OptionList } from '../../table/index.ts'
 import { type Beat, nextBeat, startStory, type StoryState } from './story.ts'
@@ -41,7 +50,11 @@ export function StoryScreen({ step }: { step: string }) {
   const story = stories[step]!
   const [state, setState] = useState<StoryState>(() => startStory(story))
   const { beat, cast, speaker } = state
-  useLayoutEffect(() => paintAs(story.place, SKY[story.place]), [story])
+  const isNight = useIsNight()
+  useLayoutEffect(() => {
+    const { dusk } = themeNow(story.place)
+    paintAs(story.place, dusk ? multiply(SKY[story.place], dusk) : SKY[story.place])
+  }, [story, isNight])
   // Escape закрывает сцену, но пройденной её не считает.
   useEscape(() => close({ screen: 'trail' }))
   const go = (answer?: StoryAnswer) => {

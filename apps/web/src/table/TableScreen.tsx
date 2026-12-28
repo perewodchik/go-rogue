@@ -1,4 +1,3 @@
-import { findScene } from '@tropa/board'
 import type { District } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx, Icon } from '@tropa/ui'
@@ -10,6 +9,7 @@ import { Cheer } from './Cheer.tsx'
 import { sitAt } from './current.ts'
 import type { Desk } from './desk.ts'
 import { LookTray } from './LookTray.tsx'
+import { useTableEdge } from './night.ts'
 import { SceneHost } from './SceneHost.tsx'
 import { OpenLook } from './open-look.ts'
 import { OverBoard } from './over-board.ts'
@@ -37,9 +37,8 @@ export interface TableScreenProps {
 }
 
 /** Цвета района, а строка с часами цвета верхнего края стола. */
-function usePaint({ id, scene: home }: TableScreenProps['district']): void {
-  const { scene, light } = useSettings()
-  const top = findScene(scene === 'auto' ? home : scene).top?.[light ? 0 : 1] ?? 'ground2'
+function usePaint({ id, scene }: TableScreenProps['district']): void {
+  const top = useTableEdge(id, scene)
   useLayoutEffect(() => paintAs(id, top), [id, top])
 }
 

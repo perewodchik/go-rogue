@@ -1,5 +1,6 @@
 // Весь пейзаж под дорогой. Собирается строкой: в нём тысячи фигур, и после рисования он не меняется.
 import type { District } from '@tropa/content'
+import { findTheme } from '@tropa/ui'
 import type { RoadLayout } from '../layout/types.ts'
 import { terrains } from '../terrain.ts'
 import { crestsOf } from './crests.ts'
@@ -11,14 +12,22 @@ import { drawHills } from './hills.ts'
 import { placeLargeScenes } from './large-scenes.ts'
 import { looks } from './looks.ts'
 import { mouthReach } from './mouth.ts'
+import { atNight, duskOf } from './night.ts'
 import { drawRoad } from './road.ts'
 import { mix } from './tones.ts'
 import { drawBridge, drawWater } from './water.ts'
 
 /** id отличает заливки: при переходе на странице сразу два пейзажа. */
-export function drawLandscape(district: District, layout: RoadLayout, height: number, id: string): Art {
+export function drawLandscape(
+  district: District,
+  layout: RoadLayout,
+  { height, id, isNight }: { height: number; id: string; isNight: boolean },
+): Art {
   const look = looks[district.id]
-  const { soil } = terrains[district.id]
+  // Земля и дорога с рисунка места темнеют вместе с ним, а не вместе с предметами.
+  const own = (color: string) => (isNight ? duskOf(district.id, color) : color)
+  const tint = terrains[district.id].mouth?.tint ?? findTheme(district.id).colors.road
+  const paint = (art: Art) => (isNight ? atNight(district.id, art) : art)
   const ground = groundOf(district, layout, { terrain: terrains[district.id], look, height })
   const crests = crestsOf(ground)
   const land = drawHills(crests, ground, id) + drawWater(ground) + drawRoad(layout, id) + drawBridge(ground)
@@ -27,9 +36,10 @@ export function drawLandscape(district: District, layout: RoadLayout, height: nu
   const grass = drawGrass(ground)
   const standing = ground.standing.sort((a, b) => a.y - b.y).map(({ art }) => art)
   const { page } = layout.frame
+  const fades = soilFade(own(terrains[district.id].soil), id) + roadFade(layout, id, own(tint))
   return (
     `<svg class="scape" width="${page}" height="${height}" viewBox="${ground.left} 0 ${page} ${height}" ` +
-    `aria-hidden="true"><defs>${gradients(id, look.lit ?? 20)}${soilFade(soil, id)}${roadFade(layout, id)}</defs>${land}${grass}${standing.join('')}</svg>`
+    `aria-hidden="true"><defs>${paint(gradients(id, look.lit ?? 20))}${fades}</defs>${paint(land + grass + standing.join(''))}</svg>`
   )
 }
 function placeBranchScenes({ layout, standing }: Ground): void {
@@ -48,15 +58,16 @@ const gradients = (id: string, lit: number): Art =>
     ['.3', 'var(--ground)'],
     ['1', mix('ground', 'var(--ground2)', 92)],
   ])
-/** Под рисунком дорога того же цвета, что на нём, ниже своего. */
-function roadFade({ vista }: RoadLayout, id: string): Art {
-  if (!vista.mouth) return ''
-  const place = `gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="${round(mouthReach(vista))}"`
+/** Под рисунком дорога того же цвета, что на нём, ниже своего. Днём без mouth эти цвета совпадают. */
+function roadFade({ vista }: RoadLayout, id: string, tint: string): Art {
+  const reach = vista.mouth ? mouthReach(vista) : NIGHT_REACH
+  const place = `gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="${round(reach)}"`
   return (
-    `<linearGradient id="road${id}" ${place}><stop offset="0" stop-color="${vista.mouth.tint}"/>` +
+    `<linearGradient id="road${id}" ${place}><stop offset="0" stop-color="${tint}"/>` +
     `<stop offset="1" style="stop-color:var(--road)"/></linearGradient>`
   )
 }
+const NIGHT_REACH = 280
 const soilFade = (soil: string, id: string): Art =>
   `<linearGradient id="soil${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${soil}"/>` +
   `<stop offset=".45" stop-color="${soil}" stop-opacity=".55"/>` +

@@ -39,6 +39,7 @@ export type {
 } from './saved/types.ts'
 export { chime, getSettings, knock, setSetting, useSettings } from './settings.ts'
 export * from './skills/index.ts'
+export { isNightNow, themeNow, useIsNight } from './tone.ts'
 export {
   branchStatus,
   currentDistrict,

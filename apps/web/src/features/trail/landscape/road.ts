@@ -5,14 +5,14 @@ import { melt, outline, strip } from './contour.ts'
 import type { Art } from './drawings/brush.ts'
 import { roadOutline, widthAt } from './road-band.ts'
 
-/** id: имя заливки, если у рисунка дорога другого цвета. */
+/** id: имя заливки, у рисунка дорога может быть другого цвета. */
 export function drawRoad(layout: RoadLayout, id: string): Art {
   const way = roadOutline(layout)
   const glades = layout.branches.map((branch) => gladeOutline(branch, layout)).join('')
   return (
     `<g><path d="${glades}" fill="var(--road2)" transform="translate(0 7)"/>` +
     `<path d="${way}" fill="var(--road2)" transform="translate(0 7)"/><path d="${glades}" fill="var(--road)"/>` +
-    `<path d="${way}" fill="${layout.vista.mouth ? `url(#road${id})` : 'var(--road)'}"/></g>`
+    `<path d="${way}" fill="url(#road${id})"/></g>`
   )
 }
 

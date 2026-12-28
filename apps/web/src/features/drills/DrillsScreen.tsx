@@ -1,14 +1,15 @@
-// Задачи. Сверху то, что нужно сейчас, и что даст следующий урок. Ниже темы, позиции и старые сборники.
-import { districts, positions, problemCounts, route, topicGroups } from '@tropa/content'
+// Задачи. Сверху одно главное дело и следующий урок строкой. Ниже курсы, темы, позиции и старые сборники.
+import { topicGroups, topics } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { cx, Page } from '@tropa/ui'
+import { Page } from '@tropa/ui'
 import { type ReactNode, useState } from 'react'
-import { getSaved, isDone, lessonOfPosition, type Saved } from '../../model/index.ts'
+import { getSaved, skillOf } from '../../model/index.ts'
 import { chooseMain } from './choose-main.ts'
-import { MainBanner, NextLessonCard } from './MainBanner.tsx'
+import { Collections } from './Collections.tsx'
+import { MainBanner, NextLessonRow } from './MainBanner.tsx'
 import { nextLesson } from './next-lesson.ts'
-import { PositionCard } from './TopicCard.tsx'
-import { TopicGroup } from './TopicGroup.tsx'
+import { Positions } from './Positions.tsx'
+import { LaterGroups, TopicGroup } from './TopicGroup.tsx'
 import styles from './DrillsScreen.module.css'
 
 /** courses: курсы другого экрана, их ставит app. */
@@ -18,75 +19,30 @@ export function DrillsScreen({ courses }: { courses: ReactNode }) {
   const [state] = useState(getSaved)
   const [main] = useState(() => chooseMain(state))
   const next = main.start && nextLesson(state)
-  const groups = topicGroups.map((group) => <TopicGroup key={group.id} group={group} state={state} />)
+  const isOpen = (group: string) =>
+    topics.some((topic) => topic.group === group && skillOf(state, topic).tasks.length > 0)
+  const open = topicGroups.filter(({ id }) => isOpen(id))
+  const later = topicGroups.filter(({ id }) => !isOpen(id))
   return (
     <Page className={styles['drills']}>
-      <div className={cx(styles['top'], !next && styles['alone'])}>
+      <div className={styles['top']}>
         <MainBanner main={main} />
-        {next && <NextLessonCard lesson={next} />}
+        {next && <NextLessonRow lesson={next} />}
       </div>
       <h2>{t('Курсы')}</h2>
       {courses}
       <h2>{t('По темам')}</h2>
-      <div className={styles['topics']}>{groups}</div>
-      <h2>{t('Доиграть позицию')}</h2>
-      <Positions state={state} />
-      <h2>{t('Старые сборники')}</h2>
-      <Collections />
+      <div className={styles['rows']}>
+        {open.map((group) => (
+          <TopicGroup key={group.id} group={group} state={state} />
+        ))}
+        {later.length > 0 && <LaterGroups groups={later} state={state} />}
+      </div>
+      <h2>{t('Партии и сборники')}</h2>
+      <div className={styles['rows']}>
+        <Positions state={state} />
+        <Collections />
+      </div>
     </Page>
-  )
-}
-
-/** Сначала открытые, потом по порядку тропы. */
-function Positions({ state }: { state: Saved }) {
-  const { t } = useI18n()
-  const isOpen = (index: number) => isDone(state, lessonOfPosition(index)!)
-  const place = (index: number) => route.findIndex((step) => step.id === lessonOfPosition(index))
-  const near = positions
-    .map((_, index) => index)
-    .filter((index) => place(index) >= 0)
-    .sort((a, b) => Number(isOpen(b)) - Number(isOpen(a)) || place(a) - place(b))
-  const next = near.find((index) => !isOpen(index))
-  const far = positions.length - near.length
-  const d = t(districts.find(({ id }) => id === 'temple')!.name)
-  return (
-    <>
-      <ul className={styles['positions']}>
-        {near.map((index) => (
-          <PositionCard key={index} index={index} state={state} far={!isOpen(index) && index !== next} />
-        ))}
-      </ul>
-      {far > 0 && (
-        <p className={styles['later']}>
-          {t(
-            'Ещё {n} позиция откроется в районе «{d}».|Ещё {n} позиции откроются в районе «{d}».|Ещё {n} позиций откроются в районе «{d}».',
-            { n: far, d },
-          )}
-        </p>
-      )}
-    </>
-  )
-}
-
-function Collections() {
-  const { t } = useI18n()
-  const books = [
-    [t('Гокё Сюмё'), problemCounts['классика: Гокё Сюмё']!],
-    [t('Сюаньсюань цицзин'), problemCounts['классика: Сюаньсюань цицзин']!],
-    [t('Хацуёрон'), problemCounts['классика: Хацуёрон']!],
-  ] as const
-  const d = t(districts.find(({ id }) => id === 'salon')!.name)
-  return (
-    <section className={styles['books']}>
-      <ul>
-        {books.map(([name, n]) => (
-          <li key={name}>
-            <b>{name}</b>
-            <span>{t('{n} задача|{n} задачи|{n} задач', { n })}</span>
-          </li>
-        ))}
-      </ul>
-      <p>{t('Откроются в районе «{d}»: они рассчитаны на первый дан.', { d })}</p>
-    </section>
   )
 }

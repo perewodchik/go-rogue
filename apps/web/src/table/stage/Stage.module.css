@@ -1,5 +1,5 @@
 /*
- * Стол партии. Две раскладки, порог один:
+ * Стол партии. Две раскладки, порог один. На планшете стоя листы высокого окна становятся карточками:
  * высокое окно: сверху лист соперника, снизу лист человека с кнопками, между ними доска;
  * широкое: доска во всю высоту, справа один лист.
  * Место доске отдаёт сетка (.slot), остаток достаётся столу вокруг неё или середине листа.
@@ -8,8 +8,8 @@
 .stage {
   --m: 8px;
   --gap: var(--s-6);
-  /* Телефон: доска от края до края. Маленький планшет: как лёжа, во всю короткую сторону с полями. */
-  --lap: min(100vw * 1.068, max(560px, 100vw - 32px));
+  /* Телефон: доска от края до края. */
+  --lap: calc(100vw * 1.068);
 
   position: fixed;
   inset: 0;
@@ -80,11 +80,6 @@
   .bottom {
     box-shadow: 0 calc(-1 * var(--lift-3)) 0 var(--edge);
   }
-
-  .top[data-part],
-  .bottom[data-part] {
-    padding-inline: max(var(--m), 50vw - 380px);
-  }
 }
 
 .toast {
@@ -106,15 +101,65 @@
     0 var(--lift-5) 0 var(--edge);
 }
 
-/* Планшет стоя: доска той же величины, что и лёжа. */
-@media (min-width: 761px) and (max-aspect-ratio: 23/20) {
+/* Почти квадратное окно: листы от края до края, а слова на них шириной с доску. */
+@media (min-width: 761px) and (min-aspect-ratio: 9/10) and (max-aspect-ratio: 23/20) {
+  .top[data-part],
+  .bottom[data-part] {
+    padding-inline: max(var(--m), 50vw - 380px);
+  }
+}
+
+/*
+ * Планшет стоя: доска не во всю ширину, сверху и снизу карточки ровно с неё шириной.
+ * --lap высота места под доску: она уступает карточкам и оставляет вокруг стол.
+ */
+@media (min-width: 601px) and (max-aspect-ratio: 9/10) {
   .stage {
-    --m: 16px;
-    --lap: calc(100vw - 2 * var(--m));
+    --m: 20px;
+    --gap: var(--s-12);
+    --board: min(84vw, (100dvh - 372px) / 1.036);
+    --lap: calc(var(--board) * 1.036);
   }
 
-  .slot {
-    margin-inline: var(--m);
+  .frame {
+    grid-template-columns: var(--board);
+    row-gap: var(--m);
+    justify-content: center;
+    padding-block: var(--m) calc(var(--m) + var(--home));
+  }
+
+  .top[data-part],
+  .bottom[data-part] {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    padding: var(--s-14) var(--s-16) var(--s-16);
+    border-radius: var(--r-28);
+    box-shadow: 0 var(--lift-7) 0 var(--edge);
+  }
+
+  .toast {
+    top: calc(var(--m) + 66px);
+    right: calc((100vw - var(--board)) / 2 + var(--s-14));
+  }
+}
+
+/* Айпад на 13 дюймов: доска ещё меньше доли окна, зато карточки, часы и кнопки крупнее. */
+@media (min-width: 981px) and (max-aspect-ratio: 9/10) {
+  .stage {
+    --m: 28px;
+    --gap: var(--s-16);
+    --board: min(78vw, (100dvh - 480px) / 1.036);
+  }
+
+  .top[data-part],
+  .bottom[data-part] {
+    padding: var(--s-20) var(--s-24) var(--s-24);
+  }
+
+  .toast {
+    top: calc(var(--m) + 84px);
   }
 }
 

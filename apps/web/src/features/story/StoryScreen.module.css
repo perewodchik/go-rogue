@@ -10,7 +10,12 @@
 .background {
   position: absolute;
   inset: 0;
-  background: 50% 60% / cover no-repeat;
+  background: var(--dusk) 50% 60% / cover no-repeat;
+  background-blend-mode: multiply;
+}
+
+[data-night] .stage img {
+  filter: brightness(0.86);
 }
 
 .skip {
@@ -35,7 +40,8 @@
 .stage img {
   position: absolute;
   bottom: 0;
-  height: min(100vh, 900px, 60vw);
+  /* Двое рядом: у рисунков прозрачные поля, поэтому вдвоём они чуть шире окна. */
+  height: min(100vh, 900px, 54vw);
   transition:
     transform var(--time-move),
     filter var(--time-move);
@@ -43,12 +49,12 @@
 }
 
 .left {
-  left: 3vw;
+  left: -1vw;
   transform-origin: 0 100%;
 }
 
 .right {
-  right: 3vw;
+  right: -1vw;
   transform-origin: 50% 100%;
   scale: -1 1;
 }
@@ -145,7 +151,7 @@
 
   .stage img {
     bottom: 178px;
-    height: min(62vh, 84vw);
+    height: min(62vh, 54vw);
   }
 }
 
@@ -157,8 +163,16 @@
     padding: var(--s-24) var(--s-20) var(--s-20);
   }
 
+  /* Вдвоём на телефоне тесно: крупно виден тот, кто говорит. */
   .stage img {
+    right: 0;
     bottom: 168px;
-    height: 50vh;
+    left: 50%;
+    height: min(54vh, 112vw);
+    margin-left: calc(min(54vh, 112vw) / -2);
+  }
+
+  .stage .quiet {
+    display: none;
   }
 }

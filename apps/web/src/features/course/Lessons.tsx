@@ -2,18 +2,18 @@
 import { useI18n } from '@tropa/i18n'
 import { ButtonLink, cx, Icon } from '@tropa/ui'
 import { useSaved } from '../../model/index.ts'
-import { LESSONS } from './lessons/index.ts'
+import type { Course } from './courses.ts'
 import { toCourse } from './links.ts'
 import { isPassed, nextIn } from './progress.ts'
 import styles from './Lessons.module.css'
 
-export function Lessons() {
+export function Lessons({ course }: { course: Course }) {
   const { t } = useI18n()
   const state = useSaved()
-  const next = nextIn(state)
+  const next = nextIn(state, course)
   return (
     <ol className={styles['list']}>
-      {LESSONS.map((lesson, i) => {
+      {course.lessons.map((lesson, i) => {
         const passed = isPassed(state, lesson)
         return (
           <li key={lesson.id} className={cx(passed && styles['done'], lesson === next && styles['now'])}>
@@ -38,15 +38,15 @@ export function Lessons() {
 }
 
 /** Кнопка следующего занятия. Она только на телефоне: лежит у нижнего меню, под большим пальцем. */
-export function NextLesson() {
+export function NextLesson({ course }: { course: Course }) {
   const { t } = useI18n()
   const state = useSaved()
-  const next = nextIn(state)
+  const next = nextIn(state, course)
   if (!next) return null
   return (
     <div className={styles['next']}>
       <ButtonLink variant="primary" {...toCourse(next.id)}>
-        {next === LESSONS[0] ? t('Начать курс') : t('Продолжить курс')}
+        {next === course.lessons[0] ? t('Начать курс') : t('Продолжить курс')}
       </ButtonLink>
     </div>
   )

@@ -1,27 +1,37 @@
 import { type RefObject, useLayoutEffect, useState, useSyncExternalStore } from 'react'
 
 const WIDE = '(min-aspect-ratio: 23/20)'
-/** Сколько высоты остаётся без доски: со строками под игроками и со строками попросторнее. */
+/** Сколько высоты остаётся на телефоне без доски: со строками под игроками и со строками попросторнее. */
 const LINES = 330
 const AIRY = 400
 const LOW = 560
-const PHONE = 760
+const PHONE = 600
+/** Квадратному окну карточки не по росту: доска стала бы мелкой. */
+const UPRIGHT = '(max-aspect-ratio: 9/10)'
 
 export type Space = 'tight' | 'lines' | 'airy'
+/** phone: листы от края до края. tablet: карточки шириной с доску. wide: лист сбоку. */
+export type Form = 'phone' | 'tablet' | 'wide'
 export interface Layout {
+  form: Form
   isWide: boolean
   /** tight: под именами игроков строк нет, важное пишем вместо имени. */
   space: Space
 }
-const readSpace = (isWide: boolean): Space => {
-  if (isWide) return innerHeight > LOW ? 'airy' : 'tight'
-  const isPhone = innerWidth <= PHONE
-  const spare = innerHeight - (isPhone ? innerWidth * 1.067 : innerWidth - 32)
-  return spare >= AIRY && isPhone ? 'airy' : spare >= LINES ? 'lines' : 'tight'
+const readForm = (): Form => {
+  if (matchMedia(WIDE).matches) return 'wide'
+  return innerWidth > PHONE && matchMedia(UPRIGHT).matches ? 'tablet' : 'phone'
 }
-const readKey = (): `${boolean} ${Space}` => {
-  const isWide = matchMedia(WIDE).matches
-  return `${isWide} ${readSpace(isWide)}`
+const readSpace = (form: Form): Space => {
+  if (form === 'wide') return innerHeight > LOW ? 'airy' : 'tight'
+  // Доска на планшете уступает карточкам: места на строки хватает всегда.
+  if (form === 'tablet') return 'airy'
+  const spare = innerHeight - innerWidth * 1.067
+  return spare >= AIRY ? 'airy' : spare >= LINES ? 'lines' : 'tight'
+}
+const readKey = (): `${Form} ${Space}` => {
+  const form = readForm()
+  return `${form} ${readSpace(form)}`
 }
 const follow = (listen: () => void) => {
   addEventListener('resize', listen)
@@ -29,8 +39,8 @@ const follow = (listen: () => void) => {
 }
 /** Как лежит окно и сколько в нём места. Порог ширины тот же, что в Stage.module.css. */
 export function useLayout(): Layout {
-  const [wide, space] = useSyncExternalStore(follow, readKey).split(' ') as [string, Space]
-  return { isWide: wide === 'true', space }
+  const [form, space] = useSyncExternalStore(follow, readKey).split(' ') as [Form, Space]
+  return { form, isWide: form === 'wide', space }
 }
 
 /** Что помещается в середине листа на широком окне. */

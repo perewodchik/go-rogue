@@ -2,6 +2,11 @@ import { themes } from '@tropa/ui'
 import { contrast, READABLE, TEXT_PAIRS } from '@tropa/ui/catalog'
 import styles from './ContrastTable.module.css'
 
+const paints = themes.flatMap(({ id, name, colors, night }) => [
+  { id, name, colors },
+  { id: `${id}-night`, name: `${name}, ночь`, colors: night.colors },
+])
+
 /** Каждая пара «текст на поверхности» во всех районах, настоящими цветами. */
 export function ContrastTable() {
   return (
@@ -10,7 +15,7 @@ export function ContrastTable() {
         <thead>
           <tr>
             <td />
-            {themes.map(({ id, name }) => (
+            {paints.map(({ id, name }) => (
               <th key={id} scope="col">
                 {name}
               </th>
@@ -23,7 +28,7 @@ export function ContrastTable() {
               <th scope="row">
                 {text} <span>на</span> {surface}
               </th>
-              {themes.map(({ id, colors }) => {
+              {paints.map(({ id, colors }) => {
                 const ratio = contrast(colors[text], colors[surface])
                 return (
                   <td

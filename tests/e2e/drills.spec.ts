@@ -33,22 +33,17 @@ test('З-4 тема: задачи по порядку, итог, «Решено 
   expect((await savedIn(page))['done']).toHaveProperty(['drill-0.02'])
 })
 
-test('З-9 группа тем сворачивается по заголовку и остаётся свёрнутой', async ({ open }) => {
+test('З-9 темы видны всегда, у группы сколько решено', async ({ open }) => {
   const page = await open({ hash: 'drills', state: progressAt(30, 1) })
-  const title = page.getByRole('button', { name: /^Захват/ })
-  const topic = page.getByRole('button', { name: /^Атари/ })
-  const next = page.getByRole('button', { name: /^Соединить и разрезать/ })
-  await expect(topic).toBeVisible()
-  await title.click()
-  await expect(topic).toBeHidden()
-  await expect(title).toHaveAttribute('aria-expanded', 'false')
-  await expect(title).toContainText(/Решено \d+ из \d+/)
-  await expect(next).toBeVisible()
-  await page.reload()
-  await expect(next).toBeVisible()
-  await expect(topic).toBeHidden()
-  await title.click()
-  await expect(topic).toBeVisible()
+  const group = page.locator('section', { has: page.getByRole('heading', { name: 'Захват', exact: true }) })
+  await expect(group.locator('header')).toContainText(/Решено \d+ из \d+/)
+  await expect(group.getByRole('button', { name: /^Атари/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Соединить и разрезать/ })).toBeVisible()
+})
+
+test('З-9 группы без задач одной полкой', async ({ open }) => {
+  const page = await open({ hash: 'drills', state: progressAt(2, 1) })
+  await expect(page.getByRole('heading', { name: 'Откроются позже' })).toBeVisible()
 })
 
 test('У-6 З-1 ошибка уходит из повторения после верного ответа', async ({ open }) => {

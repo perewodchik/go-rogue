@@ -1,6 +1,7 @@
 import { findTheme } from '@tropa/ui'
 import { fixedColors } from '@tropa/ui/catalog'
 import type { CSSProperties } from 'react'
+import { useIsNight } from '../../../model/index.ts'
 import { Copy } from '../parts/Copy.tsx'
 import { Section } from '../parts/Section.tsx'
 import { usePaint } from '../theme.ts'
@@ -13,8 +14,8 @@ export function ColorPage() {
   return (
     <>
       <Section
-        name="Шесть районов, один день"
-        about="Нажмите на район: приложение перекрасится вместе с меню. Вернётся, когда уйдёте из каталога."
+        name="Семь районов, днём и ночью"
+        about="Нажмите на район: приложение перекрасится вместе с меню. Ночные цвета появляются в тёмной теме."
       >
         <Districts />
       </Section>
@@ -37,7 +38,7 @@ export function ColorPage() {
 
 function Roles() {
   const [theme] = usePaint()
-  const { name, colors } = findTheme(theme)
+  const { name, colors } = findTheme(theme, useIsNight())
   return (
     <Section name="Роли" about={`Шестнадцать красок района. Сейчас: ${name}. Нажим копирует переменную.`}>
       <div className={styles['racks']}>

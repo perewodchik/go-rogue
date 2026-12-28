@@ -88,19 +88,21 @@ for (const [name, [width, height]] of Object.entries(SIZES))
     }
   })
 
-test('на планшете доска одной величины стоя и лёжа', async ({ open }) => {
+test('на планшете стоя вокруг доски виден стол, а карточки шириной с доску', async ({ open }) => {
   const page = await open({ hash: 'dev/match/ogs' })
-  const sideAt = async (width: number, height: number) => {
-    await page.setViewportSize({ width, height })
-    await page.waitForTimeout(200)
-    return (await boxOf(board(page))).width
-  }
-  for (const [short, long] of [
-    [1032, 1376],
+  for (const [width, height] of [
+    [1024, 1366],
     [820, 1180],
     [744, 1133],
-  ] as const)
-    expect(Math.abs((await sideAt(short, long)) - (await sideAt(long, short)))).toBeLessThan(short * 0.02)
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    await page.waitForTimeout(200)
+    const { width: side } = await boxOf(board(page))
+    expect(side).toBeGreaterThan(width * 0.7)
+    expect(side).toBeLessThan(width * 0.86)
+    for (const card of await page.locator('[data-stage] [data-part]').all())
+      expect(Math.abs((await boxOf(card)).width - side)).toBeLessThan(width * 0.04)
+  }
 })
 
 test('ход подтверждают кнопкой и на компьютере, а подтверждение можно выключить', async ({ open }) => {

@@ -1,6 +1,7 @@
 import type { District } from '@tropa/content'
 import { applyTheme, findTheme } from '@tropa/ui'
 import { type CSSProperties, type HTMLAttributes, useLayoutEffect, useRef } from 'react'
+import { useIsNight } from '../../../model/index.ts'
 
 /** Белая бумага записки даже в ночных районах (салон, верхний зал). */
 export const LIGHT_PAPER = {
@@ -17,6 +18,7 @@ interface ThemedProps extends HTMLAttributes<HTMLElement> {
 /** Кусок страницы в цветах своего района, какой бы район ни красил всё остальное. */
 export function Themed({ district, ...rest }: ThemedProps) {
   const place = useRef<HTMLElement>(null)
-  useLayoutEffect(() => applyTheme(findTheme(district.id), place.current!), [district])
+  const isNight = useIsNight()
+  useLayoutEffect(() => applyTheme(findTheme(district.id, isNight), place.current!), [district, isNight])
   return <section ref={place} {...rest} />
 }

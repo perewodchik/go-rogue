@@ -1,6 +1,6 @@
 import { type District, program } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { cx } from '@tropa/ui'
+import { cx, findTheme } from '@tropa/ui'
 import type { CSSProperties } from 'react'
 import { artUrl, type Saved } from '../../model/index.ts'
 import type { Frame, Vista as Seat } from './layout/frame.ts'
@@ -26,6 +26,7 @@ export function Vista(props: {
   const place = {
     '--left': `${frame.left}px`,
     '--right': `${frame.right}px`,
+    '--day-sky': findTheme(district.id).colors.sky,
     height: seat.low,
   } as CSSProperties
   return (

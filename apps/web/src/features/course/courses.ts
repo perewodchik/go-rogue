@@ -1,0 +1,41 @@
+// Все курсы. Новый курс это одна запись здесь: полка, оглавление и адреса сделаются сами.
+import { type Lesson, LESSONS } from './lessons/index.ts'
+
+export interface Course {
+  /** Он же в адресе. Не должен совпадать с занятием: и те и другие стоят в адресе на одном месте. */
+  id: string
+  title: string
+  about: string
+  /** Раздел полки. Пока раздел один, его название не показываем. */
+  section: string
+  /** Ходы на рисунке. */
+  picture: string
+  lessons: readonly Lesson[]
+}
+
+export const COURSES: readonly Course[] = [
+  {
+    id: 'first-moves',
+    title: 'Первые 20 ходов',
+    about: 'Как начать партию на большой доске. Шесть занятий, в каждом теория и практика.',
+    section: 'Начало партии',
+    picture: 'Q16 D16 Q4 D4 F17 C14 K17',
+    lessons: LESSONS,
+  },
+]
+
+/** Имя оглавления в адресе. У первого курса адрес короткий, он уже разошёлся по закладкам. */
+export const contentsOf = (course: Course): string | undefined =>
+  course === COURSES[0] ? undefined : course.id
+
+/** Что открыть по адресу: занятие или оглавление его курса. Незнакомое открывает первый курс. */
+export function findPlace(
+  name: string | undefined,
+  courses: readonly Course[] = COURSES,
+): { course: Course; at: number } {
+  for (const course of courses) {
+    const at = course.lessons.findIndex(({ id }) => id === name)
+    if (at >= 0 || course.id === name) return { course, at }
+  }
+  return { course: courses[0]!, at: -1 }
+}

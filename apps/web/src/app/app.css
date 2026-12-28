@@ -14,6 +14,14 @@ body {
   --home: 0px;
 }
 
+/* Планшет и компьютер: подложка цвета верхнего края. Её айпад показывает за строкой с часами. */
+@media (min-width: 761px) {
+  html,
+  body {
+    background: var(--status, var(--ground));
+  }
+}
+
 @media (max-width: 760px) {
   :root {
     --top: 0px;
@@ -22,7 +30,7 @@ body {
 
   /* iPhone красит этим цветом полосу под страницей. Она продолжает меню, а не висит под ним отдельно. */
   html {
-    background: var(--cloth);
+    background: var(--paper);
   }
 
   /* Книга открыта: меню уехало, страница занимает весь экран. */
@@ -33,8 +41,8 @@ body {
   }
 }
 
-/* Приложение с экрана «Домой» на iPhone: снизу поверх страницы лежит полоска жеста. */
-@media (max-width: 760px) and (display-mode: standalone) {
+/* Приложение с экрана «Домой» на iPhone и iPad: снизу поверх страницы лежит полоска жеста. */
+@media (display-mode: standalone) {
   @supports (-webkit-touch-callout: none) {
     :root {
       --home: 14px;

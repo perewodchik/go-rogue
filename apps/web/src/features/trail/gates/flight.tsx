@@ -1,10 +1,10 @@
 // Полёт сквозь ворота. Страница с воротами растёт вокруг проёма и уходит за края экрана,
 // позади неё до своей величины растёт рисунок другого района. Назад то же самое в обратную сторону.
 import type { District } from '@tropa/content'
-import { applyTheme, findTheme } from '@tropa/ui'
+import { applyTheme } from '@tropa/ui'
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
-import { getSaved } from '../../../model/index.ts'
+import { getSaved, themeNow } from '../../../model/index.ts'
 import { ease } from '../gaze.ts'
 import { type Frame, frameOf, type Vista, vistaOf } from '../layout/frame.ts'
 import { terrains } from '../terrain.ts'
@@ -68,7 +68,7 @@ export function fly({ page, here, other, isBack = false, ghost }: FlightOptions)
 function drawFar(page: HTMLElement, district: District, frame: Frame, seat: Vista) {
   const far = document.createElement('div')
   far.className = styles['beyond']!
-  applyTheme(findTheme(district.id), far)
+  applyTheme(themeNow(district.id), far)
   far.style.setProperty('--cx', `${frame.center}px`)
   const root = createRoot(far)
   flushSync(() => root.render(<FarLayer {...{ district, frame, seat }} state={getSaved()} />))
@@ -101,7 +101,7 @@ function cutDoor(land: HTMLElement, door: DOMRect, here: District): () => void {
   const [left, right] = [door.left - box.left, door.right - box.left]
   const [top, bottom] = [door.top - box.top, door.bottom - box.top]
   const before = land.style.cssText
-  applyTheme(findTheme(here.id), land)
+  applyTheme(themeNow(here.id), land)
   Object.assign(land.style, {
     transformOrigin: `${(left + right) / 2}px ${(top + bottom) / 2}px`,
     clipPath:
@@ -111,6 +111,7 @@ function cutDoor(land: HTMLElement, door: DOMRect, here: District): () => void {
   return () => {
     land.style.cssText = before
     delete land.dataset['tone']
+    delete land.dataset['night']
   }
 }
 /** Растёт с одинаковой на глаз скоростью: по степени, а не по прямой. */

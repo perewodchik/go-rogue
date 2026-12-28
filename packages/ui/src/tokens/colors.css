@@ -141,8 +141,23 @@
 [data-tone='dark'] {
   --ok: #5ed3a2;
   --bad: #ff9aa8;
-  --edge: #241845;
-  --fold-shade: rgb(16 8 40 / 50%);
+  --edge: rgb(0 0 0 / 34%);
+  --fold-shade: rgb(0 0 0 / 40%);
   --step-done: var(--cloth);
   --stone-flat: #e9ddf6;
+}
+
+/* Ночь: дерево меню и фонари темнее, стол и доска приглушены. Число у стола то же, что TABLE_LIGHT. */
+[data-night] {
+  --rope: #56453a;
+  --wood: #7d5e45;
+  --wood-dark: #5c4433;
+  --post: #5c4637;
+  --beam: #7f624a;
+  --rival: #d9d5ca;
+  --rival-edge: #8f897b;
+  --leaf: #ddd3bd;
+  --leaf-edge: #a79a7e;
+  --scene-filter: brightness(0.38) saturate(0.8);
+  --board-filter: brightness(0.8);
 }

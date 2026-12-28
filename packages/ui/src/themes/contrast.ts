@@ -12,6 +12,8 @@ export const TEXT_PAIRS: readonly [text: keyof ThemeColors, surface: keyof Theme
   ['soft', 'ground'],
   ['cloth-ink', 'cloth'],
   ['accent-ink', 'accent'],
+  ['soft', 'ground2'],
+  ['ink', 'ground2'],
 ]
 
 /** Контраст двух цветов #rrggbb по правилам WCAG: от 1 до 21. */

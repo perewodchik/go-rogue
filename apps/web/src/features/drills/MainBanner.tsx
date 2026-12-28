@@ -31,18 +31,18 @@ export function MainBanner({ main }: { main: MainThing }) {
   )
 }
 
-/** Что даст следующий урок. */
-export function NextLessonCard({ lesson }: { lesson: NextLesson }) {
+/** Что даст следующий урок: тихая строка под главным делом. */
+export function NextLessonRow({ lesson }: { lesson: NextLesson }) {
   const { t } = useI18n()
   const start = () => (lesson.steps ? go({ screen: 'trail' }) : open({ kind: 'step', step: lesson.id }))
   return (
     <section className={styles['soon']}>
-      <p className={styles['when']}>{lesson.when}</p>
+      <i>{lesson.number}</i>
       <div>
-        <i>{lesson.number}</i>
+        <p className={styles['when']}>{lesson.when}</p>
         <h2>{lesson.title}</h2>
+        <p>{lesson.gift}</p>
       </div>
-      <p>{lesson.gift}</p>
       <Button onClick={start}>{lesson.steps ? t('На тропу') : t('Начать урок')}</Button>
     </section>
   )

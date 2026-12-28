@@ -314,16 +314,18 @@
     inset: auto 0 0;
     height: var(--foot);
     padding: var(--s-6) var(--s-6) calc(var(--s-6) + var(--home));
-    background: linear-gradient(var(--cloth2) 5px, transparent 0), var(--cloth);
+    background: var(--paper);
+    color: var(--soft);
+    box-shadow: 0 calc(-1 * var(--lift-3)) 0 var(--edge);
   }
 
-  /* Ткань продолжается ниже края: пока браузер двигает свои панели, под меню не видно просвета. */
+  /* Лист, как под доской в партии. Он продолжается ниже края: пока браузер двигает свои панели, под меню не видно просвета. */
   .menu::after {
     content: '';
     position: absolute;
     inset: 100% 0 auto;
     height: 120px;
-    background: var(--cloth);
+    background: var(--paper);
   }
 
   .away {
@@ -348,6 +350,19 @@
     gap: var(--s-2);
     padding: 0;
     transform: none;
+  }
+
+  .tabs button,
+  .tabs button:hover {
+    --flag: transparent;
+  }
+
+  .tabs button:active {
+    --flag: var(--paper2);
+  }
+
+  .tabs :focus-visible {
+    outline-color: var(--ink);
   }
 
   .tabs button,

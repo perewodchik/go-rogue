@@ -1,6 +1,6 @@
 import { useI18n } from '@tropa/i18n'
 import { Banner, ButtonLink, Card, Icon } from '@tropa/ui'
-import { LESSONS } from './lessons/index.ts'
+import { contentsOf, type Course } from './courses.ts'
 import { toCourse } from './links.ts'
 import { Practice } from './Practice.tsx'
 import { markPassed } from './progress.ts'
@@ -9,18 +9,19 @@ import { Theory } from './Theory.tsx'
 import styles from './course.module.css'
 
 /** Одно занятие: теория, практика, памятка и дорога дальше. */
-export function LessonPage({ at }: { at: number }) {
+export function LessonPage({ course, at }: { course: Course; at: number }) {
   const { t } = useI18n()
-  const lesson = LESSONS[at]!
-  const next = LESSONS[at + 1]
+  const { lessons } = course
+  const lesson = lessons[at]!
+  const next = lessons[at + 1]
   return (
     <>
-      <a className={styles['back']} {...toCourse()}>
+      <a className={styles['back']} {...toCourse(contentsOf(course))}>
         <Icon name="stepBack" />
-        {t('Первые 20 ходов')}
+        {t(course.title)}
       </a>
       <Card>
-        <p className={styles['about']}>{t('Занятие {k} из {n}', { k: at + 1, n: LESSONS.length })}</p>
+        <p className={styles['about']}>{t('Занятие {k} из {n}', { k: at + 1, n: lessons.length })}</p>
         <h1>{t(lesson.title)}</h1>
         <p className={styles['lead']}>{t(lesson.lead)}</p>
         <Theory lesson={lesson} />
@@ -52,7 +53,7 @@ export function LessonPage({ at }: { at: number }) {
             {next ? t(next.about) : t('Теперь сыграйте свою партию на большой доске и разберите её начало.')}
           </p>
         </div>
-        <ButtonLink variant="primary" {...toCourse(next?.id)}>
+        <ButtonLink variant="primary" {...toCourse(next ? next.id : contentsOf(course))}>
           {next ? t('Занятие {n}', { n: at + 2 }) : t('К списку занятий')}
         </ButtonLink>
       </Banner>

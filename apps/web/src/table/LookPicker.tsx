@@ -2,7 +2,7 @@ import { boardLooks, boardSample, scenes, stoneLooks, stonesSample } from '@trop
 import { useI18n } from '@tropa/i18n'
 import { cx, themes } from '@tropa/ui'
 import type { CSSProperties, ReactNode } from 'react'
-import { artUrl, setSetting, useSettings } from '../model/index.ts'
+import { artUrl, setSetting, themeNow, useSettings } from '../model/index.ts'
 import styles from './LookPicker.module.css'
 
 /** Что выбирают: сцену, доску, камни или цвета. */
@@ -20,8 +20,8 @@ const picture = (style: CSSProperties, look?: string) => (
 )
 const stripes = (color: 'cloth' | 'ground') => (
   <i className={cx(styles['sample'], styles['many'])}>
-    {themes.map(({ id, colors }) => (
-      <b key={id} style={{ background: colors[color] }} />
+    {themes.map(({ id }) => (
+      <b key={id} style={{ background: themeNow(id).colors[color] }} />
     ))}
   </i>
 )
@@ -49,20 +49,22 @@ const LOOKS: Record<LookKind, () => Look[]> = {
     })),
   theme: () => [
     { id: 'auto', name: 'По району', note: 'Утро, полдень, ночь…', sample: stripes('ground') },
-    ...themes.map(({ id, name, when, colors }) => ({
-      id,
-      name,
-      note: when,
-      sample: (
-        <i
-          className={cx(styles['sample'], styles['day'])}
-          style={{ background: `linear-gradient(${colors.sky} 0 40%,${colors.ground} 40%)` }}
-        >
-          <b style={{ background: colors.cloth }} />
-          <b style={{ background: colors.accent }} />
-        </i>
-      ),
-    })),
+    ...themes
+      .map(({ id }) => themeNow(id))
+      .map(({ id, name, when, colors }) => ({
+        id,
+        name,
+        note: when,
+        sample: (
+          <i
+            className={cx(styles['sample'], styles['day'])}
+            style={{ background: `linear-gradient(${colors.sky} 0 40%,${colors.ground} 40%)` }}
+          >
+            <b style={{ background: colors.cloth }} />
+            <b style={{ background: colors.accent }} />
+          </i>
+        ),
+      })),
   ],
 }
 

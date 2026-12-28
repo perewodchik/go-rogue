@@ -1,5 +1,6 @@
-import { type Theme, themes } from '@tropa/ui'
+import { findTheme, type Theme, themes } from '@tropa/ui'
 import type { CSSProperties, ReactNode } from 'react'
+import { useIsNight } from '../../../model/index.ts'
 import { usePaint } from '../theme.ts'
 import styles from './Districts.module.css'
 
@@ -33,9 +34,10 @@ const SKIES: Record<string, ReactNode> = {
 
 export function Districts() {
   const [chosen, paint] = usePaint()
+  const isNight = useIsNight()
   return (
     <div className={styles['days']} role="radiogroup" aria-label="Покрасить приложение">
-      {themes.map((theme) => (
+      {themes.map(({ id }) => findTheme(id, isNight)).map((theme) => (
         <button
           key={theme.id}
           type="button"

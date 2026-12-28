@@ -1,8 +1,9 @@
 // Переход в другой район. Соседний впереди: полёт сквозь ворота, позади: то же в обратную сторону.
 // Через несколько районов, или когда ворот не видно: короткая смена.
 import { type District, districts } from '@tropa/content'
-import { applyTheme, findTheme } from '@tropa/ui'
+import { applyTheme } from '@tropa/ui'
 import { flushSync } from 'react-dom'
+import { themeNow } from '../../../model/index.ts'
 import { getPlace, go } from '../../../nav/index.ts'
 import { prefersCalm } from '../../../platform/index.ts'
 import { comeFrom } from '../arrival.ts'
@@ -60,7 +61,7 @@ async function flyOn(from: District, to: District): Promise<void> {
   }
   const flight = fly({ page, here: from, other: to })
   try {
-    void sleep(420).then(() => applyTheme(findTheme(to.id)))
+    void sleep(420).then(() => applyTheme(themeNow(to.id)))
     await flight.done
     const next = enter(to)
     next.inert = true

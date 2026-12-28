@@ -4,17 +4,15 @@ import { otherColor, type Color } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
 import { cx, Icon } from '@tropa/ui'
 import { type ReactNode, useEffect, useId, useState } from 'react'
-import { currentDistrict, getSaved } from '../../model/index.ts'
+import { currentDistrict, getSaved, useIsNight } from '../../model/index.ts'
 import {
   ChosenLook,
   type LookKind,
   LookPicker,
   LookSwitches,
-  nightStyle,
   SceneHost,
   TableController,
   TonePicker,
-  useIsNight,
 } from '../../table/index.ts'
 import styles from './StudioScreen.module.css'
 
@@ -120,7 +118,7 @@ function Showcase() {
     if (table) tryStones(table).catch(() => {})
   }, [table])
   return (
-    <div className={styles['show']} {...(isNight && { 'data-tone': 'dark', style: nightStyle })}>
+    <div className={styles['show']} data-tone={isNight ? 'dark' : undefined}>
       {table && <SceneHost table={table} home={home} />}
     </div>
   )

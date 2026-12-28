@@ -258,3 +258,38 @@
     padding-inline: var(--s-2);
   }
 }
+
+/* Планшет стоя: ряд во всю карточку, а после итога рядом с игроком, строки между ними уже нет. */
+@media (min-width: 601px) and (max-aspect-ratio: 9/10) {
+  .keys,
+  .aim,
+  .choice {
+    grid-column: 1 / -1;
+    min-height: 60px;
+  }
+}
+
+/* Айпад на 13 дюймов: кнопки под стать карточке. */
+@media (min-width: 981px) and (max-aspect-ratio: 9/10) {
+  .keys,
+  .aim,
+  .choice {
+    min-height: 72px;
+  }
+
+  .keys > :is(button, a) {
+    gap: var(--s-4);
+    font-size: var(--t-small);
+  }
+
+  .keys > a svg,
+  .icon svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .choice {
+    --primary-height: 56px;
+    --secondary-height: 56px;
+  }
+}
