@@ -44,4 +44,5 @@ export function asShown(step: content.LessonStep): LessonStep {
   if (step.kind === 'dead') return { kind: 'dead', d, dead: step.dead }
   return { kind: 'show', d }
 }
-const viewOf = ({ position }: content.LessonStep): View => (position.part ? crop(position) : { x0: 0, y0: 0 })
+const viewOf = ({ position }: content.LessonStep): View =>
+  position.part || position.window ? crop(position) : { x0: 0, y0: 0 }

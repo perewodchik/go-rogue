@@ -73,12 +73,10 @@ function sheetOf(match: Match, outcome: Outcome, moments: Moment[] | null, goesO
   const main = cleared ? t('Дальше') : home
   return {
     title: titleOf(match, outcome),
-    body: bodyOf(match, outcome, moments, goesOn),
-    foot: (choose) => (
-      <>
-        {score && <MatchTally match={match} score={score} />}
-        <Extras note={note} moments={moments} choose={choose} />
-      </>
+    ...(score && { foot: () => <MatchTally match={match} score={score} /> }),
+    hasFoe: true,
+    after: (choose) => (
+      <Extras words={bodyOf(match, outcome, moments, goesOn)} note={note} moments={moments} choose={choose} />
     ),
     go: goesOn ? again : main,
     onward: cleared && !goesOn,
@@ -104,15 +102,20 @@ function bodyOf({ game }: Match, { won, handicap }: Outcome, moments: Moment[] |
 }
 
 interface ExtrasProps {
+  /** Сколько побед до подписи и где был перелом. */
+  words: string
   note: Note | undefined
   moments: Moment[] | null
   choose(choice: Choice): void
 }
-function Extras({ note, moments, choose }: ExtrasProps) {
+/** Что дальше: стоит под доской, прямо над кнопками. */
+function Extras({ words, note, moments, choose }: ExtrasProps) {
   const { t } = i18n.now
   const count = moments?.length
+  if (!words && !note && moments && !count) return null
   return (
     <div className={styles['extras']}>
+      {words && <p>{words}</p>}
       {note && (
         <button type="button" className={styles['slip']} onClick={() => choose('note')}>
           <i>{t('Новая записка')}</i>

@@ -29,6 +29,10 @@ export interface SheetContent {
   stone?: Color
   options?: readonly string[]
   foot?: (choose: (choice: Choice) => void) => ReactNode
+  /** Соперник уже есть на листе, например в табло: дощечка не нужна. */
+  hasFoe?: boolean
+  /** За столом партии: под доской, над кнопками. */
+  after?: (choose: (choice: Choice) => void) => ReactNode
   alt?: string
   go?: string
   /** Главная кнопка ведёт дальше: на ней стрелка. */

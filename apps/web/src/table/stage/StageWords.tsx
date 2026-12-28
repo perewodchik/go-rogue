@@ -11,9 +11,9 @@ export const StageWords = ({
   body?: string
   children?: ReactNode
 }) => (
-  <>
+  <div className={styles['ending']}>
     <h2>{title}</h2>
     {body && <p>{body}</p>}
     {children && <div className={styles['under']}>{children}</div>}
-  </>
+  </div>
 )

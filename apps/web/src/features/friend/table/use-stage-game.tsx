@@ -54,6 +54,7 @@ export function useStageGame(ends: EndKeysProps): StageGame {
     talk: isOver
       ? {
           key: `end-${isCalled}`,
+          hasFoe: game.result?.by === 'score',
           words: <Outcome game={game} isCalled={isCalled} />,
           keys: <EndKeys {...ends} />,
         }

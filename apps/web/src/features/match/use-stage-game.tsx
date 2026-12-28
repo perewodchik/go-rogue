@@ -8,7 +8,7 @@ import type { StageAction, StageGame, StageSide } from '../../table/index.ts'
 import { FULL_HELP, type HelpKind } from './game.ts'
 import type { Match, PlayCard } from './match.ts'
 import { Talk, TalkKeys } from './Talk.tsx'
-import { goalOf } from './texts.ts'
+import { goalOf, rulesOf } from './texts.ts'
 
 export function useStageGame(match: Match): StageGame {
   const i18n = useI18n()
@@ -19,6 +19,8 @@ export function useStageGame(match: Match): StageGame {
   const moves = card?.moves ?? log.length
   const size = `${board.size}×${board.size}`
   const goal = goalOf(match.game)
+  // Партия кончилась: победы посчитаны в итоге, а не в шапке.
+  const shown = match.ending ? rulesOf(match.game) : goal
   const isSpecial = terms.first || !!terms.start
   const question = card?.resigning ? t('Сдаться? Партия запишется как поражение.') : ''
   // Это написано и в шапке.
@@ -28,7 +30,7 @@ export function useStageGame(match: Match): StageGame {
     title: terms.stored.t ? phraseText(terms.stored.t) : t('С соперником с тропы'),
     brief: (isSpecial
       ? goal
-      : [!match.ending && t('Ход {k}', { k: moves + 1 }), size, ...goal].filter(Boolean)
+      : [!match.ending && t('Ход {k}', { k: moves + 1 }), size, ...shown].filter(Boolean)
     ).join(' · '),
     terms: [size, ...goal],
     moves,
@@ -57,6 +59,7 @@ export function useStageGame(match: Match): StageGame {
       ? null
       : {
           key: content,
+          hasFoe: content.hasFoe,
           words: <Talk match={match} content={content} />,
           keys: <TalkKeys match={match} content={content} />,
         },

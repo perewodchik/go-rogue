@@ -27,7 +27,9 @@ export function FoeSide({ game, layout, chat, onChat }: FoeSideProps) {
   const isTight = space === 'tight'
   return (
     <>
-      {foe && <Plate side={foe} noFace={isWide && !!person} words={isTight && !talk ? said : ''} />}
+      {foe && !talk?.hasFoe && (
+        <Plate side={foe} noFace={isWide && !!person} words={isTight && !talk ? said : ''} />
+      )}
       {talk ? (
         <div className={styles['talkRoom']}>
           {isWide && person && <Face who={person} />}
@@ -110,7 +112,7 @@ export function MySide({ game, layout, news }: MySideProps) {
   const me = game.me && (isSaid ? { ...game.me, state: '' } : game.me)
   return (
     <>
-      {me && <Plate side={me} words={isTight ? news : ''} />}
+      {me && !game.talk?.hasFoe && <Plate side={me} words={isTight ? news : ''} />}
       {!isTight && !game.talk && (
         <p className={styles['status']} role="status">
           {news || game.status}

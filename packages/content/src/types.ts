@@ -26,6 +26,8 @@ export interface Diagram {
   territory?: true
   /** Показать только кусок доски вокруг камней, а не всю. */
   part?: true
+  /** Показать только этот кусок доски, края включены: слева, сверху, справа, снизу. */
+  window?: readonly [x0: number, y0: number, x1: number, y1: number]
   /** Показать счёт: сколько в каждом куске и что вышло. */
   count?: Reckoning
 }

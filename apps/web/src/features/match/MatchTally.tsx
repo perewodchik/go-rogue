@@ -1,5 +1,7 @@
 import type { Score } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
+import { Portrait } from '@tropa/ui'
+import { faceOf } from '../../model/index.ts'
 import { Tally } from '../../table/index.ts'
 import type { Match } from './match.ts'
 
@@ -12,7 +14,7 @@ export function MatchTally({ match, score }: { match: Match; score: Score }) {
       counting={match.game.terms.counting}
       players={[
         { color: me, name: i18n.now.t('Вы') },
-        { color: rival, name: match.foeName },
+        { color: rival, name: match.foeName, face: <Portrait {...faceOf(match.rival)} /> },
       ]}
     />
   )

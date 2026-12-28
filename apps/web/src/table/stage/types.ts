@@ -81,6 +81,8 @@ export interface StageChat {
 
 /** Подсчёт, итог или разбор вместо кнопок партии. */
 export interface StageTalk {
+  /** Игроки уже есть в словах, например в табло: дощечки повторили бы их. */
+  hasFoe?: boolean | undefined
   words: ReactNode
   keys: ReactNode
   /** Новый разговор: фокус на главной кнопке. */

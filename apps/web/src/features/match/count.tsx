@@ -63,12 +63,12 @@ async function clear({ table }: Match, dead: Set<Point>): Promise<void> {
 
 function sheetOf(match: Match, result: Score, dead: number, disagrees: boolean): SheetContent {
   const { t } = i18n.now
-  const foot = () => <MatchTally match={match} score={result} />
+  const table = { foot: () => <MatchTally match={match} score={result} />, hasFoe: true }
   if (disagrees)
     return {
       title: t('Доиграем и проверим?'),
       body: t('{foe} видит это иначе. Сыграйте с этого места, и станет ясно.', { foe: match.foeName }),
-      foot,
+      ...table,
       go: t('Играть дальше'),
       alt: t('Вернуть отметки'),
     }
@@ -77,7 +77,7 @@ function sheetOf(match: Match, result: Score, dead: number, disagrees: boolean):
     body: dead
       ? t('Крестиком отмечены мёртвые камни, сейчас их снимут. Не согласны? Нажмите на группу.')
       : t('Мёртвых камней нет. Если это не так, нажмите на группу.'),
-    foot,
+    ...table,
     go: t('Всё верно'),
     alt: t('Играть дальше'),
   }

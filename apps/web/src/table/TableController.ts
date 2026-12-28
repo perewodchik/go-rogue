@@ -101,7 +101,7 @@ export class TableController {
   }
   /** Показывает диаграмму урока. */
   lay(diagram: Diagram): void {
-    this.setView(diagram.part ? crop(diagram) : wholeBoard(diagram.size))
+    this.setView(diagram.part || diagram.window ? crop(diagram) : wholeBoard(diagram.size))
     this.show(Board.from(diagram))
     if (diagram.territory) this.territory(enclosedLand(this.board))
     this.marks(marksOf(diagram))

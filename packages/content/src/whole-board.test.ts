@@ -51,7 +51,7 @@ test('на 13×13 перешло всё, где не нужна большая �
 
 test('остальные шаги не изменились', () => {
   for (const { before, after } of pairs.filter((pair) => !isMoved(pair))) {
-    const { part: _, ...position } = after.position
+    const { part: _, window: __, ...position } = after.position
     expect({ ...after, position }).toEqual(before)
   }
 })

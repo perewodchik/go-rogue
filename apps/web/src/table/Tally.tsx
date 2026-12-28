@@ -1,24 +1,54 @@
 import type { Color, Counting, Score } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
-import { StoneDot } from '@tropa/ui'
+import { cx, StoneDot } from '@tropa/ui'
+import type { ReactNode } from 'react'
 import styles from './Tally.module.css'
 
 interface TallyProps {
   score: Score
   counting?: Counting
-  players: { color: Color; name: string }[]
+  /** Слева и справа. face: лицо вместо большого камня. */
+  players: { color: Color; name: string; face?: ReactNode }[]
 }
-/** Из чего сложился счёт. */
+/** Табло: игроки друг против друга, между ними из чего сложился счёт. */
 export function Tally({ score, counting = 'area', players }: TallyProps) {
-  const { t } = useI18n()
+  const { t, num } = useI18n()
+  const best = Math.max(score.B.all, score.W.all)
+  const head = [t('Территория'), counting === 'area' ? t('Камни') : t('Пленники'), t('Коми'), t('Всего')]
+  // Роли названы явно: вид сеткой отбирает их у таблицы.
   return (
-    <SumTable
-      head={[t('Территория'), counting === 'area' ? t('Камни') : t('Пленники'), t('Коми'), t('Всего')]}
-      rows={players.map(({ color, name }) => {
-        const { land, st, komi, all } = score[color]
-        return { color, name, cells: [land, st, komi, all] }
-      })}
-    />
+    <table role="table" className={styles['duel']}>
+      <thead role="rowgroup">
+        <tr role="row">
+          {head.map((title) => (
+            <th key={title} role="columnheader">
+              {title}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {players.map(({ color, name, face }) => {
+          const { land, st, komi, all } = score[color]
+          return (
+            <tr key={color} role="row" className={cx(all < best && styles['behind'])}>
+              <th role="rowheader">
+                <span className={cx(styles['who'], !!face && styles['hasFace'])}>
+                  {face}
+                  <StoneDot color={color} />
+                </span>
+                <span>{name}</span>
+              </th>
+              {[land, st, komi, all].map((cell, i) => (
+                <td key={i} role="cell">
+                  {num(cell)}
+                </td>
+              ))}
+            </tr>
+          )
+        })}
+      </tbody>
+    </table>
   )
 }
 

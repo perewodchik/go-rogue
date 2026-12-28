@@ -18,6 +18,8 @@ export interface Cropped {
   marks?: readonly Point[]
   /** Вырезка из большой доски: её края показывать нельзя. */
   fragment?: boolean
+  /** Готовый кусок: слева, сверху, справа, снизу. */
+  window?: readonly [x0: number, y0: number, x1: number, y1: number]
 }
 type Span = [from: number, to: number]
 
@@ -25,7 +27,11 @@ export const wholeBoard = (size: number): View => ({ size, x0: 0, y0: 0, x1: siz
 
 /** Какую часть большой доски показать, чтобы позиция читалась крупно. */
 export function crop(shown: Cropped): View {
-  const { size, fragment } = shown
+  const { size, fragment, window } = shown
+  if (window) {
+    const [x0, y0, x1, y1] = window
+    return { size, x0, y0, x1, y1 }
+  }
   if (size <= 9 && !fragment) return wholeBoard(size)
   const points = [
     ...shown.black,

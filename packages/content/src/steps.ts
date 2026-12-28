@@ -70,7 +70,7 @@ function rotateParrotSolves(steps: LessonStep[], lessonId: string): LessonStep[]
 }
 
 export const problemSteps = (lesson: string): SolveStep[] =>
-  sourceProblems(lesson).map((step) => onWholeBoard(step, '', 0))
+  sourceProblems(lesson).map((step, i) => onWholeBoard(step, `задачи ${lesson}`, i))
 
 export const sourceProblems = (lesson: string): SolveStep[] =>
   (problems[lesson] ?? []).map((problem, i) => problemStep(problem, { lesson, i }))

@@ -1,6 +1,7 @@
 // Урок показывает доску целиком. Материалы нарисованы на 19×19, хотя речь об одном углу или стороне:
 // такую позицию переносим на 13×13. Край остаётся краем, угол углом, а середина серединой.
 import { coordsOf, type Point, pointAt } from '@tropa/go'
+import { localView } from './local-view.ts'
 import type { Diagram, LessonStep, MoveText } from './types.ts'
 
 const BIG = 19
@@ -38,7 +39,9 @@ export function onWholeBoard<Step extends LessonStep>(step: Step, lesson: string
       how === 'pair',
     )
   const [x, y] = [along(0), along(1)]
-  return x && y ? moved(step, x, y) : step
+  if (x && y) return moved(step, x, y)
+  const window = localView(step, lesson, index)
+  return window ? { ...step, position: { ...position, window } } : step
 }
 
 /** Все пункты шага: камни, ходы, другие решения, буквы и метки. */
