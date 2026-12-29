@@ -8,6 +8,7 @@ import { DrillsScreen } from '../features/drills/index.ts'
 import { openFeedback } from '../features/feedback/index.ts'
 import { FoxPane } from '../features/fox/index.ts'
 import { FriendPane } from '../features/friend/index.ts'
+import { LifePage, LifeShelf } from '../features/life/index.ts'
 import { OgsPane } from '../features/ogs/index.ts'
 import { PlayScreen } from '../features/play/index.ts'
 import { PastGames, SgfLine } from '../features/records/index.ts'
@@ -20,8 +21,11 @@ import { DEV_TOOLS } from './dev-tools.tsx'
 const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) => ReactNode } = {
   trail: ({ district }) => <TrailScreen district={district} />,
   book: ({ place }) => <BookScreen place={place} />,
-  drills: ({ course, lesson }) =>
-    course ? <CourseScreen lesson={lesson} /> : <DrillsScreen courses={<CourseShelf />} />,
+  drills({ course, lesson, life }) {
+    if (life) return <LifePage />
+    if (course) return <CourseScreen lesson={lesson} />
+    return <DrillsScreen life={<LifeShelf />} courses={<CourseShelf />} />
+  },
   play: ({ section, rival }) => (
     <PlayScreen
       section={section}

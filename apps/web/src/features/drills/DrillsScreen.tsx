@@ -1,4 +1,4 @@
-// Задачи. Сверху одно главное дело и следующий урок строкой. Ниже курсы, темы, позиции и старые сборники.
+// Задачи. Сверху одно главное дело и следующий урок строкой. Ниже сборники, курсы, темы и позиции.
 import { topicGroups, topics } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Page } from '@tropa/ui'
@@ -12,8 +12,12 @@ import { Positions } from './Positions.tsx'
 import { LaterGroups, TopicGroup } from './TopicGroup.tsx'
 import styles from './DrillsScreen.module.css'
 
-/** courses: курсы другого экрана, их ставит app. */
-export function DrillsScreen({ courses }: { courses: ReactNode }) {
+interface Shelves {
+  /** Сборник «Жизнь и смерть» и курсы: их ставит app. */
+  life: ReactNode
+  courses: ReactNode
+}
+export function DrillsScreen({ life, courses }: Shelves) {
   const { t } = useI18n()
   // Смесь выбирают один раз: пока человек смотрит на страницу, она не перемешивается.
   const [state] = useState(getSaved)
@@ -29,6 +33,8 @@ export function DrillsScreen({ courses }: { courses: ReactNode }) {
         <MainBanner main={main} />
         {next && <NextLessonRow lesson={next} />}
       </div>
+      <h2>{t('Сборник задач')}</h2>
+      {life}
       <h2>{t('Курсы')}</h2>
       {courses}
       <h2>{t('По темам')}</h2>

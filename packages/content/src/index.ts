@@ -1,6 +1,16 @@
 export { artFile } from './art.ts'
 export { loadManual, manualIndex, notes } from './book.ts'
 export type * from './book-types.ts'
+export {
+  lifeAnswer,
+  type LifeAnswer,
+  type LifeGoal,
+  lifeMoves,
+  type LifeProblem,
+  lifeProblems,
+  type LifeTurn,
+  loadLifeAnswers,
+} from './cho.ts'
 export { findLesson, lessons, positions, problemCounts, problems, program, toMove } from './lessons.ts'
 export {
   type ExerciseRef,

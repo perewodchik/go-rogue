@@ -1,0 +1,65 @@
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-12) var(--s-24);
+  padding: var(--s-20) var(--s-28);
+  border-radius: var(--r-24);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-4) 0 var(--edge);
+}
+
+.words h3 {
+  margin: 0;
+  font: 800 var(--t-title-m) / 1.2 var(--font-display);
+}
+
+.words a {
+  text-decoration: none;
+}
+
+.words a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.words p {
+  margin-top: var(--s-6);
+  font-size: var(--t-ui);
+  line-height: 1.4;
+}
+
+.progress {
+  display: grid;
+  gap: var(--s-8);
+  max-width: 420px;
+  margin-top: var(--s-14);
+}
+
+.progress small {
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .card {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: var(--s-14) var(--s-16);
+    padding: var(--s-20);
+  }
+
+  .card > svg {
+    width: 84px;
+    height: 84px;
+  }
+
+  .words h3 {
+    font-size: var(--t-title-s);
+  }
+
+  .card > button {
+    grid-column: 1 / -1;
+  }
+}

@@ -13,8 +13,8 @@ export type AccountTab = 'games' | 'skills' | 'studio' | 'settings' | 'login' | 
 export type Route =
   | { screen: 'trail'; district?: DistrictId }
   | { screen: 'book'; place: BookPlace }
-  /** course: курс «Первые 20 ходов», lesson: его занятие. */
-  | { screen: 'drills'; course?: true; lesson?: string }
+  /** course: курс «Первые 20 ходов», lesson: его занятие. life: сборник «Жизнь и смерть». */
+  | { screen: 'drills'; course?: true; lesson?: string; life?: true }
   | { screen: 'play'; section?: 'friend' | 'live' | 'fox'; rival?: PersonId }
   | { screen: 'account'; tab?: AccountTab; kind?: HistoryKind }
   /** Инструменты разработчика. page: страница внутри инструмента, её понимает он сам. */
@@ -64,6 +64,8 @@ export type Activity =
   | { kind: 'mistakes' }
   /** Без задач: та смесь, которую не дорешали, или новая. */
   | { kind: 'mix'; items?: ExerciseRef[] }
+  /** Задача сборника «Жизнь и смерть», номер как в книге. */
+  | { kind: 'life'; problem: number }
   | { kind: 'position'; index: number }
   | { kind: 'free'; terms: FreeTerms }
   /** Продолжить партию, которую оставили на середине. */

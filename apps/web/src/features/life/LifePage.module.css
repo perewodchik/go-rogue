@@ -1,0 +1,272 @@
+.life {
+  --page: 1160px;
+
+  display: grid;
+  gap: var(--s-24);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--s-4);
+  min-height: 44px;
+  margin: 0 0 calc(-1 * var(--s-12)) calc(-1 * var(--s-8));
+  padding: var(--s-4) var(--s-14) var(--s-4) var(--s-6);
+  border-radius: var(--r-12);
+  color: var(--soft);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.back svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.back:hover {
+  background: var(--ground2);
+  color: var(--ink);
+}
+
+.life > .top {
+  padding: var(--s-32) var(--s-40) var(--s-40);
+}
+
+.top h1 {
+  font-size: var(--t-title-xl);
+}
+
+.top h1 + p {
+  max-width: 52ch;
+  margin: var(--s-12) 0 0;
+}
+
+.top > svg {
+  flex: none;
+  padding: var(--s-8);
+  border-radius: var(--r-16);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 var(--lift-5) 0 var(--cloth2);
+}
+
+.progress {
+  display: grid;
+  gap: var(--s-8);
+  max-width: 460px;
+  margin-top: var(--s-20);
+}
+
+.buttons {
+  --secondary-paper: var(--cloth2);
+  --secondary-height: 52px;
+  --secondary-hover: color-mix(in srgb, var(--cloth2), black 14%);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-12);
+  margin-top: var(--s-24);
+}
+
+.life > .tens {
+  padding-block: var(--s-12) var(--s-28);
+}
+
+.tens > section + section {
+  border-top: 2px solid var(--line);
+}
+
+.tens h2 {
+  margin: 0;
+  font: inherit;
+}
+
+.tens h2 button {
+  display: grid;
+  grid-template-columns: 180px 1fr auto 20px;
+  align-items: center;
+  gap: var(--s-16);
+  width: 100%;
+  min-height: 64px;
+  scroll-margin-top: 124px;
+  text-align: left;
+}
+
+.tens h2 b {
+  font: 800 var(--t-title-s) / 1.2 var(--font-display);
+}
+
+.tens h2 small {
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tens h2 svg {
+  width: 20px;
+  height: 20px;
+  color: var(--soft);
+  transition: transform var(--time-move);
+}
+
+.tens h2 [aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+/* Каждая решённая задача это камень. Не с первого раза: закрашен наполовину. */
+.life i {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-round);
+  box-shadow: inset 0 0 0 var(--ring-2) var(--line);
+}
+
+.life i.clean {
+  background: var(--step-done);
+  box-shadow: none;
+}
+
+.life i.fixed {
+  background: linear-gradient(to top, var(--step-done) 50%, transparent 50%);
+  box-shadow: inset 0 0 0 var(--ring-2) var(--step-done);
+}
+
+.stones {
+  display: flex;
+  gap: var(--s-6);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s-14);
+  margin: 0;
+  padding: var(--s-4) 0 var(--s-24);
+  list-style: none;
+}
+
+.tiles button,
+.tiles .empty {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--s-10);
+  width: 100%;
+  padding: var(--s-14);
+  border-radius: var(--r-20);
+  background: var(--paper2);
+}
+
+/* Пустое место: контур вместо карточки. */
+.tiles .empty {
+  background: none;
+  color: var(--soft);
+  box-shadow: inset 0 0 0 var(--ring-2) var(--line);
+}
+
+.tiles .empty svg {
+  opacity: 0.35;
+}
+
+.life i.gap {
+  box-shadow: none;
+  background: linear-gradient(var(--line) 0 0) center / 8px 2px no-repeat;
+}
+
+.tiles button:hover {
+  box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
+}
+
+.tiles svg {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: auto;
+}
+
+.tiles span {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  font: 800 var(--t-lead) / 1 var(--font-display);
+}
+
+.tiles small {
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+
+.source {
+  margin-top: var(--s-20);
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+@media (max-width: 760px) {
+  .life {
+    gap: var(--s-16);
+  }
+
+  .life > .top {
+    padding: var(--s-20) var(--s-20) var(--s-24);
+  }
+
+  .top h1 {
+    font-size: var(--t-title-m);
+  }
+
+  .top > svg {
+    display: none;
+  }
+
+  .buttons > * {
+    flex: 1 1 100%;
+  }
+
+  .tens h2 button {
+    grid-template-columns: 1fr auto 20px;
+    gap: var(--s-8) var(--s-12);
+    padding: var(--s-12) 0;
+    scroll-margin-top: var(--s-8);
+  }
+
+  .stones {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .life .stones i {
+    width: 14px;
+    height: 14px;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    gap: var(--s-8);
+  }
+
+  .tiles button,
+  .tiles .empty {
+    gap: var(--s-6);
+    padding: var(--s-8);
+    border-radius: var(--r-16);
+  }
+
+  .tiles span {
+    gap: var(--s-6);
+    font-size: var(--t-ui);
+  }
+
+  .tiles small {
+    display: none;
+  }
+
+  .life .tiles i {
+    width: 14px;
+    height: 14px;
+  }
+}

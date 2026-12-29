@@ -97,6 +97,7 @@ lessons: Lesson[]; problems: Record<string, Problem[]>; positions: PlayPosition[
 lessonSteps(lesson): LessonStep[]; problemSteps(lesson)   // показать, решить, выбрать, снять мёртвых
 notes: Note[]; loadManual(): Promise<Manual>; manualIndex   // учебник загружается, когда его открыли
 districts; route; people; heroes; stories; rivalLines; topics; topicGroups
+lifeProblems: LifeProblem[]; loadLifeAnswers()   // сборник «Жизнь и смерть»: на каждый ход записан ответ
 ```
 
 `src/data/*.json` пишут руками: районы, люди, сюжет, реплики, темы. `src/data/built/*.json` собирает `npm run content` из `curriculum/` и `build/source`, руками их не правят.
@@ -267,6 +268,7 @@ stateDiagram-v2
 | `story` | Сюжет | `story` порядок реплик и ответы, `StoryScreen` | `ui/story.js` |
 | `lesson` | Урок и задачи за столом | `show`, `solve`, `questions` виды шагов, `refute` ответ на неверный ход, `lesson`, `problems`, `mix` занятия целиком | `ui/lesson.js` |
 | `course` | Курсы внутри «Задач». Сейчас один: «Первые 20 ходов» | `courses.ts` список курсов (новый курс это запись в нём), `lessons/` тексты и позиции занятий, `Theory`, `Practice`, `FigureBoard`, `CourseShelf` полка для вкладки «Задачи» | новый |
+| `life` | Сборник «Жизнь и смерть» внутри «Задач» | `tens` десятки и отметки, `solve` одна задача за столом, `ten` задачи подряд и итог десятки, `TenRow` номера под заданием, `words` реплики и подсказки, `LifePage` список, `LifeShelf` карточка на вкладке | новый |
 | `drills` | Вкладка «Задачи» | `choose-main` какое дело главное, `next-lesson` что добавит урок, `topic-tasks` счёт по теме, `Row` полка страницы, `TopicGroup`, `TopicTile`, `MainBanner` | `ui/drills.js` |
 | `play` | Вкладка «Играть» | Соперники, условия, разделы. Их содержимое дают `friend`, `ogs` и `fox` через `app` | `ui/play.js` |
 | `match` | Партия с персонажем | `scenario` партия по порядку, `player-turn` ход и помощь, `rival-turn` ход соперника, `count` подсчёт и спор, `finish` что записать, `handicap-rule` авто-фора, `lines` реплики, `moments` и `review` разбор, `use-stage-game` партия для общего стола; `draft/` симуляция для вкладки «Разработка» | `ui/match.js` |

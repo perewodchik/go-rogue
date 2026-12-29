@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { FoxScreen } from '../features/fox/index.ts'
 import { FriendScreen } from '../features/friend/index.ts'
 import { LessonScreen, type Studies } from '../features/lesson/index.ts'
+import { LifeScreen } from '../features/life/index.ts'
 import { MatchScreen } from '../features/match/index.ts'
 import { LiveScreen } from '../features/ogs/index.ts'
 import { LinkedGameScreen, ReplayScreen } from '../features/records/index.ts'
@@ -26,6 +27,7 @@ const SCREENS: Screens = {
   topic: study,
   mistakes: study,
   mix: study,
+  life: ({ problem }) => <LifeScreen problem={problem} />,
   position: match,
   free: match,
   resume: match,
