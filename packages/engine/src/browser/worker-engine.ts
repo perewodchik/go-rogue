@@ -44,6 +44,7 @@ export function engineOver(worker: Worker): Engine {
 
   return {
     move: ({ board, ...terms }, signal) => ask({ call: 'move', board: pack(board), ...terms }, signal),
+    read: ({ board, ...terms }, signal) => ask({ call: 'read', board: pack(board), ...terms }, signal),
     settle: (board, color, playouts, signal) =>
       ask({ call: 'settle', board: pack(board), color, playouts }, signal),
     ownership: (board, color, playouts, signal) =>

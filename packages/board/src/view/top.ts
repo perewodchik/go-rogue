@@ -5,7 +5,7 @@ import type { StoneLook } from '../looks/stones.ts'
 import { drawShadow } from '../matter/shadow.ts'
 import { stoneTexture } from '../matter/stone.ts'
 import { type Frame, isShown, scatter, spotOf } from './frame.ts'
-import { drawLand, drawSums, type Territory } from './land.ts'
+import { drawLand, drawShares, drawSums, type Territory } from './land.ts'
 import { type Accent, drawLast, drawMark, type Mark, type MarkScene } from './marks.ts'
 import { arrange, type Placed, type Running } from './motion.ts'
 import type { Pen } from './plank.ts'
@@ -34,6 +34,7 @@ export function drawTop(pen: Pen, layer: TopLayer): void {
   if (hint) drawShadow(pen, { ...hint.at, lift: hint.lift, tint, alpha: 0.7 })
   for (const { at } of resting) drawShadow(pen, { ...at, tint })
   for (const stone of resting) drawStone(pen, layer, stone)
+  if (layer.land?.shares) drawShares(pen, layer, layer.land.shares)
   if (hint) drawStone(pen, layer, hint, 0)
 
   const landed = (point: Point) =>

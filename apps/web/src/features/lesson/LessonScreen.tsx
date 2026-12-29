@@ -1,7 +1,7 @@
 import type { District } from '@tropa/content'
 import { chooseTasks, currentDistrict, exerciseOf, findStep, getSaved } from '../../model/index.ts'
 import { type Activity, close } from '../../nav/index.ts'
-import { type Desk, DeskSheet, TableScreen, useDesk } from '../../table/index.ts'
+import { type Desk, DeskSheet, studyOfDesk, TableScreen, useDesk } from '../../table/index.ts'
 import { findTopic } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { type KeyboardEvent, useState } from 'react'
@@ -65,6 +65,7 @@ export function LessonScreen({ activity }: { activity: Studies }) {
       district={district}
       leaveLabel={isLesson ? undefined : t('Закончить')}
       onKey={onKey}
+      study={() => studyOfDesk(desk, isLesson ? t('Урок') : t('Задача'))}
       teaches
     >
       <DeskSheet desk={desk} />

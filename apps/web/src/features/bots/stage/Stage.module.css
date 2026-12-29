@@ -5,7 +5,14 @@
   gap: var(--s-32);
 }
 
+/* Поле на странице само по себе, холст заполняет его. */
+.canvas {
+  width: 100%;
+  height: 100%;
+}
+
 .board {
+  position: relative;
   justify-self: center;
   width: 100%;
   max-width: min(600px, calc(100dvh - 220px));

@@ -85,6 +85,7 @@ export function Practice({ tasks, onDone }: PracticeProps) {
         setup={task.setup}
         label={t(task.ask)}
         letters={letters}
+        isAsked={!answer}
         onPick={pick}
         {...(answer && { verdict: VERDICTS[answer.grade] })}
       />

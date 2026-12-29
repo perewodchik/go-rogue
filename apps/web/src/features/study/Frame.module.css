@@ -1,0 +1,163 @@
+/* Окно разбора: летающее на компьютере и шторка на телефоне. */
+.window,
+.sheet {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.window:focus,
+.sheet:focus {
+  outline: 0;
+}
+
+.window {
+  position: fixed;
+  z-index: var(--z-study);
+  border-radius: var(--r-24);
+  box-shadow:
+    0 var(--lift-5) 0 var(--edge),
+    0 0 0 var(--ring-2) var(--line),
+    0 18px 50px rgb(15 20 30 / 30%);
+  animation: appear var(--time-move) ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-study);
+  background: rgb(15 20 30 / 36%);
+  overscroll-behavior: contain;
+}
+
+.sheet {
+  position: absolute;
+  inset: auto 0 0;
+  padding-bottom: var(--home);
+  border-radius: var(--r-24) var(--r-24) 0 0;
+  animation: rise var(--time-move) ease-out;
+}
+
+@keyframes rise {
+  from {
+    translate: 0 60%;
+  }
+}
+
+.head {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-8);
+  padding: var(--s-4) var(--s-6) var(--s-2) var(--s-16);
+  cursor: grab;
+  touch-action: none;
+}
+
+.head:active {
+  cursor: grabbing;
+}
+
+.sheet .head {
+  padding-top: var(--s-12);
+}
+
+/* Ручка шторки. */
+.sheet .head::before {
+  content: '';
+  position: absolute;
+  top: var(--s-6);
+  left: calc(50% - 22px);
+  width: 44px;
+  height: 5px;
+  border-radius: var(--r-6);
+  background: var(--line);
+}
+
+.head h2 {
+  overflow: hidden;
+  font-size: var(--t-lead);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.head small {
+  margin-left: var(--s-6);
+  color: var(--soft);
+  font: 700 var(--t-small) / 1.2 var(--font-text);
+}
+
+.head button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-16);
+}
+
+@media (hover: hover) {
+  .head button:hover {
+    background: var(--paper2);
+  }
+}
+
+.head svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Края, за которые меняют размер: половина снаружи окна. */
+.edge {
+  --grab: 12px;
+
+  position: absolute;
+  inset: calc(var(--grab) / -2);
+  touch-action: none;
+}
+
+.edge[data-edge='n'],
+.edge[data-edge='s'] {
+  height: var(--grab);
+  cursor: ns-resize;
+}
+
+.edge[data-edge='e'],
+.edge[data-edge='w'] {
+  width: var(--grab);
+  cursor: ew-resize;
+}
+
+.edge:is([data-edge='s'], [data-edge='se'], [data-edge='sw']) {
+  top: auto;
+}
+
+.edge:is([data-edge='e'], [data-edge='ne'], [data-edge='se']) {
+  left: auto;
+}
+
+.edge:is([data-edge='ne'], [data-edge='nw'], [data-edge='se'], [data-edge='sw']) {
+  --grab: 22px;
+
+  width: var(--grab);
+  height: var(--grab);
+}
+
+.edge:is([data-edge='nw'], [data-edge='se']) {
+  cursor: nwse-resize;
+}
+
+.edge:is([data-edge='ne'], [data-edge='sw']) {
+  cursor: nesw-resize;
+}

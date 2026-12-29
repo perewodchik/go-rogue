@@ -1,0 +1,33 @@
+/* Лежит на краю доски. Нажимается шире, чем видно. */
+.button {
+  position: absolute;
+  right: calc(-1 * var(--s-6));
+  bottom: calc(-1 * var(--s-6));
+  z-index: var(--z-content);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  isolation: isolate;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  inset: var(--s-4);
+  z-index: var(--z-under);
+  border-radius: var(--r-12);
+  background: var(--paper);
+  box-shadow: 0 var(--lift-3) 0 var(--edge);
+}
+
+@media (hover: hover) {
+  .button:hover::before {
+    background: var(--paper2);
+  }
+}
+
+.button svg {
+  width: 22px;
+  height: 22px;
+}

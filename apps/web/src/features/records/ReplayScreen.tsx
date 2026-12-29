@@ -20,6 +20,7 @@ import {
   type PlayerPlate,
   Players,
   SheetEnd,
+  studyOf,
   TableScreen,
   useDesk,
 } from '../../table/index.ts'
@@ -60,6 +61,7 @@ export function ReplayScreen({ id, replay, back }: ReplayScreenProps) {
       leaveLabel={t('Выйти')}
       onLeave={leave}
       onKey={onKey}
+      study={() => studyOf({ ...replay, title: t('Запись партии'), at: player.at, help: 'full' })}
     >
       <ReplaySheet id={id} player={player} onDone={leave} />
     </TableScreen>

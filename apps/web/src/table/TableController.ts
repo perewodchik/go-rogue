@@ -172,6 +172,11 @@ export class TableController {
     this.showBowls()
   }
 
+  /** Какая часть доски видна и что на ней отмечено. */
+  get picture(): { view: View; marks: readonly Mark[] } {
+    return { view: this.view, marks: this.shownMarks }
+  }
+
   /** Что стоит на доске, словами. */
   report() {
     const { black, white } = this.board.stones()

@@ -106,6 +106,9 @@
   --stone-pale: radial-gradient(circle at 36% 32%, #fff, #d9cbe8 80%);
   --stone-laid: radial-gradient(circle at 34% 28%, #59607a 0, #2b3048 34%, #171a2b 78%);
   --stone-flat: #2b3048;
+  /* Те же камни одним цветом: заливка в SVG градиента из CSS не понимает. */
+  --stone-black-plain: #262a37;
+  --stone-white-plain: #f6f2e9;
   --stone-rim: #c9c0af;
   --stone-rim-night: #8d7db4;
 

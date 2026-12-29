@@ -1,0 +1,41 @@
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-12);
+}
+
+/* Строка не прыгает, когда счёт сменяет сообщение. */
+.verdict p {
+  min-height: 1.4em;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.verdict small {
+  color: var(--soft);
+  font-size: var(--t-caption);
+  line-height: 1.3;
+}
+
+.again {
+  text-decoration: underline;
+}
+
+.chance {
+  flex: 1 0 100%;
+  height: 8px;
+  margin-block: var(--s-2);
+  overflow: hidden;
+  border-radius: var(--r-6);
+  background: var(--stone-white-plain);
+  box-shadow: inset 0 0 0 1.5px var(--stone-rim);
+}
+
+.chance i {
+  display: block;
+  height: 100%;
+  background: var(--stone-black-plain);
+  transition: width var(--time-move);
+}

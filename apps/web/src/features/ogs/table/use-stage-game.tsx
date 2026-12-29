@@ -15,11 +15,13 @@ import {
   StageKeys,
   type StageSide,
   StageWords,
+  type Study,
+  studyOf,
 } from '../../../table/index.ts'
 import { timeLeft } from '../core/clock.ts'
 import { ogsNow } from '../core/link.ts'
 import type { GameShot } from '../core/OgsGame.ts'
-import { boardAfter, setupOf } from '../core/position.ts'
+import { boardAfter, colorAt, setupOf } from '../core/position.ts'
 import { gameAddress } from '../core/record.ts'
 import { useOgs } from '../core/session.ts'
 import type { LiveSession } from './LiveSession.ts'
@@ -72,10 +74,11 @@ export function useStageGame(session: LiveSession, onLeave: () => void): StageGa
   const now = useNow()
   const { stage, failure, shot, isSent } = state
   const board = useMemo(() => shot && boardAfter(setupOf(shot.data), shot.moves), [shot])
+  const isOver = stage === 'over'
+  const study = useMemo(() => shot && studiedOf(session.id, shot, isOver), [session, shot, isOver])
   if (!shot || !board || stage === 'opening' || stage === 'failed')
     return waiting(i18n, stage === 'failed' ? failure : null, onLeave)
   const { me, moves, data } = shot
-  const isOver = stage === 'over'
   const words = isOver ? '' : statusText(shot, state, isLinked, i18n)
   const usual = isOver ? '' : usualText(shot, i18n)
   const terms = termsOf(shot, i18n)
@@ -83,6 +86,7 @@ export function useStageGame(session: LiveSession, onLeave: () => void): StageGa
   return {
     title: data.ranked ? t('OGS · в рейтинг') : t('OGS · без рейтинга'),
     brief: [!isOver && t('Ход {k}', { k: moves.length + 1 }), ...terms].filter(Boolean).join(' · '),
+    study,
     terms: [...terms, t('Подсказок нет ни у кого')],
     moves: moves.length,
     foe: side(otherColor(me ?? 'B')),
@@ -106,6 +110,17 @@ export function useStageGame(session: LiveSession, onLeave: () => void): StageGa
         }
       : null,
   }
+}
+
+/** Пока партия идёт, это доска для своих веток без подсказок, даже при `disable_analysis`. */
+function studiedOf(id: LiveSession['id'], { data, moves }: GameShot, isOver: boolean): Study {
+  const setup = setupOf(data)
+  return studyOf({
+    ...{ id: `ogs/${id}`, title: 'OGS', setup, moves, komi: Number(data.komi) },
+    turn: colorAt(data, 0),
+    help: isOver ? 'full' : 'own',
+    until: isOver ? undefined : 'game',
+  })
 }
 
 function termsOf({ data }: GameShot, { t, num }: Translator): string[] {

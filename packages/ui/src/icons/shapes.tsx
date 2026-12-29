@@ -155,6 +155,30 @@ const game = {
   count: drawn(24, 2.4, path('M4.5 4.5h15v15h-15zM12 4.5v15M4.5 12h15')),
 }
 
+/** Окно разбора. */
+const study = {
+  branch: drawn(24, 2.4, dot(6, 6, 2.6), dot(6, 18, 2.6), dot(18, 12, 2.6), path('M6 6v12M6 7c0 4 5 5 10 5')),
+  turns: drawn(
+    24,
+    2.4,
+    <circle cx={12} cy={12} r={8} />,
+    <path d="M12 4a8 8 0 010 16z" fill="currentColor" stroke="none" />,
+  ),
+  blackStone: drawn(24, 2.4, <circle cx={12} cy={12} r={8} fill="currentColor" />),
+  whiteStone: drawn(24, 2.4, <circle cx={12} cy={12} r={8} />),
+  letter: drawn(24, 2.6, path('M6 19l6-14 6 14M8.3 14h7.4')),
+  target: drawn(24, 2.4, <circle cx={12} cy={12} r={8} />, dot(12, 12, 3)),
+  trash: drawn(24, 2.4, path('M5 7h14M9.5 7V4.5h5V7M7 7l1 12.5h8L17 7M10.5 11v5M13.5 11v5')),
+  copy: drawn(
+    24,
+    2.4,
+    <rect x={9} y={9} width={11} height={11} rx={2.5} />,
+    path('M5.5 15H5a1.5 1.5 0 01-1.5-1.5V5A1.5 1.5 0 015 3.5h8.5A1.5 1.5 0 0115 5v.5'),
+  ),
+  home: drawn(24, 2.4, path('M4 11.5L12 5l8 6.5M6.5 10v9h11v-9')),
+  crop: drawn(24, 2.4, path('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')),
+}
+
 /** Замечание. */
 const feedback = {
   note: drawn(
@@ -180,7 +204,16 @@ const feedback = {
   done: drawn(32, 3, path('M7 17l6 6 12-14')),
 }
 
-export const shapes = { ...arrows, ...sections, ...steps, ...reading, ...tools, ...game, ...feedback }
+export const shapes = {
+  ...arrows,
+  ...sections,
+  ...steps,
+  ...reading,
+  ...tools,
+  ...game,
+  ...study,
+  ...feedback,
+}
 
 const names = <Group extends Partial<typeof shapes>>(group: Group) => Object.keys(group) as (keyof Group)[]
 /** Для каталога: какие значки рядом по смыслу. */
@@ -191,5 +224,6 @@ export const iconGroups: Record<string, readonly (keyof typeof shapes)[]> = {
   'Страница учебника': names(reading),
   'За столом и в аккаунте': names(tools),
   'Партия с человеком': names(game),
+  'Окно разбора': names(study),
   Замечание: names(feedback),
 }

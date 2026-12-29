@@ -51,10 +51,28 @@ body[data-keys] .desk:focus {
 }
 
 .leave,
-.look {
+.corner {
   position: absolute;
   left: 24px;
   z-index: var(--z-corner);
+}
+
+/* «Вид» и «Разбор»: друг над другом, а где слева от доски места нет, в ряд. */
+.corner {
+  bottom: 24px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: var(--s-10);
+}
+
+/* Между ними стоит кнопка замечаний. */
+.look + .look {
+  margin-bottom: 80px;
+}
+
+.leave,
+.look {
   display: inline-flex;
   align-items: center;
   gap: var(--s-8);
@@ -68,10 +86,6 @@ body[data-keys] .desk:focus {
 
 .leave {
   top: 24px;
-}
-
-.look {
-  bottom: 24px;
 }
 
 .leave svg,
@@ -107,6 +121,14 @@ body[data-keys] .desk:focus {
     --pad: 20px;
     --board-inset: 84px calc(var(--sheet) + var(--gap) + 18px) 84px 24px;
   }
+
+  .corner {
+    flex-direction: row;
+  }
+
+  .look + .look {
+    margin-bottom: 0;
+  }
 }
 
 /* Высокое окно: доска во всю ширину, под ней лист. */
@@ -126,11 +148,16 @@ body[data-keys] .desk:focus {
     left: var(--gap);
   }
 
-  .look {
+  .corner {
     top: 14px;
     right: var(--gap);
     bottom: auto;
     left: auto;
+    flex-direction: row-reverse;
+  }
+
+  .look + .look {
+    margin-bottom: 0;
   }
 }
 
@@ -150,8 +177,12 @@ body[data-keys] .desk:focus {
   }
 
   .leave,
-  .look {
+  .corner {
     top: 8px;
+  }
+
+  .leave,
+  .look {
     min-height: 44px;
     padding: var(--s-8) var(--s-16) var(--s-8) var(--s-12);
   }
@@ -169,11 +200,18 @@ body[data-keys] .desk:focus {
     font-size: var(--t-small);
   }
 
-  .look {
+  .corner {
     top: auto;
     right: auto;
     bottom: 14px;
     left: 8px;
+    flex-direction: column-reverse;
+  }
+
+  .look + .look {
+    margin-bottom: 88px;
+    padding-inline: var(--s-8) var(--s-10);
+    font-size: var(--t-small);
   }
 }
 

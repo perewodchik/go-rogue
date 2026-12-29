@@ -22,6 +22,9 @@ export function lastPoint(setup: string): Point | null {
   return last && last !== PASS ? toPoint(last) : null
 }
 
+/** Чей ход после этих ходов. */
+export const turnAfter = (setup: string): Color => (split(setup).length % 2 ? 'W' : 'B')
+
 /** Позиция рисунка и доска после каждого показанного хода. */
 export function framesOf(setup: string, line = ''): Frame[] {
   const board = Board.from({ size: SIZE, black: [], white: [] })

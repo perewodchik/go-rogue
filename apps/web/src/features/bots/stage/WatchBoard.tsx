@@ -1,12 +1,14 @@
 import type { BoardView } from '@tropa/board'
 import type { Move } from '@tropa/go'
+import { useI18n } from '@tropa/i18n'
 import { useEffect, useRef, useState } from 'react'
-import { PlainBoard } from '../../../table/index.ts'
-import { boardAfter, packMoves } from '../core/moves.ts'
+import { PlainBoard, StudyButton, studyOf } from '../../../table/index.ts'
+import { boardAfter, KOMI, packMoves, SIZE } from '../core/moves.ts'
 import styles from './Stage.module.css'
 
 /** Доска, на которую только смотрят. На один ход вперёд камень падает, остальное появляется сразу. */
 export function WatchBoard({ moves }: { moves: readonly Move[] }) {
+  const { t } = useI18n()
   const [view, setView] = useState<BoardView | null>(null)
   const shown = useRef<{ view: BoardView | null; text: string }>({ view: null, text: '' })
   const text = packMoves(moves)
@@ -28,7 +30,17 @@ export function WatchBoard({ moves }: { moves: readonly Move[] }) {
     if (last?.point) view.marks([{ point: last.point, kind: 'last' }])
     // Следим за строкой: сам список ходов на каждой перерисовке новый.
   }, [view, text])
-  return <PlainBoard ref={setView} className={styles['board']} coords />
+  const study = () =>
+    studyOf({
+      ...{ title: t('Партия'), moves, komi: KOMI, help: 'full' },
+      setup: { size: SIZE, black: [], white: [] },
+    })
+  return (
+    <div className={styles['board']}>
+      <PlainBoard ref={setView} className={styles['canvas']} coords />
+      <StudyButton study={study} />
+    </div>
+  )
 }
 
 function playLast(moves: readonly Move[]) {

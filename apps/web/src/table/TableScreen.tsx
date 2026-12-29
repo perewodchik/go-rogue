@@ -14,6 +14,7 @@ import { SceneHost } from './SceneHost.tsx'
 import { OpenLook } from './open-look.ts'
 import { OverBoard } from './over-board.ts'
 import { useIsPhone } from './use-is-phone.ts'
+import { openStudy, type Study } from './study/study.ts'
 import styles from './TableScreen.module.css'
 
 export interface TableScreenProps {
@@ -32,6 +33,8 @@ export interface TableScreenProps {
   low?: 'strip' | 'sheet' | undefined
   /** Урок и задачи: территория видна, даже если в партиях её прячут. */
   teaches?: boolean
+  /** Доску можно разобрать: что на ней сейчас. */
+  study?: () => Study
   /** Лист. */
   children: ReactNode
 }
@@ -47,9 +50,40 @@ function useLandShown({ table }: Desk, teaches = false): void {
   useEffect(() => table.setLandShown(teaches || land), [table, teaches, land])
 }
 
+interface CornerProps extends Pick<TableScreenProps, 'study'> {
+  hasLook: boolean
+  choosing: boolean
+  onLook(): void
+}
+/** «Вид» и «Разбор» в углу стола. */
+function Corner({ study, hasLook, choosing, onLook }: CornerProps) {
+  const { t } = useI18n()
+  return (
+    <div className={styles['corner']}>
+      {hasLook && (
+        <button type="button" className={styles['look']} aria-expanded={choosing} onClick={onLook}>
+          <Icon name="palette" />
+          <span>{t('Вид')}</span>
+        </button>
+      )}
+      {study && !choosing && (
+        <button
+          type="button"
+          className={styles['look']}
+          title={t('Разобрать на доске')}
+          onClick={() => openStudy(study())}
+        >
+          <Icon name="branch" />
+          <span>{t('Разбор')}</span>
+        </button>
+      )}
+    </div>
+  )
+}
+
 /** Экран со столом: доска и лист рядом, на узком окне лист снизу. */
 export function TableScreen(props: TableScreenProps) {
-  const { desk, district, leaveLabel, onLeave, onKey, teaches, children } = props
+  const { desk, district, leaveLabel, onLeave, onKey, teaches, study, children } = props
   const isPhone = useIsPhone()
   const low = props.low === 'sheet' && !isPhone ? undefined : props.low
   const { t } = useI18n()
@@ -81,17 +115,7 @@ export function TableScreen(props: TableScreenProps) {
         <Icon name="leave" />
         <span>{leaveLabel ?? t('На тропу')}</span>
       </button>
-      {low !== 'strip' && (
-        <button
-          type="button"
-          className={styles['look']}
-          aria-expanded={choosing}
-          onClick={() => setChoosing(!choosing)}
-        >
-          <Icon name="palette" />
-          <span>{t('Вид')}</span>
-        </button>
-      )}
+      <Corner {...{ study, choosing }} hasLook={low !== 'strip'} onLook={() => setChoosing(!choosing)} />
       {/* В «Виде» стрелки выбирают образец. */}
       {choosing && (
         <div data-tray>

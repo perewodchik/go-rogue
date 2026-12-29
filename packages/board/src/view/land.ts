@@ -7,6 +7,11 @@ import { type Pen, roundRect } from './plank.ts'
 export interface Territory extends Record<Color, readonly Point[]> {
   /** Сколько пунктов в каждом куске и где поставить число. С ними земля закрашена сплошь. */
   sums?: readonly { point: Point; color: Color; count: number }[]
+  /**
+   * Оценка вместо точного ответа: насколько пункт чей, от −1 (белые) до 1 (чёрные).
+   * Чем увереннее, тем больше квадратик. На камне он значит, что камень мёртвый.
+   */
+  shares?: ReadonlyMap<Point, number>
 }
 interface LandLayer {
   frame: Frame
@@ -18,21 +23,40 @@ const INK = { B: '#20243a', W: '#fffdf6' }
 
 export function drawLand(pen: Pen, layer: LandLayer, land: Territory): void {
   if (land.sums) return fillLand(pen, layer.frame, land)
-  const { frame, density, board, stones } = layer
-  const size = frame.cell * 0.3
+  const { frame, stones } = layer
   for (const color of ['B', 'W'] as const)
-    for (const point of land[color]) {
-      if (!isShown(frame, point) || stones.has(point)) continue
-      const { x, y } = spotOf(frame, point)
-      pen.save()
-      pen.shadowColor = `rgba(${board.shade},.35)`
-      pen.shadowBlur = frame.cell * 0.06 * density
-      pen.shadowOffsetY = frame.cell * 0.03 * density
-      pen.fillStyle = INK[color]
-      roundRect(pen, x - size / 2, y - size / 2, size, size, size * 0.3)
-      pen.fill()
-      pen.restore()
-    }
+    for (const point of land[color])
+      if (isShown(frame, point) && !stones.has(point)) drawTile(pen, layer, { point, color, size: 0.3 })
+}
+
+/** Ниже этой доли пункт спорный, и квадратика на нём нет. */
+const DISPUTED = 0.2
+/** Рисуется поверх камней: на мёртвом камне стоит квадратик того, кому он достанется. */
+export function drawShares(pen: Pen, layer: LandLayer, shares: NonNullable<Territory['shares']>): void {
+  for (const [point, share] of shares) {
+    const color = share > 0 ? 'B' : 'W'
+    const sure = Math.abs(share)
+    if (sure < DISPUTED || !isShown(layer.frame, point) || layer.stones.get(point) === color) continue
+    drawTile(pen, layer, { point, color, size: 0.16 + 0.2 * Math.min(1, sure) })
+  }
+}
+
+/** size в клетках доски. */
+function drawTile(
+  pen: Pen,
+  { frame, density, board }: LandLayer,
+  tile: { point: Point; color: Color; size: number },
+): void {
+  const size = frame.cell * tile.size
+  const { x, y } = spotOf(frame, tile.point)
+  pen.save()
+  pen.shadowColor = `rgba(${board.shade},.35)`
+  pen.shadowBlur = frame.cell * 0.06 * density
+  pen.shadowOffsetY = frame.cell * 0.03 * density
+  pen.fillStyle = INK[tile.color]
+  roundRect(pen, x - size / 2, y - size / 2, size, size, size * 0.3)
+  pen.fill()
+  pen.restore()
 }
 
 /** Клетки вокруг пунктов сливаются в одно пятно с мягкими углами, поэтому кусок виден целиком. */

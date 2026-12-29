@@ -2,9 +2,13 @@
 .head {
   display: grid;
   flex: none;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--s-4);
+}
+
+.headButtons {
+  display: flex;
 }
 
 .head p {
@@ -45,6 +49,18 @@
   height: 44px;
   border-radius: var(--r-16);
   transition: background var(--time-hover);
+}
+
+/* На самом узком телефоне три кнопки оставляют мало места названию партии. */
+@media (max-width: 380px) {
+  .head {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    gap: 0;
+  }
+
+  .headButton {
+    width: 40px;
+  }
 }
 
 @media (hover: hover) {

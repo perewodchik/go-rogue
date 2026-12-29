@@ -22,6 +22,8 @@ const TYPES: Record<string, string> = {
   '.mp3': 'audio/mpeg',
   '.ogg': 'audio/ogg',
   '.wasm': 'application/wasm',
+  // Веса нейросети.
+  '.bin': 'application/octet-stream',
 }
 
 const FORBIDDEN_CHARS = /[\\:%~\u0000-\u001f<>"|?*]/

@@ -3,6 +3,7 @@ import type { PersonId } from '@tropa/content'
 import type { Color, Point } from '@tropa/go'
 import type { IconName } from '@tropa/ui'
 import type { ReactNode } from 'react'
+import type { Study } from '../study/study.ts'
 
 export interface StageClock {
   /** «4:05», а при подсчёте очки. */
@@ -117,4 +118,6 @@ export interface StageGame {
   ask: StageAsk | null
   chat: StageChat | null
   talk: StageTalk | null
+  /** Позиция для окна разбора. */
+  study?: Study | null
 }

@@ -10,6 +10,7 @@ const reply = (message: FromWorker) => postMessage(message)
 function run(job: Job, signal: AbortSignal): Promise<Answer> {
   const board = unpack(job.board)
   if (job.call === 'move') return engine.move({ ...job, board }, signal)
+  if (job.call === 'read') return engine.read({ ...job, board }, signal)
   if (job.call === 'calm') return engine.calm(board, job.playouts)
   return engine[job.call](board, job.color, job.playouts)
 }

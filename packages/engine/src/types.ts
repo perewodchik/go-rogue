@@ -15,6 +15,10 @@ export interface Style {
   wise?: boolean
   /** Куда тянет в начале партии: больше нуля к центру, меньше нуля в углы. */
   height?: number
+  /** Оценивает позицию и ходы локальной нейросетью KataGo прямо в браузере. */
+  neural?: boolean
+  /** Разброс выбора у нейросети: чем больше, тем чаще берёт спокойный или соседний по силе ход. */
+  blur?: number
 }
 
 export interface MoveRequest {
@@ -51,7 +55,29 @@ export interface Settled {
   sure: boolean
 }
 
+export interface ReadRequest {
+  board: Board
+  toMove: Color
+  komi: number
+  /** Сколько ходов сравнить. 0: только земля и счёт. */
+  width: number
+  /** Искать ходы только на этих пунктах. */
+  only?: readonly Point[] | undefined
+}
+/** Что видно в позиции. Всё с точки зрения чёрных. */
+export interface Reading {
+  /** На сколько очков впереди чёрные вместе с коми. Меньше нуля: впереди белые. */
+  lead: number
+  win: number
+  /** Чей пункт в конце, от −1 (белые) до 1 (чёрные), по строкам доски. */
+  owner: Float32Array
+  /** Лучшие ходы того, чья очередь. lost: на сколько очков ход хуже первого. Пусто: пора пасовать. */
+  moves: { point: Point; lost: number }[]
+}
+
 export interface Engine {
+  /** Земля, счёт и лучшие ходы для разбора. */
+  read(request: ReadRequest, signal?: AbortSignal): Promise<Reading>
   move(request: MoveRequest, signal?: AbortSignal): Promise<EngineMove>
   /** Мёртвые камни и счёт. */
   settle(board: Board, toMove: Color, playouts?: number, signal?: AbortSignal): Promise<Settled>

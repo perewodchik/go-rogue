@@ -15,6 +15,7 @@ import {
   StageKeys,
   type StageSide,
   StageWords,
+  studyOfServed,
 } from '../../../table/index.ts'
 import { timeLeft } from '../core/clock.ts'
 import { useFox } from '../core/session.ts'
@@ -67,6 +68,7 @@ export function useStageGame(table: FoxTable, onLeave: () => void): StageGame {
   const now = useNow()
   const { game, isSending } = state
   const board = useMemo(() => game && boardOf(game), [game])
+  const study = useMemo(() => game && studyOfServed(game, 'Fox'), [game])
   if (!game || !board) return waiting(state, i18n, onLeave)
   const { me, moves, phase, valid } = game
   const isOver = phase === 'end'
@@ -78,6 +80,7 @@ export function useStageGame(table: FoxTable, onLeave: () => void): StageGame {
   return {
     title: isEarly(game) ? t('Fox · в зачёт с хода {n}', { n: valid }) : t('Fox · в зачёт'),
     brief: [!isOver && t('Ход {k}', { k: moves.length + 1 }), ...terms].filter(Boolean).join(' · '),
+    study,
     terms: [...terms, t('Подсказок нет ни у кого')],
     moves: moves.length,
     foe: side(otherColor(me)),

@@ -1,0 +1,68 @@
+.tree {
+  max-height: 88px;
+  padding: var(--s-4);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  scrollbar-color: var(--line) transparent;
+  scrollbar-width: thin;
+}
+
+.tree svg {
+  display: block;
+}
+
+.lines {
+  fill: none;
+  stroke: var(--soft);
+  stroke-width: 2;
+  opacity: 0.6;
+}
+
+.spot {
+  cursor: pointer;
+}
+
+.spot rect {
+  fill: transparent;
+}
+
+.spot circle {
+  stroke: var(--stone-rim);
+  stroke-width: 1.5;
+}
+
+.black circle {
+  fill: var(--stone-black-plain);
+}
+
+[data-tone='dark'] .black circle {
+  stroke: var(--stone-rim-night);
+}
+
+.white circle {
+  fill: var(--stone-white-plain);
+}
+
+.root circle {
+  fill: var(--soft);
+  stroke: none;
+}
+
+.spot .noted {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.spot[aria-current] circle:not(.noted) {
+  stroke: var(--accent);
+  stroke-width: 4;
+}
+
+@media (hover: hover) {
+  .spot:hover circle:not(.noted) {
+    stroke: var(--accent);
+    stroke-width: 3;
+  }
+}

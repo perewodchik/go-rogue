@@ -43,3 +43,10 @@ test.each(['/nowhere', '/trails', '/Trail', '/trail/app.webmanifest', '/trail/..
   '%s: такой страницы нет',
   async (path) => expect((await load(path)).status).toBe(404),
 )
+
+test('веса нейросети отдаются: без них не считается оценка и не ставится работа без сети', async () => {
+  writeFileSync(join(site, 'net.bin'), new Uint8Array([1, 2, 3]))
+  const answer = await load('/net.bin')
+  expect([answer.status, answer.headers.get('content-type')]).toEqual([200, 'application/octet-stream'])
+  expect((await answer.arrayBuffer()).byteLength).toBe(3)
+})

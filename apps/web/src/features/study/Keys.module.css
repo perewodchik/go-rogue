@@ -1,0 +1,92 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.key,
+.pass {
+  display: grid;
+  flex: 0 1 44px;
+  place-items: center;
+  height: 44px;
+  border-radius: var(--r-16);
+}
+
+.pass {
+  flex: none;
+  padding-inline: var(--s-10);
+  font-weight: 800;
+}
+
+.key svg,
+.tools svg {
+  width: 24px;
+  height: 24px;
+}
+
+.key[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.key[aria-pressed='true'] {
+  background: var(--cloth);
+  color: var(--cloth-ink);
+}
+
+@media (hover: hover) {
+  .key:not([aria-disabled='true'], [aria-pressed='true']):hover,
+  .pass:hover {
+    background: var(--paper2);
+  }
+}
+
+.tools {
+  --segment-pad: var(--s-6);
+  --segment-min: 38px;
+  --segment-height: 36px;
+}
+
+.tools button {
+  display: grid;
+  place-items: center;
+}
+
+.place {
+  flex: 1 0 64px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-8);
+}
+
+.views button {
+  min-height: 44px;
+  padding: var(--s-6) var(--s-10);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.views button[aria-pressed='true'] {
+  background: var(--cloth);
+  color: var(--cloth-ink);
+}
+
+.views button:disabled {
+  color: var(--soft);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .views button:not(:disabled, [aria-pressed='true']):hover {
+    background: var(--line);
+  }
+}

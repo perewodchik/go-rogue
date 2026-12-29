@@ -11,6 +11,7 @@ import {
   type StageAsk,
   type StageChat,
   type StageGame,
+  studyOfServed,
 } from '../../../table/index.ts'
 import { briefTerms, termsText } from '../game-terms.ts'
 import type { FriendSession } from './FriendSession.ts'
@@ -28,6 +29,8 @@ export function useStageGame(ends: EndKeysProps): StageGame {
   const { you, moves, phase, watching, clock } = game
   const sideOf = useSides(game, drift)
   const board = useMemo(() => boardOf(game), [game])
+  const title = t('С другом по ссылке')
+  const study = useMemo(() => studyOfServed(game, title), [game, title])
   const isOver = phase === 'end'
   const terms = termsText({ ...game, clock: clock?.kind ?? 'none' }, i18n)
   const watchers = watching ? t('Смотрят: {n}', { n: watching }) : ''
@@ -35,7 +38,8 @@ export function useStageGame(ends: EndKeysProps): StageGame {
   const usual = isOver ? '' : usualText(game, i18n)
   const count = isOver ? '' : t('Ход {k}', { k: moves.length + 1 })
   return {
-    title: t('С другом по ссылке'),
+    title,
+    study,
     brief: [count, ...briefTerms(game, i18n), watchers].filter(Boolean).join(' · '),
     terms: [...terms, watchers].filter(Boolean),
     moves: moves.length,

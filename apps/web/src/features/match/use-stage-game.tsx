@@ -4,11 +4,31 @@ import { useI18n, type Translator } from '@tropa/i18n'
 import { Portrait } from '@tropa/ui'
 import { useStore } from 'zustand'
 import { faceOf, phraseText } from '../../model/index.ts'
-import type { StageAction, StageGame, StageSide } from '../../table/index.ts'
+import { useMemo } from 'react'
+import { type StageAction, type StageGame, type StageSide, type Study, studyOf } from '../../table/index.ts'
 import { FULL_HELP, type HelpKind } from './game.ts'
 import type { Match, PlayCard } from './match.ts'
 import { Talk, TalkKeys } from './Talk.tsx'
 import { goalOf, rulesOf } from './texts.ts'
+
+/** Позиция для разбора. На тропе помощь это чай, песок и веер, поэтому до конца партии компьютер молчит. */
+function useStudied(match: Match, title: string): Study {
+  const { game, ending } = match
+  const { terms, setup, komi } = game
+  const line = game.log.map(({ c, p }) => c + (p ?? '')).join(' ')
+  return useMemo(() => {
+    const isFree = terms.free && !terms.boss
+    return studyOf({
+      ...{ id: `match/${terms.seat}`, title, setup, komi },
+      moves: line
+        ? line.split(' ').map((move) => ({ color: move[0] as Color, point: move.slice(1) || null }))
+        : [],
+      turn: game.opener,
+      help: ending ? 'full' : isFree ? 'count' : 'own',
+      until: ending ? undefined : 'game',
+    })
+  }, [terms, setup, komi, game, line, ending, title])
+}
 
 export function useStageGame(match: Match): StageGame {
   const i18n = useI18n()
@@ -24,10 +44,13 @@ export function useStageGame(match: Match): StageGame {
   const isSpecial = terms.first || !!terms.start
   const question = card?.resigning ? t('Сдаться? Партия запишется как поражение.') : ''
   // Это написано и в шапке.
+  const title = terms.stored.t ? phraseText(terms.stored.t) : t('С соперником с тропы')
+  const study = useStudied(match, title)
   const isGreeting = card?.tip === t('Продолжаем с хода {k}.', { k: moves + 1 })
   const tip = (!isGreeting && card?.tip) || ''
   return {
-    title: terms.stored.t ? phraseText(terms.stored.t) : t('С соперником с тропы'),
+    title,
+    study,
     brief: (isSpecial
       ? goal
       : [!match.ending && t('Ход {k}', { k: moves + 1 }), size, ...shown].filter(Boolean)

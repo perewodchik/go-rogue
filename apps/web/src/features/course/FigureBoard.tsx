@@ -3,13 +3,15 @@ import { type BoardView, type Mark, wholeBoard } from '@tropa/board'
 import { useI18n } from '@tropa/i18n'
 import { Icon, type IconName } from '@tropa/ui'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { PlainBoard } from '../../table/index.ts'
+import { PlainBoard, type Study, StudyButton, studyOf } from '../../table/index.ts'
 import styles from './course.module.css'
 import type { Figure } from './lessons/index.ts'
-import { type Frame, framesOf, lastPoint, toPoint } from './positions.ts'
+import { type Frame, framesOf, lastPoint, toPoint, turnAfter } from './positions.ts'
 
 /** Столько ход стоит на доске, пока не появится следующий. */
 const PAUSE = 1100
+/** Обычное коми на большой доске. */
+const COURSE_KOMI = 6.5
 
 export function FigureBoard({ figure }: { figure: Figure }) {
   const { t } = useI18n()
@@ -72,13 +74,28 @@ interface LessonBoardProps {
   setup: string
   label: string
   letters?: Readonly<Record<string, string>>
+  /** Ответ ещё не дан: лучшие ходы в разборе закрыты. */
+  isAsked?: boolean
   /** Метка на показанном ходе вместо номера. */
   verdict?: 'good' | 'cross' | 'last'
   onPick?(point: string): void
 }
 
+function studied({ frames, at, setup, label, letters, isAsked }: LessonBoardProps): Study {
+  const [{ black, white }, ...played] = frames as [Frame, ...Frame[]]
+  const free = Object.entries(letters ?? {})
+  return studyOf({
+    ...{ title: label, setup: { size: 19, black, white }, at, komi: COURSE_KOMI },
+    moves: played.flatMap(({ move }) => move ?? []),
+    turn: turnAfter(setup),
+    marks: free.map(([name, text]) => ({ point: toPoint(name), kind: 'text', text })),
+    ...(isAsked ? { help: 'count', until: 'answer' } : { help: 'full' }),
+  })
+}
+
 /** Доска 19×19 с координатами. Ход вперёд ставит камень, любой другой переход меняет позицию сразу. */
-export function LessonBoard({ frames, at, setup, label, letters, verdict, onPick }: LessonBoardProps) {
+export function LessonBoard(props: LessonBoardProps) {
+  const { frames, at, setup, label, letters, verdict, onPick } = props
   const [view, setView] = useState<BoardView | null>(null)
   const shown = useRef<Frame>(undefined)
   useEffect(() => view?.setView(wholeBoard(19)), [view])
@@ -120,15 +137,16 @@ export function LessonBoard({ frames, at, setup, label, letters, verdict, onPick
   }, [view, frames, at, setup, letters, verdict])
   return (
     <div
-      role="img"
-      aria-label={label}
       className={styles['board']}
       onClick={({ clientX, clientY }) => {
         const point = view?.pick(clientX, clientY)
         if (point) onPick?.(point)
       }}
     >
-      <PlainBoard ref={setView} className={styles['canvas']} coords pad={28} />
+      <div role="img" aria-label={label} className={styles['canvas']}>
+        <PlainBoard ref={setView} className={styles['canvas']} coords pad={28} />
+      </div>
+      <StudyButton study={() => studied(props)} />
     </div>
   )
 }

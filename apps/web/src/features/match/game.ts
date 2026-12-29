@@ -47,12 +47,12 @@ export class Game {
     this.help = saved ? { ...saved.help } : freshHelp(terms)
     if (saved && !saved.help) this.help = null
     this.board = this.at(this.log.length)
-    this.turn = this.log.length ? otherColor(this.log.at(-1)!.c) : this.opener()
+    this.turn = this.log.length ? otherColor(this.log.at(-1)!.c) : this.opener
     this.chance = this.log.findLast((move) => move.w != null)?.w ?? 0.5
   }
 
   /** Фора 1: чёрные ходят первыми, камней на доске нет. */
-  private opener(): Color {
+  get opener(): Color {
     if (this.terms.start) return this.terms.start.turn
     return this.handicap > 1 ? 'W' : 'B'
   }
@@ -80,7 +80,7 @@ export class Game {
     const kept = line.slice(0, count)
     this.log.splice(0, this.log.length, ...kept)
     this.board = this.at(count)
-    this.turn = kept.length ? otherColor(kept.at(-1)!.c) : this.opener()
+    this.turn = kept.length ? otherColor(kept.at(-1)!.c) : this.opener
     this.chance = kept.findLast((move) => move.w != null)?.w ?? 0.5
   }
   /** Назад до своего последнего хода включительно. Очередь снова за человеком. */

@@ -1,6 +1,7 @@
 // Движок в том же потоке: проверки, сервер, страница, открытая как файл.
 import { sideOf } from '@tropa/go'
 import { isCalm, judge, ownershipOf } from './judge.ts'
+import { readGrid } from './neural/read.ts'
 import { think, type Surroundings } from './search/think.ts'
 import type { Engine } from './types.ts'
 
@@ -30,6 +31,13 @@ export function createInlineEngine(options: Partial<Surroundings> = {}): Engine 
           win,
         })),
       }
+    },
+    async read({ board, toMove, komi, width, only }, signal) {
+      signal?.throwIfAborted()
+      const places = only && new Set(only.map((point) => board.indexOf(point)))
+      const terms = { komi, width, ...(places && { only: places }) }
+      const { moves, ...seen } = await readGrid(board.grid, sideOf(toMove), terms, world, signal)
+      return { ...seen, moves: moves.map(({ move, lost }) => ({ point: board.pointOf(move)!, lost })) }
     },
     async settle(board, toMove, playouts = 400) {
       const judgement = judge(board.grid, sideOf(toMove), playouts, random)

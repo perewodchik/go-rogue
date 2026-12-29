@@ -29,6 +29,8 @@ export class Grid {
   cells: Int8Array
   ko = NOWHERE
   last = NOWHERE
+  /** Последние пять ходов вместе с пасами: нейросети нужно знать, куда только что ходили. */
+  recent: number[] = []
   /** Сколько камней снял каждый: captured[BLACK], captured[WHITE]. */
   captured = [0, 0, 0]
   passes = 0
@@ -53,6 +55,7 @@ export class Grid {
     const copy = new Grid(this.size, this.cells.slice())
     copy.ko = this.ko
     copy.last = this.last
+    copy.recent = this.recent.slice()
     copy.captured = this.captured.slice()
     copy.passes = this.passes
     copy.moves = this.moves
@@ -117,6 +120,7 @@ export class Grid {
   pass(): void {
     this.ko = NOWHERE
     this.last = NOWHERE
+    this.recent = [...this.recent.slice(-4), NOWHERE]
     this.passes++
     this.moves++
   }
@@ -138,6 +142,7 @@ export class Grid {
     this.ko = taken === 1 && this.isKo(index, side) ? at : NOWHERE
     this.captured[side]! += taken
     this.last = index
+    this.recent = [...this.recent.slice(-4), index]
     this.passes = 0
     this.moves++
     return taken

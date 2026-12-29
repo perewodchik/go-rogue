@@ -7,6 +7,8 @@ import type { Frame, Spot } from './frame.ts'
 export type Mark =
   | { point: Point; kind: 'dot' | 'last' | 'ring' | 'good' | 'cross'; color?: string }
   | { point: Point; kind: 'text'; text: string; color?: string }
+  /** Цветной кружок с подписью: виден на любом дереве. */
+  | { point: Point; kind: 'badge'; text: string; color: string }
 
 /** Цвета темы, которые нужны меткам. */
 export interface Accent {
@@ -68,6 +70,7 @@ export function drawMark(scene: MarkScene, mark: Mark): void {
   pen.lineWidth = Math.max(2, frame.cell * 0.07)
   pen.strokeStyle = pen.fillStyle = mark.color || ink(scene, mark.point)
   if (mark.kind === 'text') drawText(scene, mark.text, at, taken)
+  else if (mark.kind === 'badge') drawBadge(pen, mark.text, at)
   else if (mark.kind === 'dot') drawDot(scene, mark.point, at, taken)
   else if (mark.kind === 'last') drawLast(scene, mark.point, at)
   else if (mark.kind === 'ring') drawRing(scene, mark.point, at)
@@ -116,6 +119,16 @@ function drawRing(scene: MarkScene, point: Point, at: Spot): void {
   pen.fill()
   pen.globalAlpha = 1
   pen.stroke()
+}
+
+function drawBadge(pen: Pen, text: string, at: Spot): void {
+  circle(pen, at, at.r * 0.92)
+  pen.fill()
+  pen.fillStyle = '#fff'
+  pen.font = `800 ${at.r * (text.length > 3 ? 0.62 : text.length > 2 ? 0.76 : 0.95)}px Nunito, sans-serif`
+  pen.textAlign = 'center'
+  pen.textBaseline = 'middle'
+  pen.fillText(text, at.x, at.y + at.r * 0.05)
 }
 
 function drawGood(pen: Pen, at: Spot): void {

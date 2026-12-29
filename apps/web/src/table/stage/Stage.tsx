@@ -9,6 +9,7 @@ import { Cheer } from '../Cheer.tsx'
 import { sitAt } from '../current.ts'
 import type { Desk } from '../desk.ts'
 import { SceneHost } from '../SceneHost.tsx'
+import { followStudy } from '../study/study.ts'
 import { AimRow } from './AimRow.tsx'
 import { ChatPane } from './ChatPane.tsx'
 import { Drawer } from './Drawer.tsx'
@@ -57,11 +58,14 @@ function useQuestion({ moves, ask, actions }: StageGame, isOn: boolean) {
 }
 type Question = ReturnType<typeof useQuestion>
 
-/** Сели за стол: о нём знают замечания, а земля закрашена, если этого хотят. */
-function useSeat(desk: Desk): void {
+/** Сели за стол: о нём знают замечания и разбор, а земля закрашена, если этого хотят. */
+function useSeat(desk: Desk, study: StageGame['study']): void {
   const { land } = useSettings()
   useEffect(() => desk.table.setLandShown(land), [desk, land])
   useEffect(() => sitAt(desk), [desk])
+  useEffect(() => {
+    if (study) followStudy(study)
+  }, [study])
 }
 
 export function Stage({ desk, district, game, onLeave, isOnline = false, extra, ...rest }: StageProps) {
@@ -73,7 +77,7 @@ export function Stage({ desk, district, game, onLeave, isOnline = false, extra, 
   useBoardSlot(frame)
   const layout = useLayout()
   useStagePaint(district, layout)
-  useSeat(desk)
+  useSeat(desk, game.study)
   const showsChat = layout.isWide ? layout.space !== 'tight' && !game.talk : layout.space !== 'tight'
   const chat = useLetters(game.chat, {
     isSeen: showsChat || view.drawer === 'chat',
@@ -105,6 +109,7 @@ export function Stage({ desk, district, game, onLeave, isOnline = false, extra, 
             <Header
               title={game.title}
               brief={game.brief}
+              study={game.study}
               onSettings={() => setView({ ...view, drawer: 'settings' })}
               onLeave={leave}
             />

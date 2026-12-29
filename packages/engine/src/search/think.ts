@@ -1,4 +1,5 @@
 import { type Grid, NOWHERE, type Side } from '@tropa/go'
+import { neuralThink } from '../neural/search.ts'
 import type { Random, Style } from '../types.ts'
 import { emptyCorner } from './taste.ts'
 import { expand, newNode, type TreeNode, visit, wiseVisitor } from './tree.ts'
@@ -28,6 +29,7 @@ export async function think(
   world: Surroundings,
   signal?: AbortSignal,
 ): Promise<Thought> {
+  if (style.neural) return neuralThink(grid, side, { komi, style, ms }, world, signal)
   const { random, now, slice, breathe } = world
   const corner = emptyCorner(grid, side, random)
   if (corner >= 0)
