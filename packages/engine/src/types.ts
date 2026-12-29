@@ -63,6 +63,8 @@ export interface ReadRequest {
   width: number
   /** Искать ходы только на этих пунктах. */
   only?: readonly Point[] | undefined
+  /** Один взгляд сети вместо двух: вдвое быстрее, но грубее. Для графика по всей партии. */
+  isQuick?: boolean | undefined
 }
 /** Что видно в позиции. Всё с точки зрения чёрных. */
 export interface Reading {

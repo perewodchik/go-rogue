@@ -1,0 +1,147 @@
+.tabs {
+  --segment-height: calc(var(--tabs) - 8px);
+  --segment-font: var(--t-small);
+
+  flex: none;
+}
+
+/* Вкладка светлая, включённая кнопка под ней цветная: их не спутать. */
+.tabs button[role='tab'] {
+  flex-basis: 0;
+  padding-block: 0;
+  color: var(--soft);
+}
+
+.tabs button[role='tab'][aria-selected='true'] {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Значок и слово под ним. */
+.tools {
+  --segment-pad: var(--s-4);
+  --segment-font: var(--t-caption);
+
+  flex: 1 1 48px;
+}
+
+.tools button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  padding-block: 0;
+  line-height: 1.2;
+}
+
+.tools svg,
+.row svg {
+  width: 22px;
+  height: 22px;
+}
+
+.part {
+  display: flex;
+  flex: 1 0 var(--part);
+  flex-direction: column;
+  gap: var(--gap);
+  min-height: 0;
+}
+
+/* Все разделы подряд: лишнюю высоту делят график и карта ходов. */
+.part ~ .part:last-child {
+  flex: none;
+}
+
+.row {
+  display: flex;
+  flex: none;
+  gap: var(--s-8);
+  height: 44px;
+}
+
+.toggle,
+.square,
+.single,
+.ask {
+  border-radius: var(--r-16);
+  background: var(--paper2);
+}
+
+.toggle {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-6);
+  min-width: 0;
+  padding: 0 var(--s-4);
+  font-weight: 800;
+  font-size: var(--t-small);
+  white-space: nowrap;
+}
+
+.toggle[aria-pressed='true'] {
+  background: var(--cloth);
+  color: var(--cloth-ink);
+}
+
+.toggle:disabled {
+  color: var(--soft);
+  font-weight: 600;
+}
+
+.square,
+.single {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+}
+
+.single {
+  padding: var(--s-4) 0;
+}
+
+.ask {
+  flex: 1 1 0;
+  font-weight: 800;
+  font-size: var(--t-small);
+}
+
+@media (hover: hover) {
+  .toggle:not(:disabled, [aria-pressed='true']):hover,
+  .square:hover,
+  .ask:hover {
+    background: var(--line);
+  }
+}
+
+.said {
+  flex: 1 1 0;
+  align-content: center;
+  color: var(--soft);
+  font-size: var(--t-small);
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.note {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 var(--s-14);
+  border: 0;
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  color: var(--ink);
+  /* Мельче 16 айфон сам увеличил бы страницу. */
+  font: 600 var(--t-ui) / 1.2 var(--font-text);
+  user-select: text;
+}
+
+.note::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}

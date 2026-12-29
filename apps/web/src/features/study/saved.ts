@@ -26,6 +26,6 @@ export function keep(id: string, tree: Tree): void {
     if (others.length < all.length) writeJson(KEY, others)
     return
   }
-  const { twigs, letters, tip } = pack(tree, tree.tip)
-  writeJson(KEY, [{ id, twigs, letters, tip }, ...others].slice(0, MOST))
+  const { twigs, letters, notes, tip } = pack(tree, tree.tip)
+  writeJson(KEY, [{ id, twigs, letters, notes, tip }, ...others].slice(0, MOST))
 }

@@ -12,6 +12,8 @@ export interface ReadTerms {
   width: number
   /** Искать ходы только здесь: на вырезке из доски остального не видно. */
   only?: ReadonlySet<number>
+  /** Один взгляд сети вместо двух: вдвое быстрее, но грубее. Для графика по всей партии. */
+  isQuick?: boolean | undefined
 }
 export interface GridReading {
   /** На сколько очков впереди чёрные вместе с коми. */
@@ -46,7 +48,7 @@ export async function readGrid(
   const model = await loadNeuralModel()
   signal?.throwIfAborted()
   const looks: NeuralOutput[] = []
-  for (const turn of TURNS) {
+  for (const turn of terms.isQuick ? TURNS.slice(0, 1) : TURNS) {
     looks.push(evaluateBoard(model, grid, side, komi, turn))
     await world.breathe()
     signal?.throwIfAborted()

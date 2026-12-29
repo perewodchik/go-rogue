@@ -21,6 +21,7 @@ export type Job =
       komi: number
       width: number
       only?: readonly Point[] | undefined
+      isQuick?: boolean | undefined
     }
   | { call: 'settle' | 'ownership'; board: PackedBoard; color: Color; playouts?: number }
   | { call: 'calm'; board: PackedBoard; playouts?: number }

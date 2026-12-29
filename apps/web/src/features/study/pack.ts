@@ -6,6 +6,8 @@ export interface PackedTree {
   /** «Откуда:Bdd», а у хода партии «Откуда!Bdd». Первый узел это начальная позиция, его здесь нет. */
   twigs: string[]
   letters: Record<number, Record<Point, string>>
+  /** Нет в записях, сделанных раньше заметок. */
+  notes?: Record<number, string>
   tip: number
 }
 
@@ -14,8 +16,10 @@ export function pack(tree: Tree, at: number): PackedTree & { at: number } {
   const ids = tree.twigs.flatMap((twig, id) => (twig ? [id] : []))
   const numbers = new Map(ids.map((id, i) => [id, i]))
   const letters: PackedTree['letters'] = {}
+  const notes: Record<number, string> = {}
   for (const id of ids) {
-    const own = twigAt(tree, id).letters
+    const { letters: own, note } = twigAt(tree, id)
+    if (note) notes[numbers.get(id)!] = note
     if (own && Object.keys(own).length) letters[numbers.get(id)!] = { ...own }
   }
   return {
@@ -23,14 +27,14 @@ export function pack(tree: Tree, at: number): PackedTree & { at: number } {
       const { parent, move, isGiven } = twigAt(tree, id)
       return `${numbers.get(parent)}${isGiven ? '!' : ':'}${move!.color}${move!.point ?? ''}`
     }),
-    ...{ letters, tip: numbers.get(tree.tip)!, at: numbers.get(at)! },
+    ...{ letters, notes, tip: numbers.get(tree.tip)!, at: numbers.get(at)! },
   }
 }
 
 const TWIG = /^(\d+)([!:])([BW])([a-s]{2})?$/
 /** null: запись испорчена. */
 export function unpack(
-  { twigs: lines, letters, tip }: PackedTree,
+  { twigs: lines, letters, notes = {}, tip }: PackedTree,
   { setup, turn }: Pick<Tree, 'setup' | 'turn'>,
 ): Tree | null {
   const twigs: Twig[] = [{ parent: ROOT, move: null, kids: [] }]
@@ -46,6 +50,10 @@ export function unpack(
   for (const [id, own] of Object.entries(letters)) {
     const twig = twigs[Number(id)]
     if (twig) twigs[Number(id)] = { ...twig, letters: own }
+  }
+  for (const [id, note] of Object.entries(notes)) {
+    const twig = twigs[Number(id)]
+    if (twig) twigs[Number(id)] = { ...twig, note }
   }
   return twigs[tip] ? { setup, turn, twigs, tip } : null
 }
@@ -76,9 +84,12 @@ export function sgfOf(tree: Tree, komi: number | null): string {
   const list = (name: string, points: readonly Point[]) =>
     points.length ? name + points.map((point) => `[${point}]`).join('') : ''
   const own = (id: number) => {
-    const { move, letters = {} } = twigAt(tree, id)
+    const { move, letters = {}, note } = twigAt(tree, id)
+    const said = note ? `C[${note.replace(/[\\\]]/g, '\\$&')}]` : ''
     const named = Object.entries(letters).map(([point, text]) => `[${point}:${text}]`)
-    return (move ? `;${move.color}[${move.point ?? ''}]` : '') + (named.length ? `LB${named.join('')}` : '')
+    return (
+      (move ? `;${move.color}[${move.point ?? ''}]` : '') + (named.length ? `LB${named.join('')}` : '') + said
+    )
   }
   const lineFrom = (id: number): string => {
     let text = own(id)

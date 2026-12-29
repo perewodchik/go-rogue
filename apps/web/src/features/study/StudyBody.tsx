@@ -1,10 +1,10 @@
-import type { KeyboardEvent } from 'react'
-import { MoveKeys } from './MoveKeys.tsx'
+import type { CSSProperties, KeyboardEvent } from 'react'
+import { MoveRow } from './MoveRow.tsx'
+import { Parts } from './Parts.tsx'
+import type { Layout } from './place.ts'
 import type { StudySession } from './session.ts'
-import styles from './StudyBody.module.css'
 import { StudyBoard } from './StudyBoard.tsx'
-import { Tools } from './Tools.tsx'
-import { TreeView } from './TreeView.tsx'
+import styles from './StudyBody.module.css'
 import { Verdict } from './Verdict.tsx'
 
 function keysOf(session: StudySession): Record<string, () => void> {
@@ -24,24 +24,26 @@ export const pressing = (session: StudySession) => (event: KeyboardEvent) => {
   if (event.key === 'Escape') return
   event.stopPropagation()
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented) return
-  // В ряду инструментов стрелки выбирают соседний.
-  if ((event.target as Element).closest('[role="radiogroup"]')) return
+  // В заметке клавиши двигают курсор.
+  if ((event.target as Element).closest('input')) return
   const press = keysOf(session)[event.key]
   if (!press) return
   event.preventDefault()
   press()
 }
 
-export const StudyBody = ({ session }: { session: StudySession }) => (
-  <div className={styles['body']}>
-    <div className={styles['parts']}>
+export function StudyBody({ session, layout }: { session: StudySession; layout: Layout }) {
+  const { board, parts, isWide, isRoomy } = layout
+  const sizes = { wide: board.width, tall: board.height, ...parts }
+  const style = Object.fromEntries(Object.entries(sizes).map(([name, size]) => [`--${name}`, `${size}px`]))
+  return (
+    <div className={styles['body']} data-wide={isWide || undefined} style={style as CSSProperties}>
       <StudyBoard session={session} />
       <div className={styles['panel']}>
         <Verdict session={session} />
-        <MoveKeys session={session} />
-        <Tools session={session} />
-        <TreeView session={session} />
+        <MoveRow session={session} />
+        <Parts session={session} isRoomy={isRoomy} />
       </div>
     </div>
-  </div>
-)
+  )
+}

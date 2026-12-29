@@ -1,43 +1,51 @@
-// Один разбор: дерево ходов, место в нём, инструмент и оценка компьютера. Экран его только показывает.
-import type { Reading } from '@tropa/engine'
+// Один разбор: дерево ходов, место в нём и инструмент. Экран его только показывает.
 import type { Board, Color, Point, Refusal } from '@tropa/go'
 import { create } from 'zustand'
 import { knock } from '../../model/index.ts'
 import type { Study } from '../../table/index.ts'
 import { besideOf } from './map.ts'
 import { setStudyOptions, type StudyOptions, useStudyOptions } from './options.ts'
-import { readPosition } from './reader.ts'
 import { keep, restore } from './saved.ts'
-import { Boards, canCut, cut, follow, grow, letter, pathTo, ROOT, type Tree, turnAt, twigAt } from './tree.ts'
+import { NO_THOUGHTS, Thinker, type Thoughts } from './thinker.ts'
+import {
+  annotate,
+  Boards,
+  canCut,
+  cut,
+  follow,
+  grow,
+  letter,
+  pathTo,
+  ROOT,
+  type Tree,
+  turnAt,
+  twigAt,
+} from './tree.ts'
 
 /** turns: цвета по очереди. B и W: всегда этот цвет. letter: буквы вместо камней. */
 export type Tool = 'turns' | Color | 'letter'
-export interface StudyState {
+export interface StudyState extends Thoughts {
   study: Study
   tree: Tree
   at: number
-  /** Откуда начали: сюда возвращает «К началу разбора». */
+  /** Откуда начали: сюда возвращает «К исходной позиции». */
   home: number
   tool: Tool
   /** Вырезку раскрыли до всей доски. */
   isWide: boolean
   /** Почему камень не встал. */
   refusal: Refusal | null
-  reading: { at: number; hasMoves: boolean; value: Reading } | null
-  isReading: boolean
-  hasFailed: boolean
+  /** Что было до «Стереть». Живёт до следующего действия. */
+  erased: { tree: Tree; at: number } | null
 }
-/** Пока ходы листают подряд, компьютер не дёргаем. */
-const CALM = 140
 const SAVE = 400
 
 export class StudySession {
   readonly use
   private readonly boards = new Boards()
-  private readonly readings = new Map<number, NonNullable<StudyState['reading']>>()
   /** Куда с развилки ходили в последний раз: «вперёд» ведёт туда же. */
   private readonly latest = new Map<number, number>()
-  private asking = new AbortController()
+  private readonly thinker: Thinker
   private saving: ReturnType<typeof setTimeout> | undefined
   private readonly unwatch: () => void
 
@@ -45,9 +53,13 @@ export class StudySession {
     const tree = restore(study)
     const home = pathTo(tree, tree.tip)[study.at - 1] ?? ROOT
     this.use = create<StudyState>(() => ({
-      ...{ study, tree, at: home, home, tool: 'turns', isWide: false, refusal: null },
-      ...{ reading: null, isReading: false, hasFailed: false },
+      ...{ study, tree, at: home, home, tool: 'turns', isWide: false, refusal: null, erased: null },
+      ...NO_THOUGHTS,
     }))
+    this.thinker = new Thinker(this.use, {
+      boardAt: (id) => this.boardAt(id),
+      turnAt: (id) => turnAt(this.now.tree, id),
+    })
     this.unwatch = useStudyOptions.subscribe((now, before) => {
       if (now.land !== before.land || now.best !== before.best) this.think()
     })
@@ -56,7 +68,7 @@ export class StudySession {
   /** Окно закрыли. */
   close(): void {
     this.unwatch()
-    this.asking.abort()
+    this.thinker.stop()
     clearTimeout(this.saving)
     this.save()
   }
@@ -79,6 +91,13 @@ export class StudySession {
     const { tool, tree, at } = this.now
     return tool === 'B' || tool === 'W' ? tool : turnAt(tree, at)
   }
+  /** Ветка, по которой сейчас ходят, от начала до конца. */
+  get line(): readonly number[] {
+    const { tree, at } = this.now
+    const line = [ROOT, ...pathTo(tree, at)]
+    for (let next = this.after(at); next !== undefined; next = this.after(next)) line.push(next)
+    return line
+  }
 
   /** В партии сделали ход или она кончилась. Кто смотрел на последний ход, увидит и новый. */
   follow(study: Study): void {
@@ -87,7 +106,7 @@ export class StudySession {
     const isSame = study.moves.length === before.moves.length
     const next = isSame ? tree : follow(tree, study.moves)
     const wasHome = home === tree.tip
-    this.use.setState({ study, tree: next, ...(wasHome && { home: next.tip }) })
+    this.use.setState({ study, tree: next, erased: null, ...(wasHome && { home: next.tip }) })
     // Ту же доску открыли с другого хода.
     if (isSame && study.at !== before.at) this.goTo(pathTo(next, next.tip)[study.at - 1] ?? ROOT)
     else if (at === tree.tip && at !== next.tip) this.goTo(next.tip)
@@ -98,7 +117,7 @@ export class StudySession {
 
   readonly press = (point: Point): void => {
     const { tool, tree, at } = this.now
-    if (tool === 'letter') return this.change({ tree: letter(tree, at, point) })
+    if (tool === 'letter') return this.change(letter(tree, at, point))
     const refusal = this.board.refusal(this.color, point)
     if (refusal) {
       knock(0.2)
@@ -109,19 +128,27 @@ export class StudySession {
   readonly play = (point: Point | null): void => {
     const { tree, at } = this.now
     const step = grow(tree, at, { color: this.color, point })
-    this.change({ tree: step.tree })
+    this.change(step.tree)
     this.goTo(step.at)
   }
-  private change(change: Pick<StudyState, 'tree'>): void {
-    this.use.setState(change)
+  /** Ходит компьютер. */
+  readonly answer = async (): Promise<void> => {
+    const { at } = this.now
+    const point = await this.thinker.bestMove()
+    if (point !== undefined && at === this.now.at) this.play(point)
+  }
+  readonly note = (text: string): void => this.change(annotate(this.now.tree, this.now.at, text))
+  private change(tree: Tree): void {
+    this.use.setState({ tree, erased: null })
     clearTimeout(this.saving)
     this.saving = setTimeout(() => this.save(), SAVE)
   }
   readonly goTo = (at: number): void => {
-    const { tree } = this.now
+    const { tree, hasGraph } = this.now
     for (const id of pathTo(tree, at)) this.latest.set(twigAt(tree, id).parent, id)
-    this.use.setState({ at, refusal: null })
+    this.use.setState({ at, refusal: null, erased: null })
     this.think()
+    if (hasGraph) this.thinker.count(this.line)
   }
   /** Следующий ход той ветки, где были в последний раз. */
   private after(at: number): number | undefined {
@@ -131,13 +158,9 @@ export class StudySession {
   }
   /** На сколько ходов уйти по своей ветке: Infinity ведёт в самый конец. */
   readonly step = (by: number): void => {
-    const { tree, at } = this.now
-    let to = at
-    for (let left = Math.abs(by); left > 0; left--) {
-      const next = by < 0 ? (to === ROOT ? undefined : twigAt(tree, to).parent) : this.after(to)
-      if (next === undefined) break
-      to = next
-    }
+    const { at } = this.now
+    const { line } = this
+    const to = line[Math.max(0, Math.min(line.length - 1, line.indexOf(at) + by))]!
     if (to !== at) this.goTo(to)
   }
   readonly beside = (by: 1 | -1): void => {
@@ -149,57 +172,30 @@ export class StudySession {
     if (!canCut(tree, at)) return
     const { parent } = twigAt(tree, at)
     const next = cut(tree, at)
-    this.change({ tree: next })
+    this.change(next)
     if (!next.twigs[home]) this.use.setState({ home: next.tip })
     this.goTo(parent)
+    this.use.setState({ erased: { tree, at } })
   }
+  readonly bringBack = (): void => {
+    const { erased } = this.now
+    if (!erased) return
+    this.change(erased.tree)
+    this.goTo(erased.at)
+  }
+
+  // Вид и помощь
+
   readonly pick = (tool: Tool): void => this.use.setState({ tool, refusal: null })
   readonly widen = (): void => this.use.setState(({ isWide }) => ({ isWide: !isWide }))
   readonly toggle = (name: 'land' | 'best' | 'numbers'): void => {
     const change: Partial<StudyOptions> = { [name]: !useStudyOptions.getState()[name] }
     setStudyOptions(change)
   }
-
-  // Оценка
-
-  /** Спрашивает компьютер о позиции, если его помощь разрешена и включена. */
-  readonly think = (): void => {
-    this.asking.abort()
-    const { study, at, tree } = this.now
-    const { land, best } = useStudyOptions.getState()
-    const withMoves = best && study.help === 'full'
-    if (study.help === 'own' || !(land || withMoves))
-      return this.use.setState({ reading: null, isReading: false, hasFailed: false })
-    const known = this.readings.get(at)
-    if (known && (known.hasMoves || !withMoves))
-      return this.use.setState({ reading: known, isReading: false, hasFailed: false })
-    this.use.setState({ isReading: true, hasFailed: false, ...(known && { reading: known }) })
-    const { signal } = (this.asking = new AbortController())
-    const position = { ...study, board: this.board, toMove: turnAt(tree, at) }
-    void this.ask(position, { at, withMoves, hasLand: !!known }, signal)
-  }
-  private async ask(
-    position: Parameters<typeof readPosition>[0],
-    { at, withMoves, hasLand }: { at: number; withMoves: boolean; hasLand: boolean },
-    signal: AbortSignal,
-  ): Promise<void> {
-    const look = async (hasMoves: boolean) => {
-      const reading = { at, hasMoves, value: await readPosition(position, hasMoves, signal) }
-      signal.throwIfAborted()
-      this.readings.set(at, reading)
-      this.use.setState({ reading })
-    }
-    try {
-      await new Promise((done) => setTimeout(done, CALM))
-      signal.throwIfAborted()
-      // Земля и счёт готовы раньше, чем сравнение ходов: показываем их сразу.
-      if (!hasLand) await look(false)
-      if (withMoves) await look(true)
-      this.use.setState({ isReading: false })
-    } catch (error) {
-      if (signal.aborted) return
-      reportError(error)
-      this.use.setState({ reading: null, isReading: false, hasFailed: true })
-    }
+  readonly think = (): void => this.thinker.think()
+  /** График счёта по всей ветке. */
+  readonly drawGraph = (): void => {
+    this.use.setState({ hasGraph: true, hasFailed: false })
+    this.thinker.count(this.line)
   }
 }

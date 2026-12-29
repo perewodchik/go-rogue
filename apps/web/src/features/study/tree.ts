@@ -10,6 +10,8 @@ export interface Twig {
   /** Ход самой партии: стереть его нельзя. */
   isGiven?: boolean
   letters?: Readonly<Record<Point, string>>
+  /** Что человек записал об этом ходе. */
+  note?: string
 }
 export interface Tree {
   setup: Position
@@ -102,10 +104,17 @@ export function letter(tree: Tree, id: number, point: Point): Tree {
   return free ? put(tree, id, { ...twig, letters: { ...rest, [point]: free } }) : tree
 }
 
+/** Заметка к ходу. Пустая стирается. */
+export function annotate(tree: Tree, id: number, text: string): Tree {
+  const { note: _, ...twig } = twigAt(tree, id)
+  return put(tree, id, text.trim() ? { ...twig, note: text } : twig)
+}
+
 /** Есть ли здесь что-то своё: чужую партию без веток хранить незачем. */
 export const isTouched = (tree: Tree): boolean =>
-  tree.twigs.some((twig, id) => twig && ((id !== ROOT && !twig.isGiven) || hasLetters(twig)))
-const hasLetters = ({ letters = {} }: Twig) => Object.keys(letters).length > 0
+  tree.twigs.some((twig, id) => twig && ((id !== ROOT && !twig.isGiven) || isNoted(twig)))
+/** Есть буквы или заметка. */
+export const isNoted = ({ letters = {}, note }: Twig): boolean => !!note || Object.keys(letters).length > 0
 
 /** Доски после каждого узла. Ходы узла не меняются, поэтому считаем каждую один раз. */
 export class Boards {

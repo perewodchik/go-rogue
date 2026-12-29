@@ -2,7 +2,20 @@ import { type Move, parseSgf, type Position } from '@tropa/go'
 import { expect, test } from 'vitest'
 import { besideOf, mapOf } from './map.ts'
 import { pack, resume, sgfOf, unpack } from './pack.ts'
-import { Boards, canCut, cut, follow, grow, isTouched, letter, pathTo, plant, ROOT, turnAt } from './tree.ts'
+import {
+  annotate,
+  Boards,
+  canCut,
+  cut,
+  follow,
+  grow,
+  isTouched,
+  letter,
+  pathTo,
+  plant,
+  ROOT,
+  turnAt,
+} from './tree.ts'
 
 const EMPTY: Position = { size: 9, black: [], white: [] }
 const line = (text: string): Move[] =>
@@ -106,6 +119,16 @@ test('сохранённое дерево возвращается тем же, 
   expect(back.twigs[packed.at]!.letters).toEqual({ aa: 'A' })
   expect(words(back, back.tip)).toEqual(words(tree, tree.tip))
   expect(unpack({ ...packed, twigs: ['7:Baa'] }, tree)).toBeNull()
+})
+
+test('заметка сохраняется, уходит в SGF, а пустая стирается', () => {
+  const tree = annotate(plant(EMPTY, 'B', game), 2, 'обе [стены] \\ слабые')
+  expect(isTouched(tree)).toBe(true)
+  const back = unpack(JSON.parse(JSON.stringify(pack(tree, 2))) as ReturnType<typeof pack>, tree)!
+  expect(back.twigs[2]!.note).toBe('обе [стены] \\ слабые')
+  expect(sgfOf(tree, null)).toContain('W[ce]C[обе [стены\\] \\\\ слабые];')
+  expect(parseSgf(sgfOf(tree, null)).moves).toEqual(game)
+  expect(isTouched(annotate(tree, 2, ' '))).toBe(false)
 })
 
 test('партия пошла дальше: ветки на месте. Под тем же именем новая партия: начинаем заново', () => {

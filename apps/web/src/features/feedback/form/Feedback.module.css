@@ -11,12 +11,13 @@
   --button: 0px;
 }
 
+/* Окно разбора встало на это место: кнопка отходит на --study-right или --study-left. */
 .opener {
   position: fixed;
-  right: var(--side);
+  right: calc(var(--side) + var(--study-right, 0px));
   bottom: var(--bottom);
   z-index: var(--z-feedback);
-  display: flex;
+  display: var(--study-opener, flex);
   align-items: center;
   justify-content: center;
   min-width: var(--button);
@@ -359,7 +360,7 @@
   .atTable .opener {
     bottom: 92px;
     right: auto;
-    left: var(--side);
+    left: calc(var(--side) + var(--study-left, 0px));
   }
 }
 
@@ -372,7 +373,7 @@
 /* Симуляция партии: слева от доски место есть только там, где стоят чаши. */
 .atSim .opener {
   right: auto;
-  left: var(--side);
+  left: calc(var(--side) + var(--study-left, 0px));
 }
 
 @media not ((min-width: 1240px) and (height > 560px) and (min-aspect-ratio: 8/5)) {

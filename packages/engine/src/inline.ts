@@ -32,10 +32,10 @@ export function createInlineEngine(options: Partial<Surroundings> = {}): Engine 
         })),
       }
     },
-    async read({ board, toMove, komi, width, only }, signal) {
+    async read({ board, toMove, komi, width, only, isQuick }, signal) {
       signal?.throwIfAborted()
       const places = only && new Set(only.map((point) => board.indexOf(point)))
-      const terms = { komi, width, ...(places && { only: places }) }
+      const terms = { komi, width, isQuick, ...(places && { only: places }) }
       const { moves, ...seen } = await readGrid(board.grid, sideOf(toMove), terms, world, signal)
       return { ...seen, moves: moves.map(({ move, lost }) => ({ point: board.pointOf(move)!, lost })) }
     },

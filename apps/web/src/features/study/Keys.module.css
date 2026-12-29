@@ -1,29 +1,40 @@
-.row {
+/* Кнопки собраны на плашках. Снаружи скругление 16, внутри 12, поле 4: так же, как у переключателей. */
+.moves {
   display: flex;
-  align-items: center;
+  flex: none;
+  gap: var(--s-8);
   justify-content: space-between;
-  gap: var(--s-2);
+  height: var(--moves);
+}
+
+.plate {
+  display: flex;
+  min-width: 0;
+  padding: var(--s-4);
+  border-radius: var(--r-16);
+  background: var(--paper2);
 }
 
 .key,
-.pass {
+.word {
   display: grid;
-  flex: 0 1 44px;
+  flex: none;
   place-items: center;
-  height: 44px;
-  border-radius: var(--r-16);
+  width: 36px;
+  height: 100%;
+  border-radius: var(--r-12);
 }
 
-.pass {
-  flex: none;
+.word {
+  width: auto;
   padding-inline: var(--s-10);
   font-weight: 800;
+  font-size: var(--t-small);
 }
 
-.key svg,
-.tools svg {
-  width: 24px;
-  height: 24px;
+.key svg {
+  width: 22px;
+  height: 22px;
 }
 
 .key[aria-disabled='true'] {
@@ -31,62 +42,24 @@
   cursor: default;
 }
 
-.key[aria-pressed='true'] {
-  background: var(--cloth);
-  color: var(--cloth-ink);
-}
-
 @media (hover: hover) {
-  .key:not([aria-disabled='true'], [aria-pressed='true']):hover,
-  .pass:hover {
-    background: var(--paper2);
+  .key:not([aria-disabled='true']):hover,
+  .word:hover {
+    background: var(--line);
   }
 }
 
-.tools {
-  --segment-pad: var(--s-6);
-  --segment-min: 38px;
-  --segment-height: 36px;
-}
-
-.tools button {
-  display: grid;
-  place-items: center;
-}
-
-.place {
-  flex: 1 0 64px;
+.where {
+  align-self: center;
+  width: 64px;
+  font-size: var(--t-small);
   text-align: center;
   white-space: nowrap;
 }
 
-.views {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--s-8);
-}
-
-.views button {
-  min-height: 44px;
-  padding: var(--s-6) var(--s-10);
-  border-radius: var(--r-16);
-  background: var(--paper2);
-  font-weight: 800;
-  line-height: 1.2;
-}
-
-.views button[aria-pressed='true'] {
-  background: var(--cloth);
-  color: var(--cloth-ink);
-}
-
-.views button:disabled {
-  color: var(--soft);
-  font-weight: 600;
-}
-
-@media (hover: hover) {
-  .views button:not(:disabled, [aria-pressed='true']):hover {
-    background: var(--line);
+/* Узкая панель: в начало и в конец ведут карта и клавиши Home и End. */
+@container (max-width: 351px) {
+  .plate:first-child .key:is(:first-child, :last-child) {
+    display: none;
   }
 }

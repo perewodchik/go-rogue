@@ -137,7 +137,7 @@ export function StudyBoard({ session }: { session: StudySession }) {
           if (point) session.press(point)
         }}
       >
-        <PlainBoard ref={setView} className={styles['canvas']} coords={coords} pad={28} />
+        <PlainBoard ref={setView} className={styles['canvas']} coords={coords} pad={56} />
       </div>
       <span className={styles['spoken']} aria-live="assertive">
         {cursor && pointText(cursor, size, session.board.at(cursor) ?? undefined)}

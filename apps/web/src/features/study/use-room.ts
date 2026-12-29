@@ -14,13 +14,25 @@ export function useRoom(): Room {
   return room
 }
 
-/** Открыли: клавиши слушает окно. Закрыли: фокус там, где был. */
+/** Открыли: клавиши слушает окно, даже если нажатая кнопка пропала. Закрыли: фокус там, где был. */
 export function useOwnFocus() {
   const place = useRef<HTMLElement>(null)
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null
-    place.current!.focus({ preventScroll: true })
-    return () => before?.focus({ preventScroll: true })
+    const frame = place.current!
+    const take = () => frame.focus({ preventScroll: true })
+    const onClick = ({ detail, target }: MouseEvent) =>
+      requestAnimationFrame(() => {
+        // Вкладку выбрали мышью: стрелки должны листать ходы, а не соседние вкладки.
+        const isChoice = detail > 0 && !!(target as Element).closest('[role="tab"], [role="radio"]')
+        if (isChoice || document.activeElement === document.body) take()
+      })
+    take()
+    frame.addEventListener('click', onClick)
+    return () => {
+      frame.removeEventListener('click', onClick)
+      before?.focus({ preventScroll: true })
+    }
   }, [])
   return place
 }

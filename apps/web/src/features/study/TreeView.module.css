@@ -1,12 +1,15 @@
 .tree {
-  max-height: 88px;
+  display: grid;
+  flex: 1 1 0;
+  align-content: safe center;
+  min-height: 0;
   padding: var(--s-4);
   overflow: auto;
   overscroll-behavior: contain;
   border-radius: var(--r-16);
   background: var(--paper2);
-  scrollbar-color: var(--line) transparent;
-  scrollbar-width: thin;
+  /* Полоса со стрелками съедала бы треть карты. Карта сама ставит свой ход в середину. */
+  scrollbar-width: none;
 }
 
 .tree svg {

@@ -177,6 +177,9 @@ const study = {
   ),
   home: drawn(24, 2.4, path('M4 11.5L12 5l8 6.5M6.5 10v9h11v-9')),
   crop: drawn(24, 2.4, path('M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5')),
+  fold: drawn(24, 2.8, path('M6 17h12')),
+  dock: drawn(24, 2.4, <rect x={4} y={5} width={16} height={14} rx={2.5} />, path('M14 5v14')),
+  download: drawn(24, 2.4, path('M12 4v11M7 10.5l5 5 5-5M5 20h14')),
 }
 
 /** Замечание. */

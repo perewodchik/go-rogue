@@ -25,13 +25,14 @@ export interface Position {
 }
 export async function readPosition(
   { board, toMove, komi, view }: Position,
-  withMoves: boolean,
+  how: { hasMoves: boolean; isQuick?: boolean },
   signal: AbortSignal,
 ): Promise<Reading> {
   const judge = await readingEngine()
   const only = isWhole(view) ? undefined : pointsOf(view)
-  const width = withMoves ? WIDTH : 0
-  const seen = await judge.read({ board, toMove, komi: komi ?? USUAL_KOMI, width, only }, signal)
+  const width = how.hasMoves ? WIDTH : 0
+  const { isQuick } = how
+  const seen = await judge.read({ board, toMove, komi: komi ?? USUAL_KOMI, width, only, isQuick }, signal)
   return komi === null ? { ...seen, lead: seen.lead + USUAL_KOMI } : seen
 }
 
