@@ -1,26 +1,21 @@
 // Одна задача за столом. Белые отвечают на любой ход: на верный самым упорным, на ошибку самым сильным.
-// Ошибку можно доиграть и увидеть, чем она кончится, или сразу вернуть ход.
-import {
-  type Diagram,
-  type LifeAnswer,
-  lifeAnswer,
-  lifeMoves,
-  type LifeProblem,
-  type LifeTurn,
-} from '@tropa/content'
+// Ошибку можно доиграть или сразу начать заново: удачная попытка засчитана целиком.
+import { type LifeAnswer, lifeAnswer, lifeMoves, type LifeProblem, type LifeTurn } from '@tropa/content'
 import { type Move, type Point, replay } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
-import type { ReactNode } from 'react'
 import type { Choice, Desk, SheetContent } from '../../table/index.ts'
+import { Corner, type Help } from './Corner.tsx'
+import { diagramOf } from './diagram.ts'
+import { SetProgress } from './SetProgress.tsx'
 import { goalText, hintText, KO_MASTER, lostText, mentorOf, missedText, solvedText } from './words.ts'
-
-export const diagramOf = ({ black, white }: LifeProblem): Diagram => ({
-  ...{ text: '', size: 19, black, white, moves: [], labels: {}, marks: [] },
-  part: true,
-})
 
 /** Столько белые думают перед ответом: видно, что это их ход, а не часть вашего. */
 const REPLY = 380
+
+/** После стольких неудачных попыток предлагают подсказку, а за ней и решение. */
+const PATIENCE = 5
+/** Сколько раз ошиблись в задаче. Помнит, пока открыта страница: можно уйти к соседней и вернуться. */
+const misses = new Map<number, number>()
 
 /** Что вышло из хода. isAside: он в стороне от боя, такой ответ заранее не посчитан. */
 type Played = LifeAnswer & { isAside?: true }
@@ -35,20 +30,22 @@ export class LifeTable {
   private readonly desk: Desk
   private readonly problem: LifeProblem
   private readonly turns: readonly LifeTurn[]
-  private readonly foot: () => ReactNode
+  /** Перейти к другой задаче. */
+  private readonly onPick: (n: number) => void
   private moves: Move[] = []
   /** Последнее положение, где всё ещё верно. */
   private safe: Stop = { at: 0, count: 0 }
   private at = 0
   private isLost = false
-  /** Решили сами: без ошибок, подсказок и показа. */
+  private isHinted = false
+  /** Решили сами: готового решения не смотрели. Ошибки до этого не в счёт. */
   isClean = true
 
-  constructor(desk: Desk, problem: LifeProblem, turns: readonly LifeTurn[], foot: () => ReactNode) {
+  constructor(desk: Desk, problem: LifeProblem, turns: readonly LifeTurn[], onPick: (n: number) => void) {
     this.desk = desk
     this.problem = problem
     this.turns = turns
-    this.foot = foot
+    this.onPick = onPick
   }
 
   /** Решает до конца. Возвращает последний ответ: по нему видно, чем кончилось. */
@@ -57,25 +54,20 @@ export class LifeTable {
     const { t } = i18n.now
     desk.table.lay(diagramOf(this.problem))
     let note: Pick<SheetContent, 'note' | 'tone'> = {}
-    let isHinted = false
     for (;;) {
       const chosen = await this.ask({
         ...note,
-        act: this.isLost ? t('Доиграйте или верните ход') : t('Ход чёрных'),
+        act: this.isLost ? t('Доиграйте или начните заново') : t('Ход чёрных'),
         stone: 'B',
-        links: this.isLost
-          ? [{ choice: 'show', label: t('Показать решение'), icon: 'play' }]
-          : [{ choice: 'hint', label: isHinted ? t('Показать решение') : t('Подсказка'), icon: 'play' }],
-        ...(this.isLost && { go: t('Вернуть ход') }),
+        ...(this.isLost && { go: t('Заново') }),
       })
       if (chosen === 'go') {
-        this.back()
+        this.restart()
         note = {}
         continue
       }
-      if (chosen === 'hint' && !isHinted) {
-        isHinted = true
-        this.isClean = false
+      if (chosen === 'hint') {
+        this.hint()
         note = { note: hintText(this.problem) }
         continue
       }
@@ -88,9 +80,11 @@ export class LifeTable {
         continue
       }
       if (done.end) {
-        if ((await this.tellLost(done)) === 'show') return this.show()
-        this.back()
-        note = {}
+        const wish = await this.tellLost(done)
+        if (wish === 'show') return this.show()
+        note = wish === 'hint' ? { note: hintText(this.problem) } : {}
+        if (wish === 'hint') this.hint()
+        else this.restart()
         continue
       }
       note = { note: missedText(this.missed(done)), tone: 'bad' }
@@ -108,7 +102,7 @@ export class LifeTable {
     const answer = this.answerTo(point)
     if (!answer.good && !this.isLost) {
       this.isLost = true
-      this.isClean = false
+      misses.set(this.problem.n, (misses.get(this.problem.n) ?? 0) + 1)
     }
     await table.put(point, 'B')
     this.moves.push({ color: 'B', point })
@@ -146,6 +140,16 @@ export class LifeTable {
     table.territory({ B: [], W: [], [color]: eyes.flat() })
   }
 
+  /** Подсказка про первый ход: если уже ошиблись, задача встаёт в начало. */
+  private hint(): void {
+    this.isHinted = true
+    if (this.isLost) this.restart()
+  }
+  /** Задача с самого начала. */
+  private restart(): void {
+    this.safe = { at: 0, count: 0 }
+    this.back()
+  }
   /** Возвращает доску туда, где ещё не ошиблись. */
   private back(): void {
     const { at, count } = this.safe
@@ -162,7 +166,7 @@ export class LifeTable {
     const { t } = i18n.now
     this.isClean = false
     this.back()
-    desk.say({ ...this.head(), act: t('Смотрите на доску'), foot: this.foot })
+    desk.say({ ...this.head(true), act: t('Смотрите на доску') })
     for (;;) {
       await desk.sleep(REPLY * 2)
       const [point] = lifeMoves(this.turns[this.at]!)
@@ -178,12 +182,10 @@ export class LifeTable {
       ...this.head(),
       ...(isKo && { mentor: { who: KO_MASTER } }),
       note: answer.isAside
-        ? t('Этот ход в стороне от боя. Вернитесь и попробуйте ближе к группе.')
+        ? t('Этот ход в стороне от боя. Начните заново и попробуйте ближе к группе.')
         : lostText(this.missed(answer)),
       tone: 'bad',
-      foot: this.foot,
-      links: [{ choice: 'show', label: t('Показать решение'), icon: 'play' }],
-      go: t('Вернуть ход'),
+      go: t('Заново'),
     })
   }
   private missed(answer: LifeAnswer) {
@@ -191,8 +193,17 @@ export class LifeTable {
     return { problem: this.problem, answer, captured: this.captured, isShared }
   }
 
-  private head(): SheetContent {
-    return { mentor: { who: mentorOf(this.problem) }, title: goalText(this.problem), pinned: true }
+  /** isOver: помощь уже ни к чему, справа от имени только номер. */
+  private head(isOver = false): SheetContent {
+    const { n } = this.problem
+    const isStuck = !isOver && (misses.get(n) ?? 0) >= PATIENCE
+    const help: Help | null = isStuck ? (this.isHinted ? 'show' : 'hint') : null
+    return {
+      mentor: { who: mentorOf(this.problem) },
+      top: <Corner n={n} help={help} onHelp={(help) => this.desk.choose(help)} onPick={this.onPick} />,
+      title: goalText(this.problem),
+      pinned: true,
+    }
   }
   /** Ждёт ход или кнопку. */
   private async ask(content: SheetContent): Promise<Choice | { point: Point }> {
@@ -206,7 +217,7 @@ export class LifeTable {
     // Нажали кнопку: доску больше не ждём, и это не ошибка.
     tapped.catch(() => {})
     try {
-      return await Promise.race([desk.ask({ ...this.head(), foot: this.foot, ...content }), tapped])
+      return await Promise.race([desk.ask({ ...this.head(), ...content }), tapped])
     } finally {
       pressed.abort()
     }
@@ -217,11 +228,14 @@ export class LifeTable {
     const { t } = i18n.now
     const { title, note } = solvedText(this.problem, answer)
     const isKo = answer.end === 'ko'
+    misses.delete(this.problem.n)
     return this.desk.ask({
-      ...this.head(),
+      ...this.head(true),
       ...(isKo && { mentor: { who: KO_MASTER } }),
-      ...{ title, note, go, tone: 'ok', onward: true, foot: this.foot },
-      alt: t('Ещё раз'),
+      ...{ title, note, go, tone: 'ok', onward: true },
+      foot: () => <SetProgress at={this.problem.n} />,
+      // Посмотрели решение: самое время повторить самому.
+      ...(!this.isClean && { alt: t('Ещё раз') }),
     })
   }
 }

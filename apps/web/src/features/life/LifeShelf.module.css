@@ -1,4 +1,5 @@
 .card {
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -14,32 +15,32 @@
   font: 800 var(--t-title-m) / 1.2 var(--font-display);
 }
 
+/* Ссылка в заголовке растянута на всю карточку, кнопка лежит поверх неё. */
 .words a {
   text-decoration: none;
 }
 
-.words a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.words a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-24);
+}
+
+.card > button {
+  position: relative;
+}
+
+@media (hover: hover) {
+  .words a:hover::after {
+    box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
+  }
 }
 
 .words p {
-  margin-top: var(--s-6);
+  margin: var(--s-6) 0 var(--s-14);
   font-size: var(--t-ui);
   line-height: 1.4;
-}
-
-.progress {
-  display: grid;
-  gap: var(--s-8);
-  max-width: 420px;
-  margin-top: var(--s-14);
-}
-
-.progress small {
-  color: var(--soft);
-  font-size: var(--t-small);
-  font-weight: 700;
 }
 
 @media (max-width: 760px) {

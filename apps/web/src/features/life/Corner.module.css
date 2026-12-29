@@ -1,0 +1,53 @@
+/* Стрелка у края стоит вровень с листом: её поле выходит за край. */
+.number {
+  display: flex;
+  align-items: center;
+  margin-right: calc(-1 * var(--s-12));
+  color: var(--soft);
+  font: 800 var(--t-ui) / 1.2 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.number button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  border-radius: var(--r-12);
+}
+
+.number button:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.number button:disabled {
+  opacity: 0.3;
+}
+
+.number svg {
+  width: 20px;
+  height: 20px;
+}
+
+.help {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-6);
+  min-height: 44px;
+  padding: var(--s-8) var(--s-14) var(--s-8) var(--s-10);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+  font-size: var(--t-ui);
+  font-weight: 800;
+}
+
+.help:hover {
+  box-shadow: inset 0 0 0 var(--ring-2) var(--line);
+}
+
+.help svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}

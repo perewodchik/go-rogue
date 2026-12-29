@@ -1,4 +1,4 @@
-// Сборник «Жизнь и смерть»: список десятками, ответы белых, ошибка до конца, номера под заданием.
+// Сборник «Жизнь и смерть»: серии по двенадцать, ответы белых, ошибка до конца, подсказка, шаг к соседней.
 import type { Page } from '@playwright/test'
 import { lifeMoves, lifeProblems, loadLifeAnswers } from '../../packages/content/src/index.ts'
 import { expect, test } from '../support/fixtures.ts'
@@ -36,85 +36,90 @@ async function solve(table: Table, n: number): Promise<void> {
 }
 /** Ошибка, после которой ещё можно играть. */
 const mistakeOf = (n: number) =>
-  Object.entries(answers.get(n)![0]!)
-    .find(([points, { good, next, reply }]) => !good && reply && next !== undefined && points !== 'else')![0]
-    .split(' ')[0]!
+  Object.entries(answers.get(n)?.[0] ?? {})
+    .find(([points, { good, next, reply }]) => !good && reply && next !== undefined && points !== 'else')?.[0]
+    .split(' ')[0]
+/** Номер задачи справа от имени. */
+const numberOn = (table: Table, n: number) => table.sheet.getByText(`Задача ${n}`, { exact: true })
 const isWide = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
 
-test('З-10 сборник виден в «Задачах», раскрыта одна десятка', async ({ open }) => {
+test('З-10 сборник виден в «Задачах», вся карточка ведёт в него, раскрыта одна серия', async ({ open }) => {
   const page = await open({ hash: 'drills', state: progressAt(3, 1) })
-  await page.getByRole('link', { name: 'Задачи на жизнь и смерть' }).click()
-  await expect(page.getByText('Решено 0 из 98')).toBeVisible()
-  await expect(page.getByRole('button', { name: /^Задача \d+, не решена/ })).toHaveCount(10)
-  await page.getByRole('button', { name: /^Задачи 11–20/ }).click()
-  await expect(page.getByRole('button', { name: /^Задача 11, / })).toBeVisible()
+  const card = page.locator('section', { has: page.getByRole('link', { name: 'Задачи на жизнь и смерть' }) })
+  await card.last().click({ position: { x: 40, y: 60 } })
+  await expect(page.getByText('Серия 1–12: 0 из 12')).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Задача \d+, не решена/ })).toHaveCount(12)
+  await page.getByRole('button', { name: /^Задачи 13–24/ }).click()
+  await expect(page.getByRole('button', { name: /^Задача 13, / })).toBeVisible()
   await expect(page.getByRole('button', { name: /^Задача 1, / })).toBeHidden()
-  await page.getByRole('button', { name: /^Задачи 41–50/ }).click()
-  await expect(page.getByRole('button', { name: /^Задачи 41–50/ })).toBeInViewport()
+  await page.getByRole('button', { name: /^Задачи 37–48/ }).click()
+  await expect(page.getByRole('button', { name: /^Задачи 37–48/ })).toBeInViewport()
 })
 
-test('З-11 решена с первого раза: отметка и следующая задача', async ({ open }) => {
+test('З-11 решена: отметка, прогресс серии и следующая задача', async ({ open }) => {
   const page = await open({ hash: LIST, state: progressAt(3, 1), hurry })
   await page.getByRole('button', { name: 'Начать с первой' }).click()
   const table = new Table(page)
   await solve(table, 1)
+  await expect(table.sheet.getByText('Серия 1–12: 1 из 12')).toBeVisible()
   await table.button('Дальше').click()
-  await expect(table.sheet.getByRole('button', { name: 'Задача 1, решена с первого раза' })).toBeVisible()
-  await expect(table.sheet.getByRole('button', { name: /^Задача 2,/ })).toHaveAttribute(
-    'aria-current',
-    'true',
-  )
+  await expect(numberOn(table, 2)).toBeVisible()
   expect((await savedIn(page))['read']).toMatchObject({ 'life/1': 1, 'life/1/clean': 1 })
+  await page.getByRole('button', { name: 'Список' }).click()
+  await expect(page.getByRole('button', { name: 'Задача 1, решена', exact: true })).toBeVisible()
 })
 
-test('З-12 на ошибку белые отвечают, ход возвращают и решают', async ({ open }) => {
-  const n = lifeProblems.find((problem) => {
-    const first = Object.entries(answers.get(problem.n)![0]!)
-    return first.some(
-      ([points, { good, next, reply }]) => !good && reply && next !== undefined && points !== 'else',
-    )
-  })!.n
+test('З-12 на ошибку белые отвечают, начинают заново, и задача засчитана', async ({ open }) => {
+  const { n } = lifeProblems.find((problem) => mistakeOf(problem.n))!
   const page = await open({ hash: LIST, state: progressAt(3, 1), hurry })
   await page.getByRole('button', { name: new RegExp(`^Задача ${n},`) }).click()
   const table = new Table(page)
-  await table.tap(mistakeOf(n))
-  await expect(table.sheet.getByText('Доиграйте или верните ход')).toBeVisible()
-  await table.button('Вернуть ход').click()
+  await awaitTurn(table)
+  await table.tap(mistakeOf(n)!)
+  await expect(table.sheet.getByText('Доиграйте или начните заново')).toBeVisible()
+  await table.button('Заново').click()
   await solve(table, n)
-  await table.button('Дальше').click()
-  await expect(table.sheet.getByRole('button', { name: `Задача ${n}, решена не сразу` })).toBeVisible()
+  await expect(table.button('Дальше')).toBeVisible()
+  expect((await savedIn(page))['read']).toMatchObject({ [`life/${n}/clean`]: 1 })
 })
 
-test('З-12 решение показывают на доске, задача не засчитана как решённая сразу', async ({ open }) => {
+test('З-12 подсказка и решение после пяти ошибок, справа от имени', async ({ open }) => {
   const page = await open({ hash: LIST, state: progressAt(3, 1), hurry })
-  await page.getByRole('button', { name: 'Начать с первой' }).click()
+  await page.getByRole('button', { name: /^Задача 1,/ }).click()
   const table = new Table(page)
+  const wrong = Object.entries(answers.get(1)![0]!)
+    .find(([points, { good, reply }]) => !good && reply && points !== 'else')![0]
+    .split(' ')[0]!
+  for (let miss = 1; miss <= 5; miss++) {
+    await expect(numberOn(table, 1)).toBeVisible()
+    await awaitTurn(table)
+    await table.tap(wrong)
+    await expect(table.button('Заново')).toBeVisible()
+    await expect(table.button('Подсказка')).toHaveCount(miss < 5 ? 0 : 1)
+    if (miss < 5) await table.button('Заново').click()
+  }
   await table.button('Подсказка').click()
+  await expect(table.sheet.getByText('Ход чёрных', { exact: true })).toBeVisible()
   await table.button('Показать решение').click()
   await expect(table.button('Дальше')).toBeVisible()
   expect((await savedIn(page))['read']).not.toHaveProperty(['life/1/clean'])
 })
 
-test('З-13 по номерам ходят в любую сторону, у десятки есть итог', async ({ open }) => {
-  const done = Array.from({ length: 9 }, (_, i) => `life/${i + 1}`)
+test('З-13 стрелки у номера ведут к соседним задачам, у серии есть итог', async ({ open }) => {
+  const done = Array.from({ length: 11 }, (_, i) => `life/${i + 1}`)
   const page = await open({ hash: LIST, state: readWith(done), hurry })
-  await page.getByRole('button', { name: 'Продолжить с задачи 10' }).click()
+  await page.getByRole('button', { name: 'Продолжить с задачи 12' }).click()
   const table = new Table(page)
-  await table.sheet.getByRole('button', { name: /^Задача 3,/ }).click()
-  await expect(table.sheet.getByRole('button', { name: /^Задача 3,/ })).toHaveAttribute(
-    'aria-current',
-    'true',
-  )
-  await table.sheet.getByRole('button', { name: /^Задача 10,/ }).click()
-  await solve(table, 10)
-  await table.button('Итог десятки').click()
-  await expect(table.sheet.getByRole('heading', { name: 'Десятка решена!' })).toBeVisible()
-  await table.button('Следующая десятка').click()
-  await expect(table.sheet.getByRole('button', { name: /^Задача 11,/ })).toHaveAttribute(
-    'aria-current',
-    'true',
-  )
+  await table.button('Предыдущая задача').click()
+  await expect(numberOn(table, 11)).toBeVisible()
+  await table.button('Следующая задача').click()
+  await expect(numberOn(table, 12)).toBeVisible()
+  await solve(table, 12)
+  await table.button('Итог серии').click()
+  await expect(table.sheet.getByRole('heading', { name: 'Серия решена!' })).toBeVisible()
+  await table.button('Следующая серия').click()
+  await expect(numberOn(table, 13)).toBeVisible()
 })
 
 test('З-14 на месте 63-й заглушка, после 62-й идёт 64-я', async ({ open }) => {
@@ -124,13 +129,11 @@ test('З-14 на месте 63-й заглушка, после 62-й идёт 64
   await expect(page.getByRole('button', { name: /^Задача 63,/ })).toHaveCount(0)
   await page.getByRole('button', { name: 'Продолжить с задачи 62' }).click()
   const table = new Table(page)
-  await expect(table.sheet.getByRole('img', { name: 'Задачи 63 пока нет' })).toBeVisible()
   await solve(table, 62)
   await table.button('Дальше').click()
-  await expect(table.sheet.getByRole('button', { name: /^Задача 64,/ })).toHaveAttribute(
-    'aria-current',
-    'true',
-  )
+  await expect(numberOn(table, 64)).toBeVisible()
+  await table.button('Предыдущая задача').click()
+  await expect(numberOn(table, 62)).toBeVisible()
 })
 
 for (const [width, height] of [
@@ -143,7 +146,6 @@ for (const [width, height] of [
     expect(await isWide(page)).toBe(false)
     await page.getByRole('button', { name: 'Начать с первой' }).click()
     const table = new Table(page)
-    await expect(table.button('Подсказка')).toBeInViewport()
-    await expect(table.sheet.getByRole('button', { name: /^Задача 10,/ })).toBeInViewport()
+    await expect(numberOn(table, 1)).toBeInViewport({ ratio: 1 })
     expect(await isWide(page)).toBe(false)
   })

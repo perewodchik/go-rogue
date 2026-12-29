@@ -80,7 +80,7 @@ interface SavedState {
 | `/book/manual`, `/book/manual/c<часть>`, `/book/manual/<страница>` | Учебник |
 | `/drills` | Задачи |
 | `/drills/course`, `/drills/course/<занятие>` | Курс «Первые 20 ходов»: оглавление и занятие. Пройденное лежит в `read` под ключом `course/<занятие>` |
-| `/drills/life` | Сборник «Жизнь и смерть». Решённое лежит в `read`: `life/<номер>`, а решённое без ошибок и подсказок ещё и `life/<номер>/clean` |
+| `/drills/life` | Сборник «Жизнь и смерть». Решённое лежит в `read`: `life/<номер>`, а решённое без показа решения ещё и `life/<номер>/clean` |
 | `/play`, `/play/friend`, `/play/live`, `/play/fox` | Играть |
 | `/dev`, `/dev/design/<страница>`, `/dev/bots` | Разработка: каталог дизайн-системы и турнир ботов. Без отладки ведёт на тропу. Сюда же ведёт прежний `/play/bots` |
 | `/me`, `/me/games`, `/me/games/<вид>`, `/me/skills`, `/me/studio`, `/me/settings` | Аккаунт. Прежний адрес мастерской `#studio` ведёт в `/me/studio` |
