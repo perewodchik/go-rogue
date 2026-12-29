@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { LookPicker } from './LookPicker.tsx'
 import { LookSwitches } from './LookSwitches.tsx'
 import styles from './LookTray.module.css'
+import { TonePicker } from './TonePicker.tsx'
 
 const SWITCHES = ['coords', 'light', 'land', 'sound'] as const
 /** В уроке территорию не спрятать: по ней учат. */
@@ -21,6 +22,10 @@ export function LookTray({ teaches, onClose }: { teaches?: boolean; onClose(): v
         <Segmented tabs label={t('Вид')} options={tabs} value={kind} onChange={setKind} />
         <Button onClick={onClose}>{t('Готово')}</Button>
       </header>
+      <div className={styles['tone']}>
+        <b>{t('Тема')}</b>
+        <TonePicker />
+      </div>
       <LookPicker compact kind={kind} label={names[kind]} />
       <LookSwitches only={teaches ? IN_LESSON : SWITCHES} className={styles['switches']} />
     </div>

@@ -11,7 +11,7 @@ const art = resolve(here, '../../apps/web/public/art')
 const list = resolve(here, '../../packages/content/src/painted.json')
 
 /** Кожа почти того же цвета, что фон: с обычным допуском вместе с фоном уходило бы лицо. */
-const CLOSE = { viktor: 22, lin: 18 }
+const CLOSE = { viktor: 22, lin: 18, kei: 18, 'hero-a': 22 }
 
 /** Выполняется в браузере: картинка в webp нужных размеров. */
 async function convert({ data, portrait, sizes, near: limit }) {

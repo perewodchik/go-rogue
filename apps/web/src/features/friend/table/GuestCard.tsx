@@ -2,7 +2,7 @@ import { heroes, type HeroId } from '@tropa/content'
 import { otherColor } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
 import type { GameView } from '@tropa/protocol'
-import { Button, Chips, NoteBox, TextInput } from '@tropa/ui'
+import { Button, Chips, cx, NoteBox, TextInput } from '@tropa/ui'
 import { type CSSProperties, type FormEvent, useState } from 'react'
 import { useStore } from 'zustand'
 import { artUrl, chosenName, seatName, useAccount } from '../../../model/index.ts'
@@ -37,14 +37,14 @@ export function GuestCard({ session }: { session: FriendSession }) {
     setBusy(false)
   }
   return (
-    <PairSheet tall className={sheet['guest']}>
-      <div className={sheet['inside']}>
-        <form className={styles['hello']} onSubmit={(event) => void sit(event)}>
-          <Host game={game} />
-          <LangPicker className={styles['langs']} />
-          <MyColor color={game.color} />
-          <Chips items={termsText({ ...game, clock: game.clock?.kind ?? 'none' }, i18n)} />
-          {isGuest && (
+    <PairSheet className={cx(sheet['card'], sheet['guest'])}>
+      <form className={styles['hello']} data-lobby onSubmit={(event) => void sit(event)}>
+        <Host game={game} />
+        <LangPicker className={styles['langs']} />
+        <MyColor color={game.color} />
+        <Chips items={termsText({ ...game, clock: game.clock?.kind ?? 'none' }, i18n)} />
+        {isGuest && (
+          <div className={styles['who']}>
             <label className={styles['name']}>
               <span>{t('Как вас называть')}</span>
               <TextInput
@@ -55,27 +55,25 @@ export function GuestCard({ session }: { session: FriendSession }) {
                 onChange={(event) => setName((typed = event.target.value))}
               />
             </label>
-          )}
-          {flaw && (
-            <NoteBox small tone="bad" role="alert">
-              {flaw}
-            </NoteBox>
-          )}
-          <SheetEnd>
-            <Button type="submit" variant="primary" wide disabled={isBusy}>
-              {t('Сесть за доску')}
-            </Button>
-          </SheetEnd>
-          {isGuest && (
             <p className={styles['login']}>
               {t('Аккаунт не нужен. Если он есть, войдите сначала, и партия попадёт в историю.')}{' '}
               <button type="button" onClick={() => loginThenGame(session.id)}>
                 {t('Войти')}
               </button>
             </p>
-          )}
-        </form>
-      </div>
+          </div>
+        )}
+        {flaw && (
+          <NoteBox small tone="bad" role="alert">
+            {flaw}
+          </NoteBox>
+        )}
+        <SheetEnd>
+          <Button type="submit" variant="primary" wide disabled={isBusy}>
+            {t('Сесть за доску')}
+          </Button>
+        </SheetEnd>
+      </form>
     </PairSheet>
   )
 }

@@ -19,26 +19,23 @@ export function HostCard({ session, onLeave }: { session: FriendSession; onLeave
     onLeave()
   }
   return (
-    <PairSheet tall>
-      <div />
-      <div className={sheet['inside']}>
-        <div className={styles['host']}>
-          <Waiting>
-            <h2>{game.again ? t('Ждём соперника') : t('Ждём друга')}</h2>
-          </Waiting>
-          <p>
-            {game.again
-              ? t('Приглашение уже на экране у соперника. Если страница закрыта, отправьте ссылку.')
-              : t('Отправьте ссылку. Кто первым сядет за доску, тот и сыграет.')}
-          </p>
-          <Chips items={termsText({ ...game, clock: game.clock?.kind ?? 'none' }, i18n)} />
-          <LinkBox id={game.id} />
-          <SheetEnd>
-            <Button disabled={isBusy} onClick={() => void cancel()}>
-              {t('Отменить приглашение')}
-            </Button>
-          </SheetEnd>
-        </div>
+    <PairSheet className={sheet['card']}>
+      <div className={styles['host']}>
+        <Waiting>
+          <h2>{game.again ? t('Ждём соперника') : t('Ждём друга')}</h2>
+        </Waiting>
+        <p>
+          {game.again
+            ? t('Приглашение уже на экране у соперника. Если страница закрыта, отправьте ссылку.')
+            : t('Отправьте ссылку. Кто первым сядет за доску, тот и сыграет.')}
+        </p>
+        <Chips items={termsText({ ...game, clock: game.clock?.kind ?? 'none' }, i18n)} />
+        <LinkBox id={game.id} />
+        <SheetEnd>
+          <Button disabled={isBusy} onClick={() => void cancel()}>
+            {t('Отменить приглашение')}
+          </Button>
+        </SheetEnd>
       </div>
     </PairSheet>
   )

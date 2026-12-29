@@ -63,7 +63,7 @@
   flex: none;
   width: 56px;
   height: 38px;
-  border-radius: var(--r-10);
+  border-radius: var(--r-12);
   object-fit: cover;
 }
 

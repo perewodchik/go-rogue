@@ -1,7 +1,6 @@
-.inside {
-  display: flex;
-  flex: 1 0 auto;
-  flex-direction: column;
+/* Карточка ожидания и приглашения занимает ровно столько места, сколько в ней слов. */
+.card.card {
+  min-height: 0;
 }
 
 /* Имя и портрет хозяина начинаются от самого края. */
@@ -9,8 +8,15 @@
   padding-top: 0;
 }
 
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .card.card {
+    bottom: auto;
+    max-height: calc(100% - var(--bar) - var(--side) * 1.036 - 12px - var(--low));
+  }
+}
+
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
   .guest.guest.guest {
-    padding-block: 0;
+    padding-block: var(--s-16);
   }
 }

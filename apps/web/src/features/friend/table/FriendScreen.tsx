@@ -85,14 +85,11 @@ function FriendGame({ desk, session, leave, onLook }: FriendGameProps) {
 function Full() {
   const { t } = useI18n()
   return (
-    <PairSheet tall>
-      <div />
-      <div className={styles['inside']}>
-        <SheetText>
-          <h2>{t('Место занято')}</h2>
-          <p>{t('Эта партия для другого игрока. Когда она начнётся, доска появится здесь.')}</p>
-        </SheetText>
-      </div>
+    <PairSheet className={styles['card']}>
+      <SheetText>
+        <h2>{t('Место занято')}</h2>
+        <p>{t('Эта партия для другого игрока. Когда она начнётся, доска появится здесь.')}</p>
+      </SheetText>
     </PairSheet>
   )
 }

@@ -10,7 +10,6 @@ import book from '../Book.module.css'
 import { colorOf, giverOf } from '../notes/collected.ts'
 import { remainingAt } from '../notes/remaining.ts'
 import { framesOf } from '../player/frames.ts'
-import { LIGHT_PAPER } from './Themed.tsx'
 import styles from './NoteCard.module.css'
 
 /** Карточка записки: рисунок или слова того, кто отдал, под ними название. */
@@ -22,8 +21,7 @@ export function NoteCard(props: { note: Note; isFresh: boolean; onOpen(note: Not
     <button
       type="button"
       className={styles['card']}
-      data-tone="light"
-      style={{ ...LIGHT_PAPER, '--c': colorOf(note) } as CSSProperties}
+      style={{ '--c': colorOf(note) } as CSSProperties}
       data-note={note.id}
       onClick={() => onOpen(note)}
     >

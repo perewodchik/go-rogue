@@ -36,6 +36,20 @@
   background: var(--paper);
 }
 
+.tone {
+  --segment-pad: var(--s-10);
+  --segment-height: 36px;
+  --segment-font: var(--t-small);
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-8);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
 .switches {
   margin-top: auto;
   padding-top: var(--s-10);

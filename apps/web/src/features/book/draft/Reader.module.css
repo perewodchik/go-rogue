@@ -1,4 +1,4 @@
-/* Один белый лист записки прямо на фоне страницы и кнопки перехода под ним. */
+/* Один лист записки прямо на фоне страницы и кнопки перехода под ним. */
 .frame {
   display: grid;
   gap: var(--s-16);
@@ -52,7 +52,7 @@
 .wide {
   display: grid;
   grid-template-columns: minmax(300px, 440px) minmax(0, 1fr);
-  gap: var(--s-36);
+  gap: var(--s-32);
   align-items: start;
 }
 
@@ -111,6 +111,10 @@
   padding: var(--s-12) var(--s-16);
   border-radius: var(--r-16);
   background: color-mix(in srgb, var(--c), var(--paper) 78%);
+}
+
+[data-tone='dark'] .quote {
+  background: color-mix(in srgb, var(--c), var(--paper) 90%);
 }
 
 .quote > div {
@@ -240,7 +244,7 @@
   box-shadow: 0 var(--lift-1) 0 var(--accent-2);
 }
 
-@media (max-width: 960px) {
+@media (max-width: 980px) {
   .wide {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s-24);

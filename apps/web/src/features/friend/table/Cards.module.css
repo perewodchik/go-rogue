@@ -1,9 +1,8 @@
 .hello,
 .host {
   display: flex;
-  flex: 1;
   flex-direction: column;
-  gap: var(--s-16);
+  gap: var(--s-14);
 }
 
 .hello {
@@ -13,9 +12,8 @@
 /* Кто зовёт. */
 .foe {
   position: relative;
-  flex: 1 1 200px;
-  min-height: 190px;
-  max-height: 420px;
+  flex: none;
+  height: 204px;
   margin: 0 calc(var(--pad) * -1);
   overflow: hidden;
   border-radius: var(--r-28) var(--r-28) 0 0;
@@ -24,18 +22,18 @@
 
 .foe img {
   position: absolute;
-  bottom: 0;
+  bottom: 70px;
   left: 50%;
   max-width: none;
-  height: calc(100% - 78px);
+  height: 126px;
   transform: translateX(-50%);
 }
 
 .foe figcaption {
   position: absolute;
   inset: auto 0 0;
-  min-height: 78px;
-  padding: var(--s-14) var(--pad) 0;
+  min-height: 70px;
+  padding: var(--s-12) var(--pad) 0;
   overflow: hidden;
   background: var(--paper);
   font: 800 var(--t-title-m) / 1.15 var(--font-display);
@@ -51,7 +49,7 @@
 
 .langs {
   position: absolute;
-  top: 18px;
+  top: var(--s-14);
   right: 0;
 }
 
@@ -63,7 +61,12 @@
 .color {
   display: flex;
   align-items: center;
-  gap: var(--s-12);
+  gap: var(--s-10);
+}
+
+.who {
+  display: grid;
+  gap: var(--s-6);
 }
 
 .name {
@@ -72,19 +75,14 @@
   font-weight: 700;
 }
 
-.hello > :has(> [type='submit']) {
-  padding-bottom: var(--s-6);
-}
-
-.hello > :has(> [type='submit']):last-child {
-  margin-bottom: var(--s-32);
+.hello > :last-child {
+  padding-bottom: var(--s-4);
 }
 
 .login {
-  padding-right: 46px;
   color: var(--soft);
-  font-size: var(--t-small);
-  line-height: 1.4;
+  font-size: var(--t-caption);
+  line-height: 1.35;
 }
 
 .login button {
@@ -98,37 +96,78 @@
   color: var(--ink);
 }
 
-.host > :last-child {
-  padding-bottom: var(--s-40);
-}
-
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
   .hello {
     display: grid;
-    grid-template-columns: 280px 1fr;
-    align-content: center;
-    gap: var(--s-12) var(--s-24);
+    grid-template-columns: 224px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s-10) var(--s-20);
+  }
+
+  .hello > :not(.foe, .langs, .color) {
+    grid-column: 2 / 4;
   }
 
   .foe {
-    grid-row: 1 / 9;
-    max-height: none;
-    margin: 0 0 0 calc(var(--pad) * -1);
+    grid-row: 1 / 7;
+    grid-column: 1;
+    align-self: stretch;
+    height: auto;
+    min-height: 220px;
+    margin: calc(-1 * var(--s-16)) 0 calc(-1 * var(--s-16)) calc(var(--pad) * -1);
     border-radius: var(--r-28) 0 0 var(--r-28);
   }
 
   .foe figcaption {
-    padding-bottom: var(--s-16);
+    position: relative;
+    inset: auto;
+    z-index: var(--z-content);
+    min-height: 0;
+    padding: var(--s-16) var(--s-16) 0 var(--s-20);
+    background: none;
+    color: var(--name-ink);
+    font-size: var(--t-title-s);
+  }
+
+  .foe small {
+    margin-top: var(--s-2);
+    color: inherit;
+    font-size: var(--t-small);
+  }
+
+  .foe img {
+    bottom: 0;
+    height: min(184px, calc(100% - 68px));
+  }
+
+  .color {
+    grid-row: 1;
+    grid-column: 2;
   }
 
   .langs {
     position: static;
-    justify-self: start;
+    grid-row: 1;
+    grid-column: 3;
+    justify-self: end;
   }
 
   .langs > * {
+    --segment-height: 34px;
+    --segment-min: 42px;
+    --segment-pad: var(--s-10);
+    --segment-font: var(--t-small);
+
+    padding: var(--s-4);
     background: var(--paper2);
     box-shadow: none;
+  }
+
+  .name {
+    --input-height: 44px;
+
+    gap: var(--s-4);
+    font-size: var(--t-small);
   }
 
   .host {
@@ -150,29 +189,28 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-height: 560px) {
   .hello,
   .host {
-    gap: var(--s-12);
+    gap: var(--s-8);
   }
 
   .foe {
-    flex: 0 0 122px;
-    min-height: 122px;
+    height: 102px;
     margin: 0 calc(-1 * var(--s-14));
     border-radius: var(--r-24) var(--r-24) 0 0;
   }
 
   .foe img {
-    inset: 6px 4px auto auto;
-    height: 134px;
+    inset: 4px 4px auto auto;
+    height: 112px;
     transform: none;
   }
 
   .foe figcaption {
     inset: 0;
     min-height: 0;
-    padding: var(--s-12) 120px 0 var(--s-14);
+    padding: var(--s-8) 110px 0 var(--s-14);
     background: none;
     color: var(--name-ink);
     font-size: var(--t-title-s);
@@ -181,36 +219,39 @@
   .foe small {
     margin-top: var(--s-2);
     color: inherit;
-    font-size: var(--t-ui);
+    font-size: var(--t-small);
   }
 
   .langs {
-    top: 66px;
+    top: 54px;
     right: auto;
     left: 0;
   }
 
   .langs > * {
+    --segment-height: 32px;
+    --segment-min: 42px;
+    --segment-pad: var(--s-8);
+    --segment-font: var(--t-small);
+
     padding: var(--s-4);
     box-shadow: none;
-
-    --segment-min: 50px;
   }
 
-  .hello > :has(> [type='submit']) {
+  .name {
+    --input-height: 44px;
+    --input-font: var(--t-ui);
+
+    gap: var(--s-4);
+    font-size: var(--t-small);
+  }
+
+  .hello > :last-child {
     position: sticky;
-    bottom: 0;
+    bottom: calc(-1 * var(--s-10));
     z-index: var(--z-content);
-    margin: auto calc(-1 * var(--s-14)) 0;
-    padding: var(--s-6) var(--s-14) var(--s-12);
+    margin: auto calc(-1 * var(--s-14)) calc(-1 * var(--s-10));
+    padding: var(--s-6) var(--s-14) var(--s-16);
     background: var(--paper);
-  }
-
-  .login {
-    padding: 0 0 var(--s-4);
-  }
-
-  .host > :last-child {
-    padding: 0;
   }
 }

@@ -1,4 +1,4 @@
-// Экран одной записки: чистый белый лист без стопки под ним.
+// Экран одной записки: отдельный лист без стопки под ним.
 // С доской — две колонки (доска и текст); без доски — одна читабельная колонка с компактной цитатой.
 import { MiniBoard } from '@tropa/board'
 import type { Diagram, Note } from '@tropa/content'
@@ -15,7 +15,6 @@ import { PlayerBar } from '../player/PlayerBar.tsx'
 import { useMoveKeys } from '../player/use-move-keys.ts'
 import { type DraftPlace, openBookNote } from './draft-chapters.ts'
 import styles from './Reader.module.css'
-import { LIGHT_PAPER } from './Themed.tsx'
 
 export function Reader({
   chapter,
@@ -65,8 +64,7 @@ function NoteSheet({ note }: { note: Note }) {
   return (
     <article
       className={cx(styles['sheet'], desk.shown ? styles['wide'] : styles['plain'])}
-      data-tone="light"
-      style={{ ...LIGHT_PAPER, '--c': colorOf(note) } as CSSProperties}
+      style={{ '--c': colorOf(note) } as CSSProperties}
     >
       {desk.shown && (
         <div className={styles['side']}>
