@@ -71,7 +71,7 @@ test('указатель у края экрана: колонка, крупны�
   expect([aimAt(600, 2, ROOM), aimAt(600, 895, ROOM), aimAt(600, 400, ROOM)]).toEqual(['full', 'fold', null])
   // Колонка здесь не поместится.
   expect(aimAt(5, 300, { width: 844, height: 390 })).toBe(null)
-  expect(foldedBox(5000, ROOM)).toEqual({ x: 974, y: 844, width: 300, height: 48 })
+  expect(foldedBox(5000, ROOM)).toEqual({ x: 974, y: 848, width: 300, height: 44 })
 })
 
 test('за край растёт доска, а противоположный край стоит на месте', () => {

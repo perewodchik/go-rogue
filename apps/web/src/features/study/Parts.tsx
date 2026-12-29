@@ -27,7 +27,7 @@ export function Parts({ session, isRoomy }: { session: StudySession; isRoomy: bo
       <Segmented<Part>
         tabs
         width="fill"
-        label={t('Разделы разбора')}
+        label={t('Разделы анализа')}
         className={styles['tabs']}
         options={[
           { value: 'score', label: t('Оценка') },

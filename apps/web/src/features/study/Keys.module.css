@@ -37,14 +37,15 @@
   height: 22px;
 }
 
-.key[aria-disabled='true'] {
+.key[aria-disabled='true'],
+.word[aria-disabled='true'] {
   opacity: 0.35;
   cursor: default;
 }
 
 @media (hover: hover) {
   .key:not([aria-disabled='true']):hover,
-  .word:hover {
+  .word:not([aria-disabled='true']):hover {
     background: var(--line);
   }
 }

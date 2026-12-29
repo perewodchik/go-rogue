@@ -5,7 +5,7 @@ import { type KeyboardEvent, type PointerEvent, useEffect, useMemo, useRef, useS
 import { useSettings } from '../../model/index.ts'
 import { PlainBoard, pointText } from '../../table/index.ts'
 import { useStudyOptions } from './options.ts'
-import { bestMarks, enclosedAt, landOf, marksAt, moveCursor } from './picture.ts'
+import { apart, bestMarks, enclosedAt, landOf, marksAt, moveCursor } from './picture.ts'
 import type { StudySession } from './session.ts'
 import styles from './StudyBody.module.css'
 import { ROOT, twigAt } from './tree.ts'
@@ -56,14 +56,14 @@ function usePicture(view: BoardView | null, session: StudySession, cursor: Point
     const isFresh = reading?.at === at
     const moves = best && study.help === 'full' && isFresh ? bestMarks(reading.value) : []
     const covered = new Set(moves.map(({ point }) => point))
-    view.marks([
-      ...marks.filter(({ point }) => !covered.has(point)),
-      ...moves,
-      ...(cursor ? [{ point: cursor, kind: 'ring' } as const] : []),
-    ])
-    if (!land) view.territory(null)
-    else if (study.help === 'own') view.territory(enclosedAt(board))
-    else view.territory(reading ? landOf(reading.value, board, !isFresh) : null)
+    const counted = reading ? landOf(reading.value, board, !isFresh) : null
+    const picture = apart(
+      [...marks.filter(({ point }) => !covered.has(point)), ...moves],
+      land ? (study.help === 'own' ? enclosedAt(board) : counted) : null,
+      board,
+    )
+    view.marks([...picture.marks, ...(cursor ? [{ point: cursor, kind: 'ring' } as const] : [])])
+    view.territory(picture.land)
   }, [view, session, study, tree, at, reading, land, best, numbers, cursor, boardLook, stones])
 }
 
@@ -101,7 +101,7 @@ export function StudyBoard({ session }: { session: StudySession }) {
   usePicture(view, session, cursor)
   const aim = (event: PointerEvent) => {
     const point = view?.pick(event.clientX, event.clientY) ?? null
-    const can = point && tool !== 'letter' && !session.board.refusal(session.color, point)
+    const can = point && tool !== 'letter' && !session.isOver && !session.board.refusal(session.color, point)
     view?.ghost(can ? point : null, session.color)
     return point
   }
@@ -121,7 +121,7 @@ export function StudyBoard({ session }: { session: StudySession }) {
         tabIndex={0}
         role="application"
         aria-label={t(
-          'Разбор. Стрелки листают ходы и ветки, Shift со стрелками двигает метку, Enter ставит камень',
+          'Анализ. Стрелки листают ходы и ветки, Shift со стрелками двигает метку, Enter ставит камень',
         )}
         onKeyDown={onKeyDown}
         onPointerDown={(event) => {

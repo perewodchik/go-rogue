@@ -1,4 +1,4 @@
-// Где стоит окно разбора и сколько в нём места. Главная величина одна: ширина доски. Окно облегает доску
+// Где стоит окно анализа и сколько в нём места. Главная величина одна: ширина доски. Окно облегает доску
 // и кнопки, поэтому пустого места в нём не бывает, как его ни тяни.
 export interface Room {
   width: number
@@ -38,8 +38,8 @@ export interface Layout {
   isRoomy: boolean
 }
 
-const USUAL: Parts = { head: 48, status: 44, moves: 44, tabs: 44, part: 132, gap: 8, pad: 12 }
-const TIGHT: Parts = { head: 44, status: 36, moves: 44, tabs: 40, part: 104, gap: 6, pad: 10 }
+const USUAL: Parts = { head: 44, status: 44, moves: 44, tabs: 44, part: 132, gap: 8, pad: 12 }
+const TIGHT: Parts = { head: 40, status: 36, moves: 44, tabs: 40, part: 104, gap: 6, pad: 10 }
 /** Ниже этого экран тесный: телефон на боку или самый маленький. */
 const LOW = 600
 /** Ширина кнопок справа от доски. */
@@ -90,7 +90,7 @@ function floatLayout({ side }: Place, room: Room, ratio: number): Layout {
   const isWide = tall < LEAST_TALL
   const beside = pad * 2 + BETWEEN + PANEL
   const wide = Math.min(free.width - beside, (free.height - head - pad) / ratio)
-  const most = Math.min(isWide ? wide : tall, MOST_FLOAT)
+  const most = Math.floor(Math.min(isWide ? wide : tall, MOST_FLOAT))
   const width = Math.round(within(side, Math.min(isWide ? LEAST : LEAST_TALL, most), most))
   const board = { width, height: Math.round(width * ratio) }
   const size = isWide
@@ -103,7 +103,7 @@ const DOCK_EDGE = 8
 function dockLayout({ mode, side }: Place, room: Room, ratio: number): Layout {
   const parts = USUAL
   const height = room.height - DOCK_EDGE * 2
-  const most = Math.min((height - underBoard(parts)) / ratio, room.width * 0.45)
+  const most = Math.floor(Math.min((height - underBoard(parts)) / ratio, room.width * 0.45))
   const width = Math.round(within(side, Math.min(LEAST_TALL, most), most))
   const board = { width, height: Math.round(width * ratio) }
   const box = { width: width + parts.pad * 2, height, x: DOCK_EDGE, y: DOCK_EDGE }
@@ -118,11 +118,12 @@ function fullLayout(room: Room, ratio: number): Layout {
   const edge = edgeOf(room)
   const free = room.width - (room.width < 1100 ? edge : ASIDE) * 2 - pad * 2 - BETWEEN - PANEL
   const most = Math.min(free, (room.height - edge * 2 - head - pad) / ratio)
-  const width = Math.round(Math.max(most, LEAST / 2))
+  const width = Math.floor(Math.max(most, LEAST / 2))
   const board = { width, height: Math.round(width * ratio) }
   const inside = Math.max(board.height, panelHeight(parts))
   const size = { width: width + pad * 2 + BETWEEN + PANEL, height: head + inside + pad }
-  const box = { ...size, x: (room.width - size.width) / 2, y: (room.height - size.height) / 2 }
+  const middle = (whole: number, part: number) => Math.round((whole - part) / 2)
+  const box = { ...size, x: middle(room.width, size.width), y: middle(room.height, size.height) }
   return { box, board, parts, isWide: true, isRoomy: inside >= roomyHeight(parts) }
 }
 
@@ -190,7 +191,7 @@ export function sheetLayout(room: Room, ratio: number): Layout {
   // Сверху видно страницу, а у высоких телефонов снизу ещё и полоска системы.
   const above = room.height < 700 ? 12 : 48
   const most = room.height - above - underBoard(parts)
-  const width = Math.round(Math.min(room.width - 16, most / ratio))
+  const width = Math.floor(Math.min(room.width - 16, most / ratio))
   const board = { width, height: Math.round(width * ratio) }
   const height = board.height + underBoard(parts)
   const box = { x: 0, y: room.height - height, width: room.width, height }

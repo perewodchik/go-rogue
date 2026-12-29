@@ -10,8 +10,8 @@ export function StudyButton({ study }: { study(): Study }) {
     <button
       type="button"
       className={styles['button']}
-      aria-label={t('Разобрать на доске')}
-      title={t('Разобрать на доске')}
+      aria-label={t('Открыть анализ')}
+      title={t('Открыть анализ')}
       onClick={(event) => {
         // Нажатие на саму доску показывает ходы.
         event.stopPropagation()

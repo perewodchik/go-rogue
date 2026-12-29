@@ -33,9 +33,7 @@ export function Header({ title, brief, study, onSettings, onLeave }: HeaderProps
         <small title={brief}>{brief}</small>
       </p>
       <div className={styles['headButtons']}>
-        {study && (
-          <HeadButton icon="branch" label={t('Разобрать на доске')} onClick={() => openStudy(study)} />
-        )}
+        {study && <HeadButton icon="branch" label={t('Открыть анализ')} onClick={() => openStudy(study)} />}
         <HeadButton icon="settings" label={t('Настройки')} onClick={onSettings} />
       </div>
     </header>

@@ -1,4 +1,4 @@
-// Окно разбора: открывается у любой доски, помнит ветки, на компьютере летает, на телефоне это шторка.
+// Окно анализа: открывается у любой доски, помнит ветки, на компьютере летает, на телефоне это шторка.
 import type { Page } from '@playwright/test'
 import { READER } from '../support/book.ts'
 import { keepFonts, prepare } from '../support/browser.ts'
@@ -7,33 +7,10 @@ import { expect, test } from '../support/fixtures.ts'
 import { OPEN, RESUME, stateWith } from '../support/matches.ts'
 import { progressAt, ROUTE } from '../support/states.ts'
 import { solveProblem } from '../support/drills.ts'
+import { board, boxOf, drag, key, moves, part, put, stands, start, study } from '../support/study.ts'
 import { Table } from '../support/table.ts'
 
 const COURSE = 'drills/course/growth'
-const study = (page: Page) => page.getByRole('dialog', { name: 'Разбор', exact: true })
-const key = (page: Page, name: string | RegExp) => study(page).getByRole('button', { name, exact: true })
-const start = (page: Page) => page.getByRole('button', { name: 'Разобрать на доске' }).first()
-const board = (page: Page) => study(page).getByRole('application')
-/** Ходы на карте вместе с начальной позицией. */
-const moves = (page: Page) => study(page).getByRole('group', { name: 'Ходы и ветки' }).getByRole('button')
-/** Раздел под ходами. Окно помнит последний. */
-const part = (page: Page, name: 'Оценка' | 'Ветки' | 'Доска') =>
-  study(page).getByRole('tab', { name }).click()
-const boxOf = async (page: Page) => (await study(page).boundingBox())!
-
-/** Нажимает на доску разбора: доля ширины и высоты дерева от середины. */
-async function put(page: Page, right: number, down: number): Promise<void> {
-  const box = (await board(page).boundingBox())!
-  const side = Math.min(box.width, box.height)
-  await page.mouse.click(box.x + box.width / 2 + right * side, box.y + box.height / 2 + down * side)
-}
-async function drag(page: Page, from: [number, number], by: [number, number]): Promise<void> {
-  await page.mouse.move(...from)
-  await page.mouse.down()
-  await page.mouse.move(from[0] + by[0] / 2, from[1] + by[1] / 2)
-  await page.mouse.move(from[0] + by[0], from[1] + by[1])
-  await page.mouse.up()
-}
 
 test('РД-2 РД-7 ветки: растут, листаются стрелками, стираются и ждут до следующего раза', async ({
   open,
@@ -119,20 +96,16 @@ async function carry(page: Page, to: [number, number]): Promise<void> {
   const { x, y } = await boxOf(page)
   await drag(page, [x + 60, y + 24], [to[0] - x - 60, to[1] - y - 24])
 }
-/** Окно доехало и стоит. */
-const stands = (page: Page, box: Partial<Awaited<ReturnType<typeof boxOf>>>) =>
-  expect.poll(() => boxOf(page)).toMatchObject(box)
-
 test('РД-8 окно: прилипает к полям, растёт вместе с доской, место помнится', async ({ open }) => {
   const page = await open({ hash: COURSE })
   await page.setViewportSize({ width: 1366, height: 900 })
   await start(page).click()
-  await stands(page, { x: 946, y: 135, width: 404, height: 749 })
+  await stands(page, { x: 946, y: 139, width: 404, height: 745 })
   // Нажатие с дрогнувшей рукой окно не сдвигает.
   await drag(page, [1006, 159], [-3, 2])
-  await stands(page, { x: 946, y: 135 })
+  await stands(page, { x: 946, y: 139 })
   await drag(page, [1006, 159], [-400, -50])
-  await stands(page, { x: 546, y: 85, width: 404 })
+  await stands(page, { x: 546, y: 89, width: 404 })
   await drag(page, [546, 400], [-40, 0])
   const sized = await boxOf(page)
   expect([sized.x, sized.width]).toEqual([506, 444])
@@ -157,17 +130,17 @@ test('РД-8 окно: колонка у края, крупный вид и по
   await carry(page, [1365, 400])
   await stands(page, { x: 954, y: 8, width: 404, height: 884 })
   await key(page, 'Открепить от края').click()
-  await stands(page, { width: 404, height: 749 })
+  await stands(page, { width: 404, height: 745 })
   await carry(page, [600, 1])
-  await stands(page, { y: 16, height: 868 })
+  await stands(page, { y: 18, height: 865 })
   await key(page, 'Сделать меньше').click()
-  await stands(page, { height: 749 })
+  await stands(page, { height: 745 })
 
   await carry(page, [600, 899])
-  await stands(page, { y: 844, width: 300, height: 48 })
+  await stands(page, { y: 848, width: 300, height: 44 })
   await expect(board(page)).toHaveCount(0)
   await study(page).getByRole('heading').click()
-  await stands(page, { height: 749 })
+  await stands(page, { height: 745 })
   // Передумали на полпути: Escape возвращает окно, а не закрывает его.
   const { x, y } = await boxOf(page)
   await page.mouse.move(x + 60, y + 24)
@@ -178,11 +151,36 @@ test('РД-8 окно: колонка у края, крупный вид и по
   await stands(page, { x, y })
 })
 
+test('РД-3 РД-4 телефон: два паса заканчивают партию, счёт виден целиком', async ({ open }) => {
+  const page = await open({ hash: 'book/manual/nine', state: READER })
+  for (const width of [390, 320]) {
+    await page.setViewportSize({ width, height: 844 })
+    await start(page).click()
+    await expect(study(page).getByRole('heading')).toHaveText('Анализ')
+    if (width === 390) await key(page, 'Территория').click()
+    const said = study(page).getByRole('status')
+    await page.keyboard.press('End')
+    if (width === 390) {
+      await key(page, 'Пас').click()
+      await expect(said).toContainText('Ход чёрных')
+      await key(page, 'Пас').click()
+    }
+    await expect(said).toContainText(width === 390 ? 'Чёрные впереди на ≈' : 'Чёрные +', { timeout: 15_000 })
+    await expect(said).not.toContainText('Ход')
+    expect(await said.evaluate((line) => line.scrollWidth - line.clientWidth)).toBe(0)
+    await expect(key(page, 'Ход компьютера')).toBeDisabled()
+    // Партия кончилась: камень больше не ставится, а назад вернуться можно.
+    await put(page, 0.3, 0.3)
+    await expect(said).not.toContainText('Ход')
+    await page.keyboard.press('Escape')
+  }
+})
+
 test('РД-8 телефон: шторка по содержимому, её смахивают вниз и закрывают нажатием мимо', async ({ open }) => {
   const page = await open({ hash: COURSE })
   await page.setViewportSize({ width: 390, height: 844 })
   await start(page).click()
-  await stands(page, { x: 0, width: 390, y: 101, height: 743 })
+  await stands(page, { x: 0, width: 390, y: 105, height: 739 })
   const before = await boxOf(page)
   // Чуть опустили и придержали: шторка возвращается. Резкое движение её закрыло бы.
   await page.mouse.move(150, before.y + 20)
@@ -200,7 +198,7 @@ test('РД-8 телефон: шторка по содержимому, её см
   await expect(study(page)).toHaveCount(0)
 })
 
-test('РД-5 РД-7 партия на тропе: ветки можно, подсказок нет, новый ход виден и в разборе', async ({
+test('РД-5 РД-7 партия на тропе: ветки можно, подсказок нет, новый ход виден и в анализе', async ({
   open,
   page,
 }) => {
@@ -222,7 +220,7 @@ test('РД-5 РД-7 партия на тропе: ветки можно, под�
   await expect(moves(page)).toHaveCount(12, { timeout: 15_000 })
 })
 
-test('РД-1 книга: открывается показанный ход, стрелки листают разбор, а не книгу', async ({ open }) => {
+test('РД-1 книга: открывается показанный ход, стрелки листают анализ, а не книгу', async ({ open }) => {
   const page = await open({ hash: 'book/manual/nine', state: READER })
   await page.getByRole('main').getByRole('button', { name: 'Ход вперёд' }).first().click()
   await start(page).click()
@@ -237,7 +235,7 @@ test('РД-5 задача: лучшие ходы закрыты до ответ�
   const done = { 'st-arrive': 1, '0.01': 1, '0.02': 1 }
   const state = { ...progressAt(ROUTE.indexOf('0.02') + 1, 1), done }
   const page = await open({ hash: 'drills', state, chance: 0.37, hurry: 8 })
-  const analyse = page.getByRole('button', { name: 'Разбор', exact: true })
+  const analyse = page.getByRole('button', { name: 'Анализ', exact: true })
   await page.getByRole('button', { name: 'Решать задачи' }).click()
   await analyse.click()
   await expect(study(page).getByText('Лучшие ходы откроются после вашего ответа.')).toBeVisible()

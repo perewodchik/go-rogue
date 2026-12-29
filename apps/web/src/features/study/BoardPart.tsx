@@ -101,7 +101,7 @@ function Sgf({ session }: { session: StudySession }) {
         className={styles['square']}
         aria-label={t('Скачать SGF с ветками')}
         title={t('Скачать SGF с ветками')}
-        onClick={() => downloadFile('razbor.sgf', text(), 'application/x-go-sgf')}
+        onClick={() => downloadFile('analysis.sgf', text(), 'application/x-go-sgf')}
       >
         <Icon name="download" />
       </button>

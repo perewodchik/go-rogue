@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useEscape } from '../../nav/index.ts'
 import { closeStudy } from '../../table/index.ts'
 import { dragged } from './drag.ts'
-import { CloseKey, type FrameProps, Title } from './FloatingWindow.tsx'
+import { CloseKey, type FrameProps, headOf, Title } from './FloatingWindow.tsx'
 import styles from './Frame.module.css'
 import { letsGo, sheetLayout, sheetShift } from './place.ts'
 import { useOwnFocus, useRoom } from './use-room.ts'
@@ -38,14 +38,19 @@ export function StudySheet({ title, ratio, onKeyDown, body }: FrameProps) {
         className={cx(styles['sheet'], shift !== null && styles['held'])}
         role="dialog"
         aria-modal
-        aria-label={t('Разбор')}
+        aria-label={t('Анализ')}
+        aria-description={title}
         tabIndex={-1}
         onKeyDown={onKeyDown}
-        style={{ height: `calc(${height}px + var(--home))`, translate: `0 ${shift ?? 0}px` }}
+        style={{
+          height: `calc(${height}px + var(--home))`,
+          translate: `0 ${shift ?? 0}px`,
+          ...headOf(layout),
+        }}
         onClick={(event) => event.stopPropagation()}
       >
         <header className={styles['head']} data-grip onPointerDown={grip}>
-          <Title title={title} />
+          <Title />
           <CloseKey />
         </header>
         {body(layout)}

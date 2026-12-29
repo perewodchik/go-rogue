@@ -1,4 +1,4 @@
-/* Окно разбора: на компьютере летает, на телефоне это шторка. */
+/* Окно анализа: на компьютере летает, на телефоне это шторка. */
 .window,
 .sheet {
   display: flex;
@@ -96,14 +96,23 @@
   display: flex;
   flex: none;
   align-items: center;
-  height: 48px;
-  padding: 0 var(--s-6) 0 var(--s-16);
+  height: var(--head);
+  padding: var(--s-4) var(--s-6) 0 var(--s-16);
   cursor: grab;
   touch-action: none;
 }
 
 .held .head {
   cursor: grabbing;
+}
+
+/* Надпись стоит между ручкой и доской, по левому краю доски. */
+.sheet .head {
+  padding: var(--s-12) var(--s-4) 0 var(--s-14);
+}
+
+.folded .head {
+  padding-top: 0;
 }
 
 /* Ручка шторки. */
@@ -121,16 +130,8 @@
 .head h2 {
   flex: 1 1 0;
   min-width: 0;
-  overflow: hidden;
   font-size: var(--t-body);
-  text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.head small {
-  margin-left: var(--s-4);
-  color: var(--soft);
-  font: 700 var(--t-small) / 1.2 var(--font-text);
 }
 
 .head button {

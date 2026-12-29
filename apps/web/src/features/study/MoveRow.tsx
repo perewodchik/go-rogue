@@ -11,6 +11,7 @@ export function MoveRow({ session }: { session: StudySession }) {
   const { study, tree, at, isReading } = session.use()
   const isFirst = at === ROOT
   const isLast = !twigAt(tree, at).kids.length
+  const { isOver } = session
   return (
     <div className={styles['moves']}>
       <div className={styles['plate']}>
@@ -21,14 +22,19 @@ export function MoveRow({ session }: { session: StudySession }) {
         <Key icon="toEnd" label={t('В конец')} isOff={isLast} onPress={() => session.step(Infinity)} />
       </div>
       <div className={styles['plate']}>
-        <button type="button" className={styles['word']} onClick={() => session.play(null)}>
+        <button
+          type="button"
+          className={styles['word']}
+          aria-disabled={isOver}
+          onClick={() => session.play(null)}
+        >
           {t('Пас')}
         </button>
         {study.help === 'full' && (
           <Key
             icon="play"
             label={t('Ход компьютера')}
-            isOff={isReading}
+            isOff={isReading || isOver}
             onPress={() => void session.answer()}
           />
         )}

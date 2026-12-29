@@ -1,6 +1,6 @@
 import { useI18n } from '@tropa/i18n'
 import { cx, Icon, type IconName } from '@tropa/ui'
-import type { KeyboardEvent, MouseEvent, ReactNode } from 'react'
+import type { CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from 'react'
 import { useEscape } from '../../nav/index.ts'
 import { closeStudy } from '../../table/index.ts'
 import styles from './Frame.module.css'
@@ -9,12 +9,16 @@ import { useOwnFocus } from './use-room.ts'
 import { useGlide, useMakeWay, useWindow } from './use-window.ts'
 
 export interface FrameProps {
+  /** Что разбирают: на экране этого нет, диктор прочитает. */
   title: string
   /** Высота доски при ширине 1. */
   ratio: number
   onKeyDown(event: KeyboardEvent): void
   body(layout: Layout): ReactNode
 }
+
+/** Высота шапки уходит в стили отсюда. */
+export const headOf = ({ parts }: Layout) => ({ '--head': `${parts.head}px` }) as CSSProperties
 
 /** Окно на компьютере: летает, встаёт колонкой у края, раскрывается крупно и сворачивается в полоску. */
 export function FloatingWindow({ title, ratio, onKeyDown, body }: FrameProps) {
@@ -41,13 +45,14 @@ export function FloatingWindow({ title, ratio, onKeyDown, body }: FrameProps) {
         ref={frame}
         className={cx(styles['window'], isHeld && styles['held'], isFolded && styles['folded'])}
         role="dialog"
-        aria-label={t('Разбор')}
+        aria-label={t('Анализ')}
+        aria-description={title}
         tabIndex={-1}
         onKeyDown={onKeyDown}
-        style={{ left: box.x, top: box.y, width: box.width, height: box.height }}
+        style={{ left: box.x, top: box.y, width: box.width, height: box.height, ...headOf(layout) }}
       >
         <header className={styles['head']} data-grip onPointerDown={move} onDoubleClick={onDoubleClick}>
-          <Title title={title} />
+          <Title />
           <WindowKeys window={window} />
           <CloseKey />
         </header>
@@ -89,13 +94,9 @@ function WindowKeys({ window }: { window: ReturnType<typeof useWindow> }) {
   )
 }
 
-export function Title({ title }: { title: string }) {
+export function Title() {
   const { t } = useI18n()
-  return (
-    <h2>
-      {t('Разбор')} <small>{title}</small>
-    </h2>
-  )
+  return <h2>{t('Анализ')}</h2>
 }
 
 interface HeadKeyProps {

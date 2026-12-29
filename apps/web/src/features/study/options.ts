@@ -1,4 +1,4 @@
-// Как человек пользуется окном разбора и где он его оставил. Только для этого устройства.
+// Как человек пользуется окном анализа и где он его оставил. Только для этого устройства.
 import { create } from 'zustand'
 import { readJson, writeJson } from '../../platform/index.ts'
 import type { Place } from './place.ts'

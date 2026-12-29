@@ -75,6 +75,12 @@ export function turnAt(tree: Tree, id: number): Color {
   return move ? otherColor(move.color) : tree.turn
 }
 
+/** Два паса подряд: партия кончилась, дальше только назад. */
+export function isOver(tree: Tree, id: number): boolean {
+  const { move, parent } = twigAt(tree, id)
+  return !!move && !move.point && twigAt(tree, parent).move?.point === null
+}
+
 /** Можно ли стереть: сам ход и всё, что после него, поставил человек. */
 export const canCut = (tree: Tree, id: number): boolean =>
   id !== ROOT && !twigAt(tree, id).isGiven && twigAt(tree, id).kids.every((kid) => canCut(tree, kid))

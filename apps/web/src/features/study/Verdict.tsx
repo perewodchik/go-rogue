@@ -3,21 +3,22 @@ import { enclosedLand, type Refusal } from '@tropa/go'
 import { StoneDot } from '@tropa/ui'
 import type { ReactNode } from 'react'
 import { useStudyOptions } from './options.ts'
+import { finalLead } from './picture.ts'
 import { isWhole } from './reader.ts'
 import type { StudySession } from './session.ts'
 import styles from './Verdict.module.css'
 
-/** Одна строка: чей ход и кто впереди. Высота у неё всегда одна, доска не прыгает. */
+/** Чей ход и кто впереди, ниже шанс и снятые камни. Высота всегда одна, доска не прыгает. */
 export function Verdict({ session }: { session: StudySession }) {
   return (
     <div className={styles['verdict']}>
-      <div className={styles['line']}>
-        <p role="status">
-          <Said session={session} />
-        </p>
+      <p role="status">
+        <Said session={session} />
+      </p>
+      <div className={styles['below']}>
+        <Chance session={session} />
         <Taken session={session} />
       </div>
-      <Chance session={session} />
     </div>
   )
 }
@@ -41,6 +42,7 @@ function Said({ session }: { session: StudySession }): ReactNode {
   )
   if (erased) return offer(t('Ветка стёрта.'), t('Вернуть ветку'), session.bringBack)
   if (hasFailed) return offer(t('Не получилось посчитать.'), t('Посчитать ещё раз'), session.think)
+  if (session.isOver) return <Outcome session={session} />
   return (
     <>
       <StoneDot color={session.color} className={styles['dot']} />{' '}
@@ -55,7 +57,7 @@ function Score({ session }: { session: StudySession }) {
   const { t, num } = useI18n()
   const { study, at, reading, isReading } = session.use()
   const { land, best } = useStudyOptions()
-  const score = (text: string) => <span className={styles['score']}>{text}</span>
+  const score = (text: ReactNode) => <span className={styles['score']}>{text}</span>
   if (study.help === 'own') {
     if (!land) return null
     const { B, W } = enclosedLand(session.boardAt(at))
@@ -63,10 +65,40 @@ function Score({ session }: { session: StudySession }) {
   }
   if (!(land || (best && study.help === 'full')) || !isWhole(study.view)) return null
   if (!reading) return isReading ? score(t('Считаю…')) : null
-  const lead = Math.round(reading.value.lead * 2) / 2
+  const { lead: exact } = reading.value
+  // Десятки очков сеть с точностью до половины не знает.
+  const lead = Math.abs(exact) < 10 ? Math.round(exact * 2) / 2 : Math.round(exact)
   if (!lead) return score(t('Почти поровну'))
+  return score(<Ahead lead={lead} />)
+}
+
+/** Кто впереди. На самом узком экране то же самое короче. */
+function Ahead({ lead }: { lead: number }) {
+  const { t, num } = useI18n()
   const values = { k: num(Math.abs(lead)) }
-  return score(lead > 0 ? t('Чёрные впереди на ≈{k}', values) : t('Белые впереди на ≈{k}', values))
+  return (
+    <>
+      <span className={styles['full']}>
+        {lead > 0 ? t('Чёрные впереди на ≈{k}', values) : t('Белые впереди на ≈{k}', values)}
+      </span>
+      <span className={styles['short']}>{lead > 0 ? t('Чёрные +{k}', values) : t('Белые +{k}', values)}</span>
+    </>
+  )
+}
+
+/** После двух пасов: кто выиграл. Мёртвые камни уже отданы хозяевам земли. */
+function Outcome({ session }: { session: StudySession }) {
+  const { t, num } = useI18n()
+  const { study, at, reading, isReading } = session.use()
+  const isCounted = study.help !== 'own' && isWhole(study.view)
+  if (!isCounted || (reading?.at !== at && !isReading)) return t('Партия окончена')
+  if (reading?.at !== at) return t('Считаю…')
+  const lead = finalLead(reading.value, study.komi ?? 0)
+  // Без коми победителя не назвать, только разницу на доске.
+  if (study.komi === null) return lead ? <Ahead lead={lead} /> : t('Почти поровну')
+  if (!lead) return t('Ничья')
+  const values = { k: num(Math.abs(lead)) }
+  return lead > 0 ? t('Чёрные выиграли, разница {k}', values) : t('Белые выиграли, разница {k}', values)
 }
 
 /** Сколько камней снял каждый. */
@@ -79,7 +111,7 @@ function Taken({ session }: { session: StudySession }) {
   const label = t('Снято: чёрные {b}, белые {w}', { b: num(b), w: num(w) })
   return (
     <small title={label} aria-label={label} role="img">
-      {t('Снято')} <StoneDot color="B" className={styles['dot']} /> {num(b)}{' '}
+      <StoneDot color="B" className={styles['dot']} /> {num(b)}{' '}
       <StoneDot color="W" className={styles['dot']} /> {num(w)}
     </small>
   )

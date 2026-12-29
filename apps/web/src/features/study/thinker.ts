@@ -1,4 +1,4 @@
-// Спрашивает компьютер о позициях разбора: об открытой сразу, об остальных ходах ветки по очереди.
+// Спрашивает компьютер о позициях анализа: об открытой сразу, об остальных ходах ветки по очереди.
 import type { Reading } from '@tropa/engine'
 import type { Board, Color, Point } from '@tropa/go'
 import type { StoreApi } from 'zustand'
@@ -30,6 +30,8 @@ interface Source {
   boardAt(id: number): Board
   /** Чей ход по очереди. */
   turnAt(id: number): Color
+  /** Партия кончилась: ходов больше нет, а счёт нужен всегда. */
+  isOver(id: number): boolean
 }
 /** Пока ходы листают подряд, компьютер не дёргаем. */
 const CALM = 140
@@ -58,8 +60,9 @@ export class Thinker {
     this.asking.abort()
     const { study, at } = this.store.getState()
     const { land, best } = useStudyOptions.getState()
-    const hasMoves = best && study.help === 'full'
-    if (study.help === 'own' || !(land || hasMoves))
+    const isOver = this.source.isOver(at)
+    const hasMoves = best && study.help === 'full' && !isOver
+    if (study.help === 'own' || !(land || hasMoves || isOver))
       return this.store.setState({ reading: null, isReading: false, hasFailed: false })
     const known = this.known.get(at)
     const isDone = !!known && (known.hasMoves || !hasMoves)

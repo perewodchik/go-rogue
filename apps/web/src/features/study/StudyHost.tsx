@@ -8,7 +8,7 @@ import { StudySession } from './session.ts'
 import { pressing, StudyBody } from './StudyBody.tsx'
 import { StudySheet } from './StudySheet.tsx'
 
-/** Окно разбора поверх всего: на компьютере летает, на телефоне выезжает снизу. */
+/** Окно анализа поверх всего: на компьютере летает, на телефоне выезжает снизу. */
 export function StudyHost() {
   const study = useStudy()
   return study && <Opened key={study.id} study={study} />

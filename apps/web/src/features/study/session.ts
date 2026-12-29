@@ -1,4 +1,4 @@
-// Один разбор: дерево ходов, место в нём и инструмент. Экран его только показывает.
+// Один анализ: дерево ходов, место в нём и инструмент. Экран его только показывает.
 import type { Board, Color, Point, Refusal } from '@tropa/go'
 import { create } from 'zustand'
 import { knock } from '../../model/index.ts'
@@ -14,6 +14,7 @@ import {
   cut,
   follow,
   grow,
+  isOver,
   letter,
   pathTo,
   ROOT,
@@ -59,6 +60,7 @@ export class StudySession {
     this.thinker = new Thinker(this.use, {
       boardAt: (id) => this.boardAt(id),
       turnAt: (id) => turnAt(this.now.tree, id),
+      isOver: (id) => isOver(this.now.tree, id),
     })
     this.unwatch = useStudyOptions.subscribe((now, before) => {
       if (now.land !== before.land || now.best !== before.best) this.think()
@@ -91,6 +93,10 @@ export class StudySession {
     const { tool, tree, at } = this.now
     return tool === 'B' || tool === 'W' ? tool : turnAt(tree, at)
   }
+  /** Партия на доске кончилась: ходить больше нельзя. */
+  get isOver(): boolean {
+    return isOver(this.now.tree, this.now.at)
+  }
   /** Ветка, по которой сейчас ходят, от начала до конца. */
   get line(): readonly number[] {
     const { tree, at } = this.now
@@ -118,6 +124,7 @@ export class StudySession {
   readonly press = (point: Point): void => {
     const { tool, tree, at } = this.now
     if (tool === 'letter') return this.change(letter(tree, at, point))
+    if (this.isOver) return knock(0.2)
     const refusal = this.board.refusal(this.color, point)
     if (refusal) {
       knock(0.2)
@@ -126,6 +133,7 @@ export class StudySession {
     this.play(point)
   }
   readonly play = (point: Point | null): void => {
+    if (this.isOver) return
     const { tree, at } = this.now
     const step = grow(tree, at, { color: this.color, point })
     this.change(step.tree)
@@ -133,6 +141,7 @@ export class StudySession {
   }
   /** Ходит компьютер. */
   readonly answer = async (): Promise<void> => {
+    if (this.isOver) return
     const { at } = this.now
     const point = await this.thinker.bestMove()
     if (point !== undefined && at === this.now.at) this.play(point)

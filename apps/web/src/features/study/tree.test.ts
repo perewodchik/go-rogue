@@ -9,6 +9,7 @@ import {
   cut,
   follow,
   grow,
+  isOver,
   isTouched,
   letter,
   pathTo,
@@ -146,4 +147,9 @@ test('запись SGF: первой идёт партия, ветки в ско
   expect(text).toBe('(;GM[1]FF[4]CA[UTF-8]AP[Tropa]SZ[9]KM[6.5]AB[cc]PL[W];W[ee](;B[gg])(;B[]LB[aa:A]))')
   const { moves, komi, setup } = parseSgf(text)
   expect({ moves, komi, black: setup.black }).toEqual({ moves: line('Wee Bgg'), komi: 6.5, black: ['cc'] })
+})
+
+test('два паса подряд заканчивают партию, один или с ходом между ними нет', () => {
+  const tree = plant(EMPTY, 'B', line('Bee W Bce W B'))
+  expect([ROOT, 2, 3, 4, 5].map((id) => isOver(tree, id))).toEqual([false, false, false, false, true])
 })

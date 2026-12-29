@@ -1,8 +1,9 @@
 // Чтение позиции для разбора: чья земля, кто впереди и какие ходы сеть считает лучшими.
-import { BLACK, EMPTY, type Grid, otherSide, type Side } from '@tropa/go'
+import { BLACK, EMPTY, type Grid, lastLiberty, NOWHERE, type Side } from '@tropa/go'
 import { judge, ownershipOf } from '../judge.ts'
 import { isEye } from '../search/playout.ts'
 import type { Surroundings } from '../search/think.ts'
+import { explore, type Glance, type Sight } from './explore.ts'
 import { evaluateBoard, type NeuralOutput } from './forward.ts'
 import { loadNeuralModel, type NeuralModel } from './weights.ts'
 
@@ -32,9 +33,13 @@ const PLAYOUTS = 400
 /** Два поворота доски: ошибка малой сети в среднем меньше. */
 const TURNS = [0, 7]
 /** Ход, о котором сеть почти не думает, в сравнение не берём. */
-const FAINT = 0.03
-/** Один взгляд на ответ неточен, поэтому первое впечатление сети тоже имеет вес, в очках. */
-const TRUST = 0.6
+const FAINT = 0.004
+/** Внимание к группе в атари: не меньше этой доли от лучшего хода. */
+const URGENT = 0.1
+/** Сколько думать над лучшими ходами. */
+const EFFORT = { looks: 48, ms: 2200, least: 8 }
+/** Сколько позиций помнить. */
+const REMEMBERED = 1500
 
 export async function readGrid(
   grid: Grid,
@@ -73,42 +78,69 @@ function playedOut(grid: Grid, side: Side, komi: number, { random }: Surrounding
   return { lead, win: lead > 0 ? 1 : lead < 0 ? 0 : 0.5, owner: shares, moves: [] }
 }
 
-/** Ставит каждый заметный ход и смотрит, сколько очков после него. */
+const glances = new Map<string, Glance>()
+/** Глаза перебора. Виденное второй раз не считаем: после хода половина перебора уже готова. */
+function sightOf(model: NeuralModel, komi: number, only?: ReadonlySet<number>): Sight {
+  const terms = [komi, [...(only ?? [])]].join()
+  return {
+    asked: 0,
+    look(grid, side) {
+      const key = [terms, grid.size, side, grid.ko, grid.passes, grid.last, grid.cells].join('/')
+      const known = glances.get(key)
+      if (known) return known
+      this.asked++
+      const seen = evaluateBoard(model, grid, side, komi, TURNS[0]!)
+      const glance = { lead: seen.lead, win: seen.win, moves: noticed(grid, side, [seen], only) }
+      if (glances.size >= REMEMBERED) glances.delete(glances.keys().next().value!)
+      glances.set(key, glance)
+      return glance
+    },
+  }
+}
+
+/** Лучшие ходы после перебора и на сколько очков каждый хуже первого. */
 async function compare(
   model: NeuralModel,
   grid: Grid,
   side: Side,
   looks: NeuralOutput[],
   { komi, width, only }: ReadTerms,
-  { breathe }: Surroundings,
+  world: Surroundings,
   signal?: AbortSignal,
 ): Promise<GridReading['moves']> {
-  const tried: { move: number; lead: number; worth: number }[] = []
-  for (const { move, share } of noticed(grid, side, looks, only).slice(0, width)) {
-    const next = grid.copy()
-    next.play(move, side)
-    const lead = -evaluateBoard(model, next, otherSide(side), komi, TURNS[0]!).lead
-    tried.push({ move, lead, worth: lead + TRUST * Math.log(share) })
-    await breathe()
-    signal?.throwIfAborted()
-  }
-  tried.sort((a, b) => b.worth - a.worth)
-  return tried.map(({ move, lead }) => ({ move, lost: Math.max(0, tried[0]!.lead - lead) }))
+  const mean = (of: (look: NeuralOutput) => number) =>
+    looks.reduce((sum, look) => sum + of(look), 0) / looks.length
+  const moves = noticed(grid, side, looks, only)
+  const glance = { lead: mean((look) => look.lead), win: mean((look) => look.win), moves }
+  const tried = await explore(grid, side, glance, sightOf(model, komi, only), EFFORT, world, signal)
+  return tried.slice(0, width).map(({ move, lead }) => ({ move, lost: Math.max(0, tried[0]!.lead - lead) }))
 }
 
-/** Ходы, на которые сеть обратила внимание. Пусто: лучше пасовать. */
+/** Ходы, на которые стоит посмотреть, и пас. На вырезке паса нет: он ни о чём там не говорит. */
 function noticed(grid: Grid, side: Side, looks: NeuralOutput[], only?: ReadonlySet<number>) {
+  if (grid.passes >= 2) return []
   const { size } = grid
   const worth = (at: number) => looks.reduce((sum, { logits }) => sum + logits[at]!, 0) / looks.length
+  const urgent = urgentMoves(grid)
   const found = grid.points().flatMap((move, at) => {
     if (grid.cells[move] !== EMPTY || (only && !only.has(move)) || isEye(grid, move, side)) return []
     return grid.copy().play(move, side) < 0 ? [] : [{ move, worth: worth(at) }]
   })
-  found.sort((a, b) => b.worth - a.worth)
-  const best = found[0]?.worth ?? -Infinity
-  // На вырезке сеть охотнее ушла бы в пустой угол, которого не видно. Пас там ни о чём не говорит.
-  if (!only && worth(size * size) > best) return []
+  if (!only) found.push({ move: NOWHERE, worth: worth(size * size) })
+  const best = Math.max(...found.map((item) => item.worth))
   return found
-    .map(({ move, worth }) => ({ move, share: Math.exp(worth - best) }))
+    .map(({ move, worth }) => ({
+      move,
+      share: Math.max(Math.exp(worth - best), urgent.has(move) ? URGENT : 0),
+    }))
     .filter(({ share }) => share >= FAINT)
+    .sort((a, b) => b.share - a.share)
+}
+
+/** Последнее дыхание любой группы: здесь её снимают или спасают. Малая сеть это порой не замечает. */
+function urgentMoves(grid: Grid): Set<number> {
+  const found = new Set<number>()
+  for (const point of grid.points())
+    if (grid.cells[point] !== EMPTY && grid.liberties(point, 2) === 1) found.add(lastLiberty())
+  return found
 }

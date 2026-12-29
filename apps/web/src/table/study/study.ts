@@ -1,4 +1,4 @@
-// Какую доску разбирают. Доски просят открыть разбор здесь, а само окно рисует features/study.
+// Какую доску разбирают. Доски просят открыть анализ здесь, а само окно рисует features/study.
 import { type Mark, type View, wholeBoard } from '@tropa/board'
 import { type Color, type Move, otherColor, type Position } from '@tropa/go'
 import type { Stones, WireMove } from '@tropa/protocol'

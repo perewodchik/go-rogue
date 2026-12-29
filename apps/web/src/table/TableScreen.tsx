@@ -70,11 +70,11 @@ function Corner({ study, hasLook, choosing, onLook }: CornerProps) {
         <button
           type="button"
           className={styles['look']}
-          title={t('Разобрать на доске')}
+          title={t('Открыть анализ')}
           onClick={() => openStudy(study())}
         >
           <Icon name="branch" />
-          <span>{t('Разбор')}</span>
+          <span>{t('Анализ')}</span>
         </button>
       )}
     </div>
