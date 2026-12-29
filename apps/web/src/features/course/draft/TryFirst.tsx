@@ -39,7 +39,7 @@ export function TryFirst({ lesson, onDone }: { lesson: LineLesson; onDone(): voi
           <>
             <NoteBox role="status">{reply(lesson, point)}</NoteBox>
             <Button variant="primary" onClick={onDone}>
-              К разбору
+              Далее
             </Button>
           </>
         ) : (

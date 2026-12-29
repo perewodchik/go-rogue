@@ -16,7 +16,7 @@ const STEPS = [
   { title: 'С подсказками', about: 'Сыграйте вариант за каждую сторону. Подсказок всё меньше.' },
   { title: 'Соперник ошибся', about: 'Вариант знают не все. Найдите ход, который этим пользуется.' },
   { title: 'На всей доске', about: 'Угол тот же, а соседи разные. Подходит ли вариант?' },
-  { title: 'По памяти', about: 'Угол и цвет другие, подсказок нет. Сыграйте все пять ходов.' },
+  { title: 'По памяти', about: 'Углы и цвет меняются, подсказок нет. Сыграйте вариант три раза.' },
 ]
 
 export default function CornersDraft() {
@@ -58,8 +58,8 @@ export default function CornersDraft() {
         {at === 3 && <Questions key="slips" list={LESSON.slips} onDone={next} />}
         {at === 4 && <Questions key="boards" list={LESSON.boards} isWhole onDone={next} />}
         {at === 5 && <Recall lesson={LESSON} />}
+        <Sources lesson={LESSON} />
       </Card>
-      <Sources lesson={LESSON} />
     </div>
   )
 }

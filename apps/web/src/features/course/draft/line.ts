@@ -110,6 +110,12 @@ export function lettersAt(lesson: LineLesson, at: number): Record<string, string
   return Object.fromEntries(here.map(({ moves }, i) => [moves.split(' ')[0]!, 'ABCDEFGH'[i]!]))
 }
 
+/** Буквы вариантов ответа. По месту на доске, а не по цене: порядок не подсказывает верный. */
+export function optionsOf({ answers }: Question): Record<string, string> {
+  const points = answers.flatMap((own) => own.points.split(' ')).sort()
+  return Object.fromEntries(points.map((point, i) => [point, 'ABCDEFGH'[i]!]))
+}
+
 /** Можно ли поставить камень сюда по правилам. */
 export function canPlay(setup: string, point: string): boolean {
   try {

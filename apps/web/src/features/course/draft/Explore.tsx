@@ -57,8 +57,8 @@ function Trunk({ lesson, at, onStep, onBranch, onDone }: TrunkProps) {
           <Button disabled={!at} onClick={() => onStep(at - 1)}>
             Назад
           </Button>
-          <Button variant="primary" onClick={isLast ? onDone : () => onStep(at + 1)}>
-            {isLast ? 'Сыграть самому' : 'Следующий ход'}
+          <Button variant="primary" disabled={isLast} onClick={() => onStep(at + 1)}>
+            Следующий ход
           </Button>
         </div>
         {here.length > 0 && (
@@ -74,6 +74,12 @@ function Trunk({ lesson, at, onStep, onBranch, onDone }: TrunkProps) {
               ))}
             </ul>
           </section>
+        )}
+        {/* Не на месте «Следующего хода»: лишнее нажатие не уводит с разбора. */}
+        {isLast && (
+          <Button variant="primary" onClick={onDone}>
+            Далее
+          </Button>
         )}
       </div>
     </div>
@@ -103,12 +109,12 @@ function BranchView({ lesson, branch, onBack }: { lesson: LineLesson; branch: Br
             <Button disabled={at === 1} onClick={() => setAt(at - 1)}>
               Назад
             </Button>
-            <Button disabled={at === count} onClick={() => setAt(at + 1)}>
+            <Button variant="primary" disabled={at === count} onClick={() => setAt(at + 1)}>
               Следующий ход
             </Button>
           </div>
         )}
-        <Button variant="primary" onClick={onBack}>
+        <Button variant={at === count ? 'primary' : 'secondary'} onClick={onBack}>
           Вернуться к варианту
         </Button>
       </div>

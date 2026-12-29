@@ -22,6 +22,8 @@ type Help = 'board' | 'words' | 'none'
 interface RoundProps {
   lesson: LineLesson
   title: string
+  /** Который это раз: «1 из 3». */
+  count: string
   /** За кого играет ученик: пришёл, защищает или обе стороны. */
   side: 'comer' | 'owner' | 'both'
   help: Help
@@ -31,7 +33,13 @@ interface RoundProps {
 }
 
 /** Ход партии: где стоим, что ответили на ошибку, сколько раз ошиблись. */
-function useRound({ lesson, side, help, turn = 0, isSwapped = false }: Omit<RoundProps, 'title' | 'next'>) {
+function useRound({
+  lesson,
+  side,
+  help,
+  turn = 0,
+  isSwapped = false,
+}: Omit<RoundProps, 'title' | 'count' | 'next'>) {
   const { moves } = lesson
   const setup = openingOf(turnMoves(lesson.setup, turn), isSwapped)
   const line = useMemo(
@@ -43,7 +51,8 @@ function useRound({ lesson, side, help, turn = 0, isSwapped = false }: Omit<Roun
   const [reply, setReply] = useState('')
   const [slips, setSlips] = useState(0)
   const isOver = at === moves.length
-  const isMine = !isOver && (side === 'both' || (side === 'comer') === (at % 2 === 0))
+  // Первый ход ставим сами: к пустому углу подходят с двух сторон, и обе верны.
+  const isMine = at > 0 && !isOver && (side === 'both' || (side === 'comer') === (at % 2 === 0))
   useEffect(() => {
     if (isOver || isMine) return
     const timer = setTimeout(() => setAt(at + 1), PAUSE)
@@ -80,7 +89,7 @@ function useRound({ lesson, side, help, turn = 0, isSwapped = false }: Omit<Roun
   }
 }
 
-function Round({ title, next, ...rules }: RoundProps) {
+function Round({ title, count, next, ...rules }: RoundProps) {
   const round = useRound(rules)
   const { setup, line, at, isOver, isMine, hasSpot, reply, hint } = round
   const { turn = 0 } = rules
@@ -100,12 +109,15 @@ function Round({ title, next, ...rules }: RoundProps) {
         onPick={round.pick}
       />
       <div className={styles['side']}>
+        <p className={styles['count']}>{count}</p>
         <h3>{title}</h3>
         {isOver ? (
           <Outcome {...next(round.isClean)} />
         ) : (
           <>
-            <p role="status">{isMine ? `Ходят ${round.color}.` : 'Соперник отвечает…'}</p>
+            <p role="status">
+              {isMine ? `Ходят ${round.color}.` : at ? 'Соперник отвечает…' : 'Первый ход поставим сами.'}
+            </p>
             {hint && (
               <p>
                 {hasSpot && <b>{line[at]}: </b>}
@@ -149,8 +161,9 @@ export function Guided({ lesson, onDone }: { lesson: LineLesson; onDone(): void 
       key={at}
       lesson={lesson}
       {...ROUNDS[at]!}
+      count={`${at + 1} из ${ROUNDS.length}`}
       next={() => ({
-        label: isLast ? 'К следующему шагу' : 'Дальше',
+        label: isLast ? 'Далее' : 'Сыграть ещё раз',
         note: isLast
           ? 'Весь вариант сыгран. Дальше соперник начнёт ошибаться.'
           : 'Готово. Ещё раз, но подсказок меньше.',
@@ -163,25 +176,39 @@ export function Guided({ lesson, onDone }: { lesson: LineLesson; onDone(): void 
 /** Углы по очереди. Каждая попытка в новом месте, чтобы запоминалась форма, а не буквы на краю. */
 const TURNS: readonly Turn[] = [3, 5, 2, 4, 1, 6, 7]
 
-/** Шаг 6: весь вариант в другом углу. Засчитывается проход без ошибок и подсказок. */
+/** Столько раз вариант играют без ошибок и подсказок, чтобы занятие засчиталось. */
+const TIMES = 3
+
+/** Шаг 6: весь вариант в разных углах. Проход с ошибкой или подсказкой не в счёт. */
 export function Recall({ lesson }: { lesson: LineLesson }) {
   const [round, setRound] = useState(0)
+  const [clean, setClean] = useState(0)
   return (
     <Round
       key={round}
       lesson={lesson}
-      title="Сыграйте весь вариант за обе стороны"
+      title="Сыграйте вариант за обе стороны"
+      count={`${Math.min(clean + 1, TIMES)} из ${TIMES}`}
       side="both"
       help="none"
       turn={TURNS[round % TURNS.length]!}
       isSwapped={round % 2 === 0}
-      next={(isClean) => ({
-        label: isClean ? 'Повторить в другом углу' : 'Ещё раз, в другом углу',
-        note: isClean
-          ? 'Без ошибок, занятие пройдено. В готовом курсе вариант вернётся завтра, потом через 3 и через 7 дней.'
-          : 'Вариант сыгран, но с подсказкой или ошибкой. Чтобы занятие засчиталось, пройдите его без них.',
-        go: () => setRound(round + 1),
-      })}
+      next={(isClean) => {
+        const done = clean + Number(isClean)
+        const isEnough = done === TIMES
+        return {
+          label: isEnough ? 'Пройти ещё раз' : 'Следующий угол',
+          note: isEnough
+            ? 'Три раза без ошибок, занятие пройдено. В готовом курсе вариант вернётся завтра, потом через 3 и через 7 дней.'
+            : isClean
+              ? `Без ошибок. Осталось ещё ${TIMES - done}.`
+              : 'Сыграно, но с подсказкой или ошибкой. Этот раз не в счёт, попробуйте в другом углу.',
+          go: () => {
+            setClean(isEnough ? 0 : done)
+            setRound(round + 1)
+          },
+        }
+      }}
     />
   )
 }

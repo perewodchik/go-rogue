@@ -32,51 +32,79 @@ test('занятие проходят от первого хода до вари
 
   await tap(page, 'O17')
   await expect(main.getByRole('status')).toContainText('O17: так и ответим')
-  await press('К разбору')
+  await press('Далее')
 
   await press('Следующий ход')
   await main.getByRole('button', { name: 'R15: Толкнуть камень' }).click()
   await expect(main.getByText('38 Basic Joseki, Косуги и Дэвис, с. 151–153')).toBeVisible()
   await press('Вернуться к варианту')
   for (let i = 0; i < 4; i++) await press('Следующий ход')
-  await press('Сыграть самому')
+  await expect(main.getByRole('button', { name: 'Следующий ход' })).toBeDisabled()
+  await press('Далее')
 
   await expect(main.getByText('Ходят белые.')).toBeVisible()
   await expect(main.getByText('O17: Ответьте с другой стороны угла')).toBeVisible()
   await tap(page, 'O17')
   await expect(main.getByText('Займите главный пункт угла, 3-3.', { exact: false })).toBeVisible()
   await tap(page, 'R17')
-  await press('Дальше')
-  await tap(page, 'R14')
+  await press('Сыграть ещё раз')
   await expect(main.getByText(/Скользните в угол/)).toBeVisible()
   await tap(page, 'S16')
   await expect(main.getByText(/Встаньте на стороне/)).toBeVisible()
   await tap(page, 'R11')
-  await press('Дальше')
-  await tap(page, 'R14')
+  await press('Сыграть ещё раз')
+  await expect(main.getByText('Ходят белые.')).toBeVisible()
   await tap(page, 'O16')
   await expect(main.getByText(/O16: так тоже можно, это «Ответить на линию выше»/)).toBeVisible()
   for (const point of ['O17', 'S16', 'R17', 'R11']) await tap(page, point)
-  await press('К следующему шагу')
+  await press('Далее')
 
+  // Пункт без буквы не принимается.
+  await tap(page, 'P17')
+  await expect(main.getByRole('status')).toHaveCount(0)
   await tap(page, 'Q17')
   await expect(main.getByRole('status')).toContainText('Q17. Теряет около 2,4')
-  await tap(page, 'R16')
-  await press('Дальше')
+  await main.getByRole('button', { name: 'R16' }).click()
+  await expect(main.getByRole('status')).toContainText('R16. Лучший ход')
+  // После верного хода на ошибочный не перейти.
+  await tap(page, 'Q17')
+  await expect(main.getByRole('status')).toContainText('R16. Лучший ход')
+  await expect(main.getByRole('group', { name: 'Варианты ответа' })).toBeHidden()
+  await press('Следующая позиция')
   await tap(page, 'R17')
-  await press('Дальше')
+  await press('Следующая позиция')
   await tap(page, 'R11')
-  await press('К следующему шагу')
+  await press('Далее')
 
   await tap(page, 'R15', [0, 0, 19])
-  await press('Дальше')
+  await press('Следующая позиция')
   await tap(page, 'O17', [0, 0, 19])
-  await press('К следующему шагу')
+  await press('Далее')
 
-  // Первая попытка в левом нижнем углу: R14 там C6.
-  await expect(main.getByText('Ходят белые.')).toBeVisible()
-  for (const point of ['C6', 'F3', 'B4', 'C3', 'C9']) await tap(page, point, [0, 8, 11])
-  await expect(main.getByText(/занятие пройдено/)).toBeVisible()
+  // Три чистых прохода в разных углах. Первый ход программа ставит сама, ошибка проход не засчитывает.
+  const rounds: [string[], [number, number, number]][] = [
+    [
+      ['F3', 'B4', 'C3', 'C9'],
+      [0, 8, 11],
+    ],
+    [
+      ['C14', 'D18', 'C17', 'J17'],
+      [0, 0, 11],
+    ],
+    [
+      ['O3', 'S4', 'R3', 'R9'],
+      [8, 8, 11],
+    ],
+  ]
+  for (const [i, [points, corner]] of rounds.entries()) {
+    await expect(main.getByText(`${i + 1} из 3`)).toBeVisible()
+    await expect(main.getByText(i % 2 ? 'Ходят белые.' : 'Ходят чёрные.')).toBeVisible()
+    for (const point of points) await tap(page, point, corner)
+    if (i < 2) await press('Следующий угол')
+  }
+  await expect(main.getByText(/Три раза без ошибок, занятие пройдено/)).toBeVisible()
+  await press('Пройти ещё раз')
+  await expect(main.getByText('1 из 3')).toBeVisible()
 })
 
 for (const [width, height] of [
@@ -88,7 +116,31 @@ for (const [width, height] of [
     await open({ hash: 'dev/corners' })
     const main = page.getByRole('main')
     await tap(page, 'O17')
-    await main.getByRole('button', { name: 'К разбору' }).click()
+    await main.getByRole('button', { name: 'Далее' }).click()
     await main.getByRole('button', { name: 'Следующий ход' }).click()
     expect(await main.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0)
   })
+
+test('на телефоне кнопки разбора равны, «Далее» не на месте «Следующего хода», источники свёрнуты', async ({
+  open,
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await open({ hash: 'dev/corners' })
+  const main = page.getByRole('main')
+  const button = (name: string) => main.getByRole('button', { name, exact: true })
+  await tap(page, 'O17')
+  await button('Далее').click()
+  for (let i = 0; i < 5; i++) await button('Следующий ход').click()
+  const [back, step, next] = await Promise.all(
+    ['Назад', 'Следующий ход', 'Далее'].map(async (name) => (await button(name).boundingBox())!),
+  )
+  expect([back!.width, back!.height]).toEqual([step!.width, step!.height])
+  expect(next!.height).toBe(step!.height)
+  expect(next!.y).toBeGreaterThan(step!.y + step!.height + 44)
+
+  const source = main.getByRole('link', { name: 'Joseki Choice' })
+  await expect(source).toBeHidden()
+  await main.getByText('Откуда это').click()
+  await expect(source).toBeVisible()
+})

@@ -1,5 +1,4 @@
-// Откуда взята каждая мысль: коротко под ходом и списком в конце занятия.
-import { Card } from '@tropa/ui'
+// Откуда взята каждая мысль: коротко под ходом и свёрнутым списком в конце карточки.
 import type { LineLesson, Proof } from './line.ts'
 import styles from './CornersDraft.module.css'
 
@@ -21,8 +20,11 @@ export function ProofLine({ proof: { article, book, katago } }: { proof: Proof }
 
 export function Sources({ lesson: { sources } }: { lesson: LineLesson }) {
   return (
-    <Card>
-      <h2>Откуда это</h2>
+    <details
+      className={styles['from']}
+      onToggle={({ currentTarget: list }) => list.open && list.scrollIntoView({ block: 'nearest' })}
+    >
+      <summary>Откуда это</summary>
       <ul className={styles['sources']}>
         {sources.map(({ name, about, link }) => (
           <li key={name}>
@@ -37,6 +39,6 @@ export function Sources({ lesson: { sources } }: { lesson: LineLesson }) {
           </li>
         ))}
       </ul>
-    </Card>
+    </details>
   )
 }

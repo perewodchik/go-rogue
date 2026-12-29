@@ -47,7 +47,7 @@ export const APPROACH_QUESTIONS: Pick<LineLesson, 'slips' | 'boards'> = {
           why: 'Пункт 3-3 остался пустым, и вы его заняли. Белые потеряли на этом около 3 очков.',
         },
         {
-          points: 'R11 R10',
+          points: 'R11',
           grade: 'weak',
           cost: 'Теряет около 3 очков',
           why: 'Место на стороне подождёт. Белые вернутся на 3-3, и ошибки как не было.',
@@ -67,7 +67,7 @@ export const APPROACH_QUESTIONS: Pick<LineLesson, 'slips' | 'boards'> = {
       ask: 'Вы снова за белых. Чёрные не встали на стороне и ушли. Что делать?',
       answers: [
         {
-          points: 'R11 R12 R10 Q11',
+          points: 'R11',
           grade: 'good',
           cost: 'Хороший ход',
           why: 'Вы заняли место, где чёрные сделали бы глаза. Теперь их двум камням придётся убегать.',
@@ -79,7 +79,7 @@ export const APPROACH_QUESTIONS: Pick<LineLesson, 'slips' | 'boards'> = {
           why: 'Угол и так ваш. Сейчас важнее не дать чёрным устроиться.',
         },
         {
-          points: 'R13 S14 R15 Q14',
+          points: 'R13 Q14',
           grade: 'weak',
           cost: 'Теряет около 1 очка',
           why: 'Касание помогает чёрным окрепнуть. Давить лучше издали.',

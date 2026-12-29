@@ -128,7 +128,7 @@ export function LessonBoard(props: LessonBoardProps) {
       const played = frames.slice(1, at + 1).flatMap(({ move }) => move ?? [])
       const free = Object.entries(letters ?? {}).map(([name, text]) => ({ point: toPoint(name), text }))
       return [
-        ...(before ? [{ point: before, kind: 'ring' } as const] : []),
+        ...(before ? [{ point: before, kind: 'dot' } as const] : []),
         ...played.map(({ point }, i): Mark =>
           verdict ? { point, kind: verdict } : { point, kind: 'text', text: String(i + 1) },
         ),
