@@ -1,0 +1,87 @@
+// Сотня задач таблицей. Нажали на номер: рядом видно задачу, кнопка открывает её. Сразу выбрана следующая.
+import { MiniBoard } from '@tropa/board'
+import type { LifeProblem } from '@tropa/content'
+import { useI18n } from '@tropa/i18n'
+import { Button, Card, cx, Meter } from '@tropa/ui'
+import { useState } from 'react'
+import { useSaved } from '../../model/index.ts'
+import { open } from '../../nav/index.ts'
+import { diagramOf } from './diagram.ts'
+import styles from './Hundred.module.css'
+import { isSolved, type LifeSet, nextLife, rangeOf, slotsOf, solvedIn } from './sets.ts'
+import { goalText } from './words.ts'
+
+export function Hundred({ set }: { set: LifeSet }) {
+  const { t } = useI18n()
+  const state = useSaved()
+  const [picked, setPicked] = useState<LifeProblem | null>(null)
+  const range = rangeOf(set)
+  const next = nextLife(state, range.a - 1)
+  const current = picked ?? (next && set.includes(next) ? next : set[0]!)
+  const solved = solvedIn(state, set)
+  const start = () => {
+    // Вернутся к списку уже после задачи: пусть там снова ждёт следующая.
+    setPicked(null)
+    open({ kind: 'life', problem: current.n })
+  }
+  return (
+    <Card className={styles['hundred']}>
+      <header>
+        <h2>{t('Задачи {a}–{b}', range)}</h2>
+        <span>{t('Решено {k} из {n}', { k: solved, n: set.length })}</span>
+        <Meter className={styles['meter']} done={solved} of={set.length} />
+      </header>
+      <div className={styles['table']} role="radiogroup" aria-label={t('Задачи {a}–{b}', range)}>
+        {slotsOf(set).map(({ n, problem }) =>
+          problem ? (
+            <Cell key={n} problem={problem} isPicked={problem === current} onPick={setPicked} />
+          ) : (
+            <span key={n} className={styles['empty']} title={t('Пока нет')}>
+              {n}
+            </span>
+          ),
+        )}
+      </div>
+      <Preview problem={current} onStart={start} />
+    </Card>
+  )
+}
+
+interface CellProps {
+  problem: LifeProblem
+  isPicked: boolean
+  onPick(problem: LifeProblem): void
+}
+function Cell({ problem, isPicked, onPick }: CellProps) {
+  const { t } = useI18n()
+  const isDone = isSolved(useSaved(), problem)
+  const { n } = problem
+  return (
+    <label className={cx(isDone && styles['solved'])}>
+      <input
+        type="radio"
+        name={`life-${Math.ceil(n / 100)}`}
+        aria-label={`${t('Задача {n}', { n })}, ${isDone ? t('решена') : t('не решена')}`}
+        checked={isPicked}
+        onChange={() => onPick(problem)}
+      />
+      {n}
+    </label>
+  )
+}
+
+function Preview({ problem, onStart }: { problem: LifeProblem; onStart(): void }) {
+  const { t } = useI18n()
+  return (
+    <div className={styles['preview']}>
+      <MiniBoard position={diagramOf(problem)} size={240} />
+      <div>
+        <b>{t('Задача {n}', { n: problem.n })}</b>
+        <p>{goalText(problem)}</p>
+      </div>
+      <Button variant="primary" onClick={onStart}>
+        {t('Решать')}
+      </Button>
+    </div>
+  )
+}

@@ -39,7 +39,7 @@ export class LifeTable {
   private isLost = false
   private isHinted = false
   /** Решили сами: готового решения не смотрели. Ошибки до этого не в счёт. */
-  isClean = true
+  isOwn = true
 
   constructor(desk: Desk, problem: LifeProblem, turns: readonly LifeTurn[], onPick: (n: number) => void) {
     this.desk = desk
@@ -164,7 +164,7 @@ export class LifeTable {
   private async show(): Promise<LifeAnswer> {
     const { desk } = this
     const { t } = i18n.now
-    this.isClean = false
+    this.isOwn = false
     this.back()
     desk.say({ ...this.head(true), act: t('Смотрите на доску') })
     for (;;) {
@@ -232,10 +232,10 @@ export class LifeTable {
     return this.desk.ask({
       ...this.head(true),
       ...(isKo && { mentor: { who: KO_MASTER } }),
-      ...{ title, note, go, tone: 'ok', onward: true },
+      ...{ title: this.isOwn ? title : t('Теперь попробуйте сами'), note, go, tone: 'ok', onward: true },
       foot: () => <SetProgress at={this.problem.n} />,
-      // Посмотрели решение: самое время повторить самому.
-      ...(!this.isClean && { alt: t('Ещё раз') }),
+      // Посмотрели решение: задача не засчитана, пока не повторят сами.
+      ...(!this.isOwn && { alt: t('Ещё раз') }),
     })
   }
 }

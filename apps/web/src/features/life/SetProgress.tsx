@@ -1,30 +1,19 @@
-// Сколько решено. Полоска про серию, до её конца близко, а весь сборник строкой ниже. at: серия этой задачи.
+// Сколько решено в сотне. at: сотня этой задачи, без него та, где вы сейчас.
 import { useI18n } from '@tropa/i18n'
 import { Meter } from '@tropa/ui'
 import { useSaved } from '../../model/index.ts'
 import styles from './SetProgress.module.css'
-import { lifeCount, nextLife, rangeOf, setOf, sets, solvedIn } from './sets.ts'
+import { nextLife, setOf, solvedIn } from './sets.ts'
 
 export function SetProgress({ at }: { at?: number }) {
   const { t } = useI18n()
   const state = useSaved()
-  const n = at ?? nextLife(state)?.n
-  const all = solvedIn(state, sets.flat())
-  const total = t('Решено {k} из {n}', { k: all, n: lifeCount })
-  if (!n)
-    return (
-      <div className={styles['progress']}>
-        <Meter done={all} of={lifeCount} />
-        <b>{total}</b>
-      </div>
-    )
-  const set = setOf(n)
+  const set = setOf(at ?? nextLife(state)?.n ?? 1)
   const solved = solvedIn(state, set)
   return (
     <div className={styles['progress']}>
       <Meter done={solved} of={set.length} />
-      <b>{t('Серия {a}–{b}: {k} из {n}', { ...rangeOf(set), k: solved, n: set.length })}</b>
-      {all > 0 && <small>{total}</small>}
+      <b>{t('Решено {k} из {n}', { k: solved, n: set.length })}</b>
     </div>
   )
 }

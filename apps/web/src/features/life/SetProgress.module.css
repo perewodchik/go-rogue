@@ -1,21 +1,9 @@
 .progress {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--s-8) var(--s-14);
+  display: grid;
+  gap: var(--s-8);
   max-width: 460px;
-}
-
-.progress > :first-child {
-  flex: 1 0 100%;
 }
 
 .progress b {
   font-size: var(--t-ui);
-}
-
-.progress small {
-  font-size: var(--t-small);
-  font-weight: 700;
-  opacity: 0.8;
 }
