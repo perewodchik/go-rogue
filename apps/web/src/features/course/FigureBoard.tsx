@@ -1,5 +1,5 @@
 // Рисунок занятия: доска, подпись и ходы, которые можно показать.
-import { type BoardView, type Mark, wholeBoard } from '@tropa/board'
+import { type BoardView, type Mark, type View, wholeBoard } from '@tropa/board'
 import { useI18n } from '@tropa/i18n'
 import { Icon, type IconName } from '@tropa/ui'
 import { useEffect, useMemo, useRef, useState } from 'react'
@@ -12,6 +12,7 @@ import { type Frame, framesOf, lastPoint, toPoint, turnAfter } from './positions
 const PAUSE = 1100
 /** Обычное коми на большой доске. */
 const COURSE_KOMI = 6.5
+const WHOLE = wholeBoard(19)
 
 export function FigureBoard({ figure }: { figure: Figure }) {
   const { t } = useI18n()
@@ -78,6 +79,8 @@ interface LessonBoardProps {
   isAsked?: boolean
   /** Метка на показанном ходе вместо номера. */
   verdict?: 'good' | 'cross' | 'last'
+  /** Какую часть доски показать. Нет: всю. */
+  shown?: View
   onPick?(point: string): void
 }
 
@@ -95,10 +98,10 @@ function studied({ frames, at, setup, label, letters, isAsked }: LessonBoardProp
 
 /** Доска 19×19 с координатами. Ход вперёд ставит камень, любой другой переход меняет позицию сразу. */
 export function LessonBoard(props: LessonBoardProps) {
-  const { frames, at, setup, label, letters, verdict, onPick } = props
+  const { frames, at, setup, label, letters, verdict, shown: part = WHOLE, onPick } = props
   const [view, setView] = useState<BoardView | null>(null)
   const shown = useRef<Frame>(undefined)
-  useEffect(() => view?.setView(wholeBoard(19)), [view])
+  useEffect(() => view?.setView(part), [view, part])
   useEffect(() => {
     if (!view) return
     const { black, white, move } = frames[at]!

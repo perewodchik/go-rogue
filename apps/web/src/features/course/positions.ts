@@ -1,5 +1,5 @@
 // Ходы записаны как на доске с координатами, а доска ждёт пункты двумя буквами.
-import { Board, type Color, type Move, type Point, pointAt } from '@tropa/go'
+import { Board, type Color, coordsOf, type Move, type Point, pointAt } from '@tropa/go'
 
 const SIZE = 19
 /** Буквы I на доске нет: её путают с единицей. */
@@ -7,6 +7,12 @@ const COLUMNS = 'ABCDEFGHJKLMNOPQRST'
 
 export const toPoint = (name: string): Point =>
   pointAt(COLUMNS.indexOf(name[0]!), SIZE - Number(name.slice(1)))
+
+/** Пункт доски обратно в запись с координатами: 'pd' это Q16. */
+export function nameOf(point: Point): string {
+  const [x, y] = coordsOf(point)
+  return `${COLUMNS[x]}${SIZE - y}`
+}
 
 export interface Frame {
   black: Point[]

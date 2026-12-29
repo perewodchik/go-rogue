@@ -2,4 +2,5 @@
 import { resolve } from 'node:path'
 import { serveFolder } from './files.ts'
 
-export const serveApp = () => serveFolder(resolve('apps/web/dist/site'))
+/** TROPA_SITE: другая папка со сборкой, чтобы две проверки сразу не мешали друг другу. */
+export const serveApp = () => serveFolder(resolve(process.env['TROPA_SITE'] ?? 'apps/web/dist/site'))

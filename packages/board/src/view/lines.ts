@@ -52,6 +52,7 @@ export function drawLines(pen: Pen, frame: Frame, density: number): void {
   }
 }
 
+/** У обрезанной стороны линии уходят под буквы: подписываем там, только если настоящего края напротив нет. */
 export function drawCoords(pen: Pen, frame: Frame): void {
   const { view, cell, margin } = frame
   pen.font = `700 ${Math.max(10, Math.min(15, cell * 0.27))}px "M PLUS Rounded 1c", sans-serif`
@@ -59,15 +60,18 @@ export function drawCoords(pen: Pen, frame: Frame): void {
   pen.textBaseline = 'middle'
   pen.globalAlpha = 0.72
   const inset = cell * 0.3
+  const last = view.size - 1
+  const isShown = (isCut: boolean, isOtherCut: boolean) => !isCut || isOtherCut
+  const [left, right, top, bottom] = [view.x0 > 0, view.x1 < last, view.y0 > 0, view.y1 < last]
   for (let x = view.x0; x <= view.x1; x++) {
     const at = frame.x + margin + (x - view.x0) * cell
-    pen.fillText(COLUMNS[x]!, at, frame.y + inset)
-    pen.fillText(COLUMNS[x]!, at, frame.y + frame.height - inset)
+    if (isShown(top, bottom)) pen.fillText(COLUMNS[x]!, at, frame.y + inset)
+    if (isShown(bottom, top)) pen.fillText(COLUMNS[x]!, at, frame.y + frame.height - inset)
   }
   for (let y = view.y0; y <= view.y1; y++) {
     const at = frame.y + margin + (y - view.y0) * cell
-    pen.fillText(String(view.size - y), frame.x + inset, at)
-    pen.fillText(String(view.size - y), frame.x + frame.width - inset, at)
+    if (isShown(left, right)) pen.fillText(String(view.size - y), frame.x + inset, at)
+    if (isShown(right, left)) pen.fillText(String(view.size - y), frame.x + frame.width - inset, at)
   }
   pen.globalAlpha = 1
 }

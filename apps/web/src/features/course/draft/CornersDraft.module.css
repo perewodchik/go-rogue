@@ -1,0 +1,144 @@
+.lesson {
+  display: grid;
+  gap: var(--s-20);
+}
+
+.note,
+.count,
+.hint {
+  color: var(--soft);
+  font-size: var(--t-ui);
+}
+
+.head {
+  scroll-margin-top: 130px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-8) var(--s-20);
+}
+
+.step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-14);
+  margin: var(--s-10) 0 var(--s-14);
+}
+
+.step p {
+  color: var(--soft);
+}
+
+/* Доска слева, слова справа. На узком экране доска сверху. Доска целиком помещается в окно. */
+.row {
+  display: grid;
+  grid-template-columns: clamp(380px, calc(100dvh - 400px), 600px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-32);
+}
+
+.side {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-16);
+  max-width: 560px;
+  line-height: 1.5;
+}
+
+.side h3 {
+  font: 800 var(--t-title-s) / 1.25 var(--font-display);
+  text-wrap: balance;
+}
+
+.side section {
+  width: 100%;
+}
+
+/* Слова у ходов разной длины: кнопки под ними не прыгают. */
+.speech {
+  display: grid;
+  align-content: start;
+  gap: var(--s-10);
+  min-height: 200px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-10);
+}
+
+.branches {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-8);
+  margin: var(--s-10) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.branches button {
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: var(--s-8) var(--s-14);
+  border-radius: var(--r-12);
+  background: var(--paper2);
+  text-align: left;
+}
+
+.branches b {
+  margin-right: var(--s-4);
+  color: var(--accent);
+}
+
+.proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-14);
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.proof a,
+.sources a {
+  color: inherit;
+  font-weight: 700;
+}
+
+.sources {
+  display: grid;
+  gap: var(--s-8);
+  max-width: 760px;
+  margin: var(--s-14) 0 0;
+  padding-left: var(--s-20);
+  line-height: 1.5;
+}
+
+@media (max-width: 980px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-20);
+  }
+
+  .row > :first-child {
+    width: min(100%, 520px);
+  }
+
+  .speech {
+    min-height: 0;
+  }
+
+  /* Кнопки сразу под доской: длина слов их не двигает. */
+  .buttons {
+    order: -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .branches {
+    grid-template-columns: 1fr;
+  }
+}

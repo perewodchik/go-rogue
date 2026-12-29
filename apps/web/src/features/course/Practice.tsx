@@ -6,16 +6,10 @@ import { useMemo, useState } from 'react'
 import styles from './course.module.css'
 import { LessonBoard } from './FigureBoard.tsx'
 import type { Grade, Task } from './lessons/index.ts'
-import { framesOf, toPoint } from './positions.ts'
+import { framesOf, nameOf, toPoint } from './positions.ts'
 
 const LETTERS = ['A', 'B', 'C']
 const VERDICTS = { good: 'good', fine: 'last', weak: 'cross' } as const
-const BOARD_LETTERS = 'ABCDEFGHJKLMNOPQRST'
-
-function toBoardCoord(point: Point): string {
-  const [x, y] = coordsOf(point)
-  return `${BOARD_LETTERS[x]}${19 - y}`
-}
 
 /** Находит симметрично идентичный вариант ответа на доске 19×19 (например, D16 вместо Q4 после Q16 D4). */
 function findSymmetricAnswer(
@@ -70,7 +64,7 @@ export function Practice({ tasks, onDone }: PracticeProps) {
     const direct = task.answers.findIndex((own) => toPoint(own.point) === point)
     if (direct >= 0) return choose(direct)
     const sym = findSymmetricAnswer(base, task.answers, point)
-    if (sym >= 0) choose(sym, toBoardCoord(point))
+    if (sym >= 0) choose(sym, nameOf(point))
   }
   const next = () => {
     setAt((at + 1) % tasks.length)
@@ -131,10 +125,15 @@ const Answers = ({ task, chosen, onChoose }: AnswersProps) => {
           >
             <b>{LETTERS[i]}</b>
             {chosen === null ? (
-              <span>{t('Пойти на {l}', { l: LETTERS[i] })}</span>
+              <span>
+                {t('Пойти на {l}', { l: LETTERS[i] })} <small>{point}</small>
+              </span>
             ) : (
               <span>
-                <strong>{grades[grade]}</strong> <small>{t(cost)}</small>
+                <strong>
+                  {point}. {grades[grade]}
+                </strong>{' '}
+                <small>{t(cost)}</small>
                 {i === chosen && <em>{t(why)}</em>}
               </span>
             )}
