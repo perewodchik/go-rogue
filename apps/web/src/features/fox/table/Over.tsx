@@ -5,7 +5,9 @@ import { Button } from '@tropa/ui'
 import { phraseText } from '../../../model/index.ts'
 import { open } from '../../../nav/index.ts'
 import { StageKeys, StageWords } from '../../../table/index.ts'
+import { useHall } from '../core/halls.ts'
 import { toReplay } from '../core/record.ts'
+import { act, useFox } from '../core/session.ts'
 import { resultWords } from '../core/words.ts'
 
 function titleOf({ result, me }: FoxGame, { t }: Translator): string {
@@ -28,12 +30,31 @@ export function Over({ game }: { game: FoxGame }) {
   return <StageWords title={titleOf(game, i18n)} body={bodyOf(game, i18n)} />
 }
 
+/** Искать ещё можно, пока мы на связи: в том же зале, что и в прошлый раз. */
+function useNextHall(): number | null {
+  const view = useFox((state) => state.view)
+  const hall = useHall(view?.halls ?? [])
+  return view?.status === 'on' && hall ? hall.id : null
+}
+
 export function OverKeys({ game, onLeave }: { game: FoxGame; onLeave(): void }) {
   const { t } = useI18n()
+  const hall = useNextHall()
   return (
     <StageKeys>
       {game.moves.length > 1 && (
         <Button onClick={() => open({ kind: 'replay', replay: toReplay(game) })}>{t('Пролистать')}</Button>
+      )}
+      {hall !== null && (
+        <Button
+          onClick={() => {
+            onLeave()
+            // Не вышло: на вкладке будет видно почему.
+            act({ type: 'find', hall }).catch(() => {})
+          }}
+        >
+          {t('Искать ещё')}
+        </Button>
       )}
       <Button variant="primary" data-main onClick={onLeave}>
         {t('Дальше')}

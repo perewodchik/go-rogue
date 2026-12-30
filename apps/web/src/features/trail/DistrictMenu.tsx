@@ -2,39 +2,19 @@
 import type { District } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx, Icon } from '@tropa/ui'
-import { type KeyboardEvent, useEffect, useId, useRef, useState } from 'react'
+import { type KeyboardEvent, useEffect } from 'react'
 import type { Saved } from '../../model/index.ts'
-import { useEscape } from '../../nav/index.ts'
 import { DistrictList } from './DistrictList.tsx'
 import type { Travel } from './travel.ts'
+import { usePopover } from './use-popover.ts'
 import styles from './DistrictMenu.module.css'
 
 export function DistrictMenu({ here, state, onTravel }: { here: District; state: Saved; onTravel: Travel }) {
   const { t } = useI18n()
-  const [isOpen, setIsOpen] = useState(false)
-  const root = useRef<HTMLDivElement>(null)
-  const opener = useRef<HTMLButtonElement>(null)
-  const id = useId()
-  useEscape(
-    isOpen
-      ? () => {
-          setIsOpen(false)
-          opener.current?.focus()
-        }
-      : null,
-  )
+  const { isOpen, setIsOpen, root, opener, id, button } = usePopover()
   useEffect(() => {
-    if (!isOpen) return
-    root.current!.querySelector<HTMLElement>('[aria-current]')?.focus({ preventScroll: true })
-    const onOutside = (event: Event) => {
-      if (isAway(event, root.current!)) setIsOpen(false)
-    }
-    // И щелчок мимо, и Tab за край списка.
-    for (const event of OUTSIDE) document.addEventListener(event, onOutside)
-    return () => {
-      for (const event of OUTSIDE) document.removeEventListener(event, onOutside)
-    }
-  }, [isOpen])
+    if (isOpen) root.current!.querySelector<HTMLElement>('[aria-current]')?.focus({ preventScroll: true })
+  }, [isOpen, root])
   const choose = (to: District) => {
     setIsOpen(false)
     if (to === here) opener.current?.focus()
@@ -43,14 +23,7 @@ export function DistrictMenu({ here, state, onTravel }: { here: District; state:
   return (
     <div ref={root} className={cx(styles['menu'], isOpen && styles['open'])}>
       <h1>
-        <button
-          ref={opener}
-          type="button"
-          aria-haspopup="dialog"
-          aria-expanded={isOpen}
-          aria-controls={isOpen ? id : undefined}
-          onClick={() => setIsOpen(!isOpen)}
-        >
+        <button {...button}>
           {t(here.name)}
           <Chevron />
         </button>
@@ -74,14 +47,6 @@ const Chevron = () => (
     <Icon name="next" />
   </i>
 )
-const OUTSIDE = ['pointerdown', 'focusin'] as const
-
-/** iPhone на касание названия отдаёт фокус всей странице. Это не уход: иначе нажатие откроет список снова. */
-function isAway({ type, target }: Event, menu: HTMLElement): boolean {
-  const place = target as Node
-  return !menu.contains(place) && !(type === 'focusin' && place.contains(menu))
-}
-
 /** Стрелки ходят по списку, но не выбирают: выбор уводит на другую страницу. */
 function walk(event: KeyboardEvent<HTMLElement>): void {
   const buttons = [...event.currentTarget.querySelectorAll('button')]

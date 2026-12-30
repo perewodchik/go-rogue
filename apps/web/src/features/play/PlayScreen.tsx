@@ -18,7 +18,7 @@ const modes = (): { id: Section; icon: IconName; name: string; about: string }[]
     { id: undefined, icon: 'stones', name: t('Соперники'), about: t('С тропы, под вашу силу') },
     { id: 'friend', icon: 'link', name: t('С другом'), about: t('По ссылке, без аккаунта') },
     { id: 'live', icon: 'match', name: 'OGS', about: t('Живые люди и боты') },
-    { id: 'fox', icon: 'external', name: 'Fox', about: t('Большой сервер Азии') },
+    { id: 'fox', icon: 'fox', name: 'Fox', about: t('Большой сервер Азии') },
   ]
 }
 

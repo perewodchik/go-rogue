@@ -16,3 +16,8 @@ export function isNightNow(): boolean {
 }
 /** Цвета района такими, какие они сейчас: днём или ночью. */
 export const themeNow = (id: string): Theme => findTheme(id, isNightNow())
+/** Тропа ночью не темнеет: у каждого района своё время суток, при тёмной теме оно чуть приглушено. */
+export const trailTheme = (id: string, isNight = isNightNow()): Theme => {
+  const theme = findTheme(id)
+  return isNight ? theme.evening : theme
+}

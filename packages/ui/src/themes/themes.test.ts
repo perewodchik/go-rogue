@@ -5,8 +5,13 @@ import { themes } from './index.ts'
 const all = themes.flatMap((theme) => [
   { name: theme.name, colors: theme.colors },
   { name: `${theme.name}, ночь`, colors: theme.night.colors },
+  { name: `${theme.name}, вечер`, colors: theme.evening.colors },
 ])
 
+test('у тёмных районов на тропе свои цвета и при тёмной теме', () => {
+  const same = themes.filter((theme) => theme.evening === theme).map(({ id }) => id)
+  expect(same).toEqual(['salon', 'hall'])
+})
 describe.each(all)('тема $name', ({ colors }) => {
   test.each(TEXT_PAIRS)('%s читается на %s', (text, surface) => {
     expect(contrast(colors[text], colors[surface])).toBeGreaterThanOrEqual(READABLE)

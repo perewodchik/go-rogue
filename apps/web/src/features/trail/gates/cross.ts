@@ -3,7 +3,7 @@
 import { type District, districts } from '@tropa/content'
 import { applyTheme } from '@tropa/ui'
 import { flushSync } from 'react-dom'
-import { themeNow } from '../../../model/index.ts'
+import { trailTheme } from '../../../model/index.ts'
 import { getPlace, go } from '../../../nav/index.ts'
 import { prefersCalm } from '../../../platform/index.ts'
 import { comeFrom } from '../arrival.ts'
@@ -61,7 +61,7 @@ async function flyOn(from: District, to: District): Promise<void> {
   }
   const flight = fly({ page, here: from, other: to })
   try {
-    void sleep(420).then(() => applyTheme(themeNow(to.id)))
+    void sleep(420).then(() => applyTheme(trailTheme(to.id)))
     await flight.done
     const next = enter(to)
     next.inert = true

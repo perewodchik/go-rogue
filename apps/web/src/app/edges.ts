@@ -1,5 +1,5 @@
 import { useEffect, useInsertionEffect } from 'react'
-import { themeNow } from '../model/index.ts'
+import { themeNow, trailTheme } from '../model/index.ts'
 import { type Route, usePlace } from '../nav/index.ts'
 
 /** Книга снята с полки: оглавление, глава, записка. */
@@ -23,7 +23,8 @@ export function useScreenEdges(): void {
     const page = document.querySelector('main')!
     const look = () => {
       const sky = page.querySelector('[data-land] > header')
-      paintStatusBar(sky && sky.getBoundingClientRect().bottom <= 0 ? 'ground' : 'sky')
+      const name = sky && sky.getBoundingClientRect().bottom <= 0 ? 'ground' : 'sky'
+      paintStatusBar(trailTheme(document.documentElement.dataset['theme']!).colors[name])
     }
     look()
     page.addEventListener('scroll', look, { passive: true })

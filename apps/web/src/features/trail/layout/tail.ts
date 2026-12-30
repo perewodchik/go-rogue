@@ -2,10 +2,12 @@
 // Ворота стоят посередине страницы, над крышей табличка следующего района.
 import type { Frame } from './frame.ts'
 import { bezier, type Heading, type Point } from './geometry.ts'
-import type { GatePlace, Obstacle } from './types.ts'
+import type { GatePlace, Obstacle, RoadLayout } from './types.ts'
 
 const TURN = 26
 const PHONE_DEEP = 54
+/** Как далеко от середины ворот стоит показатель на телефоне. */
+const BESIDE = 161
 /** Ворота в натуральную величину: высота и половина ширины по краю крыши. */
 const GATE = { height: 250, half: 171 }
 /** Табличка над крышей, когда она развёрнута. На телефоне она уже, но выше. */
@@ -14,6 +16,7 @@ export const SIGN = { w: 340, h: 204 }
 export interface Tail {
   points: Point[]
   gate: GatePlace
+  badge: RoadLayout['badge']
   /** Самая нижняя точка дороги. */
   low: number
   /** Что здесь нельзя накрывать: подписи и сценки это обходят. */
@@ -76,7 +79,18 @@ export function layTail(
     })
   }
   points.push({ x: gate.x, y: gate.y - 8 })
-  return { points, gate, low: bottom + deep + road / 2 + 4, hard: [gateObstacle(gate), signObstacle(gate)] }
+  // Показатель главы внутри петли. На телефоне петля мелкая: там он сбоку от ворот, где дороги нет.
+  const r = phone ? 28 : narrow ? 36 : 42
+  const badge = phone
+    ? { x: middle - from * Math.min(BESIDE, width / 2 - r - 6), y: gate.y - r, r }
+    : { x: middle + from * turn, y: bottom + 28, r }
+  return {
+    points,
+    gate,
+    badge,
+    low: bottom + deep + road / 2 + 4,
+    hard: [gateObstacle(gate), signObstacle(gate), { x: badge.x - r, y: badge.y - r, w: 2 * r, h: 2 * r }],
+  }
 }
 
 export const gateObstacle = ({ x, y, scale }: GatePlace): Obstacle => ({

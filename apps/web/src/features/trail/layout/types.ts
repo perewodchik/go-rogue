@@ -88,6 +88,8 @@ export interface RoadLayout {
   road: RoadPoint[]
   length: number
   gate: GatePlace
+  /** Показатель, какая часть главы пройдена: у дороги, а не на ней. */
+  badge: Point & { r: number }
   /** Самая нижняя точка дороги. */
   low: number
   /** Половина ширины, в которой живут подписи. */

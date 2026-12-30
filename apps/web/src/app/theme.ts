@@ -1,6 +1,6 @@
 import { applyTheme, findTheme } from '@tropa/ui'
 import { useLayoutEffect } from 'react'
-import { currentDistrict, useIsNight, useSaved } from '../model/index.ts'
+import { currentDistrict, trailTheme, useIsNight, useSaved } from '../model/index.ts'
 import { usePlace } from '../nav/index.ts'
 
 /** Красит страницу, днём и ночью по-своему. На тропе цвет от района, в других местах можно выбрать свой. */
@@ -14,5 +14,9 @@ export function useAppTheme(): void {
   const isPainted = activity ? !own : route.screen === 'dev'
   const theme = paint && isPainted ? paint : page
   const isNight = useIsNight()
-  useLayoutEffect(() => applyTheme(findTheme(theme, isNight)), [theme, isNight])
+  const isTrail = route.screen === 'trail' && !activity
+  useLayoutEffect(
+    () => applyTheme(isTrail ? trailTheme(theme, isNight) : findTheme(theme, isNight)),
+    [theme, isNight, isTrail],
+  )
 }

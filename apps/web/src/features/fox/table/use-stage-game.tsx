@@ -24,6 +24,7 @@ import type { FoxTable } from './FoxTable.ts'
 import { Over, OverKeys } from './Over.tsx'
 import { canAsk, isEarly, isMyTurn, statusText, usualText } from './status.ts'
 import type { TableState } from './table-state.ts'
+import { useFoe } from './use-foe.ts'
 
 const HURRY = 10
 const TICK = 200
@@ -67,6 +68,7 @@ export function useStageGame(table: FoxTable, onLeave: () => void): StageGame {
   const fox = useFox(({ view }) => view?.status === 'on')
   const now = useNow()
   const { game, isSending } = state
+  const about = useFoe(game)
   const board = useMemo(() => game && boardOf(game), [game])
   const study = useMemo(() => game && studyOfServed(game, 'Fox'), [game])
   if (!game || !board) return waiting(state, i18n, onLeave)
@@ -81,7 +83,7 @@ export function useStageGame(table: FoxTable, onLeave: () => void): StageGame {
     title: isEarly(game) ? t('Fox · в зачёт с хода {n}', { n: valid }) : t('Fox · в зачёт'),
     brief: [!isOver && t('Ход {k}', { k: moves.length + 1 }), ...terms].filter(Boolean).join(' · '),
     study,
-    terms: [...terms, t('Подсказок нет ни у кого')],
+    terms: [...terms, ...about, t('Подсказок нет ни у кого')],
     moves: moves.length,
     foe: side(otherColor(me)),
     me: side(me),

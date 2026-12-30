@@ -7,10 +7,11 @@ import { round } from './drawings/brush.ts'
 /** Рисунок и дорога заходят друг на друга, чтобы между ними не было щели. */
 const OVERLAP = 4
 const STEPS = 6
+/** Как долго края ещё расходятся, прежде чем повернуть к нашей дороге. */
+const BOW = 40
 
 /** Чем шире дорога на рисунке, тем длиннее горловина. */
 export function mouthReach({ mouth, x }: Vista): number {
-  if (!mouth) return 0
   const spread = Math.max(x - mouth.left, mouth.right - x)
   return Math.min(420, Math.max(150, 70 + spread * 1.4))
 }
@@ -24,8 +25,8 @@ export function joinEdge(points: readonly Point[], mouth: Mouth, side: 0 | 1, re
   const start = { x: side ? mouth.right : mouth.left, y: 0 }
   const slope = after.y > end.y ? (after.x - end.x) / (after.y - end.y) : 0
   const lean = mouth.lean[side]
-  const bow = reach * 0.4
-  const pull = reach * 0.3
+  const bow = Math.min(BOW, reach * 0.3)
+  const pull = reach * 0.45
   const a = { x: start.x + lean * bow, y: bow }
   const b = { x: end.x - slope * pull, y: end.y - pull }
   const curve = Array.from({ length: 25 }, (_, i) => bezierAt([start, a, b, end], i / 24))
@@ -41,7 +42,6 @@ function bezierAt([a, b, c, d]: readonly [Point, Point, Point, Point], u: number
 /** Здесь не ставим деревья и сценки. */
 export function mouthBoxes(vista: Vista): Box[] {
   const { mouth, x } = vista
-  if (!mouth) return []
   const h = mouthReach(vista) / STEPS
   return Array.from({ length: STEPS }, (_, i) => {
     const share = 1 - i / STEPS

@@ -2,10 +2,10 @@ import { type District, program } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx, findTheme } from '@tropa/ui'
 import type { CSSProperties } from 'react'
-import { artUrl, type Saved } from '../../model/index.ts'
+import { artUrl, type Saved, trailTheme, useIsNight } from '../../model/index.ts'
+import { ChapterMenu } from './ChapterMenu.tsx'
 import type { Frame, Vista as Seat } from './layout/frame.ts'
 import { DistrictMenu } from './DistrictMenu.tsx'
-import { districtText } from './texts.ts'
 import type { Travel } from './travel.ts'
 import styles from './Vista.module.css'
 
@@ -20,8 +20,8 @@ export function Vista(props: {
   isFlying?: boolean
 }) {
   const { district, state, frame, seat, onTravel, isFlying } = props
-  const i18n = useI18n()
-  const { t } = i18n
+  const { t } = useI18n()
+  const isNight = useIsNight()
   const name = t(district.name)
   const place = {
     '--left': `${frame.left}px`,
@@ -31,7 +31,7 @@ export function Vista(props: {
   } as CSSProperties
   return (
     <header className={cx(styles['vista'], isFlying && styles['flying'])} style={place}>
-      <div className={styles['window']}>
+      <div className={cx(styles['window'], trailTheme(district.id, isNight).dusk && styles['dusk'])}>
         {isFlying && <Mirrors district={district} seat={seat} />}
         <img
           className={styles['art']}
@@ -42,11 +42,11 @@ export function Vista(props: {
       </div>
       <div className={styles['title']} data-title>
         <DistrictMenu here={district} state={state} onTravel={(to) => onTravel?.(to)} />
-        <p>
-          {t('{k} кю', { k: kyuRange(district) })}
+        <div className={styles['about']}>
+          <span>{t('Темы для {k} кю', { k: kyuRange(district) })}</span>
           <i />
-          {districtText(state, district, i18n)}
-        </p>
+          <ChapterMenu here={district} state={state} />
+        </div>
       </div>
     </header>
   )

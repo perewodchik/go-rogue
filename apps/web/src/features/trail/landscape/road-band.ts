@@ -12,12 +12,8 @@ export function widthAt(l: number, vista: Vista, sizes: Sizes, frame: Frame): nu
 }
 
 type Edges = [left: Point[], right: Point[]]
-/** Края полосы от начала к концу. shift двигает левый и правый край. */
-function edgesOf<P extends Point>(
-  points: readonly P[],
-  width: (point: P) => number,
-  shift: (point: P, edge: 0 | 1) => number = () => 0,
-): Edges {
+/** Края полосы от начала к концу. */
+function edgesOf<P extends Point>(points: readonly P[], width: (point: P) => number): Edges {
   const left: Point[] = []
   const right: Point[] = []
   points.forEach((point, i) => {
@@ -27,8 +23,8 @@ function edgesOf<P extends Point>(
     const dy = after.y - before.y
     const m = Math.hypot(dx, dy) || 1
     const h = width(point) / 2
-    left.push({ x: point.x - (dy / m) * h + shift(point, 0), y: point.y + (dx / m) * h })
-    right.push({ x: point.x + (dy / m) * h + shift(point, 1), y: point.y - (dx / m) * h })
+    left.push({ x: point.x - (dy / m) * h, y: point.y + (dx / m) * h })
+    right.push({ x: point.x + (dy / m) * h, y: point.y - (dx / m) * h })
   })
   return [left, right]
 }
@@ -40,21 +36,15 @@ function outlineOf([left, right]: Edges): string {
 export const band = <P extends Point>(points: readonly P[], width: (point: P) => number): string =>
   outlineOf(edgesOf(points, width))
 
-/** Контур всей дороги. Под рисунком её края продолжают те, что на нём. */
-export function roadOutline({ road, vista, sizes, frame }: RoadLayout): string {
-  const { lean, mouth } = vista
-  const reach = frame.phone ? 56 : 96
+/** Края всей дороги. Под рисунком они продолжают те, что на нём. */
+export function roadEdges({ road, vista, sizes, frame }: RoadLayout): Edges {
+  const { mouth } = vista
   const first = road[0]!
   const [left, right] = edgesOf<RoadPoint>(
     [{ ...first, y: -4 }, { ...first, y: -2 }, ...road.slice(1)],
     ({ l }) => widthAt(l, vista, sizes, frame) + Math.sin(l * 0.013) * 3,
-    ({ l }, edge) => {
-      if (!lean) return 0
-      const u = clamp(l / reach, 0, 1)
-      return lean[edge] * reach * u * (1 - u) ** 2
-    },
   )
-  if (!mouth) return outlineOf([left, right])
   const join = mouthReach(vista)
-  return outlineOf([joinEdge(left, mouth, 0, join), joinEdge(right, mouth, 1, join)])
+  return [joinEdge(left, mouth, 0, join), joinEdge(right, mouth, 1, join)]
 }
+export const roadOutline = (layout: RoadLayout): string => outlineOf(roadEdges(layout))

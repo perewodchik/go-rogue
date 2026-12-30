@@ -1,8 +1,8 @@
-import type { FoxClock, FoxGame, FoxResult } from '@tropa/protocol'
+import type { FoxClock, FoxGame, FoxPastGame, FoxResult } from '@tropa/protocol'
 import { expect, test } from 'vitest'
-import { phraseText } from '../../../model/index.ts'
+import { phraseText, type SavedGame } from '../../../model/index.ts'
 import { timeLeft } from './clock.ts'
-import { hallFor } from './halls.ts'
+import { foeScore, metBefore } from './foe.ts'
 import { toReplay } from './record.ts'
 import { gradeText, hallName, hallTime, resultWords } from './words.ts'
 
@@ -31,14 +31,11 @@ test('сила: кю, даны и профессионалы', () => {
   ])
 })
 
-test('зал словами и такой же темп на другой доске', () => {
+test('зал словами', () => {
   expect(hallTime(hall(1, 19, 300))).toBe('5 мин, потом 3 × 30 с')
   expect(hallTime(hall(1, 19, 90, 0, 0))).toBe('90 с')
   expect(hallTime(hall(1, 19, 0))).toBe('3 × 30 с')
   expect([60, 300, 1200].map((main) => hallName(hall(1, 19, main)))).toEqual(['Быстрая', 'Обычная', 'Долгая'])
-  const halls = [hall(1, 9, 60), hall(2, 19, 60), hall(3, 19, 300), hall(4, 19, 1200)]
-  expect(hallFor(halls, 19, hall(9, 13, 900))?.id).toBe(4)
-  expect(hallFor(halls, 19, halls[0]!)?.id).toBe(2)
 })
 
 test('часы: основное время, периоды, остановка', () => {
@@ -118,4 +115,15 @@ test('запись партии листается с силой игроков'
   ])
   expect(replay.players.B.rank).toBe(32)
   expect(phraseText(replay.players.W.rank as object as { t: string })).toBe('1 дан про')
+})
+
+test('соперник: прежние встречи без нынешней партии и его последние партии', () => {
+  const past = (id: string, who: string, won: boolean | null) =>
+    ({ kind: 'fox', id, who, won, n: 9, at: 0 }) as unknown as SavedGame
+  const games = [past('fox-2', 'лис', true), past('fox-1', 'лис', false), past('fox-0', 'кот', true)]
+  expect(metBefore([...games, past('fox-3', 'лис', null)], 'лис', '2')).toEqual({ won: 0, lost: 1 })
+  const web = (winner: 'B' | 'W' | null) =>
+    ({ result: { winner }, players: { B: { name: 'лис' }, W: { name: 'кот' } } }) as unknown as FoxPastGame
+  expect(foeScore([web('B'), web(null), web('W'), web('B')], 'лис')).toEqual({ won: 2, lost: 1 })
+  expect(foeScore([], 'лис')).toBeNull()
 })

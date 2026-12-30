@@ -19,12 +19,12 @@
 .gate:is([data-gate='open'], [data-gate='opening'], [data-lift], :focus-visible) .lamps {
   filter: drop-shadow(0 0 12px var(--lamp-glow));
 }
-/* Ночью: стекло поверх дневного рисунка в проёме, столбы и крыша темнее. */
+/* При тёмной теме: стекло поверх рисунка в проёме, столбы и крыша чуть темнее. */
 .dusk {
   mix-blend-mode: multiply;
 }
-:global([data-night]) .frame {
-  filter: brightness(0.62) saturate(0.85);
+.dim {
+  filter: brightness(0.8);
 }
 .flap {
   transform-box: fill-box;

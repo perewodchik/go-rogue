@@ -12,12 +12,12 @@
   inset: 0;
   overflow: hidden;
 }
-/* Ночь: поверх рисунка тёмное стекло. Под ним дневное небо, чтобы верх сошёлся с цветом страницы. */
-[data-night] .window {
+/* При тёмной теме поверх рисунка стекло. Под ним дневное небо, чтобы верх сошёлся с цветом страницы. */
+.dusk {
   isolation: isolate;
   background: var(--day-sky);
 }
-[data-night] .window::after {
+.dusk::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -52,14 +52,14 @@
   font-size: clamp(var(--t-title-l), 3.7vw, var(--t-60));
   text-wrap: balance;
 }
-.vista p {
+.about {
   font-weight: 800;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: var(--s-12);
 }
-.vista p i {
+.about > i {
   width: 6px;
   height: 6px;
   border-radius: var(--r-round);
@@ -78,7 +78,7 @@
 .vista.flying .window {
   background: none;
 }
-.vista.flying .window::after {
+.vista.flying .dusk::after {
   inset: 0 -100vw;
 }
 
@@ -106,7 +106,7 @@
   .vista h1 {
     font-size: var(--t-title-m);
   }
-  .vista p {
+  .about {
     font-size: var(--t-small);
   }
 }

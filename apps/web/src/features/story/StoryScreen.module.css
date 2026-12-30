@@ -5,6 +5,7 @@
   overflow: hidden;
   overflow: clip;
   background: var(--ground);
+  color: var(--ink);
 }
 
 .background {
@@ -12,10 +13,6 @@
   inset: 0;
   background: var(--dusk) 50% 60% / cover no-repeat;
   background-blend-mode: multiply;
-}
-
-[data-night] .stage img {
-  filter: brightness(0.86);
 }
 
 .skip {

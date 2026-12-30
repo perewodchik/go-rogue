@@ -58,7 +58,7 @@ function gladeOf({ branch }: BranchStop, { frame: { phone }, sizes, ruler }: Gro
 
 function findPlace(
   from: PlacedStop,
-  { wide, up, down, label, row }: Glade,
+  { wide, up, down, label, row, sceneWidth }: Glade,
   { frame, sizes, hard, soft }: Ground,
 ) {
   const half = halfOf(frame)
@@ -77,6 +77,8 @@ function findPlace(
           ...{ x: clamp(x, -reach, reach) - label.w / 2 - 14, y: from.y + dy + sizes.branch + 14 },
           ...{ w: label.w + 28, h: label.h + 16 },
         }
+        // На телефоне сценка стоит над камнями: дощечка соседней ветки не ложится на неё.
+        const scene = { x: x - sceneWidth / 2, y: box.y, w: sceneWidth, h: up - sizes.branch }
         const cost =
           // Камни ветки видны целиком: по ним попадают пальцем.
           (frame.phone ? Math.max(0, Math.abs(x) + row / 2 + sizes.branch + 4 - half) * 60 : 0) +
@@ -86,7 +88,9 @@ function findPlace(
           (Math.max(0, -half - box.x) + Math.max(0, box.x + wide - half)) * 6 +
           softNear.reduce((sum, other) => sum + cross(other, box), 0) * 0.012 +
           hardNear.reduce((sum, other) => sum + cross(other, box), 0) * 0.06 +
-          (frame.phone ? hardNear.reduce((sum, other) => sum + cross(other, board), 0) * 0.4 : 0)
+          (frame.phone
+            ? hardNear.reduce((sum, other) => sum + cross(other, board) * 0.4 + cross(other, scene) * 0.3, 0)
+            : 0)
         if (cost < best.cost) best = { cost, side, x, y: from.y + dy, box }
       }
   return best

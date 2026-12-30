@@ -84,7 +84,9 @@ function bestFor(
   const minX = (layout.frame.left > 0 ? -half : left) + w / 2 + 10
   const maxX = (layout.frame.right > 0 ? half : right) - w / 2 - 10
   let best = found
-  for (let y = crest.y + Math.max(34, h * 0.5); y <= low; y += 24)
+  // Под рисунком места сцена не заходит на него верхом.
+  const top = crest.kind === 'first' ? h + 12 : Math.max(34, h * 0.5)
+  for (let y = crest.y + top; y <= low; y += 24)
     for (let x = minX; x <= maxX; x += 32) {
       const box = { x: x - w / 2, y: y - h, w, h: h + 12 }
       const room = roomAround(box, walls)

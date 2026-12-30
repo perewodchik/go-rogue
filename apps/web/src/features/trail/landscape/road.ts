@@ -3,6 +3,7 @@ import { bezier } from '../layout/geometry.ts'
 import type { PlacedBranch, RoadLayout } from '../layout/types.ts'
 import { melt, outline, strip } from './contour.ts'
 import type { Art } from './drawings/brush.ts'
+import { drawPlanks, drawRim } from './mouth-trim.ts'
 import { roadOutline, widthAt } from './road-band.ts'
 
 /** id: имя заливки, у рисунка дорога может быть другого цвета. */
@@ -12,7 +13,7 @@ export function drawRoad(layout: RoadLayout, id: string): Art {
   return (
     `<g><path d="${glades}" fill="var(--road2)" transform="translate(0 7)"/>` +
     `<path d="${way}" fill="var(--road2)" transform="translate(0 7)"/><path d="${glades}" fill="var(--road)"/>` +
-    `<path d="${way}" fill="url(#road${id})"/></g>`
+    `<path d="${way}" fill="url(#road${id})"/>${drawRim(layout)}${drawPlanks(layout)}</g>`
   )
 }
 

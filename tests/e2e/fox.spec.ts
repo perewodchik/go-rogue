@@ -46,8 +46,8 @@ test('вход, залы, поиск, партия с подсчётом и за
 
   await expect(page.getByText('Соперника выбирает Fox')).toBeVisible()
 
-  await page.getByRole('radio', { name: '19×19' }).click()
-  await expect(page.getByRole('radio', { name: /Обычная.*5 мин, потом 3 × 30 с/ })).toBeVisible()
+  await expect(page.getByText('сейчас в них 6610 человек')).toBeVisible()
+  await expect(page.getByRole('radio', { name: '19×19, Обычная, 5 мин, потом 3 × 30 с' })).toBeVisible()
   await expect(page.getByText('6543')).toBeVisible()
   await page.getByRole('radio', { name: /Долгая/ }).check()
   await button(page, 'Найти соперника').click()
@@ -60,10 +60,11 @@ test('вход, залы, поиск, партия с подсчётом и за
   fox.giveUpSearch()
   await expect(page.getByText(/За минуту никого не нашлось/)).toBeVisible()
 
-  await page.getByRole('radio', { name: '9×9' }).click()
+  await page.getByRole('radio', { name: /^9×9/ }).check()
   const table = await play(page)
   await expect(table.sheet.getByText('Ваш ход.')).toBeVisible()
   await expect(table.sheet.getByText('4 дан')).toBeVisible()
+  await expect(table.sheet.getByText('Встретились впервые')).toBeVisible()
   await table.tap('ee')
   await expect(table.sheet.getByText('Ходит 围棋爱好者.')).toBeVisible()
   expect([1, 2].map((field) => fox.last(GAME.move)!.message.number(field))).toEqual([4, 4])
@@ -123,7 +124,9 @@ test('обрыв, возвращение на вкладку, сдача и вх
   await table.expectTwins('Играть дальше', 'Сдаться')
   await table.button('Сдаться').click()
   await expect(table.sheet.getByRole('heading', { name: 'Партия не засчитана' })).toBeVisible()
-  await table.button('Дальше').click()
+  await table.button('Искать ещё').click()
+  await expect(page.getByText('Ищем соперника')).toBeVisible()
+  await button(page, 'Отменить').click()
 
   await expect(button(page, 'Найти соперника')).toBeEnabled()
   fox.kick()

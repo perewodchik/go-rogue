@@ -12,13 +12,16 @@ const cases = districts.flatMap(({ id }) =>
   WIDTHS.map((width) => [id, width, vistaOf(frameOf(width), terrains[id])] as const),
 )
 
-it('у всех районов, кроме чайной, края дороги сняты с рисунка', () => {
-  const measured = districts.filter(({ id }) => terrains[id].mouth).map(({ id }) => id)
-  expect(measured).toEqual(['market', 'temple', 'port', 'school', 'salon', 'hall'])
+// Ровный срез выдаёт стык: у края рисунка не должно быть ни луж, ни крыльца, ни ящиков.
+it('рисунок кончается там, где дорога на нём ещё узкая', () => {
+  for (const { id } of districts) {
+    const { left, right } = terrains[id].mouth
+    expect(right - left, id).toBeLessThan(0.21)
+  }
 })
 
-describe.each(cases.filter(([, , { mouth }]) => mouth))('%s %i', (_, width, vista) => {
-  const mouth = vista.mouth!
+describe.each(cases)('%s %i', (_, width, vista) => {
+  const { mouth } = vista
   const reach = mouthReach(vista)
   const edges = [joinEdge(straight(-48), mouth, 0, reach), joinEdge(straight(48), mouth, 1, reach)] as const
 
@@ -39,6 +42,11 @@ describe.each(cases.filter(([, , { mouth }]) => mouth))('%s %i', (_, width, vist
       expect(Math.max(...turns), `ширина ${width}`).toBeLessThan(0.6)
     }
     const gap = Math.min(...edges[1].map(({ x }, i) => x - edges[0][i]!.x))
-    expect(gap).toBeGreaterThan(60)
+    // У салона на телефоне дорога рисунка сама уже нашей, но ещё уже она становиться не должна.
+    expect(gap).toBeGreaterThan(Math.min(96, mouth.right - mouth.left) * 0.9)
+  })
+  it('дорога не раздувается пузырём под рисунком', () => {
+    const wide = edges[1].map(({ x }, i) => x - edges[0][i]!.x)
+    expect(Math.max(...wide)).toBeLessThan(Math.max(96, mouth.right - mouth.left) * 1.25 + 4)
   })
 })

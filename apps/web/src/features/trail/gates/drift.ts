@@ -1,6 +1,6 @@
 // То, что пролетает мимо: листья, а на рынке флажки. Летит из проёма наружу, на обратном пути внутрь.
 import type { DistrictId } from '@tropa/content'
-import { themeNow } from '../../../model/index.ts'
+import { trailTheme } from '../../../model/index.ts'
 import styles from './flight.module.css'
 
 const flag = (color: string) => `<path d="M-13-9H13L0 13Z" fill="${color}"/>`
@@ -9,7 +9,7 @@ const leaf = (color: string) =>
   '<path d="M-12 0H8" stroke="#0003" stroke-width="1.6"/>'
 
 export function drift({ x, y }: { x: number; y: number }, to: DistrictId, isBack: boolean): void {
-  const { cloth, accent, 'accent-2': deep, road2 } = themeNow(to).colors
+  const { cloth, accent, 'accent-2': deep, road2 } = trailTheme(to).colors
   const tones = [cloth, accent, deep, road2]
   const box = document.createElement('div')
   box.className = styles['drift']!

@@ -1,13 +1,16 @@
 // Законченные партии на OGS и Fox: сразу свои, чужие по нику или ссылке, если попросят.
-import { type Color, otherColor } from '@tropa/go'
+import { otherColor } from '@tropa/go'
 import { i18n, useI18n } from '@tropa/i18n'
 import type { Words } from '@tropa/protocol'
 import { Button, cx, NoteBox, Photo, StoneDot, TextInput } from '@tropa/ui'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { useStore } from 'zustand'
 import { phraseText, rankText } from '../../../model/index.ts'
+import { formOf, sideOf } from './form.ts'
+import { FormCard } from './FormCard.tsx'
 import type { PastGame, PastServer } from './past-game.ts'
 import { DAY, type Past, pasts } from './past.ts'
+import { togglePin, usePins } from './pins.ts'
 import styles from './PastGames.module.css'
 import { gameIn, isOddLink, openLink } from './links.ts'
 
@@ -50,13 +53,17 @@ export function PastGames({ from, own, id, account }: PastGamesProps) {
         )}
       </header>
       {isSearch && <Search from={from} past={past} isBusy={!!busy} />}
+      {isSearch && <Pins from={from} onFind={(name) => void past.find(name)} />}
       {flaw && (
         <NoteBox small role="alert">
           {flaw}
         </NoteBox>
       )}
       {isShown ? (
-        <List past={past} />
+        <>
+          <Player past={past} from={from} canPin={isSearch} />
+          <List past={past} />
+        </>
       ) : (
         busy === 'list' && <p className={styles['empty']}>{t('Загружаем партии…')}</p>
       )}
@@ -105,6 +112,42 @@ function Search({ from, past, isBusy }: { from: PastServer; past: Past; isBusy: 
   )
 }
 
+/** Чьи партии на экране: его форма и кнопка, чтобы не набирать ник снова. */
+function Player({ past, from, canPin }: { past: Past; from: PastServer; canPin: boolean }) {
+  const { t } = useI18n()
+  const found = useStore(past.state, (state) => state.found)
+  const pins = usePins(from)
+  if (!found) return null
+  const { name, games } = found
+  const form = formOf(games, name)
+  return (
+    <>
+      {form && <FormCard form={form} />}
+      {canPin && name && (
+        <Button className={styles['pin']} onClick={() => togglePin(from, name)}>
+          {pins.includes(name) ? t('Убрать из закреплённых') : t('Закрепить этого игрока')}
+        </Button>
+      )}
+    </>
+  )
+}
+
+/** Закреплённые ники: одно нажатие, и партии на экране. */
+function Pins({ from, onFind }: { from: PastServer; onFind(name: string): void }) {
+  const { t } = useI18n()
+  const pins = usePins(from)
+  if (!pins.length) return null
+  return (
+    <p className={styles['pins']} role="group" aria-label={t('Закреплённые игроки')}>
+      {pins.map((name) => (
+        <button key={name} type="button" onClick={() => onFind(name)}>
+          {name}
+        </button>
+      ))}
+    </p>
+  )
+}
+
 function List({ past }: { past: Past }) {
   const { t } = useI18n()
   const { found, shown, busy } = useStore(past.state)
@@ -150,9 +193,6 @@ function howText(result: Words): string {
   if (/^(Чёрные|Белые) выиграли/.test(key)) return v ? t('разница {k}', { k: num(Number(v['k'])) }) : ''
   return phraseText(result)
 }
-
-const sideOf = ({ players }: PastGame, name: string): Color =>
-  players.W.name.toLowerCase() === name.toLowerCase() ? 'W' : 'B'
 
 interface RowProps {
   game: PastGame

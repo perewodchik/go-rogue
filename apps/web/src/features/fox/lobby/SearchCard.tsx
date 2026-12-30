@@ -1,15 +1,16 @@
 import { otherColor } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
-import type { FoxAction, FoxGame, FoxHall, FoxSearch, FoxView } from '@tropa/protocol'
-import { Button, Card, Confirm, cx, NoteBox, Segmented } from '@tropa/ui'
-import { type CSSProperties, useEffect, useState } from 'react'
+import type { FoxAction, FoxGame, FoxView } from '@tropa/protocol'
+import { Button, Card, Confirm, cx, NoteBox } from '@tropa/ui'
+import { useState } from 'react'
 import { open } from '../../../nav/index.ts'
 import { errorText } from '../../../platform/index.ts'
-import { clockText } from '../../../table/index.ts'
-import { chooseHall, hallFor, useHall } from '../core/halls.ts'
+import { useHall } from '../core/halls.ts'
 import { act, leave, useFox } from '../core/session.ts'
-import { gradeText, hallName, hallTime } from '../core/words.ts'
+import { gradeText } from '../core/words.ts'
 import styles from './FoxPane.module.css'
+import { Halls } from './Halls.tsx'
+import { Seeking } from './Seeking.tsx'
 
 /** Кто вошёл, где искать и как идёт поиск. */
 export function SearchCard({ view }: { view: FoxView }) {
@@ -107,79 +108,5 @@ function Account({ view: { user, status, game }, isReady }: { view: FoxView; isR
         {t('Выйти')}
       </button>
     </p>
-  )
-}
-
-/** Доска и темп: у каждого сочетания на Fox свой зал. */
-function Halls({ halls, chosen }: { halls: FoxHall[]; chosen: FoxHall }) {
-  const { t, num } = useI18n()
-  const sizes = [...new Set(halls.map(({ n }) => n))]
-  return (
-    <>
-      <div className={styles['line']}>
-        <span>{t('Доска')}</span>
-        <Segmented
-          label={t('Доска')}
-          options={sizes.map((n) => ({ value: n, label: `${n}×${n}` }))}
-          value={chosen.n}
-          onChange={(n) => chooseHall(hallFor(halls, n, chosen)!)}
-        />
-      </div>
-      <fieldset className={styles['halls']}>
-        <legend>{t('Темп')}</legend>
-        {halls
-          .filter(({ n }) => n === chosen.n)
-          .map((hall) => (
-            <label key={hall.id} className={styles['hall']}>
-              <input
-                type="radio"
-                name="fox-hall"
-                checked={hall.id === chosen.id}
-                onChange={() => chooseHall(hall)}
-              />
-              <span>
-                <b>{hallName(hall)}</b>
-                <small>{hallTime(hall)}</small>
-              </span>
-              {hall.people !== null && (
-                <em>
-                  {num(hall.people)}
-                  <small>{t('в зале')}</small>
-                </em>
-              )}
-            </label>
-          ))}
-      </fieldset>
-    </>
-  )
-}
-
-const TICK = 500
-interface SeekingProps {
-  search: FoxSearch
-  halls: FoxHall[]
-  onStop(): void
-}
-function Seeking({ search: { hall: id, since, till }, halls, onStop }: SeekingProps) {
-  const { t } = useI18n()
-  const drift = useFox((state) => state.drift)
-  const [now, setNow] = useState(Date.now)
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), TICK)
-    return () => clearInterval(timer)
-  }, [])
-  const hall = halls.find((one) => one.id === id)
-  const passed = Math.max(0, now + drift - since)
-  const part = till ? Math.min(1, passed / (till - since)) : 0
-  return (
-    <div className={styles['seek']} role="status">
-      <p>
-        <b>{t('Ищем соперника')}</b>
-        <span aria-hidden>{clockText(Math.floor(passed / 1000))}</span>
-        {hall && <small>{`${hall.n}×${hall.n}, ${hallTime(hall)}`}</small>}
-      </p>
-      <Button onClick={onStop}>{t('Отменить')}</Button>
-      {till && <i className={styles['bar']} style={{ '--part': part } as CSSProperties} />}
-    </div>
   )
 }

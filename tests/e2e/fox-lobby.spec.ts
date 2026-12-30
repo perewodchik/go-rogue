@@ -21,6 +21,7 @@ test('вошли: свои партии уже в списке, чужая от�
   await expect(games.getByRole('heading', { name: 'Мои партии' })).toBeVisible()
   const rows = games.getByRole('button', { name: /围棋爱好者/ })
   await expect(rows).toHaveCount(10)
+  await expect(games.getByText('последние 20: 13 : 7')).toBeVisible()
   await expect(rows.first()).toContainText('Победа')
   await expect(rows.nth(1)).toContainText('Поражение')
   // Себя ищем по номеру аккаунта: ники недавних аккаунтов сайт Fox не находит.
@@ -29,6 +30,12 @@ test('вошли: свои партии уже в списке, чужая от�
   await expect(rows).toHaveCount(20)
 
   await games.getByRole('button', { name: 'Чужие партии' }).click()
+  await games.getByLabel('Ник или ссылка на партию').fill('tester')
+  await games.getByRole('button', { name: 'Показать', exact: true }).click()
+  await games.getByRole('button', { name: 'Закрепить этого игрока' }).click()
+  await expect(games.getByRole('group', { name: 'Закреплённые игроки' }).getByRole('button')).toHaveText([
+    '小狐',
+  ])
   await games.getByLabel('Ник или ссылка на партию').fill('nobody')
   await games.getByRole('button', { name: 'Показать', exact: true }).click()
   await expect(games.getByText(/Такого ника на Fox нет.*попробуйте ссылку/)).toBeVisible()

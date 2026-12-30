@@ -117,18 +117,4 @@ export const templeLargeScenes = {
       rect(-18, -194, 36, 24, '#F9E3A8', 2) +
       fill('M-26-194L0-214L26-194Z', '#D9593B'),
   },
-  studyHall: {
-    w: 340,
-    h: 210,
-    draw: () =>
-      shade(280, 24) +
-      rect(-114, -124, 228, 124, '#F2ECE1', 3) +
-      rect(68, -124, 46, 124, '#DDD5C7', 3) +
-      repeat(
-        3,
-        (i) => rect(-86 + i * 64, -92, 44, 58, WOOD.dark, 2) + rect(-82 + i * 64, -88, 36, 50, '#F9E3A8'),
-      ) +
-      fill('M-136-120L-92-168H92L136-120Z', SLATE.dark) +
-      fill('M-126-122Q0-134 126-122L92-168H-92Z', '#F4F2FF'),
-  },
 } satisfies Record<string, LargeScene>

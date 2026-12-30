@@ -7,6 +7,7 @@ import {
   artUrl,
   isDone,
   kyuByBoard,
+  kyuGrounds,
   kyuOf,
   useAccount,
   usePlayerName,
@@ -49,6 +50,8 @@ function Facts({ games }: { games: number }) {
   const boards = useSaved(
     useShallow((state) => kyuByBoard(state).map(({ size, kyu }) => `${size}×${size}: ${kyu}`)),
   )
+  const grounds = useSaved(kyuGrounds)
+  const rough = { lessons: t('пока по урокам'), few: t('мало партий'), games: '' }[grounds]
   const lessons = useSaved(
     (state) => route.filter((step) => step.kind === 'lesson' && isDone(state, step.id)).length,
   )
@@ -56,7 +59,7 @@ function Facts({ games }: { games: number }) {
   const account = useAccount(({ user }) => user?.since)
   const since = Math.min(account || Infinity, own || Infinity)
   const facts: [name: string, value: string | number, more?: string][] = [
-    [t('Сила'), t('около {k} кю', { k: kyu }), boards.join(', ') || t('пока по урокам')],
+    [t('Сила'), t('около {k} кю', { k: kyu }), [rough, ...boards].filter(Boolean).join(', ')],
     [t('Уроки'), lessons],
     [t('Партии'), games],
     [t('На тропе'), isFinite(since) ? t('с {d}', { d: date(since) }) : t('с сегодня')],

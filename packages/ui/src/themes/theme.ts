@@ -37,7 +37,15 @@ export interface Theme extends Paints {
   dusk: string | null
   /** Она же ночью. У ночной это она сама. */
   night: Theme
+  /** Тропа при тёмной теме: цвета дня чуть приглушены, а тёмный район и так ночной и не меняется. */
+  evening: Theme
 }
+/** Сквозь такое стекло видны рисунки мест при тёмной теме. Окна и фонари на них продолжают светить. */
+const EVENING = '#D3D1D2'
+/** Мелкий серый текст темнее фона под ним: иначе он сливался бы с приглушённой землёй. */
+const SOFT = '#A3A2A6'
+/** Буквы остаются чёткими, полотна и кнопки яркими. */
+const DIMMED = ['sky', 'ground', 'ground2', 'road', 'road2', 'paper', 'paper2', 'line'] as const
 
 interface ThemeSource extends Paints {
   dusk: string
@@ -48,7 +56,13 @@ export function defineTheme({ dusk, night, ...day }: ThemeSource): Theme {
   const dark = { ...day, dark: true, dusk } as Theme
   dark.colors = { sky: multiply(day.colors.sky, dusk), ...night }
   dark.night = dark
-  return { ...day, dusk: null, night: dark }
+  const theme = { ...day, dusk: null, night: dark } as Theme
+  const colors = { ...day.colors }
+  for (const name of DIMMED) colors[name] = multiply(colors[name], EVENING)
+  colors.soft = multiply(colors.soft, SOFT)
+  theme.evening = day.dark ? theme : { ...theme, dusk: EVENING, colors }
+  theme.evening.evening = dark.evening = theme.evening
+  return theme
 }
 
 /** Красит страницу или её часть. */
@@ -65,8 +79,8 @@ export function applyTheme(
   element.style.colorScheme = dark ? 'dark' : 'light'
   element.dataset['theme'] = id
   element.dataset['tone'] = dark ? 'dark' : 'light'
-  // Салон и зал тёмные и днём. Ночью приглушаются ещё и рисунки.
-  element.toggleAttribute('data-night', !!dusk)
+  // Салон и зал тёмные и днём. Ночью приглушаются ещё дерево, стол и доска.
+  element.toggleAttribute('data-night', dark && !!dusk)
   if (!isFirst) return
   getComputedStyle(element).getPropertyValue('--ground')
   element.style.transition = ''

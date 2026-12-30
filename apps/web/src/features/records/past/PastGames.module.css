@@ -32,6 +32,75 @@
   min-width: 0;
 }
 
+.form {
+  display: flex;
+  align-items: center;
+  gap: var(--s-16);
+  padding: var(--s-12) var(--s-16);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+}
+
+.form .rank {
+  flex: none;
+  font: 800 var(--t-title-s) / 1.1 var(--font-display);
+}
+
+.form > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.pin {
+  justify-self: start;
+}
+
+.form small {
+  display: block;
+  margin-top: var(--s-6);
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+/* Последние партии слева направо: победа закрашена, поражение пустой кружок. */
+.dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
+
+.dots i {
+  width: 12px;
+  height: 12px;
+  border: 2.5px solid var(--bad);
+  border-radius: var(--r-round);
+}
+
+.dots .win {
+  border-color: var(--ok);
+  background: var(--ok);
+}
+
+.pins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8);
+}
+
+.pins button {
+  min-height: 40px;
+  padding: 0 var(--s-14);
+  border-radius: var(--r-round);
+  background: var(--paper2);
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  .pins button:hover {
+    background: var(--line);
+  }
+}
+
 .card ul {
   display: grid;
   gap: var(--s-8);

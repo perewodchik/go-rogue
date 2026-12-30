@@ -73,19 +73,15 @@ export interface Vista {
   /** Середина и ширина дороги в нижнем крае рисунка. */
   x: number
   wide: number
-  lean?: readonly [number, number]
-  /** Дорога на рисунке, края в пикселях от середины дороги. */
-  mouth?: Mouth
+  /** Дорога на рисунке, края и бортики в пикселях, края от середины дороги. */
+  mouth: Mouth
 }
 const ART = { w: 1344, h: 756 }
-export function vistaOf(
-  { page, center, phone }: Frame,
-  { cut, road: [a, b], clear, lean, mouth }: Terrain,
-): Vista {
+export function vistaOf({ page, center, phone }: Frame, { cut, clear, mouth }: Terrain): Vista {
   const w = Math.max(page, phone ? 760 : 1000)
   const h = (w * ART.h) / ART.w
-  // Дорога рисунка над нашей: у снятых с него краёв середина точнее, чем у road.
-  const middle = mouth ? (mouth.left + mouth.right) / 2 : (a + b) / 2
+  const { left, right, rim } = mouth
+  const middle = (left + right) / 2
   const x = Math.max(page - w, Math.min(0, center - w * middle))
   const top = Math.max(0, Math.round((phone ? 116 : 236) - clear * h))
   return {
@@ -95,10 +91,12 @@ export function vistaOf(
     h,
     low: Math.round(top + cut * h),
     x: x + w * middle - center,
-    wide: w * (b - a),
-    ...(lean && { lean }),
-    ...(mouth && {
-      mouth: { ...mouth, left: x + w * mouth.left - center, right: x + w * mouth.right - center },
-    }),
+    wide: w * (right - left),
+    mouth: {
+      ...mouth,
+      left: x + w * left - center,
+      right: x + w * right - center,
+      ...(rim && { rim: { ...rim, left: rim.left * w, right: rim.right * w } }),
+    },
   }
 }

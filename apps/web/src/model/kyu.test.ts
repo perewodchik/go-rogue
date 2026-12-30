@@ -1,6 +1,6 @@
 import { districts, people, route } from '@tropa/content'
 import { expect, test } from 'vitest'
-import { kyuByBoard, kyuOf, rivalKyu } from './kyu.ts'
+import { kyuByBoard, kyuGrounds, kyuOf, rivalKyu } from './kyu.ts'
 import type { Saved, SavedGame } from './saved/types.ts'
 
 const log = Array.from({ length: 40 }, () => ['B', 'cc'])
@@ -25,12 +25,22 @@ const doneBy = (chapter: string) => {
   return Object.fromEntries(done.map(({ id }) => [id, 1]))
 }
 
-test('без партий сила считается по урокам: прошёл главу, значит сильнее её хозяина', () => {
+test('одни уроки не дают силы больше 20 кю, сколько их ни пройди', () => {
   expect(kyu([])).toBe(30)
-  const after = ['tea', 'market', 'temple', 'port', 'school'].map((id) => kyuOf(state([], doneBy(id))))
+  const after = districts.map(({ id }) => kyuOf(state([], doneBy(id))))
   expect(after).toEqual([...after].sort((a, b) => b - a))
-  expect(after[1]).toBe(rivalKyu('fumi', 9)! - 1)
-  expect(after[3]).toBe(rivalKyu('zheng', 13)! - 1)
+  expect(after[0]).toBeLessThan(30)
+  expect(after.at(-1)).toBe(20)
+})
+test('сильнее 20 кю выводят только победы, а поражения честно опускают', () => {
+  const all = doneBy('hall')
+  const aoi = (won: boolean, n: number) => times(n, game('aoi', won, { n: 19 }))
+  expect(kyuOf(state([...aoi(true, 8), ...aoi(false, 4)], all))).toBeLessThan(15)
+  expect(kyuOf(state(aoi(false, 6), all))).toBeGreaterThanOrEqual(22)
+})
+test('видно, на чём держится оценка: партий нет, мало или хватает', () => {
+  const by = (n: number) => kyuGrounds(state(times(n, game('fumi', true))))
+  expect([by(0), by(1), by(4), by(5)]).toEqual(['lessons', 'few', 'few', 'games'])
 })
 test('победы над сильным поднимают, поражения от слабого нет', () => {
   expect(kyu(times(10, game('fumi', true)))).toBeLessThan(24)

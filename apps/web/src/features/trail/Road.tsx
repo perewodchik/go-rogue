@@ -7,6 +7,7 @@ import { useEscape } from '../../nav/index.ts'
 import { BranchCard } from './BranchCard.tsx'
 import { BranchStones } from './BranchStones.tsx'
 import { browserRuler } from './browser-ruler.ts'
+import { ChapterBadge } from './ChapterMenu.tsx'
 import { Landscape } from './Landscape.tsx'
 import type { Frame, Vista } from './layout/frame.ts'
 import { layRoad } from './layout/lay-road.ts'
@@ -86,6 +87,7 @@ export function Road({ district, state, frame, seat, gate }: RoadProps) {
         />
       ))}
       {gate(layout)}
+      <ChapterBadge here={district} state={state} layout={layout} />
       {card && <CardOf card={card} layout={layout} state={state} />}
     </section>
   )

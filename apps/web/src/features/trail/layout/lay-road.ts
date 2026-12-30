@@ -46,6 +46,7 @@ export function layRoad(steps: Stop[], { frame, vista, terrain }: Place, ruler: 
     road: whole,
     length: whole.at(-1)!.l,
     gate: tail.gate,
+    badge: tail.badge,
     low: tail.low,
     half: halfOf(frame),
     hard,

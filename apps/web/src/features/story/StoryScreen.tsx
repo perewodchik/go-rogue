@@ -8,7 +8,7 @@ import {
   type StoryAnswer,
 } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Button, cx, multiply } from '@tropa/ui'
+import { applyTheme, Button, cx, multiply } from '@tropa/ui'
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   artUrl,
@@ -18,7 +18,7 @@ import {
   isDone,
   skipTo,
   talkMark,
-  themeNow,
+  trailTheme,
   useIsNight,
   usePlayerName,
 } from '../../model/index.ts'
@@ -60,9 +60,12 @@ export function StoryScreen({ step }: { step: string }) {
   const [state, setState] = useState<StoryState>(() => startStory(story))
   const { beat, cast, speaker } = state
   const isNight = useIsNight()
+  const stage = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
-    const { dusk } = themeNow(story.place)
-    paintAs(story.place, dusk ? multiply(SKY[story.place], dusk) : SKY[story.place])
+    // Сцена идёт на тропе: у места своё время суток и при тёмной теме.
+    const theme = trailTheme(story.place, isNight)
+    applyTheme(theme, stage.current!)
+    paintAs(story.place, theme.dusk ? multiply(SKY[story.place], theme.dusk) : SKY[story.place])
   }, [story, isNight])
   // Escape закрывает сцену, но пройденной её не считает.
   useEscape(() => close({ screen: 'trail' }))
@@ -73,7 +76,7 @@ export function StoryScreen({ step }: { step: string }) {
   }
   const { picture } = districts.find(({ id }) => id === story.place)!
   return (
-    <div className={styles['stage']}>
+    <div ref={stage} className={styles['stage']}>
       <div className={styles['background']} style={{ backgroundImage: `url("${artUrl(picture)}")` }} />
       <button type="button" className={styles['skip']} onClick={() => finish(step, null)}>
         {t('Пропустить')}

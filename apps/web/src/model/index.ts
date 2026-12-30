@@ -1,6 +1,7 @@
 export * from './account/index.ts'
 export { followAdmin } from './account/admin.ts'
 export { addGame, findGame, onGameAdded } from './archive.ts'
+export { chapterFix, type ChapterGoal, chapterPercent, type ChapterRow, chapterRows } from './chapter.ts'
 export { artUrl, faceOf } from './art.ts'
 export { askCoach, type CoachMove, wakeCoach } from './coach.ts'
 export { getEngine, newEngine } from './engine.ts'
@@ -39,7 +40,7 @@ export type {
 } from './saved/types.ts'
 export { chime, getSettings, knock, setSetting, useSettings } from './settings.ts'
 export * from './skills/index.ts'
-export { isNightNow, themeNow, useIsNight } from './tone.ts'
+export { isNightNow, themeNow, trailTheme, useIsNight } from './tone.ts'
 export {
   branchStatus,
   canSkip,
@@ -69,4 +70,4 @@ export { findPerson, foxSum, phraseText, rankText, sumText, wonBy } from './word
 export { foxRank } from './fox-rank.ts'
 export { resultMessage } from './game-result.ts'
 export { chosenName, heroIds, NO_NAME, playerName, setHero, usePlayerName } from './player.ts'
-export { kyuByBoard, kyuOf, rivalKyu, WEAKEST_KYU } from './kyu.ts'
+export { kyuByBoard, kyuGrounds, kyuOf, rivalKyu, WEAKEST_KYU } from './kyu.ts'

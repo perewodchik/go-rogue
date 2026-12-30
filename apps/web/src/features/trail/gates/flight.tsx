@@ -4,7 +4,7 @@ import type { District } from '@tropa/content'
 import { applyTheme } from '@tropa/ui'
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
-import { getSaved, themeNow } from '../../../model/index.ts'
+import { getSaved, trailTheme } from '../../../model/index.ts'
 import { ease } from '../gaze.ts'
 import { type Frame, frameOf, type Vista, vistaOf } from '../layout/frame.ts'
 import { terrains } from '../terrain.ts'
@@ -68,7 +68,7 @@ export function fly({ page, here, other, isBack = false, ghost }: FlightOptions)
 function drawFar(page: HTMLElement, district: District, frame: Frame, seat: Vista) {
   const far = document.createElement('div')
   far.className = styles['beyond']!
-  applyTheme(themeNow(district.id), far)
+  applyTheme(trailTheme(district.id), far)
   far.style.setProperty('--cx', `${frame.center}px`)
   const root = createRoot(far)
   flushSync(() => root.render(<FarLayer {...{ district, frame, seat }} state={getSaved()} />))
@@ -101,7 +101,7 @@ function cutDoor(land: HTMLElement, door: DOMRect, here: District): () => void {
   const [left, right] = [door.left - box.left, door.right - box.left]
   const [top, bottom] = [door.top - box.top, door.bottom - box.top]
   const before = land.style.cssText
-  applyTheme(themeNow(here.id), land)
+  applyTheme(trailTheme(here.id), land)
   Object.assign(land.style, {
     transformOrigin: `${(left + right) / 2}px ${(top + bottom) / 2}px`,
     clipPath:
