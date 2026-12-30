@@ -1,4 +1,4 @@
-// Из чего собраны «Всё вместе» и повторение: формы вперемешку, тему не называем.
+// Из чего собраны «Всё вместе»: формы вперемешку, тему не называем.
 import type { Turn } from '../corners/line.ts'
 import { SHAPES } from './lessons/index.ts'
 import type { Prove, Quiz } from './lesson.ts'
@@ -14,15 +14,6 @@ export const lookFor = (position: string, round: number): Look => ({
   color: round % 3 === 1 ? 'W' : 'B',
 })
 const pick = <T>(list: readonly T[], day: number): T => list[day % list.length]!
-
-/** Повторение: до трёх форм каждого занятия, завтра другие. */
-export const shapesFor = (lessons: readonly string[], day: number): ShapeItem[] =>
-  SHAPES.filter(({ id }) => lessons.includes(id)).flatMap(({ id, forms }, k) =>
-    Array.from({ length: Math.min(3, forms.length) }, (_, i): ShapeItem => {
-      const { position, rule } = pick(forms, day + i)
-      return { kind: 'status', lesson: id, quiz: { ...lookFor(position, day + i + k), why: rule } }
-    }),
-  )
 
 /** Соседние позиции из разных занятий. */
 const ORDER = [3, 0, 5, 2, 6, 1, 4]

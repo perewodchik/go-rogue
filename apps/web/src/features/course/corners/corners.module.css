@@ -55,31 +55,6 @@
   font-size: var(--t-ui);
 }
 
-/* Белая, как соседние карточки: главная кнопка страницы остаётся главной. */
-.recall {
-  --card-pad: var(--s-20) var(--s-28);
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-16) var(--s-24);
-}
-
-.recall h3 {
-  margin: 0;
-  font: 800 var(--t-title-s) / 1.2 var(--font-display);
-}
-
-.recall p {
-  margin-top: var(--s-6);
-  font-size: var(--t-ui);
-  line-height: 1.4;
-}
-
-.recall > a {
-  flex: none;
-}
-
 /* Конец сборной практики: доски нет, только слова. */
 .summary {
   display: grid;
@@ -248,13 +223,6 @@
 }
 
 @media (max-width: 760px) {
-  .recall {
-    --card-pad: var(--s-20);
-
-    flex-direction: column;
-    align-items: stretch;
-  }
-
   .lesson {
     grid-template-areas: 'head' 'board' 'side' 'foot';
     grid-template-rows: none;

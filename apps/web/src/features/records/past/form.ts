@@ -9,12 +9,10 @@ export interface Score {
   lost: number
 }
 export interface Form extends Score {
-  /** Исходы последних партий, новые первыми. */
-  last: boolean[]
   /** Сколько партий подряд с тем же исходом, что в самой новой. */
   streak: number
-  /** Счёт по доскам, маленькие первыми. */
-  boards: ({ n: number } & Score)[]
+  /** Самую новую партию выиграл. */
+  isWinning: boolean
   /** Сила в самой новой партии. */
   rank?: RecordPlayer['rank']
 }
@@ -29,23 +27,17 @@ const scoreOf = (outcomes: boolean[]): Score => {
 
 /** null: говорить не о чем. */
 export function formOf(games: readonly PastGame[], name: string): Form | null {
-  const recent = games
+  const last = games
     .filter(({ winner }) => winner)
     .slice(0, LAST)
-    .map((game) => ({ n: game.n, isWon: game.winner === sideOf(game, name) }))
-  if (!recent.length) return null
-  const last = recent.map(({ isWon }) => isWon)
-  const change = last.findIndex((isWon) => isWon !== last[0])
-  const sizes = [...new Set(recent.map(({ n }) => n))].sort((a, b) => a - b)
+    .map((game) => game.winner === sideOf(game, name))
+  if (!last.length) return null
+  const change = last.indexOf(!last[0])
   const { rank } = games[0]!.players[sideOf(games[0]!, name)]
   return {
     ...scoreOf(last),
-    last,
+    isWinning: last[0]!,
     streak: change < 0 ? last.length : change,
-    boards: sizes.map((n) => ({
-      n,
-      ...scoreOf(recent.filter((one) => one.n === n).map((one) => one.isWon)),
-    })),
     ...(rank !== undefined && { rank }),
   }
 }

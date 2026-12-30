@@ -6,8 +6,7 @@ import { Button, cx, NoteBox, Photo, StoneDot, TextInput } from '@tropa/ui'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { useStore } from 'zustand'
 import { phraseText, rankText } from '../../../model/index.ts'
-import { formOf, sideOf } from './form.ts'
-import { FormCard } from './FormCard.tsx'
+import { type Form, formOf, sideOf } from './form.ts'
 import type { PastGame, PastServer } from './past-game.ts'
 import { DAY, type Past, pasts } from './past.ts'
 import { togglePin, usePins } from './pins.ts'
@@ -61,7 +60,7 @@ export function PastGames({ from, own, id, account }: PastGamesProps) {
       )}
       {isShown ? (
         <>
-          <Player past={past} from={from} canPin={isSearch} />
+          <Player past={past} from={from} isOther={isSearch} />
           <List past={past} />
         </>
       ) : (
@@ -112,24 +111,46 @@ function Search({ from, past, isBusy }: { from: PastServer; past: Past; isBusy: 
   )
 }
 
-/** Чьи партии на экране: его форма и кнопка, чтобы не набирать ник снова. */
-function Player({ past, from, canPin }: { past: Past; from: PastServer; canPin: boolean }) {
+/** Столько партий и так видно в списке: считать нечего. */
+const FEW = 5
+/** Чьи партии на экране: как играет в последнее время, а у чужих ещё кнопка, чтобы не набирать ник снова. */
+function Player({ past, from, isOther }: { past: Past; from: PastServer; isOther: boolean }) {
   const { t } = useI18n()
   const found = useStore(past.state, (state) => state.found)
   const pins = usePins(from)
   if (!found) return null
   const { name, games } = found
   const form = formOf(games, name)
+  const words = [
+    isOther && form ? rankText(form.rank) : '',
+    form && form.won + form.lost >= FEW ? formText(form) : '',
+  ].filter(Boolean)
+  if (!words.length && !isOther) return null
   return (
-    <>
-      {form && <FormCard form={form} />}
-      {canPin && name && (
-        <Button className={styles['pin']} onClick={() => togglePin(from, name)}>
-          {pins.includes(name) ? t('Убрать из закреплённых') : t('Закрепить этого игрока')}
-        </Button>
+    <div className={styles['form']}>
+      <span>{words.join(' · ')}</span>
+      {isOther && name && (
+        <button type="button" className={styles['pin']} onClick={() => togglePin(from, name)}>
+          {pins.includes(name) ? t('Открепить') : t('Закрепить')}
+        </button>
       )}
-    </>
+    </div>
   )
+}
+
+/** Серия заметна с трёх партий. */
+const SERIES = 3
+function formText({ won, lost, streak, isWinning }: Form): string {
+  const { t } = i18n.now
+  const wins = t('{n} победа|{n} победы|{n} побед', { n: won })
+  const losses = t('{n} поражение|{n} поражения|{n} поражений', { n: lost })
+  const series = isWinning
+    ? t('{n} победа подряд|{n} победы подряд|{n} побед подряд', { n: streak })
+    : t('{n} поражение подряд|{n} поражения подряд|{n} поражений подряд', { n: streak })
+  return [
+    t('Последние {n}: {a}, {b}', { n: won + lost, a: wins, b: losses }),
+    ...(streak >= SERIES ? [series] : []),
+  ].join(' · ')
 }
 
 /** Закреплённые ники: одно нажатие, и партии на экране. */

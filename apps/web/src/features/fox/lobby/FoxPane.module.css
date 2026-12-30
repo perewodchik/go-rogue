@@ -182,189 +182,57 @@
   color: var(--ink);
 }
 
-.line {
-  --segment-pad: var(--s-12);
-
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-6) var(--s-14);
-  font-weight: 700;
-}
-
+/* Подпись слева, выбор справа, как у соперников с тропы. */
 .halls {
   display: grid;
-  gap: var(--s-8);
-  margin: 0;
-  padding: 0;
-  border: 0;
+  gap: var(--s-12);
 }
 
-.halls legend {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s-10);
-  padding: 0 0 var(--s-8);
+.line {
+  --segment-pad: var(--s-6);
+  --segment-min: 0;
+
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-12);
   font-weight: 700;
+  line-height: 1.2;
 }
 
-.halls legend small {
-  color: var(--soft);
-  font-size: var(--t-small);
-  font-weight: 500;
+.line button {
+  flex: 1 1 0;
+  white-space: nowrap;
 }
 
-/* Доска слева, её залы справа. */
-.room {
-  display: grid;
-  grid-template-columns: 58px minmax(0, 1fr);
-  align-items: center;
-  gap: var(--s-14);
-  padding: var(--s-6) 0;
-}
-
-.room > p {
-  display: grid;
-  justify-items: center;
-  gap: var(--s-4);
-  font-size: var(--t-small);
-}
-
-.room > p svg {
-  width: 44px;
-  height: 44px;
-}
-
-.room > div {
-  display: grid;
-  gap: var(--s-6);
-}
-
-.hall {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--s-14);
-  min-height: 48px;
-  padding: var(--s-6) var(--s-14);
-  border-radius: var(--r-16);
-  background: var(--paper2);
-  line-height: 1.25;
-  cursor: pointer;
-}
-
-.hall:hover {
-  background: var(--line);
-}
-
-.hall:has(:checked) {
-  box-shadow: inset 0 0 0 3px var(--accent);
-}
-
-.hall:has(:focus-visible) {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-}
-
-.hall input {
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  outline: 0;
-  accent-color: var(--accent);
-}
-
-.hall small {
-  display: block;
-  color: var(--soft);
-  font-size: var(--t-small);
-  font-weight: 500;
-}
-
-.hall em i {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: var(--s-6);
-  border-radius: var(--r-round);
-  background: var(--ok);
-  vertical-align: 1px;
-}
-
-.hall em {
-  font-weight: 800;
-  font-style: normal;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
-.waiting {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: 100%;
-  max-width: 260px;
-}
-
-.empty {
-  fill: none;
-  stroke: var(--soft);
-  stroke-width: 2.5;
-  stroke-dasharray: 5 6;
-}
-
-.laid {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: lay calc(8 * var(--time-1200)) calc(var(--i) * var(--time-1200)) infinite both;
-}
-
-@keyframes lay {
-  0% {
-    opacity: 0;
-    transform: scale(1.5);
-  }
-
-  4%,
-  74% {
-    opacity: 1;
-    transform: none;
-  }
-
-  80%,
-  100% {
-    opacity: 0;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .laid {
-    animation: none;
-  }
-}
-
+/* Ждём соперника: доска из этого зала, на неё по одному ложатся камни. */
 .seek {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: var(--s-16);
+  gap: var(--s-20);
   overflow: hidden;
-  padding: var(--s-14) var(--s-14) var(--s-16) var(--s-20);
+  padding: var(--s-16);
   border-radius: var(--r-16);
   background: var(--paper2);
 }
 
-.seek span {
-  margin-left: var(--s-12);
-  color: var(--soft);
+.seek p {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.seek b {
+  font-size: var(--t-lead);
+}
+
+.seek b + span {
+  font: 800 var(--t-title-l) / 1.1 var(--font-display);
   font-variant-numeric: tabular-nums;
 }
 
 .seek small {
-  display: block;
-  margin-top: var(--s-2);
   color: var(--soft);
   font-size: var(--t-small);
 }
@@ -438,18 +306,11 @@
 }
 
 @media (max-width: 760px) {
-  .room {
-    grid-template-columns: 44px minmax(0, 1fr);
-    gap: var(--s-10);
-  }
+  .line {
+    --segment-pad: var(--s-4);
 
-  .hall {
-    gap: var(--s-10);
-    padding-inline: var(--s-12);
-  }
-
-  .seek {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: var(--s-8);
   }
 
   .wide .hints {

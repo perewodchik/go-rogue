@@ -3,7 +3,6 @@ import { MiniBoard } from '@tropa/board'
 import { useI18n } from '@tropa/i18n'
 import { ButtonLink, cx, Meter } from '@tropa/ui'
 import { useSaved } from '../../model/index.ts'
-import { RecallCard } from './corners/RecallCard.tsx'
 import { contentsOf, type Course, COURSES } from './courses.ts'
 import { goCourse, toCourse } from './links.ts'
 import { framesOf } from './positions.ts'
@@ -15,7 +14,6 @@ export function CourseShelf({ courses = COURSES }: { courses?: readonly Course[]
   const sections = [...new Set(courses.map(({ section }) => section))]
   return (
     <div className={styles['courses']}>
-      <RecallCard />
       {sections.map((section) => {
         const own = courses.filter((course) => course.section === section)
         return (

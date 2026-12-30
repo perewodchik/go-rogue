@@ -11,10 +11,15 @@ export function hallName({ main }: FoxHall): string {
   const { t } = i18n.now
   return main <= QUICK ? t('Быстрая') : main <= USUAL ? t('Обычная') : t('Долгая')
 }
-/** «5 мин, потом 3 × 30 с». */
-export function hallTime({ main, periods, byo }: FoxHall): string {
+export function mainTime({ main }: FoxHall): string {
   const { t } = i18n.now
-  const first = main % 60 ? t('{n} с', { n: main }) : t('{n} мин', { n: main / 60 })
+  return main % 60 ? t('{n} с', { n: main }) : t('{n} мин', { n: main / 60 })
+}
+/** «5 мин, потом 3 × 30 с». */
+export function hallTime(hall: FoxHall): string {
+  const { t } = i18n.now
+  const { main, periods, byo } = hall
+  const first = mainTime(hall)
   if (!periods) return first
   const then = t('{p} × {s} с', { p: periods, s: byo })
   return main ? t('{a}, потом {b}', { a: first, b: then }) : then

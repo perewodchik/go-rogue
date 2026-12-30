@@ -46,10 +46,11 @@ test('вход, залы, поиск, партия с подсчётом и за
 
   await expect(page.getByText('Соперника выбирает Fox')).toBeVisible()
 
-  await expect(page.getByText('сейчас в них 6610 человек')).toBeVisible()
-  await expect(page.getByRole('radio', { name: '19×19, Обычная, 5 мин, потом 3 × 30 с' })).toBeVisible()
-  await expect(page.getByText('6543')).toBeVisible()
-  await page.getByRole('radio', { name: /Долгая/ }).check()
+  await page.getByRole('radio', { name: '19×19' }).click()
+  await page.getByRole('radio', { name: 'Обычная' }).click()
+  await expect(page.getByText('5 мин, потом 3 × 30 с')).toBeVisible()
+  await expect(page.getByText(/^6[\s\u00a0]?543 человека$/)).toBeVisible()
+  await page.getByRole('radio', { name: 'Долгая' }).click()
   await button(page, 'Найти соперника').click()
   await expect(page.getByText('19×19, 20 мин, потом 3 × 60 с')).toBeVisible()
   await expect.poll(() => fox.last(HALLS.search)?.message.number(1)).toBe(101)
@@ -60,7 +61,7 @@ test('вход, залы, поиск, партия с подсчётом и за
   fox.giveUpSearch()
   await expect(page.getByText(/За минуту никого не нашлось/)).toBeVisible()
 
-  await page.getByRole('radio', { name: /^9×9/ }).check()
+  await page.getByRole('radio', { name: '9×9', exact: true }).click()
   const table = await play(page)
   await expect(table.sheet.getByText('Ваш ход.')).toBeVisible()
   await expect(table.sheet.getByText('4 дан')).toBeVisible()

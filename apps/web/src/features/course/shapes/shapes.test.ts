@@ -8,7 +8,7 @@ import { SHAPE_BRIEFS, SHAPES_MIX } from './briefs.ts'
 import { SHAPES, WHERE } from './lessons/index.ts'
 import { boardOf, movesOn, pointBack, positionOf, reasonOf, statusOf } from './shape.ts'
 import { PROBLEMS } from './problems.ts'
-import { shapeMixFor, shapesFor } from './session.ts'
+import { shapeMixFor } from './session.ts'
 
 const TURNS: Turn[] = [0, 1, 2, 3, 4, 5, 6, 7]
 
@@ -86,10 +86,4 @@ test('«Всё вместе»: семь позиций узнать, пять д
     expect(items.filter(({ kind }) => kind === 'prove')).toHaveLength(5)
     for (const [i, { lesson }] of items.entries()) expect(items[i + 1]?.lesson).not.toBe(lesson)
   }
-})
-test('повторение: по три формы занятия, завтра другие', () => {
-  const names = (day: number) =>
-    shapesFor(['second-line'], day).map((item) => item.kind === 'status' && item.quiz.position)
-  expect(names(1)).toHaveLength(3)
-  expect(names(1)).not.toEqual(names(2))
 })

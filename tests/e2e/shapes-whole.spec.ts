@@ -2,10 +2,10 @@
 import { lifeAnswer, lifeMoves } from '@tropa/content'
 import type { Point } from '@tropa/go'
 import type { Page } from '@playwright/test'
-import { dayOf } from '../../apps/web/src/features/course/corners/repeat.ts'
+import { dayOf } from '../../apps/web/src/features/course/corners/day.ts'
 import type { Prove, Quiz, ShapeLesson } from '../../apps/web/src/features/course/shapes/lesson.ts'
 import { SHAPES, WHERE } from '../../apps/web/src/features/course/shapes/lessons/index.ts'
-import { lookFor, shapeMixFor, shapesFor } from '../../apps/web/src/features/course/shapes/session.ts'
+import { lookFor, shapeMixFor } from '../../apps/web/src/features/course/shapes/session.ts'
 import {
   type Look,
   movesOn,
@@ -113,16 +113,4 @@ test('«Всё вместе»: ошибка не пускает дальше, а
   }
   await expect(main(page).getByRole('heading', { name: 'Что повторить' })).toBeVisible()
   await expect(main(page).getByRole('listitem')).toHaveCount(1)
-})
-
-test('на другой день формы спрашивают снова, вместе с углами на одной странице', async ({ open }) => {
-  const read = { 'course/second-line': 1, [`recall/second-line/${TODAY - 1}/ok`]: 1 }
-  const page = await open({ hash: 'drills', state: { read } })
-  await expect(main(page).getByText('Ряд на второй линии')).toBeVisible()
-  await main(page).getByRole('link', { name: 'Вспомнить', exact: true }).click()
-  for (const item of shapesFor(['second-line'], TODAY))
-    if (item.kind === 'status') await answer(page, item.quiz)
-  await expect(main(page).getByText('Всё вспомнили.', { exact: false })).toBeVisible()
-  await main(page).getByRole('link', { name: 'К списку занятий' }).click()
-  await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('Живые и мёртвые формы')
 })

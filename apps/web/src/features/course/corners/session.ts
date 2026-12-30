@@ -1,4 +1,4 @@
-// Из чего собраны «Всё вместе» и повторение: линии по памяти и вопросы, без названия темы.
+// Из чего собраны «Всё вместе»: линии по памяти и вопросы, без названия темы.
 import { CHOICE, LINES } from './lessons/index.ts'
 import type { Part, Question, Turn } from './line.ts'
 import { TURNS } from './Rounds.tsx'

@@ -3,6 +3,7 @@ import { expect, test } from 'vitest'
 import { phraseText, type SavedGame } from '../../../model/index.ts'
 import { timeLeft } from './clock.ts'
 import { foeScore, metBefore } from './foe.ts'
+import { hallFor } from './halls.ts'
 import { toReplay } from './record.ts'
 import { gradeText, hallName, hallTime, resultWords } from './words.ts'
 
@@ -31,11 +32,14 @@ test('сила: кю, даны и профессионалы', () => {
   ])
 })
 
-test('зал словами', () => {
+test('зал словами и такой же темп на другой доске', () => {
   expect(hallTime(hall(1, 19, 300))).toBe('5 мин, потом 3 × 30 с')
   expect(hallTime(hall(1, 19, 90, 0, 0))).toBe('90 с')
   expect(hallTime(hall(1, 19, 0))).toBe('3 × 30 с')
   expect([60, 300, 1200].map((main) => hallName(hall(1, 19, main)))).toEqual(['Быстрая', 'Обычная', 'Долгая'])
+  const halls = [hall(1, 9, 60), hall(2, 19, 60), hall(3, 19, 300), hall(4, 19, 1200)]
+  expect(hallFor(halls, 19, hall(9, 13, 900))?.id).toBe(4)
+  expect(hallFor(halls, 19, halls[0]!)?.id).toBe(2)
 })
 
 test('часы: основное время, периоды, остановка', () => {

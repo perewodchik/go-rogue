@@ -16,3 +16,8 @@ export function useHall(halls: readonly FoxHall[]): FoxHall | undefined {
   const { hall } = useKept()
   return halls.find(({ id }) => id === hall) ?? halls[0]
 }
+/** Другая доска: темп стараемся сохранить. */
+export function hallFor(halls: readonly FoxHall[], n: number, like: FoxHall): FoxHall | undefined {
+  const same = halls.filter((hall) => hall.n === n)
+  return same.toSorted((a, b) => Math.abs(a.main - like.main) - Math.abs(b.main - like.main))[0]
+}

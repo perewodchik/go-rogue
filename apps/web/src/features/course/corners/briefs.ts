@@ -4,7 +4,6 @@ import type { Brief } from '../lessons/index.ts'
 /** Сборная практика в конце курса. */
 export const MIX = 'joseki-mix'
 /** Повторение. В списке занятий его нет, туда ведёт карточка «Вспомнить сегодня». */
-export const RECALL = 'joseki-recall'
 
 export const BRIEFS: readonly Brief[] = [
   {

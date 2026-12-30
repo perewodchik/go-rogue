@@ -13,15 +13,10 @@ const game = (winner: 'B' | 'W' | null, n = 9, foe = 'foe'): PastGame => ({
   count: 100,
 })
 
-test('счёт, серия и доски по последним партиям', () => {
+test('счёт и серия по последним партиям', () => {
   const games = [game('B'), game('B', 19), game(null), game('W'), game('B', 19)]
   expect(formOf(games, 'me')).toEqual({
-    ...{ won: 3, lost: 1, streak: 2, rank: 25 },
-    last: [true, true, false, true],
-    boards: [
-      { n: 9, won: 1, lost: 1 },
-      { n: 19, won: 2, lost: 0 },
-    ],
+    ...{ won: 3, lost: 1, streak: 2, isWinning: true, rank: 25 },
   })
 })
 test('смотрит только на двадцать партий, а без исходов молчит', () => {

@@ -1,7 +1,7 @@
 // Курс «Углы» целиком: каждое занятие до конца, «Всё вместе» и повторение на другой день.
 import { CHOICE, LINES } from '../../apps/web/src/features/course/corners/lessons/index.ts'
-import { dayOf } from '../../apps/web/src/features/course/corners/repeat.ts'
-import { linesFor, mixFor } from '../../apps/web/src/features/course/corners/session.ts'
+import { dayOf } from '../../apps/web/src/features/course/corners/day.ts'
+import { mixFor } from '../../apps/web/src/features/course/corners/session.ts'
 import { NOW } from '../support/browser.ts'
 import { main, myTurn, play, press, solve, tap } from '../support/corner-lesson.ts'
 import { expect, test } from '../support/fixtures.ts'
@@ -69,24 +69,4 @@ test('«Всё вместе»: двенадцать позиций, в конц�
   await main(page).getByRole('link', { name: 'К списку занятий' }).click()
   await expect(main(page).getByRole('listitem').filter({ hasText: 'Всё вместе' })).toContainText('Двенадцать')
   await expect(main(page).getByRole('img', { name: 'Пройдено' })).toHaveCount(1)
-})
-
-test('на другой день карточка зовёт вспомнить, после повторения её нет', async ({ open, page }) => {
-  const read = { 'course/star-invasion': 1, [`recall/star-invasion/${TODAY - 1}/ok`]: 1 }
-  await open({ hash: 'drills', state: { read } })
-  await expect(main(page).getByRole('heading', { name: 'Вспомнить сегодня' })).toBeVisible()
-  await main(page).getByRole('link', { name: 'Вспомнить', exact: true }).click()
-  const [item] = linesFor(['star-invasion'], TODAY)
-  if (item?.kind !== 'line') throw new Error('Ждали линию')
-  await play(page, item.part, item.turn, (at) => at >= item.part.known)
-  await press(page, 'Далее')
-  await expect(main(page).getByText('Всё вспомнили.', { exact: false })).toBeVisible()
-  await main(page).getByRole('link', { name: 'К списку занятий' }).click()
-  await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('Углы')
-  await expect(main(page).getByRole('heading', { name: 'Вспомнить сегодня' })).toBeHidden()
-  await open({
-    hash: 'drills/course/joseki-recall',
-    state: { read: { ...read, [`recall/star-invasion/${TODAY}/ok`]: 1 } },
-  })
-  await expect(main(page).getByText('Следующий раз: 15 марта.', { exact: false })).toBeVisible()
 })

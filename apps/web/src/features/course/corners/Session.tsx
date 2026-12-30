@@ -19,25 +19,18 @@ interface SessionProps {
   title: string
   about: string
   items: Item[]
-  /** Линии или формы занятия сыграны все. isClean: ни в одной не ошиблись. */
-  onLesson(lesson: string, isClean: boolean): void
   onFinish?(): void
-  /** Что сказать в конце, когда ошибок не было. */
-  praise: string
   back: string
 }
 
-export function Session({ title, about, items, onLesson, onFinish, praise, back }: SessionProps) {
+export function Session({ title, about, items, onFinish, back }: SessionProps) {
   const { t } = useI18n()
   const [at, setAt] = useState(0)
   const [missed, setMissed] = useState<readonly string[]>([])
   const item = items[at]
   const next = (isClean: boolean) => {
-    const { lesson, kind } = item!
-    const wrong = isClean || missed.includes(lesson) ? missed : [...missed, lesson]
-    setMissed(wrong)
-    const isDone = !items.slice(at + 1).some((own) => own.kind !== 'ask' && own.lesson === lesson)
-    if (kind !== 'ask' && (isDone || !isClean)) onLesson(lesson, !wrong.includes(lesson))
+    const { lesson } = item!
+    if (!isClean && !missed.includes(lesson)) setMissed([...missed, lesson])
     if (at + 1 === items.length) onFinish?.()
     setAt(at + 1)
   }
@@ -57,7 +50,7 @@ export function Session({ title, about, items, onLesson, onFinish, praise, back 
           onNext={next}
         />
       ) : (
-        <Summary {...{ missed, praise, back }} />
+        <Summary {...{ missed, back }} />
       )}
     </Card>
   )
@@ -88,7 +81,7 @@ function ItemView({ item, count, onNext }: ItemProps) {
 }
 
 /** Конец: занятия, где были ошибки. */
-function Summary({ missed, praise, back }: { missed: readonly string[]; praise: string; back: string }) {
+function Summary({ missed, back }: { missed: readonly string[]; back: string }) {
   const { t } = useI18n()
   return (
     <div className={styles['ending']}>
@@ -106,7 +99,7 @@ function Summary({ missed, praise, back }: { missed: readonly string[]; praise: 
           </ul>
         </>
       ) : (
-        <NoteBox tone="ok">{t(praise)}</NoteBox>
+        <NoteBox tone="ok">{t('Все двенадцать позиций без ошибок.')}</NoteBox>
       )}
       <EndLink to={back}>{t('К списку занятий')}</EndLink>
     </div>
