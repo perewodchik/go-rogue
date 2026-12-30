@@ -90,3 +90,19 @@ export interface Engine {
 }
 
 export type Random = () => number
+
+/** Откуда движок берёт случайность и время. Проверки подставляют свои. */
+export interface Surroundings {
+  random: Random
+  now(): number
+  /** Сколько миллисекунд думать подряд, прежде чем отдать поток другим. */
+  slice: number
+  breathe(): Promise<void>
+}
+
+export interface Thought {
+  move: number
+  win: number
+  visits: number
+  candidates: { move: number; visits: number; win: number }[]
+}

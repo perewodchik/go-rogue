@@ -2,8 +2,7 @@
 import { EMPTY, type Grid, NOWHERE, otherSide, type Side } from '@tropa/go'
 import { isEye } from '../search/playout.ts'
 import { appeal } from '../search/taste.ts'
-import type { Surroundings, Thought } from '../search/think.ts'
-import type { Random, Style } from '../types.ts'
+import type { Random, Style, Surroundings, Thought } from '../types.ts'
 import { evaluateBoard } from './forward.ts'
 import { loadNeuralModel, type NeuralModel } from './weights.ts'
 
@@ -101,6 +100,87 @@ function scoreMove(prior: number, win: number, lead: number): number {
   return 0.22 * Math.log(prior + 1e-6) + 2.4 * win + 0.025 * clamped
 }
 
+function worstAfterReplies(
+  model: NeuralModel,
+  afterOurs: Grid,
+  side: Side,
+  foe: Side,
+  komi: number,
+  answers: readonly MoveEntry[],
+  random: Random,
+): { win: number; lead: number; used: number } {
+  let win = 1
+  let lead = 100
+  let used = 0
+  for (const answer of answers) {
+    const afterReply = afterOurs.copy()
+    afterReply.play(answer.move, foe)
+    const ours = evaluateBoard(model, afterReply, side, komi, (random() * 8) | 0)
+    used++
+    if (ours.win < win) {
+      win = ours.win
+      lead = ours.lead
+    }
+  }
+  return { win, lead, used }
+}
+
+async function readAhead(
+  model: NeuralModel,
+  grid: Grid,
+  side: Side,
+  komi: number,
+  moves: MoveEntry[],
+  visits: number,
+  ms: number,
+  world: Surroundings,
+  signal?: AbortSignal,
+): Promise<Thought | null> {
+  const { random, now, slice, breathe } = world
+  const start = now()
+  let rested = start
+  let evaluations = 1
+  const deep = visits >= 8
+  const branches = Math.min(deep ? 3 : visits - 1, moves.length)
+  const checked: { item: MoveEntry; score: number }[] = []
+  for (let i = 0; i < branches && now() - start < ms; i++) {
+    if (now() - rested > slice) {
+      await breathe()
+      signal?.throwIfAborted()
+      rested = now()
+    }
+    const item = moves[i]!
+    const next = grid.copy()
+    next.play(item.move, side)
+    const foe = otherSide(side)
+    const reply = rootCandidates(model, next, foe, komi, null, random)
+    evaluations++
+    let myWin = 1 - reply.win
+    let myLead = -reply.lead
+    if (deep && reply.moves.length > 0 && now() - start < ms) {
+      const worst = worstAfterReplies(model, next, side, foe, komi, reply.moves.slice(0, 2), random)
+      evaluations += worst.used
+      myWin = 0.25 * myWin + 0.75 * worst.win
+      myLead = 0.25 * myLead + 0.75 * worst.lead
+    }
+    item.win = myWin
+    checked.push({ item, score: scoreMove(item.prior, myWin, myLead) })
+  }
+  if (!checked.length) return null
+  checked.sort((a, b) => b.score - a.score)
+  const best = checked[0]!.item
+  return {
+    move: best.move,
+    win: best.win,
+    visits: evaluations,
+    candidates: checked.slice(0, 5).map(({ item }, rank) => ({
+      move: item.move,
+      visits: Math.max(1, Math.round(item.prior * 100) + (branches - rank) * 10),
+      win: item.win,
+    })),
+  }
+}
+
 export async function neuralThink(
   grid: Grid,
   side: Side,
@@ -110,59 +190,15 @@ export async function neuralThink(
 ): Promise<Thought> {
   const model = await loadNeuralModel()
   signal?.throwIfAborted()
-  const { random, now, slice, breathe } = world
-  const start = now()
-  let rested = start
-  const { moves, win: rootWin } = rootCandidates(model, grid, side, komi, style, random)
+  const { moves, win: rootWin } = rootCandidates(model, grid, side, komi, style, world.random)
   if (!moves.length) return { move: NOWHERE, win: rootWin, visits: 1, candidates: [] }
 
-  let evaluations = 1
   if (style.visits > 1 && moves.length > 1) {
-    const deep = style.visits >= 6
-    const branches = Math.min(deep ? 3 : style.visits - 1, moves.length)
-    const checked: { item: MoveEntry; score: number }[] = []
-    for (let i = 0; i < branches && now() - start < ms; i++) {
-      if (now() - rested > slice) {
-        await breathe()
-        signal?.throwIfAborted()
-        rested = now()
-      }
-      const item = moves[i]!
-      const next = grid.copy()
-      next.play(item.move, side)
-      const foe = otherSide(side)
-      const reply = rootCandidates(model, next, foe, komi, null, random)
-      evaluations++
-      let myWin = 1 - reply.win
-      let myLead = -reply.lead
-      if (deep && reply.moves[0] && now() - start < ms) {
-        const afterReply = next.copy()
-        afterReply.play(reply.moves[0].move, foe)
-        const ours = evaluateBoard(model, afterReply, side, komi, (random() * 8) | 0)
-        evaluations++
-        myWin = 0.4 * myWin + 0.6 * ours.win
-        myLead = 0.4 * myLead + 0.6 * ours.lead
-      }
-      item.win = myWin
-      checked.push({ item, score: scoreMove(item.prior, myWin, myLead) })
-    }
-    if (checked.length > 0) {
-      checked.sort((a, b) => b.score - a.score)
-      const best = checked[0]!.item
-      return {
-        move: best.move,
-        win: best.win,
-        visits: evaluations,
-        candidates: checked.slice(0, 5).map(({ item }, rank) => ({
-          move: item.move,
-          visits: Math.max(1, Math.round(item.prior * 100) + (branches - rank) * 10),
-          win: item.win,
-        })),
-      }
-    }
+    const ahead = await readAhead(model, grid, side, komi, moves, style.visits, ms, world, signal)
+    if (ahead) return ahead
   }
 
-  const chosen = pickBySight(moves, style.blur ?? 0, grid.size, random)
+  const chosen = pickBySight(moves, style.blur ?? 0, grid.size, world.random)
   return {
     move: chosen.move,
     win: rootWin,

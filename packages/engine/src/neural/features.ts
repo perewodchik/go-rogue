@@ -48,12 +48,7 @@ function isSimpleLadder(grid: Grid, target: number): boolean {
   return checkAtari(grid, target)
 }
 
-function markLadders(
-  grid: Grid,
-  pla: Side,
-  sym: number,
-  spatial: Float32Array,
-): void {
+function markLadders(grid: Grid, pla: Side, sym: number, spatial: Float32Array): void {
   const { size, cells } = grid
   const opp = otherSide(pla)
   const solved = new Map<number, boolean>()

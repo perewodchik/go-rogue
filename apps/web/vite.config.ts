@@ -54,7 +54,7 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: asFile ? 'dist/file' : 'dist/site',
       emptyOutDir: true,
-      assetsInlineLimit: asFile ? (file) => (file.endsWith('.bin') ? 3_500_000 : undefined) : undefined,
+      assetsInlineLimit: asFile ? (file) => (file.endsWith('.bin') ? true : undefined) : undefined,
       modulePreload: asFile ? false : undefined,
       cssCodeSplit: !asFile,
       chunkSizeWarningLimit: asFile ? 4000 : 700,

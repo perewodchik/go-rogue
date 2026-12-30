@@ -1,24 +1,10 @@
 import { type Grid, NOWHERE, type Side } from '@tropa/go'
 import { neuralThink } from '../neural/search.ts'
-import type { Random, Style } from '../types.ts'
+import type { Random, Style, Surroundings, Thought } from '../types.ts'
 import { emptyCorner } from './taste.ts'
 import { expand, newNode, type TreeNode, visit, wiseVisitor } from './tree.ts'
 
-/** Откуда движок берёт случайность и время. Проверки подставляют свои. */
-export interface Surroundings {
-  random: Random
-  now(): number
-  /** Сколько миллисекунд думать подряд, прежде чем отдать поток другим. */
-  slice: number
-  breathe(): Promise<void>
-}
-
-export interface Thought {
-  move: number
-  win: number
-  visits: number
-  candidates: { move: number; visits: number; win: number }[]
-}
+export type { Surroundings, Thought }
 
 const winRate = (node: TreeNode) => (node.visits ? node.wins / node.visits : 0.5)
 

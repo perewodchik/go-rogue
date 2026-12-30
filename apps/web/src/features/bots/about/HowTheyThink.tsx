@@ -38,7 +38,7 @@ export function HowTheyThink() {
       <h2>{t('Как думают боты')}</h2>
       <p className={styles['lead']}>
         {t(
-          'У всех один движок, он работает прямо в браузере. Нейросети в нём нет. Силу задаёт число вариантов на ход, а не время: на медленном устройстве бот думает дольше, но играет так же.',
+          'Движок работает прямо в браузере, без сервера. Первые соперники считают варианты поиском Монте-Карло, а старшие мастера оценивают доску лёгкой локальной нейросетью KataGo. Силу задаёт глубина счёта, а не время: на медленном устройстве бот думает дольше, но играет так же.',
         )}
       </p>
       <ol className={styles['steps']}>
@@ -83,14 +83,24 @@ function BotTable() {
   )
 }
 
-const MOST = Math.max(...bots.map((id) => styleOf(id).visits))
+const MOST = Math.max(...bots.map((id) => (styleOf(id).neural ? 0 : styleOf(id).visits)))
 
 function BotRow({ id }: { id: PersonId }) {
   const { t, num } = useI18n()
   const style = styleOf(id)
-  const { visits, wise, slack } = style
-  // Числа отличаются в сотни раз: полоска растёт по порядку величины.
-  const share = Math.log(visits) / Math.log(MOST)
+  const { visits, wise, slack, neural, blur = 0 } = style
+  // Числа отличаются в сотни раз: полоска растёт по порядку величины, а у мастеров сети она у верхнего края.
+  const share = neural
+    ? 0.82 + Math.min(0.18, Math.log(visits + 1) * 0.08)
+    : Math.log(visits) / Math.log(MOST)
+  const mode = neural ? t('Нейросеть KataGo') : wise ? t('Разумными ходами') : t('Случайными ходами')
+  const miss = neural
+    ? blur
+      ? t('Пропускает {n}% ходов', { n: Math.round(blur * 100) })
+      : t('Никогда')
+    : slack
+      ? t('В {n}% случаев', { n: Math.round(slack * 100) })
+      : t('Никогда')
   return (
     <tr>
       <th scope="row">
@@ -101,11 +111,11 @@ function BotRow({ id }: { id: PersonId }) {
       </th>
       <td>
         <span className={styles['visits']} style={{ '--share': `${share * 100}%` } as CSSProperties}>
-          {num(visits)}
+          {neural ? t('Сеть ×{n}', { n: visits }) : num(visits)}
         </span>
       </td>
-      <td>{wise ? t('Разумными ходами') : t('Случайными ходами')}</td>
-      <td>{slack ? t('В {n}% случаев', { n: Math.round(slack * 100) }) : t('Никогда')}</td>
+      <td>{mode}</td>
+      <td>{miss}</td>
       <td>{tastesOf(style, t).join(', ')}</td>
     </tr>
   )
