@@ -40,7 +40,7 @@ export interface Matchup {
   played?: { wins: number; games: number }
 }
 
-/** Все боты OGS на этой доске, сильные первыми. Пусто, если нашего бота не мерили. */
+/** Все боты OGS на этой доске, слабые первыми. Пусто, если нашего бота не мерили. */
 export function matchups(one: PersonId, { games, anchors, rivals, strengths }: Measured): Matchup[] {
   const strength = strengths[one]
   if (!strength) return []
@@ -58,7 +58,7 @@ export function matchups(one: PersonId, { games, anchors, rivals, strengths }: M
   })
   return [...met, ...rivals.map(expect)]
     .map((pair) => ({ ...pair, outcome: outcomeOf(pair.share) }))
-    .toSorted((a, b) => b.rank - a.rank)
+    .toSorted((a, b) => a.rank - b.rank)
 }
 const outcomeOf = (share: number): Outcome =>
   share >= CLEAR ? 'wins' : share <= 1 - CLEAR ? 'loses' : 'even'

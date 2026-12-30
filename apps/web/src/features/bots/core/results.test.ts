@@ -177,10 +177,10 @@ test('ожидание по рейтингу: равные пополам, си�
   expect(chance(at(20, 300), at(12))).toBeLessThan(chance(at(20), at(12)))
 })
 
-test('кого обыгрывает: где играли, там счёт, где нет, там расчёт, сильные первыми', async () => {
+test('кого обыгрывает: где играли, там счёт, где нет, там расчёт, слабые первыми', async () => {
   const measured = (await loadMeasured(9))!
   const pairs = matchups('kei', measured)
-  expect(pairs.map(({ rank }) => rank)).toEqual(pairs.map(({ rank }) => rank).toSorted((a, b) => b - a))
+  expect(pairs.map(({ rank }) => rank)).toEqual(pairs.map(({ rank }) => rank).toSorted((a, b) => a - b))
   const gnugo = pairs.find(({ name }) => name === 'GnuGo')!
   expect(gnugo.played).toEqual(duel(measured.games, 'kei', 'gnugo'))
   expect(pairs.find(({ name }) => name === 'Amaranthus')).toMatchObject({ outcome: 'wins' })

@@ -8,6 +8,7 @@ import { type Matchup, matchups, type Outcome } from '../core/chance.ts'
 import { type LiveGame, liveGames } from '../core/live.ts'
 import { isPartial, loadMeasured, type Measured } from '../core/measured.ts'
 import { SIZES } from '../core/moves.ts'
+import { RivalFace } from '../RivalFace.tsx'
 import roster from '../stage/Roster.module.css'
 import styles from './Beats.module.css'
 import table from './CrossTable.module.css'
@@ -81,9 +82,9 @@ function BoardColumn({ size, who, board }: BoardColumnProps) {
       {board && isPartial(board) && (
         <p>{t('Замер частичный, партий пока {n}: числа ещё сдвинутся.', { n: board.games.length })}</p>
       )}
-      <Group title={t('Проигрывает')} outcome="loses" pairs={pairs} />
-      <Group title={t('На равных')} outcome="even" pairs={pairs} />
       <Group title={t('Обыгрывает')} outcome="wins" pairs={pairs} />
+      <Group title={t('На равных')} outcome="even" pairs={pairs} />
+      <Group title={t('Проигрывает')} outcome="loses" pairs={pairs} />
     </section>
   )
 }
@@ -103,6 +104,7 @@ function Group({ title, outcome, pairs }: GroupProps) {
       <ul>
         {own.map(({ ogs, name, rank, share, played, live }) => (
           <li key={ogs}>
+            <RivalFace ogs={ogs} name={name} />
             <a href={`https://online-go.com/player/${ogs}`} target="_blank" rel="noreferrer">
               {name}
             </a>
