@@ -111,11 +111,20 @@ export class Solver {
     this.start = { cells, ko: PASS, threats, low: 0, high: 0 }
   }
 
+  /** Отметки «здесь уже были». За четверть часа их число перестаёт влезать в Int32: начинаем заново. */
+  private nextMark(): number {
+    if (this.mark === 0x7fffffff) {
+      this.seen.fill(0)
+      this.mark = 0
+    }
+    return ++this.mark
+  }
+
   /** Есть ли у цепочки дыхание. Нет: её камни лежат в очереди. */
   private breathes(cells: Int8Array, start: number): boolean {
     const { queue, seen } = this
     const side = cells[start]
-    const mark = ++this.mark
+    const mark = this.nextMark()
     let end = 1
     queue[0] = start
     seen[start] = mark
@@ -217,7 +226,7 @@ export class Solver {
   /** Сколько пунктов надо занять, чтобы снять всю группу, если ей не мешают. Ноль: уже сняли. NEVER: ушла. */
   private toFill(cells: Int8Array): number {
     const { queue, seen, target } = this
-    const mark = ++this.mark
+    const mark = this.nextMark()
     let count = 0
     let end = 0
     for (const stone of this.stones) {

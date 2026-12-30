@@ -71,8 +71,8 @@ test('З-10 сборник виден в «Практике», вся карто
   await card.last().click({ position: { x: 40, y: 60 } })
   await expect(page.getByText('Решено 0 из 98')).toBeVisible()
   await expect(hundredOf(page, 1).getByRole('radio')).toHaveCount(98)
-  await expect(page.getByText('Решено 0 из 88')).toBeVisible()
-  await expect(hundredOf(page, 101).getByRole('radio')).toHaveCount(88)
+  await expect(page.getByText('Решено 0 из 93')).toBeVisible()
+  await expect(hundredOf(page, 101).getByRole('radio')).toHaveCount(93)
   await expect(cellOf(page, 1)).toBeChecked()
   await cellOf(page, 100).click()
   await expect(page.getByText('Задача 100', { exact: true })).toBeInViewport()
@@ -158,7 +158,7 @@ test('З-13 решена первая сотня: дальше вторая', as
   await table.button('Следующая сотня').click()
   await expect(numberOn(table, 103)).toBeVisible()
   await solve(table, 103)
-  await expect(table.sheet.getByText('Решено 1 из 88')).toBeVisible()
+  await expect(table.sheet.getByText('Решено 1 из 93')).toBeVisible()
 })
 
 test('З-14 на месте 63-й заглушка, после 62-й идёт 64-я', async ({ open }) => {
