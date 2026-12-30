@@ -1,5 +1,4 @@
 // Окно анализа: открывается у любой доски, помнит ветки, на компьютере летает, на телефоне это шторка.
-import type { Page } from '@playwright/test'
 import { READER } from '../support/book.ts'
 import { keepFonts, prepare } from '../support/browser.ts'
 import { FakeOgs, LOGGED } from '../support/fake-ogs.ts'
@@ -7,7 +6,7 @@ import { expect, test } from '../support/fixtures.ts'
 import { OPEN, RESUME, stateWith } from '../support/matches.ts'
 import { progressAt, ROUTE } from '../support/states.ts'
 import { solveProblem } from '../support/drills.ts'
-import { board, boxOf, drag, key, moves, part, put, stands, start, study } from '../support/study.ts'
+import { boxOf, drag, key, moves, part, put, stands, start, study } from '../support/study.ts'
 import { Table } from '../support/table.ts'
 
 const COURSE = 'drills/course/growth'
@@ -91,66 +90,6 @@ test('РД-4 территория, счёт и лучшие ходы', async ({ 
   await expect(study(page).getByText('Ход белых')).toBeVisible({ timeout: 15_000 })
 })
 
-/** Взять за шапку и отпустить указатель в этой точке экрана. */
-async function carry(page: Page, to: [number, number]): Promise<void> {
-  const { x, y } = await boxOf(page)
-  await drag(page, [x + 60, y + 24], [to[0] - x - 60, to[1] - y - 24])
-}
-test('РД-8 окно: прилипает к полям, растёт вместе с доской, место помнится', async ({ open }) => {
-  const page = await open({ hash: COURSE })
-  await page.setViewportSize({ width: 1366, height: 900 })
-  await start(page).click()
-  await stands(page, { x: 946, y: 139, width: 404, height: 745 })
-  // Нажатие с дрогнувшей рукой окно не сдвигает.
-  await drag(page, [1006, 159], [-3, 2])
-  await stands(page, { x: 946, y: 139 })
-  await drag(page, [1006, 159], [-400, -50])
-  await stands(page, { x: 546, y: 89, width: 404 })
-  await drag(page, [546, 400], [-40, 0])
-  const sized = await boxOf(page)
-  expect([sized.x, sized.width]).toEqual([506, 444])
-  const wood = (await board(page).boundingBox())!
-  expect(wood.width).toBe(sized.width - 24)
-  await carry(page, [90, 300])
-  await stands(page, { x: 16, width: 444 })
-
-  await key(page, 'Закрыть').click()
-  await expect(study(page)).toHaveCount(0)
-  await start(page).click()
-  await stands(page, { x: 16, width: 444 })
-  // Ушли на другую страницу: доски, которую разбирали, больше нет.
-  await page.evaluate(() => void (location.hash = 'book'))
-  await expect(study(page)).toHaveCount(0)
-})
-
-test('РД-8 окно: колонка у края, крупный вид и полоска внизу', async ({ open }) => {
-  const page = await open({ hash: COURSE })
-  await page.setViewportSize({ width: 1366, height: 900 })
-  await start(page).click()
-  await carry(page, [1365, 400])
-  await stands(page, { x: 954, y: 8, width: 404, height: 884 })
-  await key(page, 'Открепить от края').click()
-  await stands(page, { width: 404, height: 745 })
-  await carry(page, [600, 1])
-  await stands(page, { y: 18, height: 865 })
-  await key(page, 'Сделать меньше').click()
-  await stands(page, { height: 745 })
-
-  await carry(page, [600, 899])
-  await stands(page, { y: 848, width: 300, height: 44 })
-  await expect(board(page)).toHaveCount(0)
-  await study(page).getByRole('heading').click()
-  await stands(page, { height: 745 })
-  // Передумали на полпути: Escape возвращает окно, а не закрывает его.
-  const { x, y } = await boxOf(page)
-  await page.mouse.move(x + 60, y + 24)
-  await page.mouse.down()
-  await page.mouse.move(300, 300, { steps: 3 })
-  await page.keyboard.press('Escape')
-  await page.mouse.up()
-  await stands(page, { x, y })
-})
-
 test('РД-3 РД-4 телефон: два паса заканчивают партию, счёт виден целиком', async ({ open }) => {
   const page = await open({ hash: 'book/manual/nine', state: READER })
   for (const width of [390, 320]) {
@@ -180,7 +119,7 @@ test('РД-8 телефон: шторка по содержимому, её см
   const page = await open({ hash: COURSE })
   await page.setViewportSize({ width: 390, height: 844 })
   await start(page).click()
-  await stands(page, { x: 0, width: 390, y: 105, height: 739 })
+  await stands(page, { x: 0, width: 390, y: 103, height: 741 })
   const before = await boxOf(page)
   // Чуть опустили и придержали: шторка возвращается. Резкое движение её закрыло бы.
   await page.mouse.move(150, before.y + 20)

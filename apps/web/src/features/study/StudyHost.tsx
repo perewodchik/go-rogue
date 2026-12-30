@@ -1,4 +1,4 @@
-import { heightRatio, wholeBoard } from '@tropa/board'
+import { wholeBoard, woodRatio } from '@tropa/board'
 import { type ReactNode, useEffect, useState } from 'react'
 import { useSettings } from '../../model/index.ts'
 import { type Study, useIsPhone, useStudy } from '../../table/index.ts'
@@ -34,11 +34,6 @@ function Framed({ session }: { session: StudySession }) {
   const view = isWide ? wholeBoard(study.view.size) : study.view
   const body = (layout: Layout): ReactNode => <StudyBody session={session} layout={layout} />
   return (
-    <Frame
-      title={study.title}
-      ratio={heightRatio(view, { coords })}
-      onKeyDown={pressing(session)}
-      body={body}
-    />
+    <Frame title={study.title} ratio={woodRatio(view, coords)} onKeyDown={pressing(session)} body={body} />
   )
 }

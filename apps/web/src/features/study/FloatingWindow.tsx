@@ -4,7 +4,7 @@ import type { CSSProperties, KeyboardEvent, MouseEvent, ReactNode } from 'react'
 import { useEscape } from '../../nav/index.ts'
 import { closeStudy } from '../../table/index.ts'
 import styles from './Frame.module.css'
-import { canDock, edgesOf, type Layout } from './place.ts'
+import { canDock, edgesOf, FOLDED, type Layout } from './place.ts'
 import { useOwnFocus } from './use-room.ts'
 import { useGlide, useMakeWay, useWindow } from './use-window.ts'
 
@@ -18,7 +18,7 @@ export interface FrameProps {
 }
 
 /** Высота шапки уходит в стили отсюда. */
-export const headOf = ({ parts }: Layout) => ({ '--head': `${parts.head}px` }) as CSSProperties
+export const headOf = (height: number) => ({ '--head': `${height}px` }) as CSSProperties
 
 /** Окно на компьютере: летает, встаёт колонкой у края, раскрывается крупно и сворачивается в полоску. */
 export function FloatingWindow({ title, ratio, onKeyDown, body }: FrameProps) {
@@ -49,7 +49,10 @@ export function FloatingWindow({ title, ratio, onKeyDown, body }: FrameProps) {
         aria-description={title}
         tabIndex={-1}
         onKeyDown={onKeyDown}
-        style={{ left: box.x, top: box.y, width: box.width, height: box.height, ...headOf(layout) }}
+        style={{
+          ...{ left: box.x, top: box.y, width: box.width, height: box.height },
+          ...headOf(isFolded ? FOLDED.height : layout.parts.head),
+        }}
       >
         <header className={styles['head']} data-grip onPointerDown={move} onDoubleClick={onDoubleClick}>
           <Title />
@@ -72,7 +75,7 @@ function WindowKeys({ window }: { window: ReturnType<typeof useWindow> }) {
   const { room, place, isFolded, turn, fold, unfold } = window
   if (isFolded) return <HeadKey icon="enlarge" label={t('Развернуть окно')} onPress={unfold} />
   const isFull = place.mode === 'full'
-  const isDocked = place.mode === 'left' || place.mode === 'right'
+  const isDocked = !place.at && (place.mode === 'left' || place.mode === 'right')
   return (
     <>
       <HeadKey icon="fold" label={t('Свернуть окно')} onPress={fold} />

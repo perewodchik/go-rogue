@@ -3,9 +3,11 @@ import {
   aimAt,
   edgesOf,
   foldedBox,
+  foldUnder,
   type Layout,
   layoutOf,
   letsGo,
+  moveTo,
   type Place,
   settle,
   sheetLayout,
@@ -71,7 +73,35 @@ test('указатель у края экрана: колонка, крупны�
   expect([aimAt(600, 2, ROOM), aimAt(600, 895, ROOM), aimAt(600, 400, ROOM)]).toEqual(['full', 'fold', null])
   // Колонка здесь не поместится.
   expect(aimAt(5, 300, { width: 844, height: 390 })).toBe(null)
-  expect(foldedBox(5000, ROOM)).toEqual({ x: 974, y: 848, width: 300, height: 44 })
+})
+
+test('полоска ложится под окно, а потом стоит, где её оставили', () => {
+  const under = foldUnder({ x: 900, y: 100, width: 404, height: 700 }, ROOM)
+  expect(foldedBox(under, ROOM)).toEqual({ x: 952, y: 848, width: 300, height: 44 })
+  expect(foldedBox({ x: 400, y: 300 }, ROOM)).toMatchObject({ x: 400, y: 300 })
+  expect(foldedBox({ x: 5000, y: -90 }, ROOM)).toMatchObject({ x: 1058, y: 8 })
+})
+
+test('в руке окно не меняет размер, а большое может уйти за край экрана', () => {
+  for (const mode of ['float', 'left', 'right', 'full'] as const) {
+    const place: Place = { ...START, mode }
+    const before = layoutOf(place, ROOM, RATIO).box
+    const moved = moveTo(place, { x: before.x - 100, y: before.y }, ROOM, RATIO)
+    const { box } = layoutOf(moved, ROOM, RATIO)
+    expect([box.width, box.height]).toEqual([before.width, before.height])
+  }
+  const full: Place = { ...START, mode: 'full' }
+  const at = (x: number, y: number) => moveTo(full, { x, y }, ROOM, RATIO).at!
+  const { width, y } = layoutOf(full, ROOM, RATIO).box
+  expect(at(-9000, y + 20)).toEqual({ x: 200 - width, y })
+  expect(at(9000, 9000)).toEqual({ x: 1166, y: 852 })
+  expect(at(20, 300)).toEqual({ x: 8, y: 300 })
+  // Отодвинутую колонку тянут за любой бок, другой бок стоит.
+  const column = moveTo({ ...START, mode: 'right' }, { x: 500, y: 8 }, ROOM, RATIO)
+  expect(edgesOf(column, ROOM)).toEqual(['e', 'w'])
+  const before = layoutOf(column, ROOM, RATIO).box
+  const wider = layoutOf(stretch(column, 'w', -30, 0, ROOM, RATIO), ROOM, RATIO).box
+  expect([wider.width, wider.x]).toEqual([before.width + 30, before.x - 30])
 })
 
 test('за край растёт доска, а противоположный край стоит на месте', () => {

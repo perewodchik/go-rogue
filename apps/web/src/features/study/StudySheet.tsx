@@ -45,7 +45,7 @@ export function StudySheet({ title, ratio, onKeyDown, body }: FrameProps) {
         style={{
           height: `calc(${height}px + var(--home))`,
           translate: `0 ${shift ?? 0}px`,
-          ...headOf(layout),
+          ...headOf(layout.parts.head),
         }}
         onClick={(event) => event.stopPropagation()}
       >

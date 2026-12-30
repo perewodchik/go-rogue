@@ -1,11 +1,12 @@
 import { cx } from '@tropa/ui'
 import { useI18n } from '@tropa/i18n'
-import { type RefObject, useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { pointName } from '../../table/index.ts'
 import { mapOf, type Spot } from './map.ts'
 import type { StudySession } from './session.ts'
 import { isNoted, ROOT, twigAt } from './tree.ts'
 import styles from './TreeView.module.css'
+import { usePan } from './use-pan.ts'
 
 const STEP = 26
 const x = ({ column }: { column: number }) => column * STEP + STEP / 2
@@ -19,27 +20,13 @@ function lineTo(spot: Spot): string {
   return `M${x(from)} ${y(from)}${turn}L${x(spot)} ${y(spot)}`
 }
 
-/** Вся карта в одну-две строки: колесо ведёт её вбок. */
-function useSideways(place: RefObject<HTMLElement | null>): void {
-  useEffect(() => {
-    const host = place.current!
-    const roll = (event: WheelEvent) => {
-      if (event.deltaX || host.scrollHeight > host.clientHeight) return
-      event.preventDefault()
-      host.scrollLeft += event.deltaY
-    }
-    host.addEventListener('wheel', roll, { passive: false })
-    return () => host.removeEventListener('wheel', roll)
-  }, [place])
-}
-
 /** Карта ходов и веток. По ней прыгают нажатием, а с клавиатуры ходят стрелками. */
 export function TreeView({ session }: { session: StudySession }) {
   const { t } = useI18n()
   const { tree, at, study } = session.use()
   const map = useMemo(() => mapOf(tree), [tree])
   const place = useRef<HTMLDivElement>(null)
-  useSideways(place)
+  usePan(place)
   const here = map.spots.get(at)!
   const [left, top] = [x(here), y(here)]
   useEffect(() => {

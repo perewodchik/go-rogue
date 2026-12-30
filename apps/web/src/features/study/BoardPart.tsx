@@ -1,5 +1,5 @@
 import { useI18n } from '@tropa/i18n'
-import { Icon, type IconName, Segmented } from '@tropa/ui'
+import { cx, Icon, type IconName, Segmented } from '@tropa/ui'
 import { type ReactNode, useEffect, useState } from 'react'
 import { copyText, downloadFile } from '../../platform/index.ts'
 import { useStudyOptions } from './options.ts'
@@ -13,26 +13,18 @@ export function BoardPart({ session }: { session: StudySession }) {
   const { t } = useI18n()
   const { study, tool, isWide } = session.use()
   const numbers = useStudyOptions((options) => options.numbers)
-  const named = (value: Tool, icon: IconName, name: string, hint = name) => ({
-    ...{ value, hint },
-    label: (
-      <>
-        <Icon name={icon} />
-        {name}
-      </>
-    ),
-  })
+  const drawn = (value: Tool, icon: IconName, hint: string) => ({ value, hint, label: <Icon name={icon} /> })
   return (
-    <div className={styles['part']}>
+    <div className={cx(styles['part'], styles['board'])}>
       <Segmented
         label={t('Что ставить')}
         width="fill"
         className={styles['tools']}
         options={[
-          named('turns', 'turns', t('По очереди')),
-          named('B', 'blackStone', t('Чёрные'), t('Только чёрные')),
-          named('W', 'whiteStone', t('Белые'), t('Только белые')),
-          named('letter', 'letter', t('Буквы')),
+          drawn('turns', 'turns', t('По очереди')),
+          drawn('B', 'blackStone', t('Только чёрные')),
+          drawn('W', 'whiteStone', t('Только белые')),
+          drawn('letter', 'letter', t('Буквы')),
         ]}
         value={tool}
         onChange={session.pick}

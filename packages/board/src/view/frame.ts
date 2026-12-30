@@ -31,16 +31,13 @@ export interface FrameOptions {
 /** Торец и место под тень, в ширинах доски. seat: сколько торца учтено, когда доску ставят в середину. */
 const THICK = { lip: 0.052, seat: 0.036, shadow: 0.03 }
 
-/** Высота места под доску при ширине 1: доска с торцом и тенью занимает его без остатка. */
-export function heightRatio(
-  view: View,
-  { coords = false, flat = false }: Partial<FrameOptions> = {},
-): number {
+/** Сколько холст с тенью шире и выше самого дерева, в ширинах дерева. Сверху и с боков поровну. */
+export const BLEED = { side: THICK.shadow / 2, tall: THICK.seat + THICK.shadow - THICK.lip }
+
+/** Высота дерева вместе с торцом при ширине 1. */
+export function woodRatio(view: View, coords: boolean): number {
   const border = coords ? 1.06 : 0.74
-  const across = view.x1 - view.x0 + border * 2
-  const down = view.y1 - view.y0 + border * 2
-  const { seat, shadow } = flat ? { seat: 0, shadow: 0 } : THICK
-  return (down + across * (seat + shadow)) / (across * (1 + shadow))
+  return (view.y1 - view.y0 + border * 2) / (view.x1 - view.x0 + border * 2) + THICK.lip
 }
 
 export function frameFor(width: number, height: number, view: View, { coords, flat }: FrameOptions): Frame {

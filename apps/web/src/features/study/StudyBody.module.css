@@ -1,4 +1,4 @@
-/* Все размеры приходят из place.ts: --wide и --tall доски, высоты рядов, --gap и --pad. */
+/* Все размеры приходят из place.ts: --wide и --tall дерева, высоты рядов, --gap и --pad. */
 .body {
   display: flex;
   flex: 1 1 0;
@@ -16,6 +16,7 @@
 }
 
 .board {
+  position: relative;
   flex: none;
   align-self: center;
   width: var(--wide);
@@ -59,7 +60,11 @@ body[data-keys] .board:focus {
   white-space: nowrap;
 }
 
+/* Холст больше дерева на тень: так поля вокруг дерева со всех сторон одинаковые. */
 .canvas {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  top: calc(-1 * var(--bleed));
+  left: calc(-1 * var(--bleed));
+  width: calc(var(--wide) + 2 * var(--bleed));
+  height: calc(var(--tall) + var(--below));
 }

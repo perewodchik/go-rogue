@@ -9,11 +9,13 @@ import {
   type Box,
   type Edge,
   foldedBox,
+  foldUnder,
   layoutOf,
   type Mode,
+  moveTo,
   type Place,
   type Room,
-  settle,
+  type Spot,
   START,
   stretch,
 } from './place.ts'
@@ -26,15 +28,13 @@ interface Held {
   aim: Aim | null
   isFolded: boolean
 }
-/** Полоску подняли выше этого: она снова окно. */
-const PULL_UP = 40
 
 export function useWindow(ratio: number) {
   const room = useRoom()
   const saved = useStudyOptions((options) => options.place)
   const [held, setHeld] = useState<Held | null>(null)
   /** Где лежит полоска. null: окно раскрыто. */
-  const [folded, setFolded] = useState<number | null>(null)
+  const [folded, setFolded] = useState<Spot | null>(null)
   const rest = saved ?? START
   const place = held?.place ?? rest
   const layout = layoutOf(place, room, ratio)
@@ -51,7 +51,11 @@ export function useWindow(ratio: number) {
     move: moving(hand),
     pull: (edge: Edge) => pulling(hand, edge),
     /** Второй раз тот же вид возвращает летающее окно. */
-    turn: (mode: Mode) => keep({ ...rest, mode: rest.mode === mode ? 'float' : mode }),
+    turn(mode: Mode) {
+      // Отодвинутую колонку та же кнопка сначала возвращает к краю.
+      const isBack = rest.mode === mode && (mode === 'full' || !rest.at)
+      keep({ ...rest, at: null, mode: isBack ? 'float' : mode })
+    },
     fold: () => setFolded(foldUnder(layout.box, room)),
     unfold: () => setFolded(null),
   }
@@ -65,34 +69,28 @@ interface Hand {
   box: Box
   isFolded: boolean
   setHeld(held: Held | null): void
-  setFolded(x: number | null): void
+  setFolded(at: Spot | null): void
   keep(place: Place): void
 }
 
 /** За шапку. У края экрана окно прилипает сразу, а не когда отпустили. */
 function moving({ room, ratio, rest, box, isFolded, setHeld, setFolded, keep }: Hand) {
   return dragged((down) => {
-    const loose: Place = { ...rest, mode: 'float' }
-    const size = layoutOf(loose, room, ratio).box
-    // Из крупного вида достали летающее окно: под рукой остаётся то же место шапки.
-    const share = (down.clientX - box.x) / box.width
-    const top = down.clientY - box.y
     const at = (dx: number, dy: number): Held => {
-      if (isFolded && dy > -PULL_UP)
-        return { place: rest, box: foldedBox(box.x + dx, room), aim: null, isFolded: true }
-      const [x, y] = [down.clientX + dx, down.clientY + dy]
-      const next = settle({ ...size, x: x - share * size.width, y: y - top }, room)
-      const aim = aimAt(x, y, room)
-      return { place: { ...loose, x: next.x, y: next.y }, box: next, aim, isFolded: false }
+      const spot = { x: box.x + dx, y: box.y + dy }
+      if (isFolded) return { place: rest, box: foldedBox(spot, room), aim: null, isFolded }
+      const place = moveTo(rest, spot, room, ratio)
+      const aim = aimAt(down.clientX + dx, down.clientY + dy, room)
+      return { place, box: layoutOf(place, room, ratio).box, aim, isFolded }
     }
     return {
       onMove: (dx, dy) => setHeld(at(dx, dy)),
       onEnd(dx, dy) {
         const { place, box: last, aim, isFolded: isBar } = at(dx, dy)
         setHeld(null)
-        if (isBar) setFolded(last.x)
+        if (isBar) setFolded({ x: last.x, y: last.y })
         else if (aim === 'fold') setFolded(foldUnder(last, room))
-        else keep(aim ? { ...rest, mode: aim } : place)
+        else keep(aim ? { ...rest, at: null, mode: aim } : place)
       },
       onCancel: () => setHeld(null),
       onTap: () => isFolded && setFolded(null),
@@ -118,13 +116,10 @@ function pulling({ room, ratio, rest, setHeld, keep }: Hand, edge: Edge) {
   })
 }
 
-/** Полоска ложится под серединой окна. */
-const foldUnder = ({ x, width }: Box, room: Room): number => x + (width - foldedBox(0, room).width) / 2
-
 /** Куда окно встанет, если отпустить сейчас. */
 function boxAimed({ aim, box }: Held, room: Room, ratio: number, rest: Place): Box {
   if (aim === 'fold') return foldedBox(foldUnder(box, room), room)
-  return layoutOf({ ...rest, mode: aim! }, room, ratio).box
+  return layoutOf({ ...rest, at: null, mode: aim! }, room, ratio).box
 }
 
 /** Окно не прыгает на новое место, а доезжает до него. Пока оно в руке, идёт за указателем без задержки. */

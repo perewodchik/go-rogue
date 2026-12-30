@@ -8,8 +8,32 @@
   overscroll-behavior: contain;
   border-radius: var(--r-16);
   background: var(--paper2);
-  /* Полоса со стрелками съедала бы треть карты. Карта сама ставит свой ход в середину. */
-  scrollbar-width: none;
+}
+
+/* Мышью карту тянут за любое место. Пальцу полоса не нужна. */
+.tree::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.tree::-webkit-scrollbar-thumb {
+  border-radius: var(--r-6);
+  background: color-mix(in srgb, var(--soft), transparent 55%);
+}
+
+.tree::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@media (hover: none) {
+  .tree {
+    scrollbar-width: none;
+  }
+}
+
+.tree[data-pan],
+.tree[data-pan] .spot {
+  cursor: grabbing;
 }
 
 .tree svg {

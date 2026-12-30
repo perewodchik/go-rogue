@@ -17,22 +17,19 @@
   color: var(--ink);
 }
 
-/* Значок и слово под ним. */
+/* Одни значки: названия слышит диктор и видно при наведении. */
 .tools {
-  --segment-pad: var(--s-4);
-  --segment-font: var(--t-caption);
+  --segment-pad: 0;
+  --segment-height: 36px;
 
-  flex: 1 1 48px;
+  flex: none;
 }
 
 .tools button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--s-2);
+  display: grid;
+  flex-basis: 0;
+  place-items: center;
   padding-block: 0;
-  line-height: 1.2;
 }
 
 .tools svg,
@@ -59,6 +56,12 @@
   flex: none;
   gap: var(--s-8);
   height: 44px;
+}
+
+/* Лишняя высота достаётся кнопкам: в них легче попасть. */
+.board > * {
+  flex: 1 1 44px;
+  max-height: 56px;
 }
 
 .toggle,
@@ -139,6 +142,13 @@
   /* Мельче 16 айфон сам увеличил бы страницу. */
   font: 600 var(--t-ui) / 1.2 var(--font-text);
   user-select: text;
+}
+
+/* Курсор уже показывает, где пишут: хватает тонкой рамки. */
+.note:focus-visible {
+  outline: var(--ring-2) solid var(--line);
+  outline-offset: 0;
+  background: var(--paper);
 }
 
 .note::placeholder {

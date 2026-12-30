@@ -1127,6 +1127,7 @@
   "Посчитать все ходы": "Score every move",
   "Чёрные +{k}": "Black +{k}",
   "Белые +{k}": "White +{k}",
+  "Ход {k}: потеряно ≈{n}": "Move {k}: lost ≈{n}",
   "Ветка стёрта.": "Branch erased.",
   "Вернуть ветку": "Bring it back"
 }

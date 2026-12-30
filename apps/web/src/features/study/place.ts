@@ -10,6 +10,10 @@ export interface Box extends Room {
 }
 /** float: летает. left и right: колонка у края. full: крупно, посередине. */
 export type Mode = 'float' | 'left' | 'right' | 'full'
+export interface Spot {
+  x: number
+  y: number
+}
 export interface Place {
   mode: Mode
   /** Где стоит, когда летает. null: ещё не двигали, стоит справа посередине. */
@@ -17,6 +21,8 @@ export interface Place {
   y: number | null
   /** Ширина доски. */
   side: number
+  /** Колонку или крупное окно отодвинули: размер прежний, место своё. */
+  at?: Spot | null
 }
 /** Высоты рядов. Стили берут их отсюда же. */
 export interface Parts {
@@ -38,8 +44,8 @@ export interface Layout {
   isRoomy: boolean
 }
 
-const USUAL: Parts = { head: 44, status: 44, moves: 44, tabs: 44, part: 132, gap: 8, pad: 12 }
-const TIGHT: Parts = { head: 40, status: 36, moves: 44, tabs: 40, part: 104, gap: 6, pad: 10 }
+const USUAL: Parts = { head: 48, status: 44, moves: 44, tabs: 44, part: 132, gap: 8, pad: 12 }
+const TIGHT: Parts = { head: 44, status: 36, moves: 44, tabs: 40, part: 104, gap: 6, pad: 10 }
 /** Ниже этого экран тесный: телефон на боку или самый маленький. */
 const LOW = 600
 /** Ширина кнопок справа от доски. */
@@ -72,8 +78,10 @@ export const START: Place = { mode: 'float', x: null, y: null, side: USUAL_SIDE 
 
 /** ratio: высота доски при ширине 1. */
 export function layoutOf(place: Place, room: Room, ratio: number): Layout {
-  if (place.mode === 'full') return fullLayout(room, ratio)
-  if (place.mode !== 'float' && canDock(room)) return dockLayout(place, room, ratio)
+  if (keepsSize(place, room)) {
+    const layout = place.mode === 'full' ? fullLayout(room, ratio) : dockLayout(place, room, ratio)
+    return place.at ? { ...layout, box: hang(layout.box, place.at, room) } : layout
+  }
   const layout = floatLayout(place, room, ratio)
   const { width, height } = layout.box
   // Колонка на маленьком экране не помещается: окно просто стоит у того же края.
@@ -81,6 +89,9 @@ export function layoutOf(place: Place, room: Room, ratio: number): Layout {
   const spot = { x: x ?? room.width - width, y: place.y ?? Math.max(UNDER_MENU, (room.height - height) / 2) }
   return { ...layout, box: settle({ ...layout.box, ...spot }, room) }
 }
+
+/** У крупного окна и колонки размер свой, от доски он не зависит. */
+const keepsSize = ({ mode }: Place, room: Room) => mode === 'full' || (mode !== 'float' && canDock(room))
 
 function floatLayout({ side }: Place, room: Room, ratio: number): Layout {
   const parts = room.height < LOW ? TIGHT : USUAL
@@ -129,15 +140,36 @@ function fullLayout(room: Room, ratio: number): Layout {
 
 /** Ближе этого к полю окно притягивается. */
 const PULLS = 28
+/** Столько большого окна остаётся на экране, чтобы вытянуть его обратно. */
+const GRIP = 200
+/** Большое окно почти во весь экран, поэтому ему можно уйти за край: под ним видно страницу. */
+function hang(box: Box, at: Spot, room: Room): Box {
+  const stops = [DOCK_EDGE, room.width - box.width - DOCK_EDGE]
+  const x = stops.find((stop) => Math.abs(at.x - stop) < PULLS) ?? at.x
+  const y = Math.abs(at.y - box.y) < PULLS ? box.y : at.y
+  return {
+    ...box,
+    x: Math.round(within(x, GRIP - box.width, room.width - GRIP)),
+    y: Math.round(within(y, DOCK_EDGE, room.height - USUAL.head)),
+  }
+}
+
 /** Отпустили: окно целиком на экране и ровно стоит у края, если было рядом. */
-export function settle(box: Box, room: Room): Box {
-  const edge = edgeOf(room)
+export function settle(box: Box, room: Room, edge = edgeOf(room)): Box {
   const along = (at: number, size: number, whole: number) => {
     const most = Math.max(edge, whole - size - edge)
     const inside = within(at, edge, most)
     return Math.round(inside - edge < PULLS ? edge : most - inside < PULLS ? most : inside)
   }
   return { ...box, x: along(box.x, box.width, room.width), y: along(box.y, box.height, room.height) }
+}
+
+/** Окно взяли за шапку и ведут: размер не меняется, каким бы оно ни было. */
+export function moveTo(place: Place, { x, y }: Spot, room: Room, ratio: number): Place {
+  const next: Place = keepsSize(place, room) ? { ...place, at: { x, y } } : { ...place, mode: 'float', x, y }
+  const { box } = layoutOf(next, room, ratio)
+  const spot = { x: box.x, y: box.y }
+  return next.at ? { ...next, at: spot } : { ...next, ...spot }
 }
 
 /** Что случится, если отпустить здесь: указатель у самого края экрана. */
@@ -149,20 +181,25 @@ export function aimAt(x: number, y: number, room: Room): Aim | null {
   return x <= 12 ? 'left' : x >= room.width - 12 ? 'right' : null
 }
 
-/** Свёрнутое окно: полоска у нижнего края. По бокам остаются кнопки углов. */
-const FOLDED = 300
-export function foldedBox(x: number, room: Room): Box {
-  const width = Math.min(FOLDED, room.width - 16)
-  const most = room.width - width - ASIDE
-  return { width, height: USUAL.head, y: room.height - USUAL.head - 8, x: Math.round(within(x, 8, most)) }
+/** Свёрнутое окно: полоска. Её носят по всему экрану, и сама она не раскрывается. */
+export const FOLDED = { width: 300, height: 44 }
+export function foldedBox({ x, y }: Spot, room: Room): Box {
+  const width = Math.min(FOLDED.width, room.width - DOCK_EDGE * 2)
+  return settle({ x, y, width, height: FOLDED.height }, room, DOCK_EDGE)
+}
+/** Сначала полоска ложится вниз под серединой окна. Справа остаётся место кнопке замечаний. */
+export function foldUnder({ x, width }: Box, room: Room): Spot {
+  const bar = foldedBox({ x: 0, y: 0 }, room).width
+  return { x: Math.min(x + (width - bar) / 2, room.width - bar - ASIDE), y: Infinity }
 }
 
 /** Какой край тянут: n, se и так далее. */
 export type Edge = 'n' | 's' | 'e' | 'w' | 'ne' | 'nw' | 'se' | 'sw'
 const EVERY: readonly Edge[] = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']
 /** У колонки тянется только край, который смотрит на страницу, у крупного окна никакой. */
-export function edgesOf({ mode }: Place, room: Room): readonly Edge[] {
+export function edgesOf({ mode, at }: Place, room: Room): readonly Edge[] {
   if (mode === 'full') return []
+  if (at && canDock(room)) return ['e', 'w']
   if (mode === 'float' || !canDock(room)) return EVERY
   return mode === 'left' ? ['e'] : ['w']
 }
@@ -175,8 +212,11 @@ export function stretch(place: Place, edge: Edge, dx: number, dy: number, room: 
   // За угол тянут вдоль диагонали доски.
   const by = edge.length === 2 ? (right + down * ratio) / (1 + ratio * ratio) : right || down / ratio
   const next = { ...place, side: board.width + by }
-  if (place.mode !== 'float') return { ...next, side: layoutOf(next, room, ratio).board.width }
   const grown = layoutOf(next, room, ratio)
+  if (place.mode !== 'float') {
+    const x = edge.includes('w') ? box.x + box.width - grown.box.width : box.x
+    return { ...next, side: grown.board.width, ...(place.at && { at: { ...place.at, x } }) }
+  }
   return {
     mode: 'float',
     side: grown.board.width,
@@ -191,7 +231,7 @@ export function sheetLayout(room: Room, ratio: number): Layout {
   // Сверху видно страницу, а у высоких телефонов снизу ещё и полоска системы.
   const above = room.height < 700 ? 12 : 48
   const most = room.height - above - underBoard(parts)
-  const width = Math.floor(Math.min(room.width - 16, most / ratio))
+  const width = Math.floor(Math.min(room.width - parts.pad * 2, most / ratio))
   const board = { width, height: Math.round(width * ratio) }
   const height = board.height + underBoard(parts)
   const box = { x: 0, y: room.height - height, width: room.width, height }

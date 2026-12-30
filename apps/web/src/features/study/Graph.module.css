@@ -1,14 +1,67 @@
 .graph {
-  position: relative;
+  display: grid;
   flex: 1 1 0;
+  grid-template: minmax(0, 1fr) 18px / 34px minmax(0, 1fr);
   min-height: 0;
-  max-height: 220px;
-  border: solid var(--paper2);
-  border-width: 0 var(--s-8);
+  max-height: 260px;
+  padding: var(--s-6) var(--s-12) var(--s-4) var(--s-8);
   border-radius: var(--r-16);
   background: var(--paper2);
   cursor: pointer;
   touch-action: none;
+}
+
+/* Слева очки, снизу номера ходов. Открытый ход на обеих осях выделен. */
+.side,
+.plot,
+.foot {
+  position: relative;
+}
+
+.foot {
+  grid-column: 2;
+}
+
+.side span,
+.foot span {
+  position: absolute;
+  color: var(--soft);
+  font-weight: 700;
+  font-size: var(--t-caption);
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.side span {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  translate: 0 -50%;
+}
+
+.foot span {
+  translate: -50%;
+}
+
+.side .now,
+.foot .now {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.side i {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-round);
+  box-shadow: 0 0 0 1px var(--stone-rim);
+}
+
+.graph [data-color='B'] {
+  background: var(--stone-black-plain);
+}
+
+.graph [data-color='W'] {
+  background: var(--stone-white-plain);
 }
 
 .graph svg {
@@ -46,12 +99,22 @@
   background: var(--accent);
 }
 
-.blunder {
+.miss {
   position: absolute;
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   translate: -50% -50%;
   border-radius: var(--r-round);
-  background: var(--bad);
-  box-shadow: 0 0 0 var(--ring-2) var(--paper);
+  box-shadow: 0 0 0 var(--ring-3) var(--bad);
+}
+
+.plot b {
+  position: absolute;
+  width: 34px;
+  border-radius: var(--r-6);
+  background: color-mix(in srgb, var(--paper2), transparent 20%);
+  color: var(--bad);
+  font-size: var(--t-caption);
+  line-height: 18px;
+  text-align: center;
 }
