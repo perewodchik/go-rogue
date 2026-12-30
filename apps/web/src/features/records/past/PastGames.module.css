@@ -69,7 +69,7 @@
 .pins button {
   min-height: 40px;
   padding: 0 var(--s-14);
-  border-radius: var(--r-round);
+  border-radius: var(--r-12);
   background: var(--paper2);
   font-weight: 700;
 }

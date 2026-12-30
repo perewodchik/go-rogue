@@ -13,7 +13,7 @@ interface ChapterMenuProps {
   here: District
   state: Saved
 }
-/** Какая часть главы пройдена. Под кнопкой сводка: что ещё осталось. */
+/** Какая часть главы пройдена, на телефоне под её названием. Под кнопкой сводка: что ещё осталось. */
 export function ChapterMenu(props: ChapterMenuProps) {
   return <Fold {...props} />
 }

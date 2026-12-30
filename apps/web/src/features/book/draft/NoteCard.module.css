@@ -54,30 +54,7 @@
   quotes: none;
 }
 
-/* Ещё не прочитана: метка в углу рисунка вместо точки у имени. */
-.top em {
-  position: absolute;
-  top: var(--s-6);
-  right: var(--s-6);
-  padding: var(--s-2) var(--s-8);
-  border-radius: var(--r-round);
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-size: var(--t-caption);
-  font-style: normal;
-  font-weight: 800;
-}
-
-/* Узкая карточка: вместо слова точка, чтобы не закрывать слова на рисунке. */
 @media (max-width: 760px) {
-  .top em {
-    width: 12px;
-    height: 12px;
-    padding: 0;
-    overflow: hidden;
-    color: transparent;
-  }
-
   .top q {
     padding: 0 var(--s-8);
   }
@@ -105,6 +82,17 @@
   color: var(--soft);
   font-size: var(--t-caption);
   font-weight: 700;
+}
+
+/* Ещё не прочитана: метка в углу карточки, напротив имени, и слов на рисунке не закрывает. */
+.foot em {
+  margin-left: auto;
+  padding: var(--s-2) var(--s-8);
+  border-radius: var(--r-12);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-style: normal;
+  font-weight: 800;
 }
 
 /* Неоткрытые записки соперника: спокойная закрытая карточка вместо длинной полосы. */

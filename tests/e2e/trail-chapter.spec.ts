@@ -12,6 +12,9 @@ const summary = (page: Page) => main(page).getByRole('dialog', { name: 'Свод
 test('Сводка главы: свёрнута до процента, строка ведёт к первому несделанному', async ({ open }) => {
   const page = await open({ state: at('0.07') })
   await expect(main(page).getByText('Темы для')).toBeVisible()
+  // На компьютере только кольцо у дороги, на телефоне ещё процент под названием.
+  await expect(percent(page)).toHaveCount(1)
+  await page.setViewportSize({ width: 390, height: 844 })
   await expect(percent(page)).toHaveText([/^\d+ %$/, /^\d+ %$/])
   await expect(summary(page)).toHaveCount(0)
   await percent(page).first().click()

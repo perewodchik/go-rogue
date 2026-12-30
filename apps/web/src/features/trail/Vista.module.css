@@ -66,6 +66,12 @@
   background: currentColor;
   opacity: 0.45;
 }
+/* Процент под названием только на телефоне: на компьютере хватает кольца у дороги. */
+@media (min-width: 761px) {
+  .about > :not(:first-child) {
+    display: none;
+  }
+}
 .flying {
   background: none;
 }

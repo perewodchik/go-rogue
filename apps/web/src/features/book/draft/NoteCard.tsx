@@ -6,7 +6,6 @@ import { Icon, Portrait } from '@tropa/ui'
 import type { CSSProperties } from 'react'
 import { faceOf } from '../../../model/index.ts'
 import { go } from '../../../nav/index.ts'
-import book from '../Book.module.css'
 import { colorOf, giverOf } from '../notes/collected.ts'
 import { remainingAt } from '../notes/remaining.ts'
 import { framesOf } from '../player/frames.ts'
@@ -27,13 +26,12 @@ export function NoteCard(props: { note: Note; isFresh: boolean; onOpen(note: Not
     >
       <span className={styles['top']}>
         {diagram ? <MiniBoard position={played(diagram)} size={96} /> : <q>{t(note.words ?? '')}</q>}
-        {isFresh && <em>{t('Новая')}</em>}
       </span>
       <b>{t(note.title)}</b>
       <span className={styles['foot']}>
         <Portrait {...faceOf(giverOf(note))} />
         <span>{t(note.giver)}</span>
-        {isFresh && <span className={book['hidden']}>{t('Ещё не прочитана')}</span>}
+        {isFresh && <em>{t('Новая')}</em>}
       </span>
     </button>
   )
