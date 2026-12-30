@@ -66,6 +66,15 @@ a {
   color: inherit;
 }
 
+/* Ссылки внутри приложения ведут себя как кнопки: iPhone не отрывает их от страницы
+   по долгому нажатию и не показывает адрес сайта. */
+a:not([target='_blank']) {
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Рисунок не выделяется, не тащится и по долгому нажатию не открывает «Поделиться»: палец его не замечает. */
 img {
   user-select: none;

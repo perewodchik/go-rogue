@@ -18,6 +18,7 @@
 
 /* Рисунок и слова рядом, под ними во всю ширину прогресс и кнопка: у соседних карточек они на одной линии. */
 .card {
+  position: relative;
   display: grid;
   grid-template-rows: 1fr auto auto;
   grid-template-columns: auto minmax(0, 1fr);
@@ -36,6 +37,32 @@
 .card h4 {
   margin: 0;
   font: 800 var(--t-title-s) / 1.2 var(--font-display);
+}
+
+/* Название растянуто на всю карточку, кнопка внизу лежит поверх него. */
+.words button {
+  text-align: start;
+}
+
+.words button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-24);
+}
+
+.words button:active::after {
+  box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
+}
+
+@media (hover: hover) {
+  .words button:hover::after {
+    box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
+  }
+}
+
+.card > a {
+  position: relative;
 }
 
 .words p {

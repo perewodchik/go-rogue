@@ -5,7 +5,7 @@ import { ButtonLink, cx, Meter } from '@tropa/ui'
 import { useSaved } from '../../model/index.ts'
 import { RecallCard } from './corners/RecallCard.tsx'
 import { contentsOf, type Course, COURSES } from './courses.ts'
-import { toCourse } from './links.ts'
+import { goCourse, toCourse } from './links.ts'
 import { framesOf } from './positions.ts'
 import { nextIn, passedIn } from './progress.ts'
 import styles from './CourseShelf.module.css'
@@ -33,7 +33,7 @@ export function CourseShelf({ courses = COURSES }: { courses?: readonly Course[]
   )
 }
 
-/** О чём курс и сколько пройдено. */
+/** О чём курс и сколько пройдено. Вся карточка ведёт к списку занятий, кнопка сразу к следующему. */
 function CourseCard({ course }: { course: Course }) {
   const { t } = useI18n()
   const state = useSaved()
@@ -45,7 +45,9 @@ function CourseCard({ course }: { course: Course }) {
     <li className={styles['card']}>
       <MiniBoard position={{ size: 19, ...framesOf(course.picture)[0]! }} size={112} />
       <div className={styles['words']}>
-        <h4>{t(course.title)}</h4>
+        <h4>
+          <button onClick={() => goCourse(contentsOf(course))}>{t(course.title)}</button>
+        </h4>
         <p>{t(course.about)}</p>
       </div>
       <div className={styles['progress']}>

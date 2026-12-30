@@ -4,6 +4,20 @@ import { savedIn } from '../support/start.ts'
 
 const LESSONS = 6
 
+test('карточка курса нажимается целиком и ведёт к списку занятий', async ({ open }) => {
+  const page = await open({ hash: 'drills' })
+  const main = page.getByRole('main')
+  for (const [title, hash] of [
+    ['Первые 20 ходов', /drills\/course$/],
+    ['Углы', /drills\/course\/joseki$/],
+  ] as const) {
+    const card = main.getByRole('listitem').filter({ has: page.getByRole('button', { name: title }) })
+    await card.click({ position: { x: 40, y: 60 } })
+    await expect(page).toHaveURL(hash)
+    await page.goBack()
+  }
+})
+
 test('курс открывают из «Практики», занятие засчитано после последней позиции', async ({ open }) => {
   const page = await open({ hash: 'drills' })
   const main = page.getByRole('main')

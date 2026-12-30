@@ -11,4 +11,3 @@ const linkTo = (route: Route) => ({
   },
 })
 export const toDrills = () => linkTo({ screen: 'drills' })
-export const toLife = () => linkTo({ screen: 'drills', life: true })

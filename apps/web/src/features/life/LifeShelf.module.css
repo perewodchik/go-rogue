@@ -15,15 +15,13 @@
   font: 800 var(--t-title-m) / 1.2 var(--font-display);
 }
 
-/* Ссылка в заголовке растянута на всю карточку, кнопка лежит поверх неё.
-   На долгое нажатие iPhone вырезал из карточки одни слова ссылки, поэтому его предпросмотр выключен. */
-.words a {
-  text-decoration: none;
-  user-select: none;
-  -webkit-touch-callout: none;
+/* Заголовок растянут на всю карточку, «Продолжить» лежит поверх него.
+   Это кнопка, а не ссылка: ссылку iPhone по долгому нажатию отрывает от карточки вместе с адресом сайта. */
+.words button {
+  text-align: start;
 }
 
-.words a::after {
+.words button::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -34,12 +32,12 @@
   position: relative;
 }
 
-.words a:active::after {
+.words button:active::after {
   box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
 }
 
 @media (hover: hover) {
-  .words a:hover::after {
+  .words button:hover::after {
     box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
   }
 }

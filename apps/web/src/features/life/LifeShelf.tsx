@@ -6,7 +6,6 @@ import { useSaved } from '../../model/index.ts'
 import { go, open } from '../../nav/index.ts'
 import { diagramOf } from './diagram.ts'
 import styles from './LifeShelf.module.css'
-import { toLife } from './links.ts'
 import { SetProgress } from './SetProgress.tsx'
 import { findLife, nextLife, sets, solvedIn } from './sets.ts'
 
@@ -24,7 +23,9 @@ export function LifeShelf() {
       <MiniBoard position={diagramOf(next ?? findLife(1))} size={112} />
       <div className={styles['words']}>
         <h3>
-          <a {...toLife()}>{t('Задачи на жизнь и смерть')}</a>
+          <button onClick={() => go({ screen: 'drills', life: true })}>
+            {t('Задачи на жизнь и смерть')}
+          </button>
         </h3>
         <p>{t('Сто задач из книги Чо Чикуна. Белые отвечают на каждый ваш ход.')}</p>
         <SetProgress />

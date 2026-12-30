@@ -54,7 +54,9 @@ const isWide = (page: Page) =>
 
 test('З-10 сборник виден в «Практике», вся карточка ведёт в него, сотня одной таблицей', async ({ open }) => {
   const page = await open({ hash: 'drills', state: progressAt(3, 1) })
-  const card = page.locator('section', { has: page.getByRole('link', { name: 'Задачи на жизнь и смерть' }) })
+  const card = page.locator('section', {
+    has: page.getByRole('button', { name: 'Задачи на жизнь и смерть' }),
+  })
   await card.last().click({ position: { x: 40, y: 60 } })
   await expect(page.getByText('Решено 0 из 98')).toBeVisible()
   await expect(cellOf(page)).toHaveCount(98)
