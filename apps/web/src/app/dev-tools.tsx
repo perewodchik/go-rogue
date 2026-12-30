@@ -15,7 +15,7 @@ export const DEV_TOOLS: readonly DevTool[] = [
   { id: 'design', name: 'Дизайн', show: (page) => <DesignScreen page={page} /> },
   { id: 'notes', name: 'Записки', show: (page) => <NotesDraft {...(page && { page })} /> },
   { id: 'match', name: 'Партия', show: (page) => <MatchDraft {...(page && { page })} /> },
-  { id: 'corners', name: 'Углы', show: () => <CornersDraft /> },
+  { id: 'corners', name: 'Углы', show: (page) => <CornersDraft {...(page && { page })} /> },
   { id: 'journey', name: 'Люди', show: (page) => <JourneyScreen {...(page && { page })} /> },
   { id: 'remarks', name: 'Замечания', show: () => <RemarksScreen /> },
   { id: 'bots', name: 'Боты', show: () => <BotsScreen /> },

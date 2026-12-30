@@ -189,6 +189,27 @@
   gap: 0 var(--s-20);
 }
 
+.numbers {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.numbers button {
+  min-width: 36px;
+  min-height: 44px;
+  border-radius: var(--r-12);
+  font-weight: 800;
+}
+
+.numbers button:hover {
+  background: var(--paper2);
+}
+
+.numbers [aria-current] {
+  color: var(--accent);
+}
+
 .foot > button {
   flex: none;
   min-width: 160px;

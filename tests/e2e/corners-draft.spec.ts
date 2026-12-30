@@ -106,7 +106,74 @@ test('занятие проходят от первого хода до вари
     if (i < 2) await press('Далее')
   }
   await expect(main.getByText(/Три раза без ошибок, занятие пройдено/)).toBeVisible()
-  // Заново не зовём, а второго занятия пока нет.
+  // Заново не зовём, «Далее» ведёт на второе занятие.
+  await press('Далее')
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('Вошли на 3-3')
+  await expect(main.getByRole('group', { name: 'Шаг 1 из 6' })).toBeVisible()
+})
+
+test('второе занятие проходят целиком, дальше идти пока некуда', async ({ open }) => {
+  const page = await open({ hash: 'dev/corners/2' })
+  const main = page.getByRole('main')
+  const press = (name: string) => main.getByRole('button', { name, exact: true }).click()
+  const says = (text: string) => expect(main.getByRole('status')).toContainText(text)
+
+  await tap(page, 'Q17')
+  await says('Q17: так тоже играют, это «Закрыть сверху»')
+  await press('Далее')
+
+  for (let i = 0; i < 3; i++) await press('Следующий ход')
+  // Две ветки начинаются одним ходом.
+  await main.getByRole('button', { name: 'P17: Построить стену' }).click()
+  await expect(main.getByText('Ходы: P17, P18, O17, O18, N17, N18, M17')).toBeVisible()
+  await press('Вернуться к варианту')
+  await main.getByRole('button', { name: 'P17: Забрать угол' }).click()
+  await expect(main.getByText('Ходы: P17, P18, O18, O17, P16, N18, Q18, O19, R18')).toBeVisible()
+  await press('Вернуться к варианту')
+  for (let i = 0; i < 2; i++) await press('Следующий ход')
+  await press('Далее')
+
+  // Первые два хода ставит программа: закрывать угол можно с двух сторон.
+  for (const points of [['P16'], ['Q17', 'O18'], ['Q17', 'P16', 'O18']]) {
+    for (const point of points) {
+      await expect(main.getByText(/^Ходят (белые|чёрные)\.$/)).toBeVisible()
+      await tap(page, point)
+    }
+    await press('Далее')
+  }
+
+  for (const point of ['P17', 'P16', 'Q17']) {
+    await tap(page, point)
+    await says('Лучший ход')
+    await press('Далее')
+  }
+  for (const point of ['R16', 'Q17']) {
+    await tap(page, point, [0, 0, 19])
+    await says('Лучший ход')
+    await press('Далее')
+  }
+
+  const rounds: [string[], [number, number, number]][] = [
+    [
+      ['D3', 'E4', 'F2'],
+      [0, 8, 11],
+    ],
+    [
+      ['C16', 'D15', 'B14'],
+      [0, 0, 11],
+    ],
+    [
+      ['Q3', 'P4', 'O2'],
+      [8, 8, 11],
+    ],
+  ]
+  for (const [i, [points, corner]] of rounds.entries()) {
+    await expect(main.getByText(`${i + 1} из 3`)).toBeVisible()
+    await expect(main.getByText(/^Ходят (белые|чёрные)\.$/)).toBeVisible()
+    for (const point of points) await tap(page, point, corner)
+    if (i < 2) await press('Далее')
+  }
+  await says('Дальше занятие 3, «Клещи», но оно ещё не готово')
   await expect(main.getByRole('button', { name: 'Далее', exact: true })).toBeDisabled()
 })
 

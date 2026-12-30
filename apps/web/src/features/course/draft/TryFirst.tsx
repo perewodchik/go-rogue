@@ -27,7 +27,7 @@ export function TryFirst({ lesson, onDone }: { lesson: LineLesson; onDone(): voi
         at={point ? 1 : 0}
         setup={setup}
         shown={VIEW}
-        label="Чёрные подошли к вашему углу"
+        label={lesson.title}
         isAsked={!point}
         aim={(name) => (!point && canPlay(setup, name) ? turnAfter(setup) : null)}
         onPick={(picked) => {
@@ -37,7 +37,7 @@ export function TryFirst({ lesson, onDone }: { lesson: LineLesson; onDone(): voi
       />
       <div className={styles['side']}>
         <div className={styles['content']}>
-          <h3>Вы играете белыми. К вашему углу подошли. Куда пойдёте?</h3>
+          <h3>{lesson.ask}</h3>
           {point ? (
             <NoteBox role="status">{reply(lesson, point)}</NoteBox>
           ) : (

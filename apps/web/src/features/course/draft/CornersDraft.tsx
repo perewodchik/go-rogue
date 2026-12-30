@@ -1,11 +1,14 @@
-// Черновик: первое занятие курса «Углы». Шесть шагов: попробовать, разобрать, сыграть с подсказками,
+// Черновик курса «Углы». В занятии шесть шагов: попробовать, разобрать, сыграть с подсказками,
 // наказать ошибку, выбрать на другой доске, вспомнить. Живёт в «Разработке», на полке курсов его нет.
 import { Card, StepDots } from '@tropa/ui'
 import { useRef, useState } from 'react'
-import { APPROACH_44 as LESSON } from './approach.ts'
+import { turnTo } from '../../../nav/index.ts'
+import { APPROACH_44 } from './approach.ts'
 import { Explore } from './Explore.tsx'
 import { FootNote } from './Foot.tsx'
 import { type Following, Guided, Recall } from './Recall.tsx'
+import { INVASION_33 } from './invasion.ts'
+import type { LineLesson } from './line.ts'
 import { Questions } from './Questions.tsx'
 import { type Claim, Sources } from './Sources.tsx'
 import { TryFirst } from './TryFirst.tsx'
@@ -23,7 +26,27 @@ const STEPS = [
   { title: 'По памяти', about: 'Углы и цвет меняются, подсказок нет. Сыграйте вариант три раза.' },
 ]
 
-export default function CornersDraft() {
+/** Весь курс по порядку. Написанные занятия стоят в LESSONS, остальные только названы. */
+const PLAN = [
+  'Подошли к 4-4',
+  'Вошли на 3-3',
+  'Клещи',
+  'К 3-4 подошли высоко',
+  'К 3-4 подошли низко',
+  'Подошли с двух сторон',
+  'Какой вариант выбрать',
+]
+const LESSONS = [APPROACH_44, INVASION_33]
+const open = (index: number) => turnTo({ screen: 'dev', tool: 'corners', page: String(index + 1) })
+
+/** page: номер занятия из адреса. */
+export default function CornersDraft({ page = '1' }: { page?: string }) {
+  const index = LESSONS[Number(page) - 1] ? Number(page) - 1 : 0
+  return <LessonCard key={index} index={index} />
+}
+
+function LessonCard({ index }: { index: number }) {
+  const lesson = LESSONS[index]!
   const [at, setAt] = useState(0)
   const [reach, setReach] = useState(0)
   const head = useRef<HTMLElement>(null)
@@ -34,11 +57,16 @@ export default function CornersDraft() {
     setReach(Math.max(reach, step))
   }
   const next = () => go(at + 1)
+  const following: Following = {
+    number: index + 2,
+    title: PLAN[index + 1]!,
+    ...(LESSONS[index + 1] && { go: () => open(index + 1) }),
+  }
   const step = STEPS[at]!
   return (
     <Card className={styles['lesson']}>
       <header ref={head} className={styles['head']}>
-        <h1>{LESSON.title}</h1>
+        <h1>{lesson.title}</h1>
         <StepDots
           label={`Шаг ${at + 1} из ${STEPS.length}`}
           at={at}
@@ -55,28 +83,44 @@ export default function CornersDraft() {
       <FootNote
         value={
           <>
-            <Sources lesson={LESSON} claims={claimsAt(at)} />
-            <p>Черновик, 1 из 7</p>
+            <Sources lesson={lesson} claims={claimsAt(lesson, at)} />
+            <LessonNumbers now={index} />
           </>
         }
       >
-        {at === 0 && <TryFirst lesson={LESSON} onDone={next} />}
-        {at === 1 && <Explore lesson={LESSON} onDone={next} />}
-        {at === 2 && <Guided lesson={LESSON} onDone={next} />}
-        {at === 3 && <Questions key="slips" list={LESSON.slips} onDone={next} />}
-        {at === 4 && <Questions key="boards" list={LESSON.boards} isWhole onDone={next} />}
-        {at === 5 && <Recall lesson={LESSON} following={FOLLOWING} />}
+        {at === 0 && <TryFirst lesson={lesson} onDone={next} />}
+        {at === 1 && <Explore lesson={lesson} onDone={next} />}
+        {at === 2 && <Guided lesson={lesson} onDone={next} />}
+        {at === 3 && <Questions key="slips" list={lesson.slips} onDone={next} />}
+        {at === 4 && <Questions key="boards" list={lesson.boards} isWhole onDone={next} />}
+        {at === 5 && <Recall lesson={lesson} following={following} />}
       </FootNote>
     </Card>
   )
 }
 
-/** Второго занятия ещё нет: когда появится, сюда встанет переход на него. */
-const FOLLOWING: Following = { number: 2, title: 'Вошли на 3-3' }
+/** Черновики проверяют не по порядку: на любое готовое занятие можно перейти сразу. */
+const LessonNumbers = ({ now }: { now: number }) => (
+  <nav className={styles['numbers']} aria-label="Занятия курса">
+    <span>Занятие</span>
+    {LESSONS.map(({ title }, i) => (
+      <button
+        key={title}
+        type="button"
+        aria-label={`Занятие ${i + 1}: ${title}`}
+        title={title}
+        aria-current={i === now ? 'page' : undefined}
+        onClick={() => i !== now && open(i)}
+      >
+        {i + 1}
+      </button>
+    ))}
+  </nav>
+)
 
 /** На чём держатся мысли этого шага. */
-function claimsAt(step: number): Claim[] {
-  const { moves, branches, slips, boards } = LESSON
+function claimsAt(lesson: LineLesson, step: number): Claim[] {
+  const { moves, branches, slips, boards } = lesson
   if (step === 1)
     return [
       ...moves.map(({ point, proof }) => ({ name: point, proof })),

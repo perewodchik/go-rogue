@@ -47,7 +47,7 @@ function useRound({
   turn = 0,
   isSwapped = false,
 }: Omit<RoundProps, 'title' | 'count' | 'next'>) {
-  const { moves } = lesson
+  const { moves, given } = lesson
   const setup = openingOf(turnMoves(lesson.setup, turn), isSwapped)
   const line = useMemo(
     () => turnMoves(moves.map(({ point }) => point).join(' '), turn).split(' '),
@@ -58,8 +58,7 @@ function useRound({
   const [reply, setReply] = useState('')
   const [slips, setSlips] = useState(0)
   const isOver = at === moves.length
-  // Первый ход ставим сами: к пустому углу подходят с двух сторон, и обе верны.
-  const isMine = at > 0 && !isOver && (side === 'both' || (side === 'comer') === (at % 2 === 0))
+  const isMine = at >= given && !isOver && (side === 'both' || (side === 'comer') === (at % 2 === 0))
   useEffect(() => {
     if (isOver || isMine) return
     const timer = setTimeout(() => setAt(at + 1), PAUSE)
@@ -131,9 +130,9 @@ function Round({ title, count, next, ...rules }: RoundProps) {
               <p role="status">
                 {isMine
                   ? `Ходят ${round.color === 'B' ? 'чёрные' : 'белые'}.`
-                  : at
-                    ? 'Соперник отвечает…'
-                    : 'Первый ход поставим сами.'}
+                  : at < rules.lesson.given
+                    ? 'Начало поставим сами.'
+                    : 'Соперник отвечает…'}
               </p>
               {hint && (
                 <p>

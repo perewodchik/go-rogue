@@ -45,10 +45,14 @@ export interface Question {
 }
 export interface LineLesson {
   title: string
+  /** Вопрос первого шага: первый ход линии уже на доске. */
+  ask: string
   lead: string
   /** Что стояло на доске до первого хода линии. */
   setup: string
   start: string
+  /** Сколько первых ходов ставит программа. Пока угол симметричен, верных мест два, и учить не с чем. */
+  given: number
   moves: LineMove[]
   branches: Branch[]
   /** Соперник сошёл с линии. */
@@ -104,10 +108,10 @@ export function judge(lesson: LineLesson, at: number, point: string): 'right' | 
   return lesson.branches.find((own) => own.at === at && own.moves.split(' ')[0] === point) ?? 'wrong'
 }
 
-/** Буквы веток, которые отходят от этого места. */
+/** Буквы веток, которые отходят от этого места. Две ветки могут начинаться одним ходом: буква у них общая. */
 export function lettersAt(lesson: LineLesson, at: number): Record<string, string> {
-  const here = lesson.branches.filter((own) => own.at === at)
-  return Object.fromEntries(here.map(({ moves }, i) => [moves.split(' ')[0]!, 'ABCDEFGH'[i]!]))
+  const here = lesson.branches.filter((own) => own.at === at).map(({ moves }) => moves.split(' ')[0]!)
+  return Object.fromEntries([...new Set(here)].map((point, i) => [point, 'ABCDEFGH'[i]!]))
 }
 
 /** Буквы вариантов ответа. По месту на доске, а не по цене: порядок не подсказывает верный. */

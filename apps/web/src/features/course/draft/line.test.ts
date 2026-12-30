@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { framesOf } from '../positions.ts'
-import { APPROACH_44 as LESSON } from './approach.ts'
-import { canPlay, judge, openingOf, type Turn, turnBack, turnMoves } from './line.ts'
+import { APPROACH_44 } from './approach.ts'
+import { INVASION_33 } from './invasion.ts'
+import { canPlay, judge, lettersAt, openingOf, type Turn, turnBack, turnMoves } from './line.ts'
 
 const TURNS: Turn[] = [0, 1, 2, 3, 4, 5, 6, 7]
-const line = LESSON.moves.map(({ point }) => point)
 
-describe('занятие с вариантом наизусть', () => {
+describe.each([APPROACH_44, INVASION_33])('занятие «$title»', (LESSON) => {
+  const line = LESSON.moves.map(({ point }) => point)
   it.each(TURNS)('поворот %i: линию можно сыграть, пункт возвращается на место', (turn) => {
     expect(
       framesOf(openingOf(turnMoves(LESSON.setup, turn), true), turnMoves(line.join(' '), turn)),
@@ -21,9 +22,12 @@ describe('занятие с вариантом наизусть', () => {
     for (const own of LESSON.branches) {
       const setup = [LESSON.setup, ...line.slice(0, own.at)].join(' ')
       expect(framesOf(setup, own.moves)).toHaveLength(own.moves.split(' ').length + 1)
-      expect(judge(LESSON, own.at, own.moves.split(' ')[0]!)).toBe(own)
+      // Две ветки могут начинаться одним ходом: узнаётся первая, буква общая.
+      const first = own.moves.split(' ')[0]!
+      expect(judge(LESSON, own.at, first)).toHaveProperty('at', own.at)
+      expect(lettersAt(LESSON, own.at)[first]).toBeTruthy()
     }
-    expect([judge(LESSON, 0, 'R14'), judge(LESSON, 0, 'K10')]).toEqual(['right', 'wrong'])
+    expect([judge(LESSON, 0, line[0]!), judge(LESSON, 0, 'K10')]).toEqual(['right', 'wrong'])
   })
   it('у каждой позиции есть хороший ход, и все ходы возможны', () => {
     for (const { setup, answers } of [...LESSON.slips, ...LESSON.boards]) {
