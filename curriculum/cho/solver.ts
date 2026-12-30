@@ -17,8 +17,10 @@ const ROWS = 15
 const CELLS = STRIDE * ROWS
 const AROUND = [1, -1, STRIDE, -STRIDE] as const
 const NEVER = 99
-/** Больше Map не вмещает: забываем всё и считаем дальше. */
-const MOST_KNOWN = 14_000_000
+/** Сколько положений помним. Степень двойки. */
+const SLOTS = 1 << 23
+/** Где ещё искать место, если своё занято. */
+const PROBES = 4
 export const PASS = -1
 /** Угрозы не кончаются. */
 export const MANY = 9
@@ -78,9 +80,13 @@ export class Solver {
   private readonly stones: number[]
   /** Пункты по порядку: то, что недавно помогало, пробуем первым. */
   private readonly order: [number[], number[]]
+  /** Память о положениях. Место занято чужим: старое забываем, потом посчитаем заново. */
+  private readonly lows = new Int32Array(SLOTS)
+  private readonly highs = new Int32Array(SLOTS)
   /** За сколько полуходов точно снимут и за сколько точно не снимут: два числа в одном. */
-  private readonly table = new Map<number, number>()
-  private readonly best = new Map<number, number>()
+  private readonly known = new Uint16Array(SLOTS)
+  /** Ход, который помог в прошлый раз. */
+  private readonly best = new Int16Array(SLOTS)
   private readonly queue = new Int32Array(CELLS)
   private readonly seen = new Int32Array(CELLS)
   private readonly chain = new Int8Array(CELLS)
@@ -185,12 +191,27 @@ export class Solver {
     return { cells, ko, threats, low, high }
   }
 
-  private keyOf({ ko, threats, low, high }: Spot, side: Side): number {
+  /** Место положения в памяти. Нового там ещё нет: занимаем. */
+  private slotOf({ ko, threats, low, high }: Spot, side: Side): number {
     // Клетки 0…9 лежат в рамке, их числа свободны.
     const at = Math.max(ko, 0) * 4 + 3
-    const a = LOW[at]! ^ LOW[threats]!
-    const b = HIGH[at]! ^ HIGH[threats]!
-    return ((high ^ b) >>> 0) * 0x200000000 + ((low ^ a) >>> 0) * 2 + side - 1
+    const a = low ^ LOW[at]! ^ LOW[threats]! ^ (side === 1 ? 0 : 0x5bd1e995)
+    // Ноль значит «пусто».
+    const b = high ^ HIGH[at]! ^ HIGH[threats]! ^ (side === 1 ? 0x40000000 : 0x20000000)
+    const { lows, highs } = this
+    const home = (a ^ (a >>> 15)) & (SLOTS - 1)
+    let free = -1
+    for (let k = 0; k < PROBES; k++) {
+      const slot = (home + k) & (SLOTS - 1)
+      if (lows[slot] === a && highs[slot] === b) return slot
+      if (free < 0 && !highs[slot]) free = slot
+    }
+    const slot = free < 0 ? (home + (this.nodes & (PROBES - 1))) & (SLOTS - 1) : free
+    lows[slot] = a
+    highs[slot] = b
+    this.known[slot] = NEVER * 256
+    this.best[slot] = PASS
+    return slot
   }
 
   /** Сколько пунктов надо занять, чтобы снять всю группу, если ей не мешают. Ноль: уже сняли. NEVER: ушла. */
@@ -296,73 +317,69 @@ export class Solver {
     return bits ? good.filter(({ vital }) => vital & bits).map(({ points }) => points) : null
   }
 
-  private forget(): void {
-    this.table.clear()
-    this.best.clear()
-  }
-
   isTaken({ cells }: Spot): boolean {
     return !this.stones.some((at) => cells[at] === this.target)
   }
 
   /** Снимут ли группу за depth полуходов. */
-  takes(spot: Spot, side: Side, depth: number): boolean {
+  takes(spot: Spot, side: Side, limit: number): boolean {
+    // Снимает всегда нападающий: лишний полуход ему ничего не даёт.
+    const depth = (limit & 1) === (side === this.attacker ? 1 : 0) ? limit : limit - 1
     const fill = this.toFill(spot.cells)
     if (!fill) return true
     if ((side === this.attacker ? fill * 2 - 1 : fill * 2) > depth) return false
-    const key = this.keyOf(spot, side)
-    const known = this.table.get(key)
-    if (known !== undefined) {
-      if (known >> 8 <= depth) return true
-      if ((known & 255) >= depth) return false
-    } else if (this.eyes(spot.cells)) {
-      this.table.set(key, NEVER * 256 + 255)
+    const slot = this.slotOf(spot, side)
+    const known = this.known[slot]!
+    if (known >> 8 <= depth) return true
+    if ((known & 255) >= depth) return false
+    if (known === NEVER * 256 && this.eyes(spot.cells)) {
+      this.known[slot] = NEVER * 256 + 255
       return false
     }
     if (++this.nodes > this.limit) throw new TooHard()
-    if (this.table.size > MOST_KNOWN) this.forget()
-    const won = side === this.attacker ? this.attack(spot, depth, key) : !this.defend(spot, depth, key)
-    const fresh = this.table.get(key) ?? NEVER * 256
+    const tried = this.best[slot]!
+    const helped = side === this.attacker ? this.attack(spot, depth, tried) : this.defend(spot, depth, tried)
+    const won = side === this.attacker ? helped !== null : helped === null
+    // Пока считали, место могли занять: ищем его снова.
+    const own = this.slotOf(spot, side)
+    const fresh = this.known[own]!
     const [done, failed] = [fresh >> 8, fresh & 255]
-    this.table.set(
-      key,
-      won ? Math.min(done, depth) * 256 + failed : done * 256 + Math.max(failed, depth),
-    )
+    this.known[own] = won ? Math.min(done, depth) * 256 + failed : done * 256 + Math.max(failed, depth)
+    if (helped !== null && helped !== PASS) this.best[own] = helped
     return won
   }
 
-  private attack(spot: Spot, depth: number, key: number): boolean {
+  /** Ход, которым за это время снимут. null: такого нет. */
+  private attack(spot: Spot, depth: number, tried: number): number | null {
     const leads = (at: number) => {
       const next = this.move(spot, at, this.attacker)
       return !!next && this.takes(next, this.target, depth - 1)
     }
     // Пас нужен только затем, чтобы отбить ко следующим ходом.
-    return this.tryAll(leads, 0, key) || (spot.ko >= 0 && leads(PASS))
+    return this.tryAll(leads, 0, tried) ?? (spot.ko >= 0 && leads(PASS) ? PASS : null)
   }
-  /** Есть ли у защиты ход, после которого за это время не снимут. */
-  private defend(spot: Spot, depth: number, key: number): boolean {
+  /** Ход защиты, после которого за это время не снимут. null: такого нет. */
+  private defend(spot: Spot, depth: number, tried: number): number | null {
     const holds = (at: number) => {
       const next = this.move(spot, at, this.target)
       return !!next && !this.takes(next, this.attacker, depth - 1)
     }
-    return this.tryAll(holds, 1, key) || holds(PASS)
+    return this.tryAll(holds, 1, tried) ?? (holds(PASS) ? PASS : null)
   }
 
-  private tryAll(works: (at: number) => boolean, who: 0 | 1, key: number): boolean {
-    const tried = this.best.get(key)
-    if (tried !== undefined && works(tried)) return true
+  private tryAll(works: (at: number) => boolean, who: 0 | 1, tried: number): number | null {
+    if (tried !== PASS && works(tried)) return tried
     const order = this.order[who]
     for (const at of [...order]) {
       if (at === tried || !works(at)) continue
-      this.best.set(key, at)
       const place = order.indexOf(at)
       if (place) {
         order[place] = order[place - 1]!
         order[place - 1] = at
       }
-      return true
+      return at
     }
-    return false
+    return null
   }
 
   /** За сколько полуходов снимут. null: не снимут. */

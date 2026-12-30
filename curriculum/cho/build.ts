@@ -1,6 +1,6 @@
-// Собирает деревья ответов: node curriculum/cho/build.ts [номера через запятую]
+// Собирает деревья ответов: node curriculum/cho/build.ts [номера через запятую] [секунд на задачу]
 //
-// Без номеров считает все сто, это минут пятнадцать. С номерами обновляет только их.
+// Без номеров считает все, это минут пятнадцать на сотню. С номерами обновляет только их.
 // Настройки перебора каждой задачи лежат в problems.json под tune: где искать, как глубоко, что считать группой.
 import { spawn } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -118,14 +118,19 @@ function pack({ n, worth, hint, turns }: Built) {
 
 type Packed = ReturnType<typeof pack>
 
-const run = (n: number): Promise<Packed> =>
+const run = (n: number, seconds: number): Promise<Packed> =>
   new Promise((done, fail) => {
     const child = spawn(process.execPath, ['--max-old-space-size=6000', fileURLToPath(import.meta.url), '--one', `${n}`], {
       stdio: ['ignore', 'pipe', 'inherit'],
     })
+    const timer = setTimeout(() => child.kill(), seconds * 1000)
     let text = ''
     child.stdout.on('data', (part: Buffer) => (text += part.toString()))
-    child.on('close', (code) => (code ? fail(new Error(`Задача ${n} не сошлась`)) : done(JSON.parse(text) as Packed)))
+    child.on('close', (code) => {
+      clearTimeout(timer)
+      if (code === 0) done(JSON.parse(text) as Packed)
+      else fail(new Error(`Задача ${n} не сошлась`))
+    })
   })
 
 const write = (file: URL, list: readonly unknown[]) =>
@@ -150,14 +155,14 @@ function save(ready: Packed): void {
   )
 }
 
-async function buildAll(numbers: readonly number[]): Promise<void> {
+async function buildAll(numbers: readonly number[], seconds: number): Promise<void> {
   const queue = [...numbers]
   const failed: number[] = []
   const work = async () => {
     for (let n = queue.shift(); n !== undefined; n = queue.shift()) {
       const started = Date.now()
       try {
-        save(await run(n))
+        save(await run(n, seconds))
         console.log(`${n}: ${Math.round((Date.now() - started) / 100) / 10} с`)
       } catch (error) {
         failed.push(n)
@@ -165,7 +170,7 @@ async function buildAll(numbers: readonly number[]): Promise<void> {
       }
     }
   }
-  await Promise.all(Array.from({ length: Math.max(1, availableParallelism() - 6) }, work))
+  await Promise.all(Array.from({ length: Math.max(1, availableParallelism() - 8) }, work))
   if (failed.length) throw new Error(`Не сошлись: ${failed.join(', ')}`)
 }
 
@@ -173,5 +178,5 @@ const [flag, value] = process.argv.slice(2)
 if (flag === '--one') {
   process.stdout.write(JSON.stringify(pack(solve(sources.find(({ n }) => n === Number(value))!))))
 } else {
-  await buildAll(flag ? flag.split(',').map(Number) : solvable.map(({ n }) => n))
+  await buildAll(flag ? flag.split(',').map(Number) : solvable.map(({ n }) => n), Number(value ?? 3600))
 }

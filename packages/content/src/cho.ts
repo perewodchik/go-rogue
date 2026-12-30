@@ -1,4 +1,4 @@
-// Сборник Чо Чикуна «Жизнь и смерть»: первые сто задач. Позиции из книги, ответы посчитал curriculum/cho.
+// Сборник Чо Чикуна «Жизнь и смерть»: первые двести задач. Позиции из книги, ответы посчитал curriculum/cho.
 import type { Point } from '@tropa/go'
 import problems from './data/cho-problems.json' with { type: 'json' }
 

@@ -45,10 +45,10 @@ function walk(
 }
 
 /** Задач с этими номерами пока нет: в сборнике на их месте заглушка. */
-const GAPS = [63, 85]
+const GAPS = [63, 85, 101, 102, 104, 108, 109, 123, 125, 139, 149, 151, 165, 196]
 
 test('номера как в книге, у каждой задачи есть ответы', () => {
-  const numbers = Array.from({ length: 100 }, (_, i) => i + 1)
+  const numbers = Array.from({ length: 200 }, (_, i) => i + 1)
   expect(lifeProblems.map(({ n }) => n)).toEqual(numbers.filter((n) => !GAPS.includes(n)))
   expect([...answers.keys()]).toEqual(lifeProblems.map(({ n }) => n))
 })
