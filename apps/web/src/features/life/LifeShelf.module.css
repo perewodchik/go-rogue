@@ -15,9 +15,12 @@
   font: 800 var(--t-title-m) / 1.2 var(--font-display);
 }
 
-/* Ссылка в заголовке растянута на всю карточку, кнопка лежит поверх неё. */
+/* Ссылка в заголовке растянута на всю карточку, кнопка лежит поверх неё.
+   На долгое нажатие iPhone вырезал из карточки одни слова ссылки, поэтому его предпросмотр выключен. */
 .words a {
   text-decoration: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .words a::after {
@@ -29,6 +32,10 @@
 
 .card > button {
   position: relative;
+}
+
+.words a:active::after {
+  box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
 }
 
 @media (hover: hover) {

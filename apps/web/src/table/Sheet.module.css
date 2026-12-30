@@ -185,6 +185,21 @@
   }
 }
 
+/*
+ * Планшет лёжа: верх и низ листа вровень с доской, а длинный растёт в обе стороны.
+ * Дерево доски начинается чуть ниже своего места, отсюда сдвиг и множитель, 7px это толщина листа.
+ */
+@media (min-width: 761px) and (max-width: 1239px) and (height > 560px) and (aspect-ratio > 1/1),
+  (min-width: 1240px) and (max-aspect-ratio: 3/2) and (aspect-ratio > 1/1) {
+  .sheet:not(.tall) {
+    top: calc(var(--gap) + 4px);
+    bottom: var(--low);
+    height: fit-content;
+    min-height: min(100% - var(--gap) - var(--low), var(--beside) * 1.021 - 7px);
+    margin-block: auto;
+  }
+}
+
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .sheet {
     top: calc(var(--bar) + var(--side) * 1.036 + 12px);
@@ -199,6 +214,12 @@
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
   .sheet {
     gap: var(--s-14);
+  }
+
+  /* Планшет стоя: лист шириной с дерево доски. */
+  .sheet:not(.tall) {
+    right: calc(50% - var(--side) * 0.485);
+    left: calc(50% - var(--side) * 0.485);
   }
 
   .plain {

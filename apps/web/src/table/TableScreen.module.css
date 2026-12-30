@@ -131,6 +131,20 @@ body[data-keys] .desk:focus {
   }
 }
 
+/* Планшет лёжа: доска ниже окна. --beside её сторона, по ней ростом с доску встаёт лист. */
+@media (min-width: 761px) and (max-width: 1239px) and (height > 560px) {
+  .stage {
+    --beside: min(100vw - var(--sheet) - var(--gap) - 42px, (100dvh - 168px) / 1.036);
+  }
+}
+
+@media (min-width: 1240px) and (max-aspect-ratio: 3/2) {
+  .stage {
+    --board-inset: 32px calc(var(--sheet) + var(--gap) * 2) 32px 176px;
+    --beside: min(100vw - var(--sheet) - var(--gap) * 2 - 176px, (100dvh - 64px) / 1.036);
+  }
+}
+
 /* Высокое окно: доска во всю ширину, под ней лист. */
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
   .stage {
