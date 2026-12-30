@@ -16,6 +16,11 @@ export interface Shape {
   /** Насколько далеко от группы ещё идёт бой. */
   reach?: number
   deep?: number
+  /**
+   * Поле боя пунктами через пробел, когда обычное не подходит. На его внешний край группа ходить не может:
+   * пункты, где она отбивается, должны лежать внутри.
+   */
+  field?: string
 }
 export interface Placed {
   own: Point[]
@@ -55,7 +60,7 @@ export function judgeOf(shape: Shape, goal: Goal, threats = 3): Judge {
   const { own, foe } = placed(shape)
   const colors = goal === 'kill' ? { black: foe, white: own } : { black: own, white: foe }
   const target: Color = goal === 'kill' ? 'W' : 'B'
-  const area = battlefield({ size: SIZE, ...colors }, target, own, { reach: shape.reach ?? 3, weak: 1, canStrike: false })
+  const area = shape.field ? (shape.field.split(' ') as Point[]) : battlefield({ size: SIZE, ...colors }, target, own, { reach: shape.reach ?? 3, weak: 1, canStrike: false })
   Board.from({ size: SIZE, ...colors })
   return new Judge({ goal, task: { ...colors, target, stones: own, area }, deepest: shape.deep ?? DEEP, threats })
 }

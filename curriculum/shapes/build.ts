@@ -6,6 +6,7 @@ import { spawn } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
 import { fileURLToPath } from 'node:url'
+import type { Point } from '../../packages/go/src/index.ts'
 import { growTree, type Turn } from '../cho/tree.ts'
 import { judgeOf, placed, verdictOf } from './judge.ts'
 import { lineOf } from './line.ts'
@@ -18,6 +19,8 @@ type Built = ReturnType<typeof solve>
 function solve(source: Source) {
   const { id, at, prove } = source
   const { own, foe } = placed(source)
+  if (source.isOpen)
+    return { ...{ id, at, status: source.status, own: own.join(' '), foe: foe.join(' ') }, kills: [], saves: [], foeLine: source.show!, ownLine: '' }
   const { status, kill, live } = verdictOf(source)
   if (status !== source.status) throw new Error(`${id}: ждали ${source.status}, вышло ${status} (${kill}, ${live})`)
   const [killing, living] = [judgeOf(source, 'kill'), judgeOf(source, 'live')]
@@ -28,10 +31,20 @@ function solve(source: Source) {
     kills: status === 'dead' ? [] : firsts(killing, kill) || [],
     saves: status === 'alive' ? [] : firsts(living, live) || [],
     // Мёртвую спасают впустую, живую впустую убивают: первым ходит тот, у кого не выйдет.
-    foeLine: (status === 'alive' ? lineOf(living, false) : lineOf(killing, true, source.begin)).slice(0, source.stop).join(' '),
+    foeLine: source.show ? checked(living, source.show) : (status === 'alive' ? lineOf(living, false) : lineOf(killing, true, source.begin)).slice(0, source.stop).join(' '),
     ownLine: (status === 'dead' ? lineOf(killing, false) : status === 'alive' ? [] : lineOf(living, true)).join(' '),
     ...(prove && { goal: prove, turns: pack(growTree(judgeOf(source, prove), { right: 5, wrong: 3, hope: 15 })) }),
   }
+}
+
+/** Показ из статьи: после каждого ответа группа должна быть жива. */
+function checked(living: ReturnType<typeof judgeOf>, line: string): string {
+  let stand = living.start
+  for (const [i, point] of (line.split(' ') as Point[]).entries()) {
+    stand = living.move(stand, point, i % 2 ? living.me : living.rival)!
+    if (i % 2 && living.worth(stand, living.rival, 4) < 4) throw new Error(`${line}: после ${point} группа не жива`)
+  }
+  return line
 }
 
 /** Одинаковые ответы на разные ходы пишем один раз, как в сборнике «Жизнь и смерть». */

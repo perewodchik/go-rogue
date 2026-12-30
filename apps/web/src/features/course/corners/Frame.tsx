@@ -18,12 +18,14 @@ interface FrameProps {
   steps: Step[]
   sources: LineLesson['sources']
   count?: Count
+  /** С какого шага начать, если занятие уже проходили и вернулись. */
+  start?: number
 }
 
-export function Frame({ title, steps, sources, count = 'prices' }: FrameProps) {
+export function Frame({ title, steps, sources, count = 'prices', start = 0 }: FrameProps) {
   const { t } = useI18n()
-  const [at, setAt] = useState(0)
-  const [reach, setReach] = useState(0)
+  const [at, setAt] = useState(start)
+  const [reach, setReach] = useState(start)
   const head = useRef<HTMLElement>(null)
   const go = (step: number) => {
     // Кнопка шага бывает под доской: новый шаг начинается с заголовка.

@@ -48,9 +48,13 @@ export function Sources({ sources, claims, count }: SourcesProps) {
         )}
         <h3>{t('Ко всему занятию')}</h3>
         <ul>
-          {sources.map(({ article, book, about }) => (
-            <li key={article ?? book}>
-              {article ? <Article name={article}>{spaced(article)}</Article> : <b>{t(BOOKS[book!]!.name)}</b>}
+          {sources.map(({ article, book, name, about }) => (
+            <li key={article ?? book ?? name}>
+              {article ? (
+                <Article name={article}>{spaced(article)}</Article>
+              ) : (
+                <b>{name ?? t(BOOKS[book!]!.name)}</b>
+              )}
               : {t(about)}.
             </li>
           ))}

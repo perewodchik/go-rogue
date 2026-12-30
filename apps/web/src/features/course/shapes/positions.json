@@ -7561,7 +7561,7 @@
       { "rb sa": { "reply": "rc", "end": "lost" }, "rc rd sc sf else": { "reply": "rb", "end": "lost" } }
     ]
   },
-  "j-small": {
+  "tripod-shut": {
     "at": "corner",
     "status": "dead",
     "own": "qb qc rd",
@@ -7570,6 +7570,4215 @@
     "saves": [],
     "foeLine": "sd",
     "ownLine": "rb sc sd sb qa sa"
+  },
+  "j-hane": {
+    "at": "corner",
+    "status": "alive",
+    "own": "pa qb qc qd sd re",
+    "foe": "nb pb pc pd qe qf rf",
+    "kills": [],
+    "saves": [],
+    "foeLine": "qa rb sf sc",
+    "ownLine": ""
+  },
+  "j-straight": {
+    "at": "corner",
+    "status": "ko",
+    "own": "qb qc qd re se",
+    "foe": "nb pb pc pd qe qf rf",
+    "kills": ["rb"],
+    "saves": ["ra", "qa", "sb", "rb", "sc", "rc", "sd", "pa", "oa"],
+    "foeLine": "rb ra rc rd sc sb sa",
+    "ownLine": "rc ra qa sb sc",
+    "goal": "live",
+    "turns": [
+      {
+        "sa": { "reply": "qa", "next": 1 },
+        "ra": { "good": 1, "reply": "sb", "next": 12 },
+        "qa": { "good": 1, "reply": "sb", "next": 51 },
+        "sb": { "good": 1, "reply": "ra", "next": 236 },
+        "rb": { "good": 1, "reply": "qa", "next": 310 },
+        "sc": { "good": 1, "reply": "qa", "next": 437 },
+        "rc": { "good": 1, "reply": "ra", "next": 537 },
+        "sd": { "good": 1, "reply": "ra", "next": 549 },
+        "rd": { "reply": "rb", "next": 561 },
+        "sf": { "reply": "rb", "next": 570 },
+        "sg na ob else": { "reply": "rb", "end": "ko" },
+        "pa": { "good": 1, "reply": "sb", "next": 580 },
+        "oa": { "good": 1, "reply": "qa", "next": 644 }
+      },
+      {
+        "ra": { "reply": "rc", "next": 2 },
+        "sb": { "reply": "ra", "next": 3 },
+        "rb": { "reply": "sc", "next": 4 },
+        "sc": { "reply": "rb", "next": 5 },
+        "rc": { "reply": "ra", "next": 6 },
+        "sd": { "reply": "rb", "next": 7 },
+        "rd": { "reply": "rb", "next": 8 },
+        "sf": { "reply": "ra", "next": 9 },
+        "sg na ob else": { "reply": "ra", "end": "lost" },
+        "pa": { "reply": "oa", "next": 10 },
+        "oa": { "reply": "pa", "next": 11 }
+      },
+      {
+        "sb sd sf sg oa na ob else": { "reply": "pa", "end": "lost" },
+        "rb sc pa": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "pa", "end": "lost" },
+        "sc rd sf sg oa na ob else": { "reply": "rb", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "ra sb": { "reply": "rd", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd pa": { "reply": "rc", "end": "lost" },
+        "rd oa": { "reply": "pa", "end": "lost" },
+        "sf sg na ob else": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "ra": { "reply": "rd", "end": "lost" },
+        "sb rc rd": { "reply": "ra", "end": "lost" },
+        "sd sf sg oa na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sb": { "reply": "sd", "end": "lost" },
+        "rb": { "reply": "pa", "end": "lost" },
+        "sc": { "reply": "rb", "end": "lost" },
+        "sd rd sf sg pa oa na ob else": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "ra sb sc sf sg pa oa na ob else": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "sb", "end": "lost" },
+        "rd": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "ra": { "reply": "sb", "end": "lost" },
+        "sb sc rc sd sf sg pa oa na ob else": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "sb rd sg pa oa na ob else": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "pa", "end": "lost" },
+        "sc rc": { "reply": "sb", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "ra sc sd rd sf sg else": { "reply": "rb", "end": "lost" },
+        "sb": { "reply": "ra", "end": "lost" },
+        "rb": { "reply": "sc", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "ra": { "reply": "rc", "end": "lost" },
+        "sb rb sc rc sd": { "reply": "ra", "end": "lost" },
+        "rd sf sg na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rc", "next": 13 },
+        "qa": { "reply": "rc", "next": 20 },
+        "rb": { "reply": "sc", "next": 26 },
+        "sc": { "reply": "rc", "next": 31 },
+        "rc": { "good": 1, "end": "done" },
+        "sd": { "reply": "rc", "next": 36 },
+        "rd": { "reply": "sc", "next": 39 },
+        "sf": { "reply": "rc", "next": 42 },
+        "sg na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "rc", "next": 46 },
+        "oa": { "reply": "rc", "next": 49 }
+      },
+      {
+        "qa": { "reply": "rd", "next": 14 },
+        "rb rd": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "sd", "next": 15 },
+        "sd": { "reply": "rd", "next": 16 },
+        "sf": { "reply": "rb", "next": 17 },
+        "sg na ob else": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "rd", "next": 18 },
+        "oa": { "reply": "rb", "next": 19 }
+      },
+      {
+        "rb oa": { "reply": "pa", "end": "lost" },
+        "sc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" },
+        "sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "qa pa": { "reply": "rd", "end": "lost" },
+        "rb": { "reply": "sf", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" },
+        "sf sg oa na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "qa sc sg pa oa na ob else": { "reply": "sf", "end": "lost" },
+        "rb": { "reply": "qa", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "qa pa": { "reply": "rd", "end": "lost" },
+        "sc sd rd sg oa na ob else": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "qa": { "reply": "oa", "end": "lost" },
+        "rb": { "reply": "qa", "end": "lost" },
+        "sc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" },
+        "sf sg oa na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "qa pa": { "reply": "rd", "end": "lost" },
+        "sc sd sf sg na ob else": { "reply": "qa", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 14 },
+        "rb": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "sd", "next": 21 },
+        "sd": { "reply": "rb", "end": "lost" },
+        "rd": { "reply": "sc", "next": 22 },
+        "sf": { "reply": "rd", "next": 23 },
+        "sg na ob else": { "reply": "rd", "end": "lost" },
+        "pa": { "reply": "rd", "next": 24 },
+        "oa": { "reply": "rd", "next": 25 }
+      },
+      {
+        "sa sf sg na ob else": { "reply": "rd", "end": "lost" },
+        "rb rd": { "reply": "sc", "end": "lost" },
+        "pa oa": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa sd sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "sd", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa sc": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "sg", "end": "lost" },
+        "sd sg na ob else": { "reply": "sa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa rb sc sd sf sg else": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "rb", "end": "lost" },
+        "na ob": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa rb sc sd sf sg else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "rb", "end": "lost" },
+        "na ob": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 27 },
+        "qa": { "reply": "rd", "next": 28 },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd sf sg na ob else": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "rc", "next": 29 },
+        "oa": { "reply": "rc", "next": 30 }
+      },
+      {
+        "qa sd sg pa oa na ob else": { "reply": "sf", "end": "lost" },
+        "rc": { "reply": "qa", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa rc sd": { "reply": "sf", "end": "lost" },
+        "sf sg na ob else": { "reply": "sa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa rd": { "reply": "oa", "end": "lost" },
+        "qa sf sg oa na ob else": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa rd": { "reply": "pa", "end": "lost" },
+        "qa sf sg pa na ob else": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sd", "next": 15 },
+        "qa": { "reply": "sd", "next": 21 },
+        "rb": { "reply": "sd", "next": 32 },
+        "sd": { "reply": "rb", "end": "lost" },
+        "rd": { "reply": "sd", "end": "ko" },
+        "sf": { "reply": "sd", "next": 33 },
+        "sg na ob else": { "reply": "sd", "end": "lost" },
+        "pa": { "reply": "oa", "next": 34 },
+        "oa": { "reply": "rb", "next": 35 }
+      },
+      {
+        "sa": { "reply": "sf", "end": "lost" },
+        "qa rd": { "reply": "sc", "end": "lost" },
+        "sf sg oa na ob else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa sg": { "reply": "rb", "end": "lost" },
+        "qa pa oa na ob else": { "reply": "rd", "end": "lost" },
+        "rb": { "reply": "pa", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sa rb sf sg else": { "reply": "sd", "end": "lost" },
+        "qa": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "rb", "end": "lost" },
+        "rd": { "reply": "sd", "end": "ko" }
+      },
+      {
+        "sa": { "reply": "qa", "end": "lost" },
+        "qa": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" },
+        "rd": { "reply": "sd", "end": "ko" },
+        "sf sg pa na ob else": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 16 },
+        "qa sc rd pa": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "sc", "end": "lost" },
+        "sf": { "reply": "pa", "next": 37 },
+        "sg na ob else": { "reply": "pa", "end": "lost" },
+        "oa": { "reply": "pa", "next": 38 }
+      },
+      {
+        "sa rd sg": { "reply": "qa", "end": "lost" },
+        "qa": { "reply": "rd", "end": "lost" },
+        "rb": { "reply": "sc", "end": "lost" },
+        "sc oa na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa rd": { "reply": "qa", "end": "lost" },
+        "qa": { "reply": "rd", "end": "lost" },
+        "rb": { "reply": "sc", "end": "lost" },
+        "sc sf sg na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa sg na ob else": { "reply": "rb", "end": "lost" },
+        "qa": { "reply": "rb", "next": 40 },
+        "rb oa": { "reply": "pa", "end": "lost" },
+        "rc sd": { "reply": "sa", "end": "lost" },
+        "sf": { "reply": "rb", "next": 41 },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rc", "end": "lost" },
+        "rc sd sf sg na ob else": { "reply": "sa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "qa", "end": "lost" },
+        "qa rc sd sg pa oa na ob else": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rb", "next": 17 },
+        "qa": { "reply": "rd", "next": 23 },
+        "rb": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "sd", "next": 33 },
+        "sd": { "reply": "pa", "next": 37 },
+        "rd": { "reply": "sc", "next": 43 },
+        "sg": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "rd", "next": 44 },
+        "oa": { "reply": "rd", "next": 45 },
+        "na ob else": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa qa sd sg na ob else": { "reply": "rb", "end": "lost" },
+        "rb oa": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa sc sd sg else": { "reply": "rb", "end": "lost" },
+        "qa": { "reply": "oa", "end": "lost" },
+        "rb": { "reply": "sc", "end": "lost" },
+        "oa na ob": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa sc sd sg else": { "reply": "rb", "end": "lost" },
+        "qa": { "reply": "pa", "end": "lost" },
+        "rb": { "reply": "sc", "end": "lost" },
+        "pa na ob": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 18 },
+        "qa": { "reply": "rd", "next": 24 },
+        "rb": { "reply": "sc", "next": 29 },
+        "sc": { "reply": "oa", "next": 34 },
+        "sd": { "reply": "rb", "end": "lost" },
+        "rd": { "reply": "oa", "next": 47 },
+        "sf": { "reply": "rd", "next": 44 },
+        "sg na ob else": { "reply": "rd", "end": "lost" },
+        "oa": { "reply": "rd", "next": 48 }
+      },
+      {
+        "sa qa rb sf sg else": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "sd", "end": "ko" },
+        "sd": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "sa qa sc": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "sc", "end": "lost" },
+        "sd sf sg na ob else": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rb", "next": 19 },
+        "qa": { "reply": "rd", "next": 25 },
+        "rb": { "reply": "sc", "next": 30 },
+        "sc": { "reply": "rb", "next": 35 },
+        "sd": { "reply": "pa", "next": 38 },
+        "rd": { "reply": "pa", "next": 50 },
+        "sf": { "reply": "rd", "next": 45 },
+        "sg na ob else": { "reply": "rd", "end": "lost" },
+        "pa": { "reply": "rd", "next": 48 }
+      },
+      {
+        "sa sd": { "reply": "qa", "end": "lost" },
+        "qa rb sf sg na ob else": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "sd", "end": "ko" }
+      },
+      {
+        "sa": { "reply": "sc", "next": 52 },
+        "ra": { "reply": "rc", "next": 20 },
+        "rb": { "good": 1, "reply": "sc", "next": 60 },
+        "sc": { "good": 1, "reply": "rc", "next": 121 },
+        "rc": { "good": 1, "reply": "ra", "next": 176 },
+        "sd": { "good": 1, "reply": "rb", "next": 213 },
+        "rd": { "reply": "sc", "next": 214 },
+        "sf": { "reply": "sc", "next": 218 },
+        "sg na ob else": { "reply": "sc", "end": "ko" },
+        "pa": { "reply": "sc", "next": 225 },
+        "oa": { "reply": "sc", "next": 231 }
+      },
+      {
+        "ra": { "reply": "rd", "next": 53 },
+        "rb": { "reply": "sf", "next": 54 },
+        "rc": { "reply": "sf", "next": 55 },
+        "sd": { "reply": "sf", "next": 56 },
+        "rd": { "reply": "rb", "end": "lost" },
+        "sf": { "reply": "ra", "next": 57 },
+        "sg na ob else": { "reply": "ra", "end": "lost" },
+        "pa": { "reply": "oa", "next": 58 },
+        "oa": { "reply": "pa", "next": 59 }
+      },
+      {
+        "rb rc sd": { "reply": "sf", "end": "lost" },
+        "sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      { "ra sd pa oa na ob else": { "reply": "rd", "end": "lost" }, "rc rd": { "reply": "ra", "end": "ko" } },
+      {
+        "ra": { "reply": "rd", "end": "lost" },
+        "rb": { "reply": "ra", "end": "ko" },
+        "sd pa oa na ob else": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "ra rb": { "reply": "rd", "end": "lost" },
+        "rc na ob else": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "rd", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" },
+        "rd sg na ob else": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "ra rb": { "reply": "rd", "end": "lost" },
+        "rc sd sf sg else": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "ra rb": { "reply": "rd", "end": "lost" },
+        "rc sd sf sg na ob else": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sf", "next": 61 },
+        "ra": { "reply": "rd", "next": 66 },
+        "rc": { "good": 1, "reply": "sf", "next": 71 },
+        "sd": { "good": 1, "reply": "rd", "next": 88 },
+        "rd": { "reply": "ra", "next": 100 },
+        "sf": { "reply": "ra", "next": 106 },
+        "sg na ob else": { "reply": "ra", "end": "ko" },
+        "pa": { "reply": "oa", "next": 111 },
+        "oa": { "reply": "pa", "next": 116 }
+      },
+      {
+        "ra": { "reply": "rd", "next": 62 },
+        "rc rd": { "reply": "ra", "end": "ko" },
+        "sd": { "reply": "rd", "next": 63 },
+        "pa": { "reply": "rd", "next": 64 },
+        "oa": { "reply": "rd", "next": 65 },
+        "na ob else": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "rc na ob else": { "reply": "sd", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "ra sd na ob else": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "ra", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      { "ra else": { "reply": "oa", "end": "lost" }, "rc oa na ob": { "reply": "sd", "end": "lost" } },
+      { "ra else": { "reply": "pa", "end": "lost" }, "rc pa na ob": { "reply": "sd", "end": "lost" } },
+      {
+        "sa": { "reply": "sf", "next": 62 },
+        "rc": { "reply": "sf", "next": 67 },
+        "sd": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sa", "next": 68 },
+        "sg na ob else": { "reply": "sa", "end": "lost" },
+        "pa": { "reply": "oa", "next": 69 },
+        "oa": { "reply": "pa", "next": 70 }
+      },
+      {
+        "sa na ob else": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rd", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "rc oa": { "reply": "pa", "end": "lost" },
+        "sd na ob else": { "reply": "sg", "end": "lost" },
+        "sg": { "reply": "sd", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rc", "end": "lost" },
+        "rc sf sg else": { "reply": "sa", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rc", "end": "lost" },
+        "rc sf sg na ob else": { "reply": "sa", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "ra", "end": "ko" },
+        "ra": { "reply": "rd", "next": 72 },
+        "sd": { "good": 1, "reply": "ra", "next": 76 },
+        "rd": { "reply": "pa", "next": 80 },
+        "pa": { "reply": "oa", "next": 83 },
+        "oa": { "reply": "pa", "next": 86 },
+        "na ob else": { "reply": "pa", "end": "ko" }
+      },
+      {
+        "sa na ob else": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rd", "next": 73 },
+        "pa": { "reply": "oa", "next": 74 },
+        "oa": { "reply": "pa", "next": 75 }
+      },
+      { "sa sd oa na ob else": { "reply": "pa", "end": "lost" }, "pa": { "reply": "oa", "end": "lost" } },
+      { "sd": { "reply": "rd", "end": "lost" }, "else": { "reply": "sa", "end": "lost" } },
+      { "sd": { "reply": "rd", "end": "lost" }, "na ob else": { "reply": "sa", "end": "lost" } },
+      {
+        "sa": { "good": 1, "end": "done" },
+        "rd": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "rd", "next": 77 },
+        "oa": { "reply": "rd", "next": 79 },
+        "na ob else": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sd", "end": "lost" },
+        "sd na ob else": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "na", "next": 78 }
+      },
+      { "sa": { "reply": "sd", "end": "lost" }, "sd else": { "reply": "ob", "end": "lost" } },
+      {
+        "sa": { "reply": "sd", "end": "lost" },
+        "sd na ob else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "na", "next": 78 }
+      },
+      {
+        "sa": { "reply": "ra", "end": "ko" },
+        "ra": { "reply": "sa", "next": 81 },
+        "sd": { "reply": "ra", "end": "lost" },
+        "oa": { "reply": "sa", "next": 82 },
+        "na ob else": { "reply": "sa", "end": "ko" }
+      },
+      { "sd": { "reply": "sb", "end": "lost" }, "oa na ob else": { "reply": "sd", "end": "lost" } },
+      {
+        "ra": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "ra", "end": "lost" },
+        "na ob else": { "reply": "ra", "end": "ko" }
+      },
+      {
+        "sa": { "reply": "ra", "end": "ko" },
+        "ra else": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rd", "next": 84 },
+        "rd": { "reply": "sa", "next": 85 }
+      },
+      { "sa sd else": { "reply": "ra", "end": "lost" }, "ra": { "reply": "sa", "end": "lost" } },
+      {
+        "ra": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "ra", "end": "lost" },
+        "else": { "reply": "ra", "end": "ko" }
+      },
+      {
+        "sa": { "reply": "ra", "end": "ko" },
+        "ra na ob else": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rd", "next": 87 },
+        "rd": { "reply": "sa", "next": 82 }
+      },
+      { "sa sd na ob else": { "reply": "ra", "end": "lost" }, "ra": { "reply": "sa", "end": "lost" } },
+      {
+        "sa": { "reply": "sf", "next": 89 },
+        "ra sg na ob else": { "reply": "sf", "end": "lost" },
+        "rc": { "good": 1, "end": "done" },
+        "sf": { "reply": "sg", "next": 93 },
+        "pa": { "reply": "sf", "next": 96 },
+        "oa": { "reply": "sf", "next": 98 }
+      },
+      {
+        "ra sd na ob else": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "ra", "next": 90 },
+        "pa": { "reply": "oa", "next": 91 },
+        "oa": { "reply": "pa", "next": 92 }
+      },
+      { "sd oa na ob else": { "reply": "pa", "end": "lost" }, "pa": { "reply": "oa", "end": "lost" } },
+      { "ra": { "reply": "rc", "end": "lost" }, "rc sd else": { "reply": "ra", "end": "lost" } },
+      { "ra": { "reply": "rc", "end": "lost" }, "rc sd na ob else": { "reply": "ra", "end": "lost" } },
+      {
+        "sa sd sf na ob else": { "reply": "rc", "end": "lost" },
+        "ra": { "reply": "sa", "next": 94 },
+        "rc": { "reply": "pa", "next": 95 },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "rc oa": { "reply": "pa", "end": "lost" },
+        "sd sf na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      { "sa sd sf oa na ob else": { "reply": "ra", "end": "lost" }, "ra": { "reply": "sa", "end": "lost" } },
+      {
+        "sa": { "reply": "oa", "next": 91 },
+        "ra else": { "reply": "oa", "end": "lost" },
+        "rc": { "reply": "oa", "next": 84 },
+        "sd": { "reply": "oa", "next": 97 },
+        "oa na ob": { "reply": "rc", "end": "lost" }
+      },
+      { "sa rc": { "reply": "ra", "end": "lost" }, "ra else": { "reply": "rc", "end": "lost" } },
+      {
+        "sa": { "reply": "pa", "next": 92 },
+        "ra else": { "reply": "pa", "end": "lost" },
+        "rc": { "reply": "pa", "next": 87 },
+        "sd": { "reply": "pa", "next": 99 },
+        "pa na ob": { "reply": "rc", "end": "lost" }
+      },
+      { "sa rc": { "reply": "ra", "end": "lost" }, "ra na ob else": { "reply": "rc", "end": "lost" } },
+      {
+        "sa": { "end": "ko" },
+        "rc": { "reply": "sf", "next": 101 },
+        "sd": { "reply": "sf", "next": 102 },
+        "sf": { "reply": "sg", "next": 103 },
+        "sg na ob else": { "reply": "sf", "end": "ko" },
+        "pa": { "reply": "oa", "next": 104 },
+        "oa": { "reply": "pa", "next": 105 }
+      },
+      {
+        "sa": { "end": "ko" },
+        "sd": { "reply": "pa", "end": "lost" },
+        "pa oa na ob else": { "reply": "sa", "end": "ko" }
+      },
+      {
+        "sa": { "end": "ko" },
+        "rc": { "reply": "pa", "end": "lost" },
+        "pa oa na ob else": { "reply": "sa", "end": "ko" }
+      },
+      {
+        "sa": { "end": "ko" },
+        "rc sd": { "reply": "sa", "end": "ko" },
+        "pa": { "reply": "oa", "end": "ko" },
+        "oa": { "reply": "pa", "end": "ko" },
+        "na ob else": { "reply": "rc", "end": "ko" }
+      },
+      {
+        "sa": { "end": "ko" },
+        "rc sd": { "reply": "sa", "end": "ko" },
+        "sf sg else": { "reply": "rc", "end": "ko" }
+      },
+      {
+        "sa": { "end": "ko" },
+        "rc sd": { "reply": "sa", "end": "ko" },
+        "sf sg na ob else": { "reply": "rc", "end": "ko" }
+      },
+      {
+        "sa": { "end": "ko" },
+        "rc": { "reply": "pa", "next": 107 },
+        "sd": { "reply": "sg", "next": 108 },
+        "rd": { "reply": "sg", "next": 103 },
+        "sg na ob else": { "reply": "rd", "end": "lost" },
+        "pa": { "reply": "rd", "next": 109 },
+        "oa": { "reply": "rd", "next": 110 }
+      },
+      {
+        "sa": { "end": "ko" },
+        "sd sg oa na ob else": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sa", "end": "ko" }
+      },
+      {
+        "sa rc": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sa", "end": "ko" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" },
+        "na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa rc sd sg else": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "sd", "end": "lost" },
+        "na ob": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa rc sd sg else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "sd", "end": "lost" },
+        "na ob": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 112 },
+        "ra": { "reply": "rd", "next": 69 },
+        "rc": { "reply": "sf", "next": 113 },
+        "sd": { "reply": "sf", "next": 114 },
+        "rd": { "reply": "ra", "next": 104 },
+        "sf": { "reply": "rd", "next": 115 },
+        "sg else": { "reply": "rd", "end": "lost" }
+      },
+      { "ra": { "reply": "rc", "end": "lost" }, "rc sd sf sg else": { "reply": "ra", "end": "lost" } },
+      {
+        "sa": { "reply": "ra", "end": "ko" },
+        "ra else": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sa", "end": "ko" }
+      },
+      {
+        "sa rc": { "reply": "rd", "end": "lost" },
+        "ra else": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "sa", "end": "ko" }
+      },
+      {
+        "sa rc": { "reply": "ra", "end": "lost" },
+        "ra": { "reply": "sa", "end": "lost" },
+        "sd": { "reply": "sg", "end": "lost" },
+        "sg else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 117 },
+        "ra": { "reply": "rd", "next": 70 },
+        "rc": { "reply": "sf", "next": 118 },
+        "sd": { "reply": "sf", "next": 119 },
+        "rd": { "reply": "ra", "next": 105 },
+        "sf": { "reply": "rd", "next": 120 },
+        "sg na ob else": { "reply": "rd", "end": "lost" }
+      },
+      { "ra": { "reply": "rc", "end": "lost" }, "rc sd sf sg na ob else": { "reply": "ra", "end": "lost" } },
+      {
+        "sa": { "reply": "ra", "end": "ko" },
+        "ra na ob else": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sa", "end": "ko" }
+      },
+      {
+        "sa rc": { "reply": "rd", "end": "lost" },
+        "ra na ob else": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "sa", "end": "ko" }
+      },
+      {
+        "sa rc": { "reply": "ra", "end": "lost" },
+        "ra": { "reply": "sa", "end": "lost" },
+        "sd": { "reply": "sg", "end": "lost" },
+        "sg na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa": { "good": 1, "reply": "rd", "next": 122 },
+        "ra": { "reply": "sd", "next": 131 },
+        "rb": { "good": 1, "end": "done" },
+        "sd sg na ob else": { "reply": "rb", "end": "lost" },
+        "rd": { "good": 1, "reply": "rb", "next": 137 },
+        "sf": { "reply": "rb", "next": 162 },
+        "pa": { "reply": "rb", "next": 169 },
+        "oa": { "reply": "rb", "next": 173 }
+      },
+      {
+        "ra": { "reply": "sd", "next": 123 },
+        "rb": { "good": 1, "reply": "sf", "next": 124 },
+        "sd": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "ra", "next": 125 },
+        "sg na ob else": { "reply": "ra", "end": "lost" },
+        "pa": { "reply": "ra", "next": 128 },
+        "oa": { "reply": "ra", "next": 130 }
+      },
+      {
+        "rb oa": { "reply": "pa", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" },
+        "sg na ob else": { "reply": "sf", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "ra sb pa oa na ob else": { "reply": "sd", "end": "lost" },
+        "sd": { "good": 1, "end": "done", "eyes": [["ra"], ["sb"], ["rc", "rd"]] }
+      },
+      {
+        "rb": { "reply": "pa", "end": "lost" },
+        "sd": { "reply": "sg", "end": "lost" },
+        "sg na ob else": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "oa", "next": 126 },
+        "oa": { "reply": "pa", "next": 127 }
+      },
+      { "sd sg else": { "reply": "rb", "end": "lost" } },
+      { "sd sg na ob else": { "reply": "rb", "end": "lost" } },
+      {
+        "rb sg else": { "reply": "oa", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "oa", "next": 126 },
+        "oa": { "reply": "rb", "next": 129 },
+        "na ob": { "reply": "rb", "end": "lost" }
+      },
+      { "sd": { "reply": "sf", "end": "lost" }, "sf sg na ob else": { "reply": "sd", "end": "lost" } },
+      {
+        "rb sg else": { "reply": "pa", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "pa", "next": 127 },
+        "pa": { "reply": "rb", "next": 129 },
+        "na ob": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 132 },
+        "rb": { "reply": "sc", "end": "lost" },
+        "rd": { "reply": "sc", "next": 133 },
+        "sf": { "reply": "rd", "next": 134 },
+        "sg na ob else": { "reply": "rd", "end": "lost" },
+        "pa": { "reply": "rb", "next": 135 },
+        "oa": { "reply": "rb", "next": 136 }
+      },
+      {
+        "rb oa": { "reply": "pa", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" },
+        "sg na ob else": { "reply": "sf", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa rb": { "reply": "sf", "end": "lost" },
+        "sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa rb": { "reply": "sg", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" },
+        "na ob else": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa sf sg else": { "reply": "oa", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" },
+        "oa na ob": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa sf sg else": { "reply": "pa", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" },
+        "pa na ob": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa": { "good": 1, "reply": "ra", "next": 138 },
+        "ra": { "good": 1, "reply": "sd", "next": 140 },
+        "sd": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sd", "next": 150 },
+        "sg na ob else": { "reply": "sd", "end": "lost" },
+        "pa": { "reply": "sd", "next": 155 },
+        "oa": { "reply": "sd", "next": 159 }
+      },
+      {
+        "sa": { "good": 1, "end": "done" },
+        "sd": { "reply": "sf", "next": 139 },
+        "sf sg pa oa na ob else": { "reply": "sd", "end": "ko" }
+      },
+      {
+        "sa": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa na ob else": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa": { "good": 1, "end": "done" },
+        "sf": { "reply": "sc", "next": 141 },
+        "sg na ob else": { "reply": "sc", "end": "lost" },
+        "pa": { "reply": "sc", "next": 145 },
+        "oa": { "reply": "sc", "next": 148 }
+      },
+      {
+        "sa": { "reply": "sc", "next": 142 },
+        "sg": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "next": 143 },
+        "oa": { "reply": "pa", "next": 144 },
+        "na ob else": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sb": { "reply": "rc", "end": "lost" },
+        "rb rc sd sg na ob else": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sc", "end": "lost" },
+        "sg": { "reply": "na", "end": "lost" },
+        "else": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sc", "end": "lost" },
+        "sg": { "reply": "na", "end": "lost" },
+        "na ob else": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sc", "next": 146 },
+        "sf": { "reply": "oa", "next": 143 },
+        "sg else": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "sf", "next": 147 },
+        "na ob": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sb": { "reply": "rc", "end": "lost" },
+        "rb sd sf sg else": { "reply": "oa", "end": "lost" },
+        "rc oa na ob": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sc", "end": "lost" },
+        "na": { "reply": "ob", "end": "lost" },
+        "ob else": { "reply": "na", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sc", "next": 149 },
+        "sf": { "reply": "pa", "next": 144 },
+        "sg else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "sf", "next": 147 },
+        "na ob": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sb": { "reply": "rc", "end": "lost" },
+        "rb sd sf sg else": { "reply": "pa", "end": "lost" },
+        "rc pa na ob": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sc", "next": 151 },
+        "ra": { "reply": "sc", "next": 152 },
+        "sg na ob else": { "reply": "sc", "end": "lost" },
+        "pa": { "reply": "sc", "next": 153 },
+        "oa": { "reply": "sc", "next": 154 }
+      },
+      {
+        "ra": { "reply": "sc", "end": "lost" },
+        "sg oa": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "na ob else": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sc", "end": "lost" },
+        "sg oa": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "na ob else": { "reply": "sg", "end": "lost" }
+      },
+      { "sa ra sg else": { "reply": "oa", "end": "lost" }, "oa na ob": { "reply": "sg", "end": "lost" } },
+      { "sa ra sg else": { "reply": "pa", "end": "lost" }, "pa na ob": { "reply": "sg", "end": "lost" } },
+      {
+        "sa": { "reply": "sc", "next": 156 },
+        "ra": { "reply": "sc", "next": 157 },
+        "sf": { "reply": "sc", "next": 153 },
+        "sg na ob else": { "reply": "sc", "end": "lost" },
+        "oa": { "reply": "sc", "next": 158 }
+      },
+      {
+        "ra": { "reply": "sc", "end": "lost" },
+        "sf sg else": { "reply": "oa", "end": "lost" },
+        "oa na ob": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sc", "end": "lost" },
+        "sf sg else": { "reply": "oa", "end": "lost" },
+        "oa na ob": { "reply": "sf", "end": "lost" }
+      },
+      { "sa ra sg na ob else": { "reply": "sf", "end": "lost" }, "sf": { "reply": "sg", "end": "lost" } },
+      {
+        "sa": { "reply": "sc", "next": 160 },
+        "ra": { "reply": "sc", "next": 161 },
+        "sf": { "reply": "sc", "next": 154 },
+        "sg na ob else": { "reply": "sc", "end": "lost" },
+        "pa": { "reply": "sc", "next": 158 }
+      },
+      {
+        "ra": { "reply": "sc", "end": "lost" },
+        "sf sg else": { "reply": "pa", "end": "lost" },
+        "pa na ob": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sc", "end": "lost" },
+        "sf sg else": { "reply": "pa", "end": "lost" },
+        "pa na ob": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 163 },
+        "ra": { "reply": "rd", "next": 164 },
+        "sd": { "reply": "rd", "next": 165 },
+        "rd": { "reply": "sd", "next": 166 },
+        "sg na ob else": { "reply": "sd", "end": "lost" },
+        "pa": { "reply": "oa", "next": 167 },
+        "oa": { "reply": "pa", "next": 168 }
+      },
+      {
+        "ra oa": { "reply": "pa", "end": "lost" },
+        "sd": { "reply": "sg", "end": "lost" },
+        "sg na ob else": { "reply": "ra", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa oa": { "reply": "pa", "end": "lost" },
+        "sd": { "reply": "sg", "end": "lost" },
+        "sg na ob else": { "reply": "sd", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa ra na ob else": { "reply": "sg", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      { "sa ra sg pa oa na ob else": { "reply": "sc", "end": "lost" } },
+      { "sa ra rd else": { "reply": "sd", "end": "lost" }, "sd sg": { "reply": "ra", "end": "lost" } },
+      { "sa ra rd na ob else": { "reply": "sd", "end": "lost" }, "sd sg": { "reply": "ra", "end": "lost" } },
+      {
+        "sa": { "reply": "sd", "next": 170 },
+        "ra": { "reply": "sd", "next": 135 },
+        "sd sg else": { "reply": "oa", "end": "lost" },
+        "rd": { "reply": "sd", "next": 171 },
+        "sf": { "reply": "oa", "next": 167 },
+        "oa": { "reply": "rd", "next": 172 },
+        "na ob": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "ra sf sg else": { "reply": "oa", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" },
+        "oa na ob": { "reply": "rd", "end": "lost" }
+      },
+      { "sa ra sf sg oa na ob else": { "reply": "sc", "end": "lost" } },
+      {
+        "sa sf sg na ob else": { "reply": "ra", "end": "lost" },
+        "ra": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sd", "next": 174 },
+        "ra": { "reply": "sd", "next": 136 },
+        "sd sg else": { "reply": "pa", "end": "lost" },
+        "rd": { "reply": "sd", "next": 175 },
+        "sf": { "reply": "pa", "next": 168 },
+        "pa": { "reply": "rd", "next": 172 },
+        "na ob": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "ra sf sg else": { "reply": "pa", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" },
+        "pa na ob": { "reply": "rd", "end": "lost" }
+      },
+      { "sa ra sf sg pa na ob else": { "reply": "sc", "end": "lost" } },
+      {
+        "rb": { "good": 1, "reply": "sc", "next": 177 },
+        "sc": { "good": 1, "end": "done" },
+        "sd": { "good": 1, "reply": "sc", "next": 189 },
+        "rd": { "reply": "sc", "next": 197 },
+        "sf": { "reply": "sc", "next": 202 },
+        "sg na ob else": { "reply": "sc", "end": "ko" },
+        "pa": { "reply": "sc", "next": 206 },
+        "oa": { "reply": "sc", "next": 210 }
+      },
+      {
+        "sa": { "good": 1, "reply": "sf", "next": 178 },
+        "sd": { "good": 1, "reply": "sf", "next": 76 },
+        "rd": { "reply": "sf", "next": 180 },
+        "sf": { "reply": "pa", "next": 183 },
+        "sg na ob else": { "reply": "pa", "end": "ko" },
+        "pa": { "reply": "oa", "next": 185 },
+        "oa": { "reply": "pa", "next": 187 }
+      },
+      {
+        "ra": { "reply": "sd", "next": 179 },
+        "sd": { "good": 1, "end": "done" },
+        "rd pa oa na ob else": { "reply": "ra", "end": "ko" }
+      },
+      { "rd": { "reply": "sc", "end": "lost" }, "pa oa na ob else": { "reply": "rd", "end": "lost" } },
+      {
+        "sa": { "end": "ko" },
+        "sd": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "sa", "next": 181 },
+        "oa": { "reply": "sa", "next": 182 },
+        "na ob else": { "reply": "sa", "end": "ko" }
+      },
+      {
+        "sd": { "reply": "sb", "end": "ko" },
+        "oa": { "reply": "na", "end": "ko" },
+        "na ob else": { "reply": "oa", "end": "ko" }
+      },
+      {
+        "sd": { "reply": "sb", "end": "ko" },
+        "pa": { "reply": "na", "end": "ko" },
+        "na ob else": { "reply": "pa", "end": "ko" }
+      },
+      {
+        "sa": { "end": "ko" },
+        "sd sg oa na ob else": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sa", "next": 184 }
+      },
+      { "sd": { "reply": "sb", "end": "ko" }, "oa na ob else": { "reply": "sg", "end": "ko" } },
+      {
+        "sa": { "end": "ko" },
+        "sd sf sg else": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sa", "next": 186 }
+      },
+      {
+        "sd": { "reply": "sb", "end": "ko" },
+        "sf": { "reply": "sg", "end": "ko" },
+        "sg else": { "reply": "sf", "end": "ko" }
+      },
+      {
+        "sa": { "end": "ko" },
+        "sd sf sg na ob else": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sa", "next": 188 }
+      },
+      {
+        "sd": { "reply": "sb", "end": "ko" },
+        "sf": { "reply": "sg", "end": "ko" },
+        "sg na ob else": { "reply": "sf", "end": "ko" }
+      },
+      {
+        "rb": { "good": 1, "reply": "sf", "next": 76 },
+        "rd": { "reply": "sf", "next": 190 },
+        "sf": { "reply": "sg", "next": 191 },
+        "sg na ob else": { "reply": "sf", "end": "lost" },
+        "pa": { "reply": "oa", "next": 195 },
+        "oa": { "reply": "pa", "next": 196 }
+      },
+      { "rb oa na ob else": { "reply": "pa", "end": "lost" }, "pa": { "reply": "oa", "end": "lost" } },
+      {
+        "rb": { "reply": "rd", "next": 192 },
+        "rd": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "next": 193 },
+        "oa": { "reply": "pa", "next": 194 },
+        "na ob else": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sd", "end": "lost" },
+        "sd sf oa na ob else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      { "rb else": { "reply": "rd", "end": "lost" }, "rd": { "reply": "rb", "end": "lost" } },
+      { "rb na ob else": { "reply": "rd", "end": "lost" }, "rd": { "reply": "rb", "end": "lost" } },
+      {
+        "rb": { "reply": "rd", "end": "lost" },
+        "rd sg else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "next": 193 }
+      },
+      {
+        "rb": { "reply": "rd", "end": "lost" },
+        "rd sg na ob else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "next": 194 }
+      },
+      {
+        "rb": { "reply": "sf", "next": 101 },
+        "sd": { "reply": "sf", "next": 198 },
+        "sf": { "reply": "sg", "next": 199 },
+        "sg na ob else": { "reply": "sf", "end": "ko" },
+        "pa": { "reply": "oa", "next": 200 },
+        "oa": { "reply": "pa", "next": 201 }
+      },
+      { "rb oa na ob else": { "reply": "pa", "end": "lost" }, "pa": { "reply": "oa", "end": "lost" } },
+      {
+        "rb": { "reply": "sa", "end": "ko" },
+        "sd oa": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "sa", "end": "ko" },
+        "sd": { "reply": "sf", "end": "lost" },
+        "sf sg else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "sa", "end": "ko" },
+        "sd": { "reply": "sf", "end": "lost" },
+        "sf sg na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "pa", "next": 107 },
+        "sd": { "reply": "sg", "next": 203 },
+        "rd": { "reply": "sg", "next": 199 },
+        "sg": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "oa", "next": 204 },
+        "oa": { "reply": "pa", "next": 205 },
+        "na ob else": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "rb na ob else": { "reply": "rd", "end": "lost" },
+        "rd oa": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "sg", "end": "lost" },
+        "rd sg else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "sg", "end": "lost" },
+        "rd sg na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "oa", "next": 207 },
+        "sd": { "reply": "oa", "next": 208 },
+        "rd": { "reply": "oa", "next": 200 },
+        "sf": { "reply": "oa", "next": 204 },
+        "sg else": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "na", "next": 209 },
+        "na ob": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa": { "end": "ko" },
+        "sd sf sg else": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sa", "end": "ko" }
+      },
+      {
+        "rb": { "reply": "rd", "end": "lost" },
+        "rd sg else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "ob", "end": "ko" },
+        "sd": { "reply": "sf", "end": "lost" },
+        "rd": { "reply": "sf", "end": "ko" },
+        "sf sg else": { "reply": "sd", "end": "lost" },
+        "ob": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "pa", "next": 211 },
+        "sd": { "reply": "pa", "next": 212 },
+        "rd": { "reply": "pa", "next": 201 },
+        "sf": { "reply": "pa", "next": 205 },
+        "sg else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "na", "next": 209 },
+        "na ob": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa": { "end": "ko" },
+        "sd sf sg na ob else": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sa", "end": "ko" }
+      },
+      {
+        "rb": { "reply": "rd", "end": "lost" },
+        "rd sg na ob else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa ra sc sf sg pa oa na ob else": { "reply": "rc", "end": "lost" },
+        "rc": { "good": 1, "end": "done" },
+        "rd": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "sa rc sd sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "ra": { "reply": "rb", "next": 40 },
+        "rb": { "reply": "ra", "next": 215 },
+        "pa": { "reply": "rb", "next": 216 },
+        "oa": { "reply": "rb", "next": 217 }
+      },
+      {
+        "sa": { "end": "ko" },
+        "rc sd sg na ob else": { "reply": "sf", "end": "ko" },
+        "sf": { "reply": "sg", "end": "ko" },
+        "pa": { "reply": "oa", "end": "ko" },
+        "oa": { "reply": "pa", "end": "ko" }
+      },
+      {
+        "sa sf sg oa na ob else": { "reply": "ra", "end": "lost" },
+        "ra": { "reply": "oa", "end": "lost" },
+        "rc sd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa sf sg pa na ob else": { "reply": "ra", "end": "lost" },
+        "ra": { "reply": "pa", "end": "lost" },
+        "rc sd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "ra", "next": 57 },
+        "ra": { "reply": "rd", "next": 219 },
+        "rb": { "reply": "ra", "next": 220 },
+        "rc": { "reply": "ra", "next": 221 },
+        "sd": { "reply": "sg", "next": 222 },
+        "rd": { "reply": "rb", "end": "lost" },
+        "sg na ob else": { "reply": "ra", "end": "lost" },
+        "pa": { "reply": "oa", "next": 223 },
+        "oa": { "reply": "pa", "next": 224 }
+      },
+      {
+        "sa": { "reply": "rb", "end": "lost" },
+        "rb sg": { "reply": "sa", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa": { "end": "ko" },
+        "rc": { "reply": "pa", "end": "ko" },
+        "sd rd": { "reply": "sg", "end": "ko" },
+        "sg pa oa na ob else": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "pa", "end": "ko" },
+        "sd": { "reply": "sg", "end": "lost" },
+        "rd": { "reply": "sg", "end": "ko" },
+        "sg": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" },
+        "na ob else": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa rc na ob else": { "reply": "ra", "end": "lost" },
+        "ra rb": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa rc sd sg else": { "reply": "ra", "end": "lost" },
+        "ra rb": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa rc sd sg na ob else": { "reply": "ra", "end": "lost" },
+        "ra rb": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "oa", "next": 58 },
+        "ra": { "reply": "rd", "next": 226 },
+        "rb": { "reply": "oa", "next": 227 },
+        "rc": { "reply": "ra", "next": 228 },
+        "sd": { "reply": "sf", "next": 229 },
+        "rd": { "reply": "rb", "next": 216 },
+        "sf": { "reply": "oa", "next": 223 },
+        "sg else": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "rd", "next": 230 },
+        "na ob": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "sa rb sf sg else": { "reply": "oa", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd oa na ob": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa ra sf sg else": { "reply": "rd", "end": "lost" },
+        "rc sd": { "reply": "sf", "end": "ko" },
+        "rd": { "reply": "ra", "end": "ko" }
+      },
+      {
+        "rb rd": { "reply": "oa", "end": "ko" },
+        "sd sf sg else": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "na", "end": "ko" },
+        "na ob": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa else": { "reply": "oa", "end": "lost" },
+        "ra rb oa": { "reply": "rd", "end": "lost" },
+        "rc na ob": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa sf sg na ob else": { "reply": "ra", "end": "lost" },
+        "ra sd": { "reply": "rc", "end": "lost" },
+        "rb rc": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "pa", "next": 59 },
+        "ra": { "reply": "rd", "next": 232 },
+        "rb": { "reply": "pa", "next": 233 },
+        "rc": { "reply": "ra", "next": 234 },
+        "sd": { "reply": "sf", "next": 235 },
+        "rd": { "reply": "rb", "next": 217 },
+        "sf": { "reply": "pa", "next": 224 },
+        "sg else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "rd", "next": 230 },
+        "na ob": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "sa rb sf sg else": { "reply": "pa", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd pa na ob": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa ra sf sg na ob else": { "reply": "rd", "end": "lost" },
+        "rc sd": { "reply": "sf", "end": "ko" },
+        "rd": { "reply": "ra", "end": "ko" }
+      },
+      {
+        "rb rd": { "reply": "pa", "end": "ko" },
+        "sd sf sg else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "na", "end": "ko" },
+        "na ob": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa else": { "reply": "pa", "end": "lost" },
+        "ra rb pa": { "reply": "rd", "end": "lost" },
+        "rc na ob": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "qa", "next": 237 },
+        "qa": { "good": 1, "reply": "rc", "next": 244 },
+        "rb": { "reply": "qa", "next": 288 },
+        "sc": { "reply": "qa", "next": 292 },
+        "rc": { "reply": "qa", "next": 295 },
+        "sd": { "reply": "qa", "next": 299 },
+        "rd": { "reply": "qa", "next": 302 },
+        "sf sg na ob else": { "reply": "qa", "end": "lost" },
+        "pa": { "reply": "qa", "next": 305 },
+        "oa": { "reply": "qa", "next": 308 }
+      },
+      {
+        "rb": { "reply": "pa", "next": 238 },
+        "sc": { "reply": "rb", "next": 239 },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "rb", "next": 240 },
+        "sf": { "reply": "rb", "next": 241 },
+        "sg na ob else": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "oa", "next": 242 },
+        "oa": { "reply": "rb", "next": 243 }
+      },
+      {
+        "sc": { "reply": "rd", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" },
+        "rd sf sg oa na ob else": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "rc rd": { "reply": "pa", "end": "lost" },
+        "sd sf sg oa na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sc": { "reply": "pa", "end": "lost" },
+        "rc sd sf sg pa oa na ob else": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sc sg pa oa na ob else": { "reply": "rc", "end": "lost" },
+        "rc sd rd": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "pa", "end": "lost" },
+        "sc rd sf sg else": { "reply": "rb", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sc sf sg pa na ob else": { "reply": "rc", "end": "lost" },
+        "rc sd rd": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rb", "next": 245 },
+        "rb": { "good": 1, "reply": "rd", "next": 252 },
+        "sc": { "good": 1, "reply": "rb", "next": 263 },
+        "sd": { "reply": "rb", "end": "lost" },
+        "rd": { "good": 1, "end": "done" },
+        "sf": { "reply": "rd", "next": 273 },
+        "sg na ob else": { "reply": "rd", "end": "lost" },
+        "pa": { "reply": "rd", "next": 277 },
+        "oa": { "reply": "rd", "next": 283 }
+      },
+      {
+        "sc": { "reply": "sd", "next": 246 },
+        "sd": { "reply": "sc", "next": 247 },
+        "rd": { "reply": "sc", "next": 248 },
+        "sf": { "reply": "rd", "next": 249 },
+        "sg na ob else": { "reply": "rd", "end": "lost" },
+        "pa": { "reply": "oa", "next": 250 },
+        "oa": { "reply": "pa", "next": 251 }
+      },
+      {
+        "sa sb sc sf sg na ob else": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa sb rd": { "reply": "sf", "end": "lost" },
+        "sf sg na ob else": { "reply": "rd", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa sb sd sg na ob else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sc sg": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sc", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" },
+        "na ob else": { "reply": "sg", "end": "lost" }
+      },
+      { "sc sf sg else": { "reply": "sd", "end": "lost" }, "sd rd": { "reply": "sc", "end": "lost" } },
+      { "sc sf sg na ob else": { "reply": "sd", "end": "lost" }, "sd rd": { "reply": "sc", "end": "lost" } },
+      {
+        "sa": { "reply": "sf", "next": 253 },
+        "sc": { "good": 1, "reply": "sf", "next": 256 },
+        "sd": { "good": 1, "reply": "sf", "next": 257 },
+        "sf": { "reply": "sg", "next": 258 },
+        "sg na ob else": { "reply": "sf", "end": "lost" },
+        "pa": { "reply": "sf", "next": 261 },
+        "oa": { "reply": "sf", "next": 262 }
+      },
+      {
+        "ra sc na ob else": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sc", "end": "lost" },
+        "pa": { "reply": "oa", "next": 254 },
+        "oa": { "reply": "pa", "next": 255 }
+      },
+      { "ra sd": { "reply": "sc", "end": "lost" }, "sc else": { "reply": "sd", "end": "lost" } },
+      { "ra sd": { "reply": "sc", "end": "lost" }, "sc na ob else": { "reply": "sd", "end": "lost" } },
+      {
+        "sa pa oa na ob else": { "reply": "sd", "end": "lost" },
+        "sd": {
+          "good": 1,
+          "end": "done",
+          "eyes": [
+            ["ra", "sa"],
+            ["rc", "rd"]
+          ]
+        }
+      },
+      {
+        "sa pa oa na ob else": { "reply": "sc", "end": "lost" },
+        "sc": {
+          "good": 1,
+          "end": "done",
+          "eyes": [
+            ["ra", "sa"],
+            ["rc", "rd"]
+          ]
+        }
+      },
+      {
+        "sa sc na ob else": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sc", "end": "lost" },
+        "pa": { "reply": "oa", "next": 259 },
+        "oa": { "reply": "pa", "next": 260 }
+      },
+      { "sa sc else": { "reply": "sd", "end": "lost" }, "sd": { "reply": "sc", "end": "lost" } },
+      { "sa sc na ob else": { "reply": "sd", "end": "lost" }, "sd": { "reply": "sc", "end": "lost" } },
+      {
+        "sa": { "reply": "oa", "next": 254 },
+        "sc oa na ob": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sc", "end": "lost" },
+        "else": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "pa", "next": 255 },
+        "sc pa na ob": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sc", "end": "lost" },
+        "else": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sd", "next": 264 },
+        "sd": { "reply": "sf", "end": "lost" },
+        "rd": { "good": 1, "end": "done" },
+        "sf": { "reply": "rd", "next": 269 },
+        "sg na ob else": { "reply": "rd", "end": "lost" },
+        "pa": { "reply": "rd", "next": 270 },
+        "oa": { "reply": "rd", "next": 272 }
+      },
+      {
+        "sa": { "reply": "rd", "next": 265 },
+        "sb": { "reply": "rd", "next": 266 },
+        "sc": { "reply": "rd", "next": 267 },
+        "rd": { "reply": "sf", "next": 268 },
+        "sf sg na ob else": { "reply": "rd", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sb sc sg na ob else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa sc sg na ob else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa sb sg na ob else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      { "sa sb sc oa na ob else": { "reply": "pa", "end": "lost" }, "pa": { "reply": "oa", "end": "lost" } },
+      {
+        "sa sg": { "reply": "sd", "end": "lost" },
+        "sd oa": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "na ob else": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa sd sf sg else": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "sf", "next": 271 },
+        "na ob": { "reply": "sf", "end": "lost" }
+      },
+      { "sa na ob else": { "reply": "sd", "end": "lost" }, "sd": { "reply": "sa", "end": "lost" } },
+      {
+        "sa sd sf sg else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "sf", "next": 271 },
+        "na ob": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rb", "next": 249 },
+        "rb": { "reply": "sg", "next": 274 },
+        "sc": { "reply": "rb", "next": 275 },
+        "sd": { "reply": "rb", "next": 276 },
+        "sg pa oa na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa sc na ob else": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sc", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa sg": { "reply": "sd", "end": "lost" },
+        "sd oa": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "na ob else": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa sg": { "reply": "sc", "end": "lost" },
+        "sc oa": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "na ob else": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rb", "next": 278 },
+        "rb": { "reply": "sf", "next": 279 },
+        "sc": { "reply": "rb", "next": 280 },
+        "sd": { "reply": "rb", "next": 281 },
+        "sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "oa": { "reply": "rb", "next": 282 }
+      },
+      { "sc sd sf sg else": { "reply": "oa", "end": "lost" }, "oa na ob": { "reply": "sf", "end": "lost" } },
+      {
+        "sa else": { "reply": "oa", "end": "lost" },
+        "sc oa na ob": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sc", "end": "lost" }
+      },
+      { "sa sd sf sg else": { "reply": "oa", "end": "lost" }, "oa na ob": { "reply": "sf", "end": "lost" } },
+      { "sa sc sf sg else": { "reply": "oa", "end": "lost" }, "oa na ob": { "reply": "sf", "end": "lost" } },
+      { "sa sc sd": { "reply": "sf", "end": "lost" }, "sf sg na ob else": { "reply": "sd", "end": "lost" } },
+      {
+        "sa": { "reply": "rb", "next": 284 },
+        "rb": { "reply": "sf", "next": 285 },
+        "sc": { "reply": "rb", "next": 286 },
+        "sd": { "reply": "rb", "next": 287 },
+        "sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "rb", "next": 282 }
+      },
+      { "sc sd sf sg else": { "reply": "pa", "end": "lost" }, "pa na ob": { "reply": "sf", "end": "lost" } },
+      {
+        "sa else": { "reply": "pa", "end": "lost" },
+        "sc pa na ob": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sc", "end": "lost" }
+      },
+      { "sa sd sf sg else": { "reply": "pa", "end": "lost" }, "pa na ob": { "reply": "sf", "end": "lost" } },
+      { "sa sc sf sg else": { "reply": "pa", "end": "lost" }, "pa na ob": { "reply": "sf", "end": "lost" } },
+      {
+        "sa": { "reply": "pa", "next": 238 },
+        "sc": { "reply": "rd", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" },
+        "sf": { "reply": "pa", "next": 289 },
+        "sg na ob else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "next": 290 },
+        "oa": { "reply": "pa", "next": 291 }
+      },
+      {
+        "sa rd": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "rd", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" },
+        "sg oa na ob else": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "pa", "end": "lost" },
+        "sc": { "reply": "rd", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" },
+        "rd sf sg else": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sa rd": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "rd", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" },
+        "sf sg na ob else": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rb", "next": 239 },
+        "rb": { "reply": "rd", "end": "lost" },
+        "rc": { "reply": "pa", "end": "lost" },
+        "sd rd sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "oa", "next": 293 },
+        "oa": { "reply": "pa", "next": 294 }
+      },
+      {
+        "sa rd sf sg else": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "rd", "end": "lost" },
+        "rc sd": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa rd sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "rd", "end": "lost" },
+        "rc sd": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa rb sf sg na ob else": { "reply": "sd", "end": "lost" },
+        "sc rd": { "reply": "pa", "end": "lost" },
+        "sd": { "reply": "rb", "next": 296 },
+        "pa": { "reply": "oa", "next": 297 },
+        "oa": { "reply": "pa", "next": 298 }
+      },
+      {
+        "sa sc sf sg oa na ob else": { "reply": "pa", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa rb sf sg else": { "reply": "sd", "end": "lost" },
+        "sc": { "reply": "sa", "end": "lost" },
+        "sd rd": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa rb": { "reply": "sd", "end": "lost" },
+        "sc": { "reply": "sa", "end": "lost" },
+        "sd rd sf sg na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa rb": { "reply": "rc", "end": "lost" },
+        "sc rd sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "rc": { "reply": "rb", "next": 296 },
+        "pa": { "reply": "rb", "next": 300 },
+        "oa": { "reply": "rb", "next": 301 }
+      },
+      {
+        "sa": { "reply": "sc", "end": "lost" },
+        "sc rd sf sg oa na ob else": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa rd": { "reply": "sc", "end": "lost" },
+        "sc sf sg pa na ob else": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rb", "next": 240 },
+        "rb": { "reply": "sc", "end": "lost" },
+        "sc sd sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "rc": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "rb", "next": 303 },
+        "oa": { "reply": "pa", "next": 304 }
+      },
+      {
+        "sa sf sg na ob else": { "reply": "sc", "end": "lost" },
+        "sc rc": { "reply": "oa", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" },
+        "oa": { "reply": "na", "end": "lost" }
+      },
+      {
+        "sa sc rc sd sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "oa", "next": 242 },
+        "rb": { "reply": "oa", "next": 290 },
+        "sc": { "reply": "oa", "next": 293 },
+        "rc": { "reply": "oa", "next": 297 },
+        "sd": { "reply": "rb", "next": 300 },
+        "rd": { "reply": "rb", "next": 303 },
+        "sf": { "reply": "rb", "next": 306 },
+        "sg na ob else": { "reply": "rb", "end": "lost" },
+        "oa": { "reply": "na", "next": 307 }
+      },
+      {
+        "sa sc sd sg oa na ob else": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "oa", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sa rb": { "reply": "ob", "end": "lost" },
+        "sc sd rd": { "reply": "rb", "end": "lost" },
+        "rc sf sg else": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rb", "next": 243 },
+        "rb": { "reply": "pa", "next": 291 },
+        "sc": { "reply": "pa", "next": 294 },
+        "rc": { "reply": "pa", "next": 298 },
+        "sd": { "reply": "rb", "next": 301 },
+        "rd": { "reply": "pa", "next": 304 },
+        "sf": { "reply": "rb", "next": 309 },
+        "sg na ob else": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "na", "next": 307 }
+      },
+      {
+        "sa sc sd rd sg pa na ob else": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sc", "next": 311 },
+        "ra": { "good": 1, "reply": "sc", "next": 316 },
+        "sb": { "reply": "ra", "next": 288 },
+        "sc": { "good": 1, "reply": "ra", "next": 354 },
+        "rc": { "reply": "ra", "next": 401 },
+        "sd": { "reply": "ra", "next": 409 },
+        "rd": { "reply": "sc", "next": 416 },
+        "sf": { "reply": "ra", "next": 419 },
+        "sg na ob else": { "reply": "ra", "end": "lost" },
+        "pa": { "reply": "sc", "next": 424 },
+        "oa": { "reply": "sc", "next": 431 }
+      },
+      {
+        "ra": { "reply": "rd", "next": 312 },
+        "sb": { "reply": "rd", "next": 313 },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd pa": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "pa", "end": "lost" },
+        "sf": { "reply": "sb", "next": 314 },
+        "sg na ob else": { "reply": "sb", "end": "lost" },
+        "oa": { "reply": "pa", "next": 315 }
+      },
+      {
+        "sb": { "reply": "rc", "end": "lost" },
+        "rc pa na ob": { "reply": "sb", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" },
+        "sf sg oa else": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "ra": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "ra", "end": "lost" },
+        "sd sg pa oa na ob else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "ra pa oa na ob": { "reply": "rd", "end": "lost" },
+        "rc sd rd else": { "reply": "ra", "end": "lost" },
+        "sg": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "ra": { "reply": "rd", "end": "lost" },
+        "sb rd sf sg na ob else": { "reply": "ra", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 317 },
+        "sb": { "reply": "rd", "next": 321 },
+        "rc": { "good": 1, "reply": "sb", "next": 326 },
+        "sd": { "good": 1, "reply": "sb", "next": 331 },
+        "rd": { "reply": "sb", "next": 341 },
+        "sf": { "reply": "sb", "next": 342 },
+        "sg na ob else": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "sb", "next": 348 },
+        "oa": { "reply": "sb", "next": 351 }
+      },
+      {
+        "sb": { "reply": "rc", "end": "lost" },
+        "rc na ob": { "reply": "sb", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "pa", "next": 318 },
+        "sg else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "sb", "next": 319 },
+        "oa": { "reply": "pa", "next": 320 }
+      },
+      {
+        "sb": { "reply": "rc", "end": "lost" },
+        "rc sg oa na ob else": { "reply": "sb", "end": "lost" },
+        "sd": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "qa": { "reply": "oa", "end": "lost" },
+        "rc": { "reply": "qa", "end": "lost" },
+        "sd sg oa na ob else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sb": { "reply": "rc", "end": "lost" },
+        "rc sf sg na ob else": { "reply": "sb", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "sa", "end": "lost" },
+        "sd": { "reply": "sf", "next": 322 },
+        "sf": { "reply": "pa", "next": 323 },
+        "sg na ob else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "sf", "next": 324 },
+        "oa": { "reply": "pa", "next": 325 }
+      },
+      {
+        "sa sd": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "sa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa na ob else": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "sa", "end": "lost" },
+        "sd oa na ob else": { "reply": "sg", "end": "lost" },
+        "sg": { "reply": "sd", "end": "lost" }
+      },
+      { "sa rc oa": { "reply": "sd", "end": "lost" }, "qa na ob else": { "reply": "oa", "end": "lost" } },
+      {
+        "sa": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "sa", "end": "lost" },
+        "sd sg na ob else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "end": "lost" },
+        "sd": { "good": 1, "reply": "sf", "next": 327 },
+        "rd": { "reply": "pa", "end": "lost" },
+        "sf": { "reply": "sg", "next": 329 },
+        "sg na ob else": { "reply": "sf", "end": "lost" },
+        "pa oa": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa pa": { "good": 1, "end": "done" },
+        "rd": { "reply": "sa", "end": "lost" },
+        "oa": { "reply": "rd", "next": 328 },
+        "na ob else": { "reply": "rd", "end": "lost" }
+      },
+      { "sd na ob else": { "reply": "sa", "end": "lost" }, "pa": { "reply": "sd", "end": "lost" } },
+      {
+        "sa": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "rd", "next": 330 },
+        "rd": { "reply": "pa", "end": "lost" },
+        "pa oa na ob else": { "reply": "sd", "end": "lost" }
+      },
+      { "sd sf oa na ob else": { "reply": "sa", "end": "lost" }, "pa": { "reply": "sd", "end": "lost" } },
+      {
+        "sa": { "reply": "rc", "next": 332 },
+        "rc": { "good": 1, "reply": "sf", "next": 327 },
+        "rd": { "reply": "pa", "end": "lost" },
+        "sf": { "reply": "sg", "next": 334 },
+        "sg na ob else": { "reply": "sf", "end": "lost" },
+        "pa": { "reply": "rc", "end": "lost" },
+        "oa": { "reply": "sf", "next": 337 }
+      },
+      {
+        "rd": { "reply": "sc", "end": "lost" },
+        "sf sg oa na ob else": { "reply": "rd", "end": "lost" },
+        "pa": { "reply": "oa", "next": 333 }
+      },
+      {
+        "qa": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" },
+        "sg else": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 335 },
+        "rc": { "reply": "rd", "next": 330 },
+        "rd": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "rd", "next": 336 },
+        "oa na ob else": { "reply": "rc", "end": "lost" }
+      },
+      { "sd sf pa oa na ob else": { "reply": "rc", "end": "lost" } },
+      {
+        "sa sd": { "reply": "rc", "end": "lost" },
+        "qa": { "reply": "oa", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sf oa na ob else": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 338 },
+        "rc": { "reply": "rd", "next": 339 },
+        "rd": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "rd", "next": 340 },
+        "na ob else": { "reply": "rc", "end": "lost" }
+      },
+      { "sd pa na ob else": { "reply": "rc", "end": "lost" } },
+      { "sd na ob else": { "reply": "sa", "end": "lost" }, "pa": { "reply": "sd", "end": "lost" } },
+      {
+        "sa sd": { "reply": "rc", "end": "lost" },
+        "qa na ob else": { "reply": "sa", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa rc sd sf sg oa na ob else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 343 },
+        "rc": { "reply": "sg", "next": 344 },
+        "sd": { "reply": "sg", "next": 345 },
+        "rd": { "reply": "pa", "end": "lost" },
+        "sg na ob else": { "reply": "rd", "end": "lost" },
+        "pa": { "reply": "rc", "next": 346 },
+        "oa": { "reply": "rd", "next": 347 }
+      },
+      { "sd sg oa na ob else": { "reply": "rc", "end": "lost" }, "pa": { "reply": "sg", "end": "lost" } },
+      {
+        "sa sd": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "pa", "end": "lost" },
+        "pa oa na ob else": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa rc pa": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "pa", "end": "lost" },
+        "oa na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa rd": { "reply": "oa", "end": "lost" },
+        "qa sg oa na ob else": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rc", "end": "lost" },
+        "rc pa na ob": { "reply": "sa", "end": "lost" },
+        "sd": { "reply": "sg", "end": "lost" },
+        "sg else": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 319 },
+        "qa": { "reply": "rd", "next": 349 },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd sg na ob else": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "oa", "end": "lost" },
+        "sf": { "reply": "rc", "next": 346 },
+        "oa": { "reply": "rc", "next": 350 }
+      },
+      {
+        "sa sf sg else": { "reply": "oa", "end": "lost" },
+        "rc sd": { "reply": "sf", "end": "lost" },
+        "oa": { "reply": "sd", "end": "lost" },
+        "na ob": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa sd": { "reply": "sf", "end": "lost" },
+        "qa": { "reply": "sd", "end": "lost" },
+        "rd": { "reply": "sf", "end": "ko" },
+        "sf sg na ob else": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 352 },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sf", "next": 353 },
+        "rd": { "reply": "pa", "end": "lost" },
+        "sf": { "reply": "rd", "next": 347 },
+        "sg na ob else": { "reply": "rd", "end": "lost" },
+        "pa": { "reply": "rc", "next": 350 }
+      },
+      { "sd sf sg na ob else": { "reply": "rc", "end": "lost" }, "pa": { "reply": "sf", "end": "lost" } },
+      {
+        "sa rc pa": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "pa", "end": "lost" },
+        "na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa": { "good": 1, "reply": "rd", "next": 355 },
+        "sb sg na ob else": { "reply": "rd", "end": "lost" },
+        "rc": { "reply": "sd", "next": 367 },
+        "sd": { "reply": "rc", "next": 373 },
+        "rd": { "good": 1, "end": "done", "eyes": [["rc"], ["sd"]] },
+        "sf": { "reply": "rd", "next": 379 },
+        "pa": { "good": 1, "reply": "rd", "next": 385 },
+        "oa": { "good": 1, "reply": "rd", "next": 394 }
+      },
+      {
+        "sb": { "reply": "pa", "end": "lost" },
+        "rc": { "reply": "sb", "next": 356 },
+        "sd": { "reply": "sb", "next": 358 },
+        "sf": { "reply": "sb", "next": 362 },
+        "sg na ob else": { "reply": "sb", "end": "lost" },
+        "pa": { "good": 1, "reply": "sd", "next": 363 },
+        "oa": { "reply": "sb", "next": 366 }
+      },
+      { "sd": { "reply": "sf", "next": 357 }, "sf sg pa oa na ob else": { "reply": "sd", "end": "lost" } },
+      { "sa": { "reply": "pa", "end": "lost" }, "pa oa na ob else": { "reply": "rd", "end": "lost" } },
+      {
+        "rc": { "reply": "sf", "next": 357 },
+        "sf": { "reply": "rc", "next": 359 },
+        "sg na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "rc", "next": 360 },
+        "oa": { "reply": "rc", "next": 361 }
+      },
+      { "rb pa oa na ob else": { "reply": "sg", "end": "lost" } },
+      { "rb sg oa na ob else": { "reply": "sf", "end": "lost" }, "sf": { "reply": "sg", "end": "lost" } },
+      { "rb sg pa na ob else": { "reply": "sf", "end": "lost" }, "sf": { "reply": "sg", "end": "lost" } },
+      {
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "next": 359 },
+        "sg pa oa na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "ra sb sg na ob else": { "reply": "sf", "end": "lost" },
+        "qa rc": { "good": 1, "end": "done" },
+        "sf": { "reply": "sg", "next": 364 },
+        "oa": { "reply": "sf", "next": 365 }
+      },
+      {
+        "ra qa oa na ob": { "reply": "rc", "end": "lost" },
+        "sb rc sf else": { "reply": "qa", "end": "lost" }
+      },
+      { "ra qa na ob else": { "reply": "rc", "end": "lost" }, "sb rc": { "reply": "qa", "end": "lost" } },
+      {
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "next": 361 },
+        "sf sg pa na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sb", "next": 368 },
+        "sb": { "reply": "sf", "end": "lost" },
+        "rd": { "reply": "sf", "next": 369 },
+        "sf": { "reply": "sb", "next": 370 },
+        "sg na ob else": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "oa", "next": 371 },
+        "oa": { "reply": "sb", "next": 372 }
+      },
+      { "rd": { "reply": "sf", "end": "lost" }, "sf sg pa oa na ob else": { "reply": "rd", "end": "lost" } },
+      {
+        "sa sd oa na ob else": { "reply": "sb", "end": "lost" },
+        "sb": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "pa", "end": "lost" },
+        "rd": { "reply": "sg", "end": "lost" },
+        "sg pa oa na ob else": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sb", "end": "lost" },
+        "sb rd sg else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "pa", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" },
+        "sf sg pa na ob else": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sb", "next": 374 },
+        "sb": { "reply": "pa", "end": "lost" },
+        "rd": { "reply": "sf", "next": 375 },
+        "sf": { "reply": "sb", "next": 376 },
+        "sg na ob else": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "oa", "next": 377 },
+        "oa": { "reply": "sb", "next": 378 }
+      },
+      { "rd": { "reply": "sf", "end": "lost" }, "sf sg pa oa na ob else": { "reply": "rd", "end": "lost" } },
+      {
+        "sa rc oa na ob else": { "reply": "sb", "end": "lost" },
+        "sb": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "pa", "end": "lost" },
+        "rd": { "reply": "sg", "end": "lost" },
+        "sg pa oa na ob else": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sb", "end": "lost" },
+        "sb rd sg else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "pa", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" },
+        "sf sg pa na ob else": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sb", "next": 380 },
+        "sb": { "reply": "sg", "end": "lost" },
+        "rc": { "reply": "sb", "next": 381 },
+        "sd": { "reply": "sb", "next": 382 },
+        "sg na ob else": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "oa", "next": 383 },
+        "oa": { "reply": "sb", "next": 384 }
+      },
+      { "rc": { "reply": "sd", "end": "lost" }, "sd sg pa oa na ob else": { "reply": "rc", "end": "lost" } },
+      {
+        "sa": { "reply": "pa", "end": "lost" },
+        "sd": { "reply": "sg", "end": "lost" },
+        "sg pa oa na ob else": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "pa", "end": "lost" },
+        "rc": { "reply": "sg", "end": "lost" },
+        "sg pa oa na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sb", "end": "lost" },
+        "sb rc sd else": { "reply": "sg", "end": "lost" },
+        "sg": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "pa", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd sg pa na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa": { "good": 1, "reply": "sd", "next": 363 },
+        "sb sg na ob else": { "reply": "oa", "end": "lost" },
+        "rc": { "reply": "oa", "next": 386 },
+        "sd": { "reply": "oa", "next": 389 },
+        "sf": { "reply": "oa", "next": 391 },
+        "oa": { "good": 1, "reply": "sb", "next": 392 }
+      },
+      {
+        "sa": { "reply": "sb", "end": "lost" },
+        "sb sg else": { "reply": "sf", "end": "lost" },
+        "sd": { "reply": "sf", "next": 387 },
+        "sf": { "reply": "sg", "next": 388 }
+      },
+      { "sa rd else": { "reply": "sb", "end": "lost" }, "sb": { "reply": "pa", "end": "lost" } },
+      { "sa sd": { "reply": "sb", "end": "lost" }, "sb else": { "reply": "sd", "end": "lost" } },
+      {
+        "sa": { "reply": "sb", "end": "lost" },
+        "sb sg else": { "reply": "sf", "end": "lost" },
+        "rc": { "reply": "sf", "next": 387 },
+        "sf": { "reply": "sg", "next": 390 }
+      },
+      { "sa rc else": { "reply": "sb", "end": "lost" }, "sb": { "reply": "pa", "end": "lost" } },
+      {
+        "sa": { "reply": "sb", "end": "lost" },
+        "sb else": { "reply": "sg", "end": "lost" },
+        "rc": { "reply": "sg", "next": 388 },
+        "sd": { "reply": "sg", "next": 390 },
+        "sg": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa": { "good": 1, "end": "done" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "next": 393 },
+        "sf sg na ob else": { "reply": "rc", "end": "lost" }
+      },
+      { "rb sg na ob else": { "reply": "sf", "end": "lost" }, "sf": { "reply": "sg", "end": "lost" } },
+      {
+        "sa": { "reply": "sb", "next": 366 },
+        "sb": { "reply": "pa", "end": "lost" },
+        "rc": { "reply": "sb", "next": 395 },
+        "sd": { "reply": "sb", "next": 397 },
+        "sf": { "reply": "sb", "next": 400 },
+        "sg na ob else": { "reply": "sb", "end": "lost" },
+        "pa": { "good": 1, "reply": "sb", "next": 392 }
+      },
+      {
+        "sa": { "reply": "pa", "end": "lost" },
+        "sd": { "reply": "sf", "next": 396 },
+        "sf sg pa na ob else": { "reply": "sd", "end": "lost" }
+      },
+      { "sa": { "reply": "pa", "end": "lost" }, "pa na ob else": { "reply": "rd", "end": "lost" } },
+      {
+        "sa": { "reply": "pa", "end": "lost" },
+        "rc": { "reply": "sf", "next": 396 },
+        "sf": { "reply": "rc", "next": 398 },
+        "sg na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "rc", "next": 399 }
+      },
+      { "rb pa na ob else": { "reply": "sg", "end": "lost" } },
+      { "rb sg na ob else": { "reply": "sf", "end": "lost" }, "sf": { "reply": "sg", "end": "lost" } },
+      {
+        "sa": { "reply": "pa", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "next": 398 },
+        "sg pa na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "pa", "next": 402 },
+        "sb sg na ob else": { "reply": "sd", "end": "lost" },
+        "sc": { "reply": "sd", "next": 403 },
+        "sd": { "reply": "sb", "next": 404 },
+        "rd": { "reply": "sb", "next": 405 },
+        "sf": { "reply": "sd", "next": 406 },
+        "pa": { "reply": "oa", "next": 407 },
+        "oa": { "reply": "pa", "next": 408 }
+      },
+      {
+        "sb sc": { "reply": "sd", "end": "lost" },
+        "sd rd sf sg oa na ob else": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "sa sf sg oa na ob else": { "reply": "sb", "end": "lost" },
+        "sb rd": { "reply": "sf", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sc rd": { "reply": "sf", "end": "lost" },
+        "sf sg oa na ob else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sc sd": { "reply": "sf", "end": "lost" },
+        "sf sg na ob else": { "reply": "sc", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa sc rd sg na ob else": { "reply": "sb", "end": "lost" },
+        "sb": { "reply": "sg", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      { "sa sd rd": { "reply": "sb", "end": "lost" }, "sb sc sf sg else": { "reply": "sd", "end": "lost" } },
+      {
+        "sa sd rd sf sg na ob else": { "reply": "sb", "end": "lost" },
+        "sb": { "reply": "sd", "end": "lost" },
+        "sc": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "pa", "next": 410 },
+        "sb": { "reply": "rc", "end": "lost" },
+        "sc": { "reply": "rc", "next": 411 },
+        "rc": { "reply": "sb", "next": 404 },
+        "rd": { "reply": "sb", "next": 412 },
+        "sf": { "reply": "sb", "next": 413 },
+        "sg na ob else": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "oa", "next": 414 },
+        "oa": { "reply": "pa", "next": 415 }
+      },
+      {
+        "sb sc": { "reply": "rc", "end": "lost" },
+        "rc rd sf sg oa na ob else": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "sa sf sg oa na ob else": { "reply": "sb", "end": "lost" },
+        "sb": { "reply": "pa", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sc rc": { "reply": "sf", "end": "lost" },
+        "sf sg na ob else": { "reply": "sc", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sc sg oa na ob else": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "pa", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      { "sa rc rd sf sg else": { "reply": "sb", "end": "lost" }, "sb sc": { "reply": "rc", "end": "lost" } },
+      {
+        "sa rc rd sf sg na ob else": { "reply": "sb", "end": "lost" },
+        "sb": { "reply": "rc", "end": "lost" },
+        "sc": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "pa", "end": "lost" },
+        "ra": { "reply": "sb", "next": 417 },
+        "sb rc sd sf sg oa na ob else": { "reply": "ra", "end": "lost" },
+        "pa": { "reply": "ra", "next": 418 }
+      },
+      {
+        "sa rc sd sf sg oa na ob else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "qa", "end": "lost" },
+        "sb rc sd sf sg na ob else": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "pa", "next": 420 },
+        "sb": { "reply": "pa", "next": 289 },
+        "sc": { "reply": "rd", "next": 421 },
+        "rc": { "reply": "sd", "next": 406 },
+        "sd": { "reply": "sb", "next": 413 },
+        "rd": { "reply": "sc", "end": "lost" },
+        "sg na ob else": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "oa", "next": 422 },
+        "oa": { "reply": "pa", "next": 423 }
+      },
+      {
+        "sb rd": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "rd", "end": "lost" },
+        "rc sd": { "reply": "sb", "end": "lost" },
+        "sg": { "reply": "sd", "end": "lost" },
+        "oa na ob else": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa rc sd sg oa na ob else": { "reply": "sb", "end": "lost" },
+        "sb": { "reply": "sg", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa sd sg else": { "reply": "sb", "end": "lost" },
+        "sb rd": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "rd", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sg", "end": "lost" },
+        "sb sg na ob else": { "reply": "sa", "end": "lost" },
+        "sc": { "reply": "rd", "end": "lost" },
+        "rc sd": { "reply": "sb", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rc", "end": "lost" },
+        "ra": { "reply": "sb", "next": 425 },
+        "sb": { "reply": "ra", "next": 426 },
+        "rc": { "reply": "sd", "next": 427 },
+        "sd": { "reply": "rc", "next": 428 },
+        "rd": { "reply": "ra", "next": 418 },
+        "sf": { "reply": "oa", "next": 429 },
+        "sg na ob else": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "ra", "next": 430 }
+      },
+      {
+        "sa qa": { "reply": "rd", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd sf sg na ob else": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "rc", "end": "ko" }
+      },
+      {
+        "sa": { "reply": "qa", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "oa", "end": "lost" },
+        "sf sg oa na ob else": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sf", "end": "lost" },
+        "ra": { "reply": "sb", "end": "lost" },
+        "sb oa na ob": { "reply": "ra", "end": "lost" },
+        "rd sf sg else": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sf", "end": "lost" },
+        "ra": { "reply": "sb", "end": "lost" },
+        "sb oa na ob": { "reply": "ra", "end": "lost" },
+        "rd sf sg else": { "reply": "oa", "end": "lost" }
+      },
+      { "sa ra": { "reply": "sb", "end": "lost" }, "sb rc sd rd sg else": { "reply": "ra", "end": "lost" } },
+      {
+        "sa sd": { "reply": "sf", "end": "lost" },
+        "sb sf sg na ob else": { "reply": "rd", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "rd": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "pa", "next": 315 },
+        "ra": { "reply": "sb", "next": 432 },
+        "sb": { "reply": "ra", "next": 433 },
+        "rc": { "reply": "sd", "next": 434 },
+        "sd": { "reply": "rc", "next": 435 },
+        "rd": { "reply": "ra", "end": "lost" },
+        "sf": { "reply": "pa", "next": 436 },
+        "sg else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "ra", "next": 430 },
+        "na ob": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "sa sf sg na ob else": { "reply": "rd", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" },
+        "rd": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "rc", "end": "ko" }
+      },
+      {
+        "sa rd sf sg else": { "reply": "pa", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" },
+        "pa na ob": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa sg else": { "reply": "sf", "end": "lost" },
+        "ra": { "reply": "sb", "end": "lost" },
+        "sb pa na ob": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "pa", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa sg else": { "reply": "sf", "end": "lost" },
+        "ra": { "reply": "sb", "end": "lost" },
+        "sb pa na ob": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "pa", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa sb rc sd rd sg na ob else": { "reply": "ra", "end": "lost" },
+        "ra": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rb", "next": 438 },
+        "ra": { "good": 1, "reply": "rb", "next": 444 },
+        "sb": { "reply": "ra", "next": 292 },
+        "rb": { "good": 1, "reply": "ra", "next": 354 },
+        "rc sd sg na ob else": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "rb", "next": 510 },
+        "sf": { "reply": "ra", "next": 514 },
+        "pa": { "good": 1, "reply": "ra", "next": 516 },
+        "oa": { "reply": "rb", "next": 531 }
+      },
+      {
+        "ra": { "reply": "rd", "next": 439 },
+        "sb": { "reply": "ra", "next": 239 },
+        "rc": { "reply": "ra", "next": 440 },
+        "sd sg na ob else": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "ra", "end": "lost" },
+        "sf": { "reply": "rc", "next": 441 },
+        "pa": { "reply": "oa", "next": 442 },
+        "oa": { "reply": "rc", "next": 443 }
+      },
+      {
+        "sb sf sg pa oa na ob else": { "reply": "rc", "end": "lost" },
+        "rc sd": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "sb oa": { "reply": "pa", "end": "lost" },
+        "sd rd sf sg na ob else": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "ra sb pa": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "sb", "end": "lost" },
+        "rd": { "reply": "sg", "end": "lost" },
+        "sg oa na ob else": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "ra": { "reply": "rd", "end": "lost" },
+        "sb rc rd": { "reply": "ra", "end": "lost" },
+        "sd": { "reply": "sb", "end": "lost" },
+        "sf sg else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "ra sb pa": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "sb", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" },
+        "sf sg na ob else": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 445 },
+        "sb": { "good": 1, "reply": "sa", "next": 448 },
+        "rc": { "good": 1, "reply": "sa", "next": 460 },
+        "sd": { "reply": "sa", "next": 469 },
+        "rd": { "reply": "sa", "next": 475 },
+        "sf": { "reply": "rc", "next": 481 },
+        "sg na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "good": 1, "reply": "rc", "next": 483 },
+        "oa": { "reply": "pa", "next": 505 }
+      },
+      {
+        "sb sf sg pa oa na ob else": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "sb", "next": 446 },
+        "sd": { "reply": "sb", "next": 447 }
+      },
+      {
+        "sa ra sf sg pa oa na ob else": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa ra sf sg pa oa na ob else": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "rc": { "good": 1, "reply": "ra", "next": 449 },
+        "sd": { "reply": "rc", "next": 450 },
+        "rd": { "reply": "ra", "next": 451 },
+        "sf": { "reply": "rc", "next": 453 },
+        "sg na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "good": 1, "reply": "rc", "next": 455 },
+        "oa": { "reply": "rc", "next": 458 }
+      },
+      { "sd rd sf sg oa na ob else": { "reply": "pa", "end": "lost" }, "pa": { "good": 1, "end": "done" } },
+      {
+        "ra pa": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" },
+        "sf sg oa na ob else": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "rc sf sg oa na ob else": { "reply": "pa", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" },
+        "pa": { "reply": "oa", "next": 452 }
+      },
+      {
+        "rc": { "reply": "pa", "end": "lost" },
+        "sd sg else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "ra pa": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "sd", "next": 454 },
+        "sg oa na ob else": { "reply": "sd", "end": "lost" }
+      },
+      { "sb sc pa oa na ob else": { "reply": "sg", "end": "lost" } },
+      {
+        "ra": { "good": 1, "end": "done" },
+        "sd sf sg oa na ob else": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sd", "next": 456 }
+      },
+      {
+        "ra": { "end": "ko" },
+        "sb sg oa na ob else": { "reply": "sf", "end": "lost" },
+        "sc": { "reply": "oa", "next": 457 },
+        "sf": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sb": { "reply": "sd", "end": "lost" },
+        "sd sg else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "ra pa": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "sd", "next": 459 },
+        "sf sg na ob else": { "reply": "sd", "end": "lost" }
+      },
+      { "sb sc sg pa na ob else": { "reply": "sf", "end": "lost" }, "sf": { "reply": "sg", "end": "lost" } },
+      {
+        "sb": { "good": 1, "reply": "ra", "next": 449 },
+        "sd": { "reply": "pa", "next": 461 },
+        "rd": { "reply": "pa", "next": 462 },
+        "sf": { "reply": "pa", "next": 463 },
+        "sg na ob else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "sd", "next": 464 },
+        "oa": { "reply": "pa", "next": 468 }
+      },
+      { "sb sf sg oa na ob else": { "reply": "ra", "end": "lost" }, "rd": { "reply": "sf", "end": "lost" } },
+      { "sb sf sg oa na ob else": { "reply": "ra", "end": "lost" }, "sd": { "reply": "sf", "end": "lost" } },
+      { "sb sd rd sg oa na ob else": { "reply": "ra", "end": "lost" } },
+      {
+        "ra": { "end": "ko" },
+        "sb": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sf", "next": 465 },
+        "sf": { "reply": "oa", "next": 466 },
+        "sg na ob else": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "sf", "next": 467 }
+      },
+      {
+        "ra": { "end": "ko" },
+        "sb": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sb", "end": "lost" },
+        "oa": { "reply": "na", "end": "ko" },
+        "na ob else": { "reply": "oa", "end": "lost" }
+      },
+      { "sb": { "reply": "rd", "end": "lost" }, "rd sg else": { "reply": "ra", "end": "lost" } },
+      {
+        "ra": { "end": "ko" },
+        "sb": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "na", "end": "ko" },
+        "na": { "reply": "ob", "end": "lost" },
+        "ob": { "reply": "na", "end": "lost" },
+        "else": { "reply": "rd", "end": "ko" }
+      },
+      { "sb sd rd sf sg na ob else": { "reply": "ra", "end": "lost" } },
+      {
+        "sb": { "reply": "rc", "next": 470 },
+        "rc": { "reply": "pa", "next": 471 },
+        "rd": { "reply": "sb", "end": "lost" },
+        "sf": { "reply": "rc", "next": 472 },
+        "sg na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "oa", "next": 473 },
+        "oa": { "reply": "rc", "next": 474 }
+      },
+      {
+        "ra pa": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" },
+        "sf sg oa na ob else": { "reply": "ra", "end": "lost" }
+      },
+      { "sb sf sg oa na ob else": { "reply": "ra", "end": "lost" }, "rd": { "reply": "sf", "end": "lost" } },
+      {
+        "sb": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "sg", "end": "lost" },
+        "sg oa na ob else": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sb rc": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "sb", "end": "lost" },
+        "sf sg else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sb": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" },
+        "sf sg na ob else": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sb": { "reply": "ra", "next": 476 },
+        "rc": { "reply": "pa", "next": 477 },
+        "sd": { "reply": "sb", "end": "lost" },
+        "sf": { "reply": "rc", "next": 478 },
+        "sg na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "oa", "next": 479 },
+        "oa": { "reply": "pa", "next": 480 }
+      },
+      {
+        "rc sf sg oa na ob else": { "reply": "pa", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      { "sb sf sg oa na ob else": { "reply": "ra", "end": "lost" }, "sd": { "reply": "sf", "end": "lost" } },
+      {
+        "sb": { "reply": "sd", "end": "lost" },
+        "sd oa na ob else": { "reply": "sg", "end": "lost" },
+        "sg": { "reply": "ra", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sb rc": { "reply": "ra", "end": "lost" },
+        "sd": { "reply": "sb", "end": "lost" },
+        "sf sg else": { "reply": "rc", "end": "lost" }
+      },
+      { "sb rc sf sg na ob else": { "reply": "ra", "end": "lost" }, "sd": { "reply": "sb", "end": "lost" } },
+      {
+        "sa sb sd sg oa na ob else": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sa", "next": 478 },
+        "pa": { "reply": "rd", "next": 482 }
+      },
+      {
+        "sa sb sd sg oa na ob else": { "reply": "qa", "end": "lost" },
+        "qa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa sg na ob else": { "reply": "rd", "end": "lost" },
+        "qa": { "good": 1, "reply": "rd", "next": 484 },
+        "sb": { "good": 1, "reply": "sd", "next": 487 },
+        "sd": { "reply": "sb", "end": "lost" },
+        "rd": { "good": 1, "reply": "sa", "next": 500 },
+        "sf": { "reply": "rd", "next": 501 },
+        "oa": { "reply": "rd", "next": 503 }
+      },
+      {
+        "sa sg else": { "reply": "oa", "end": "lost" },
+        "sb sd": { "good": 1, "end": "done" },
+        "sf": { "reply": "oa", "next": 485 },
+        "oa": { "reply": "sf", "next": 486 },
+        "na ob": { "reply": "sf", "end": "lost" }
+      },
+      { "sa": { "reply": "sb", "end": "lost" }, "sb sd sg else": { "reply": "sa", "end": "lost" } },
+      { "sa sb na ob else": { "reply": "sd", "end": "lost" }, "sd": { "reply": "sb", "end": "lost" } },
+      {
+        "sa": { "reply": "qa", "next": 488 },
+        "qa rd": { "good": 1, "end": "done" },
+        "sf": { "reply": "sa", "next": 490 },
+        "sg na ob else": { "reply": "sa", "end": "lost" },
+        "oa": { "reply": "sa", "next": 496 }
+      },
+      {
+        "sa sb sc sf sg oa na ob else": { "reply": "rd", "end": "lost" },
+        "ra": { "reply": "rd", "next": 489 },
+        "rd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa sb sc sf sg oa na ob else": { "reply": "qa", "end": "lost" },
+        "qa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "qa": { "reply": "oa", "next": 491 },
+        "sb": { "reply": "sg", "next": 492 },
+        "sc": { "reply": "qa", "next": 493 },
+        "rd": { "reply": "qa", "next": 494 },
+        "sg na ob else": { "reply": "qa", "end": "lost" },
+        "oa": { "reply": "qa", "next": 495 }
+      },
+      { "sb rd": { "reply": "sg", "end": "lost" }, "sc sg else": { "reply": "rd", "end": "lost" } },
+      {
+        "sa sc oa na ob else": { "reply": "rd", "end": "lost" },
+        "qa": { "reply": "oa", "end": "lost" },
+        "rd": { "reply": "qa", "end": "lost" }
+      },
+      { "rd": { "reply": "oa", "end": "lost" }, "sg oa na ob else": { "reply": "rd", "end": "lost" } },
+      { "sb oa na ob else": { "reply": "sg", "end": "lost" }, "sc": { "reply": "oa", "end": "lost" } },
+      { "sb sc sg na ob else": { "reply": "rd", "end": "lost" }, "rd": { "reply": "sg", "end": "lost" } },
+      {
+        "qa": { "reply": "rd", "next": 497 },
+        "sb": { "reply": "sf", "next": 498 },
+        "sc": { "reply": "sf", "next": 499 },
+        "rd": { "reply": "qa", "end": "ko" },
+        "sf": { "reply": "qa", "next": 495 },
+        "sg na ob else": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "sb sc sg else": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" },
+        "na": { "reply": "ob", "end": "lost" },
+        "ob": { "reply": "na", "end": "lost" }
+      },
+      { "sa qa sc na ob else": { "reply": "rd", "end": "lost" }, "rd": { "reply": "qa", "end": "lost" } },
+      {
+        "qa sb": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "qa", "end": "ko" },
+        "na ob else": { "reply": "qa", "end": "lost" }
+      },
+      { "qa sb": { "good": 1, "end": "done" }, "sd sf sg oa na ob else": { "reply": "qa", "end": "ko" } },
+      { "sa sb sd sg oa na ob else": { "reply": "qa", "end": "lost" }, "qa": { "reply": "oa", "next": 502 } },
+      { "sa": { "reply": "sb", "end": "lost" }, "sb sd sg else": { "reply": "sa", "end": "lost" } },
+      { "sa sb sd sf sg na ob else": { "reply": "qa", "end": "lost" }, "qa": { "reply": "sf", "next": 504 } },
+      { "sa sb na ob else": { "reply": "sd", "end": "lost" }, "sd": { "reply": "sb", "end": "lost" } },
+      {
+        "sa": { "reply": "rc", "next": 506 },
+        "sb": { "reply": "sa", "end": "ko" },
+        "rc": { "reply": "sa", "next": 507 },
+        "sd": { "reply": "rc", "next": 508 },
+        "rd": { "reply": "sa", "next": 480 },
+        "sf": { "reply": "rc", "next": 509 },
+        "sg na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sb": { "reply": "sd", "end": "lost" },
+        "sd rd": { "reply": "sb", "end": "lost" },
+        "sf sg na ob else": { "reply": "rd", "end": "lost" }
+      },
+      { "sb sd rd sf sg na ob else": { "reply": "ra", "end": "lost" } },
+      {
+        "sa sf sg na ob else": { "reply": "sb", "end": "lost" },
+        "sb": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa sb na ob else": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "sb", "end": "lost" },
+        "rd": { "reply": "sa", "end": "lost" },
+        "sg": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa sb rc sf sg na ob else": { "reply": "ra", "end": "lost" },
+        "ra": { "reply": "sa", "next": 511 },
+        "sd": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "oa", "next": 512 },
+        "oa": { "reply": "pa", "next": 513 }
+      },
+      {
+        "sb": { "reply": "ra", "end": "lost" },
+        "rc oa": { "reply": "pa", "end": "lost" },
+        "sd": { "reply": "sb", "end": "lost" },
+        "sf sg na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      { "sa sb rc sf sg else": { "reply": "ra", "end": "lost" }, "ra sd": { "reply": "sa", "end": "lost" } },
+      {
+        "sa sb rc sf sg na ob else": { "reply": "ra", "end": "lost" },
+        "ra": { "reply": "sa", "end": "lost" },
+        "sd": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sb", "next": 515 },
+        "sb sd rd sg pa oa": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "rd", "next": 421 },
+        "rc": { "reply": "pa", "end": "lost" },
+        "na ob else": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "rd", "end": "lost" },
+        "rc sd rd sg pa oa na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rb", "next": 517 },
+        "sb": { "reply": "oa", "next": 523 },
+        "rb": { "good": 1, "reply": "rd", "next": 385 },
+        "rc": { "reply": "oa", "end": "lost" },
+        "sd rd sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "oa": { "reply": "rb", "next": 526 }
+      },
+      {
+        "sb": { "reply": "oa", "next": 518 },
+        "rc": { "reply": "oa", "next": 519 },
+        "sd": { "reply": "sb", "next": 520 },
+        "rd": { "reply": "oa", "end": "lost" },
+        "sf": { "reply": "sb", "next": 521 },
+        "sg na ob else": { "reply": "sb", "end": "lost" },
+        "oa": { "reply": "na", "next": 522 }
+      },
+      {
+        "rc": { "reply": "pa", "end": "lost" },
+        "sd sf sg else": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" }
+      },
+      { "sb": { "reply": "pa", "end": "lost" }, "sd rd sf sg else": { "reply": "sb", "end": "lost" } },
+      {
+        "rc": { "reply": "oa", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" },
+        "sf sg oa na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "rc rd": { "reply": "oa", "end": "lost" },
+        "sd sg na ob else": { "reply": "rc", "end": "lost" },
+        "oa": { "reply": "rd", "end": "lost" }
+      },
+      { "sb rc": { "reply": "ob", "end": "lost" }, "sd rd sf sg else": { "reply": "sb", "end": "lost" } },
+      {
+        "sa": { "reply": "rb", "next": 518 },
+        "rb": { "reply": "rd", "end": "lost" },
+        "rc": { "reply": "sa", "next": 524 },
+        "sd": { "reply": "sa", "next": 525 },
+        "rd sf sg else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "pa", "end": "lost" },
+        "sd rd": { "reply": "sf", "end": "lost" },
+        "sf sg else": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "pa", "end": "lost" },
+        "rc": { "reply": "sf", "end": "lost" },
+        "rd sf sg else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "na", "next": 522 },
+        "sb": { "reply": "na", "next": 527 },
+        "rc": { "reply": "na", "next": 528 },
+        "sd sg na ob else": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "sf", "next": 529 },
+        "sf": { "reply": "rc", "next": 530 }
+      },
+      {
+        "sa rc": { "reply": "ob", "end": "lost" },
+        "sd sf sg else": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa sb": { "reply": "ob", "end": "lost" },
+        "sd rd": { "reply": "sf", "end": "lost" },
+        "sf sg else": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa sd": { "reply": "sb", "end": "lost" },
+        "sb rc": { "reply": "na", "end": "lost" },
+        "na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa sb": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "sb", "end": "lost" },
+        "rd": { "reply": "sg", "end": "lost" },
+        "sg na ob else": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rc", "next": 443 },
+        "ra": { "reply": "pa", "next": 532 },
+        "sb": { "reply": "ra", "next": 533 },
+        "rc": { "reply": "pa", "next": 534 },
+        "sd sg na ob else": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "pa", "next": 513 },
+        "sf": { "reply": "rc", "next": 535 },
+        "pa": { "reply": "ra", "next": 536 }
+      },
+      {
+        "sa sd sf sg na ob else": { "reply": "rc", "end": "lost" },
+        "sb": { "reply": "sa", "end": "ko" },
+        "rc rd": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa sd sf sg na ob else": { "reply": "rc", "end": "lost" },
+        "rc rd": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "na", "end": "lost" }
+      },
+      {
+        "sa sb sd rd sf sg na ob else": { "reply": "ra", "end": "lost" },
+        "ra": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sa sg na ob else": { "reply": "sd", "end": "lost" },
+        "ra sb pa": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "sb", "end": "lost" },
+        "rd": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa sb rc": { "reply": "na", "end": "lost" },
+        "sd sf sg na ob else": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "qa", "next": 538 },
+        "qa": { "good": 1, "reply": "sb", "next": 176 },
+        "sb": { "reply": "qa", "next": 295 },
+        "rb": { "reply": "qa", "next": 401 },
+        "sc rd sf sg na ob else": { "reply": "qa", "end": "lost" },
+        "sd": { "reply": "qa", "next": 541 },
+        "pa": { "reply": "qa", "next": 544 },
+        "oa": { "reply": "qa", "next": 547 }
+      },
+      {
+        "sb": { "reply": "sd", "end": "lost" },
+        "rb": { "reply": "pa", "next": 402 },
+        "sc": { "reply": "rb", "next": 440 },
+        "sd rd sf sg na ob else": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "sb", "next": 539 },
+        "oa": { "reply": "sb", "next": 540 }
+      },
+      {
+        "rb sc": { "reply": "oa", "end": "lost" },
+        "sd oa": { "reply": "sc", "end": "lost" },
+        "rd sf sg na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "rb sd pa": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "pa", "end": "lost" },
+        "rd sf sg na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa sc sf sg na ob else": { "reply": "sb", "end": "lost" },
+        "sb": { "reply": "rb", "next": 296 },
+        "rb": { "reply": "sb", "next": 404 },
+        "rd": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "sb", "next": 542 },
+        "oa": { "reply": "sb", "next": 543 }
+      },
+      {
+        "rb sc": { "reply": "oa", "end": "lost" },
+        "rd": { "reply": "rb", "end": "lost" },
+        "sf sg oa na ob else": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "rb sc": { "reply": "pa", "end": "lost" },
+        "rd": { "reply": "rb", "end": "lost" },
+        "sf sg pa na ob else": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sb", "next": 539 },
+        "sb": { "reply": "oa", "next": 297 },
+        "rb": { "reply": "oa", "next": 407 },
+        "sc rd": { "reply": "oa", "end": "lost" },
+        "sd": { "reply": "sb", "next": 542 },
+        "sf": { "reply": "sb", "next": 545 },
+        "sg na ob else": { "reply": "sb", "end": "lost" },
+        "oa": { "reply": "na", "next": 546 }
+      },
+      {
+        "rb sc": { "reply": "oa", "end": "lost" },
+        "sd oa": { "reply": "sc", "end": "lost" },
+        "rd sg na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa sc sd rd sf sg else": { "reply": "sb", "end": "lost" },
+        "sb": { "reply": "sd", "end": "lost" },
+        "rb": { "reply": "ob", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sb", "next": 540 },
+        "sb": { "reply": "pa", "next": 298 },
+        "rb": { "reply": "pa", "next": 408 },
+        "sc rd": { "reply": "pa", "end": "lost" },
+        "sd": { "reply": "sb", "next": 543 },
+        "sf": { "reply": "sb", "next": 548 },
+        "sg na ob else": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "na", "next": 546 }
+      },
+      {
+        "rb sd pa": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "pa", "end": "lost" },
+        "rd sg na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "qa", "next": 550 },
+        "qa": { "good": 1, "reply": "rb", "next": 554 },
+        "sb": { "reply": "qa", "next": 299 },
+        "rb": { "reply": "qa", "next": 409 },
+        "sc rd sf sg else": { "reply": "qa", "end": "lost" },
+        "rc": { "reply": "qa", "next": 541 },
+        "pa": { "reply": "qa", "next": 555 },
+        "oa": { "reply": "rc", "next": 559 },
+        "na ob": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sb sg na ob else": { "reply": "rc", "end": "lost" },
+        "rb": { "reply": "pa", "next": 410 },
+        "sc rd": { "reply": "rb", "end": "lost" },
+        "rc": { "reply": "sb", "end": "lost" },
+        "sf": { "reply": "rc", "next": 551 },
+        "pa": { "reply": "sb", "next": 552 },
+        "oa": { "reply": "rc", "next": 553 }
+      },
+      {
+        "sb rd sg pa oa na ob else": { "reply": "rb", "end": "lost" },
+        "rb sc": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "oa", "end": "lost" },
+        "sc rd sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "rc": { "reply": "sc", "end": "lost" },
+        "oa": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sb rd sf sg pa na ob else": { "reply": "rb", "end": "lost" },
+        "rb sc": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "sa sb sc sf sg pa oa na ob else": { "reply": "rc", "end": "lost" },
+        "rc": { "good": 1, "end": "done" },
+        "rd": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sb", "next": 552 },
+        "sb": { "reply": "rb", "next": 300 },
+        "rb": { "reply": "oa", "next": 414 },
+        "sc": { "reply": "rb", "end": "lost" },
+        "rc": { "reply": "sb", "next": 542 },
+        "rd": { "reply": "sb", "next": 556 },
+        "sf": { "reply": "sb", "next": 557 },
+        "sg na ob else": { "reply": "sb", "end": "lost" },
+        "oa": { "reply": "rb", "next": 558 }
+      },
+      {
+        "rb": { "reply": "oa", "end": "lost" },
+        "sc rc sf sg oa na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "rb": { "reply": "oa", "end": "lost" },
+        "sc rd sg na ob else": { "reply": "rb", "end": "lost" },
+        "rc": { "reply": "sc", "end": "lost" },
+        "oa": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa rd sf sg na ob else": { "reply": "sc", "end": "lost" },
+        "sb sc": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "na", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "qa", "next": 553 },
+        "qa sb sc rd pa": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "qa", "next": 560 },
+        "sf sg na ob else": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "sa sc sf sg na ob else": { "reply": "sb", "end": "lost" },
+        "sb rd": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "qa", "next": 8 },
+        "ra": { "reply": "sc", "next": 562 },
+        "qa": { "reply": "sc", "next": 563 },
+        "sb": { "reply": "qa", "next": 564 },
+        "sc": { "reply": "qa", "next": 565 },
+        "rc": { "reply": "qa", "next": 566 },
+        "sd": { "reply": "ra", "end": "lost" },
+        "sf": { "reply": "qa", "next": 567 },
+        "sg na ob else": { "reply": "qa", "end": "lost" },
+        "pa": { "reply": "sc", "next": 568 },
+        "oa": { "reply": "sc", "next": 569 }
+      },
+      {
+        "sa qa rc sf sg pa oa else": { "reply": "sb", "end": "lost" },
+        "sb": { "reply": "sa", "end": "ko" },
+        "sd na ob": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "sa ra rc": { "reply": "sb", "end": "lost" },
+        "sb sd": { "reply": "sa", "end": "lost" },
+        "sf sg na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa sc rc sd sf sg pa oa na ob else": { "reply": "ra", "end": "lost" },
+        "ra": { "reply": "sa", "end": "ko" }
+      },
+      {
+        "sa sb rc sf sg na ob else": { "reply": "ra", "end": "lost" },
+        "ra": { "reply": "sa", "end": "lost" },
+        "sd": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa sb sc sf sg na ob else": { "reply": "ra", "end": "lost" },
+        "ra oa": { "reply": "sa", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa sb sc rc sd pa oa na ob else": { "reply": "ra", "end": "lost" },
+        "ra": { "reply": "sa", "end": "lost" },
+        "sg": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa sf sg na ob else": { "reply": "ra", "end": "lost" },
+        "ra rc": { "reply": "sb", "end": "lost" },
+        "qa": { "reply": "oa", "end": "lost" },
+        "sb oa": { "reply": "sa", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa sd sf sg na ob else": { "reply": "ra", "end": "lost" },
+        "ra": { "reply": "sb", "end": "lost" },
+        "qa": { "reply": "pa", "end": "lost" },
+        "sb pa": { "reply": "sa", "end": "lost" },
+        "rc": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rc", "next": 571 },
+        "ra": { "reply": "rc", "next": 572 },
+        "qa": { "reply": "rc", "next": 573 },
+        "sb": { "reply": "rc", "next": 574 },
+        "sc": { "reply": "rc", "next": 575 },
+        "rc": { "reply": "qa", "next": 576 },
+        "sd": { "reply": "rc", "next": 577 },
+        "rd": { "reply": "qa", "next": 567 },
+        "sg na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "rc", "next": 578 },
+        "oa": { "reply": "ra", "next": 579 }
+      },
+      {
+        "ra": { "reply": "sb", "end": "lost" },
+        "qa": { "reply": "rd", "end": "lost" },
+        "sb sc sd rd sg oa na ob else": { "reply": "qa", "end": "lost" },
+        "pa": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sb", "end": "lost" },
+        "qa sb sc sd pa oa na ob else": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sb", "end": "ko" },
+        "sg": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa ra sb sc": { "reply": "rd", "end": "lost" },
+        "sd sg na ob else": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "oa": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa sd sg oa na ob else": { "reply": "qa", "end": "lost" },
+        "ra qa sc": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sc", "end": "ko" },
+        "pa": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "sa sd rd sg oa na ob else": { "reply": "qa", "end": "lost" },
+        "ra qa sb pa": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa sg oa na ob else": { "reply": "sc", "end": "lost" },
+        "ra": { "reply": "sa", "end": "lost" },
+        "sb sc rd pa": { "reply": "ra", "end": "lost" },
+        "sd": { "reply": "pa", "end": "lost" }
+      },
+      {
+        "sa sb sc sg oa na ob else": { "reply": "qa", "end": "lost" },
+        "ra": { "reply": "rd", "end": "lost" },
+        "qa rd pa": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "sa sb sd rd sg oa na ob else": { "reply": "ra", "end": "lost" },
+        "ra sc": { "reply": "rd", "end": "lost" },
+        "qa": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "sa rc rd sg pa na ob else": { "reply": "qa", "end": "lost" },
+        "qa": { "reply": "pa", "end": "lost" },
+        "sb sc sd": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 581 },
+        "ra": { "reply": "rc", "next": 46 },
+        "qa": { "reply": "sc", "next": 225 },
+        "rb": { "reply": "sf", "next": 589 },
+        "sc": { "good": 1, "reply": "rb", "next": 598 },
+        "rc": { "reply": "ra", "next": 613 },
+        "sd": { "reply": "ra", "next": 618 },
+        "rd": { "reply": "sc", "next": 623 },
+        "sf": { "reply": "sc", "next": 630 },
+        "sg na ob else": { "reply": "sc", "end": "lost" },
+        "oa": { "reply": "rc", "next": 636 }
+      },
+      {
+        "ra": { "reply": "rc", "next": 18 },
+        "qa": { "reply": "ra", "next": 582 },
+        "rb": { "reply": "sd", "next": 583 },
+        "sc": { "reply": "sf", "next": 584 },
+        "rc": { "reply": "ra", "next": 585 },
+        "sd": { "reply": "ra", "next": 586 },
+        "sf": { "reply": "ra", "next": 587 },
+        "sg na ob else": { "reply": "ra", "end": "lost" },
+        "oa": { "reply": "ra", "next": 588 }
+      },
+      {
+        "rb sf sg else": { "reply": "oa", "end": "lost" },
+        "sc oa na ob": { "reply": "rc", "end": "lost" },
+        "rc sd": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "ra qa sc rc oa na ob": { "reply": "sf", "end": "lost" },
+        "sf sg else": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "ra sd oa na ob": { "reply": "rc", "end": "lost" },
+        "qa": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "sd", "end": "lost" },
+        "rc": { "reply": "qa", "end": "lost" },
+        "else": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "qa oa": { "reply": "sc", "end": "lost" },
+        "rb": { "reply": "oa", "end": "lost" },
+        "sc sd sf sg na ob else": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "qa oa": { "reply": "sc", "end": "lost" },
+        "rb": { "reply": "oa", "end": "lost" },
+        "sc rc sf sg na ob else": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "qa": { "reply": "oa", "end": "lost" },
+        "rb": { "reply": "rc", "end": "lost" },
+        "sc rc sd sg oa na ob else": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "qa rb sc": { "reply": "rc", "end": "lost" },
+        "rc sd": { "reply": "sc", "end": "lost" },
+        "sf sg na ob else": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sc", "next": 590 },
+        "ra": { "reply": "rd", "next": 591 },
+        "qa": { "reply": "rd", "next": 592 },
+        "sc": { "reply": "rd", "next": 593 },
+        "rc": { "reply": "sd", "next": 594 },
+        "sd": { "reply": "rc", "next": 595 },
+        "rd": { "reply": "sc", "next": 596 },
+        "oa": { "reply": "rd", "next": 597 },
+        "na ob else": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "ra qa sd oa": { "reply": "rd", "end": "lost" },
+        "rc": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "qa", "end": "lost" },
+        "na ob else": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa sd oa na ob": { "reply": "sc", "end": "lost" },
+        "qa sc else": { "reply": "oa", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa sd oa": { "reply": "sc", "end": "lost" },
+        "ra": { "reply": "oa", "end": "lost" },
+        "sc rc": { "reply": "sd", "end": "lost" },
+        "na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa qa rc na ob else": { "reply": "sd", "end": "lost" },
+        "ra": { "reply": "oa", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" },
+        "oa": { "reply": "qa", "end": "lost" }
+      },
+      { "sa ra qa sc oa na ob else": { "reply": "rd", "end": "lost" }, "rd": { "reply": "ra", "end": "ko" } },
+      {
+        "sa na ob else": { "reply": "ra", "end": "lost" },
+        "ra": { "reply": "sc", "end": "lost" },
+        "qa": { "reply": "oa", "end": "ko" },
+        "sc": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "ra", "end": "ko" },
+        "oa": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "sa rc sd na ob else": { "reply": "qa", "end": "lost" },
+        "ra": { "reply": "oa", "end": "lost" },
+        "qa": { "reply": "ra", "end": "ko" },
+        "oa": { "reply": "qa", "end": "ko" }
+      },
+      {
+        "sa ra qa sd na ob else": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "qa", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rc", "next": 599 },
+        "ra": { "reply": "rc", "next": 604 },
+        "qa": { "reply": "rc", "next": 169 },
+        "rc": { "good": 1, "end": "done" },
+        "sd na ob": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "rc", "next": 607 },
+        "sf": { "reply": "rc", "next": 610 },
+        "sg else": { "reply": "rc", "end": "ko" },
+        "oa": { "reply": "rc", "next": 611 }
+      },
+      {
+        "ra": { "reply": "qa", "next": 600 },
+        "qa": { "reply": "sd", "next": 170 },
+        "sd": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "ra", "next": 601 },
+        "sf": { "reply": "rd", "next": 602 },
+        "sg else": { "reply": "rd", "end": "lost" },
+        "oa": { "reply": "rd", "next": 603 },
+        "na ob": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa ra sd sf sg oa na ob else": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "oa", "end": "ko" }
+      },
+      {
+        "qa": { "reply": "sd", "end": "ko" },
+        "sd": { "reply": "sf", "end": "lost" },
+        "sf sg else": { "reply": "oa", "end": "ko" },
+        "oa na ob": { "reply": "sf", "end": "ko" }
+      },
+      { "ra sd sg oa na ob else": { "reply": "qa", "end": "lost" }, "qa": { "reply": "oa", "end": "lost" } },
+      { "ra sd sf sg na ob else": { "reply": "qa", "end": "lost" }, "qa": { "reply": "ra", "end": "lost" } },
+      {
+        "sa": { "reply": "qa", "next": 600 },
+        "qa": { "reply": "sd", "next": 135 },
+        "sd": { "reply": "sf", "end": "lost" },
+        "rd": { "reply": "sd", "end": "ko" },
+        "sf": { "reply": "rd", "next": 605 },
+        "sg na ob else": { "reply": "rd", "end": "lost" },
+        "oa": { "reply": "rd", "next": 606 }
+      },
+      { "sa sd sg oa na ob else": { "reply": "qa", "end": "lost" }, "qa": { "reply": "oa", "end": "lost" } },
+      { "sa sd sf sg na ob else": { "reply": "qa", "end": "lost" }, "qa": { "reply": "sd", "end": "lost" } },
+      {
+        "sa": { "reply": "ra", "next": 601 },
+        "ra": { "reply": "sd", "end": "ko" },
+        "qa": { "reply": "sd", "next": 171 },
+        "sd": { "reply": "sf", "end": "lost" },
+        "sf": { "reply": "oa", "next": 608 },
+        "sg else": { "reply": "oa", "end": "ko" },
+        "oa": { "reply": "sf", "next": 609 },
+        "na ob": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa qa else": { "reply": "sd", "end": "lost" },
+        "ra": { "reply": "sd", "end": "ko" },
+        "sd sg": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "sa ra else": { "reply": "sd", "end": "ko" },
+        "qa": { "reply": "na", "end": "ko" },
+        "sd": { "reply": "qa", "end": "lost" },
+        "na ob": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 602 },
+        "ra": { "reply": "rd", "next": 605 },
+        "qa": { "reply": "oa", "next": 167 },
+        "sd sg": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "oa", "next": 608 },
+        "oa else": { "reply": "rd", "end": "lost" },
+        "na ob": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 603 },
+        "ra": { "reply": "rd", "next": 606 },
+        "qa": { "reply": "rd", "next": 172 },
+        "sd": { "reply": "rd", "next": 612 },
+        "rd": { "reply": "sf", "next": 609 },
+        "sf sg else": { "reply": "rd", "end": "lost" },
+        "na ob": { "reply": "sd", "end": "lost" }
+      },
+      { "sa ra sf sg na ob else": { "reply": "qa", "end": "lost" }, "qa": { "reply": "sf", "end": "lost" } },
+      {
+        "qa": { "reply": "sc", "next": 228 },
+        "rb": { "reply": "oa", "next": 614 },
+        "sc": { "reply": "qa", "next": 615 },
+        "sd": { "reply": "qa", "next": 542 },
+        "rd": { "reply": "qa", "next": 616 },
+        "sf": { "reply": "qa", "next": 545 },
+        "sg else": { "reply": "qa", "end": "lost" },
+        "oa": { "reply": "sc", "next": 617 },
+        "na ob": { "reply": "sc", "end": "lost" }
+      },
+      { "qa": { "reply": "sc", "end": "ko" }, "sc sd rd sf sg else": { "reply": "qa", "end": "lost" } },
+      {
+        "rb sd rd sf sg else": { "reply": "oa", "end": "lost" },
+        "oa na ob": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "rb sc": { "reply": "oa", "end": "lost" },
+        "sd sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "oa": { "reply": "na", "end": "lost" }
+      },
+      {
+        "qa": { "reply": "na", "end": "ko" },
+        "rb": { "reply": "sf", "end": "ko" },
+        "sd rd sf sg na ob else": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "qa": { "reply": "sc", "next": 619 },
+        "rb": { "reply": "oa", "next": 620 },
+        "sc": { "reply": "qa", "next": 621 },
+        "rc": { "reply": "qa", "next": 542 },
+        "rd": { "reply": "qa", "next": 556 },
+        "sf": { "reply": "qa", "next": 557 },
+        "sg else": { "reply": "qa", "end": "lost" },
+        "oa": { "reply": "sc", "next": 622 },
+        "na ob": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "rb oa": { "reply": "sf", "end": "ko" },
+        "rc sf sg else": { "reply": "oa", "end": "lost" },
+        "rd": { "reply": "oa", "end": "ko" },
+        "na ob": { "reply": "rc", "end": "lost" }
+      },
+      { "qa": { "reply": "rc", "end": "ko" }, "sc rc rd sf sg else": { "reply": "qa", "end": "lost" } },
+      {
+        "rb rc": { "reply": "oa", "end": "lost" },
+        "rd sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "oa": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "qa": { "reply": "sf", "end": "ko" },
+        "rb": { "reply": "sf", "end": "lost" },
+        "rc rd": { "reply": "qa", "end": "lost" },
+        "sf sg else": { "reply": "rc", "end": "lost" },
+        "na ob": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "ra", "next": 624 },
+        "ra": { "reply": "oa", "end": "lost" },
+        "qa": { "reply": "rb", "next": 216 },
+        "rb": { "reply": "qa", "next": 625 },
+        "rc": { "reply": "oa", "next": 626 },
+        "sd": { "reply": "oa", "next": 627 },
+        "sf": { "reply": "ra", "next": 628 },
+        "sg na ob else": { "reply": "ra", "end": "lost" },
+        "oa": { "reply": "ra", "next": 629 }
+      },
+      {
+        "qa oa": { "reply": "rb", "end": "lost" },
+        "rb rc sd sf sg na ob else": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "sa ra": { "reply": "oa", "end": "lost" },
+        "rc sd sf sg oa na ob else": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sf", "end": "lost" },
+        "ra rb": { "reply": "qa", "end": "lost" },
+        "qa": { "reply": "rb", "end": "lost" },
+        "sd sf sg else": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sf", "end": "lost" },
+        "ra rb": { "reply": "qa", "end": "lost" },
+        "qa": { "reply": "rb", "end": "lost" },
+        "rc sf sg else": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "qa oa": { "reply": "rb", "end": "lost" },
+        "rb rc sd sg na ob else": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "qa sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "rb rc sd": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "sa sg else": { "reply": "oa", "end": "lost" },
+        "ra": { "reply": "rd", "next": 631 },
+        "qa": { "reply": "oa", "next": 223 },
+        "rb": { "reply": "ra", "next": 632 },
+        "rc": { "reply": "ra", "next": 633 },
+        "sd": { "reply": "ra", "next": 634 },
+        "rd": { "reply": "ra", "next": 628 },
+        "oa": { "reply": "ra", "next": 635 },
+        "na ob": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "sa oa na ob": { "reply": "rb", "end": "lost" },
+        "qa sg else": { "reply": "oa", "end": "lost" },
+        "rb": { "reply": "sa", "end": "lost" },
+        "rc": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "qa": { "reply": "rd", "end": "lost" },
+        "rc sd": { "reply": "sg", "end": "lost" },
+        "rd": { "reply": "qa", "end": "lost" },
+        "sg else": { "reply": "oa", "end": "lost" },
+        "oa na ob": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "qa": { "reply": "oa", "end": "lost" },
+        "rb": { "reply": "sg", "end": "lost" },
+        "sd rd sg oa na ob else": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "qa": { "reply": "oa", "end": "lost" },
+        "rb": { "reply": "sg", "end": "lost" },
+        "rc rd sg na ob else": { "reply": "qa", "end": "lost" },
+        "oa": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "qa": { "reply": "rd", "end": "lost" },
+        "rb": { "reply": "sd", "end": "lost" },
+        "rc": { "reply": "qa", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" },
+        "rd sg na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "ra", "next": 637 },
+        "ra": { "reply": "rd", "next": 48 },
+        "qa": { "reply": "rd", "next": 638 },
+        "rb": { "reply": "sc", "next": 639 },
+        "sc": { "reply": "rb", "next": 640 },
+        "sd": { "reply": "sf", "next": 641 },
+        "rd": { "reply": "rb", "next": 642 },
+        "sf": { "reply": "ra", "next": 643 },
+        "sg na ob else": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "qa": { "reply": "rb", "end": "lost" },
+        "rb sc": { "reply": "rd", "end": "lost" },
+        "sd sf sg na ob else": { "reply": "qa", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sa sf sg na ob else": { "reply": "ra", "end": "lost" },
+        "ra sc sd": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa sd": { "reply": "qa", "end": "lost" },
+        "ra sf sg na ob else": { "reply": "rd", "end": "lost" },
+        "qa": { "reply": "rd", "end": "ko" },
+        "rd": { "reply": "qa", "end": "ko" }
+      },
+      {
+        "sa ra qa sd sf sg else": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sf", "end": "ko" },
+        "na ob": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sa sc na ob else": { "reply": "ra", "end": "lost" },
+        "ra qa": { "reply": "rd", "end": "lost" },
+        "rb": { "reply": "qa", "end": "lost" },
+        "rd": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sa qa": { "reply": "sc", "end": "lost" },
+        "ra sc sg else": { "reply": "sf", "end": "ko" },
+        "sd": { "reply": "ra", "end": "lost" },
+        "sf": { "reply": "sg", "end": "ko" },
+        "na ob": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "qa": { "reply": "rb", "end": "lost" },
+        "rb sc": { "reply": "rd", "end": "lost" },
+        "sd sg na ob else": { "reply": "qa", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "pa", "next": 645 },
+        "ra": { "good": 1, "reply": "rb", "next": 649 },
+        "sb": { "reply": "ra", "next": 308 },
+        "rb": { "reply": "sc", "next": 431 },
+        "sc": { "reply": "rb", "next": 531 },
+        "rc": { "reply": "ra", "next": 547 },
+        "sd": { "reply": "rb", "next": 683 },
+        "rd": { "reply": "ra", "next": 688 },
+        "sf": { "reply": "rb", "next": 691 },
+        "sg na ob else": { "reply": "rb", "end": "lost" },
+        "pa": { "reply": "ra", "next": 696 }
+      },
+      {
+        "ra": { "reply": "rc", "next": 646 },
+        "sb rc sd": { "reply": "ra", "end": "lost" },
+        "rb": { "reply": "ra", "next": 647 },
+        "sc": { "reply": "ra", "next": 648 },
+        "rd sf sg na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sb sc sd rd sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sb rd": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "rd", "end": "lost" },
+        "rc sd": { "reply": "sb", "end": "lost" },
+        "sf": { "reply": "sg", "end": "lost" },
+        "sg na ob else": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sb rd sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "rd", "end": "lost" },
+        "rc sd": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sb", "next": 650 },
+        "sb": { "reply": "sa", "end": "ko" },
+        "sc": { "reply": "pa", "next": 505 },
+        "rc": { "reply": "sa", "next": 656 },
+        "sd": { "reply": "sa", "next": 662 },
+        "rd": { "reply": "pa", "next": 666 },
+        "sf": { "reply": "sa", "next": 670 },
+        "sg na ob else": { "reply": "sa", "end": "lost" },
+        "pa": { "good": 1, "reply": "rc", "next": 674 }
+      },
+      {
+        "sa sd sg na ob else": { "reply": "rc", "end": "lost" },
+        "ra": { "reply": "pa", "next": 651 },
+        "sc": { "reply": "rc", "next": 652 },
+        "rc": { "reply": "sc", "next": 653 },
+        "rd": { "reply": "ra", "end": "lost" },
+        "sf": { "reply": "rc", "next": 654 },
+        "pa": { "reply": "ra", "next": 655 }
+      },
+      {
+        "sc rd sf sg na ob else": { "reply": "rc", "end": "lost" },
+        "rc sd": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sa rd sf sg na ob else": { "reply": "sd", "end": "lost" },
+        "ra sd pa": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa rd sf sg na ob else": { "reply": "sd", "end": "lost" },
+        "ra sd pa": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa sc sg na ob else": { "reply": "sd", "end": "lost" },
+        "ra pa": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "sc", "end": "lost" },
+        "rd": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sc": { "reply": "rd", "end": "lost" },
+        "rc sd rd": { "reply": "sc", "end": "lost" },
+        "sf sg na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sb": { "reply": "sc", "next": 657 },
+        "sc": { "reply": "pa", "next": 507 },
+        "sd": { "reply": "pa", "next": 658 },
+        "rd": { "reply": "sc", "next": 659 },
+        "sf": { "reply": "sc", "next": 660 },
+        "sg na ob else": { "reply": "sc", "end": "lost" },
+        "pa": { "reply": "sc", "next": 661 }
+      },
+      {
+        "sd pa": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" },
+        "sf sg na ob else": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "sb sf sg na ob else": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" }
+      },
+      { "sd sg pa na ob else": { "reply": "sf", "end": "lost" }, "sf": { "reply": "sg", "end": "lost" } },
+      {
+        "sd pa": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sg", "end": "lost" },
+        "sg na ob else": { "reply": "sd", "end": "lost" }
+      },
+      {
+        "ra": { "end": "ko" },
+        "sd sf sg na ob else": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sb": { "reply": "rc", "next": 663 },
+        "sc": { "reply": "rc", "next": 474 },
+        "rc": { "reply": "pa", "next": 658 },
+        "rd": { "reply": "sc", "next": 664 },
+        "sf sg na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "rc", "next": 665 }
+      },
+      {
+        "ra pa": { "reply": "rd", "end": "lost" },
+        "sc": { "reply": "ra", "end": "lost" },
+        "rd sf sg na ob else": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "rc": { "reply": "sf", "end": "lost" },
+        "sf sg na ob else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "ra sb sc sf sg na ob else": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sb", "end": "lost" },
+        "sb": { "reply": "sa", "end": "ko" },
+        "sc": { "reply": "sa", "next": 480 },
+        "rc": { "reply": "sa", "next": 667 },
+        "sd": { "reply": "sa", "next": 668 },
+        "sf": { "reply": "sa", "next": 669 },
+        "sg na ob else": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "sb sf sg na ob else": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "ra", "end": "lost" },
+        "sd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sb sf sg na ob else": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "sb", "end": "lost" },
+        "rc": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sb sc": { "reply": "ra", "end": "lost" },
+        "rc sd": { "reply": "sc", "end": "lost" },
+        "sg na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sb": { "reply": "rc", "next": 671 },
+        "sc": { "reply": "rc", "next": 672 },
+        "rc": { "reply": "sc", "next": 660 },
+        "sd sg na ob else": { "reply": "rc", "end": "lost" },
+        "rd": { "reply": "pa", "next": 669 },
+        "pa": { "reply": "rd", "next": 673 }
+      },
+      {
+        "ra pa": { "reply": "rd", "end": "lost" },
+        "sc sg na ob else": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sc", "end": "lost" },
+        "rd": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sb sg na ob else": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "sb", "end": "lost" },
+        "rd": { "reply": "sg", "end": "lost" },
+        "pa": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "ra sb sc sd sg na ob else": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sa sf sg na ob else": { "reply": "rd", "end": "lost" },
+        "qa": { "reply": "rd", "next": 675 },
+        "sb": { "reply": "rd", "next": 680 },
+        "sc": { "reply": "rd", "next": 503 },
+        "sd": { "reply": "rd", "next": 681 },
+        "rd": { "good": 1, "reply": "sa", "next": 682 }
+      },
+      {
+        "sa": { "reply": "sd", "next": 676 },
+        "sb": { "reply": "sf", "next": 677 },
+        "sc": { "reply": "sf", "next": 504 },
+        "sd": { "reply": "sf", "next": 678 },
+        "sf": { "reply": "sd", "next": 679 },
+        "sg na ob else": { "reply": "sd", "end": "lost" }
+      },
+      { "sb sc sg na ob else": { "reply": "sf", "end": "lost" }, "sf": { "reply": "sg", "end": "lost" } },
+      { "sa sc na ob else": { "reply": "sd", "end": "lost" }, "sd": { "reply": "sc", "end": "lost" } },
+      { "sa sb na ob else": { "reply": "sc", "end": "lost" }, "sc": { "reply": "sb", "end": "lost" } },
+      { "sa sb sc na ob else": { "reply": "sg", "end": "lost" } },
+      { "sa sc sd sf sg na ob else": { "reply": "qa", "end": "lost" }, "qa": { "reply": "sf", "next": 677 } },
+      { "sa sb sc sf sg na ob else": { "reply": "qa", "end": "lost" }, "qa": { "reply": "sf", "next": 678 } },
+      { "qa sb": { "good": 1, "end": "done" }, "sc sd sf sg na ob else": { "reply": "qa", "end": "ko" } },
+      {
+        "sa sc sf sg na ob else": { "reply": "rc", "end": "lost" },
+        "ra": { "reply": "sa", "next": 684 },
+        "sb": { "reply": "rc", "next": 685 },
+        "rc": { "reply": "pa", "next": 686 },
+        "rd": { "reply": "ra", "end": "lost" },
+        "pa": { "reply": "rc", "next": 687 }
+      },
+      {
+        "sb sc sf sg pa na ob else": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "pa", "end": "lost" },
+        "rd": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sa sf sg na ob else": { "reply": "sc", "end": "lost" },
+        "ra sc pa": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "sb", "end": "lost" },
+        "ra sf sg na ob else": { "reply": "sa", "end": "lost" },
+        "sb sc": { "reply": "ra", "end": "lost" },
+        "rd": { "reply": "sf", "end": "lost" }
+      },
+      {
+        "sa ra sb sc sf sg na ob else": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rb", "next": 689 },
+        "sb": { "reply": "pa", "next": 304 },
+        "rb": { "reply": "sc", "end": "lost" },
+        "sc sd sf sg na ob else": { "reply": "rb", "end": "lost" },
+        "rc": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "rb", "next": 690 }
+      },
+      {
+        "sb sd pa": { "reply": "sc", "end": "lost" },
+        "sc": { "reply": "pa", "end": "lost" },
+        "rc": { "reply": "sb", "end": "lost" },
+        "sf sg na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa sd": { "reply": "sc", "end": "lost" },
+        "sb rc": { "reply": "na", "end": "lost" },
+        "sc": { "reply": "sf", "end": "lost" },
+        "sf sg na ob else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "sa sd sg na ob else": { "reply": "rc", "end": "lost" },
+        "ra": { "reply": "sa", "next": 692 },
+        "sb": { "reply": "rc", "next": 693 },
+        "sc": { "reply": "rc", "next": 535 },
+        "rc": { "reply": "sc", "next": 694 },
+        "rd": { "reply": "ra", "end": "lost" },
+        "pa": { "reply": "ra", "next": 695 }
+      },
+      {
+        "sb sc sd sg na ob else": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "sc", "end": "lost" },
+        "rd": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "sa sg na ob else": { "reply": "sd", "end": "lost" },
+        "ra sc pa": { "reply": "rd", "end": "lost" },
+        "sd": { "reply": "sc", "end": "lost" },
+        "rd": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa sg na ob else": { "reply": "sd", "end": "lost" },
+        "ra sb sd pa": { "reply": "rd", "end": "lost" },
+        "rd": { "reply": "sg", "end": "lost" }
+      },
+      {
+        "sa sb sc rd sg na ob else": { "reply": "rc", "end": "lost" },
+        "rc sd": { "reply": "sc", "end": "lost" }
+      },
+      {
+        "sa": { "reply": "rd", "next": 697 },
+        "sb": { "reply": "na", "next": 307 },
+        "rb": { "reply": "sc", "next": 430 },
+        "sc": { "reply": "rb", "next": 536 },
+        "rc": { "reply": "na", "next": 546 },
+        "sd": { "reply": "rb", "next": 558 },
+        "rd": { "reply": "rb", "next": 690 },
+        "sf": { "reply": "rb", "next": 695 },
+        "sg na ob else": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "sb": { "reply": "sc", "end": "lost" },
+        "rb": { "reply": "sd", "end": "lost" },
+        "sc rc sd": { "reply": "sb", "end": "lost" },
+        "sf sg na ob else": { "reply": "rb", "end": "lost" }
+      }
+    ]
+  },
+  "tripod": {
+    "at": "corner",
+    "status": "alive",
+    "own": "qb qc rd",
+    "foe": "mc oc pc qd qe qg",
+    "kills": [],
+    "saves": [],
+    "foeLine": "re sc pb rb",
+    "ownLine": ""
+  },
+  "tripod-half": {
+    "at": "corner",
+    "status": "turn",
+    "own": "qb qc sc rd",
+    "foe": "pb pc pd qd qe re",
+    "kills": ["qa", "ra", "rb", "sd", "se"],
+    "saves": ["rb"],
+    "foeLine": "rb ra sb",
+    "ownLine": "rb sd se sf sd ra qa sb sa",
+    "goal": "live",
+    "turns": [
+      {
+        "oa": { "reply": "ra", "end": "lost" },
+        "pa": { "reply": "se", "next": 1 },
+        "qa": { "reply": "rb", "next": 7 },
+        "ra": { "reply": "sb", "next": 11 },
+        "rb": { "good": 1, "reply": "sd", "next": 16 },
+        "rc": { "reply": "pa", "next": 35 },
+        "sa": { "reply": "rb", "end": "lost" },
+        "sb": { "reply": "ra", "next": 39 },
+        "sd": { "reply": "rb", "next": 41 },
+        "se": { "reply": "ra", "next": 46 },
+        "sf": { "reply": "se", "end": "lost" },
+        "else": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "oa": { "reply": "qa", "end": "lost" },
+        "qa": { "reply": "sb", "next": 2 },
+        "ra else": { "reply": "sb", "end": "lost" },
+        "rb": { "reply": "sd", "next": 3 },
+        "rc": { "reply": "oa", "next": 4 },
+        "sa": { "reply": "qa", "next": 5 },
+        "sb": { "reply": "ra", "end": "lost" },
+        "sd": { "reply": "sb", "next": 6 }
+      },
+      {
+        "oa sa": { "reply": "rb", "end": "lost" },
+        "ra rc sd else": { "reply": "oa", "end": "lost" },
+        "rb": { "reply": "sa", "end": "lost" }
+      },
+      {
+        "oa": { "reply": "ra", "end": "lost" },
+        "qa sa": { "reply": "rc", "end": "lost" },
+        "ra rc sb else": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "qa sb else": { "reply": "ra", "end": "lost" },
+        "ra": { "reply": "sb", "end": "lost" },
+        "rb sa sd": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "ra sd else": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "sd", "end": "lost" },
+        "rc sb": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "oa rc sa else": { "reply": "ra", "end": "lost" },
+        "qa ra": { "reply": "oa", "end": "lost" },
+        "rb": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "oa sf else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "rc", "next": 8 },
+        "ra sd": { "reply": "sb", "end": "lost" },
+        "rc": { "reply": "se", "next": 9 },
+        "sa": { "reply": "pa", "end": "lost" },
+        "sb": { "reply": "ra", "end": "lost" },
+        "se": { "reply": "pa", "next": 10 }
+      },
+      {
+        "oa sd": { "reply": "sb", "end": "lost" },
+        "ra sa sb": { "reply": "sd", "end": "lost" },
+        "se sf else": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "oa sa sd else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "ra": { "reply": "sb", "end": "lost" },
+        "sb": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "ra sd": { "reply": "sb", "end": "lost" },
+        "rc sb": { "reply": "ra", "end": "lost" },
+        "sa sf else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "oa rc else": { "reply": "pa", "end": "lost" },
+        "pa sf": { "reply": "se", "end": "lost" },
+        "qa": { "reply": "rc", "next": 12 },
+        "rb": { "reply": "se", "next": 13 },
+        "sa": { "reply": "se", "next": 14 },
+        "sd": { "reply": "rb", "end": "lost" },
+        "se": { "reply": "sf", "next": 15 }
+      },
+      { "oa pa sa se sf else": { "reply": "sd", "end": "lost" }, "rb sd": { "reply": "se", "end": "lost" } },
+      {
+        "oa qa rc else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "sa": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "oa pa rb else": { "reply": "sd", "end": "lost" },
+        "qa rc": { "reply": "pa", "end": "lost" },
+        "sd": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "oa rc else": { "reply": "pa", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "qa": { "reply": "rc", "end": "lost" },
+        "rb sa": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rb", "end": "lost" }
+      },
+      {
+        "oa sf else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "rc", "next": 17 },
+        "qa": { "reply": "rc", "next": 18 },
+        "ra": { "reply": "rc", "next": 19 },
+        "rc": { "reply": "qa", "end": "lost" },
+        "sa": { "reply": "rc", "next": 20 },
+        "sb": { "reply": "rc", "next": 21 },
+        "se": { "good": 1, "reply": "sf", "next": 22 }
+      },
+      {
+        "oa": { "reply": "ra", "end": "lost" },
+        "qa ra sa se sf else": { "reply": "sb", "end": "lost" },
+        "sb": { "reply": "rd", "end": "lost" }
+      },
+      { "oa pa ra sa se sf else": { "reply": "sb", "end": "lost" }, "sb": { "reply": "rd", "end": "lost" } },
+      {
+        "oa": { "reply": "pa", "end": "lost" },
+        "pa qa sa se sf else": { "reply": "sb", "end": "lost" },
+        "sb": { "reply": "rd", "end": "lost" }
+      },
+      { "oa pa qa ra se sf else": { "reply": "sb", "end": "lost" }, "sb": { "reply": "qa", "end": "lost" } },
+      { "oa pa qa ra se sf else": { "reply": "rd", "end": "lost" }, "sa": { "reply": "qa", "end": "lost" } },
+      {
+        "oa": { "reply": "sd", "end": "lost" },
+        "pa": { "reply": "sd", "next": 23 },
+        "qa sa": { "reply": "sd", "end": "ko" },
+        "ra": { "reply": "sd", "next": 27 },
+        "rc else": { "reply": "qa", "end": "lost" },
+        "sb": { "reply": "sd", "next": 28 },
+        "sd": { "good": 1, "reply": "ra", "next": 29 }
+      },
+      {
+        "oa": { "reply": "ra", "end": "lost" },
+        "qa": { "reply": "rc", "next": 24 },
+        "ra else": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "qa", "end": "lost" },
+        "sa": { "reply": "rc", "next": 25 },
+        "sb": { "reply": "ra", "next": 26 }
+      },
+      { "oa ra sa else": { "reply": "sb", "end": "lost" }, "sb": { "reply": "rd", "end": "lost" } },
+      { "oa qa ra else": { "reply": "sb", "end": "lost" }, "sb": { "reply": "qa", "end": "lost" } },
+      {
+        "oa qa": { "reply": "rc", "end": "lost" },
+        "rc sa else": { "reply": "oa", "end": "lost" },
+        "se": { "reply": "qa", "end": "lost" }
+      },
+      { "oa pa qa sa sb else": { "reply": "rc", "end": "lost" }, "rc": { "reply": "pa", "end": "lost" } },
+      {
+        "oa": { "reply": "ra", "end": "lost" },
+        "pa": { "reply": "ra", "next": 26 },
+        "qa ra": { "reply": "rc", "end": "lost" },
+        "rc": { "reply": "oa", "end": "lost" },
+        "sa else": { "reply": "qa", "end": "lost" }
+      },
+      {
+        "oa rc sb else": { "reply": "qa", "end": "lost" },
+        "pa": { "reply": "sb", "next": 30 },
+        "qa": { "good": 1, "reply": "sb", "next": 32 },
+        "sa": { "reply": "sb", "end": "ko" }
+      },
+      {
+        "oa rc": { "reply": "qa", "end": "lost" },
+        "qa": { "reply": "rc", "next": 31 },
+        "sa": { "end": "ko" },
+        "else": { "reply": "rc", "end": "lost" }
+      },
+      {
+        "rd sc": { "reply": "sd", "end": "lost" },
+        "sa": { "reply": "sc", "end": "lost" },
+        "sd se else": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "oa else": { "reply": "rc", "end": "lost" },
+        "pa": { "reply": "rc", "next": 33 },
+        "rc": { "reply": "pa", "end": "lost" },
+        "sa": { "good": 1, "end": "done", "eyes": [["ra"], ["sb"], ["rc"]] }
+      },
+      {
+        "rd sc": { "reply": "sd", "end": "lost" },
+        "sa": { "reply": "sc", "next": 34 },
+        "sd se else": { "reply": "oa", "end": "lost" }
+      },
+      {
+        "oa": { "reply": "ra", "end": "lost" },
+        "ra se else": { "reply": "oa", "end": "lost" },
+        "rd": { "reply": "sd", "end": "lost" },
+        "sd": { "reply": "rd", "end": "lost" }
+      },
+      {
+        "qa": { "reply": "se", "next": 36 },
+        "ra": { "reply": "sb", "end": "lost" },
+        "rb sa else": { "reply": "qa", "end": "lost" },
+        "sb sf": { "reply": "ra", "end": "lost" },
+        "sd": { "reply": "qa", "next": 37 },
+        "se": { "reply": "qa", "next": 38 }
+      },
+      {
+        "ra": { "reply": "sb", "end": "lost" },
+        "rb": { "reply": "sa", "end": "lost" },
+        "sa": { "reply": "rb", "end": "lost" },
+        "sb sd else": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "ra": { "reply": "sb", "end": "lost" },
+        "rb sb se sf else": { "reply": "ra", "end": "lost" },
+        "sa": { "reply": "rb", "end": "lost" }
+      },
+      { "ra": { "reply": "sb", "end": "lost" }, "rb sa sb sd sf else": { "reply": "ra", "end": "lost" } },
+      {
+        "oa pa rb sd se sf else": { "reply": "qa", "end": "lost" },
+        "qa": { "reply": "rb", "end": "lost" },
+        "rc": { "reply": "pa", "end": "lost" },
+        "sa": { "reply": "pa", "next": 40 }
+      },
+      { "qa": { "reply": "se", "end": "lost" }, "rb rc sd se sf else": { "reply": "qa", "end": "lost" } },
+      {
+        "oa": { "reply": "qa", "end": "lost" },
+        "pa": { "reply": "oa", "next": 42 },
+        "qa ra": { "reply": "sb", "end": "lost" },
+        "rc": { "reply": "qa", "next": 43 },
+        "sa sf else": { "reply": "pa", "end": "lost" },
+        "sb": { "reply": "qa", "next": 44 },
+        "se": { "reply": "pa", "next": 45 }
+      },
+      {
+        "qa": { "reply": "sb", "end": "lost" },
+        "ra rc sb se sf else": { "reply": "qa", "end": "lost" },
+        "sa": { "reply": "se", "end": "lost" }
+      },
+      {
+        "oa se sf else": { "reply": "sb", "end": "lost" },
+        "pa": { "reply": "oa", "end": "lost" },
+        "ra": { "reply": "sa", "end": "lost" },
+        "sa": { "reply": "se", "end": "lost" },
+        "sb": { "reply": "ra", "end": "lost" }
+      },
+      {
+        "oa rc": { "reply": "ra", "end": "lost" },
+        "pa ra se sf else": { "reply": "rc", "end": "lost" },
+        "sa": { "reply": "oa", "end": "lost" }
+      },
+      { "qa sf else": { "reply": "sb", "end": "lost" }, "ra rc sa sb": { "reply": "qa", "end": "lost" } },
+      {
+        "oa sb sd else": { "reply": "qa", "end": "lost" },
+        "pa": { "reply": "oa", "next": 47 },
+        "qa sf": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "qa", "next": 48 },
+        "rc": { "reply": "pa", "end": "lost" },
+        "sa": { "reply": "qa", "next": 49 }
+      },
+      {
+        "qa sf": { "reply": "rb", "end": "lost" },
+        "rb sa sb sd else": { "reply": "qa", "end": "lost" },
+        "rc": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "oa sa else": { "reply": "pa", "end": "lost" },
+        "pa sb sd": { "reply": "oa", "end": "lost" },
+        "rc": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "oa pa sb sd sf else": { "reply": "rb", "end": "lost" },
+        "rb": { "reply": "pa", "end": "lost" },
+        "rc": { "reply": "oa", "end": "lost" }
+      }
+    ]
+  },
+  "tripod-both": {
+    "at": "corner",
+    "status": "alive",
+    "own": "qb rb qc sc rd",
+    "foe": "pb pc pd qd qe re",
+    "kills": [],
+    "saves": [],
+    "foeLine": "sd se sf sd ra qa sb sa",
+    "ownLine": ""
   },
   "block-0": {
     "at": "corner",

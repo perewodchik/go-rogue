@@ -12,18 +12,31 @@ export interface Source extends Shape {
   begin?: Point
   /** Сколько ходов соперника и ответов показать. Дальше идёт борьба за ко, её на доске не покажешь. */
   stop?: number
+  /** Показ не из расчёта, а из статьи: соперник, группа, соперник. Расчёт проверяет, что после каждого ответа она жива. */
+  show?: string
+  /** Открытая форма: перебор её не считает, ответ проверен KataGo, см. open.ts. */
+  isOpen?: true
 }
 type Row = [status: Status, at: Shape['at'], picture: string, prove?: Goal]
+
+/**
+ * Угол под тремя верхними линиями. К нему у каждой группы добавлено место снаружи, где она отбивается:
+ * без него прямая J казалась мёртвой. Группа снимает там ханэ или грозит выйти.
+ */
+const CORNER = 'sa ra qa sb rb sc rc'
 
 /**
  * Настройки перебора. J снимают долго, поэтому глубже обычного, зато бой не выходит дальше двух линий:
  * на трёх линиях ответ тот же, а считать в сорок раз дольше.
  * begin: с какого из верных ходов начать показ, если их несколько.
  */
-const TUNE: Record<string, Pick<Source, 'deep' | 'reach' | 'begin' | 'stop'>> = {
+const TUNE: Record<string, Pick<Source, 'deep' | 'reach' | 'begin' | 'stop' | 'field' | 'show' | 'isOpen'>> = {
   'door-leg': { deep: 45 },
   j: { deep: 45, reach: 2, begin: 'qa' },
   'j-live': { deep: 45, reach: 2 },
+  'j-hane': { field: `${CORNER} rd se sf sg oa na ob oc`, show: 'qa rb sf sc' },
+  'j-straight': { stop: 7, field: `${CORNER} sd rd sf sg pa oa na ob` },
+  tripod: { isOpen: true, show: 're sc pb rb' },
   notch: { begin: 'jb' },
   'block-1': { stop: 5 },
   'corner-5': { begin: 'oa' },
@@ -93,7 +106,13 @@ const LIST: Record<string, Row> = {
   // 6. Группа J
   j: ['turn', 'corner', 'O.OX.. ..OX.. ..OX.X ..OOX. ...OO. ...... ....O. ......', 'kill'],
   'j-live': ['turn', 'corner', 'O.OX.. ..OX.. ..OX.X ..OOX. ...OO. ...... ....O. ......', 'live'],
-  'j-small': ['dead', 'corner', '..OX.. ..OX.. ..OOX. ...OO. ......'],
+  'tripod-shut': ['dead', 'corner', '..OX.. ..OX.. ..OOX. ...OO. ......'],
+  'j-hane': ['alive', 'corner', '..X... O.OX.. ..OX.. ..OX.X ...OX. ...OO. ......'],
+  'j-straight': ['ko', 'corner', 'O.OX.. ..OX.. ..OX.. ...OXX ...OO. ......', 'live'],
+  // Тренога: открытая, закрытая без ответа, с одним ответом и с обоими.
+  tripod: ['alive', 'corner', '....... ....X.. O.OOX.. ....OX. ....O.. ....... ....O..'],
+  'tripod-half': ['turn', 'corner', '...... ..OX.. ..OX.X ..OOX. ...OO. ......', 'live'],
+  'tripod-both': ['alive', 'corner', '...... ..OXX. ..OX.X ..OOX. ...OO. ......'],
   // 7. Угол и дыхания
   'block-0': ['turn', 'corner', '..OX... ..OX... ..OXXXX ..OOOOO', 'live'],
   'block-1': ['ko', 'corner', '..OX... ..OX... .O.XXXX .OOOOOO', 'kill'],
@@ -110,9 +129,9 @@ export const POSITIONS: readonly Source[] = Object.entries(LIST).map(([id, [stat
   ...TUNE[id],
 }))
 
-/** Ряды, L и J записаны со второй линии: первая у них пустая. */
+/** Ряды, L и J записаны со второй линии: первая у них пустая. У J с ханэ на первой камень. */
 function isOnSecond(id: string): boolean {
-  return /^(side-|corner-|door|notch|l$|l-|j$|j-)/.test(id)
+  return /^(side-|corner-|door|notch|tripod-shut|l$|l-|j$|j-(?!hane))/.test(id)
 }
 function rowsOf(picture: string, isLifted: boolean): string[] {
   const rows = picture.split(' ')

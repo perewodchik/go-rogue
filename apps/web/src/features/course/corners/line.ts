@@ -58,6 +58,8 @@ export interface Part {
 interface Source {
   article?: string
   book?: string
+  /** Не статья и не книга: программа. */
+  name?: string
   about: string
 }
 export interface LineLesson {

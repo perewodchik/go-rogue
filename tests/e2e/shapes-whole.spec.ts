@@ -3,7 +3,7 @@ import { lifeAnswer, lifeMoves } from '@tropa/content'
 import type { Point } from '@tropa/go'
 import type { Page } from '@playwright/test'
 import { dayOf } from '../../apps/web/src/features/course/corners/repeat.ts'
-import type { Prove, Quiz } from '../../apps/web/src/features/course/shapes/lesson.ts'
+import type { Prove, Quiz, ShapeLesson } from '../../apps/web/src/features/course/shapes/lesson.ts'
 import { SHAPES, WHERE } from '../../apps/web/src/features/course/shapes/lessons/index.ts'
 import { lookFor, shapeMixFor, shapesFor } from '../../apps/web/src/features/course/shapes/session.ts'
 import {
@@ -41,26 +41,47 @@ async function prove(page: Page, task: Prove) {
   await press(page, 'Далее')
 }
 
+/** Пройти занятие от разбора до последнего шага. */
+async function toProblems(page: Page, lesson: ShapeLesson) {
+  for (const { position, shows } of lesson.forms)
+    for (const { line } of shows) {
+      const { foeLine, ownLine } = positionOf({ position })
+      const moves = line ? (line === 'foe' ? foeLine : ownLine).split(' ') : []
+      for (const _ of moves) await press(page, 'Следующий ход')
+      await press(page, 'Далее')
+    }
+  for (const quiz of [...lesson.pairs, ...lesson.quiz]) await answer(page, quiz)
+  for (const task of lesson.prove) await prove(page, task)
+  for (let k = 0; k < lesson.forms.length * 3; k++)
+    await answer(page, lookFor(lesson.forms[k % lesson.forms.length]!.position, k))
+  await expect(main(page).getByRole('heading', { name: 'Порешайте' })).toBeVisible()
+}
+
 for (const [i, lesson] of SHAPES.entries())
   test(`занятие ${lesson.id} проходят целиком`, async ({ open }) => {
     test.setTimeout(90_000)
     const page = await open({ hash: `drills/course/${lesson.id}` })
     await press(page, 'Жива')
     await press(page, 'Далее')
-    for (const { position, shows } of lesson.forms)
-      for (const { line } of shows) {
-        const { foeLine, ownLine } = positionOf({ position })
-        const moves = line ? (line === 'foe' ? foeLine : ownLine).split(' ') : []
-        for (const _ of moves) await press(page, 'Следующий ход')
-        await press(page, 'Далее')
-      }
-    for (const quiz of [...lesson.pairs, ...lesson.quiz]) await answer(page, quiz)
-    for (const task of lesson.prove) await prove(page, task)
-    for (let k = 0; k < lesson.forms.length * 3; k++)
-      await answer(page, lookFor(lesson.forms[k % lesson.forms.length]!.position, k))
+    await toProblems(page, lesson)
+    await press(page, 'Далее')
     await expect(page).toHaveURL(new RegExp(SHAPES[i + 1]?.id ?? WHERE.id))
     await expect(main(page).getByRole('link', { name: 'Живые и мёртвые формы' })).toBeVisible()
   })
+
+test('из занятия открывают задачу сборника и возвращаются на тот же шаг', async ({ open }) => {
+  test.setTimeout(90_000)
+  const lesson = SHAPES.find(({ id }) => id === 'second-line')!
+  const page = await open({ hash: `drills/course/${lesson.id}` })
+  await press(page, 'Жива')
+  await press(page, 'Далее')
+  await toProblems(page, lesson)
+  await expect(main(page).getByRole('button', { name: 'Задача 660' })).toBeDisabled()
+  await press(page, 'Задача 14')
+  await expect(page.getByText('Задача 14').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Список' }).click()
+  await expect(main(page).getByRole('heading', { name: 'Порешайте' })).toBeVisible()
+})
 
 test('«Надо ли сюда ходить» проходят целиком', async ({ open }) => {
   const page = await open({ hash: `drills/course/${WHERE.id}` })

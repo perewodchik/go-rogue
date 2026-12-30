@@ -1,11 +1,13 @@
-// Занятие про формы. Шесть шагов:
-// попробовать, разобрать, сравнить похожие, узнать, доказать на доске, вспомнить.
+// Занятие про формы. Семь шагов:
+// попробовать, разобрать, сравнить похожие, узнать, доказать на доске, вспомнить, порешать задачи.
 import { useI18n } from '@tropa/i18n'
 import { Fragment, type ReactNode, useState } from 'react'
 import { Frame, type Step } from '../corners/Frame.tsx'
 import type { CardProps } from '../corners/LineCard.tsx'
 import type { ShapeLesson } from './lesson.ts'
 import { Memory } from './Memory.tsx'
+import { isBack } from './problems.ts'
+import { Problems } from './Problems.tsx'
 import { ProveAsk } from './ProveAsk.tsx'
 import { Slides } from './Slides.tsx'
 import { StatusAsk } from './StatusAsk.tsx'
@@ -14,9 +16,6 @@ import { TryShape } from './TryShape.tsx'
 export function ShapeCard({ title, lesson, onPassed, onNext }: CardProps<ShapeLesson>) {
   const { forms, pairs, quiz, prove, sources } = lesson
   const claims = forms.map(({ title, proof }) => ({ name: title, proof }))
-  const slides = forms.flatMap(({ position, title, shows }) =>
-    shows.map((show) => ({ ...show, title, look: { position }, isNamed: true })),
-  )
   const steps: Step[] = [
     {
       title: 'Попробуйте',
@@ -27,7 +26,7 @@ export function ShapeCard({ title, lesson, onPassed, onNext }: CardProps<ShapeLe
       title: 'Разбор',
       about: 'Каждая форма и что будет, если первым ходит соперник или сама группа.',
       claims,
-      show: (next) => <Slides list={slides} onDone={next} />,
+      show: (next) => <Slides list={slidesOf(lesson)} onDone={next} />,
     },
     {
       title: 'Почти такая же',
@@ -63,11 +62,25 @@ export function ShapeCard({ title, lesson, onPassed, onNext }: CardProps<ShapeLe
       title: 'По памяти',
       about: 'Углы и цвет меняются. Каждую форму узнайте с первого раза трижды.',
       claims,
-      show: () => <Memory {...{ forms, onPassed, onNext }} />,
+      show: (next) => <Memory {...{ forms, onPassed }} onNext={next} />,
     },
+    solveStep(lesson, onNext),
   ]
-  return <Frame {...{ title, steps, sources }} count="search" />
+  return (
+    <Frame {...{ title, steps, sources }} start={isBack(lesson.id) ? steps.length - 1 : 0} count="search" />
+  )
 }
+
+const solveStep = (lesson: ShapeLesson, onNext: () => void): Step => ({
+  title: 'Порешайте',
+  about: 'Задачи Чо Чикуна с этими же формами. Можно сейчас, можно потом.',
+  show: () => <Problems {...{ lesson, onNext }} />,
+})
+
+const slidesOf = ({ forms }: ShapeLesson) =>
+  forms.flatMap(({ position, title, shows }) =>
+    shows.map((show) => ({ ...show, title, look: { position }, isNamed: true })),
+  )
 
 interface SeriesProps<Item> {
   list: Item[]

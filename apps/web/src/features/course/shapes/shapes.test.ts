@@ -7,6 +7,7 @@ import { keyMove, lettersOn, wholeSetup } from './board.ts'
 import { SHAPE_BRIEFS, SHAPES_MIX } from './briefs.ts'
 import { SHAPES, WHERE } from './lessons/index.ts'
 import { boardOf, movesOn, pointBack, positionOf, reasonOf, statusOf } from './shape.ts'
+import { PROBLEMS } from './problems.ts'
 import { shapeMixFor, shapesFor } from './session.ts'
 
 const TURNS: Turn[] = [0, 1, 2, 3, 4, 5, 6, 7]
@@ -37,7 +38,7 @@ describe.each(SHAPES)('занятие $id', ({ forms, pairs, quiz, prove, source
   it('у каждой формы есть источник', () => {
     for (const { proof } of [
       ...forms,
-      ...sources.map(({ article, book }) => ({ proof: { article, book } })),
+      ...sources.filter(({ name }) => !name).map(({ article, book }) => ({ proof: { article, book } })),
     ]) {
       expect(proof.article ?? proof.book).toBeTruthy()
       if (proof.book) expect(pagesOf(proof.book)[0]!.name).toBeTruthy()
@@ -69,6 +70,12 @@ describe.each(WHERE.boards.map((board, i) => ({ board, i })))('доска $i', (
   })
 })
 
+test('у каждого занятия про формы есть задачи, номера из книги и не повторяются', () => {
+  expect(Object.keys(PROBLEMS)).toEqual(SHAPES.map(({ id }) => id))
+  const numbers = Object.values(PROBLEMS).flatMap((groups) => groups.flatMap((own) => own.numbers))
+  expect(new Set(numbers).size).toBe(numbers.length)
+  for (const n of numbers) expect(n >= 1 && n <= 900, `${n}`).toBe(true)
+})
 test('списки занятий и содержание совпадают', () => {
   expect(SHAPE_BRIEFS.map(({ id }) => id)).toEqual([...SHAPES.map(({ id }) => id), WHERE.id, SHAPES_MIX])
 })

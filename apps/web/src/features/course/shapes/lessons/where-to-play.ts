@@ -83,12 +83,12 @@ export const WHERE: BoardsLesson = {
       groups: [
         { position: 'side-8' },
         { position: 'l-short', color: 'W', turn: 2 },
-        { position: 'j-small', turn: 3 },
+        { position: 'tripod-shut', turn: 3 },
       ],
       answer: 1,
       black: 'C10',
       white: 'Q10',
-      why: 'У вашей L есть ножка: первый ход её спасает. Восемь камней на стороне живы, малая J мертва.',
+      why: 'У вашей L есть ножка: первый ход её спасает. Восемь камней на стороне живы, тренога закрыта с двух сторон и мертва.',
     },
     {
       color: 'B',

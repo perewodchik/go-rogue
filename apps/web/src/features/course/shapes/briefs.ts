@@ -32,8 +32,8 @@ export const SHAPE_BRIEFS: readonly Brief[] = [
   },
   {
     id: 'j-group',
-    title: 'Группа J',
-    about: 'Похожа на L, но её судьбу решает очередь хода. Как её убивают.',
+    title: 'Группа J и тренога',
+    about: 'J похожа на L, но её судьбу решает очередь. А тренога живёт всего из трёх камней.',
   },
   {
     id: 'corner-liberties',
