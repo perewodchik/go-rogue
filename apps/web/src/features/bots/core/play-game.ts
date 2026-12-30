@@ -1,13 +1,13 @@
 // Одна партия ботов от пустой доски до итога. Порядок тот же, что в packages/engine/check/strength.ts.
 import type { Engine, Style } from '@tropa/engine'
 import { Board, type Color, type Move, otherColor } from '@tropa/go'
-import { KOMI, SIZE } from './moves.ts'
+import { KOMI } from './moves.ts'
 
 /** Силу задаёт число вариантов. Время здесь только запас для очень медленных устройств. */
 const LONGEST_THOUGHT = 60_000
 /** До этого хода никто не сдаётся, а дольше последнего не играют. */
-const FIRST_RESIGN = SIZE * 4
-const LAST_MOVE = SIZE * SIZE * 1.6
+export const firstResign = (size: number): number => size * 4
+const lastMove = (size: number): number => size * size * 1.6
 const HOPELESS = 0.05
 
 export interface Progress {
@@ -22,6 +22,7 @@ export interface Outcome {
   moves: Move[]
 }
 interface Terms {
+  size: number
   engine: Engine
   styles: Record<Color, Style>
   signal: AbortSignal
@@ -29,15 +30,15 @@ interface Terms {
   onMove(progress: Progress): Promise<void>
 }
 
-export async function playGame({ engine, styles, signal, onMove }: Terms): Promise<Outcome> {
-  const board = new Board(SIZE)
+export async function playGame({ size, engine, styles, signal, onMove }: Terms): Promise<Outcome> {
+  const board = new Board(size)
   const moves: Move[] = []
   let color: Color = 'B'
   let chance = 0.5
-  while (board.passes < 2 && board.moves < LAST_MOVE) {
+  while (board.passes < 2 && board.moves < lastMove(size)) {
     const request = { board, color, komi: KOMI, style: styles[color], ms: LONGEST_THOUGHT }
     const { point, win, visits } = await engine.move(request, signal)
-    if (board.moves > FIRST_RESIGN && win < HOPELESS)
+    if (board.moves > firstResign(size) && win < HOPELESS)
       return { winner: otherColor(color), margin: null, moves }
     const move = { color, point }
     board.play(move)

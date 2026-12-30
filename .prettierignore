@@ -9,6 +9,7 @@ tools
 senseis-library*
 tests/golden
 packages/content/src/data
+apps/web/src/features/bots/measured
 packages/i18n/src/dict
 packages/board/src/art
 apps/web/public

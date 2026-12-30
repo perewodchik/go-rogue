@@ -14,7 +14,7 @@ test('запись хранит ходы и пасы', () => {
     { color: 'B', point: 'gg' },
   ]
   expect(unpackMoves(packMoves(moves))).toEqual(moves)
-  expect(boardAfter(moves, 1).stones()).toEqual({ black: ['cc'], white: [] })
+  expect(boardAfter(moves, 9, 1).stones()).toEqual({ black: ['cc'], white: [] })
 })
 
 /** Чёрные ставят стену посередине, белые пасуют. */
@@ -33,6 +33,7 @@ function fakeEngine(win: (moves: number) => number): Engine {
 test('безнадёжную партию прекращают, но не раньше 37-го хода', async () => {
   const seen: number[] = []
   const outcome = await playGame({
+    size: 9,
     engine: fakeEngine((moves) => (moves % 2 ? 0.01 : 0.99)),
     styles,
     signal: never,
@@ -45,12 +46,13 @@ test('безнадёжную партию прекращают, но не ран
 
 test('настоящие боты доигрывают, запись воспроизводится', async () => {
   const outcome = await playGame({
+    size: 9,
     engine: createInlineEngine(),
     styles,
     signal: never,
     onMove: async () => {},
   })
-  const board = boardAfter(unpackMoves(packMoves(outcome.moves)))
+  const board = boardAfter(unpackMoves(packMoves(outcome.moves)), 9)
   expect(board.moves).toBe(outcome.moves.length)
   expect(outcome.moves.length).toBeGreaterThan(30)
 })
@@ -58,6 +60,7 @@ test('настоящие боты доигрывают, запись воспр�
 test('ушли с вкладки: партия прерывается', async () => {
   const control = new AbortController()
   const game = playGame({
+    size: 9,
     engine: createInlineEngine(),
     styles,
     signal: control.signal,

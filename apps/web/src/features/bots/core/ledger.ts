@@ -4,18 +4,25 @@ import type { Color } from '@tropa/go'
 import { create } from 'zustand'
 import { readJson, writeJson } from '../../../platform/index.ts'
 import { printOf } from './bots.ts'
+import type { PlayerId } from './players.ts'
 
-export interface BotGame {
+/** Партия, которую можно открыть на доске. */
+export interface PlayedGame {
   /** Когда закончилась. Он же номер партии. */
   at: number
-  black: PersonId
-  white: PersonId
+  size: number
+  black: PlayerId
+  white: PlayerId
   winner: Color
   /** Разница в очках. null: проигравший сдался. */
   margin: number | null
   count: number
   /** Ходы одной строкой. Пусто: партия старая, от неё остался только итог. */
   moves: string
+}
+export interface BotGame extends PlayedGame {
+  black: PersonId
+  white: PersonId
 }
 export interface Ledger {
   /** С какой силой играли эти партии. */
@@ -24,7 +31,7 @@ export interface Ledger {
 }
 
 const KEY = 'tropa.bots.v1'
-/** Столько последних партий можно пролистать. */
+/** Столько последних партий на каждой доске можно пролистать. */
 const KEPT = 60
 
 /** Бота настроили иначе: его старые партии не считаются. */
@@ -32,12 +39,23 @@ export function relevant({ prints, games }: Ledger, print = printOf): BotGame[] 
   const same = (id: string) => prints[id] !== undefined && prints[id] === print(id)
   return games.filter(({ black, white }) => same(black) && same(white))
 }
-export const trimmed = (games: readonly BotGame[]): BotGame[] =>
-  games.map((game, i) => (i < games.length - KEPT && game.moves ? { ...game, moves: '' } : game))
+export function trimmed(games: readonly BotGame[]): BotGame[] {
+  const later = new Map<number, number>()
+  return games
+    .toReversed()
+    .map((game) => {
+      const count = (later.get(game.size) ?? 0) + 1
+      later.set(game.size, count)
+      return count > KEPT && game.moves ? { ...game, moves: '' } : game
+    })
+    .toReversed()
+}
 
 function read(): BotGame[] {
   const saved = readJson<Partial<Ledger>>(KEY)
-  return saved?.prints && Array.isArray(saved.games) ? relevant(saved as Ledger) : []
+  if (!saved?.prints || !Array.isArray(saved.games)) return []
+  // Раньше играли только на 9×9 и размер не записывали.
+  return relevant(saved as Ledger).map((game) => ({ ...game, size: game.size ?? 9 }))
 }
 
 export const useLedger = create<{ games: BotGame[] }>()(() => ({ games: [] }))

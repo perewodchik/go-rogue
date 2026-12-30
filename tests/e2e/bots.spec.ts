@@ -83,3 +83,49 @@ test('Замечание 77: в турнире играют только те, �
   const table = main(page).getByRole('group', { name: 'Чем боты отличаются' })
   await expect(table.getByRole('row', { name: /^Мика 45 / })).toContainText('В 50% случаев')
 })
+
+test('счёт с ботами OGS: у каждой доски своя таблица, из клетки открывается запись партии', async ({
+  open,
+}) => {
+  const page = await open({ hash: 'dev/bots' })
+  const table = main(page).getByRole('group', { name: 'Счёт с ботами OGS' })
+  const pair = table.getByRole('button', { name: /^Кэй и GnuGo: побед \d+ из \d+$/ })
+  await expect(table.getByRole('row', { name: /^Кэй / })).toContainText('кю')
+
+  await pair.click()
+  await expect(main(page).getByRole('heading', { name: 'Кэй · GnuGo' })).toBeVisible()
+  await button(page, /выиграли/)
+    .first()
+    .click()
+  await expect(main(page).getByText(/^Ход (\d+) из \1$/)).toBeVisible()
+  await button(page, 'К началу').click()
+  await expect(main(page).getByText('Доска пуста, первыми ходят чёрные.')).toBeVisible()
+
+  // На другой доске этой записи нет.
+  await main(page).getByRole('tab', { name: '19×19' }).click()
+  await expect(button(page, 'Закрыть запись')).toBeHidden()
+})
+
+test('кого обыгрывает: у каждого бота все три доски рядом', async ({ open }) => {
+  const page = await open({ hash: 'dev/bots' })
+  const board = main(page).getByRole('region', { name: '9×9' })
+  // Счёт сыгранных партий и расчёт по рейтингу видны оба.
+  await expect(board.getByRole('listitem').filter({ hasText: 'GnuGo' })).toContainText(/\d+ из \d+/)
+  await expect(board.getByRole('listitem').filter({ hasText: 'Amaranthus' })).toContainText('≈')
+  const kei = await board.getByText(/^Обыгрывает \d+ из \d+$/).innerText()
+  await main(page).getByRole('group', { name: 'Наш бот' }).getByRole('button', { name: 'Горо' }).click()
+  await expect(board.getByText(kei)).toBeHidden()
+  await expect(main(page).getByRole('region', { name: '19×19' })).toBeVisible()
+})
+
+test('партия на 13×13 идёт в счёт только своей доски', async ({ open }) => {
+  test.setTimeout(60_000)
+  const page = await open({ hash: 'dev/bots' })
+  await main(page).getByRole('tab', { name: '13×13' }).click()
+  await choose(page, 'Партий', '2').click()
+  await choose(page, 'Скорость', 'Быстро').click()
+  await button(page, 'Начать: 2 партии').click()
+  await expect(main(page).getByText('Всего сыграно: 2 партии')).toBeVisible({ timeout: 45_000 })
+  await main(page).getByRole('tab', { name: '9×9' }).click()
+  await expect(main(page).getByText('Здесь появятся сыгранные партии', { exact: false })).toBeVisible()
+})

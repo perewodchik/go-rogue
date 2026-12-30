@@ -35,6 +35,7 @@
     "i18n:move": "node packages/i18n/check/move.ts",
     "strength": "node packages/engine/check/strength.ts",
     "rank": "node packages/engine/check/rank.ts",
+    "rank:ogs": "node packages/engine/check/ogs/main.ts",
     "e2e": "playwright test"
   },
   "devDependencies": {

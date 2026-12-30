@@ -1,16 +1,17 @@
 // Счёт встреч и проверка гипотезы «чем дальше по тропе, тем соперник сильнее».
 import type { PersonId } from '@tropa/content'
-import type { BotGame } from './ledger.ts'
+import type { PlayedGame } from './ledger.ts'
+import type { PlayerId } from './players.ts'
 
-type Result = Pick<BotGame, 'black' | 'white' | 'winner'>
+type Result = Pick<PlayedGame, 'black' | 'white' | 'winner'>
 export interface Duel {
   /** Победы первого. */
   wins: number
   games: number
 }
-export const winnerOf = ({ black, white, winner }: Result): PersonId => (winner === 'B' ? black : white)
+export const winnerOf = ({ black, white, winner }: Result): PlayerId => (winner === 'B' ? black : white)
 
-export function duel(games: readonly Result[], one: PersonId, two: PersonId): Duel {
+export function duel(games: readonly Result[], one: PlayerId, two: PlayerId): Duel {
   const met = games.filter(
     ({ black, white }) => (black === one && white === two) || (black === two && white === one),
   )

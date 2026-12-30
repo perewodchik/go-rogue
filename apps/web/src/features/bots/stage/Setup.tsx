@@ -30,13 +30,14 @@ const useChoice = create<Choice>()(() => ({
 const EACH = [2, 10, 20, 50].map((value) => ({ value, label: `${value}` }))
 
 /** Кого с кем посадить и сколько партий сыграть. */
-export function Setup({ arena, onStart }: { arena: Arena; onStart(): void }) {
+export function Setup({ arena, size, onStart }: { arena: Arena; size: number; onStart(): void }) {
   const { t } = useI18n()
   const { mode, chosen, one, two, each } = useChoice()
   const { hasFailed } = useArenaState(arena)
   const pairs = mode === 'all' ? everyPair(chosen) : [[one, two] as const]
   const start = () => {
-    void arena.start(schedule(pairs, each, useLedger.getState().games))
+    const played = useLedger.getState().games.filter((game) => game.size === size)
+    void arena.start(schedule(pairs, each, played), size)
     onStart()
   }
   return (

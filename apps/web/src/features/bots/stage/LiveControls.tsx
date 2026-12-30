@@ -9,7 +9,7 @@ import { SpeedChoice } from './SpeedChoice.tsx'
 /** Пока турнир идёт: какая партия, скорость, пауза. */
 export function LiveControls({ arena }: { arena: Arena }) {
   const { t } = useI18n()
-  const { status, number, total, pairing, speed } = useArenaState(arena)
+  const { status, number, total, pairing, size, speed } = useArenaState(arena)
   const isPaused = status === 'paused'
   return (
     <div className={styles['controls']}>
@@ -17,7 +17,7 @@ export function LiveControls({ arena }: { arena: Arena }) {
         <b>{t('Партия {k} из {all}', { k: number, all: total })}</b>
         {pairing && (
           <span>
-            {t(people[pairing.black].name)} · {t(people[pairing.white].name)}
+            {t(people[pairing.black].name)} · {t(people[pairing.white].name)} · {size}×{size}
           </span>
         )}
       </p>

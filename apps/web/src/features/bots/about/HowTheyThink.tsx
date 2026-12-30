@@ -6,11 +6,12 @@ import { Portrait } from '@tropa/ui'
 import type { CSSProperties } from 'react'
 import { faceOf } from '../../../model/index.ts'
 import { bots, styleOf } from '../core/bots.ts'
+import { firstResign } from '../core/play-game.ts'
 import styles from './HowTheyThink.module.css'
 
 type Translate = ReturnType<typeof useI18n>['t']
 
-export function HowTheyThink() {
+export function HowTheyThink({ size }: { size: number }) {
   const { t } = useI18n()
   const steps = [
     [t('Пустой угол'), t('Пока на доске есть свободный угол, бот занимает его сразу, без раздумий.')],
@@ -51,9 +52,10 @@ export function HowTheyThink() {
       </ol>
       <BotTable />
       <p className={styles['note']}>
-        {t(
-          'Партия идёт на доске 9×9. Коми 6,5. После 36-го хода бот сдаётся, если видит меньше пяти шансов из ста.',
-        )}
+        {t('Коми 6,5. На доске {n}×{n} бот сдаётся после хода {k}, если видит меньше пяти шансов из ста.', {
+          n: size,
+          k: firstResign(size),
+        })}
       </p>
     </>
   )

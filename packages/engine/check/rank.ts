@@ -2,22 +2,17 @@
 // Эталон: игрок заданного ранга из KaTrain (MIT). Он видит случайную часть ходов и берёт из них тот, который
 // больше нравится сети KataGo. Чем слабее ранг, тем меньше ходов он видит. Нужен KataGo, см. README.
 // Партии копятся в .work/rank.jsonl, прерванный замер продолжается. Итог в docs/architecture/06-strength.md.
-import { type ChildProcess, fork, spawn } from 'node:child_process'
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { type ChildProcess, fork } from 'node:child_process'
+import { appendFileSync, existsSync, readFileSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
 import { resolve } from 'node:path'
-import { createInterface } from 'node:readline'
 import { Board, type Color, otherColor, type Point, pointAt, sideOf } from '@tropa/go'
 import { type StyleId, STYLES, think } from '../src/index.ts'
+import { type Answer, type Question as Asked, startKatago, WORK } from './katago.ts'
 
-const HOME = resolve(import.meta.dirname, '../../../apps/server/katago')
-const PROGRAM = process.env.TROPA_KATAGO ?? resolve(HOME, 'bin/katago')
-const MODEL = process.env.TROPA_KATAGO_MODEL ?? resolve(HOME, 'model.bin.gz')
-const WORK = resolve(import.meta.dirname, '../../../.work')
 const LOG = resolve(WORK, 'rank.jsonl')
 const WORKERS = Math.max(1, Number(process.env.STRENGTH_WORKERS) || availableParallelism() - 2)
 const KOMI = 6.5
-const LETTERS = 'ABCDEFGHJKLMNOPQRST'
 
 interface Task {
   bot: StyleId
@@ -31,16 +26,8 @@ interface Done extends Task {
   moves: number
   why: 'счёт' | 'сдался'
 }
-interface Question {
+interface Question extends Asked {
   id: number
-  size: number
-  moves: [Color, Point | null][]
-  /** Один вариант: нужна только оценка сети. */
-  visits: number
-}
-interface Answer {
-  policy: number[]
-  lead: number
 }
 
 const ask = (() => {
@@ -51,10 +38,10 @@ const ask = (() => {
     waiting.get(message.id)?.(message)
     waiting.delete(message.id)
   })
-  return (question: Omit<Question, 'id'>) =>
+  return (question: Omit<Asked, 'komi'>) =>
     new Promise<Answer>((done) => {
       waiting.set(++last, done)
-      process.send!({ ...question, id: last })
+      process.send!({ ...question, komi: KOMI, id: last })
     })
 })()
 
@@ -112,52 +99,6 @@ async function play({ bot, size, kyu, color: mine }: Task): Promise<Omit<Done, k
   }
   const { lead } = await ask({ size, moves, visits: 60 })
   return { won: mine === 'B' ? lead > 0 : lead < 0, moves: board.moves, why: 'счёт' }
-}
-
-/** Один KataGo на всех. */
-function startKatago(): (question: Question) => Promise<Answer> {
-  mkdirSync(WORK, { recursive: true })
-  const config = resolve(WORK, 'rank.cfg')
-  writeFileSync(
-    config,
-    'logDir = .work/katago-logs\nnumAnalysisThreads = 24\nnumSearchThreadsPerAnalysisThread = 1\n' +
-      'nnMaxBatchSize = 32\nreportAnalysisWinratesAs = BLACK\n',
-  )
-  const program = existsSync(PROGRAM) ? PROGRAM : `${PROGRAM}.exe`
-  const child = spawn(program, ['analysis', '-config', config, '-model', MODEL], {
-    stdio: ['pipe', 'pipe', 'ignore'],
-  })
-  process.on('exit', () => child.kill())
-  child.on('exit', (code) => {
-    throw new Error(`KataGo остановился: ${code}`)
-  })
-  let last = 0
-  const waiting = new Map<string, (answer: Answer) => void>()
-  createInterface({ input: child.stdout }).on('line', (line) => {
-    const { id, error, policy, rootInfo } = JSON.parse(line)
-    if (error) throw new Error(`KataGo: ${error}`)
-    waiting.get(id)?.({ policy, lead: rootInfo.scoreLead })
-    waiting.delete(id)
-  })
-  return ({ size, moves, visits }) =>
-    new Promise((done) => {
-      const id = String(++last)
-      waiting.set(id, done)
-      const gtp = (point: Point | null) =>
-        point ? LETTERS[point.charCodeAt(0) - 97]! + (size - (point.charCodeAt(1) - 97)) : 'pass'
-      const question = {
-        id,
-        boardXSize: size,
-        boardYSize: size,
-        moves: moves.map(([color, point]) => [color, gtp(point)]),
-        initialPlayer: 'B',
-        komi: KOMI,
-        rules: { ko: 'SIMPLE', scoring: 'AREA', tax: 'NONE', suicide: false, whiteHandicapBonus: '0' },
-        maxVisits: visits,
-        includePolicy: true,
-      }
-      child.stdin.write(`${JSON.stringify(question)}\n`)
-    })
 }
 
 /**

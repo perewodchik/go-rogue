@@ -15,6 +15,7 @@ const MOVE_PAUSE: Record<Speed, number> = { slow: 1600, normal: 550, fast: 0 }
 const GAME_PAUSE: Record<Speed, number> = { slow: 4000, normal: 2500, fast: 0 }
 
 export interface LiveGame extends Pairing {
+  size: number
   moves: Move[]
   /** Шанс чёрных. */
   chance: number
@@ -28,6 +29,7 @@ export interface ArenaState {
   number: number
   total: number
   pairing: Pairing | null
+  size: number
   hasFailed: boolean
 }
 
@@ -42,6 +44,7 @@ export class Arena {
     number: 0,
     total: 0,
     pairing: null,
+    size: 9,
     hasFailed: false,
   }))
   private readonly closed: AbortSignal
@@ -61,17 +64,17 @@ export class Arena {
     this.state.setState({ status: 'idle', pairing: null })
   }
 
-  async start(plan: readonly Pairing[]): Promise<void> {
+  async start(plan: readonly Pairing[], size: number): Promise<void> {
     this.stop()
     if (this.closed.aborted) return
     const { signal } = (this.control = new AbortController())
-    this.state.setState({ status: 'playing', total: plan.length, live: null, hasFailed: false })
+    this.state.setState({ status: 'playing', total: plan.length, size, live: null, hasFailed: false })
     try {
       const engine = await (own ??= newEngine())
       for (const [i, pairing] of plan.entries()) {
         signal.throwIfAborted()
         this.state.setState({ number: i + 1, pairing })
-        await this.play(engine, pairing, signal)
+        await this.play(engine, pairing, size, signal)
       }
       this.state.setState({ status: 'idle', pairing: null })
     } catch {
@@ -81,11 +84,13 @@ export class Arena {
     }
   }
 
-  private async play(engine: Engine, pairing: Pairing, signal: AbortSignal): Promise<void> {
+  private async play(engine: Engine, pairing: Pairing, size: number, signal: AbortSignal): Promise<void> {
     let last: Progress = { moves: [], chance: 0.5 }
-    const show = (result: BotGame | null) => this.state.setState({ live: { ...pairing, ...last, result } })
+    const show = (result: BotGame | null) =>
+      this.state.setState({ live: { ...pairing, size, ...last, result } })
     if (this.state.getState().speed !== 'fast') show(null)
     const { winner, margin, moves } = await playGame({
+      size,
       engine,
       styles: { B: styleOf(pairing.black), W: styleOf(pairing.white) },
       signal,
@@ -99,6 +104,7 @@ export class Arena {
     signal.throwIfAborted()
     const game: BotGame = {
       at: freshMoment(),
+      size,
       ...pairing,
       winner,
       margin,

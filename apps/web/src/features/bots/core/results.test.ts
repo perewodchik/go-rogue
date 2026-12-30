@@ -1,7 +1,11 @@
 import type { PersonId } from '@tropa/content'
-import type { Color } from '@tropa/go'
+import { Board, type Color } from '@tropa/go'
 import { expect, test } from 'vitest'
+import { chance, matchups } from './chance.ts'
+import { liveGames } from './live.ts'
 import { type BotGame, relevant, trimmed } from './ledger.ts'
+import { loadMeasured, readMeasured } from './measured.ts'
+import { SIZES, unpackMoves } from './moves.ts'
 import { rate } from './rating.ts'
 import { everyPair, schedule } from './schedule.ts'
 import { checkOrder, duel, luck, verdictOf } from './score.ts'
@@ -12,6 +16,7 @@ const C: PersonId = 'toma'
 let at = 0
 const game = (black: PersonId, white: PersonId, winner: Color): BotGame => ({
   at: ++at,
+  size: 9,
   black,
   white,
   winner,
@@ -120,4 +125,75 @@ test('старые партии теряют ходы, но не итог', () =
   expect(games).toHaveLength(70)
   expect(games.filter(({ moves }) => moves)).toHaveLength(60)
   expect(games[0]).toMatchObject({ moves: '', winner: 'W', count: 2 })
+})
+
+test('запись хранят по доскам: партии на 9×9 не вытесняют партии на 19×19', () => {
+  const large = series(A, B, 2, 4).map((game) => ({ ...game, size: 19 }))
+  const games = trimmed([...large, ...series(A, B, 40, 70)])
+  expect(games.filter(({ size, moves }) => size === 19 && moves)).toHaveLength(4)
+  expect(games.filter(({ size, moves }) => size === 9 && moves)).toHaveLength(60)
+})
+
+test('замер с ботами OGS: у кого сменилась сила, тот выпадает вместе с партиями', () => {
+  const strength = { rank: 10, low: 8, high: 12 }
+  const anchor = { ogs: 1, rank: 12, deviation: 60 }
+  const file = {
+    date: '2026-12-29',
+    anchors: { ogs15k: anchor, ogs10k: anchor, ogs5k: anchor, gnugo: anchor },
+    rivals: [],
+    strengths: { [A]: strength, [B]: strength, gnugo: strength },
+    prints: { [A]: 'a1', [B]: 'b1' },
+    games: [
+      [A, 'gnugo', 'W', null, 'aabb'],
+      ['gnugo', B, 'W', 3.5, 'aabbtt'],
+    ] as [PersonId | 'gnugo', PersonId | 'gnugo', Color, number | null, string][],
+  }
+  const now: Record<string, string> = { [A]: 'a1', [B]: 'b2' }
+  const { games, strengths } = readMeasured(file, 13, (id) => now[id])
+  expect(games).toEqual([
+    { at: -1, size: 13, black: A, white: 'gnugo', winner: 'W', margin: null, count: 2, moves: 'aabb' },
+  ])
+  expect(Object.keys(strengths).sort()).toEqual(['gnugo', A].sort())
+})
+
+test.each(SIZES)('замер на доске %i: записи играются от начала до конца', async (size) => {
+  const measured = await loadMeasured(size)
+  // Доску, где партий мало, команда замера не выкладывает.
+  if (size === 9) expect(measured!.games.length).toBeGreaterThan(0)
+  for (const { moves, count } of measured?.games ?? []) {
+    const board = new Board(size)
+    for (const move of unpackMoves(moves)) expect(board.play(move).ok).toBe(true)
+    expect(board.moves).toBe(count)
+  }
+})
+
+test('ожидание по рейтингу: равные пополам, сильный выигрывает, незнание тянет к половине', () => {
+  const at = (rank: number, deviation = 0) => ({ rank, deviation })
+  expect(chance(at(20), at(20))).toBeCloseTo(0.5)
+  expect(chance(at(20), at(12)) + chance(at(12), at(20))).toBeCloseTo(1)
+  // 400 очков рейтинга это десять побед на одно поражение.
+  const above = Math.log((525 + 400) / 525) * 23.15
+  expect(chance(at(above), at(0))).toBeCloseTo(10 / 11)
+  expect(chance(at(20, 300), at(12))).toBeLessThan(chance(at(20), at(12)))
+})
+
+test('кого обыгрывает: где играли, там счёт, где нет, там расчёт, сильные первыми', async () => {
+  const measured = (await loadMeasured(9))!
+  const pairs = matchups('kei', measured)
+  expect(pairs.map(({ rank }) => rank)).toEqual(pairs.map(({ rank }) => rank).toSorted((a, b) => b - a))
+  const gnugo = pairs.find(({ name }) => name === 'GnuGo')!
+  expect(gnugo.played).toEqual(duel(measured.games, 'kei', 'gnugo'))
+  expect(pairs.find(({ name }) => name === 'Amaranthus')).toMatchObject({ outcome: 'wins' })
+  expect(pairs.find(({ name }) => name === 'Amaranthus')).not.toHaveProperty('played')
+  expect(matchups('sora' as PersonId, measured)).toEqual([])
+  // Партий с эталоном мало: он не пропадает, а считается по рейтингу.
+  const few = matchups('kei', { ...measured, games: [] })
+  expect(few).toHaveLength(pairs.length)
+  expect(few.find(({ name }) => name === 'GnuGo')).not.toHaveProperty('played')
+})
+
+test('партии на OGS привязаны к ботам, которые есть в списке', async () => {
+  const measured = (await loadMeasured(9))!
+  for (const { bot, rival } of liveGames)
+    expect(matchups(bot, measured).map(({ name }) => name)).toContain(rival)
 })
