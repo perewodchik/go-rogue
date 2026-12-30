@@ -32,6 +32,7 @@ export function Guided({ lesson: { parts }, onDone }: { lesson: LineLesson; onDo
       title={t(title)}
       count={t('{k} из {n}', { k: at + 1, n: count })}
       note={() => note}
+      hasEnd={rules.help === 'none'}
       onNext={isLast ? onDone : () => setAt(at + 1)}
     />
   )

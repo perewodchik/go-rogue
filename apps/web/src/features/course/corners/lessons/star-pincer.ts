@@ -63,6 +63,10 @@ export const PINCER: LineLesson = {
           proof: { article: '44PointOneSpaceLowPincerInvasionBlock', book: 'basic 182', katago: '0' },
         },
       ],
+      end: {
+        text: 'Чёрные взяли угол и соединились. У белых стена, и до K16 от неё как раз хорошее расстояние: вместе они держат верх. Каждый получил своё, а следующий ход у чёрных, и они идут туда, где он нужнее.',
+        proof: { article: '44PointOneSpaceLowPincerInvasionBlock', book: 'basic 180–182' },
+      },
       branches: [
         {
           at: 1,

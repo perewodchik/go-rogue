@@ -4,6 +4,7 @@ import { Button, NoteBox } from '@tropa/ui'
 import { useEffect, useMemo, useState } from 'react'
 import { LessonBoard } from '../FigureBoard.tsx'
 import { framesOf, nameOf, turnAfter } from '../positions.ts'
+import { End } from './End.tsx'
 import { Foot } from './Foot.tsx'
 import { canPlay, cornerView, judge, openingOf, type Part, type Turn, turnBack, turnMoves } from './line.ts'
 import styles from './corners.module.css'
@@ -28,6 +29,8 @@ interface RoundProps extends Rules {
   count: string
   /** Что сказать, когда линия сыграна. */
   note(isClean: boolean): string
+  /** Под итогом сказать, почему вариант на этом кончился. */
+  hasEnd?: boolean
   /** Линия сыграна. isClean: без ошибок и подсказок. */
   onOver?(isClean: boolean): void
   onNext(isClean: boolean): void
@@ -88,7 +91,7 @@ function useRound({ part, given, side, help, turn = 0, isSwapped = false }: Rule
   }
 }
 
-export function Round({ title, count, note, onOver, onNext, ...rules }: RoundProps) {
+export function Round({ title, count, note, hasEnd, onOver, onNext, ...rules }: RoundProps) {
   const { t } = useI18n()
   const round = useRound(rules)
   const { setup, line, at, isOver, isClean, isMine, hasSpot } = round
@@ -118,9 +121,12 @@ export function Round({ title, count, note, onOver, onNext, ...rules }: RoundPro
           <p className={styles['count']}>{count}</p>
           <h3>{title}</h3>
           {isOver ? (
-            <NoteBox tone="ok" role="status">
-              {note(isClean)}
-            </NoteBox>
+            <>
+              <NoteBox tone="ok" role="status">
+                {note(isClean)}
+              </NoteBox>
+              {hasEnd && <End part={rules.part} />}
+            </>
           ) : (
             <Now {...round} given={rules.given} spot={line[at]!} />
           )}

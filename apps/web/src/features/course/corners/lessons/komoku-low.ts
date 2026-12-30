@@ -32,6 +32,10 @@ export const LOW: LineLesson = {
           proof: { article: '34PointLowApproachDiagonal', book: 'basic 52; beginning 20–23', katago: '0' },
         },
       ],
+      end: {
+        text: 'Белые вышли из угла, и накрыть их нельзя. Чёрные растянулись на два пункта, а это крепкая форма, слабых мест в ней почти нет. Поэтому дальше здесь не спешат: следующий ход у белых, и они идут в другое место доски.',
+        proof: { article: '34PointLowApproachDiagonal' },
+      },
       branches: [
         {
           at: 1,
@@ -102,6 +106,10 @@ export const LOW: LineLesson = {
           proof: { article: '34PointLowApproach', katago: '0' },
         },
       ],
+      end: {
+        text: 'Белые получили крепкие очки на правой стороне и не заперты. Чёрные построили стену и теперь сильны наверху. Обмен закончен, следующий ход у чёрных: здесь им добавлять нечего, и они идут в другое место доски.',
+        proof: { article: '34PointLowApproachDiagonal' },
+      },
       branches: [
         {
           at: 0,

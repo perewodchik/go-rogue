@@ -20,13 +20,17 @@ export interface LineMove {
   proof: Proof
 }
 /** Другой ход из той же позиции. */
-export interface Branch {
-  /** Сколько ходов основной линии сыграно до развилки. */
-  at: number
+export interface Way {
   moves: string
   title: string
   text: string
   proof: Proof
+}
+export interface Branch extends Way {
+  /** Сколько ходов основной линии сыграно до развилки. */
+  at: number
+  /** Варианты с общим началом: оно в moves, а здесь то, что идёт после него. */
+  ways?: Way[]
 }
 export type Grade = 'good' | 'fine' | 'weak'
 export interface Answer {
@@ -53,6 +57,8 @@ export interface Part {
   /** То же, когда тему не называют: по этим ходам линию уже не спутать с другой. */
   known: number
   moves: LineMove[]
+  /** Почему вариант на этом кончается и что бывает потом. */
+  end: { text: string; proof: Proof }
   branches: Branch[]
 }
 interface Source {
@@ -142,11 +148,10 @@ export function judge(part: Part, at: number, point: string): 'right' | Branch |
   return part.branches.find((own) => own.at === at && own.moves.split(' ')[0] === point) ?? 'wrong'
 }
 
-/** Буквы веток, которые отходят от этого места. Две ветки могут начинаться одним ходом: буква у них общая. */
-export function lettersAt(part: Part, at: number): Record<string, string> {
-  const here = part.branches.filter((own) => own.at === at).map(({ moves }) => moves.split(' ')[0]!)
-  return Object.fromEntries([...new Set(here)].map((point, i) => [point, 'ABCDEFGH'[i]!]))
-}
+export const firstOf = ({ moves }: Way): string => moves.split(' ')[0]!
+/** Буквы вариантов на доске. Первые ходы у вариантов разные, за этим следит тест. */
+export const lettersOf = (ways: readonly Way[]): Record<string, string> =>
+  Object.fromEntries(ways.map((way, i) => [firstOf(way), 'ABCDEFGH'[i]!]))
 
 /** Буквы вариантов ответа. По месту на доске, а не по цене: порядок не подсказывает верный. */
 export function optionsOf({ answers }: Question): Record<string, string> {

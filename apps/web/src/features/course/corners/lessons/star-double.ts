@@ -63,6 +63,10 @@ export const DOUBLE: LineLesson = {
           proof: { article: 'EasyWayOutOfADoubleKakari', book: 'basic 188', katago: '0' },
         },
       ],
+      end: {
+        text: 'Белые вышли в середину и достроили угол, а чёрным досталась правая сторона. Вышло примерно поровну. Следующий ход у чёрных, и наверху ещё есть где играть: KataGo советует N16, рядом с одиноким камнем O17.',
+        proof: { article: '44PointLowApproachTenuki', book: 'basic 188' },
+      },
       branches: [
         {
           at: 1,

@@ -2,7 +2,7 @@
 // наказать ошибку, выбрать на другой доске, вспомнить.
 import { Explore } from './Explore.tsx'
 import { claimsOf, Frame, type Step } from './Frame.tsx'
-import type { LineLesson, Part } from './line.ts'
+import { firstOf, type LineLesson, type Part, type Way } from './line.ts'
 import { Questions } from './Questions.tsx'
 import { Guided, Memory } from './Rounds.tsx'
 import type { Claim } from './Sources.tsx'
@@ -57,7 +57,10 @@ export function LineCard({ title, lesson, onPassed, onNext }: CardProps<LineLess
   return <Frame {...{ title, steps, sources }} />
 }
 
-const claimsIn = ({ moves, branches }: Part): Claim[] => [
+const claimsIn = ({ moves, branches, end }: Part): Claim[] => [
   ...moves.map(({ point, proof }, i) => ({ name: '', at: `${i + 1}. ${point}`, proof })),
-  ...branches.map(({ moves, title, proof }) => ({ name: title, at: moves.split(' ')[0]!, proof })),
+  { name: 'Почему на этом всё', proof: end.proof },
+  ...branches
+    .flatMap((branch): Way[] => [branch, ...(branch.ways ?? [])])
+    .map((way) => ({ name: way.title, at: firstOf(way), proof: way.proof })),
 ]

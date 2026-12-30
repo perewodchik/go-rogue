@@ -4,12 +4,22 @@ import { Button } from '@tropa/ui'
 import { useMemo, useState } from 'react'
 import { LessonBoard } from '../FigureBoard.tsx'
 import { framesOf, nameOf, turnAfter } from '../positions.ts'
+import { Around, End } from './End.tsx'
 import { Foot } from './Foot.tsx'
-import { type Branch, cornerView, lettersAt, type LineLesson, openingOf, type Part } from './line.ts'
+import {
+  type Branch,
+  cornerView,
+  firstOf,
+  lettersOf,
+  type LineLesson,
+  openingOf,
+  type Part,
+  type Way,
+} from './line.ts'
 import styles from './corners.module.css'
 
 const VIEW = cornerView(0)
-const firstOf = ({ moves }: Branch) => moves.split(' ')[0]!
+const NO_WAYS: readonly Way[] = []
 
 /** Линии по очереди. В большинстве занятий она одна. */
 export function Explore({ lesson: { parts }, onDone }: { lesson: LineLesson; onDone(): void }) {
@@ -30,8 +40,10 @@ function ExplorePart({ part, count, onDone }: PartProps) {
   const [at, setAt] = useState(0)
   const [isSeen, setSeen] = useState(false)
   const [branch, setBranch] = useState<Branch | null>(null)
-  if (branch)
-    return <BranchView key={branch.moves} part={part} branch={branch} onBack={() => setBranch(null)} />
+  if (branch) {
+    const before = [part.setup, ...part.moves.slice(0, branch.at).map(({ point }) => point)].join(' ')
+    return <BranchView setup={before} branch={branch} onBack={() => setBranch(null)} />
+  }
   const step = (to: number) => {
     setAt(to)
     if (to === part.moves.length) setSeen(true)
@@ -55,12 +67,12 @@ function Trunk({ part, count, at, onStep, onBranch, onDone }: TrunkProps) {
   const { moves, branches } = part
   const setup = openingOf(part.setup)
   const frames = useMemo(() => framesOf(setup, moves.map(({ point }) => point).join(' ')), [setup, moves])
-  const letters = useMemo(() => lettersAt(part, at), [part, at])
+  const here = useMemo(() => branches.filter((own) => own.at === at), [branches, at])
+  const letters = useMemo(() => lettersOf(here), [here])
   const spots = useMemo(() => {
     const next = moves[at]
     return next ? { ...letters, [next.point]: '?' } : letters
   }, [letters, moves, at])
-  const here = branches.filter((own) => own.at === at)
   const move = moves[at - 1]
   const before = [part.setup, ...moves.slice(0, at).map(({ point }) => point)].join(' ')
   // Ход варианта можно поставить и на доске, буква открывает ветку.
@@ -90,7 +102,9 @@ function Trunk({ part, count, at, onStep, onBranch, onDone }: TrunkProps) {
             </h3>
             <p>{t(move ? move.why : part.start)}</p>
           </div>
-          {here.length > 0 && <Forks {...{ here, letters, onBranch }} />}
+          {at === 0 && <Around part={part} />}
+          {at === moves.length && <End part={part} />}
+          {here.length > 0 && <Forks title={t('Можно и по-другому')} ways={here} onPick={onBranch} />}
         </div>
         <Walk at={at} first={0} last={moves.length} onStep={onStep} />
       </div>
@@ -99,20 +113,21 @@ function Trunk({ part, count, at, onStep, onBranch, onDone }: TrunkProps) {
   )
 }
 
-interface ForksProps {
-  here: Branch[]
-  letters: Record<string, string>
-  onBranch(branch: Branch): void
+interface ForksProps<Own> {
+  title: string
+  ways: readonly Own[]
+  onPick(way: Own): void
 }
-function Forks({ here, letters, onBranch }: ForksProps) {
+function Forks<Own extends Way>({ title, ways, onPick }: ForksProps<Own>) {
   const { t } = useI18n()
+  const letters = lettersOf(ways)
   return (
     <section>
-      <h4>{t('Можно и по-другому')}</h4>
+      <h4>{title}</h4>
       <ul className={styles['branches']}>
-        {here.map((own) => (
+        {ways.map((own) => (
           <li key={own.moves}>
-            <button type="button" onClick={() => onBranch(own)}>
+            <button type="button" onClick={() => onPick(own)}>
               <b>{letters[firstOf(own)]}</b> {firstOf(own)}: {t(own.title)}
             </button>
           </li>
@@ -122,27 +137,45 @@ function Forks({ here, letters, onBranch }: ForksProps) {
   )
 }
 
-function BranchView({ part, branch, onBack }: { part: Part; branch: Branch; onBack(): void }) {
+interface BranchProps {
+  /** Что стояло на доске до первого хода ветки. */
+  setup: string
+  branch: Way & Pick<Branch, 'ways'>
+  onBack(): void
+}
+/** Ветка по ходам. Если она раздваивается, в конце выбирают, куда дальше. */
+function BranchView({ setup, branch, onBack }: BranchProps) {
   const { t } = useI18n()
-  const before = part.moves.slice(0, branch.at).map(({ point }) => point)
-  const setup = [part.setup, ...before].join(' ')
-  const frames = useMemo(() => framesOf(setup, branch.moves), [setup, branch])
+  const { moves, title, text, ways = NO_WAYS } = branch
+  const frames = useMemo(() => framesOf(setup, moves), [setup, moves])
   const [at, setAt] = useState(1)
+  const [way, setWay] = useState<Way | null>(null)
   const count = frames.length - 1
+  const isEnd = at === count
+  const letters = useMemo(() => (isEnd ? lettersOf(ways) : {}), [isEnd, ways])
+  const whole = `${setup} ${moves}`
+  if (way) return <BranchView key={way.moves} setup={whole} branch={way} onBack={() => setWay(null)} />
   return (
     <div className={styles['row']}>
-      <LessonBoard frames={frames} at={at} setup={setup} shown={VIEW} label={t(branch.title)} />
+      <LessonBoard
+        {...{ frames, at, setup, letters }}
+        shown={VIEW}
+        label={t(title)}
+        onPick={(point) => setWay(ways.find((own) => isEnd && firstOf(own) === nameOf(point)) ?? null)}
+        aim={(name) => (letters[name] ? turnAfter(whole) : null)}
+      />
       <div className={styles['side']}>
         <div className={styles['content']}>
           <div className={styles['speech']}>
             <h3>
-              {firstOf(branch)}: {t(branch.title)}
+              {firstOf(branch)}: {t(title)}
             </h3>
-            {count > 1 && <p>{t('Ходы: {m}', { m: branch.moves.split(' ').join(', ') })}</p>}
-            <p>{t(branch.text)}</p>
+            {count > 1 && <p>{t('Ходы: {m}', { m: moves.split(' ').join(', ') })}</p>}
+            <p>{t(text)}</p>
           </div>
+          {isEnd && ways.length > 0 && <Forks title={t('Что дальше')} ways={ways} onPick={setWay} />}
         </div>
-        <Button variant={at === count ? 'primary' : 'secondary'} onClick={onBack}>
+        <Button variant={isEnd && !ways.length ? 'primary' : 'secondary'} onClick={onBack}>
           {t('Вернуться к варианту')}
         </Button>
         {count > 1 && <Walk at={at} first={1} last={count} onStep={setAt} />}

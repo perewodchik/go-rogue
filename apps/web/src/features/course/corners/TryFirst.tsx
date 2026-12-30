@@ -4,6 +4,7 @@ import { NoteBox } from '@tropa/ui'
 import { useMemo, useState } from 'react'
 import { LessonBoard } from '../FigureBoard.tsx'
 import { framesOf, nameOf, turnAfter } from '../positions.ts'
+import { Around } from './End.tsx'
 import { Foot } from './Foot.tsx'
 import { canPlay, cornerView, judge, type LineLesson, type Part } from './line.ts'
 import styles from './corners.module.css'
@@ -48,6 +49,7 @@ export function TryFirst({ lesson, onDone }: { lesson: LineLesson; onDone(): voi
           ) : (
             <>
               <p>{t('Нажмите на доску.')}</p>
+              <Around part={part} />
               <p className={styles['hint']}>{t(lesson.lead)}</p>
             </>
           )}

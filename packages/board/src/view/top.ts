@@ -4,6 +4,7 @@ import type { BoardLook } from '../looks/boards.ts'
 import type { StoneLook } from '../looks/stones.ts'
 import { drawShadow } from '../matter/shadow.ts'
 import { stoneTexture } from '../matter/stone.ts'
+import { drawBeyond } from './beyond.ts'
 import { type Frame, isShown, scatter, spotOf } from './frame.ts'
 import { drawLand, drawShares, drawSums, type Territory } from './land.ts'
 import { type Accent, drawLast, drawMark, type Mark, type MarkScene } from './marks.ts'
@@ -52,7 +53,9 @@ export function drawTop(pen: Pen, layer: TopLayer): void {
   }
   const covered = marks.some((mark) => mark.point === last)
   if (last && isShown(frame, last) && scene.stoneAt(last) && !covered) drawLast(scene, last)
-  for (const mark of marks) if (isShown(frame, mark.point)) drawMark(scene, mark)
+  for (const mark of marks)
+    if (mark.kind === 'beyond') drawBeyond(pen, frame, mark)
+    else if (isShown(frame, mark.point)) drawMark(scene, mark)
   if (layer.land?.sums) drawSums(pen, frame, layer.land.sums)
 
   for (const { at, lift, alpha } of flying) drawShadow(pen, { ...at, lift, tint, alpha })

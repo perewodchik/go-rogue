@@ -9,6 +9,8 @@ export type Mark =
   | { point: Point; kind: 'text'; text: string; color?: string }
   /** Цветной кружок с подписью: виден на любом дереве. */
   | { point: Point; kind: 'badge'; text: string; color: string }
+  /** Камень за краем картинки. */
+  | { point: Point; kind: 'beyond'; stone: Color }
 
 /** Цвета темы, которые нужны меткам. */
 export interface Accent {
@@ -63,7 +65,7 @@ export function drawLast(scene: MarkScene, point: Point, at = scene.placeOf(poin
   pen.stroke()
 }
 
-export function drawMark(scene: MarkScene, mark: Mark): void {
+export function drawMark(scene: MarkScene, mark: Exclude<Mark, { kind: 'beyond' }>): void {
   const { pen, frame, stoneAt } = scene
   const taken = !!stoneAt(mark.point)
   const at = scene.placeOf(mark.point)

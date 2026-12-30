@@ -45,6 +45,10 @@ export const APPROACH_44: LineLesson = {
           proof: { book: 'basic 146; beginning 23', katago: '0' },
         },
       ],
+      end: {
+        text: 'Угол белых крепкий, а у чёрных на стороне хватает места для глаз. Срочных ходов здесь нет ни у кого, поэтому белые идут в другое место доски. Вернуться сюда можно позже, когда крупных мест не останется.',
+        proof: { article: '44PointTraditionalSlideJoseki' },
+      },
       branches: [
         {
           at: 1,

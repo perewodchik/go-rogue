@@ -1,5 +1,5 @@
 // Рисунок занятия: доска, подпись и ходы, которые можно показать.
-import { type BoardView, type Mark, type View, wholeBoard } from '@tropa/board'
+import { beyond, type BoardView, type Mark, type View, wholeBoard } from '@tropa/board'
 import { useI18n } from '@tropa/i18n'
 import { cx, Icon, type IconName } from '@tropa/ui'
 import type { Color } from '@tropa/go'
@@ -118,6 +118,40 @@ function studied({ frames, at, setup, label, letters, isAsked }: LessonBoardProp
   })
 }
 
+/** Метки на показанном ходе: номера сыгранного, буквы вариантов и последний камень до начала. */
+function marksOf(
+  {
+    frames,
+    at,
+    setup,
+    letters,
+    verdict,
+  }: Pick<LessonBoardProps, 'frames' | 'at' | 'setup'> & {
+    letters: LessonBoardProps['letters'] | undefined
+    verdict: LessonBoardProps['verdict'] | undefined
+  },
+  part: View,
+): Mark[] {
+  const { black, white } = frames[at]!
+  const before = lastPoint(setup)
+  const stones = new Set([...black, ...white])
+  const played = frames.slice(1, at + 1).flatMap(({ move }) => move ?? [])
+  const free = Object.entries(letters ?? {}).map(([name, text]): Mark => ({
+    point: toPoint(name),
+    kind: 'text',
+    text,
+  }))
+  return [
+    // Камни за краем картинки: без них не видно, в какую сторону строиться.
+    ...beyond(part, black, white).map((own): Mark => ({ ...own, kind: 'beyond' })),
+    ...(before ? [{ point: before, kind: 'dot' } as const] : []),
+    ...played.map(({ point }, i): Mark =>
+      verdict ? { point, kind: verdict } : { point, kind: 'text', text: String(i + 1) },
+    ),
+    ...free.filter(({ point }) => !stones.has(point)),
+  ]
+}
+
 /** Доска 19×19 с координатами. Ход вперёд ставит камень, любой другой переход меняет позицию сразу. */
 export function LessonBoard(props: LessonBoardProps) {
   const { frames, at, setup, label, letters, verdict, shown: part = WHOLE, onPick } = props
@@ -130,8 +164,7 @@ export function LessonBoard(props: LessonBoardProps) {
   useEffect(() => {
     if (!view) return
     const { black, white, move } = frames[at]!
-    const before = lastPoint(setup)
-    const marks = marksOf()
+    const marks = marksOf({ frames, at, setup, letters, verdict }, part)
     const isNext = at > 0 && shown.current === frames[at - 1]
     shown.current = frames[at]!
     if (!isNext || !move) {
@@ -147,22 +180,7 @@ export function LessonBoard(props: LessonBoardProps) {
     return () => {
       isOld = true
     }
-
-    function marksOf(): Mark[] {
-      const stones = new Set([...black, ...white])
-      const played = frames.slice(1, at + 1).flatMap(({ move }) => move ?? [])
-      const free = Object.entries(letters ?? {}).map(([name, text]) => ({ point: toPoint(name), text }))
-      return [
-        ...(before ? [{ point: before, kind: 'dot' } as const] : []),
-        ...played.map(({ point }, i): Mark =>
-          verdict ? { point, kind: verdict } : { point, kind: 'text', text: String(i + 1) },
-        ),
-        ...free
-          .filter(({ point }) => !stones.has(point))
-          .map(({ point, text }): Mark => ({ point, kind: 'text', text })),
-      ]
-    }
-  }, [view, frames, at, setup, letters, verdict])
+  }, [view, frames, at, setup, letters, verdict, part])
   return (
     <div
       className={cx(styles['board'], canPress && styles['aimed'])}

@@ -65,6 +65,10 @@ export const HIGH: LineLesson = {
           },
         },
       ],
+      end: {
+        text: 'У белых угол и выход на правую сторону, у чёрных стенка и место для глаз наверху. Ход K17 всё достроил: обе группы устроены. Следующий ход у белых, и они идут в другое место доски.',
+        proof: { article: '34PointHighApproachInsideContactSolidConnection' },
+      },
       branches: [
         {
           at: 1,
