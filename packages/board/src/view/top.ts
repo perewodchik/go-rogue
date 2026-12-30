@@ -39,14 +39,16 @@ export function drawTop(pen: Pen, layer: TopLayer): void {
 
   const landed = (point: Point) =>
     !running.some((run) => run.kind === 'in' && run.point === point && now - run.start < run.ms)
+  // Буква под поднятым камнем пишется уже на нём, а не на пятне дерева поверх него.
+  const colorAt = (point: Point) => stones.get(point) ?? (hint?.point === point ? hint.color : undefined)
   const scene: MarkScene = {
     pen,
     frame,
     board,
     colors: layer.colors,
     placeOf: (point) => resting.find((stone) => stone.point === point)?.at ?? spotOf(frame, point),
-    colorAt: (point) => stones.get(point),
-    stoneAt: (point) => (landed(point) ? stones.get(point) : undefined),
+    colorAt,
+    stoneAt: (point) => (landed(point) ? colorAt(point) : undefined),
   }
   const covered = marks.some((mark) => mark.point === last)
   if (last && isShown(frame, last) && scene.stoneAt(last) && !covered) drawLast(scene, last)
@@ -58,9 +60,11 @@ export function drawTop(pen: Pen, layer: TopLayer): void {
 }
 
 /** Камень под указателем висит ровно над пунктом: метка пункта остаётся в его середине. */
-function hintStone({ frame, stones, hint }: TopLayer): Placed | null {
+function hintStone({ frame, stones, hint, marks }: TopLayer): Placed | null {
   if (!hint || stones.has(hint.point) || !isShown(frame, hint.point)) return null
-  return { ...hint, at: spotOf(frame, hint.point), lift: 0.22, alpha: 0.72 }
+  // На букве камень плотнее, иначе она сливается с линиями доски под ним.
+  const isLettered = marks.some(({ point, kind }) => point === hint.point && kind === 'text')
+  return { ...hint, at: spotOf(frame, hint.point), lift: 0.22, alpha: isLettered ? 0.9 : 0.72 }
 }
 
 /** rise: насколько поднятый камень сдвинут вверх. */

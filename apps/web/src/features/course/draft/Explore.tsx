@@ -3,6 +3,7 @@ import { Button } from '@tropa/ui'
 import { useMemo, useState } from 'react'
 import { LessonBoard } from '../FigureBoard.tsx'
 import { framesOf, nameOf, turnAfter } from '../positions.ts'
+import { Foot } from './Foot.tsx'
 import { type Branch, cornerView, lettersAt, type LineLesson, openingOf } from './line.ts'
 import styles from './CornersDraft.module.css'
 
@@ -11,10 +12,18 @@ const firstOf = ({ moves }: Branch) => moves.split(' ')[0]!
 
 export function Explore({ lesson, onDone }: { lesson: LineLesson; onDone(): void }) {
   const [at, setAt] = useState(0)
+  const [isSeen, setSeen] = useState(false)
   const [branch, setBranch] = useState<Branch | null>(null)
   if (branch)
     return <BranchView key={branch.moves} lesson={lesson} branch={branch} onBack={() => setBranch(null)} />
-  return <Trunk lesson={lesson} at={at} onStep={setAt} onBranch={setBranch} onDone={onDone} />
+  const step = (to: number) => {
+    setAt(to)
+    if (to === lesson.moves.length) setSeen(true)
+  }
+  // Вариант досмотрели: «Далее» остаётся, даже если вернулись на ход назад.
+  return (
+    <Trunk lesson={lesson} at={at} onStep={step} onBranch={setBranch} onDone={isSeen ? onDone : undefined} />
+  )
 }
 
 interface TrunkProps {
@@ -22,13 +31,18 @@ interface TrunkProps {
   at: number
   onStep(at: number): void
   onBranch(branch: Branch): void
-  onDone(): void
+  /** Нет: вариант ещё не досмотрели. */
+  onDone: (() => void) | undefined
 }
 function Trunk({ lesson, at, onStep, onBranch, onDone }: TrunkProps) {
   const { moves, branches } = lesson
   const setup = openingOf(lesson.setup)
   const frames = useMemo(() => framesOf(setup, moves.map(({ point }) => point).join(' ')), [setup, moves])
   const letters = useMemo(() => lettersAt(lesson, at), [lesson, at])
+  const spots = useMemo(() => {
+    const next = moves[at]
+    return next ? { ...letters, [next.point]: '?' } : letters
+  }, [letters, moves, at])
   const here = branches.filter((own) => own.at === at)
   const move = moves[at - 1]
   const before = [lesson.setup, ...moves.slice(0, at).map(({ point }) => point)].join(' ')
@@ -38,7 +52,6 @@ function Trunk({ lesson, at, onStep, onBranch, onDone }: TrunkProps) {
     const found = here.find((own) => firstOf(own) === name)
     if (found) onBranch(found)
   }
-  const isLast = at === moves.length
   return (
     <div className={styles['row']}>
       <LessonBoard
@@ -46,10 +59,10 @@ function Trunk({ lesson, at, onStep, onBranch, onDone }: TrunkProps) {
         at={at}
         setup={setup}
         shown={VIEW}
-        letters={letters}
+        letters={spots}
         label={`Вариант, ход ${at} из ${moves.length}`}
         onPick={(point) => pick(nameOf(point))}
-        aim={(name) => (name === moves[at]?.point || letters[name] ? turnAfter(before) : null)}
+        aim={(name) => (spots[name] ? turnAfter(before) : null)}
       />
       <div className={styles['side']}>
         <div className={styles['content']}>
@@ -72,14 +85,9 @@ function Trunk({ lesson, at, onStep, onBranch, onDone }: TrunkProps) {
             </section>
           )}
         </div>
-        {/* Не на месте «Следующего хода»: лишнее нажатие не уводит с разбора. */}
-        {isLast && (
-          <Button variant="primary" onClick={onDone}>
-            Далее
-          </Button>
-        )}
         <Walk at={at} first={0} last={moves.length} onStep={onStep} />
       </div>
+      <Foot onNext={onDone} />
     </div>
   )
 }
@@ -108,6 +116,7 @@ function BranchView({ lesson, branch, onBack }: { lesson: LineLesson; branch: Br
         </Button>
         {count > 1 && <Walk at={at} first={1} last={count} onStep={setAt} />}
       </div>
+      <Foot />
     </div>
   )
 }

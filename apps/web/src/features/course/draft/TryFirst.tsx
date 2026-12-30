@@ -1,8 +1,9 @@
 // Шаг 1: ответ до объяснения. Верного и неверного нет, свой ход сравнивают с разбором.
-import { Button, NoteBox } from '@tropa/ui'
+import { NoteBox } from '@tropa/ui'
 import { useMemo, useState } from 'react'
 import { LessonBoard } from '../FigureBoard.tsx'
 import { framesOf, nameOf, turnAfter } from '../positions.ts'
+import { Foot } from './Foot.tsx'
 import { canPlay, cornerView, judge, type LineLesson } from './line.ts'
 import styles from './CornersDraft.module.css'
 
@@ -46,12 +47,8 @@ export function TryFirst({ lesson, onDone }: { lesson: LineLesson; onDone(): voi
             </>
           )}
         </div>
-        {point && (
-          <Button variant="primary" onClick={onDone}>
-            Далее
-          </Button>
-        )}
       </div>
+      <Foot onNext={point ? onDone : undefined} />
     </div>
   )
 }

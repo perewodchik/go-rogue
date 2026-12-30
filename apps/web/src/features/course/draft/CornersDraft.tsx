@@ -4,6 +4,7 @@ import { Card, StepDots } from '@tropa/ui'
 import { useRef, useState } from 'react'
 import { APPROACH_44 as LESSON } from './approach.ts'
 import { Explore } from './Explore.tsx'
+import { FootNote } from './Foot.tsx'
 import { type Following, Guided, Recall } from './Recall.tsx'
 import { Questions } from './Questions.tsx'
 import { type Claim, Sources } from './Sources.tsx'
@@ -12,7 +13,10 @@ import styles from './CornersDraft.module.css'
 
 const STEPS = [
   { title: 'Попробуйте', about: 'Ошибиться нельзя: сначала просто сходите, как считаете нужным.' },
-  { title: 'Разбор', about: 'Весь вариант по ходам. Буквы показывают, как ещё играют.' },
+  {
+    title: 'Разбор',
+    about: 'На месте «?» следующий ход, под буквами другие ответы.',
+  },
   { title: 'С подсказками', about: 'Сыграйте вариант за каждую сторону. Подсказок всё меньше.' },
   { title: 'Соперник ошибся', about: 'Вариант знают не все. Найдите ход, который этим пользуется.' },
   { title: 'На всей доске', about: 'Угол тот же, а соседи разные. Подходит ли вариант?' },
@@ -48,16 +52,21 @@ export default function CornersDraft() {
           <p>{step.about}</p>
         </div>
       </header>
-      {at === 0 && <TryFirst lesson={LESSON} onDone={next} />}
-      {at === 1 && <Explore lesson={LESSON} onDone={next} />}
-      {at === 2 && <Guided lesson={LESSON} onDone={next} />}
-      {at === 3 && <Questions key="slips" list={LESSON.slips} onDone={next} />}
-      {at === 4 && <Questions key="boards" list={LESSON.boards} isWhole onDone={next} />}
-      {at === 5 && <Recall lesson={LESSON} following={FOLLOWING} />}
-      <footer className={styles['foot']}>
-        <Sources lesson={LESSON} claims={claimsAt(at)} />
-        <p>Черновик, занятие 1 из 7</p>
-      </footer>
+      <FootNote
+        value={
+          <>
+            <Sources lesson={LESSON} claims={claimsAt(at)} />
+            <p>Черновик, 1 из 7</p>
+          </>
+        }
+      >
+        {at === 0 && <TryFirst lesson={LESSON} onDone={next} />}
+        {at === 1 && <Explore lesson={LESSON} onDone={next} />}
+        {at === 2 && <Guided lesson={LESSON} onDone={next} />}
+        {at === 3 && <Questions key="slips" list={LESSON.slips} onDone={next} />}
+        {at === 4 && <Questions key="boards" list={LESSON.boards} isWhole onDone={next} />}
+        {at === 5 && <Recall lesson={LESSON} following={FOLLOWING} />}
+      </FootNote>
     </Card>
   )
 }

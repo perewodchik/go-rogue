@@ -1,9 +1,10 @@
 // Шаги 4 и 5: позиция и варианты ответа под буквами.
 // Дальше пускает только хороший ход, после него доска закрыта.
-import { Button, NoteBox } from '@tropa/ui'
+import { NoteBox } from '@tropa/ui'
 import { useMemo, useState } from 'react'
 import { LessonBoard } from '../FigureBoard.tsx'
 import { framesOf, nameOf, turnAfter } from '../positions.ts'
+import { Foot } from './Foot.tsx'
 import { type Answer, cornerView, optionsOf, type Question } from './line.ts'
 import styles from './CornersDraft.module.css'
 
@@ -26,7 +27,6 @@ export function Questions({ list, isWhole, onDone }: QuestionsProps) {
       question={list[at]!}
       count={`${at + 1} из ${list.length}`}
       isWhole={isWhole}
-      next={isLast ? 'Далее' : 'Следующая позиция'}
       onNext={isLast ? onDone : () => setAt(at + 1)}
     />
   )
@@ -36,10 +36,9 @@ interface AskProps {
   question: Question
   count: string
   isWhole?: boolean | undefined
-  next: string
   onNext(): void
 }
-function Ask({ question, count, isWhole, next, onNext }: AskProps) {
+function Ask({ question, count, isWhole, onNext }: AskProps) {
   const { setup, ask, answers, title } = question
   const [point, setPoint] = useState<string>()
   const [isSolved, setSolved] = useState(false)
@@ -83,12 +82,8 @@ function Ask({ question, count, isWhole, next, onNext }: AskProps) {
           )}
           {point && answer && <Reply point={point} answer={answer} />}
         </div>
-        {isSolved && (
-          <Button variant="primary" onClick={onNext}>
-            {next}
-          </Button>
-        )}
       </div>
+      <Foot onNext={isSolved ? onNext : undefined} />
     </div>
   )
 }

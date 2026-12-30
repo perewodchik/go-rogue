@@ -3,6 +3,7 @@ import { Button, NoteBox } from '@tropa/ui'
 import { useEffect, useMemo, useState } from 'react'
 import { LessonBoard } from '../FigureBoard.tsx'
 import { framesOf, nameOf, turnAfter } from '../positions.ts'
+import { Foot } from './Foot.tsx'
 import {
   canPlay,
   cornerView,
@@ -21,7 +22,6 @@ type Help = 'board' | 'words' | 'none'
 
 /** Чем кончился проход. Нет go: дальше идти некуда, кнопка погашена. */
 interface Ending {
-  label: string
   note: string
   go?: (() => void) | undefined
 }
@@ -146,12 +146,8 @@ function Round({ title, count, next, ...rules }: RoundProps) {
           )}
         </div>
         {isMine && !hasSpot && <Button onClick={round.askHelp}>Подсказать</Button>}
-        {isOver && (
-          <Button variant="primary" disabled={!ending.go} onClick={ending.go}>
-            {ending.label}
-          </Button>
-        )}
       </div>
+      <Foot onNext={isOver ? ending.go : undefined} />
     </div>
   )
 }
@@ -173,7 +169,6 @@ export function Guided({ lesson, onDone }: { lesson: LineLesson; onDone(): void 
       {...ROUNDS[at]!}
       count={`${at + 1} из ${ROUNDS.length}`}
       next={() => ({
-        label: 'Далее',
         note: isLast
           ? 'Весь вариант сыгран. Дальше соперник начнёт ошибаться.'
           : 'Готово. Ещё раз, но подсказок меньше.',
@@ -215,14 +210,10 @@ export function Recall({ lesson, following }: { lesson: LineLesson; following: F
         // Пройти заново не предлагаем: кружок шага вверху никуда не делся.
         if (done === TIMES)
           return {
-            label: following.go
-              ? `Занятие ${following.number}: ${following.title}`
-              : 'Следующее занятие скоро',
-            note: `Три раза без ошибок, занятие пройдено. Дальше занятие ${following.number}, «${following.title}».`,
+            note: `Три раза без ошибок, занятие пройдено. Дальше занятие ${following.number}, «${following.title}»${following.go ? '' : ', но оно ещё не готово'}.`,
             go: following.go,
           }
         return {
-          label: 'Следующий угол',
           note: isClean
             ? `Без ошибок. Осталось ещё ${TIMES - done}.`
             : 'Сыграно, но с подсказкой или ошибкой. Этот раз не в счёт, попробуйте в другом углу.',

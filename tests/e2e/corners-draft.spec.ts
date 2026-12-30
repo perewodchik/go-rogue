@@ -30,6 +30,8 @@ test('занятие проходят от первого хода до вари
   const press = (name: string) => main.getByRole('button', { name, exact: true }).click()
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('Подошли к 4-4')
 
+  // «Далее» стоит с самого начала, но до конца шага погашена.
+  await expect(main.getByRole('button', { name: 'Далее', exact: true })).toBeDisabled()
   await tap(page, 'O17')
   await expect(main.getByRole('status')).toContainText('O17: так и ответим')
   await press('Далее')
@@ -38,6 +40,7 @@ test('занятие проходят от первого хода до вари
   await main.getByRole('button', { name: 'R15: Толкнуть камень' }).click()
   await expect(main.getByText('Ходы: R15, Q14, O16')).toBeVisible()
   await press('Вернуться к варианту')
+  await expect(main.getByRole('button', { name: 'Далее', exact: true })).toBeDisabled()
   for (let i = 0; i < 4; i++) await press('Следующий ход')
   await expect(main.getByRole('button', { name: 'Следующий ход' })).toBeDisabled()
   await press('Далее')
@@ -70,14 +73,14 @@ test('занятие проходят от первого хода до вари
   await tap(page, 'Q17')
   await expect(main.getByRole('status')).toContainText('R16. Лучший ход')
   await expect(main.getByRole('group', { name: 'Варианты ответа' })).toBeHidden()
-  await press('Следующая позиция')
+  await press('Далее')
   await tap(page, 'R17')
-  await press('Следующая позиция')
+  await press('Далее')
   await tap(page, 'R11')
   await press('Далее')
 
   await tap(page, 'R15', [0, 0, 19])
-  await press('Следующая позиция')
+  await press('Далее')
   await tap(page, 'O17', [0, 0, 19])
   await press('Далее')
 
@@ -100,11 +103,11 @@ test('занятие проходят от первого хода до вари
     await expect(main.getByText(`${i + 1} из 3`)).toBeVisible()
     await expect(main.getByText(i % 2 ? 'Ходят белые.' : 'Ходят чёрные.')).toBeVisible()
     for (const point of points) await tap(page, point, corner)
-    if (i < 2) await press('Следующий угол')
+    if (i < 2) await press('Далее')
   }
   await expect(main.getByText(/Три раза без ошибок, занятие пройдено/)).toBeVisible()
   // Заново не зовём, а второго занятия пока нет.
-  await expect(main.getByRole('button', { name: 'Следующее занятие скоро' })).toBeDisabled()
+  await expect(main.getByRole('button', { name: 'Далее', exact: true })).toBeDisabled()
 })
 
 for (const [width, height] of [
