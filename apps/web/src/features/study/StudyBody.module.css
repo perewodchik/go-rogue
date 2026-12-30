@@ -67,4 +67,6 @@ body[data-keys] .board:focus {
   left: calc(-1 * var(--bleed));
   width: calc(var(--wide) + 2 * var(--bleed));
   height: calc(var(--tall) + var(--below));
+  /* Стола под доской нет, и тень легла бы на кнопки: видно одно дерево. */
+  clip-path: inset(var(--bleed) var(--bleed) calc(var(--below) - var(--bleed)) round 9px);
 }
