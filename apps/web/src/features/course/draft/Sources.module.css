@@ -1,0 +1,46 @@
+.open {
+  min-height: 44px;
+  color: var(--soft);
+  font-size: var(--t-ui);
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+
+.open:hover {
+  color: var(--ink);
+}
+
+.window {
+  width: min(640px, calc(100vw - 32px));
+  max-height: min(720px, calc(100dvh - 48px));
+  margin: auto;
+  padding: var(--s-24) var(--s-28) var(--s-28);
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--r-24);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.window::backdrop {
+  background: color-mix(in srgb, var(--ink), transparent 55%);
+}
+
+.window h3 {
+  margin-top: var(--s-20);
+  font: 800 var(--t-body) / 1.25 var(--font-text);
+}
+
+.window ul {
+  display: grid;
+  gap: var(--s-8);
+  margin: var(--s-8) 0 var(--s-20);
+  padding-left: var(--s-20);
+  font-size: var(--t-ui);
+}
+
+.window a {
+  color: inherit;
+  font-weight: 700;
+}

@@ -2,9 +2,8 @@
 import { Button } from '@tropa/ui'
 import { useMemo, useState } from 'react'
 import { LessonBoard } from '../FigureBoard.tsx'
-import { framesOf, nameOf } from '../positions.ts'
+import { framesOf, nameOf, turnAfter } from '../positions.ts'
 import { type Branch, cornerView, lettersAt, type LineLesson, openingOf } from './line.ts'
-import { ProofLine } from './Sources.tsx'
 import styles from './CornersDraft.module.css'
 
 const VIEW = cornerView(0)
@@ -32,6 +31,13 @@ function Trunk({ lesson, at, onStep, onBranch, onDone }: TrunkProps) {
   const letters = useMemo(() => lettersAt(lesson, at), [lesson, at])
   const here = branches.filter((own) => own.at === at)
   const move = moves[at - 1]
+  const before = [lesson.setup, ...moves.slice(0, at).map(({ point }) => point)].join(' ')
+  // Ход варианта можно поставить и на доске, буква открывает ветку.
+  const pick = (name: string) => {
+    if (name === moves[at]?.point) return onStep(at + 1)
+    const found = here.find((own) => firstOf(own) === name)
+    if (found) onBranch(found)
+  }
   const isLast = at === moves.length
   return (
     <div className={styles['row']}>
@@ -42,45 +48,37 @@ function Trunk({ lesson, at, onStep, onBranch, onDone }: TrunkProps) {
         shown={VIEW}
         letters={letters}
         label={`Вариант, ход ${at} из ${moves.length}`}
-        onPick={(point) => {
-          const found = here.find((own) => firstOf(own) === nameOf(point))
-          if (found) onBranch(found)
-        }}
+        onPick={(point) => pick(nameOf(point))}
+        aim={(name) => (name === moves[at]?.point || letters[name] ? turnAfter(before) : null)}
       />
       <div className={styles['side']}>
-        <div className={styles['speech']} role="status">
-          <h3>{move ? `Ход ${at} из ${moves.length}: ${move.point}` : 'Что на доске'}</h3>
-          <p>{move ? move.why : lesson.start}</p>
-          {move && <ProofLine proof={move.proof} />}
+        <div className={styles['content']}>
+          <div className={styles['speech']} role="status">
+            <h3>{move ? `Ход ${at} из ${moves.length}: ${move.point}` : 'Что на доске'}</h3>
+            <p>{move ? move.why : lesson.start}</p>
+          </div>
+          {here.length > 0 && (
+            <section>
+              <h4>Можно и по-другому</h4>
+              <ul className={styles['branches']}>
+                {here.map((own) => (
+                  <li key={own.moves}>
+                    <button type="button" onClick={() => onBranch(own)}>
+                      <b>{letters[firstOf(own)]}</b> {firstOf(own)}: {own.title}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
-        <div className={styles['buttons']}>
-          <Button disabled={!at} onClick={() => onStep(at - 1)}>
-            Назад
-          </Button>
-          <Button variant="primary" disabled={isLast} onClick={() => onStep(at + 1)}>
-            Следующий ход
-          </Button>
-        </div>
-        {here.length > 0 && (
-          <section>
-            <h4>Можно и по-другому</h4>
-            <ul className={styles['branches']}>
-              {here.map((own) => (
-                <li key={own.moves}>
-                  <button type="button" onClick={() => onBranch(own)}>
-                    <b>{letters[firstOf(own)]}</b> {firstOf(own)}: {own.title}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
         {/* Не на месте «Следующего хода»: лишнее нажатие не уводит с разбора. */}
         {isLast && (
           <Button variant="primary" onClick={onDone}>
             Далее
           </Button>
         )}
+        <Walk at={at} first={0} last={moves.length} onStep={onStep} />
       </div>
     </div>
   )
@@ -96,28 +94,37 @@ function BranchView({ lesson, branch, onBack }: { lesson: LineLesson; branch: Br
     <div className={styles['row']}>
       <LessonBoard frames={frames} at={at} setup={setup} shown={VIEW} label={branch.title} />
       <div className={styles['side']}>
-        <div className={styles['speech']}>
-          <h3>
-            {firstOf(branch)}: {branch.title}
-          </h3>
-          {count > 1 && <p>Ходы: {branch.moves.split(' ').join(', ')}</p>}
-          <p>{branch.text}</p>
-          <ProofLine proof={branch.proof} />
-        </div>
-        {count > 1 && (
-          <div className={styles['buttons']}>
-            <Button disabled={at === 1} onClick={() => setAt(at - 1)}>
-              Назад
-            </Button>
-            <Button variant="primary" disabled={at === count} onClick={() => setAt(at + 1)}>
-              Следующий ход
-            </Button>
+        <div className={styles['content']}>
+          <div className={styles['speech']}>
+            <h3>
+              {firstOf(branch)}: {branch.title}
+            </h3>
+            {count > 1 && <p>Ходы: {branch.moves.split(' ').join(', ')}</p>}
+            <p>{branch.text}</p>
           </div>
-        )}
+        </div>
         <Button variant={at === count ? 'primary' : 'secondary'} onClick={onBack}>
           Вернуться к варианту
         </Button>
+        {count > 1 && <Walk at={at} first={1} last={count} onStep={setAt} />}
       </div>
     </div>
   )
 }
+
+interface WalkProps {
+  at: number
+  first: number
+  last: number
+  onStep(at: number): void
+}
+const Walk = ({ at, first, last, onStep }: WalkProps) => (
+  <div className={styles['buttons']}>
+    <Button disabled={at === first} onClick={() => onStep(at - 1)}>
+      Назад
+    </Button>
+    <Button variant="primary" disabled={at === last} onClick={() => onStep(at + 1)}>
+      Следующий ход
+    </Button>
+  </div>
+)

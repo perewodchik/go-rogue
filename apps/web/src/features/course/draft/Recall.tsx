@@ -19,6 +19,13 @@ import styles from './CornersDraft.module.css'
 const PAUSE = 700
 type Help = 'board' | 'words' | 'none'
 
+/** Чем кончился проход. Нет go: дальше идти некуда, кнопка погашена. */
+interface Ending {
+  label: string
+  note: string
+  go?: (() => void) | undefined
+}
+
 interface RoundProps {
   lesson: LineLesson
   title: string
@@ -29,7 +36,7 @@ interface RoundProps {
   help: Help
   turn?: Turn
   isSwapped?: boolean
-  next(isClean: boolean): { label: string; note: string; go(): void }
+  next(isClean: boolean): Ending
 }
 
 /** Ход партии: где стоим, что ответили на ошибку, сколько раз ошиблись. */
@@ -84,7 +91,8 @@ function useRound({
   return {
     ...{ setup, line, at, pick, askHelp, reply, isOver, isMine, hasSpot },
     isClean: slips === 0,
-    color: turnAfter(before) === 'B' ? 'чёрные' : 'белые',
+    color: turnAfter(before),
+    aim: (name: string) => (isMine && canPlay(before, name) ? turnAfter(before) : null),
     hint: isMine && (help !== 'none' || isHelped) ? moves[at]!.hint : '',
   }
 }
@@ -93,6 +101,7 @@ function Round({ title, count, next, ...rules }: RoundProps) {
   const round = useRound(rules)
   const { setup, line, at, isOver, isMine, hasSpot, reply, hint } = round
   const { turn = 0 } = rules
+  const ending = next(round.isClean)
   const frames = useMemo(() => framesOf(setup, line.join(' ')), [setup, line])
   const view = useMemo(() => cornerView(turn), [turn])
   const letters = useMemo(() => ({ ...(hasSpot && { [line[at]!]: '?' }) }), [hasSpot, line, at])
@@ -107,42 +116,43 @@ function Round({ title, count, next, ...rules }: RoundProps) {
         label={`${title}. Ход ${at} из ${line.length}`}
         isAsked={!isOver}
         onPick={round.pick}
+        aim={round.aim}
       />
       <div className={styles['side']}>
-        <p className={styles['count']}>{count}</p>
-        <h3>{title}</h3>
-        {isOver ? (
-          <Outcome {...next(round.isClean)} />
-        ) : (
-          <>
-            <p role="status">
-              {isMine ? `Ходят ${round.color}.` : at ? 'Соперник отвечает…' : 'Первый ход поставим сами.'}
-            </p>
-            {hint && (
-              <p>
-                {hasSpot && <b>{line[at]}: </b>}
-                {hint}
+        <div className={styles['content']}>
+          <p className={styles['count']}>{count}</p>
+          <h3>{title}</h3>
+          {isOver ? (
+            <NoteBox tone="ok" role="status">
+              {ending.note}
+            </NoteBox>
+          ) : (
+            <>
+              <p role="status">
+                {isMine
+                  ? `Ходят ${round.color === 'B' ? 'чёрные' : 'белые'}.`
+                  : at
+                    ? 'Соперник отвечает…'
+                    : 'Первый ход поставим сами.'}
               </p>
-            )}
-            {reply && <NoteBox>{reply}</NoteBox>}
-            {isMine && !hasSpot && <Button onClick={round.askHelp}>Подсказать</Button>}
-          </>
+              {hint && (
+                <p>
+                  {hasSpot && <b>{line[at]}: </b>}
+                  {hint}
+                </p>
+              )}
+              {reply && <NoteBox>{reply}</NoteBox>}
+            </>
+          )}
+        </div>
+        {isMine && !hasSpot && <Button onClick={round.askHelp}>Подсказать</Button>}
+        {isOver && (
+          <Button variant="primary" disabled={!ending.go} onClick={ending.go}>
+            {ending.label}
+          </Button>
         )}
       </div>
     </div>
-  )
-}
-
-function Outcome({ label, note, go }: { label: string; note: string; go(): void }) {
-  return (
-    <>
-      <NoteBox tone="ok" role="status">
-        {note}
-      </NoteBox>
-      <Button variant="primary" onClick={go}>
-        {label}
-      </Button>
-    </>
   )
 }
 
@@ -163,7 +173,7 @@ export function Guided({ lesson, onDone }: { lesson: LineLesson; onDone(): void 
       {...ROUNDS[at]!}
       count={`${at + 1} из ${ROUNDS.length}`}
       next={() => ({
-        label: isLast ? 'Далее' : 'Сыграть ещё раз',
+        label: 'Далее',
         note: isLast
           ? 'Весь вариант сыгран. Дальше соперник начнёт ошибаться.'
           : 'Готово. Ещё раз, но подсказок меньше.',
@@ -179,8 +189,15 @@ const TURNS: readonly Turn[] = [3, 5, 2, 4, 1, 6, 7]
 /** Столько раз вариант играют без ошибок и подсказок, чтобы занятие засчиталось. */
 const TIMES = 3
 
+/** Занятие после этого. Нет go: его ещё не написали. */
+export interface Following {
+  number: number
+  title: string
+  go?(): void
+}
+
 /** Шаг 6: весь вариант в разных углах. Проход с ошибкой или подсказкой не в счёт. */
-export function Recall({ lesson }: { lesson: LineLesson }) {
+export function Recall({ lesson, following }: { lesson: LineLesson; following: Following }) {
   const [round, setRound] = useState(0)
   const [clean, setClean] = useState(0)
   return (
@@ -195,16 +212,22 @@ export function Recall({ lesson }: { lesson: LineLesson }) {
       isSwapped={round % 2 === 0}
       next={(isClean) => {
         const done = clean + Number(isClean)
-        const isEnough = done === TIMES
+        // Пройти заново не предлагаем: кружок шага вверху никуда не делся.
+        if (done === TIMES)
+          return {
+            label: following.go
+              ? `Занятие ${following.number}: ${following.title}`
+              : 'Следующее занятие скоро',
+            note: `Три раза без ошибок, занятие пройдено. Дальше занятие ${following.number}, «${following.title}».`,
+            go: following.go,
+          }
         return {
-          label: isEnough ? 'Пройти ещё раз' : 'Следующий угол',
-          note: isEnough
-            ? 'Три раза без ошибок, занятие пройдено. В готовом курсе вариант вернётся завтра, потом через 3 и через 7 дней.'
-            : isClean
-              ? `Без ошибок. Осталось ещё ${TIMES - done}.`
-              : 'Сыграно, но с подсказкой или ошибкой. Этот раз не в счёт, попробуйте в другом углу.',
+          label: 'Следующий угол',
+          note: isClean
+            ? `Без ошибок. Осталось ещё ${TIMES - done}.`
+            : 'Сыграно, но с подсказкой или ошибкой. Этот раз не в счёт, попробуйте в другом углу.',
           go: () => {
-            setClean(isEnough ? 0 : done)
+            setClean(done)
             setRound(round + 1)
           },
         }

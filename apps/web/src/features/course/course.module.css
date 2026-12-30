@@ -157,6 +157,10 @@
   aspect-ratio: 1;
 }
 
+.aimed {
+  cursor: pointer;
+}
+
 .canvas {
   width: 100%;
   height: 100%;

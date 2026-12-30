@@ -6,7 +6,7 @@ import { useMemo, useState } from 'react'
 import styles from './course.module.css'
 import { LessonBoard } from './FigureBoard.tsx'
 import type { Grade, Task } from './lessons/index.ts'
-import { framesOf, nameOf, toPoint } from './positions.ts'
+import { type Frame, framesOf, nameOf, toPoint, turnAfter } from './positions.ts'
 
 const LETTERS = ['A', 'B', 'C']
 const VERDICTS = { good: 'good', fine: 'last', weak: 'cross' } as const
@@ -36,6 +36,12 @@ function findSymmetricAnswer(
   return -1
 }
 
+/** Какой это ответ: сам пункт или такой же по симметрии. */
+function findAnswer(base: Frame, answers: Task['answers'], point: Point): number {
+  const direct = answers.findIndex((own) => toPoint(own.point) === point)
+  return direct < 0 ? findSymmetricAnswer(base, answers, point) : direct
+}
+
 interface PracticeProps {
   tasks: Task[]
   /** Ответили на последнюю позицию. */
@@ -61,10 +67,8 @@ export function Practice({ tasks, onDone }: PracticeProps) {
     if (at + 1 === tasks.length) onDone()
   }
   const pick = (point: string) => {
-    const direct = task.answers.findIndex((own) => toPoint(own.point) === point)
-    if (direct >= 0) return choose(direct)
-    const sym = findSymmetricAnswer(base, task.answers, point)
-    if (sym >= 0) choose(sym, nameOf(point))
+    const found = findAnswer(base, task.answers, point)
+    if (found >= 0) choose(found, nameOf(point))
   }
   const next = () => {
     setAt((at + 1) % tasks.length)
@@ -81,6 +85,7 @@ export function Practice({ tasks, onDone }: PracticeProps) {
         letters={letters}
         isAsked={!answer}
         onPick={pick}
+        aim={(name) => (findAnswer(base, task.answers, toPoint(name)) < 0 ? null : turnAfter(task.setup))}
         {...(answer && { verdict: VERDICTS[answer.grade] })}
       />
       <div className={styles['practice']}>

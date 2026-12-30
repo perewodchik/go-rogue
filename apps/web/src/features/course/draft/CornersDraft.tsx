@@ -4,9 +4,9 @@ import { Card, StepDots } from '@tropa/ui'
 import { useRef, useState } from 'react'
 import { APPROACH_44 as LESSON } from './approach.ts'
 import { Explore } from './Explore.tsx'
-import { Guided, Recall } from './Recall.tsx'
+import { type Following, Guided, Recall } from './Recall.tsx'
 import { Questions } from './Questions.tsx'
-import { Sources } from './Sources.tsx'
+import { type Claim, Sources } from './Sources.tsx'
 import { TryFirst } from './TryFirst.tsx'
 import styles from './CornersDraft.module.css'
 
@@ -32,34 +32,47 @@ export default function CornersDraft() {
   const next = () => go(at + 1)
   const step = STEPS[at]!
   return (
-    <div className={styles['lesson']}>
-      <p className={styles['note']}>
-        Черновик курса «Углы», занятие 1 из 7. На полке курсов его нет, пройденное не запоминается.
-      </p>
-      <Card>
-        <header ref={head} className={styles['head']}>
-          <h1>{LESSON.title}</h1>
-          <StepDots
-            label={`Шаг ${at + 1} из ${STEPS.length}`}
-            at={at}
-            count={STEPS.length}
-            walk={{ reach, labelOf: (i) => `Шаг ${i + 1}: ${STEPS[i]!.title}`, go }}
-          />
-        </header>
+    <Card className={styles['lesson']}>
+      <header ref={head} className={styles['head']}>
+        <h1>{LESSON.title}</h1>
+        <StepDots
+          label={`Шаг ${at + 1} из ${STEPS.length}`}
+          at={at}
+          count={STEPS.length}
+          walk={{ reach, labelOf: (i) => `Шаг ${i + 1}: ${STEPS[i]!.title}`, go }}
+        />
         <div className={styles['step']}>
           <h2>
             {at + 1}. {step.title}
           </h2>
           <p>{step.about}</p>
         </div>
-        {at === 0 && <TryFirst lesson={LESSON} onDone={next} />}
-        {at === 1 && <Explore lesson={LESSON} onDone={next} />}
-        {at === 2 && <Guided lesson={LESSON} onDone={next} />}
-        {at === 3 && <Questions key="slips" list={LESSON.slips} onDone={next} />}
-        {at === 4 && <Questions key="boards" list={LESSON.boards} isWhole onDone={next} />}
-        {at === 5 && <Recall lesson={LESSON} />}
-        <Sources lesson={LESSON} />
-      </Card>
-    </div>
+      </header>
+      {at === 0 && <TryFirst lesson={LESSON} onDone={next} />}
+      {at === 1 && <Explore lesson={LESSON} onDone={next} />}
+      {at === 2 && <Guided lesson={LESSON} onDone={next} />}
+      {at === 3 && <Questions key="slips" list={LESSON.slips} onDone={next} />}
+      {at === 4 && <Questions key="boards" list={LESSON.boards} isWhole onDone={next} />}
+      {at === 5 && <Recall lesson={LESSON} following={FOLLOWING} />}
+      <footer className={styles['foot']}>
+        <Sources lesson={LESSON} claims={claimsAt(at)} />
+        <p>Черновик, занятие 1 из 7</p>
+      </footer>
+    </Card>
   )
+}
+
+/** Второго занятия ещё нет: когда появится, сюда встанет переход на него. */
+const FOLLOWING: Following = { number: 2, title: 'Вошли на 3-3' }
+
+/** На чём держатся мысли этого шага. */
+function claimsAt(step: number): Claim[] {
+  const { moves, branches, slips, boards } = LESSON
+  if (step === 1)
+    return [
+      ...moves.map(({ point, proof }) => ({ name: point, proof })),
+      ...branches.map(({ moves, title, proof }) => ({ name: `${moves.split(' ')[0]}, ${title}`, proof })),
+    ]
+  const list = step === 3 ? slips : step === 4 ? boards : []
+  return list.map(({ title, proof }) => ({ name: title, proof }))
 }

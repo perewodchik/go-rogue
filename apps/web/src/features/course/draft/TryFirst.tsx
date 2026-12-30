@@ -2,7 +2,7 @@
 import { Button, NoteBox } from '@tropa/ui'
 import { useMemo, useState } from 'react'
 import { LessonBoard } from '../FigureBoard.tsx'
-import { framesOf, nameOf } from '../positions.ts'
+import { framesOf, nameOf, turnAfter } from '../positions.ts'
 import { canPlay, cornerView, judge, type LineLesson } from './line.ts'
 import styles from './CornersDraft.module.css'
 
@@ -28,25 +28,28 @@ export function TryFirst({ lesson, onDone }: { lesson: LineLesson; onDone(): voi
         shown={VIEW}
         label="Чёрные подошли к вашему углу"
         isAsked={!point}
+        aim={(name) => (!point && canPlay(setup, name) ? turnAfter(setup) : null)}
         onPick={(picked) => {
           const name = nameOf(picked)
           if (!point && canPlay(setup, name)) setPoint(name)
         }}
       />
       <div className={styles['side']}>
-        <h3>Вы играете белыми. К вашему углу подошли. Куда пойдёте?</h3>
-        {point ? (
-          <>
+        <div className={styles['content']}>
+          <h3>Вы играете белыми. К вашему углу подошли. Куда пойдёте?</h3>
+          {point ? (
             <NoteBox role="status">{reply(lesson, point)}</NoteBox>
-            <Button variant="primary" onClick={onDone}>
-              Далее
-            </Button>
-          </>
-        ) : (
-          <>
-            <p>Нажмите на доску.</p>
-            <p className={styles['hint']}>{lesson.lead}</p>
-          </>
+          ) : (
+            <>
+              <p>Нажмите на доску.</p>
+              <p className={styles['hint']}>{lesson.lead}</p>
+            </>
+          )}
+        </div>
+        {point && (
+          <Button variant="primary" onClick={onDone}>
+            Далее
+          </Button>
         )}
       </div>
     </div>

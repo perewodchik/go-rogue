@@ -36,7 +36,7 @@ test('занятие проходят от первого хода до вари
 
   await press('Следующий ход')
   await main.getByRole('button', { name: 'R15: Толкнуть камень' }).click()
-  await expect(main.getByText('38 Basic Joseki, Косуги и Дэвис, с. 151–153')).toBeVisible()
+  await expect(main.getByText('Ходы: R15, Q14, O16')).toBeVisible()
   await press('Вернуться к варианту')
   for (let i = 0; i < 4; i++) await press('Следующий ход')
   await expect(main.getByRole('button', { name: 'Следующий ход' })).toBeDisabled()
@@ -47,12 +47,12 @@ test('занятие проходят от первого хода до вари
   await tap(page, 'O17')
   await expect(main.getByText('Займите главный пункт угла, 3-3.', { exact: false })).toBeVisible()
   await tap(page, 'R17')
-  await press('Сыграть ещё раз')
+  await press('Далее')
   await expect(main.getByText(/Скользните в угол/)).toBeVisible()
   await tap(page, 'S16')
   await expect(main.getByText(/Встаньте на стороне/)).toBeVisible()
   await tap(page, 'R11')
-  await press('Сыграть ещё раз')
+  await press('Далее')
   await expect(main.getByText('Ходят белые.')).toBeVisible()
   await tap(page, 'O16')
   await expect(main.getByText(/O16: так тоже можно, это «Ответить на линию выше»/)).toBeVisible()
@@ -103,8 +103,8 @@ test('занятие проходят от первого хода до вари
     if (i < 2) await press('Следующий угол')
   }
   await expect(main.getByText(/Три раза без ошибок, занятие пройдено/)).toBeVisible()
-  await press('Пройти ещё раз')
-  await expect(main.getByText('1 из 3')).toBeVisible()
+  // Заново не зовём, а второго занятия пока нет.
+  await expect(main.getByRole('button', { name: 'Следующее занятие скоро' })).toBeDisabled()
 })
 
 for (const [width, height] of [
@@ -121,7 +121,7 @@ for (const [width, height] of [
     expect(await main.evaluate((element) => element.scrollWidth - element.clientWidth)).toBe(0)
   })
 
-test('на телефоне кнопки разбора равны, «Далее» не на месте «Следующего хода», источники свёрнуты', async ({
+test('на телефоне кнопки разбора равны, «Далее» не на месте «Следующего хода», источники в окне', async ({
   open,
   page,
 }) => {
@@ -141,6 +141,44 @@ test('на телефоне кнопки разбора равны, «Далее
 
   const source = main.getByRole('link', { name: 'Joseki Choice' })
   await expect(source).toBeHidden()
-  await main.getByText('Откуда это').click()
+  await button('Источники').click()
   await expect(source).toBeVisible()
+  await expect(main.getByText('38 Basic Joseki, Косуги и Дэвис, с. 151–153')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(source).toBeHidden()
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('Подошли к 4-4')
+})
+
+test('на компьютере занятие видно целиком, а под мышкой виден камень там, куда можно сходить', async ({
+  open,
+  page,
+}) => {
+  await page.setViewportSize({ width: 1629, height: 803 })
+  await open({ hash: 'dev/corners' })
+  const main = page.getByRole('main')
+  const button = (name: string) => main.getByRole('button', { name, exact: true })
+  const board = main
+    .locator('[class*=board]')
+    .filter({ has: page.getByRole('img') })
+    .first()
+  const source = async () => {
+    const box = (await button('Источники').boundingBox())!
+    return box.y + box.height
+  }
+  await expect(board).toHaveCSS('cursor', 'auto')
+  const { x, y, width } = (await board.boundingBox())!
+  await page.mouse.move(x + width * 0.3, y + width * 0.6)
+  await expect(board).toHaveCSS('cursor', 'pointer')
+  await page.mouse.move(x - 20, y)
+  await expect(board).toHaveCSS('cursor', 'auto')
+
+  const bottom = await source()
+  expect(bottom).toBeLessThan(803)
+  await tap(page, 'O17')
+  await button('Далее').click()
+  // Слова разной длины, а низ карточки стоит на месте.
+  for (let i = 0; i < 5; i++) {
+    await button('Следующий ход').click()
+    expect(await source()).toBeCloseTo(bottom, 0)
+  }
 })

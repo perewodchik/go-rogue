@@ -1,12 +1,13 @@
 // Рисунок занятия: доска, подпись и ходы, которые можно показать.
 import { type BoardView, type Mark, type View, wholeBoard } from '@tropa/board'
 import { useI18n } from '@tropa/i18n'
-import { Icon, type IconName } from '@tropa/ui'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { PlainBoard, type Study, StudyButton, studyOf } from '../../table/index.ts'
+import { cx, Icon, type IconName } from '@tropa/ui'
+import type { Color } from '@tropa/go'
+import { type PointerEvent, useEffect, useMemo, useRef, useState } from 'react'
+import { PlainBoard, type Study, StudyButton, studyOf, useIsPhone } from '../../table/index.ts'
 import styles from './course.module.css'
 import type { Figure } from './lessons/index.ts'
-import { type Frame, framesOf, lastPoint, toPoint, turnAfter } from './positions.ts'
+import { type Frame, framesOf, lastPoint, nameOf, toPoint, turnAfter } from './positions.ts'
 
 /** Столько ход стоит на доске, пока не появится следующий. */
 const PAUSE = 1100
@@ -82,6 +83,27 @@ interface LessonBoardProps {
   /** Какую часть доски показать. Нет: всю. */
   shown?: View
   onPick?(point: string): void
+  /** Каким цветом сюда можно сходить. Нет: нельзя, и камень под курсором не покажется. */
+  aim?(name: string): Color | null
+}
+
+/** Полупрозрачный камень под мышкой там, куда можно нажать. Пальцу он не нужен. */
+function useAim(view: BoardView | null, aim: LessonBoardProps['aim']) {
+  const [canPress, setCanPress] = useState(false)
+  const leave = () => {
+    view?.ghost(null)
+    setCanPress(false)
+  }
+  const move = ({ pointerType, target, currentTarget, clientX, clientY }: PointerEvent<HTMLElement>) => {
+    if (pointerType !== 'mouse') return
+    // Кнопка анализа лежит на доске, но доской не считается.
+    const isButton = target !== currentTarget && (target as Element).closest('button')
+    const point = isButton ? null : view?.pick(clientX, clientY)
+    const color = (point && aim?.(nameOf(point))) || null
+    view?.ghost(color && point ? point : null, color ?? 'B')
+    setCanPress(!!color)
+  }
+  return { canPress, leave, move }
 }
 
 function studied({ frames, at, setup, label, letters, isAsked }: LessonBoardProps): Study {
@@ -100,7 +122,10 @@ function studied({ frames, at, setup, label, letters, isAsked }: LessonBoardProp
 export function LessonBoard(props: LessonBoardProps) {
   const { frames, at, setup, label, letters, verdict, shown: part = WHOLE, onPick } = props
   const [view, setView] = useState<BoardView | null>(null)
+  // Тень не обрезана по краям, а на телефоне не шире полей страницы.
+  const isPhone = useIsPhone()
   const shown = useRef<Frame>(undefined)
+  const { canPress, leave, move } = useAim(view, props.aim)
   useEffect(() => view?.setView(part), [view, part])
   useEffect(() => {
     if (!view) return
@@ -140,14 +165,17 @@ export function LessonBoard(props: LessonBoardProps) {
   }, [view, frames, at, setup, letters, verdict])
   return (
     <div
-      className={styles['board']}
+      className={cx(styles['board'], canPress && styles['aimed'])}
+      onPointerMove={move}
+      onPointerLeave={leave}
       onClick={({ clientX, clientY }) => {
         const point = view?.pick(clientX, clientY)
+        leave()
         if (point) onPick?.(point)
       }}
     >
       <div role="img" aria-label={label} className={styles['canvas']}>
-        <PlainBoard ref={setView} className={styles['canvas']} coords pad={28} />
+        <PlainBoard ref={setView} className={styles['canvas']} coords pad={isPhone ? 28 : 48} />
       </div>
       <StudyButton study={() => studied(props)} />
     </div>

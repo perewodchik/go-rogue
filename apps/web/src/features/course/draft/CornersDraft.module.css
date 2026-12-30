@@ -1,42 +1,62 @@
+/*
+ * Доска слева во всю высоту окна, справа занятие: заголовок, слова, кнопки у нижнего края.
+ * На телефоне подряд: заголовок, доска, слова.
+ */
 .lesson {
-  display: grid;
-  gap: var(--s-20);
-}
+  --board: clamp(320px, calc(100dvh - 310px), 680px);
 
-.note,
-.count,
-.hint {
-  color: var(--soft);
-  font-size: var(--t-ui);
+  display: grid;
+  grid-template-areas:
+    'board head'
+    'board side'
+    'board foot';
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: min(var(--board), 50%) minmax(0, 1fr);
+  gap: 0 var(--s-40);
+  max-width: max(1224px, calc(var(--board) + 660px));
+  margin-inline: auto;
 }
 
 .head {
   scroll-margin-top: 130px;
-  display: flex;
-  flex-wrap: wrap;
+  grid-area: head;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--s-8) var(--s-20);
+  gap: var(--s-10) var(--s-20);
+  padding-bottom: var(--s-16);
+  border-bottom: 2px solid var(--line);
+}
+
+.head h1 {
+  font-size: var(--t-title-l);
+  line-height: 1.15;
 }
 
 .step {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 var(--s-14);
-  margin: var(--s-10) 0 var(--s-14);
+  grid-column: 1 / -1;
 }
 
-.step p {
+.step h2 {
+  font: 800 var(--t-lead) / 1.3 var(--font-text);
+}
+
+.step p,
+.count,
+.hint,
+.foot {
   color: var(--soft);
+  font-size: var(--t-ui);
 }
 
-/* Доска слева, слова справа. На узком экране доска сверху. Доска целиком помещается в окно. */
+/* Доска и слова встают в сетку карточки. */
 .row {
-  display: grid;
-  grid-template-columns: clamp(380px, calc(100dvh - 400px), 600px) minmax(0, 1fr);
-  align-items: start;
-  gap: var(--s-32);
+  display: contents;
+}
+
+.row > :first-child {
+  grid-area: board;
+  align-self: start;
 }
 
 .side {
@@ -47,11 +67,23 @@
   --secondary-weight: 800;
   --secondary-lift: 0 var(--lift-5) 0 var(--line);
 
-  display: grid;
-  justify-items: start;
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--s-16);
-  max-width: 560px;
+  padding-top: var(--s-20);
   line-height: 1.5;
+}
+
+/* Забирает всю свободную высоту: кнопки стоят у нижнего края и от длины слов не прыгают. */
+.content {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-12);
+  width: 100%;
 }
 
 .side h3 {
@@ -63,12 +95,13 @@
   width: 100%;
 }
 
-/* Слова у ходов разной длины: кнопки под ними не прыгают. */
+.side h4 {
+  margin: 0;
+}
+
 .speech {
   display: grid;
-  align-content: start;
-  gap: var(--s-10);
-  min-height: 200px;
+  gap: var(--s-8);
 }
 
 .buttons {
@@ -90,21 +123,21 @@
 }
 
 .branches {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--s-8);
-  margin: var(--s-10) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-6);
+  margin: var(--s-8) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .branches button {
-  width: 100%;
-  height: 100%;
-  min-height: 44px;
-  padding: var(--s-8) var(--s-14);
+  min-height: 38px;
+  padding: var(--s-6) var(--s-14);
   border-radius: var(--r-12);
   background: var(--paper2);
+  font-size: var(--t-ui);
+  line-height: 1.3;
   text-align: left;
 }
 
@@ -123,6 +156,11 @@
   font-weight: 700;
 }
 
+.options button:hover,
+.branches button:hover {
+  background: var(--line);
+}
+
 .options button[aria-pressed='true'] {
   box-shadow: inset 0 0 0 var(--ring-2) var(--soft);
 }
@@ -133,54 +171,53 @@
   color: var(--accent);
 }
 
-.proof {
+.foot {
+  grid-area: foot;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-2) var(--s-14);
-  color: var(--soft);
-  font-size: var(--t-small);
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--s-20);
+  margin-top: var(--s-16);
 }
 
-.proof a,
-.sources a {
-  color: inherit;
-  font-weight: 700;
+@media (max-width: 1239px) {
+  .lesson {
+    column-gap: var(--s-28);
+  }
+
+  .head h1 {
+    font-size: var(--t-title-m);
+  }
 }
 
-.from {
-  scroll-margin: 130px 0 110px;
-  margin-top: var(--s-20);
-}
-
-.from summary {
-  width: fit-content;
-  padding: var(--s-12) 0;
-  color: var(--soft);
-  font-size: var(--t-ui);
-  cursor: pointer;
-}
-
-.sources {
-  display: grid;
-  gap: var(--s-8);
-  max-width: 760px;
-  margin: var(--s-4) 0 0;
-  padding-left: var(--s-20);
-  line-height: 1.5;
-}
-
-@media (max-width: 980px) {
-  .row {
+@media (max-width: 760px) {
+  .lesson {
+    grid-template-areas: 'head' 'board' 'side' 'foot';
+    grid-template-rows: none;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--s-20);
+    row-gap: var(--s-16);
+  }
+
+  .head {
+    padding: 0;
+    border: 0;
+  }
+
+  /* Палец крупнее мыши. */
+  .branches li,
+  .branches button {
+    width: 100%;
+    min-height: 44px;
   }
 
   .row > :first-child {
+    justify-self: center;
     width: min(100%, 520px);
   }
 
-  .speech {
-    min-height: 0;
+  .side {
+    padding: 0;
   }
 
   /* Кнопки сразу под доской: длина слов их не двигает. */
@@ -192,10 +229,8 @@
   .side > button {
     width: 100%;
   }
-}
 
-@media (max-width: 760px) {
-  .branches {
-    grid-template-columns: 1fr;
+  .foot {
+    margin: 0;
   }
 }
