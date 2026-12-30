@@ -53,8 +53,8 @@ test('перед партией соперник говорит, а потом �
   expect((await savedIn(page))['done']).toHaveProperty(['talk-goro2'], 1)
 })
 
-test('Х-3 партия на полной доске доходит до подсчёта, Аои ставит подпись', async ({ open }) => {
-  const step = added.find(({ id }) => id === 'aoi')!
+test('Х-3 партия на полной доске доходит до подсчёта, Кэй ставит подпись', async ({ open }) => {
+  const step = added.find(({ id }) => id === 'kei4')!
   // Доска поделена стенами, белые только что спасовали, в белой территории мёртвый чёрный камень.
   const walls = [...'abcdefghijklmnopqrs'].flatMap((row) =>
     [...'behklor'].map((column) => ({ c: column < 'l' ? 'B' : 'W', p: `${column}${row}` })),
@@ -62,7 +62,7 @@ test('Х-3 партия на полной доске доходит до под�
   const D = { ...step, scene: 'school', theme: 'school' }
   const game = { D, ho: 0, help: null, log: [...walls, { c: 'B', p: 'pd' }, { c: 'W', p: null }] }
   const page = await open({
-    state: { ...stateBefore('aoi'), beat: { aoi: { w: 1, l: 0 } }, open: { aoi: game } },
+    state: { ...stateBefore('kei4'), beat: { kei4: { w: 1, l: 0 } }, open: { kei4: game } },
     hurry: 8,
   })
   await page.getByRole('button', { name: RESUME }).first().click()
@@ -71,9 +71,9 @@ test('Х-3 партия на полной доске доходит до под�
   await table.pass()
   // Чёрным 11 линий по 19, белым 8 линий и коми.
   await expect(table.sheet.getByRole('row').nth(1)).toHaveText(/Вы.*209$/)
-  await expect(table.sheet.getByRole('row').nth(2)).toHaveText(/Аои.*158,5$/)
+  await expect(table.sheet.getByRole('row').nth(2)).toHaveText(/Кэй.*158,5$/)
   await table.button('Всё верно').click()
-  await expect(table.sheet.getByRole('heading', { name: 'Аои ставит подпись' })).toBeVisible()
+  await expect(table.sheet.getByRole('heading', { name: 'Кэй ставит подпись' })).toBeVisible()
   await table.button('Дальше').click()
   await expect(page.getByText('Подпись получена, ворота открыты.')).toBeVisible()
 })

@@ -42,6 +42,7 @@ export { chime, getSettings, knock, setSetting, useSettings } from './settings.t
 export * from './skills/index.ts'
 export { isNightNow, themeNow, trailTheme, useIsNight } from './tone.ts'
 export {
+  bossOf,
   branchStatus,
   canSkip,
   currentDistrict,

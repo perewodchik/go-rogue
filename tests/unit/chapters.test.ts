@@ -19,7 +19,7 @@ import { isAdded } from '../support/added.ts'
 const chapters = [
   { id: 'temple', boss: 'enso' },
   { id: 'port', boss: 'zheng' },
-  { id: 'school', boss: 'aoi' },
+  { id: 'school', boss: 'kei' },
   { id: 'salon', boss: 'shizuka' },
   { id: 'hall', boss: 'arata' },
 ] as const
@@ -47,6 +47,14 @@ test('перед каждой партией соперник говорит, и
       expect(talk, id).toMatchObject({ place })
       expect(talk.lines.filter((line) => 'ask' in line).length, id).toBeGreaterThan(0)
     }
+})
+
+test('две партии подряд не стоят, а Кэй садится за доску только в конце школы', () => {
+  const road = districts.flatMap(({ id, steps }) => steps.map((step) => ({ ...step, place: id })))
+  for (const [i, step] of road.entries())
+    if (step.kind === 'duel') expect(road[i + 1]?.kind, step.id).not.toBe('duel')
+  const first = road.find((step) => step.kind === 'duel' && step.rival === 'kei')
+  expect(first).toMatchObject({ id: 'kei4', place: 'school', boss: true })
 })
 
 describe.each(chapters)('$id', ({ id, boss }) => {

@@ -2,7 +2,7 @@ import { type District, people } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Icon, Portrait } from '@tropa/ui'
 import { useId } from 'react'
-import { faceOf, type Saved } from '../../../model/index.ts'
+import { bossOf, faceOf, type Saved } from '../../../model/index.ts'
 import type { RoadLayout } from '../layout/types.ts'
 import { isOpen as isRoadOpen, isSigned } from '../texts.ts'
 import type { Travel } from '../travel.ts'
@@ -23,7 +23,7 @@ interface GateProps {
 export function Gate({ here, next, state, layout, onTravel }: GateProps) {
   const { t } = useI18n()
   const about = useId()
-  const boss = here.people.at(-1)!
+  const boss = bossOf(here)
   const isOpen = isRoadOpen(state, here)
   const words = isSigned(state, here)
     ? t('Подпись получена, ворота открыты.')

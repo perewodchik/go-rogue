@@ -2,7 +2,7 @@ import { type District, districts, people } from '@tropa/content'
 import { type Translator, useI18n } from '@tropa/i18n'
 import { cx, Icon } from '@tropa/ui'
 import type { CSSProperties } from 'react'
-import { artUrl, currentDistrict, districtCount, type Saved, trailTheme } from '../../model/index.ts'
+import { artUrl, bossOf, currentDistrict, districtCount, type Saved, trailTheme } from '../../model/index.ts'
 import { districtText, isOpen, isSigned, lessonsText } from './texts.ts'
 import type { Travel } from './travel.ts'
 import styles from './DistrictList.module.css'
@@ -54,8 +54,7 @@ function isReached(state: Saved, district: District): boolean {
   return !before || currentDistrict(state) === district || isSigned(state, district) || isOpen(state, before)
 }
 function about(state: Saved, district: District, i18n: Translator): string {
-  if (isSigned(state, district))
-    return i18n.t('Подпись: {t}', { t: i18n.t(people[district.people.at(-1)!].name) })
+  if (isSigned(state, district)) return i18n.t('Подпись: {t}', { t: i18n.t(people[bossOf(district)].name) })
   if (isReached(state, district)) return districtText(state, district, i18n)
   return lessonsText(districtCount(state, district).all, i18n)
 }

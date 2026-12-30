@@ -29,8 +29,6 @@ export interface Person {
    */
   kyu?: Partial<Record<number, number>>
   color: string
-  /** Хозяин доски: ставит подпись. */
-  boss?: true
   /** С тропы ушёл. Имя, лицо и реплики нужны старым партиям в истории. */
   gone?: true
 }
@@ -100,6 +98,7 @@ export interface District {
   /** Ступень программы. */
   stage: number
   chapter: number
+  /** Кого здесь встречают впервые, от слабого к сильному. */
   people: PersonId[]
   teacher: PersonId
   scene: string

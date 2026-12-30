@@ -7,7 +7,7 @@ import { appendFileSync, existsSync, readFileSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
 import { resolve } from 'node:path'
 import { Board, type Color, otherColor, type Point, pointAt, sideOf } from '@tropa/go'
-import { type StyleId, STYLES, styleOn, think } from '../src/index.ts'
+import { type StyleId, styleOn, think } from '../src/index.ts'
 import { type Answer, type Question as Asked, startKatago, WORK } from './katago.ts'
 
 const LOG = resolve(WORK, 'rank.jsonl')
@@ -25,8 +25,8 @@ interface Done extends Task {
   won: boolean
   moves: number
   why: 'счёт' | 'сдался'
-  /** С какой силой играли. Нет в старых записях: тогда на всех досках играли одинаково. */
-  print?: string
+  /** С какой силой играли: бота настроили иначе, и его старые партии не считаются. */
+  print: string
 }
 interface Question extends Asked {
   id: number
@@ -80,7 +80,7 @@ function rankedMove(policy: number[], size: number, kyu: number): Point | null {
 const world = { random: Math.random, now: () => 0, slice: Infinity, breathe: async () => {} }
 
 /** Соперник сдаётся, как в приложении. Затянувшуюся партию судит KataGo. */
-async function play({ bot, size, kyu, color: mine }: Task): Promise<Omit<Done, keyof Task>> {
+async function play({ bot, size, kyu, color: mine }: Task): Promise<Omit<Done, keyof Task | 'print'>> {
   const board = new Board(size)
   const moves: [Color, Point | null][] = []
   let color: Color = 'B'
@@ -156,10 +156,7 @@ async function main(): Promise<void> {
   const games = readLog()
   const gamesOf = ({ bot, size }: Pick<Task, 'bot' | 'size'>) =>
     games.filter(
-      (game) =>
-        game.bot === bot &&
-        game.size === size &&
-        (game.print ?? JSON.stringify(STYLES[bot])) === JSON.stringify(styleOn(bot, size)),
+      (game) => game.bot === bot && game.size === size && game.print === JSON.stringify(styleOn(bot, size)),
     )
   const pairs = sizes
     .split(',')

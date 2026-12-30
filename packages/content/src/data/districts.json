@@ -1463,8 +1463,7 @@
     "stage": 4,
     "chapter": 4,
     "people": [
-      "kei",
-      "aoi"
+      "kei"
     ],
     "teacher": "aoi",
     "scene": "school",
@@ -1566,9 +1565,9 @@
       },
       {
         "kind": "duel",
-        "id": "fumi4",
-        "title": "Длинный узор",
-        "rival": "fumi",
+        "id": "goro3",
+        "title": "Просторный стол",
+        "rival": "goro",
         "komi": 6.5,
         "size": 19,
         "late": true
@@ -1616,9 +1615,9 @@
       },
       {
         "kind": "duel",
-        "id": "zheng3",
-        "title": "Корабль в горах",
-        "rival": "zheng",
+        "id": "fumi4",
+        "title": "Длинный узор",
+        "rival": "fumi",
         "komi": 6.5,
         "size": 19,
         "late": true
@@ -1640,6 +1639,15 @@
         "id": "4.33"
       },
       {
+        "kind": "duel",
+        "id": "enso3",
+        "title": "Тишина на перевале",
+        "rival": "enso",
+        "komi": 6.5,
+        "size": 19,
+        "late": true
+      },
+      {
         "kind": "lesson",
         "id": "4.21"
       },
@@ -1650,14 +1658,6 @@
       {
         "kind": "lesson",
         "id": "4.23"
-      },
-      {
-        "kind": "duel",
-        "id": "kei",
-        "title": "Глава первая: углы",
-        "rival": "kei",
-        "komi": 6.5,
-        "size": 13
       },
       {
         "kind": "duel",
@@ -1681,16 +1681,17 @@
         "id": "4.25"
       },
       {
-        "kind": "lesson",
-        "id": "4.27"
+        "kind": "duel",
+        "id": "zheng4",
+        "title": "Корабль в горах",
+        "rival": "zheng",
+        "komi": 6.5,
+        "size": 19,
+        "late": true
       },
       {
-        "kind": "duel",
-        "id": "kei2",
-        "title": "Полная доска",
-        "rival": "kei",
-        "komi": 6.5,
-        "size": 19
+        "kind": "lesson",
+        "id": "4.27"
       },
       {
         "kind": "tasks",
@@ -1707,12 +1708,13 @@
       },
       {
         "kind": "duel",
-        "id": "aoi",
-        "title": "Подпись Аои",
-        "rival": "aoi",
+        "id": "kei4",
+        "title": "Подпись Кэя",
+        "rival": "kei",
         "komi": 6.5,
         "size": 19,
-        "boss": true
+        "boss": true,
+        "late": true
       }
     ],
     "branches": [
@@ -1832,6 +1834,7 @@
     "stage": 5,
     "chapter": 5,
     "people": [
+      "aoi",
       "viktor",
       "shizuka"
     ],
@@ -1887,11 +1890,12 @@
       },
       {
         "kind": "duel",
-        "id": "viktor",
-        "title": "Проба пера",
-        "rival": "viktor",
+        "id": "aoi",
+        "title": "Берите углы",
+        "rival": "aoi",
         "komi": 6.5,
-        "size": 19
+        "size": 19,
+        "late": true
       },
       {
         "kind": "lesson",
@@ -1937,12 +1941,11 @@
       },
       {
         "kind": "duel",
-        "id": "kei3",
-        "title": "Как не спешить",
-        "rival": "kei",
+        "id": "viktor",
+        "title": "Проба пера",
+        "rival": "viktor",
         "komi": 6.5,
-        "size": 19,
-        "late": true
+        "size": 19
       },
       {
         "kind": "lesson",
@@ -1984,11 +1987,12 @@
       },
       {
         "kind": "duel",
-        "id": "nao6",
-        "title": "Шестая встреча",
-        "rival": "nao",
+        "id": "kei3",
+        "title": "Как не спешить",
+        "rival": "kei",
         "komi": 6.5,
-        "size": 19
+        "size": 19,
+        "late": true
       },
       {
         "kind": "story",
@@ -2006,6 +2010,14 @@
       {
         "kind": "lesson",
         "id": "5.21"
+      },
+      {
+        "kind": "duel",
+        "id": "nao6",
+        "title": "Шестая встреча",
+        "rival": "nao",
+        "komi": 6.5,
+        "size": 19
       },
       {
         "kind": "lesson",
@@ -2334,6 +2346,15 @@
       {
         "kind": "lesson",
         "id": "6.08"
+      },
+      {
+        "kind": "duel",
+        "id": "kei2",
+        "title": "Без страниц",
+        "rival": "kei",
+        "komi": 6.5,
+        "size": 19,
+        "late": true
       },
       {
         "kind": "lesson",

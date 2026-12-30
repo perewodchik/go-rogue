@@ -31,9 +31,9 @@ export const STYLES: Record<StyleId, Style> = {
   fumi: { visits: 1500, atari: 0.5, cut: 1, solid: 0.5, slack: 0, explore },
   ryoko: { visits: 500, atari: 0.5, cut: 0.5, solid: 1.5, slack: 0, explore, wise: true },
   enso: { visits: 850, atari: 2, cut: 1, solid: 1, slack: 0, explore, wise: true },
-  zheng: { visits: 1350, atari: 1.5, cut: 3, solid: -0.5, slack: 0, explore, wise: true, height: 3 },
+  zheng: { visits: 1000, atari: 1.5, cut: 3, solid: -0.5, slack: 0, explore, wise: true, height: 3 },
   soyun: { visits: 2300, atari: 2, cut: 2, solid: 0, slack: 0, explore, wise: true },
-  kei: { visits: 4000, atari: 0.5, cut: 1, solid: 0.5, slack: 0, explore, wise: true, height: -2 },
+  kei: { visits: 2700, atari: 0.5, cut: 1, solid: 0.5, slack: 0, explore, wise: true, height: -2 },
   aoi: { visits: 6200, atari: 0.5, cut: 1, solid: 0.5, slack: 0, explore, wise: true, height: 2 },
   viktor: { visits: 9500, atari: 0.5, cut: 1, solid: 0.5, slack: 0, explore, wise: true },
   shizuka: { visits: 1, blur: 0.24, atari: 1, cut: 1.5, solid: 0.5, slack: 0, explore, neural: true },
@@ -54,7 +54,7 @@ export const STYLES: Record<StyleId, Style> = {
 }
 
 /** На 9×9 Чжэн играет, как при первой встрече в порту. К большой доске он готовился и считает дальше. */
-const ON_BIG_BOARD: Partial<Record<StyleId, Style>> = { zheng: { ...STYLES.zheng, visits: 2300 } }
+const ON_BIG_BOARD: Partial<Record<StyleId, Style>> = { zheng: { ...STYLES.zheng, visits: 1900 } }
 /** Как соперник играет на такой доске. */
 export const styleOn = (who: StyleId, size: number): Style => (size > 9 && ON_BIG_BOARD[who]) || STYLES[who]
 

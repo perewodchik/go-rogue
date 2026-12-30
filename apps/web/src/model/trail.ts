@@ -33,6 +33,9 @@ export const isPassed = (state: Saved, { id, kind }: TrailStep): boolean =>
 /** Камни с задачами и часть встреч появились на дороге позже уроков. */
 const isLate = (step: TrailStep): boolean => step.kind === 'tasks' || (step.kind === 'duel' && !!step.late)
 const isBoss = (step: TrailStep): boolean => step.kind === 'duel' && !!step.boss
+type DuelStop = Extract<TrailStep, { kind: 'duel' }>
+/** Хозяин района: он ставит подпись. */
+export const bossOf = ({ steps }: District): PersonId => (steps.find(isBoss) as DuelStop).rival
 /**
  * Мимо шага прошли ещё до того, как он встал на это место. Подпись района уже есть: назад не зовём.
  * Внутри района поздний шаг пройден мимо, когда следующий за ним обычный уже пройден.
