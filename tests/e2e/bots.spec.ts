@@ -112,9 +112,11 @@ test('кого обыгрывает: у каждого бота все три д
   // Счёт сыгранных партий и расчёт по рейтингу видны оба.
   await expect(board.getByRole('listitem').filter({ hasText: 'GnuGo' })).toContainText(/\d+ из \d+/)
   await expect(board.getByRole('listitem').filter({ hasText: 'Amaranthus' })).toContainText('≈')
-  // Слабые сверху, сильные снизу.
-  await expect(board.getByRole('listitem').first()).toContainText('amybot-beginner')
-  await expect(board.getByRole('listitem').last()).toContainText('Deutzia')
+  // Слабые сверху, сильные снизу. Имён не ждём: рейтинги OGS меняются с каждым пересчётом.
+  const beaten = await board.getByRole('list').first().getByRole('listitem').allInnerTexts()
+  const kyu = beaten.map((text) => Number(/(\d+) кю/.exec(text)?.[1]))
+  expect(kyu.length).toBeGreaterThan(5)
+  expect(kyu).toEqual(kyu.toSorted((a, b) => b - a))
   const kei = await board.getByText(/^Обыгрывает \d+ из \d+$/).innerText()
   await main(page).getByRole('group', { name: 'Наш бот' }).getByRole('button', { name: 'Горо' }).click()
   await expect(board.getByText(kei)).toBeHidden()
