@@ -2,19 +2,24 @@
 import { useI18n } from '@tropa/i18n'
 import { Fragment, type ReactNode, useEffect, useRef, useState } from 'react'
 import { useEscape } from '../../nav/index.ts'
+import type { Course } from './courses.ts'
 import { useMedia } from '../../platform/index.ts'
 import styles from './Source.module.css'
 
 const useIsPhone = () => useMedia('(max-width: 760px)')
 
 /** Курс целиком: кто посчитал цены и откуда партии. */
-export function CourseSource() {
+export function CourseSource({ kind }: { kind: Course['kind'] }) {
   const { t } = useI18n()
   return (
     <Tip label={t('Откуда данные')}>
-      {t(
-        'Цены ходов посчитала программа KataGo. Партии и подсчёты по ним: Joe’s Go Database. Мысль о расстояниях между камнями: книга Shape Up!, Чарльз Мэттьюс и Ким Сон Джун.',
-      )}
+      {kind === 'lines'
+        ? t(
+            'Варианты взяты из статей Sensei’s Library и книг, цены ходов посчитала программа KataGo. Откуда каждый ход, написано в занятии, в окне «Источники».',
+          )
+        : t(
+            'Цены ходов посчитала программа KataGo. Партии и подсчёты по ним: Joe’s Go Database. Мысль о расстояниях между камнями: книга Shape Up!, Чарльз Мэттьюс и Ким Сон Джун.',
+          )}
     </Tip>
   )
 }
@@ -38,7 +43,7 @@ export function LessonSource({ articles }: { articles: string[] }) {
 }
 
 /** Адрес статьи словами: CuttingPoint это Cutting Point, а 44Point это 4-4 Point. */
-const spaced = (name: string) =>
+export const spaced = (name: string) =>
   name
     .replace(/^(\d)(\d)/, '$1-$2 ')
     .replace(/([a-z])(?=[A-Z])/g, '$1 ')

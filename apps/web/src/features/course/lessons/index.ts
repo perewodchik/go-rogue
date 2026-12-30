@@ -8,4 +8,4 @@ import type { Lesson } from './lesson.ts'
 import { URGENT } from './urgent.ts'
 
 export const LESSONS: readonly Lesson[] = [CORNERS, APPROACH, URGENT, GROWTH, LEAVING, GAME]
-export type { Figure, Grade, Lesson, Task } from './lesson.ts'
+export type { Brief, Figure, Grade, Lesson, Task } from './lesson.ts'

@@ -5,10 +5,10 @@ const RUSSIAN = /[А-Яа-яЁё]/
 const CODE = ['apps/web/src/**/*.{ts,tsx}', 'packages/{ui,board,content}/src/**/*.{ts,tsx}']
 /** Инструменты разработчика не переводим: игрок их не видит. */
 const SKIP =
-  /\.(test|stories)\.tsx?$|features[\\/](debug|dev|design|journey|remarks)[\\/]|features[\\/](match|course)[\\/]draft[\\/]|draft[\\/]\w+Draft\.tsx$|app[\\/]dev-tools\.tsx$|model[\\/]lab\.ts$/
+  /\.(test|stories)\.tsx?$|features[\\/](debug|dev|design|journey|remarks)[\\/]|features[\\/]match[\\/]draft[\\/]|draft[\\/]\w+Draft\.tsx$|app[\\/]dev-tools\.tsx$|model[\\/]lab\.ts$/
 
 /** Занятия курса целиком состоят из текста: переводим каждую строку в кавычках. */
-const LESSONS = 'apps/web/src/features/course/lessons/*.ts'
+const LESSONS = 'apps/web/src/features/course/{lessons,corners/lessons}/*.ts'
 
 /** t('…'), i18n.now.t('…'), msg('…') и готовые фразы { t: '…' }. */
 const CALLS = /(?:\b(?:t|msg)\(\s*|\bt:\s*)(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|`((?:[^`\\$]|\\.)*)`)/g

@@ -1,5 +1,5 @@
 // «Подошли к 4-4»: соперник сошёл с линии и тот же угол на других досках. Цены там же, где у линии.
-import type { LineLesson } from './line.ts'
+import type { LineLesson } from '../line.ts'
 
 export const APPROACH_QUESTIONS: Pick<LineLesson, 'slips' | 'boards'> = {
   slips: [
@@ -10,30 +10,26 @@ export const APPROACH_QUESTIONS: Pick<LineLesson, 'slips' | 'boards'> = {
       answers: [
         {
           points: 'R16',
-          grade: 'good',
-          cost: 'Лучший ход',
+          loss: 0,
           why: 'Белый камень встал между двумя чёрными. Вместе им уже не помочь друг другу.',
         },
         {
           points: 'Q17',
-          grade: 'weak',
-          cost: 'Теряет около 2,4 очка',
+          loss: 2.4,
           why: 'Чёрные ответят на R16 и соединят оба камня.',
         },
         {
           points: 'S16',
-          grade: 'weak',
-          cost: 'Теряет около 3,7 очка',
+          loss: 3.9,
           why: 'Слишком далеко от своих: чёрные пройдут между вашими камнями.',
         },
         {
           points: 'R15',
-          grade: 'weak',
-          cost: 'Теряет около 2,1 очка',
+          loss: 2.2,
           why: 'Вы трогаете камень снаружи, а чёрный камень в углу спокойно устраивается.',
         },
       ],
-      proof: { katago: 'R16 без потерь, Q17 −2,4, S16 −3,7, R15 −2,1' },
+      proof: {},
     },
     {
       title: 'Белые закрыли угол не там',
@@ -42,24 +38,21 @@ export const APPROACH_QUESTIONS: Pick<LineLesson, 'slips' | 'boards'> = {
       answers: [
         {
           points: 'R17',
-          grade: 'good',
-          cost: 'Лучший ход',
+          loss: 0,
           why: 'Пункт 3-3 остался пустым, и вы его заняли. Белые потеряли на этом около 3 очков.',
         },
         {
           points: 'R11',
-          grade: 'weak',
-          cost: 'Теряет около 3 очков',
+          loss: 2.8,
           why: 'Место на стороне подождёт. Белые вернутся на 3-3, и ошибки как не было.',
         },
         {
           points: 'R16',
-          grade: 'weak',
-          cost: 'Теряет около 3,4 очка',
+          loss: 3.5,
           why: 'Рядом, но главный пункт угла снова достанется белым.',
         },
       ],
-      proof: { article: '44PointLowApproachLowExtensionSlide', katago: 'S17 −2,9, ответ R17 без потерь' },
+      proof: { article: '44PointLowApproachLowExtensionSlide' },
     },
     {
       title: 'Чёрные ушли слишком рано',
@@ -68,27 +61,23 @@ export const APPROACH_QUESTIONS: Pick<LineLesson, 'slips' | 'boards'> = {
       answers: [
         {
           points: 'R11',
-          grade: 'good',
-          cost: 'Хороший ход',
+          loss: 0,
           why: 'Вы заняли место, где чёрные сделали бы глаза. Теперь их двум камням придётся убегать.',
         },
         {
           points: 'S17',
-          grade: 'weak',
-          cost: 'Теряет около 1,3 очка',
+          loss: 1.3,
           why: 'Угол и так ваш. Сейчас важнее не дать чёрным устроиться.',
         },
         {
           points: 'R13 Q14',
-          grade: 'weak',
-          cost: 'Теряет около 1 очка',
+          loss: 1.0,
           why: 'Касание помогает чёрным окрепнуть. Давить лучше издали.',
         },
       ],
       proof: {
         article: '44PointLowApproachLowExtensionSlide',
-        book: 'Attack and Defense, Исида и Дэвис, с. 56: атакуйте не касаясь',
-        katago: 'R11, R12, R10, Q11 без потерь, R13 −0,8, Q14 −0,9, S14 −1,1, R15 −1,2, S17 −1,3',
+        book: 'attack 56',
       },
     },
   ],
@@ -100,32 +89,27 @@ export const APPROACH_QUESTIONS: Pick<LineLesson, 'slips' | 'boards'> = {
       answers: [
         {
           points: 'R15',
-          grade: 'good',
-          cost: 'Лучший ход',
+          loss: 0,
           why: 'Чёрные не скользнут в угол, а встать на стороне мешает R9. Им остаётся бежать.',
         },
         {
           points: 'O17',
-          grade: 'fine',
-          cost: 'Почти не теряет',
+          loss: 0.3,
           why: 'Знакомый вариант тоже годится. Но чёрные скользнут в угол и легко устроятся, а ваш R9 останется без дела.',
         },
         {
           points: 'O16 R12',
-          grade: 'fine',
-          cost: 'Теряет около 0,4 очка',
+          loss: 0.4,
           why: 'Играть можно, но толкнуть камень здесь удобнее.',
         },
         {
           points: 'Q14',
-          grade: 'weak',
-          cost: 'Теряет около 0,6 очка',
+          loss: 0.7,
           why: 'Чёрные получат крепкие камни снаружи, и ваш R9 сам станет слабым.',
         },
       ],
       proof: {
-        book: '38 Basic Joseki, Косуги и Дэвис, с. 151, диаграмма 1',
-        katago: 'R15 и O17 без потерь, O16 и R12 −0,4, Q14 −0,6',
+        book: 'basic 151',
       },
     },
     {
@@ -135,26 +119,22 @@ export const APPROACH_QUESTIONS: Pick<LineLesson, 'slips' | 'boards'> = {
       answers: [
         {
           points: 'O17 O16',
-          grade: 'good',
-          cost: 'Просто и хорошо',
+          loss: 0,
           why: 'Сторона уже чёрная, поэтому вы спокойно берёте угол и верх.',
         },
         {
           points: 'R15',
-          grade: 'fine',
-          cost: 'Почти не теряет',
+          loss: 0.3,
           why: 'Но смысла меньше: у чёрных на стороне уже есть друг, и бежать им не надо.',
         },
         {
           points: 'R12',
-          grade: 'fine',
-          cost: 'Почти не теряет',
+          loss: 0.3,
           why: 'Но ваш камень сам окажется между двумя чёрными. Начнётся бой, а его можно не начинать.',
         },
       ],
       proof: {
         article: 'JosekiChoice',
-        katago: 'все эти ходы в пределах погрешности: выбираем по замыслу, а не по цене',
       },
     },
   ],

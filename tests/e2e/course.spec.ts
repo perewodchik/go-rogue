@@ -1,14 +1,15 @@
-// Курс «Первые 20 ходов» в «Задачах»: оглавление, занятие, отметка о прохождении.
+// Курс «Первые 20 ходов» в «Практике»: оглавление, занятие, отметка о прохождении.
 import { expect, test } from '../support/fixtures.ts'
 import { savedIn } from '../support/start.ts'
 
 const LESSONS = 6
 
-test('курс открывают из «Задач», занятие засчитано после последней позиции', async ({ open }) => {
+test('курс открывают из «Практики», занятие засчитано после последней позиции', async ({ open }) => {
   const page = await open({ hash: 'drills' })
   const main = page.getByRole('main')
   await expect(main.getByText('Пройдено занятий: 0 из 6')).toBeVisible()
-  await main.getByRole('link', { name: 'Начать курс' }).click()
+  // Курсов на полке несколько, у каждого своя кнопка.
+  await main.getByRole('link', { name: 'Начать курс' }).first().click()
   await expect(page).toHaveURL(/drills\/course$/)
   await expect(main.getByRole('listitem')).toHaveCount(LESSONS)
 
@@ -28,7 +29,7 @@ test('курс открывают из «Задач», занятие засчи
   await main.getByRole('link', { name: 'Первые 20 ходов' }).click()
   await page.reload()
   await expect(main.getByRole('img', { name: 'Пройдено' })).toHaveCount(1)
-  await main.getByRole('link', { name: 'Задачи', exact: true }).click()
+  await main.getByRole('link', { name: 'Практика', exact: true }).click()
   await expect(main.getByText('Пройдено занятий: 1 из 6')).toBeVisible()
   await expect(main.getByRole('link', { name: 'Продолжить курс' })).toHaveAttribute('href', /approach$/)
 })

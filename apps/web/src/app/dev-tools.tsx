@@ -2,7 +2,6 @@
 // вкладка и адрес #dev/<id> появятся сами. Загружаются, когда их открыли.
 import { lazy } from 'react'
 import { NotesDraft } from '../features/book/index.ts'
-import { CornersDraft } from '../features/course/index.ts'
 import type { DevTool } from '../features/dev/index.ts'
 import { MatchDraft } from '../features/match/index.ts'
 
@@ -15,7 +14,6 @@ export const DEV_TOOLS: readonly DevTool[] = [
   { id: 'design', name: 'Дизайн', show: (page) => <DesignScreen page={page} /> },
   { id: 'notes', name: 'Записки', show: (page) => <NotesDraft {...(page && { page })} /> },
   { id: 'match', name: 'Партия', show: (page) => <MatchDraft {...(page && { page })} /> },
-  { id: 'corners', name: 'Углы', show: (page) => <CornersDraft {...(page && { page })} /> },
   { id: 'journey', name: 'Люди', show: (page) => <JourneyScreen {...(page && { page })} /> },
   { id: 'remarks', name: 'Замечания', show: () => <RemarksScreen /> },
   { id: 'bots', name: 'Боты', show: () => <BotsScreen /> },

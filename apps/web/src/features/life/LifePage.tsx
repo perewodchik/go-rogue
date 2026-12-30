@@ -12,7 +12,7 @@ export function LifePage() {
     <Page className={styles['life']}>
       <a className={styles['back']} {...toDrills()}>
         <Icon name="stepBack" />
-        {t('Задачи')}
+        {t('Практика')}
       </a>
       <Banner className={styles['top']}>
         <div>

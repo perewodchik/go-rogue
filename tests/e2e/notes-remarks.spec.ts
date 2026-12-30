@@ -45,7 +45,7 @@ test('Замечание 55: кольцо собранных записок у �
   expect(await spinning()).toHaveLength(0)
 })
 
-test('У тем в «Задачах» и в профиле счёт решённого, а не камни ступеней', async ({ open }) => {
+test('У тем в «Практике» и в профиле счёт решённого, а не камни ступеней', async ({ open }) => {
   const page = await open({ state: FAR, hash: 'drills' })
   await expect(
     main(page)

@@ -1,8 +1,9 @@
 // Цена ходов курса «Углы» по KataGo. Запуск из корня: node curriculum/corners/price.ts
-// Читает lines.json, пишет prices.md. Так любую цифру из занятий можно проверить заново.
+// Читает lines.json, пишет prices.md и prices.json (с ним тесты сверяют цифры в занятиях).
+// Считает только новые позиции, всё заново: --all. Так любую цифру из занятий можно проверить заново.
 import { spawn } from 'node:child_process'
 import { tmpdir } from 'node:os'
-import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
 interface Topic {
   start: string
@@ -37,8 +38,10 @@ for (const { start, lines, choices = {} } of Object.values(topics)) {
   }
 }
 
-/** Счёт в пользу чёрных и лучший ход в каждой позиции. */
-async function judge(positions: Iterable<string>) {
+/** Счёт в пользу чёрных и лучший ход. */
+type Known = Record<string, { score: number; best: string }>
+
+async function judge(positions: Iterable<string>): Promise<Known> {
   const engine = spawn(`${KATAGO}bin/katago`, [
     'analysis',
     ...['-config', `${KATAGO}bin/analysis_example.cfg`, '-model', `${KATAGO}model.bin.gz`],
@@ -55,15 +58,21 @@ async function judge(positions: Iterable<string>) {
   }
   engine.stdin.end()
   await new Promise((done) => engine.on('close', done))
-  const scores = new Map<string, { score: number; best: string }>()
-  for (const line of out.trim().split('\n')) {
+  const found: Known = {}
+  for (const line of out.trim().split('\n').filter(Boolean)) {
     const { id, error, rootInfo, moveInfos } = JSON.parse(line) as Reply
     if (error) throw new Error(`${id}: ${error}`)
-    scores.set(id, { score: rootInfo!.scoreLead, best: moveInfos![0]!.move })
+    found[id] = { score: Math.round(rootInfo!.scoreLead * 100) / 100, best: moveInfos![0]!.move }
   }
-  return scores
+  return found
 }
-const scores = await judge(wanted)
+const STORE = `${HERE}prices.json`
+const old: Known =
+  existsSync(STORE) && !process.argv.includes('--all') ? (JSON.parse(readFileSync(STORE, 'utf8')) as Known) : {}
+const missing = [...wanted].filter((id) => !old[id])
+const fresh = missing.length ? await judge(missing) : {}
+const scores = new Map([...wanted].sort().map((id) => [id, (old[id] ?? fresh[id])!]))
+writeFileSync(STORE, `${JSON.stringify(Object.fromEntries(scores), null, 1)}\n`)
 
 /** Сколько очков потерял ход. */
 function lossOf(before: string, move: string): number {

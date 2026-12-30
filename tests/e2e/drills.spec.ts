@@ -1,4 +1,4 @@
-// Вкладка «Задачи»: тема, ошибки, смесь.
+// Вкладка «Практика»: тема, ошибки, смесь.
 import type { Page } from '@playwright/test'
 import { problemSteps } from '../../packages/content/src/index.ts'
 import { mixState, passProblem, QUESTIONS, solveProblem } from '../support/drills.ts'

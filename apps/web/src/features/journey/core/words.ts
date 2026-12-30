@@ -9,7 +9,7 @@ const personName = (id: string) => (Object.hasOwn(people, id) ? people[id as key
 const SCREENS: Record<string, string> = {
   trail: 'Тропа',
   book: 'Книга',
-  drills: 'Задачи',
+  drills: 'Практика',
   play: 'Партия',
   me: 'Аккаунт',
   dev: 'Разработка',
@@ -185,7 +185,9 @@ export function stepWords({ name, data = {} }: JourneyStep): string {
     read: () =>
       id.startsWith('course/')
         ? `Прошёл занятие курса «${id.slice(7)}»`
-        : `Прочитал страницу «${manualIndex[id]?.title ?? id}»`,
+        : id.startsWith('recall/')
+          ? `Вспоминал вариант «${id.split('/')[1]}»${id.endsWith('/ok') ? '' : ', с ошибкой'}`
+          : `Прочитал страницу «${manualIndex[id]?.title ?? id}»`,
     skip: () => `Начал не с начала: ${text(data['level'])}`,
     reset: () => 'Начал прогресс заново',
     ask: () => {

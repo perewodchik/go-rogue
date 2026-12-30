@@ -13,6 +13,11 @@ function linkTo(route: Route) {
   }
 }
 export const toDrills = () => linkTo({ screen: 'drills' })
+const courseRoute = (lesson?: string): Route => ({
+  screen: 'drills',
+  course: true,
+  ...(lesson && { lesson }),
+})
 /** Занятие или курс. Без имени: оглавление первого курса. */
-export const toCourse = (lesson?: string) =>
-  linkTo({ screen: 'drills', course: true, ...(lesson && { lesson }) })
+export const toCourse = (lesson?: string) => linkTo(courseRoute(lesson))
+export const goCourse = (lesson?: string): void => go(courseRoute(lesson))

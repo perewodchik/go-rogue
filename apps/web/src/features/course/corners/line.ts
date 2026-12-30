@@ -2,13 +2,13 @@
 import type { View } from '@tropa/board'
 import { framesOf } from '../positions.ts'
 
-/** На чём держится мысль. Без источника её в занятии быть не должно. */
+/** На чём держится мысль. Без источника её в занятии быть не должно. Слова добавляет окно «Источники». */
 export interface Proof {
   /** Статья Sensei's Library, имя из адреса. */
   article?: string
-  /** Книга и страница файла. */
+  /** Книги и страницы файла: 'basic 52; beginning 20–23'. Названия в books.ts. */
   book?: string
-  /** Расчёт KataGo словами. */
+  /** Сколько очков теряет ход по расчёту KataGo. Другой ход называют по имени: '0; S16 0.5'. */
   katago?: string
 }
 export interface LineMove {
@@ -32,8 +32,8 @@ export type Grade = 'good' | 'fine' | 'weak'
 export interface Answer {
   /** Равноценные ходы через пробел. */
   points: string
-  grade: Grade
-  cost: string
+  /** Сколько очков теряет по сравнению с лучшим. */
+  loss: number
   why: string
 }
 export interface Question {
@@ -43,24 +43,56 @@ export interface Question {
   answers: Answer[]
   proof: Proof
 }
-export interface LineLesson {
-  title: string
-  /** Вопрос первого шага: первый ход линии уже на доске. */
-  ask: string
-  lead: string
+/** Одна линия, которую учат наизусть. */
+export interface Part {
   /** Что стояло на доске до первого хода линии. */
   setup: string
   start: string
   /** Сколько первых ходов ставит программа. Пока угол симметричен, верных мест два, и учить не с чем. */
   given: number
+  /** То же, когда тему не называют: по этим ходам линию уже не спутать с другой. */
+  known: number
   moves: LineMove[]
   branches: Branch[]
+}
+interface Source {
+  article?: string
+  book?: string
+  about: string
+}
+export interface LineLesson {
+  /** Он же в адресе и в прогрессе: не менять. Название и описание в briefs.ts. */
+  id: string
+  /** Вопрос первого шага: первый ход первой линии уже на доске. */
+  ask: string
+  lead: string
+  parts: Part[]
   /** Соперник сошёл с линии. */
   slips: Question[]
   /** Тот же угол, другая доска. */
   boards: Question[]
-  sources: { name: string; about: string; link?: string }[]
+  sources: Source[]
 }
+/** На что смотреть, когда выбираешь вариант. */
+export interface Point {
+  title: string
+  text: string
+  setup: string
+  line: string
+  /** Показать всю доску, а не угол. */
+  isWhole?: boolean
+  proof: Proof
+}
+/** Занятие без новой линии: учит выбирать. */
+export interface ChoiceLesson {
+  id: string
+  points: Point[]
+  boards: Question[]
+  sources: Source[]
+}
+
+/** 0,3 очка это погрешность расчёта. */
+export const gradeOf = ({ loss }: Answer): Grade => (loss < 0.3 ? 'good' : loss < 0.6 ? 'fine' : 'weak')
 
 const COLUMNS = 'ABCDEFGHJKLMNOPQRST'
 const LAST = 18
@@ -103,14 +135,14 @@ export function cornerView(turn: Turn): View {
 export const openingOf = (setup: string, isSwapped = false): string => `${isSwapped ? '- ' : ''}${setup} - -`
 
 /** Чем закончился ход ученика в линии: он верный, это описанная ветка или не то. */
-export function judge(lesson: LineLesson, at: number, point: string): 'right' | Branch | 'wrong' {
-  if (lesson.moves[at]?.point === point) return 'right'
-  return lesson.branches.find((own) => own.at === at && own.moves.split(' ')[0] === point) ?? 'wrong'
+export function judge(part: Part, at: number, point: string): 'right' | Branch | 'wrong' {
+  if (part.moves[at]?.point === point) return 'right'
+  return part.branches.find((own) => own.at === at && own.moves.split(' ')[0] === point) ?? 'wrong'
 }
 
 /** Буквы веток, которые отходят от этого места. Две ветки могут начинаться одним ходом: буква у них общая. */
-export function lettersAt(lesson: LineLesson, at: number): Record<string, string> {
-  const here = lesson.branches.filter((own) => own.at === at).map(({ moves }) => moves.split(' ')[0]!)
+export function lettersAt(part: Part, at: number): Record<string, string> {
+  const here = part.branches.filter((own) => own.at === at).map(({ moves }) => moves.split(' ')[0]!)
   return Object.fromEntries([...new Set(here)].map((point, i) => [point, 'ABCDEFGH'[i]!]))
 }
 

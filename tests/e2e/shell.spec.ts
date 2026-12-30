@@ -30,7 +30,7 @@ test('О-1 О-4 вкладки меняют адрес, «Назад» и «Вп
   const tabs = page.getByRole('navigation')
   for (const [name, hash] of [
     ['Книга', '#book'],
-    ['Задачи', '#drills'],
+    ['Практика', '#drills'],
     ['Партия', '#play'],
     ['Тропа', '#trail'],
   ] as const) {
@@ -81,7 +81,7 @@ test('О-7 рамка фокуса видна при движении клави
   const outline = () => page.evaluate(() => getComputedStyle(document.activeElement!).outlineStyle)
   await page.keyboard.press('Tab')
   expect(await outline()).toBe('solid')
-  await page.getByRole('navigation').getByRole('button', { name: 'Задачи' }).click()
+  await page.getByRole('navigation').getByRole('button', { name: 'Практика' }).click()
   await page.keyboard.up('Shift')
   expect(await outline()).toBe('none')
 })
@@ -90,7 +90,7 @@ test('Телефон: вкладка под пальцем не меняет р�
   const page = await open({ hash: 'drills' })
   await page.setViewportSize({ width: 390, height: 844 })
   const tabs = page.getByRole('navigation', { name: 'Разделы' })
-  for (const name of ['Задачи', 'Книга']) {
+  for (const name of ['Практика', 'Книга']) {
     const tab = tabs.getByRole('button', { name })
     const paint = () => tab.evaluate((node) => getComputedStyle(node).backgroundColor)
     await page.mouse.move(195, 300)

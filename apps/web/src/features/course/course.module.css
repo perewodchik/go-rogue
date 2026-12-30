@@ -5,6 +5,10 @@
   gap: var(--s-24);
 }
 
+.wide {
+  --page: 1340px;
+}
+
 .course h1 {
   font-size: var(--t-title-l);
 }

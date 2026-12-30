@@ -1,0 +1,1614 @@
+{
+ "D4 Q16 D16 Q4": {
+  "score": -0.3,
+  "best": "O17"
+ },
+ "D4 Q16 D16 Q4 C14 R9 R14": {
+  "score": -0.44,
+  "best": "R15"
+ },
+ "D4 Q16 D16 Q4 C14 R9 R14 O16": {
+  "score": -0.05,
+  "best": "P15"
+ },
+ "D4 Q16 D16 Q4 C14 R9 R14 O17": {
+  "score": -0.17,
+  "best": "S16"
+ },
+ "D4 Q16 D16 Q4 C14 R9 R14 Q14": {
+  "score": 0.21,
+  "best": "Q13"
+ },
+ "D4 Q16 D16 Q4 C14 R9 R14 R12": {
+  "score": -0.03,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 C14 R9 R14 R15": {
+  "score": -0.46,
+  "best": "Q14"
+ },
+ "D4 Q16 D16 Q4 C6": {
+  "score": -0.39,
+  "best": "C17"
+ },
+ "D4 Q16 D16 Q4 C6 K16": {
+  "score": -0.02,
+  "best": "R3"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14": {
+  "score": -0.17,
+  "best": "F17"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 O17": {
+  "score": 0.05,
+  "best": "R3"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 Q11": {
+  "score": 0.52,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 Q12": {
+  "score": 0.52,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R11": {
+  "score": 0.49,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12": {
+  "score": 0.03,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 O17": {
+  "score": -0.08,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 O17 Q14": {
+  "score": -0.04,
+  "best": "Q13"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 P14": {
+  "score": -0.41,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 P14 O16": {
+  "score": -0.42,
+  "best": "M15"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 P14 O16 S16": {
+  "score": -0.57,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 P14 O16 S16 R17": {
+  "score": -0.57,
+  "best": "S17"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 Q12": {
+  "score": -1.02,
+  "best": "Q11"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 Q12 Q11": {
+  "score": -1.04,
+  "best": "P12"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R16": {
+  "score": -0.48,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17": {
+  "score": 0.04,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17": {
+  "score": 0.07,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 Q18": {
+  "score": -2.17,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 Q18 P18": {
+  "score": -0.18,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 Q18 Q15": {
+  "score": 1.21,
+  "best": "O18"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 Q18 R16": {
+  "score": -2.2,
+  "best": "S18"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 Q18 R18": {
+  "score": 0.59,
+  "best": "S18"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16": {
+  "score": 0.08,
+  "best": "Q15"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 F3": {
+  "score": 4.06,
+  "best": "Q15"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 F3 Q14": {
+  "score": 0.33,
+  "best": "N16"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 F3 Q15": {
+  "score": 4.2,
+  "best": "R18"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 F3 Q18": {
+  "score": 0.34,
+  "best": "P18"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 F3 R15": {
+  "score": -1.1,
+  "best": "R18"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 F3 S14": {
+  "score": -0.66,
+  "best": "R18"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 Q15": {
+  "score": 0.09,
+  "best": "Q14"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 Q15 F3": {
+  "score": -0.63,
+  "best": "R15"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 Q15 F3 Q18": {
+  "score": 0.35,
+  "best": "H17"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 Q15 F3 R15": {
+  "score": -0.67,
+  "best": "S15"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 Q15 F3 S14": {
+  "score": 3.58,
+  "best": "R15"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 Q15 F3 S15": {
+  "score": 8.21,
+  "best": "R15"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 Q15 R18": {
+  "score": 0.01,
+  "best": "Q14"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 Q15 R18 Q14": {
+  "score": -0.03,
+  "best": "R13"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 Q15 R18 Q14 S14": {
+  "score": -0.15,
+  "best": "F17"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 Q15 R18 Q14 S14 P12": {
+  "score": 0.18,
+  "best": "O3"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 Q15 S14": {
+  "score": -0.18,
+  "best": "P13"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 Q17 R16 Q15 S14 P13": {
+  "score": -0.2,
+  "best": "H17"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 R16": {
+  "score": 0.02,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 R16 Q17": {
+  "score": 0.01,
+  "best": "P16"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 R16 Q17 P16": {
+  "score": 0,
+  "best": "S16"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 R16 Q17 P16 S16": {
+  "score": 0.02,
+  "best": "S15"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 R16 Q17 P16 S16 S15": {
+  "score": 0.02,
+  "best": "S17"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 R16 Q17 P16 S16 S15 S17": {
+  "score": 0.01,
+  "best": "S14"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 R16 Q17 P16 S16 S15 S17 S14": {
+  "score": 0,
+  "best": "O17"
+ },
+ "D4 Q16 D16 Q4 C6 K16 R14 R12 R17 R16 Q17 P16 S16 S15 S17 S14 O17": {
+  "score": 0.01,
+  "best": "Q6"
+ },
+ "D4 Q16 D16 Q4 F3 K17 F17 R10": {
+  "score": 0.63,
+  "best": "O3"
+ },
+ "D4 Q16 D16 Q4 F3 K17 F17 R10 O16": {
+  "score": -0.3,
+  "best": "Q14"
+ },
+ "D4 Q16 D16 Q4 F3 K17 F17 R10 O17": {
+  "score": -0.05,
+  "best": "P17"
+ },
+ "D4 Q16 D16 Q4 F3 K17 F17 R10 R14": {
+  "score": -0.21,
+  "best": "R15"
+ },
+ "D4 Q16 D16 Q4 F3 K17 F17 R10 R17": {
+  "score": 0.62,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 F3 R9 R14 R12": {
+  "score": -0.03,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 F3 R9 R14 R12 O17": {
+  "score": -0.19,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 F3 R9 R14 R12 P14": {
+  "score": -0.36,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 F3 R9 R14 R12 Q12": {
+  "score": -0.53,
+  "best": "Q11"
+ },
+ "D4 Q16 D16 Q4 F3 R9 R14 R12 Q14": {
+  "score": -1.47,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 F3 R9 R14 R12 R16": {
+  "score": -0.09,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 F3 R9 R14 R12 R17": {
+  "score": -0.09,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 K16 Q10 R14": {
+  "score": -0.89,
+  "best": "R15"
+ },
+ "D4 Q16 D16 Q4 K16 Q10 R14 O17": {
+  "score": -0.58,
+  "best": "R3"
+ },
+ "D4 Q16 D16 Q4 K16 Q10 R14 Q14": {
+  "score": 0.22,
+  "best": "Q13"
+ },
+ "D4 Q16 D16 Q4 K16 Q10 R14 R12": {
+  "score": -0.31,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 K16 Q10 R14 R15": {
+  "score": -0.89,
+  "best": "Q14"
+ },
+ "D4 Q16 D16 Q4 K16 R9 R14 F17 O17": {
+  "score": -0.01,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 K16 R9 R14 F17 O17 O16": {
+  "score": -0.03,
+  "best": "N16"
+ },
+ "D4 Q16 D16 Q4 K16 R9 R14 F17 O17 P14": {
+  "score": 0.57,
+  "best": "E17"
+ },
+ "D4 Q16 D16 Q4 K16 R9 R14 F17 O17 Q14": {
+  "score": 0.43,
+  "best": "Q13"
+ },
+ "D4 Q16 D16 Q4 K16 R9 R14 F17 O17 R17": {
+  "score": 1.68,
+  "best": "P15"
+ },
+ "D4 Q16 D16 Q4 K17 Q10 R17": {
+  "score": -0.92,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 K17 Q10 R17 P17": {
+  "score": 0.99,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 K17 Q10 R17 Q17": {
+  "score": 0.08,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 K17 Q10 R17 R15": {
+  "score": 0.15,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 K17 Q10 R17 R16": {
+  "score": -0.92,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 K17 Q10 R17 S17": {
+  "score": 6.33,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 K17 R9 R14 R12": {
+  "score": -0.03,
+  "best": "O17"
+ },
+ "D4 Q16 D16 Q4 K17 R9 R14 R12 O17": {
+  "score": -0.1,
+  "best": "O15"
+ },
+ "D4 Q16 D16 Q4 K17 R9 R14 R12 P14": {
+  "score": -0.59,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 K17 R9 R14 R12 Q12": {
+  "score": -0.68,
+  "best": "Q11"
+ },
+ "D4 Q16 D16 Q4 K17 R9 R14 R12 Q14": {
+  "score": -1.8,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 K17 R9 R14 R12 R16": {
+  "score": -1.11,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 K17 R9 R14 R12 R17": {
+  "score": -0.95,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 L17 Q9 R14 R12 R17": {
+  "score": -1.4,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 L17 Q9 R14 R12 R17 P17": {
+  "score": 2.93,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 L17 Q9 R14 R12 R17 Q17": {
+  "score": 0.39,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 L17 Q9 R14 R12 R17 R16": {
+  "score": -1.42,
+  "best": "S16"
+ },
+ "D4 Q16 D16 Q4 L17 Q9 R14 R12 R17 R18": {
+  "score": 5.82,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 N17 R9 R17 R16 Q17": {
+  "score": -0.14,
+  "best": "P16"
+ },
+ "D4 Q16 D16 Q4 N17 R9 R17 R16 Q17 O17": {
+  "score": 3.13,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 N17 R9 R17 R16 Q17 P16": {
+  "score": -0.13,
+  "best": "O18"
+ },
+ "D4 Q16 D16 Q4 N17 R9 R17 R16 Q17 P17": {
+  "score": 2.76,
+  "best": "P16"
+ },
+ "D4 Q16 D16 Q4 Q9 K16 R14 R12": {
+  "score": -0.04,
+  "best": "R3"
+ },
+ "D4 Q16 D16 Q4 Q9 K16 R14 R12 O17": {
+  "score": -0.5,
+  "best": "Q14"
+ },
+ "D4 Q16 D16 Q4 Q9 K16 R14 R12 P14": {
+  "score": -0.32,
+  "best": "R15"
+ },
+ "D4 Q16 D16 Q4 Q9 K16 R14 R12 Q12": {
+  "score": -0.48,
+  "best": "C3"
+ },
+ "D4 Q16 D16 Q4 Q9 K16 R14 R12 Q14": {
+  "score": -1.76,
+  "best": "P12"
+ },
+ "D4 Q16 D16 Q4 Q9 K16 R14 R12 R11": {
+  "score": -1.61,
+  "best": "Q11"
+ },
+ "D4 Q16 D16 Q4 Q9 K16 R14 R12 R16": {
+  "score": -0.81,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 Q9 K16 R14 R12 R17": {
+  "score": -0.31,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R10 K16 R17": {
+  "score": -1.04,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R10 K16 R17 P17": {
+  "score": 0.21,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R10 K16 R17 Q17": {
+  "score": -1.04,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R10 K16 R17 R15": {
+  "score": 0.95,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R10 K16 R17 R16": {
+  "score": 0.11,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R10 K16 R17 S17": {
+  "score": 5.68,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R14": {
+  "score": -0.34,
+  "best": "R15"
+ },
+ "D4 Q16 D16 Q4 R14 F3": {
+  "score": -0.28,
+  "best": "O3"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17": {
+  "score": -0.37,
+  "best": "Q14"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 O16": {
+  "score": -0.05,
+  "best": "N16"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 O16 N16": {
+  "score": -0.04,
+  "best": "O15"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 O16 N16 O15": {
+  "score": -0.04,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 P17": {
+  "score": 0.69,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14": {
+  "score": -0.37,
+  "best": "Q13"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13": {
+  "score": -0.39,
+  "best": "P14"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 F17": {
+  "score": 1.78,
+  "best": "Q15"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 F17 P14": {
+  "score": -0.27,
+  "best": "Q15"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 F17 Q15": {
+  "score": 1.75,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 F17 R15": {
+  "score": -0.29,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 F17 R16": {
+  "score": -1.45,
+  "best": "R15"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14": {
+  "score": -0.38,
+  "best": "S15"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R15": {
+  "score": -0.34,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R15 R16": {
+  "score": -0.36,
+  "best": "P13"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R15 R16 L17": {
+  "score": -0.49,
+  "best": "P17"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R16": {
+  "score": -0.46,
+  "best": "R13"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R16 R15": {
+  "score": 0.84,
+  "best": "S15"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R16 R17": {
+  "score": -0.12,
+  "best": "R15"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R16 R17 R15": {
+  "score": -0.13,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R16 R17 R15 F17": {
+  "score": 2.9,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R16 R17 R15 F17 P17": {
+  "score": -3.58,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R16 R17 R15 F17 Q17": {
+  "score": 2.92,
+  "best": "C14"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R16 R17 R15 F17 Q18": {
+  "score": -1.82,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R16 R17 R15 F17 S17": {
+  "score": 0.17,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R16 R17 R15 Q17": {
+  "score": -0.14,
+  "best": "N16"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R17": {
+  "score": -0.8,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R17 R15": {
+  "score": -0.67,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R17 R15 Q17": {
+  "score": -0.67,
+  "best": "R13"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 R17 R15 Q17 R13": {
+  "score": -0.68,
+  "best": "R6"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 S15": {
+  "score": -0.37,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 S15 R17": {
+  "score": -0.41,
+  "best": "L17"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q14 Q13 P14 S15 R17 L17": {
+  "score": -0.39,
+  "best": "N14"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 Q17": {
+  "score": 1.09,
+  "best": "P15"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 R17": {
+  "score": 1.32,
+  "best": "P15"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 R17 O15": {
+  "score": -0.4,
+  "best": "Q14"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 R17 P15": {
+  "score": 1.33,
+  "best": "F17"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 R17 P16": {
+  "score": -1.7,
+  "best": "Q15"
+ },
+ "D4 Q16 D16 Q4 R14 F3 O17 R17 Q14": {
+  "score": -2.21,
+  "best": "P15"
+ },
+ "D4 Q16 D16 Q4 R14 N17": {
+  "score": -0.14,
+  "best": "R3"
+ },
+ "D4 Q16 D16 Q4 R14 O16": {
+  "score": -0.26,
+  "best": "R3"
+ },
+ "D4 Q16 D16 Q4 R14 O16 S16": {
+  "score": -0.66,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 R14 O16 S16 R12": {
+  "score": -0.5,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 R14 O16 S16 R12 R17": {
+  "score": -0.39,
+  "best": "Q14"
+ },
+ "D4 Q16 D16 Q4 R14 O16 S16 R12 R17 R15": {
+  "score": -0.05,
+  "best": "S15"
+ },
+ "D4 Q16 D16 Q4 R14 O16 S16 R12 R17 R15 S15": {
+  "score": -0.02,
+  "best": "Q14"
+ },
+ "D4 Q16 D16 Q4 R14 O16 S16 R12 R17 R15 S15 Q14": {
+  "score": -0.05,
+  "best": "F3"
+ },
+ "D4 Q16 D16 Q4 R14 O16 S16 R12 R17 R15 S15 Q14 S14": {
+  "score": -1.45,
+  "best": "Q13"
+ },
+ "D4 Q16 D16 Q4 R14 O16 S16 R12 R17 R15 S15 Q14 S14 Q13": {
+  "score": -1.46,
+  "best": "R3"
+ },
+ "D4 Q16 D16 Q4 R14 O16 S16 R17": {
+  "score": -0.67,
+  "best": "M17"
+ },
+ "D4 Q16 D16 Q4 R14 O16 S16 R17 R11": {
+  "score": -0.88,
+  "best": "C3"
+ },
+ "D4 Q16 D16 Q4 R14 O17": {
+  "score": -0.25,
+  "best": "R3"
+ },
+ "D4 Q16 D16 Q4 R14 O17 R11": {
+  "score": -0.95,
+  "best": "C17"
+ },
+ "D4 Q16 D16 Q4 R14 O17 R17": {
+  "score": -1.27,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R14 O17 R17 Q17": {
+  "score": 1.15,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R14 O17 R17 R15": {
+  "score": 0.95,
+  "best": "S15"
+ },
+ "D4 Q16 D16 Q4 R14 O17 R17 R16": {
+  "score": -1.25,
+  "best": "R6"
+ },
+ "D4 Q16 D16 Q4 R14 O17 R17 R16 S16": {
+  "score": -1.42,
+  "best": "S15"
+ },
+ "D4 Q16 D16 Q4 R14 O17 R17 S16": {
+  "score": 2.59,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R14 O17 R17 S17": {
+  "score": 7.74,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16": {
+  "score": -0.51,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R12": {
+  "score": -0.41,
+  "best": "P14"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17": {
+  "score": -0.55,
+  "best": "R6"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 F3": {
+  "score": -0.62,
+  "best": "C17"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 F3 Q11": {
+  "score": -0.37,
+  "best": "F17"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 F3 Q14": {
+  "score": 0.36,
+  "best": "Q13"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 F3 R10": {
+  "score": -0.36,
+  "best": "R12"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 F3 R11": {
+  "score": -0.48,
+  "best": "Q15"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 F3 R12": {
+  "score": -0.57,
+  "best": "P14"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 F3 R13": {
+  "score": 0.17,
+  "best": "Q13"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 F3 R15": {
+  "score": 0.57,
+  "best": "S15"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 F3 S14": {
+  "score": 0.55,
+  "best": "S13"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 F3 S17": {
+  "score": 0.64,
+  "best": "R11"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 Q11": {
+  "score": -0.7,
+  "best": "C17"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 R10": {
+  "score": -1.05,
+  "best": "C17"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 R11": {
+  "score": -0.82,
+  "best": "C17"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 R11 F3 M17": {
+  "score": -1.34,
+  "best": "D17"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 R11 F3 M17 J17": {
+  "score": -0.91,
+  "best": "F17"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 R11 F3 M17 K17": {
+  "score": -1.16,
+  "best": "F17"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 R11 F3 M17 L17": {
+  "score": 0.05,
+  "best": "L16"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 R11 F3 M17 S17": {
+  "score": 0.24,
+  "best": "O18"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 R12": {
+  "score": -0.88,
+  "best": "C17"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 R17 R9": {
+  "score": -1.1,
+  "best": "C3"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 S17": {
+  "score": 2.48,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 S17 R10": {
+  "score": -0.72,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 S17 R11": {
+  "score": -0.36,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 S17 R16": {
+  "score": -0.99,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 R14 O17 S16 S17 R17": {
+  "score": 2.54,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R14 Q14": {
+  "score": 0.01,
+  "best": "Q13"
+ },
+ "D4 Q16 D16 Q4 R14 Q14 Q13": {
+  "score": 0.04,
+  "best": "P14"
+ },
+ "D4 Q16 D16 Q4 R14 Q14 Q13 P14": {
+  "score": 0.01,
+  "best": "S15"
+ },
+ "D4 Q16 D16 Q4 R14 Q14 Q13 P14 R15": {
+  "score": -0.31,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R14 Q14 Q13 P14 R15 R16": {
+  "score": -0.27,
+  "best": "P13"
+ },
+ "D4 Q16 D16 Q4 R14 Q14 Q13 R15": {
+  "score": 0.15,
+  "best": "P14"
+ },
+ "D4 Q16 D16 Q4 R14 Q14 Q13 R15 P14": {
+  "score": 0.15,
+  "best": "Q15"
+ },
+ "D4 Q16 D16 Q4 R14 Q14 Q13 R15 P14 Q15": {
+  "score": 0.17,
+  "best": "R6"
+ },
+ "D4 Q16 D16 Q4 R14 R12": {
+  "score": -0.23,
+  "best": "R3"
+ },
+ "D4 Q16 D16 Q4 R14 R15": {
+  "score": -0.34,
+  "best": "Q14"
+ },
+ "D4 Q16 D16 Q4 R14 R15 Q14": {
+  "score": -0.34,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 R14 R15 Q14 O16": {
+  "score": -0.34,
+  "best": "Q10"
+ },
+ "D4 Q16 D16 Q4 R17": {
+  "score": -0.25,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R17 F3": {
+  "score": 0.54,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R17 P17": {
+  "score": 0.61,
+  "best": "R15"
+ },
+ "D4 Q16 D16 Q4 R17 Q17": {
+  "score": -0.27,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R17 Q17 R16": {
+  "score": -0.27,
+  "best": "Q15"
+ },
+ "D4 Q16 D16 Q4 R17 Q17 R16 Q15": {
+  "score": -0.28,
+  "best": "S14"
+ },
+ "D4 Q16 D16 Q4 R17 Q17 R16 Q15 S14": {
+  "score": -0.26,
+  "best": "C3"
+ },
+ "D4 Q16 D16 Q4 R17 R15": {
+  "score": 0.51,
+  "best": "P17"
+ },
+ "D4 Q16 D16 Q4 R17 R16": {
+  "score": -0.18,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17": {
+  "score": -0.19,
+  "best": "P16"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 F3": {
+  "score": 2.04,
+  "best": "P16"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 F3 O17": {
+  "score": 0,
+  "best": "P16"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 F3 O18": {
+  "score": -0.39,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 F3 P16": {
+  "score": 2.05,
+  "best": "S17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 F3 P17": {
+  "score": 0.26,
+  "best": "C14"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 F3 R15": {
+  "score": -3.29,
+  "best": "S17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 F3 S16": {
+  "score": -0.46,
+  "best": "S15"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 O17": {
+  "score": -0.13,
+  "best": "O18"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 O17 P17": {
+  "score": -0.27,
+  "best": "P16"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 O17 P17 P16": {
+  "score": -0.29,
+  "best": "O18"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 O17 P17 P16 O18": {
+  "score": -0.27,
+  "best": "C3"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16": {
+  "score": -0.19,
+  "best": "O17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16 F3": {
+  "score": -3.61,
+  "best": "P17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16 F3 K4": {
+  "score": 0.2,
+  "best": "O17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16 F3 O17": {
+  "score": -1.14,
+  "best": "F17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16 F3 O18": {
+  "score": -1.77,
+  "best": "P17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16 F3 P17": {
+  "score": -3.65,
+  "best": "R3"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16 F3 P18": {
+  "score": -1.76,
+  "best": "O3"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16 F3 R18": {
+  "score": 6.96,
+  "best": "S16"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16 F3 S17": {
+  "score": 0.91,
+  "best": "S18"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16 F3 S18": {
+  "score": 0.77,
+  "best": "O3"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16 O17": {
+  "score": -0.18,
+  "best": "C3"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16 O18": {
+  "score": -0.23,
+  "best": "C3"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16 P17": {
+  "score": -0.29,
+  "best": "O17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16 P17 O17": {
+  "score": -0.29,
+  "best": "O18"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16 P17 O17 O18": {
+  "score": -0.28,
+  "best": "C3"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P16 S16": {
+  "score": -1.53,
+  "best": "S15"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17": {
+  "score": 0.03,
+  "best": "P18"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18": {
+  "score": 0.03,
+  "best": "O17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O17": {
+  "score": 0.01,
+  "best": "O18"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O17 O18": {
+  "score": 0.01,
+  "best": "N17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O17 O18 N17": {
+  "score": 0.01,
+  "best": "F3"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O17 O18 N17 N18": {
+  "score": -0.11,
+  "best": "M17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O17 O18 N17 N18 M17": {
+  "score": -0.12,
+  "best": "O3"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O17 O18 N17 S16": {
+  "score": -0.48,
+  "best": "S15"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O17 O18 N17 S16 S15": {
+  "score": -0.49,
+  "best": "S17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O17 O18 N17 S16 S15 S17": {
+  "score": -0.49,
+  "best": "R14"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O17 O18 N17 S16 S15 S17 R14": {
+  "score": -0.48,
+  "best": "O3"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O18": {
+  "score": 0.09,
+  "best": "O17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O18 O17": {
+  "score": 0.08,
+  "best": "P16"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O18 O17 P16": {
+  "score": 0.08,
+  "best": "N18"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O18 O17 P16 N18": {
+  "score": 0.08,
+  "best": "Q18"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O18 O17 P16 N18 Q18": {
+  "score": 0.08,
+  "best": "O19"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O18 O17 P16 N18 Q18 O19": {
+  "score": 0.08,
+  "best": "R18"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P17 P18 O18 O17 P16 N18 Q18 O19 R18": {
+  "score": 0.08,
+  "best": "S17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 Q17 P18": {
+  "score": 8.43,
+  "best": "P17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 S16": {
+  "score": -2.88,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 S16 Q17": {
+  "score": -2.84,
+  "best": "S18"
+ },
+ "D4 Q16 D16 Q4 R17 R16 S16 Q18": {
+  "score": -0.07,
+  "best": "S15"
+ },
+ "D4 Q16 D16 Q4 R17 R16 S16 R15": {
+  "score": 4.28,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 S16 R18": {
+  "score": 5.79,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 S16 S15": {
+  "score": -1.51,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R17 R16 S16 S17": {
+  "score": 1.17,
+  "best": "S18"
+ },
+ "D4 Q16 D16 Q4 R17 R18": {
+  "score": 5.63,
+  "best": "Q17"
+ },
+ "D4 Q16 D16 Q4 R17 S17": {
+  "score": 6.01,
+  "best": "R16"
+ },
+ "D4 Q16 D16 Q4 R9 F3 R14 F17 O17": {
+  "score": -0.72,
+  "best": "Q14"
+ },
+ "D4 Q16 D16 Q4 R9 F3 R14 F17 O17 O16": {
+  "score": -0.28,
+  "best": "N16"
+ },
+ "D4 Q16 D16 Q4 R9 F3 R14 F17 O17 P14": {
+  "score": -0.15,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 R9 F3 R14 F17 O17 Q14": {
+  "score": -0.7,
+  "best": "Q13"
+ },
+ "D4 Q16 D16 Q4 R9 F3 R14 F17 O17 R17": {
+  "score": 0.53,
+  "best": "P15"
+ },
+ "D4 Q16 D16 Q4 R9 K16 R14 R12": {
+  "score": -0.09,
+  "best": "R4"
+ },
+ "D4 Q16 D16 Q4 R9 K16 R14 R12 O17": {
+  "score": -0.56,
+  "best": "Q14"
+ },
+ "D4 Q16 D16 Q4 R9 K16 R14 R12 P14": {
+  "score": -0.3,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 R9 K16 R14 R12 Q12": {
+  "score": -1.86,
+  "best": "Q11"
+ },
+ "D4 Q16 D16 Q4 R9 K16 R14 R12 Q14": {
+  "score": -1.79,
+  "best": "O16"
+ },
+ "D4 Q16 D16 Q4 R9 K16 R14 R12 R11": {
+  "score": -2.27,
+  "best": "Q11"
+ },
+ "D4 Q16 D16 Q4 R9 K16 R14 R12 R16": {
+  "score": -0.55,
+  "best": "R17"
+ },
+ "D4 Q16 D16 Q4 R9 K16 R14 R12 R17": {
+  "score": -0.29,
+  "best": "R16"
+ },
+ "D4 Q16 Q3 D16 R9 F3 R14": {
+  "score": -0.63,
+  "best": "Q4"
+ },
+ "D4 Q16 Q3 D16 R9 F3 R14 O16": {
+  "score": -0.57,
+  "best": "Q5"
+ },
+ "D4 Q16 Q3 D16 R9 F3 R14 O17": {
+  "score": -0.57,
+  "best": "Q5"
+ },
+ "D4 Q16 Q3 D16 R9 F3 R14 Q14": {
+  "score": -0.51,
+  "best": "Q13"
+ },
+ "D4 Q16 Q3 D16 R9 F3 R14 R12": {
+  "score": -0.37,
+  "best": "P14"
+ },
+ "D4 Q16 Q3 D16 R9 F3 R14 R15": {
+  "score": -0.37,
+  "best": "Q14"
+ },
+ "D4 R16 D16 Q4": {
+  "score": -0.16,
+  "best": "P17"
+ },
+ "D4 R16 D16 Q4 C6 G17 P16 P17 O17 Q17 O16 R14": {
+  "score": 0.1,
+  "best": "K17"
+ },
+ "D4 R16 D16 Q4 C6 G17 P16 P17 O17 Q17 O16 R14 J17": {
+  "score": -0.18,
+  "best": "M16"
+ },
+ "D4 R16 D16 Q4 C6 G17 P16 P17 O17 Q17 O16 R14 K17": {
+  "score": 0.09,
+  "best": "C17"
+ },
+ "D4 R16 D16 Q4 C6 G17 P16 P17 O17 Q17 O16 R14 L17": {
+  "score": -0.41,
+  "best": "D17"
+ },
+ "D4 R16 D16 Q4 C6 G17 P16 P17 O17 Q17 O16 R14 M17": {
+  "score": -1.22,
+  "best": "D17"
+ },
+ "D4 R16 D16 Q4 C6 L17 P17": {
+  "score": -0.28,
+  "best": "Q17"
+ },
+ "D4 R16 D16 Q4 C6 L17 P17 M16": {
+  "score": 0.56,
+  "best": "R3"
+ },
+ "D4 R16 D16 Q4 C6 L17 P17 M17": {
+  "score": 1.85,
+  "best": "R3"
+ },
+ "D4 R16 D16 Q4 C6 L17 P17 Q15": {
+  "score": -0.09,
+  "best": "O3"
+ },
+ "D4 R16 D16 Q4 C6 L17 P17 Q17": {
+  "score": -0.3,
+  "best": "P16"
+ },
+ "D4 R16 D16 Q4 K17 F3 P17": {
+  "score": -0.56,
+  "best": "Q15"
+ },
+ "D4 R16 D16 Q4 K17 F3 P17 L17": {
+  "score": 0.57,
+  "best": "L16"
+ },
+ "D4 R16 D16 Q4 K17 F3 P17 M17": {
+  "score": 0.25,
+  "best": "Q15"
+ },
+ "D4 R16 D16 Q4 K17 F3 P17 N17": {
+  "score": -0.2,
+  "best": "P15"
+ },
+ "D4 R16 D16 Q4 K17 F3 P17 Q15": {
+  "score": -0.6,
+  "best": "R3"
+ },
+ "D4 R16 D16 Q4 K17 Q10 P17": {
+  "score": -0.44,
+  "best": "Q15"
+ },
+ "D4 R16 D16 Q4 K17 Q10 P17 L17": {
+  "score": 1.48,
+  "best": "L16"
+ },
+ "D4 R16 D16 Q4 K17 Q10 P17 M17": {
+  "score": 0.33,
+  "best": "N16"
+ },
+ "D4 R16 D16 Q4 K17 Q10 P17 Q15": {
+  "score": -0.43,
+  "best": "O16"
+ },
+ "D4 R16 D16 Q4 K17 Q10 P17 Q17": {
+  "score": 0.29,
+  "best": "P16"
+ },
+ "D4 R16 D16 Q4 P16": {
+  "score": -0.18,
+  "best": "P17"
+ },
+ "D4 R16 D16 Q4 P16 M17": {
+  "score": 0.23,
+  "best": "Q14"
+ },
+ "D4 R16 D16 Q4 P16 P15": {
+  "score": 0.09,
+  "best": "R17"
+ },
+ "D4 R16 D16 Q4 P16 P15 O15": {
+  "score": 0.06,
+  "best": "Q15"
+ },
+ "D4 R16 D16 Q4 P16 P15 O15 Q15": {
+  "score": 0.04,
+  "best": "R17"
+ },
+ "D4 R16 D16 Q4 P16 P15 O15 Q15 N16": {
+  "score": -0.12,
+  "best": "P17"
+ },
+ "D4 R16 D16 Q4 P16 P17": {
+  "score": -0.2,
+  "best": "O17"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17": {
+  "score": -0.2,
+  "best": "Q17"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 F3": {
+  "score": 4.42,
+  "best": "Q17"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 F3 O18": {
+  "score": -0.28,
+  "best": "Q17"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 F3 Q16": {
+  "score": -0.01,
+  "best": "Q17"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 F3 Q17": {
+  "score": 4.46,
+  "best": "P18"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 F3 R15": {
+  "score": 0.14,
+  "best": "Q17"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 Q17": {
+  "score": -0.2,
+  "best": "O16"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 Q17 F3": {
+  "score": -0.96,
+  "best": "O16"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 Q17 F3 O16": {
+  "score": -0.97,
+  "best": "O3"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 Q17 F3 P15": {
+  "score": 2.1,
+  "best": "O15"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 Q17 F3 Q16": {
+  "score": 3.17,
+  "best": "F17"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 Q17 F3 R14": {
+  "score": 0.44,
+  "best": "F17"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 Q17 N16": {
+  "score": -0.24,
+  "best": "F17"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 Q17 N16 R14": {
+  "score": 0.08,
+  "best": "R3"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 Q17 N16 R14 J17": {
+  "score": -0.25,
+  "best": "C3"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 Q17 O16": {
+  "score": -0.2,
+  "best": "Q14"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 Q17 O16 Q14": {
+  "score": -0.22,
+  "best": "K16"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 Q17 O16 Q14 K16": {
+  "score": -0.19,
+  "best": "C3"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 Q17 O16 R14": {
+  "score": -0.14,
+  "best": "R3"
+ },
+ "D4 R16 D16 Q4 P16 P17 O17 Q17 O16 R14 K17": {
+  "score": -0.42,
+  "best": "C17"
+ },
+ "D4 R16 D16 Q4 P16 P17 Q16": {
+  "score": -0.42,
+  "best": "Q17"
+ },
+ "D4 R16 D16 Q4 P16 P17 Q16 Q17": {
+  "score": -0.44,
+  "best": "R15"
+ },
+ "D4 R16 D16 Q4 P16 P17 Q17": {
+  "score": -1.13,
+  "best": "Q16"
+ },
+ "D4 R16 D16 Q4 P16 P17 Q17 O17": {
+  "score": 6.29,
+  "best": "Q16"
+ },
+ "D4 R16 D16 Q4 P16 P17 Q17 Q16": {
+  "score": -1.14,
+  "best": "O17"
+ },
+ "D4 R16 D16 Q4 P16 P17 Q17 Q18": {
+  "score": 7.19,
+  "best": "Q16"
+ },
+ "D4 R16 D16 Q4 P16 P17 Q17 R17": {
+  "score": 4.58,
+  "best": "O17"
+ },
+ "D4 R16 D16 Q4 P16 Q16": {
+  "score": 0.64,
+  "best": "P17"
+ },
+ "D4 R16 D16 Q4 P16 Q17": {
+  "score": -0.04,
+  "best": "R3"
+ },
+ "D4 R16 D16 Q4 P16 Q17 P17": {
+  "score": -0.09,
+  "best": "R14"
+ },
+ "D4 R16 D16 Q4 P16 Q17 P17 R14": {
+  "score": -0.1,
+  "best": "G17"
+ },
+ "D4 R16 D16 Q4 P17": {
+  "score": -0.16,
+  "best": "C3"
+ },
+ "D4 R16 D16 Q4 P17 F3": {
+  "score": -0.06,
+  "best": "R3"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q14": {
+  "score": -0.03,
+  "best": "R14"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q14 Q15": {
+  "score": 0.13,
+  "best": "P15"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q14 Q15 P15": {
+  "score": 0.12,
+  "best": "R14"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q14 Q15 P15 R14": {
+  "score": 0.1,
+  "best": "Q13"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q15": {
+  "score": -0.06,
+  "best": "R15"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q15 F17": {
+  "score": 2.44,
+  "best": "R15"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q15 F17 Q17": {
+  "score": -1.2,
+  "best": "R15"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q15 F17 R14": {
+  "score": 0.19,
+  "best": "Q18"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q15 F17 R15": {
+  "score": 2.43,
+  "best": "C14"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q15 F17 S16": {
+  "score": -2.62,
+  "best": "R15"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q15 R15": {
+  "score": -0.07,
+  "best": "Q14"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q15 R15 F17": {
+  "score": -1.18,
+  "best": "Q14"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q15 R15 F17 Q14": {
+  "score": -1.24,
+  "best": "R3"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q15 R15 F17 Q16": {
+  "score": -0.11,
+  "best": "P16"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q15 R15 F17 R14": {
+  "score": 0.24,
+  "best": "R3"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q15 R15 F17 R17": {
+  "score": 1.66,
+  "best": "R6"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q15 R15 Q14": {
+  "score": -0.07,
+  "best": "R13"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q15 R15 Q14 R13": {
+  "score": -0.07,
+  "best": "E3"
+ },
+ "D4 R16 D16 Q4 P17 F3 Q15 R15 Q14 S13": {
+  "score": 0.04,
+  "best": "R3"
+ },
+ "D4 R16 D16 Q4 P17 L17": {
+  "score": -0.01,
+  "best": "Q15"
+ },
+ "D4 R16 D16 Q4 P17 O17": {
+  "score": 1.65,
+  "best": "O16"
+ },
+ "D4 R16 D16 Q4 P17 Q14": {
+  "score": -0.04,
+  "best": "R3"
+ },
+ "D4 R16 D16 Q4 P17 Q15": {
+  "score": -0.13,
+  "best": "R3"
+ },
+ "D4 R16 D16 Q4 P17 Q15 F3": {
+  "score": -0.25,
+  "best": "C17"
+ },
+ "D4 R16 D16 Q4 P17 Q15 F3 M17": {
+  "score": -0.22,
+  "best": "O3"
+ },
+ "D4 R16 D16 Q4 P17 Q15 F3 N17": {
+  "score": -0.17,
+  "best": "O3"
+ },
+ "D4 R16 D16 Q4 P17 Q15 F3 O17": {
+  "score": 1.66,
+  "best": "O16"
+ },
+ "D4 R16 D16 Q4 P17 Q15 F3 P16": {
+  "score": 0.57,
+  "best": "N17"
+ },
+ "D4 R16 D16 Q4 P17 Q15 L17": {
+  "score": -0.52,
+  "best": "C3"
+ },
+ "D4 R16 D16 Q4 P17 Q15 M17": {
+  "score": -0.4,
+  "best": "C3"
+ },
+ "D4 R16 D16 Q4 P17 Q15 N16": {
+  "score": -0.29,
+  "best": "C17"
+ },
+ "D4 R16 D16 Q4 P17 Q17": {
+  "score": -0.08,
+  "best": "P16"
+ },
+ "D4 R16 D16 Q4 P17 Q17 P16": {
+  "score": -0.08,
+  "best": "R14"
+ },
+ "D4 R16 D16 Q4 P17 Q17 P16 R14": {
+  "score": -0.1,
+  "best": "G17"
+ },
+ "D4 R16 D16 Q4 R9 F3 P16": {
+  "score": -0.82,
+  "best": "P17"
+ },
+ "D4 R16 D16 Q4 R9 F3 P16 M17": {
+  "score": -0.14,
+  "best": "R17"
+ },
+ "D4 R16 D16 Q4 R9 F3 P16 P15": {
+  "score": 0.07,
+  "best": "R17"
+ },
+ "D4 R16 D16 Q4 R9 F3 P16 P17": {
+  "score": -0.84,
+  "best": "O17"
+ },
+ "D4 R16 D16 Q4 R9 F3 P16 Q14": {
+  "score": -0.18,
+  "best": "R17"
+ },
+ "D4 R16 D16 Q4 R9 F3 P16 Q17": {
+  "score": -0.63,
+  "best": "P17"
+ }
+}

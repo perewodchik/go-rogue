@@ -1,5 +1,5 @@
 // «Вошли на 3-3»: соперник сошёл с линии и с какой стороны закрывать на разных досках.
-import type { LineLesson } from './line.ts'
+import type { LineLesson } from '../line.ts'
 
 export const INVASION_QUESTIONS: Pick<LineLesson, 'slips' | 'boards'> = {
   slips: [
@@ -10,32 +10,27 @@ export const INVASION_QUESTIONS: Pick<LineLesson, 'slips' | 'boards'> = {
       answers: [
         {
           points: 'P17',
-          grade: 'good',
-          cost: 'Лучший ход',
+          loss: 0,
           why: 'Выход закрыт, и жизнь чёрных в углу теперь под вопросом. Их уход стоил около 3,4 очка.',
         },
         {
           points: 'O18',
-          grade: 'weak',
-          cost: 'Теряет около 1,8 очка',
+          loss: 1.8,
           why: 'Место верное, но для чёрных. Вам лучше закрыть вплотную, на P17.',
         },
         {
           points: 'O17',
-          grade: 'weak',
-          cost: 'Теряет около 2,4 очка',
+          loss: 2.5,
           why: 'Слишком далеко: внутри у чёрных остаётся больше места.',
         },
         {
           points: 'S17',
-          grade: 'weak',
-          cost: 'Теряет около 4,5 очка',
+          loss: 4.5,
           why: 'Вы внутри угла, а выход наверх остался открытым.',
         },
       ],
       proof: {
         article: '44Point33InvasionExtension',
-        katago: 'F3 −3,4; ответ P17 без потерь, O18 −1,8, O17 −2,4, S17 −4,5',
       },
     },
     {
@@ -45,32 +40,27 @@ export const INVASION_QUESTIONS: Pick<LineLesson, 'slips' | 'boards'> = {
       answers: [
         {
           points: 'P16',
-          grade: 'good',
-          cost: 'Лучший ход',
+          loss: 0,
           why: 'Вы заняли место третьего белого камня и вышли в середину. Уход стоил белым около 2 очков.',
         },
         {
           points: 'P17',
-          grade: 'weak',
-          cost: 'Теряет около 1,8 очка',
+          loss: 1.8,
           why: 'Вы ползёте вдоль края. А третий белый камень всё ещё может встать на P16.',
         },
         {
           points: 'O17',
-          grade: 'weak',
-          cost: 'Теряет около 2 очков',
+          loss: 2.0,
           why: 'Из угла вы и так выходите. А главное место, P16, снова достанется белым.',
         },
         {
           points: 'S16',
-          grade: 'weak',
-          cost: 'Теряет около 2,5 очка',
+          loss: 2.5,
           why: 'Это мелкие очки на краю. Середина важнее.',
         },
       ],
       proof: {
         article: '44Point33InvasionJoseki',
-        katago: 'F3 −2,3; ответ P16 без потерь, P17 −1,8, O17 −2,1, S16 −2,5',
       },
     },
     {
@@ -80,32 +70,27 @@ export const INVASION_QUESTIONS: Pick<LineLesson, 'slips' | 'boards'> = {
       answers: [
         {
           points: 'Q17',
-          grade: 'good',
-          cost: 'Лучший ход',
+          loss: 0,
           why: 'Вы закрыли и вторую сторону. Чёрные заперты в маленьком углу. Их ошибка стоила около 2,6 очка.',
         },
         {
           points: 'S15',
-          grade: 'weak',
-          cost: 'Теряет около 1,3 очка',
+          loss: 1.4,
           why: 'Чёрные вернутся на Q17, и всё пойдёт почти как обычно.',
         },
         {
           points: 'Q18',
-          grade: 'weak',
-          cost: 'Теряет около 2,7 очка',
+          loss: 2.8,
           why: 'Закрывать надо вплотную: сейчас чёрным есть куда идти в обе стороны.',
         },
         {
           points: 'S17',
-          grade: 'weak',
-          cost: 'Теряет около 4 очков',
+          loss: 4.0,
           why: 'Чёрные уйдут через Q17, а ваш камень останется внутри один.',
         },
       ],
       proof: {
         article: '44Point33InvasionWReversePlayingOrder',
-        katago: 'S16 −2,6; ответ Q17 без потерь, S15 −1,3, Q18 −2,7, S17 −4,0',
       },
     },
   ],
@@ -117,33 +102,28 @@ export const INVASION_QUESTIONS: Pick<LineLesson, 'slips' | 'boards'> = {
       answers: [
         {
           points: 'R16',
-          grade: 'good',
-          cost: 'Лучший ход',
+          loss: 0,
           why: 'Стена смотрит на Q10 и Q4, и вся правая сторона становится вашей.',
         },
         {
           points: 'Q17',
-          grade: 'weak',
-          cost: 'Теряет около 1 очка',
+          loss: 1.0,
           why: 'Стена смотрит на чёрный K17, наверху она ничего не построит. А чёрные выйдут на вашу правую сторону.',
         },
         {
           points: 'R15',
-          grade: 'weak',
-          cost: 'Теряет около 1 очка',
+          loss: 1.1,
           why: 'Сторона верная, но закрывать надо вплотную, на R16.',
         },
         {
           points: 'P17',
-          grade: 'weak',
-          cost: 'Теряет около 1,7 очка',
+          loss: 1.9,
           why: 'И не вплотную, и не с той стороны: направо чёрным открыта дорога.',
         },
       ],
       proof: {
         article: 'BlockOnTheWiderSide',
-        book: '38 Basic Joseki, Косуги и Дэвис, с. 124–125: закрывать вплотную и там, где шире',
-        katago: 'R16 без потерь, Q17 −1,0, R15 −1,0, P17 −1,7',
+        book: 'basic 124–125',
       },
     },
     {
@@ -153,33 +133,28 @@ export const INVASION_QUESTIONS: Pick<LineLesson, 'slips' | 'boards'> = {
       answers: [
         {
           points: 'Q17',
-          grade: 'good',
-          cost: 'Лучший ход',
+          loss: 0,
           why: 'Теперь шире наверху. Дальше всё как в варианте, только отражено: стена смотрит на K16.',
         },
         {
           points: 'R16',
-          grade: 'weak',
-          cost: 'Теряет около 1,2 очка',
+          loss: 1.2,
           why: 'Привычный ход, но справа уже чёрные: стене там нечего строить. А ваш верх чёрные испортят.',
         },
         {
           points: 'P17',
-          grade: 'weak',
-          cost: 'Теряет около 1,3 очка',
+          loss: 1.2,
           why: 'Сторона верная, но закрывать надо вплотную, на Q17.',
         },
         {
           points: 'R15',
-          grade: 'weak',
-          cost: 'Теряет около 2 очков',
+          loss: 2.0,
           why: 'И не вплотную, и не с той стороны.',
         },
       ],
       proof: {
         article: 'BlockOnTheWiderSide',
-        book: '38 Basic Joseki, Косуги и Дэвис, с. 124–125: закрывать вплотную и там, где шире',
-        katago: 'Q17 без потерь, R16 −1,2, P17 −1,3, R15 −1,9',
+        book: 'basic 124–125',
       },
     },
   ],

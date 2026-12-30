@@ -17,7 +17,7 @@ interface Tab {
 const TABS: Tab[] = [
   { route: { screen: 'trail' }, icon: 'trail', name: 'Тропа' },
   { route: { screen: 'book', place: { shelf: 'all' } }, icon: 'book', name: 'Книга' },
-  { route: { screen: 'drills' }, icon: 'drills', name: 'Задачи' },
+  { route: { screen: 'drills' }, icon: 'drills', name: 'Практика' },
   { route: { screen: 'play' }, icon: 'match', name: 'Партия' },
 ]
 /** Полотно видит только разработчик: на своём компьютере, с ?debug в адресе или хозяин сайта. */

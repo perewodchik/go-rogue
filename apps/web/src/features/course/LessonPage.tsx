@@ -1,5 +1,6 @@
 import { useI18n } from '@tropa/i18n'
-import { Banner, ButtonLink, Card, Icon } from '@tropa/ui'
+import { Banner, ButtonLink, Card } from '@tropa/ui'
+import { Back } from './Back.tsx'
 import { contentsOf, type Course } from './courses.ts'
 import { toCourse } from './links.ts'
 import { Practice } from './Practice.tsx'
@@ -9,17 +10,14 @@ import { Theory } from './Theory.tsx'
 import styles from './course.module.css'
 
 /** Одно занятие: теория, практика, памятка и дорога дальше. */
-export function LessonPage({ course, at }: { course: Course; at: number }) {
+export function LessonPage({ course, at }: { course: Extract<Course, { kind: 'reading' }>; at: number }) {
   const { t } = useI18n()
   const { lessons } = course
   const lesson = lessons[at]!
   const next = lessons[at + 1]
   return (
     <>
-      <a className={styles['back']} {...toCourse(contentsOf(course))}>
-        <Icon name="stepBack" />
-        {t(course.title)}
-      </a>
+      <Back to={toCourse(contentsOf(course))} label={t(course.title)} />
       <Card>
         <p className={styles['about']}>{t('Занятие {k} из {n}', { k: at + 1, n: lessons.length })}</p>
         <h1>{t(lesson.title)}</h1>

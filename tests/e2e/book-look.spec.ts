@@ -188,7 +188,7 @@ test('Замечания 22 и 92: на десктопе лишней кнопк
   await expect(page).toHaveURL(/#trail\/tea$/)
   await expect.poll(top).toBe(333)
   await openPage(200)
-  await menu.getByRole('button', { name: 'Задачи' }).click()
+  await menu.getByRole('button', { name: 'Практика' }).click()
   await menu.getByRole('button', { name: 'Книга' }).click()
   await expect(main(page).getByRole('link').first()).toBeVisible()
   await expect(back).toHaveCount(0)

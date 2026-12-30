@@ -1,31 +1,9 @@
-// Черновик занятия «Подошли к 4-4» в «Разработке»: все шесть шагов от первого хода до «по памяти».
-import type { Page } from '@playwright/test'
+// Курс «Углы»: первое занятие по шагам и размеры экрана.
+import { tap } from '../support/corner-lesson.ts'
 import { expect, test } from '../support/fixtures.ts'
 
-const COLUMNS = 'ABCDEFGHJKLMNOPQRST'
-/** Нажать пункт. Угол показан крупно: 11 линий, вся доска: 19. */
-async function tap(page: Page, name: string, [left, top, lines] = [8, 0, 11]) {
-  const board = page.getByRole('main').getByRole('img').and(page.locator('[class*=canvas]')).first()
-  await board.scrollIntoViewIfNeeded()
-  const position = await board.evaluate(
-    (element, [x, y, lines]) => {
-      const { width, height } = element.getBoundingClientRect()
-      // Те же доли, что у доски: поле 1,06 клетки, торец и тень снизу.
-      const across = lines! - 1 + 1.06 * 2
-      const cell = Math.min(width / (across * 1.03), height / (across * 1.066))
-      const board = across * cell
-      return {
-        x: (width - board) / 2 + (1.06 + x!) * cell,
-        y: (height - board * 1.036) / 2 + (1.06 + y!) * cell,
-      }
-    },
-    [COLUMNS.indexOf(name[0]!) - left!, 19 - Number(name.slice(1)) - top!, lines!],
-  )
-  await board.click({ position })
-}
-
 test('занятие проходят от первого хода до варианта по памяти', async ({ open }) => {
-  const page = await open({ hash: 'dev/corners' })
+  const page = await open({ hash: 'drills/course/star-approach' })
   const main = page.getByRole('main')
   const press = (name: string) => main.getByRole('button', { name, exact: true }).click()
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('Подошли к 4-4')
@@ -66,7 +44,7 @@ test('занятие проходят от первого хода до вари
   await tap(page, 'P17')
   await expect(main.getByRole('status')).toHaveCount(0)
   await tap(page, 'Q17')
-  await expect(main.getByRole('status')).toContainText('Q17. Теряет около 2,4')
+  await expect(main.getByRole('status')).toContainText('Q17. Теряет примерно 2,4 очка')
   await main.getByRole('button', { name: 'R16' }).click()
   await expect(main.getByRole('status')).toContainText('R16. Лучший ход')
   // После верного хода на ошибочный не перейти.
@@ -105,85 +83,20 @@ test('занятие проходят от первого хода до вари
     for (const point of points) await tap(page, point, corner)
     if (i < 2) await press('Далее')
   }
-  await expect(main.getByText(/Три раза без ошибок, занятие пройдено/)).toBeVisible()
+  await expect(main.getByText(/Всё без ошибок, занятие пройдено/)).toBeVisible()
   // Заново не зовём, «Далее» ведёт на второе занятие.
   await press('Далее')
   await expect(main.getByRole('heading', { level: 1 })).toHaveText('Вошли на 3-3')
   await expect(main.getByRole('group', { name: 'Шаг 1 из 6' })).toBeVisible()
 })
 
-test('второе занятие проходят целиком, дальше идти пока некуда', async ({ open }) => {
-  const page = await open({ hash: 'dev/corners/2' })
-  const main = page.getByRole('main')
-  const press = (name: string) => main.getByRole('button', { name, exact: true }).click()
-  const says = (text: string) => expect(main.getByRole('status')).toContainText(text)
-
-  await tap(page, 'Q17')
-  await says('Q17: так тоже играют, это «Закрыть сверху»')
-  await press('Далее')
-
-  for (let i = 0; i < 3; i++) await press('Следующий ход')
-  // Две ветки начинаются одним ходом.
-  await main.getByRole('button', { name: 'P17: Построить стену' }).click()
-  await expect(main.getByText('Ходы: P17, P18, O17, O18, N17, N18, M17')).toBeVisible()
-  await press('Вернуться к варианту')
-  await main.getByRole('button', { name: 'P17: Забрать угол' }).click()
-  await expect(main.getByText('Ходы: P17, P18, O18, O17, P16, N18, Q18, O19, R18')).toBeVisible()
-  await press('Вернуться к варианту')
-  for (let i = 0; i < 2; i++) await press('Следующий ход')
-  await press('Далее')
-
-  // Первые два хода ставит программа: закрывать угол можно с двух сторон.
-  for (const points of [['P16'], ['Q17', 'O18'], ['Q17', 'P16', 'O18']]) {
-    for (const point of points) {
-      await expect(main.getByText(/^Ходят (белые|чёрные)\.$/)).toBeVisible()
-      await tap(page, point)
-    }
-    await press('Далее')
-  }
-
-  for (const point of ['P17', 'P16', 'Q17']) {
-    await tap(page, point)
-    await says('Лучший ход')
-    await press('Далее')
-  }
-  for (const point of ['R16', 'Q17']) {
-    await tap(page, point, [0, 0, 19])
-    await says('Лучший ход')
-    await press('Далее')
-  }
-
-  const rounds: [string[], [number, number, number]][] = [
-    [
-      ['D3', 'E4', 'F2'],
-      [0, 8, 11],
-    ],
-    [
-      ['C16', 'D15', 'B14'],
-      [0, 0, 11],
-    ],
-    [
-      ['Q3', 'P4', 'O2'],
-      [8, 8, 11],
-    ],
-  ]
-  for (const [i, [points, corner]] of rounds.entries()) {
-    await expect(main.getByText(`${i + 1} из 3`)).toBeVisible()
-    await expect(main.getByText(/^Ходят (белые|чёрные)\.$/)).toBeVisible()
-    for (const point of points) await tap(page, point, corner)
-    if (i < 2) await press('Далее')
-  }
-  await says('Дальше занятие 3, «Клещи», но оно ещё не готово')
-  await expect(main.getByRole('button', { name: 'Далее', exact: true })).toBeDisabled()
-})
-
 for (const [width, height] of [
   [1366, 768],
   [390, 844],
 ] as const)
-  test(`черновик занятия помещается в окно ${width}×${height}`, async ({ open, page }) => {
+  test(`занятие помещается в окно ${width}×${height}`, async ({ open, page }) => {
     await page.setViewportSize({ width, height })
-    await open({ hash: 'dev/corners' })
+    await open({ hash: 'drills/course/star-approach' })
     const main = page.getByRole('main')
     await tap(page, 'O17')
     await main.getByRole('button', { name: 'Далее' }).click()
@@ -196,7 +109,7 @@ test('на телефоне кнопки разбора равны, «Далее
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await open({ hash: 'dev/corners' })
+  await open({ hash: 'drills/course/star-approach' })
   const main = page.getByRole('main')
   const button = (name: string) => main.getByRole('button', { name, exact: true })
   await tap(page, 'O17')
@@ -224,7 +137,7 @@ test('на компьютере занятие видно целиком, а п�
   page,
 }) => {
   await page.setViewportSize({ width: 1629, height: 803 })
-  await open({ hash: 'dev/corners' })
+  await open({ hash: 'drills/course/star-approach' })
   const main = page.getByRole('main')
   const button = (name: string) => main.getByRole('button', { name, exact: true })
   const board = main

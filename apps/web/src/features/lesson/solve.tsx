@@ -66,7 +66,7 @@ export async function solve(step: SolveStep, context: StepContext): Promise<Answ
     card(why, 'bad')
   }
   const note =
-    tries.misses && !again && !lesson ? t('Верно. Эта задача ждёт на вкладке «Задачи».') : t('Верно!')
+    tries.misses && !again && !lesson ? t('Верно. Эта задача ждёт на вкладке «Практика».') : t('Верно!')
   const solved = { ...sheet, ...(step.aim && { body: '' }), note }
   // На уроке за решением сразу идёт следующий шаг, крутить доску там незачем.
   return finishQuestion(step, context, solved, lesson ? undefined : played)

@@ -1,5 +1,6 @@
-.section + .section {
-  margin-top: var(--s-24);
+.courses {
+  display: grid;
+  gap: var(--s-16);
 }
 
 .section h3 {
@@ -8,7 +9,7 @@
 
 .shelf {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: var(--s-16);
   margin: 0;
   padding: 0;

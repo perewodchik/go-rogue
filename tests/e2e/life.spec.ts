@@ -52,7 +52,7 @@ async function start(page: Page, n?: number): Promise<void> {
 const isWide = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
 
-test('З-10 сборник виден в «Задачах», вся карточка ведёт в него, сотня одной таблицей', async ({ open }) => {
+test('З-10 сборник виден в «Практике», вся карточка ведёт в него, сотня одной таблицей', async ({ open }) => {
   const page = await open({ hash: 'drills', state: progressAt(3, 1) })
   const card = page.locator('section', { has: page.getByRole('link', { name: 'Задачи на жизнь и смерть' }) })
   await card.last().click({ position: { x: 40, y: 60 } })

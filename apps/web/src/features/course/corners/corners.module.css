@@ -20,8 +20,7 @@
   grid-template-rows: auto 1fr auto;
   grid-template-columns: min(var(--board), 50%) minmax(0, 1fr);
   gap: 0 var(--s-40);
-  max-width: max(1224px, calc(var(--board) + 660px));
-  margin-inline: auto;
+  width: 100%;
 }
 
 .head {
@@ -54,6 +53,48 @@
 .foot {
   color: var(--soft);
   font-size: var(--t-ui);
+}
+
+/* Белая, как соседние карточки: главная кнопка страницы остаётся главной. */
+.recall {
+  --card-pad: var(--s-20) var(--s-28);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-16) var(--s-24);
+}
+
+.recall h3 {
+  margin: 0;
+  font: 800 var(--t-title-s) / 1.2 var(--font-display);
+}
+
+.recall p {
+  margin-top: var(--s-6);
+  font-size: var(--t-ui);
+  line-height: 1.4;
+}
+
+.recall > a {
+  flex: none;
+}
+
+/* Конец сборной практики: доски нет, только слова. */
+.summary {
+  display: grid;
+  gap: var(--s-20);
+  justify-items: start;
+}
+
+.summary > .head {
+  width: 100%;
+}
+
+.ending {
+  display: grid;
+  gap: var(--s-16);
+  justify-items: start;
 }
 
 /* Доска и слова встают в сетку карточки. */
@@ -133,7 +174,9 @@
   list-style: none;
 }
 
-.branches button {
+.branches :is(a, button) {
+  display: inline-flex;
+  align-items: center;
   min-height: 38px;
   padding: var(--s-6) var(--s-14);
   border-radius: var(--r-12);
@@ -159,7 +202,7 @@
 }
 
 .options button:hover,
-.branches button:hover {
+.branches :is(a, button):hover {
   background: var(--line);
 }
 
@@ -189,27 +232,6 @@
   gap: 0 var(--s-20);
 }
 
-.numbers {
-  display: flex;
-  align-items: center;
-  gap: var(--s-4);
-}
-
-.numbers button {
-  min-width: 36px;
-  min-height: 44px;
-  border-radius: var(--r-12);
-  font-weight: 800;
-}
-
-.numbers button:hover {
-  background: var(--paper2);
-}
-
-.numbers [aria-current] {
-  color: var(--accent);
-}
-
 .foot > button {
   flex: none;
   min-width: 160px;
@@ -226,11 +248,22 @@
 }
 
 @media (max-width: 760px) {
+  .recall {
+    --card-pad: var(--s-20);
+
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .lesson {
     grid-template-areas: 'head' 'board' 'side' 'foot';
     grid-template-rows: none;
     grid-template-columns: minmax(0, 1fr);
     row-gap: var(--s-16);
+  }
+
+  .lesson .head h1 {
+    font-size: var(--t-title-s);
   }
 
   .head {
@@ -240,7 +273,7 @@
 
   /* Палец крупнее мыши. */
   .branches li,
-  .branches button {
+  .branches :is(a, button) {
     width: 100%;
     min-height: 44px;
   }

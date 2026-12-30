@@ -32,14 +32,17 @@ export interface Task {
   ask: string
   answers: { point: string; grade: Grade; cost: string; why: string }[]
 }
-export interface Lesson {
+/** Занятие в списке курса. */
+export interface Brief {
   /** Он же в адресе и в прогрессе: не менять. */
   id: string
-  /** Статьи Sensei's Library, с которыми сверены мысли занятия. Слова и позиции свои. */
-  articles: string[]
   title: string
   /** Одна строка в списке занятий. */
   about: string
+}
+export interface Lesson extends Brief {
+  /** Статьи Sensei's Library, с которыми сверены мысли занятия. Слова и позиции свои. */
+  articles: string[]
   lead: string
   chapters: Chapter[]
   tasks: Task[]

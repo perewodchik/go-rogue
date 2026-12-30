@@ -15,7 +15,7 @@ export function endingOf({ asked, clean }: Outcome): SheetContent {
   const { t } = i18n.now
   return {
     title: clean === asked ? t('Всё с первого раза') : t('С первого раза {k} из {n}', { k: clean, n: asked }),
-    body: clean === asked ? '' : t('Остальные ждут на вкладке «Задачи».'),
+    body: clean === asked ? '' : t('Остальные ждут на вкладке «Практика».'),
     go: t('Готово'),
   }
 }

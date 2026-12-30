@@ -1,8 +1,9 @@
-// Полка курсов на странице «Задачи». Один курс занимает всю строку, несколько стоят одинаковыми карточками.
+// Полка курсов на странице «Практика». Один курс занимает всю строку, несколько стоят одинаковыми карточками.
 import { MiniBoard } from '@tropa/board'
 import { useI18n } from '@tropa/i18n'
 import { ButtonLink, cx, Meter } from '@tropa/ui'
 import { useSaved } from '../../model/index.ts'
+import { RecallCard } from './corners/RecallCard.tsx'
 import { contentsOf, type Course, COURSES } from './courses.ts'
 import { toCourse } from './links.ts'
 import { framesOf } from './positions.ts'
@@ -12,19 +13,24 @@ import styles from './CourseShelf.module.css'
 export function CourseShelf({ courses = COURSES }: { courses?: readonly Course[] }) {
   const { t } = useI18n()
   const sections = [...new Set(courses.map(({ section }) => section))]
-  return sections.map((section) => {
-    const own = courses.filter((course) => course.section === section)
-    return (
-      <section key={section} className={styles['section']}>
-        {sections.length > 1 && <h3>{t(section)}</h3>}
-        <ul className={cx(styles['shelf'], own.length === 1 && styles['single'])}>
-          {own.map((course) => (
-            <CourseCard key={course.id} course={course} />
-          ))}
-        </ul>
-      </section>
-    )
-  })
+  return (
+    <div className={styles['courses']}>
+      <RecallCard />
+      {sections.map((section) => {
+        const own = courses.filter((course) => course.section === section)
+        return (
+          <section key={section} className={styles['section']}>
+            {sections.length > 1 && <h3>{t(section)}</h3>}
+            <ul className={cx(styles['shelf'], own.length === 1 && styles['single'])}>
+              {own.map((course) => (
+                <CourseCard key={course.id} course={course} />
+              ))}
+            </ul>
+          </section>
+        )
+      })}
+    </div>
+  )
 }
 
 /** О чём курс и сколько пройдено. */
