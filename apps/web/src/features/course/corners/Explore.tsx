@@ -158,7 +158,7 @@ interface WalkProps {
   last: number
   onStep(at: number): void
 }
-function Walk({ at, first, last, onStep }: WalkProps) {
+export function Walk({ at, first, last, onStep }: WalkProps) {
   const { t } = useI18n()
   return (
     <div className={styles['buttons']}>

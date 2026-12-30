@@ -3,7 +3,7 @@ import { useI18n } from '@tropa/i18n'
 import { Card, StepDots } from '@tropa/ui'
 import { type ReactNode, useRef, useState } from 'react'
 import { FootNote } from './Foot.tsx'
-import { type Claim, Sources } from './Sources.tsx'
+import { type Claim, type Count, Sources } from './Sources.tsx'
 import type { LineLesson, Question } from './line.ts'
 import styles from './corners.module.css'
 
@@ -17,9 +17,10 @@ interface FrameProps {
   title: string
   steps: Step[]
   sources: LineLesson['sources']
+  count?: Count
 }
 
-export function Frame({ title, steps, sources }: FrameProps) {
+export function Frame({ title, steps, sources, count = 'prices' }: FrameProps) {
   const { t } = useI18n()
   const [at, setAt] = useState(0)
   const [reach, setReach] = useState(0)
@@ -49,7 +50,7 @@ export function Frame({ title, steps, sources }: FrameProps) {
           <p>{t(step.about)}</p>
         </div>
       </header>
-      <FootNote value={<Sources sources={sources} claims={step.claims ?? []} />}>
+      <FootNote value={<Sources {...{ sources, count }} claims={step.claims ?? []} />}>
         {step.show(() => go(at + 1))}
       </FootNote>
     </Card>

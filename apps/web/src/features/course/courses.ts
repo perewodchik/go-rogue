@@ -1,5 +1,6 @@
 // Все курсы. Новый курс это одна запись здесь: полка, оглавление и адреса сделаются сами.
 import { BRIEFS } from './corners/briefs.ts'
+import { SHAPE_BRIEFS } from './shapes/briefs.ts'
 import { type Brief, type Lesson, LESSONS } from './lessons/index.ts'
 
 interface About {
@@ -12,9 +13,12 @@ interface About {
   /** Ходы на рисунке. */
   picture: string
 }
-/** reading: теория и практика на одной странице. lines: варианты, которые учат наизусть. */
+/**
+ * reading: теория и практика на одной странице. lines: варианты, которые учат наизусть.
+ * shapes: формы, которые узнают.
+ */
 export type Course = About &
-  ({ kind: 'reading'; lessons: readonly Lesson[] } | { kind: 'lines'; lessons: readonly Brief[] })
+  ({ kind: 'reading'; lessons: readonly Lesson[] } | { kind: 'lines' | 'shapes'; lessons: readonly Brief[] })
 
 export const COURSES: readonly Course[] = [
   {
@@ -34,6 +38,15 @@ export const COURSES: readonly Course[] = [
     picture: 'D4 Q16 D16 Q4 R14 O17 S16 R17 R11',
     kind: 'lines',
     lessons: BRIEFS,
+  },
+  {
+    id: 'shapes',
+    title: 'Живые и мёртвые формы',
+    about: 'С одного взгляда понять, что с группой и нужен ли ей ход. Восемь занятий, в каждом задачи.',
+    section: 'Жизнь и смерть',
+    picture: 'R18 Q18 R17 Q17 R16 Q16 S16 R15 D4 S15',
+    kind: 'shapes',
+    lessons: SHAPE_BRIEFS,
   },
 ]
 

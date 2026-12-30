@@ -18,12 +18,15 @@ export interface Claim {
   /** Цены стоят у вариантов ответа. */
   isQuestion?: boolean
 }
+/** Кто считал: цены ходов KataGo или перебор всех ходов у группы. */
+export type Count = 'prices' | 'search'
 interface SourcesProps {
+  count: Count
   sources: LineLesson['sources']
   claims: Claim[]
 }
 
-export function Sources({ sources, claims }: SourcesProps) {
+export function Sources({ sources, claims, count }: SourcesProps) {
   const { t } = useI18n()
   const id = useId()
   return (
@@ -51,19 +54,31 @@ export function Sources({ sources, claims }: SourcesProps) {
               : {t(about)}.
             </li>
           ))}
-          <li>
-            <b>KataGo</b>:{' '}
-            {t(
-              'программа посчитала цену каждого хода, 300 просмотров на позицию, 29.12.2026. Разница меньше 0,3 очка это погрешность',
-            )}
-            .
-          </li>
+          <CountLine count={count} />
         </ul>
         <Button popoverTarget={id} popoverTargetAction="hide">
           {t('Закрыть')}
         </Button>
       </section>
     </>
+  )
+}
+
+function CountLine({ count }: { count: Count }) {
+  const { t } = useI18n()
+  const isSearch = count === 'search'
+  return (
+    <li>
+      <b>{isSearch ? t('Перебор') : 'KataGo'}</b>:{' '}
+      {isSearch
+        ? t(
+            'программа перебрала ходы обеих сторон вокруг группы в каждой позиции занятия, 29.12.2026. Окружение позиций наше, из книг они не скопированы',
+          )
+        : t(
+            'программа посчитала цену каждого хода, 300 просмотров на позицию, 29.12.2026. Разница меньше 0,3 очка это погрешность',
+          )}
+      .
+    </li>
   )
 }
 

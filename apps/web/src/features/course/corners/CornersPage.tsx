@@ -5,12 +5,13 @@ import { goCourse, toCourse } from '../links.ts'
 import { Back } from '../Back.tsx'
 import type { Course } from '../courses.ts'
 import { isPassed, markPassed } from '../progress.ts'
-import { MIX, RECALL } from './briefs.ts'
+import { MIX } from './briefs.ts'
 import { ChoiceCard } from './ChoiceCard.tsx'
-import { Mix, RecallPage } from './Gatherings.tsx'
+import { Mix } from './Gatherings.tsx'
 import { LineCard } from './LineCard.tsx'
 import { CHOICE, LINES } from './lessons/index.ts'
 import { noteRecall } from './repeat.ts'
+import { mixFor } from './session.ts'
 
 export default function CornersPage({ course, id }: { course: Course; id: string }) {
   const { t } = useI18n()
@@ -24,11 +25,11 @@ export default function CornersPage({ course, id }: { course: Course; id: string
 
 function CornerLesson({ course, id }: { course: Course; id: string }) {
   const { lessons } = course
-  if (id === RECALL) return <RecallPage back={course.id} />
   const at = lessons.findIndex((own) => own.id === id)
   const brief = lessons[at]!
   const isKnown = (lesson: string) => isPassed(getSaved(), { id: lesson })
-  if (id === MIX) return <Mix back={course.id} isKnown={isKnown} onPassed={() => markPassed(brief)} />
+  if (id === MIX)
+    return <Mix itemsFor={mixFor} back={course.id} isKnown={isKnown} onPassed={() => markPassed(brief)} />
 
   const shared = { title: brief.title, onNext: () => goCourse(lessons[at + 1]?.id ?? course.id) }
   if (id === CHOICE.id) return <ChoiceCard {...shared} lesson={CHOICE} onPassed={() => markPassed(brief)} />

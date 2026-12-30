@@ -3,17 +3,23 @@ import { useI18n } from '@tropa/i18n'
 import { ButtonLink, Card, NoteBox } from '@tropa/ui'
 import { type ReactNode, useState } from 'react'
 import { toCourse } from '../links.ts'
+import { ProveAsk } from '../shapes/ProveAsk.tsx'
+import { SHAPE_BRIEFS } from '../shapes/briefs.ts'
+import type { ShapeItem } from '../shapes/session.ts'
+import { StatusAsk } from '../shapes/StatusAsk.tsx'
 import { BRIEFS } from './briefs.ts'
 import { Ask } from './Questions.tsx'
 import { Round } from './Round.tsx'
-import type { Item } from './session.ts'
+import type { Item as LineItem } from './session.ts'
 import styles from './corners.module.css'
 
+/** Линия, вопрос про угол, вопрос о группе или позиция, которую доигрывают. */
+export type Item = LineItem | ShapeItem
 interface SessionProps {
   title: string
   about: string
   items: Item[]
-  /** Линии занятия сыграны все. isClean: ни в одной не ошиблись. */
+  /** Линии или формы занятия сыграны все. isClean: ни в одной не ошиблись. */
   onLesson(lesson: string, isClean: boolean): void
   onFinish?(): void
   /** Что сказать в конце, когда ошибок не было. */
@@ -30,8 +36,8 @@ export function Session({ title, about, items, onLesson, onFinish, praise, back 
     const { lesson, kind } = item!
     const wrong = isClean || missed.includes(lesson) ? missed : [...missed, lesson]
     setMissed(wrong)
-    const isDone = !items.slice(at + 1).some((own) => own.kind === 'line' && own.lesson === lesson)
-    if (kind === 'line' && (isDone || !isClean)) onLesson(lesson, !wrong.includes(lesson))
+    const isDone = !items.slice(at + 1).some((own) => own.kind !== 'ask' && own.lesson === lesson)
+    if (kind !== 'ask' && (isDone || !isClean)) onLesson(lesson, !wrong.includes(lesson))
     if (at + 1 === items.length) onFinish?.()
     setAt(at + 1)
   }
@@ -66,6 +72,8 @@ function ItemView({ item, count, onNext }: ItemProps) {
   const { t } = useI18n()
   if (item.kind === 'ask')
     return <Ask {...item} title={t('Найдите лучший ход')} count={count} onNext={onNext} />
+  if (item.kind === 'status') return <StatusAsk {...{ count, onNext }} quiz={item.quiz} />
+  if (item.kind === 'prove') return <ProveAsk {...{ count, onNext }} task={item.task} />
   const { part, turn, isSwapped } = item
   return (
     <Round
@@ -88,11 +96,13 @@ function Summary({ missed, praise, back }: { missed: readonly string[]; praise: 
         <>
           <h2>{t('Что повторить')}</h2>
           <ul className={styles['branches']}>
-            {BRIEFS.filter(({ id }) => missed.includes(id)).map(({ id, title }) => (
-              <li key={id}>
-                <a {...toCourse(id)}>{t(title)}</a>
-              </li>
-            ))}
+            {[...BRIEFS, ...SHAPE_BRIEFS]
+              .filter(({ id }) => missed.includes(id))
+              .map(({ id, title }) => (
+                <li key={id}>
+                  <a {...toCourse(id)}>{t(title)}</a>
+                </li>
+              ))}
           </ul>
         </>
       ) : (
