@@ -4,6 +4,7 @@ import { useState } from 'react'
 import {
   currentDistrict,
   currentStep,
+  findStep,
   isDone,
   markDone,
   standAt,
@@ -77,7 +78,7 @@ function DistrictSteps({ district, isHere }: { district: District; isHere: boole
     </Group>
   )
 }
-const NAMES = { lesson: 'урок', story: 'сцена', duel: 'партия' }
+const NAMES = { lesson: 'урок', story: 'сцена', duel: 'партия', tasks: 'задачи' }
 
 /** Остановка на ветке. Страницы открываются в книге, их отметка лежит среди прочитанного. */
 function BranchRow({ stop }: { stop: BranchStop }) {
@@ -89,6 +90,10 @@ function BranchRow({ stop }: { stop: BranchStop }) {
       kind: 'problems',
       lesson: stop.problems,
     })
+  if ('set' in stop)
+    return row(stop.set, `Подборка, задач ${stop.tasks.length}`, { kind: 'set', set: stop.set })
+  if ('lesson' in stop)
+    return row(stop.lesson, stepTitle(findStep(stop.lesson)!), { kind: 'step', step: stop.lesson })
   if ('position' in stop)
     return row(`pos-${stop.position}`, positions[stop.position]!.title, {
       kind: 'position',

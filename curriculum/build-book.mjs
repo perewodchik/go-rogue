@@ -17,10 +17,16 @@ const earliest = { Advanced: 3, Expert: 5 }
 // Страница с приёмом (не история) из Advanced появляется не раньше пятой главы
 const strict = 4, conceptual = (t) => t !== 'Ч'
 
+const data = (name) => JSON.parse(readFileSync(new URL(`../packages/content/src/data/${name}.json`, import.meta.url), 'utf8'))
+const people = data('people')
+// Встреча на тропе → глава и соперник: он и отдаёт записку
+const duels = new Map(data('districts').flatMap((d) => d.steps.filter((s) => s.kind === 'duel').map((s) => [s.id, { stage: d.stage, where: people[s.rival].name }])))
 const book = chapters.flatMap((text, stage) => text.trim().split('\n').map((line) => {
   const f = line.split('|').map((s) => s.trim())
   if (f.length !== 6 || f.some((x) => !x)) fail(`строка: ${line}`)
-  const [title, about, tool, where, after, page] = f
+  const [title, about, tool, step, after, page] = f
+  const duel = duels.get(step) ?? fail(`нет встречи ${step}: ${title}`)
+  if (duel.stage !== stage) fail(`встреча ${step} в другой главе: ${title}`)
   if (!tools[tool]) fail(`нет инструмента ${tool}: ${title}`)
   if (after !== '-' && !(lessonStage.get(after) <= stage)) fail(`урок «${after}» позже страницы или не существует: ${title}`)
   const p = sl.has(page) ? sl.page(page) : fail(`нет статьи ${page}`)
@@ -29,10 +35,8 @@ const book = chapters.flatMap((text, stage) => text.trim().split('\n').map((line
   const min = conceptual(tool) && p.diff === 'Advanced' ? strict : earliest[p.diff] ?? 0
   if (stage < min) fail(`слишком рано (${p.diff}): ${title}`)
   if (inLessons.has(page)) fail(`статья уже стала уроком: ${page}`)
-  return { title, about, tool, where, after, page, stage }
+  return { title, about, tool, step, where: duel.where, after, page, stage }
 }))
-const cast = new Set('Мика Горо Тома Фуми Рёко Энсё Чжэн Кэй Аои Виктор Сидзука Линь Леон Арата Нао'.split(' ').concat('Со Юн'))
-for (const p of book) if (!cast.has(p.where)) fail(`нет персонажа ${p.where}: ${p.title}`)
 const byTitle = new Map(book.map((p) => [p.title, p]))
 if (byTitle.size !== book.length || new Set(book.map((p) => p.page)).size !== book.length) fail('повтор страницы')
 for (const [name, list] of Object.entries(threads)) list.reduce((a, t) => { const s = byTitle.get(t)?.stage ?? fail(`нет страницы ${t}`); if (s < a) fail(`нить «${name}» идёт назад: ${t}`); return s }, 0)

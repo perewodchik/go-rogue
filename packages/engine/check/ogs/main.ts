@@ -19,7 +19,7 @@ const WORKERS = Math.max(1, Number(process.env.STRENGTH_WORKERS) || availablePar
 /** Сколько минут начинать новые партии. Начатые доигрываются, итог пишется как обычно. */
 const MINUTES = Number(process.env.STRENGTH_MINUTES) || Infinity
 /** До Кэя: дальше соперники сильнее, а партии намного дольше. */
-const LADDER: StyleId[] = ['mika', 'goro', 'toma', 'fumi', 'ryoko', 'enso', 'zheng', 'soyun', 'kei']
+const LADDER: StyleId[] = ['mika', 'goro', 'toma', 'fumi', 'enso', 'zheng', 'kei']
 /** Если за половину партий счёт почти сухой, больше эта пара не расскажет. */
 const DRY = 0.05
 /** Меньше партий у кого-то из своих: на экран такую доску не кладём. */
@@ -42,7 +42,8 @@ function readLog(): Done[] {
     .filter(Boolean)
     .map((line) => JSON.parse(line) as Done)
   return games.filter(
-    ({ black, white, prints }) => prints[0] === printOf(black) && prints[1] === printOf(white),
+    ({ black, white, size, prints }) =>
+      prints[0] === printOf(black, size) && prints[1] === printOf(white, size),
   )
 }
 
@@ -127,7 +128,7 @@ async function measure(count: number, sizes: readonly number[], bots: readonly S
           )
         }
         const { task } = message as { task: Task }
-        const prints: Done['prints'] = [printOf(task.black), printOf(task.white)]
+        const prints: Done['prints'] = [printOf(task.black, task.size), printOf(task.white, task.size)]
         const game: Done = { ...task, ...message.played, at: Date.now(), prints }
         appendFileSync(LOG, `${JSON.stringify(game)}\n`)
         queue
@@ -204,7 +205,7 @@ async function report(): Promise<void> {
         return own ? [{ ogs, name, ...siteRank(own) }] : []
       }),
       strengths,
-      prints: Object.fromEntries([...people].map((id) => [id, printOf(id)])),
+      prints: Object.fromEntries([...people].map((id) => [id, printOf(id, size)])),
       games: games.map(packed),
     }
     writeFileSync(resolve(OUT, `ogs-${size}.json`), `${JSON.stringify(file)}\n`)

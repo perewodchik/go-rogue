@@ -69,7 +69,7 @@ export class Match {
   constructor(desk: Desk, game: Game) {
     this.desk = desk
     this.game = game
-    this.style = styleOf(game.terms.rival)
+    this.style = styleOf(game.terms.rival, game.terms.size)
     wakeCoach()
     this.state = createStore<MatchState>(() => ({ card: null, under: goalOf(game), parting: '' }))
   }

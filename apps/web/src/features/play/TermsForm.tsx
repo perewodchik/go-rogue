@@ -50,10 +50,12 @@ interface TermsFormProps {
   terms: Terms
   sizes: number[]
   onChange(part: Partial<Terms>): void
+  /** Строка сразу под выбором доски. */
+  underBoard?: ReactNode
   children?: ReactNode
 }
 /** Условия, общие для соперника с тропы и друга. */
-export function TermsForm({ terms, sizes, onChange, children }: TermsFormProps) {
+export function TermsForm({ terms, sizes, onChange, underBoard, children }: TermsFormProps) {
   const { t } = useI18n()
   const { size, color, counting, handicap } = terms
   const sides: Option<Side>[] = [
@@ -69,6 +71,7 @@ export function TermsForm({ terms, sizes, onChange, children }: TermsFormProps) 
         value={size}
         onChange={(size) => onChange({ size })}
       />
+      {underBoard}
       <Row label={t('Цвет')} options={sides} value={color} onChange={(color) => onChange({ color })} />
       <Row
         label={t('Правила')}

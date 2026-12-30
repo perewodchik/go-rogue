@@ -102,9 +102,10 @@ test('С-3 «Я уже играю» открывает тропу до выбр�
 })
 
 test('С-4 сцену можно пропустить, а Escape её не засчитывает', async ({ open }) => {
-  const page = await startStep(open, 'st-nao')
+  // Задачи на ветке перед сценой решены: иначе следующим шагом позовут туда.
+  const page = await startStep(open, 'st-nao', 8, ['drill-0.12', 'drill-0.13'])
   await page.keyboard.press('Escape')
-  await expect(page.getByRole('button', { name: 'Пропустить' })).toBeHidden()
+  await expect(page.getByRole('button', { name: 'Пропустить', exact: true })).toBeHidden()
   expect((await savedIn(page))['done']).not.toHaveProperty(['st-nao'])
   await page
     .getByRole('button', { name: /Следующий шаг/ })

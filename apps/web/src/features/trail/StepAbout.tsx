@@ -2,11 +2,13 @@ import { findLesson, people, type PersonId, stories } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx, Portrait } from '@tropa/ui'
 import { faceOf, type RouteStep, stepTitle } from '../../model/index.ts'
+import { tasksText } from './texts.ts'
 import styles from './StepAbout.module.css'
 
 /** Что внутри шага: чему научит урок, как играет соперник, кто в сцене. */
 export function StepAbout({ step }: { step: RouteStep }) {
-  const { t } = useI18n()
+  const i18n = useI18n()
+  const { t } = i18n
   if (step.kind === 'lesson') {
     const lesson = findLesson(step.id)!
     return (
@@ -16,6 +18,14 @@ export function StepAbout({ step }: { step: RouteStep }) {
       </>
     )
   }
+  if (step.kind === 'tasks')
+    return (
+      <>
+        <h3>{t(step.title)}</h3>
+        <p className={styles['small']}>{tasksText(step.tasks.length, i18n)}</p>
+        <p>{t('К этому месту такое уже надо решать. Ошибётесь, задача вернётся в конце.')}</p>
+      </>
+    )
   if (step.kind === 'story')
     return (
       <div className={styles['row']}>

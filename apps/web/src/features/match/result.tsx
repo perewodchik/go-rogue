@@ -2,7 +2,7 @@
 import { type Note, notes } from '@tropa/content'
 import { i18n } from '@tropa/i18n'
 import { Button } from '@tropa/ui'
-import { duelRecord, getSaved, phraseText } from '../../model/index.ts'
+import { canSkip, duelRecord, findStep, getSaved, phraseText, skipPast } from '../../model/index.ts'
 import { close, go, open } from '../../nav/index.ts'
 import { type Choice, countedLand, type SheetContent } from '../../table/index.ts'
 import type { Outcome } from './finish.ts'
@@ -35,6 +35,7 @@ export async function showResult(match: Match, outcome: Outcome): Promise<void> 
     const choice = await (found ? Promise.race([answer, found]) : answer)
     if (Array.isArray(choice)) moments = choice
     else if (choice === 'note') return readNote(outcome.note!)
+    else if (choice === 'skip') return skipBoss(match)
     else if (choice === 'look') {
       if ((await review(match, moments!)) === 'again') return
       showUnder()
@@ -49,6 +50,11 @@ function leave({ game: { terms } }: Match, again: boolean): void {
   if (!again) return close(terms.free || terms.start ? undefined : { screen: 'trail' })
   close()
   open(rematch(terms))
+}
+/** Подпись подождёт: дорога открывается, а вернуться можно в любой день. */
+function skipBoss({ game: { terms } }: Match): void {
+  skipPast(terms.id)
+  close({ screen: 'trail' })
 }
 function readNote(note: Note): void {
   close({ screen: 'trail' })
@@ -70,13 +76,20 @@ function sheetOf(match: Match, outcome: Outcome, moments: Moment[] | null, goesO
   const { score, cleared, note } = outcome
   const again = t('Ещё партию')
   const home = t('На тропу')
+  const step = goesOn && !match.game.terms.simulated && findStep(match.game.terms.id)
   const main = cleared ? t('Дальше') : home
   return {
     title: titleOf(match, outcome),
     ...(score && { foot: () => <MatchTally match={match} score={score} /> }),
     hasFoe: true,
     after: (choose) => (
-      <Extras words={bodyOf(match, outcome, moments, goesOn)} note={note} moments={moments} choose={choose} />
+      <Extras
+        words={bodyOf(match, outcome, moments, goesOn)}
+        note={note}
+        moments={moments}
+        canSkip={!!step && canSkip(getSaved(), step)}
+        choose={choose}
+      />
     ),
     go: goesOn ? again : main,
     onward: cleared && !goesOn,
@@ -106,13 +119,15 @@ interface ExtrasProps {
   words: string
   note: Note | undefined
   moments: Moment[] | null
+  /** Хозяин доски никак не даётся: можно идти дальше без подписи. */
+  canSkip: boolean
   choose(choice: Choice): void
 }
 /** Что дальше: стоит под доской, прямо над кнопками. */
-function Extras({ words, note, moments, choose }: ExtrasProps) {
+function Extras({ words, note, moments, canSkip, choose }: ExtrasProps) {
   const { t } = i18n.now
   const count = moments?.length
-  if (!words && !note && moments && !count) return null
+  if (!words && !note && moments && !count && !canSkip) return null
   return (
     <div className={styles['extras']}>
       {words && <p>{words}</p>}
@@ -129,6 +144,7 @@ function Extras({ words, note, moments, choose }: ExtrasProps) {
           {t('Разобрать {n} важный ход|Разобрать {n} важных хода|Разобрать {n} важных ходов', { n: count })}
         </Button>
       )}
+      {canSkip && <Button onClick={() => choose('skip')}>{t('Пропустить и идти дальше')}</Button>}
     </div>
   )
 }

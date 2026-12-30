@@ -53,13 +53,25 @@ export function layRoad(steps: Stop[], { frame, vista, terrain }: Place, ruler: 
   }
 }
 
-/** Камни шагов. У соперника сбоку ещё отметка победы. */
+/**
+ * Камни шагов. У соперника сбоку ещё отметка победы, у урока кружочек статьи: место держим заранее,
+ * чтобы подписи не прыгали.
+ */
 const stonesOf = (stops: PlacedStop[]): Obstacle[] => [
   ...stops.map(({ x, y, r, id }) => ({ ...around(x, y, r + 6), owner: id })),
   ...stops
     .filter((stop) => stop.kind === 'duel')
     .map(({ x, y, r }) => ({ x: x + r * 0.34, y: y + r * 0.4, w: r * 0.8, h: r * 0.7 })),
+  ...stops
+    .filter((stop) => stop.page)
+    .map(({ x, y, r, id }) => ({
+      ...around(x + r * PAGE_AT, y + r * PAGE_AT, PAGE_SIZE / 2 + 3),
+      owner: `${id}-page`,
+    })),
 ]
+/** Кружочек статьи: на сколько радиусов камня сдвинут вправо и вниз и его ширина. */
+export const PAGE_AT = 0.8
+export const PAGE_SIZE = 34
 /** Полотно дороги: подпись может на него зайти, но лучше не надо. */
 export const softOf = (road: { x: number; y: number }[], width: number) =>
   road.filter((_, i) => i % 3 === 0).map(({ x, y }) => around(x, y, width / 2 + 6))

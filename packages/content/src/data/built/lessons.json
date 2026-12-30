@@ -1282,7 +1282,7 @@
         "marks": ["jq", "kq", "kr"]
       },
       {
-        "text": "Два вброса отнимают дыхания",
+        "text": "Вброс это камень, который ставят прямо под удар, чтобы его сняли. Два вброса отнимают дыхания",
         "size": 19,
         "black": ["cm", "dm", "bn", "en", "bo", "bp", "ep", "fp", "aq", "gq", "br", "cr", "gr"],
         "white": ["cn", "co", "cp", "bq", "cq", "eq", "dr", "fr", "cs"],
@@ -6087,46 +6087,48 @@
         "position": {
           "text": "",
           "size": 9,
-          "black": ["cc", "ec", "cd", "ed", "eg"],
-          "white": ["cb", "gb", "ce", "ee", "ch", "gh"],
-          "moves": ["Wdc", "Bdd"],
+          "black": ["cc", "ec", "ce"],
+          "white": [],
+          "moves": ["Bee"],
           "labels": {},
           "marks": []
         },
-        "answers": "B",
-        "alternatives": [["Wdc", "Bde"]],
-        "task": "Белые пытаются разрезать бамбук. Ответьте за чёрных."
+        "task": "Рот лошади. Одним ходом сделайте из него стол.",
+        "explanation": "Четвёртый камень закрывает угол стола. Вплотную к своим он места для глаза не добавил бы."
       },
       {
         "kind": "solve",
         "position": {
           "text": "",
-          "size": 9,
-          "black": ["cd", "ed", "de"],
-          "white": ["bb", "cb", "eb", "fb", "bc", "fc", "bd", "fd", "ce", "ee", "cf", "ef"],
-          "moves": ["Wdd", "Bdc"],
+          "size": 19,
+          "black": ["ka", "lb", "ob", "dc", "hc", "kc", "oc", "jd", "kd", "ld", "nd", "pd", "ce", "me", "pf"],
+          "white": ["ib", "jb", "kb", "mb", "nb", "jc", "lc", "mc", "nc", "qc", "id", "md", "cp", "pp", "eq"],
+          "moves": ["Bnf"],
           "labels": {},
           "marks": []
         },
-        "answers": "B",
-        "task": "Белые вошли в пасть. Снимите камень."
+        "task": "Справа вверху три чёрных камня стоят прыжками. Достройте стол.",
+        "explanation": "Камни держатся вместе и выходят в центр, а в середине стола готово место для глаза."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
-          "size": 9,
-          "black": ["cc", "ec", "ce"],
-          "white": [],
-          "moves": [],
-          "labels": { "bc": "c", "ee": "a", "cf": "b" },
+          "size": 19,
+          "black": [
+            "lc", "oc", "hd", "jd", "ld", "qd", "ie", "me", "ne", "oe", "nf", "jg", "mg", "og", "lj", "nj",
+            "pj", "nl", "pm", "pn", "do", "no", "cp", "dq", "iq", "nq", "nr"
+          ],
+          "white": [
+            "fc", "dd", "md", "nd", "ce", "je", "le", "jf", "lf", "mf", "ng", "lh", "mh", "nh", "oh", "ph",
+            "ji", "cj", "jk", "nm", "qm", "nn", "qn", "po", "pp", "eq", "oq"
+          ],
+          "moves": ["Bpl"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Каким ходом рот лошади становится столом?",
-        "options": ["a", "b", "c"],
-        "right": 0,
-        "explanation": "Четвёртый камень закрывает угол. Ходы b и c ставят камни вплотную к своим и места для глаза не добавляют."
+        "task": "Ещё одна партия мастеров, справа три чёрных камня. Где четвёртый угол стола?",
+        "explanation": "Стол связал камни и дал группе место для глаза. Теперь белым труднее нападать."
       }
     ],
     "sources": ["TableShape", "HorsesMouth", "Shape Up! (Matthews, Kim), CC BY-SA 4.0"]
@@ -6283,25 +6285,18 @@
         "task": "Чёрные ходят. Не давайте атари, вытяните свой камень."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
-          "size": 9,
-          "black": ["ed", "de"],
-          "white": ["dd", "ee"],
-          "moves": [],
+          "size": 19,
+          "black": ["dd", "pd", "dj", "ek", "dp"],
+          "white": ["nc", "cf", "ej", "dk", "cn", "pp"],
+          "moves": ["Bdi"],
           "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Почему не стоит начинать с атари?",
-        "options": [
-          "Соперник вытянется и станет сильнее",
-          "Атари запрещено правилами",
-          "Атари снимает камень слишком рано"
-        ],
-        "right": 0,
-        "explanation": "Белый камень уйдёт из атари и окрепнет, а разрез у вас останется."
+        "task": "Слева перекрёстный разрез. Не давайте атари, вытяните камень, который слабее.",
+        "explanation": "Чёрные стали крепче, а белым теперь чинить два камня. Атари только помогло бы им вытянуться."
       }
     ],
     "sources": ["Crosscut"]
@@ -7653,37 +7648,33 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["od", "qd", "qo", "qp", "nq", "pq"],
           "white": ["dc", "pn", "qn", "co", "po", "dq"],
-          "moves": [],
-          "labels": { "qk": "b", "lq": "a" },
+          "moves": ["Bqk"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Ход чёрных. Какой пункт больше?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "В b чёрный угол растёт вниз, а белая группа под ним не может вырасти вверх. В a белые уже крепко стоят, и давить на них нечем."
+        "alternatives": [["Bqj"], ["Bpj"], ["Bpk"], ["Bpi"], ["Bql"], ["Bpl"]],
+        "task": "Правая сторона или нижняя? Займите ту, что больше.",
+        "explanation": "Справа чёрный угол растёт вниз, а белая группа под ним уже не вырастет вверх. Внизу белые стоят крепко, давить там не на что."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["bc", "qd", "ce", "pe", "df", "cp", "op", "dq", "pq"],
           "white": ["dc", "jc", "oc", "fd", "dh", "pm", "qo", "fq", "iq"],
-          "moves": [],
-          "labels": { "cc": "b", "qk": "a" },
+          "moves": ["Bqk"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Ход чёрных. Какой пункт больше?",
-        "options": ["a", "b"],
-        "right": 0,
+        "alternatives": [["Bqj"], ["Bpj"], ["Bpk"], ["Bpl"]],
+        "task": "Правая сторона или угол слева вверху? Сыграйте там, где больше.",
         "explanation": "Правая сторона широкая, и она нужна обоим. Слева вверху место уже тесное: ход туда берёт немного очков и никому не мешает."
       }
     ],
@@ -7727,38 +7718,32 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["jd", "pd", "pk", "fp", "ip", "np", "pq", "qr"],
           "white": ["dc", "de", "dj", "dn", "po", "qp", "cq", "qq"],
-          "moves": [],
-          "labels": { "fc": "b", "rr": "a" },
+          "moves": ["Brr"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Ход чёрных. С чего начать?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "Пункт a даёт место для глаз внизу справа, причём нужен он обеим группам. Кто его займёт, тот и нападает. Верхняя сторона подождёт."
+        "task": "Верхняя сторона или угол внизу справа? Сыграйте там, где нельзя ждать.",
+        "explanation": "Здесь место для глаз, и нужно оно обеим группам. Кто его займёт, тот и нападает. Верхняя сторона подождёт."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["cc", "dc", "cd", "ce", "pj", "pp"],
           "white": ["ec", "dd", "pd", "de", "cf", "dp"],
-          "moves": [],
-          "labels": { "df": "b", "jq": "a" },
+          "moves": ["Bdf"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Чёрные в углу зажаты. Куда ходить?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "Ход b разрезает белых и выводит угол наружу. После a белые закроют эту дырку, и угол останется один."
+        "task": "Чёрные в углу зажаты. Найдите срочный ход.",
+        "explanation": "Ход разрезает белых и выводит угол наружу. Если уйти, белые закроют эту дырку, и угол останется один."
       }
     ],
     "sources": ["AboutTheOpening", "PlayUrgentMovesBeforeBigMoves", "UrgentPoint"]
@@ -7792,38 +7777,33 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["pd", "pj", "qm", "dp"],
           "white": ["hc", "kc", "qc", "dd", "cj"],
-          "moves": [],
-          "labels": { "pc": "a", "qd": "b" },
+          "moves": ["Bqd"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Белые вошли в угол. С какой стороны закрыть?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "За b лежит ваша широкая сторона, белые туда не попадут. Сверху уже стоят их камни, там закрывать нечего."
+        "task": "Белые вошли в угол. Закройте с той стороны, где строить выгоднее.",
+        "explanation": "За этим камнем лежит ваша широкая сторона, белые туда не попадут. Сверху уже стоят их камни, там закрывать нечего."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["pd", "pj", "pp"],
           "white": ["dd", "qf", "dp"],
-          "moves": [],
-          "labels": { "qe": "a", "qg": "b" },
+          "moves": ["Bqe"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Справа вверху белый камень подошёл к чёрному углу. Откуда ответить?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "Ход a держит угол и гонит белый камень вниз, к вашим. После b белые уйдут в угол и там оживут."
+        "alternatives": [["Bqc"], ["Bqd"], ["Brd"], ["Bre"], ["Bnd"], ["Bnc"]],
+        "task": "Справа вверху белый камень подошёл к чёрному углу. Ответьте.",
+        "explanation": "Лучший ответ держит угол и гонит белый камень вниз, к вашим. Если нажать снизу, белые уйдут в угол и там оживут."
       }
     ],
     "sources": ["Balance", "DirectionOfPlay"]
@@ -7883,21 +7863,19 @@
         "explanation": "На третьей линии камень успеет сделать базу. На второй ему некуда расти, а на пятой под ним пройдут белые."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["oc", "qd", "qj", "qp", "eq"],
           "white": ["dd", "jd", "pg", "pm", "cp"],
-          "moves": [],
-          "labels": { "oj": "b", "qk": "a" },
+          "moves": ["Boj"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Чёрный камень прижимают. Как ответить?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "После b камень смотрит в центр и мешает белым соединиться. Ход a добавляет чуть-чуть места у края, а центр остаётся белым."
+        "alternatives": [["Bok"], ["Bnk"], ["Bnj"], ["Bol"], ["Boi"]],
+        "task": "Чёрный камень справа прижимают. Куда ему идти?",
+        "explanation": "Камень смотрит в центр и мешает белым соединиться. У края он получил бы чуть-чуть места, а центр остался бы белым."
       }
     ],
     "sources": ["InTheBeginning/StudyNotes", "HighLowHarmony"]
@@ -7940,38 +7918,47 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["nc", "pd", "pj", "pp", "nq"],
           "white": ["fc", "dd", "cj", "dp", "fq"],
-          "moves": [],
-          "labels": { "jp": "b", "qq": "a" },
+          "moves": ["Bjp"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "У чёрных большой каркас. Какой ход его растит?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "Ход b отодвигает границу каркаса. В a чёрные кладут камень туда, где у них и так сила."
+        "alternatives": [
+          ["Bgp"],
+          ["Bgq"],
+          ["Bgn"],
+          ["Bho"],
+          ["Bhp"],
+          ["Bhq"],
+          ["Bhn"],
+          ["Bio"],
+          ["Bip"],
+          ["Biq"],
+          ["Bin"],
+          ["Bgo"]
+        ],
+        "task": "У чёрных большой каркас. Закрыть угол или расширить? Сыграйте.",
+        "explanation": "Ход отодвигает границу каркаса. В углу чёрный камень лёг бы туда, где у вас и так сила."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["nc", "pd", "pj", "jp", "pp"],
           "white": ["fc", "dd", "dj", "qn", "dp"],
-          "moves": [],
-          "labels": { "ql": "b", "qo": "a" },
+          "moves": ["Bqo"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Белые вошли. Как встретить?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "Ход a закрывает угол, и белому камню негде взять глаза. После b белые проскользнут в угол и оживут."
+        "alternatives": [["Bro"], ["Bqq"], ["Bqp"], ["Bpn"], ["Bnp"], ["Brp"]],
+        "task": "Белые вошли справа. Сыграйте так, чтобы им негде было взять глаза.",
+        "explanation": "Угол закрыт, и белому камню не на чем жить. Нажмёте сверху, и белые проскользнут в угол."
       }
     ],
     "sources": ["AboutInfluence", "Moyo"]
@@ -8005,37 +7992,33 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["dd", "cf", "pp"],
           "white": ["fc", "ic", "pd"],
-          "moves": [],
-          "labels": { "cc": "a", "dp": "b" },
+          "moves": ["Bdp"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Белые сделали базу сверху. Что теперь?",
-        "options": ["a", "b"],
-        "right": 1,
+        "alternatives": [["Bcp"], ["Bdq"], ["Bcq"], ["Beq"], ["Bdo"], ["Bco"], ["Bep"]],
+        "task": "Белые сделали базу сверху. Защищать этот угол или уйти? Сыграйте.",
         "explanation": "У чёрных в углу уже два камня, и белые его быстро не заберут. Пустой угол намного больше."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["dp", "ip", "pp"],
           "white": ["dd", "pd", "qn", "nq"],
-          "moves": [],
-          "labels": { "jc": "b", "pn": "a" },
+          "moves": ["Bpn"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "К углу подошли с двух сторон. Можно уйти?",
-        "options": ["a, нужно ответить", "b, можно уйти"],
-        "right": 0,
+        "alternatives": [["Bnp"], ["Bor"], ["Bom"], ["Bno"], ["Bmo"]],
+        "task": "К углу внизу подошли с двух сторон. Ответить или уйти наверх? Сыграйте.",
         "explanation": "Ещё один белый ход, и угол будет закрыт со всех сторон. Такая потеря больше любой стороны."
       }
     ],
@@ -8476,38 +8459,53 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["dd", "qj", "qn", "qp", "oq"],
           "white": ["nc", "pd", "dj", "dp", "jq"],
-          "moves": [],
-          "labels": { "ql": "a", "cq": "b" },
+          "moves": ["Bcq"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Правая сторона уже чёрная. Куда полезнее?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "Между камнями справа белым и так негде жить. Ход a стоит на своей территории, а b отнимает у белых угол."
+        "alternatives": [["Bjp"], ["Bcf"], ["Bkp"], ["Blq"], ["Bip"], ["Bfc"], ["Bmc"], ["Bmd"]],
+        "task": "Правая сторона уже чёрная. Где новый камень добавит больше?",
+        "explanation": "Справа белым и так негде жить, там камень стоял бы на своей земле. Самый большой ход отнимает у белых угол слева внизу."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["jc", "pc", "qe", "dp"],
           "white": ["dd", "cj", "pp", "jq"],
-          "moves": [],
-          "labels": { "mc": "b", "fq": "a" },
+          "moves": ["Bfq"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Какой ход добавляет больше?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "В b уже стоят три чёрных камня, и четвёртый делает ту же работу. В a чёрные начинают новое место."
+        "alternatives": [
+          ["Bcn"],
+          ["Bgq"],
+          ["Bdn"],
+          ["Bco"],
+          ["Bcm"],
+          ["Bcq"],
+          ["Bqn"],
+          ["Bqq"],
+          ["Bqp"],
+          ["Bqm"],
+          ["Bpm"],
+          ["Bpn"],
+          ["Bql"],
+          ["Bol"],
+          ["Bom"],
+          ["Brn"],
+          ["Bpl"],
+          ["Bgp"]
+        ],
+        "task": "Добавить камень вверху или внизу? Сыграйте.",
+        "explanation": "Вверху уже стоят три чёрных камня, и четвёртый делал бы ту же работу. Внизу чёрные начинают новое место."
       }
     ],
     "sources": ["OverconcentratedShape", "Korigatachi"]
@@ -8567,21 +8565,19 @@
         "explanation": "Ход a гонит белый камень к стене. Ход b строит забор там, где стена и без него сильна."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
-          "text": "Чёрная стена смотрит вправо, внизу один белый камень. Откуда нападать?",
+          "text": "",
           "size": 19,
           "black": ["dd", "pj", "do", "dp", "dq"],
           "white": ["pd", "bn", "cp", "pp", "cq", "jq"],
-          "moves": [],
+          "moves": ["Bnq"],
           "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Зачем нужна стена?",
-        "options": ["Окружить очки вплотную к ней", "Гнать к ней чужие слабые камни", "Соединить её со всеми камнями"],
-        "right": 1,
-        "explanation": "Стена помогает в бою. Очки появляются с другой стороны, пока соперник спасается."
+        "alternatives": [["Bmp"], ["Bmq"], ["Bnp"], ["Bnr"]],
+        "task": "Теперь стена слева. Нападите на белый камень внизу с дальней от неё стороны.",
+        "explanation": "Белый камень зажат между вашим ходом и стеной. С ближней стороны место и так ваше."
       }
     ],
     "sources": ["Thickness", "Power"]
@@ -8624,38 +8620,34 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["dd", "pd", "cq", "dq", "dr", "er", "fr", "cs"],
           "white": ["pj", "cp", "dp", "ep", "fp", "gp", "pp"],
-          "moves": [],
-          "labels": { "cj": "a", "cm": "b" },
+          "moves": ["Bcj"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Белые стоят крепко. Где остановиться?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "До стены от a далеко, камень опирается на свой угол. В b он сам пришёл под удар."
+        "alternatives": [["Bdj"], ["Bdi"], ["Bci"], ["Bck"], ["Bdk"], ["Bch"], ["Bdh"], ["Bcg"], ["Bcf"]],
+        "task": "Слева внизу белая стена. Займите левую сторону, но не подходите к стене близко.",
+        "explanation": "До стены далеко, и камень опирается на свой угол. Ближе к стене он сам попал бы под удар."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["dd", "pd", "cj", "dp"],
           "white": ["nn", "on", "pn", "pp", "jq"],
-          "moves": [],
-          "labels": { "gq": "b", "lq": "a" },
+          "moves": ["Bgq"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Внизу белый камень и белая стена. Откуда подойти?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "Ход b опирается на чёрный угол слева. В a чёрный камень попадает между белым камнем и стеной."
+        "alternatives": [["Bfq"], ["Bgp"], ["Bhq"], ["Bip"]],
+        "task": "Внизу белый камень и белая стена. Подойдите к камню с безопасной стороны.",
+        "explanation": "Ход опирается на чёрный угол слева. С другой стороны он попал бы между белым камнем и стеной."
       }
     ],
     "sources": ["PlayAwayFromThickness", "Thickness"]
@@ -8698,38 +8690,33 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["ec", "jc", "cd", "hd", "cj", "cp", "eq"],
           "white": ["oc", "qd", "ie", "je", "jg", "qp", "oq"],
-          "moves": [],
-          "labels": { "gf": "b", "lg": "a" },
+          "moves": ["Bgf"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Белая группа без глаз. С какой стороны нападать?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "Ход b строит чёрную сторону, пока белые бегут. После a белые уйдут как раз туда, где чёрные камни стоят широко."
+        "task": "Белые вверху без глаз. Нападите так, чтобы строить левую сторону.",
+        "explanation": "Вы строите свою сторону, пока белые бегут. Удар справа отправил бы их туда, где ваши камни стоят широко."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["jc", "oc", "qd", "jp", "qp", "oq"],
           "white": ["ec", "cd", "ne", "nf", "cj", "cp", "eq"],
-          "moves": [],
-          "labels": { "lf": "b", "pf": "a" },
+          "moves": ["Bpf"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Белые камни вошли сверху. Как напасть с выгодой?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "Ход a держит правую сторону и отнимает место для глаз. После b белые войдут вправо, и сторона пропадёт."
+        "alternatives": [["Bqf"], ["Bpg"], ["Bqg"], ["Bqh"], ["Bpi"], ["Bqj"], ["Bpj"], ["Bph"]],
+        "task": "Белый камень вошёл справа вверху. Нападите, но правую сторону не отдавайте.",
+        "explanation": "Ход держит правую сторону и отнимает место для глаз. После удара слева белые вошли бы вправо, и сторона бы пропала."
       }
     ],
     "sources": ["HowToAttack", "Attack"]
@@ -8831,38 +8818,34 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["pd", "cj", "pp"],
           "white": ["dd", "cg", "cm", "dp"],
-          "moves": [],
-          "labels": { "dj": "b", "ej": "c", "bk": "a" },
+          "moves": ["Bej"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Как выйти в центр?",
-        "options": ["a", "b", "c"],
-        "right": 2,
-        "explanation": "Прыжок c самый быстрый, и разрезать его трудно. Шаг b отстаёт на ход, а a ползёт по второй линии."
+        "alternatives": [["Bei"], ["Bek"], ["Bfi"], ["Bfj"], ["Bfk"]],
+        "task": "Чёрный камень слева зажат. Выведите его в центр прыжком.",
+        "explanation": "Прыжок быстрый, и разрезать его трудно. Шаг вплотную отстаёт на ход, а вторая линия строит стену сопернику."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["jc", "oc", "qd", "jp", "qp", "oq"],
           "white": ["ec", "gc", "mc", "cd", "jf", "cp", "eq"],
-          "moves": [],
-          "labels": { "kc": "b", "ke": "a" },
+          "moves": ["Bke"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Белые накрыли камень сверху. Как выйти?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "Ход a проходит сбоку от белого камня и открывает дорогу. После b белые закроют выход, и придётся жить у края."
+        "alternatives": [["Bld"]],
+        "task": "Белые накрыли верхний камень. Выйдите в центр.",
+        "explanation": "Ход проходит сбоку от белого камня и открывает дорогу. Останетесь у края, и белые закроют выход."
       }
     ],
     "sources": ["OnePointJump", "Running", "Shape Up! (Matthews, Kim), CC BY-SA 4.0"]
@@ -9048,21 +9031,19 @@
         "explanation": "Белых рядом слишком много. Сверху чёрный камень в безопасности и уже не даёт белым расти."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["ec", "cd", "cp", "jp", "eq"],
           "white": ["oc", "qd", "qp", "oq"],
-          "moves": [],
-          "labels": { "nj": "b", "qj": "a" },
+          "moves": ["Bqj"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "А теперь?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "На стороне нет ни одного белого камня, базе места хватит. Ход b оставил бы белым всю сторону."
+        "alternatives": [["Bqi"], ["Bqk"], ["Bpj"], ["Bpi"], ["Bpk"], ["Bqh"], ["Bph"]],
+        "task": "Справа между белыми углами пусто. Войдите.",
+        "explanation": "На стороне нет ни одного белого камня, базе места хватит. Осторожный ход сверху оставил бы белым всю сторону."
       }
     ],
     "sources": ["InvasionAndReduction", "Reduction"]
@@ -9158,38 +9139,34 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["dd", "jd", "cn", "dp", "jq"],
           "white": ["pd", "cj", "pj", "pp"],
-          "moves": [],
-          "labels": { "cg": "a", "cl": "b" },
+          "moves": ["Bcg"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Белые вошли. Откуда нападать?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "Ваша широкая сторона лежит за a, её и стройте. Другой угол уже стоит крепко, туда белых и гоните."
+        "alternatives": [["Bdi"], ["Bcf"], ["Bch"], ["Bdg"], ["Bdh"], ["Bdj"]],
+        "task": "Белые вошли слева. Нападите с той стороны, где у вас шире.",
+        "explanation": "Ваша широкая сторона наверху, её и стройте. Нижний угол уже стоит крепко, туда белых и гоните."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
-          "black": ["jc", "dd", "cn", "dp", "gq"],
+          "black": ["gc", "dd", "cf", "dp", "jq"],
           "white": ["pd", "cj", "pj", "pp"],
-          "moves": [],
-          "labels": { "cg": "a", "cl": "b" },
+          "moves": ["Bcm"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "А здесь?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "За b угол уже закрыт двумя камнями, строить там нечего. Широкое место лежит за a."
+        "alternatives": [["Bdk"], ["Bcn"], ["Bcl"], ["Bdm"], ["Bdl"], ["Bdj"]],
+        "task": "А здесь? Белые снова вошли слева.",
+        "explanation": "Наверху угол закрыт двумя камнями, строить там нечего. Широкое место внизу."
       }
     ],
     "sources": ["Invasion", "HowToAttack"]
@@ -9730,6 +9707,342 @@
       }
     ],
     "sources": ["PositionalJudgement", "PositionalJudgment"]
+  },
+  {
+    "id": "4.31",
+    "title": "Партия 19×19 целиком",
+    "skill": "Знаешь, из каких этапов состоит большая партия",
+    "idea": "Большая партия идёт по этапам: углы, стороны, середина, границы. На каждом свой вопрос: где пусто, кто слаб, что ещё не закрыто. Посмотрите одну партию мастеров от первого хода до последнего.",
+    "diagrams": [
+      {
+        "text": "Начало. Четыре хода, и у каждого по два угла",
+        "size": 19,
+        "black": [],
+        "white": [],
+        "moves": ["Bpd", "Wdd", "Bqp", "Wdp"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Чёрные укрепили свой угол, белые заняли сторону рядом с ним",
+        "size": 19,
+        "black": ["pd", "qp"],
+        "white": ["dd", "dp"],
+        "moves": ["Boq", "Wqj"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Тридцать ходов. Углы поделены, дальше идут стороны",
+        "size": 19,
+        "black": ["cb", "db", "cc", "fc", "oc", "qc", "rc", "cd", "kd", "od", "pd", "cf", "qf", "qp", "oq"],
+        "white": ["eb", "ob", "pb", "qb", "dc", "ec", "hc", "nc", "pc", "dd", "nd", "de", "qj", "qm", "dp"],
+        "moves": ["Bqh", "Wlc"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Сто ходов. Края заняты, спор переходит в центр",
+        "size": 19,
+        "black": [
+          "cb", "db", "cc", "fc", "kc", "oc", "qc", "rc", "cd", "kd", "od", "pd", "fe", "bf", "cf", "df",
+          "qf", "bg", "eg", "fg", "ig", "jg", "ah", "qh", "bi", "bj", "bk", "ik", "bl", "el", "am", "im",
+          "bn", "cn", "dn", "qn", "rn", "bo", "bp", "cp", "ip", "jp", "qp", "bq", "dq", "hq", "jq", "oq",
+          "kr", "lr"
+        ],
+        "white": [
+          "eb", "fb", "lb", "ob", "pb", "qb", "dc", "ec", "hc", "lc", "nc", "pc", "dd", "nd", "de", "he",
+          "ef", "if", "jf", "kf", "cg", "bh", "ci", "cj", "fj", "qj", "ck", "gk", "cl", "bm", "cm", "gm",
+          "om", "qm", "rm", "pn", "co", "do", "dp", "gp", "hp", "cq", "fq", "iq", "kq", "cr", "dr", "hr",
+          "ir", "jr"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Сто пятьдесят ходов. Белые впереди примерно на шесть очков, остались границы",
+        "size": 19,
+        "black": [
+          "cb", "db", "cc", "fc", "kc", "oc", "qc", "rc", "cd", "kd", "od", "pd", "fe", "bf", "cf", "df",
+          "mf", "nf", "of", "qf", "bg", "dg", "eg", "fg", "ig", "jg", "ah", "hh", "ih", "ph", "qh", "rh",
+          "bi", "ei", "ii", "li", "bj", "hj", "nj", "oj", "bk", "hk", "ik", "bl", "dl", "el", "pl", "am",
+          "dm", "im", "bn", "cn", "dn", "in", "kn", "qn", "rn", "bo", "mo", "oo", "ro", "bp", "cp", "ip",
+          "jp", "pp", "qp", "bq", "dq", "hq", "jq", "oq", "br", "kr", "lr"
+        ],
+        "white": [
+          "eb", "fb", "lb", "ob", "pb", "qb", "rb", "dc", "ec", "hc", "lc", "nc", "pc", "dd", "nd", "de",
+          "he", "me", "ne", "ef", "if", "jf", "kf", "cg", "kg", "bh", "ch", "ci", "fi", "gi", "hi", "ji",
+          "qi", "ri", "cj", "ej", "fj", "ij", "jj", "qj", "ck", "gk", "mk", "nk", "ok", "cl", "fl", "bm",
+          "cm", "em", "gm", "mm", "om", "pm", "qm", "rm", "en", "pn", "co", "do", "ho", "po", "qo", "dp",
+          "gp", "hp", "cq", "fq", "iq", "kq", "cr", "dr", "hr", "ir", "jr"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Конец, 225 ходов. Белые выиграли четыре с половиной очка",
+        "size": 19,
+        "black": [
+          "ca", "ra", "sa", "cb", "db", "sb", "cc", "fc", "kc", "oc", "qc", "rc", "sc", "cd", "fd", "kd",
+          "od", "pd", "be", "ee", "fe", "ge", "pe", "bf", "cf", "df", "ff", "lf", "mf", "nf", "of", "qf",
+          "bg", "dg", "eg", "fg", "gg", "ig", "jg", "mg", "ah", "hh", "ih", "mh", "ph", "qh", "rh", "sh",
+          "bi", "di", "ei", "ii", "ki", "li", "mi", "pi", "si", "bj", "hj", "nj", "oj", "bk", "ek", "hk",
+          "ik", "rk", "bl", "dl", "el", "il", "jl", "pl", "am", "dm", "im", "jm", "bn", "cn", "dn", "hn",
+          "in", "kn", "mn", "on", "qn", "rn", "bo", "jo", "lo", "mo", "no", "oo", "ro", "bp", "cp", "ip",
+          "jp", "pp", "qp", "rp", "sp", "bq", "dq", "hq", "jq", "oq", "br", "kr", "lr", "mr", "bs", "js", "ks"
+        ],
+        "white": [
+          "da", "ea", "qa", "eb", "fb", "gb", "lb", "ob", "pb", "qb", "rb", "dc", "ec", "gc", "hc", "lc",
+          "nc", "pc", "dd", "gd", "nd", "ce", "de", "he", "le", "me", "ne", "oe", "gf", "hf", "if", "jf",
+          "kf", "cg", "kg", "lg", "bh", "ch", "lh", "ci", "fi", "gi", "hi", "ji", "qi", "ri", "cj", "dj",
+          "ej", "fj", "ij", "jj", "kj", "lj", "pj", "qj", "rj", "sj", "ck", "fk", "gk", "jk", "mk", "nk",
+          "ok", "cl", "fl", "hl", "kl", "bm", "cm", "em", "gm", "hm", "km", "lm", "mm", "nm", "om", "pm",
+          "qm", "rm", "sm", "en", "gn", "ln", "nn", "pn", "sn", "co", "do", "ho", "io", "po", "qo", "so",
+          "dp", "gp", "hp", "cq", "fq", "iq", "kq", "lq", "cr", "dr", "hr", "ir", "jr", "cs", "is"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["pd", "qp"],
+          "white": ["dd"],
+          "moves": ["Wdp"],
+          "labels": {},
+          "marks": []
+        },
+        "alternatives": [["Wcp"], ["Wdq"], ["Wcq"], ["Weq"], ["Wep"], ["Wco"], ["Wdo"]],
+        "task": "Начало партии, один угол ещё пустой. Ход белых.",
+        "explanation": "Пока есть пустой угол, он больше любой стороны."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["pd", "qp", "oq"],
+          "white": ["dd", "dp"],
+          "moves": ["Wqj"],
+          "labels": {},
+          "marks": []
+        },
+        "alternatives": [["Wqg"], ["Wpj"], ["Wpk"], ["Wqk"], ["Wpg"], ["Wph"], ["Wpi"], ["Wpl"], ["Wqh"], ["Wqi"], ["Wql"]],
+        "task": "Углы заняты. Займите за белых правую сторону.",
+        "explanation": "Справа чёрные углы сверху и снизу. Белые встали между ними, и сторона уже не станет чёрной целиком."
+      },
+      {
+        "kind": "choice",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "cb", "db", "cc", "fc", "kc", "oc", "qc", "rc", "cd", "kd", "od", "pd", "fe", "bf", "cf", "df",
+            "qf", "bg", "eg", "fg", "ig", "jg", "ah", "qh", "bi", "bj", "bk", "ik", "bl", "el", "am", "im",
+            "bn", "cn", "dn", "qn", "rn", "bo", "bp", "cp", "ip", "jp", "qp", "bq", "dq", "hq", "jq", "oq",
+            "kr", "lr"
+          ],
+          "white": [
+            "eb", "fb", "lb", "ob", "pb", "qb", "dc", "ec", "hc", "lc", "nc", "pc", "dd", "nd", "de", "he",
+            "ef", "if", "jf", "kf", "cg", "bh", "ci", "cj", "fj", "qj", "ck", "gk", "cl", "bm", "cm", "gm",
+            "om", "qm", "rm", "pn", "co", "do", "dp", "gp", "hp", "cq", "fq", "iq", "kq", "cr", "dr", "hr",
+            "ir", "jr"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
+        "before": [],
+        "question": "Середина партии. Какой вопрос теперь главный?",
+        "options": ["Где остался пустой угол", "Чьи камни слабее", "Сколько очков стоит каждый ход на границе"],
+        "right": 1,
+        "explanation": "Углы уже поделены, а до точного счёта границ ещё далеко. В середине решает, кто на кого нападает."
+      }
+    ],
+    "sources": ["In the Beginning (Ishigure), с. 18–19", "Партия мастеров (Joe’s Go Database)"]
+  },
+  {
+    "id": "4.32",
+    "title": "Нападать издали",
+    "skill": "Нападаешь, не касаясь чужих камней",
+    "idea": "Не касайтесь камня, на который нападаете. На касание отвечают вплотную и крепнут, а ваш камень остаётся под ударом. Встаньте через пункт или два: закройте дорогу в центр или место у края.",
+    "diagrams": [
+      {
+        "text": "Касание. Белые отвечают рядом, и вместо одного камня у них уже два",
+        "size": 19,
+        "black": ["pd", "dp", "pp"],
+        "white": ["dd", "qj", "nq"],
+        "moves": ["Bpj", "Wpk"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "То же издали. У края белым стало тесно, а чёрный камень никто не трогает",
+        "size": 19,
+        "black": ["pd", "dp", "pp"],
+        "white": ["dd", "qj", "nq"],
+        "moves": ["Bqm"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "mb", "qb", "oc", "qc", "md", "qd", "le", "pe", "re", "qf", "rf", "mg", "mh", "qo", "qp", "nq",
+            "pq"
+          ],
+          "white": ["pb", "dc", "kc", "pc", "id", "od", "pd", "rd", "oe", "nf", "ng", "oi", "pn", "qn", "po", "dp"],
+          "moves": ["Bok"],
+          "labels": {},
+          "marks": []
+        },
+        "alternatives": [["Bpk"], ["Bpl"], ["Bol"]],
+        "task": "Белые справа стоят редко. Нападите, не касаясь их.",
+        "explanation": "Дорога в центр закрыта, а опереться белым не на что. Касание отдало бы два очка и больше."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["ec", "fc", "mc", "fd", "id", "ce", "fe", "qe", "cf", "dg", "cj", "cn"],
+          "white": ["cc", "pc", "dd", "ed", "od", "df", "ef", "ff", "gf", "cp", "pp", "eq"],
+          "moves": ["Bme"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Справа вверху у белых нет базы. Где напасть?",
+        "explanation": "Ход закрывает белым центр и сам стоит в безопасности. Любое касание помогло бы белым окрепнуть."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "pd", "qf", "ci", "pj", "cl", "lm", "nm", "mo", "po", "qo", "hp", "jp", "mp", "fq", "nq", "pq",
+            "fr"
+          ],
+          "white": ["jc", "dd", "cg", "qh", "dn", "kn", "ln", "mn", "nn", "on", "pn", "qn", "lo", "oo", "dp", "eq"],
+          "moves": ["Woh"],
+          "labels": {},
+          "marks": []
+        },
+        "alternatives": [["Woi"], ["Wpi"], ["Wpg"]],
+        "task": "Теперь вы играете белыми. Накройте чёрный камень справа.",
+        "explanation": "Белые закрыли центр издали. Чёрному камню остаётся ползти вдоль края."
+      }
+    ],
+    "sources": [
+      "Attack and Defense (Ishida, Davies), с. 58–62",
+      "AttackFromADistance",
+      "DontAttachWhenAttacking",
+      "Партия мастеров (Joe’s Go Database)"
+    ]
+  },
+  {
+    "id": "4.33",
+    "title": "Вторжение между камнями через три пункта",
+    "skill": "Входишь посередине, когда рядом есть помощник",
+    "idea": "Когда камни стоят через три пункта, между ними можно войти. Обычно входят на третью линию, ровно посередине. Лучше, если рядом есть ваш камень: тогда один из чужих сам попадёт под удар. До входа представьте, куда пойдёте, если вас накроют.",
+    "diagrams": [
+      {
+        "text": "Слева между белыми камнями три пункта. Сверху ждёт чёрный помощник",
+        "size": 19,
+        "black": ["oc", "pc", "qd", "rd", "de", "cf", "df", "qg", "cj", "ql", "pn", "qo", "pp", "hq", "nq"],
+        "white": ["dc", "fc", "cd", "pd", "ce", "qe", "qf", "pg", "qh", "qj", "cl", "qn", "dp", "fq", "qq"],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Чёрные входят посередине. Белые накрывают сверху, чёрные отвечают разрезом",
+        "size": 19,
+        "black": ["oc", "pc", "qd", "rd", "de", "cf", "df", "qg", "cj", "ql", "pn", "qo", "pp", "hq", "nq"],
+        "white": ["dc", "fc", "cd", "pd", "ce", "qe", "qf", "pg", "qh", "qj", "cl", "qn", "dp", "fq", "qq"],
+        "moves": ["Bcn", "Wdn", "Bdo"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["oc", "bd", "qd", "cf", "ef", "bh", "dk", "qk", "ql", "cn", "pp", "nq", "qq"],
+          "white": ["cc", "fc", "dd", "qg", "dh", "pj", "qj", "pk", "bp", "dp", "rp", "fq"],
+          "moves": ["Wqn"],
+          "labels": {},
+          "marks": []
+        },
+        "alternatives": [["Wpm"]],
+        "task": "Справа чёрные камни стоят через три пункта. Войдите за белых.",
+        "explanation": "Вошли посередине: закроют с одной стороны, уйдёте в другую."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["dc", "ec", "oc", "cd", "qd", "cf", "qf", "qg", "lj", "mj", "nj", "pj", "qk", "nl", "gq", "jq"],
+          "white": ["fc", "kc", "ed", "gd", "pg", "kh", "mh", "oi", "pi", "qi", "mk", "cn", "qn", "dp", "pp", "lq"],
+          "moves": ["Bnq"],
+          "labels": {},
+          "marks": []
+        },
+        "alternatives": [["Bnr"], ["Bmp"], ["Bnp"]],
+        "task": "Белые внизу стоят широко. Войдите за чёрных.",
+        "explanation": "Чёрный камень встал посередине, и белым трудно защитить обе стороны сразу."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "db", "ib", "qb", "fc", "ic", "mc", "qc", "hd", "pd", "fe", "he", "me", "pe", "mf", "pf", "dg",
+            "bi", "di", "qk", "cl", "fo", "io", "ko", "po", "cp", "ep", "hp", "jp", "cq", "dq", "gq", "hq",
+            "iq", "pq", "er", "fr", "hr"
+          ],
+          "white": [
+            "kb", "cc", "jc", "oc", "pc", "dd", "id", "kd", "od", "ie", "le", "cf", "df", "hf", "cg", "eg",
+            "cn", "gn", "mn", "do", "go", "dp", "fp", "gp", "kp", "lp", "eq", "fq", "jq", "mq", "br", "cr",
+            "dr", "ir", "jr"
+          ],
+          "moves": ["Wqm"],
+          "labels": {},
+          "marks": []
+        },
+        "alternatives": [["Wql"]],
+        "task": "Ещё раз за белых, на правой стороне.",
+        "explanation": "Снова середина. С любой стороны от камня остаётся место, чтобы отойти или зацепиться."
+      }
+    ],
+    "sources": [
+      "Attack and Defense (Ishida, Davies), с. 172–195",
+      "ThreeSpaceExtensionInvasions",
+      "Партия мастеров (Joe’s Go Database)"
+    ]
   },
   {
     "id": "5.01",
@@ -10572,21 +10885,18 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["dc", "pd", "ce", "df"],
           "white": ["de", "cf", "qj", "dp", "pp"],
-          "moves": [],
-          "labels": { "cd": "b", "dg": "a" },
+          "moves": ["Wcd"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Вы играете белыми. Какое атари верное?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "После a чёрные выходят и отрезают белый камень. Ход b укрепляет угол, а разрез никуда не денется."
+        "task": "Вы играете белыми. Дайте атари с той стороны, где оно не вредит.",
+        "explanation": "Атари укрепляет угол, а разрез никуда не денется. С другой стороны оно вытолкнуло бы чёрных, и белый камень остался бы один."
       },
       {
         "kind": "choice",
@@ -10646,38 +10956,34 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["gc", "dd", "jd", "dj", "dn", "dp"],
           "white": ["pd", "cf", "qj", "pp"],
-          "moves": [],
-          "labels": { "fc": "b", "ch": "a" },
+          "moves": ["Bch"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Белые подошли к углу. Что выбрать?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "Чёрные камни стоят с обеих сторон, и гостю тесно. Ход b строит там, где уже построено."
+        "alternatives": [["Bdh"], ["Bdg"], ["Bce"], ["Bbe"], ["Bbd"], ["Bcd"]],
+        "task": "Белые подошли к углу слева, а вокруг всё чёрное. Нападите.",
+        "explanation": "Чёрные камни стоят с обеих сторон, и гостю тесно. Спокойный ход сверху строил бы там, где уже построено."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["pd", "jp", "pp"],
           "white": ["jc", "nc", "dd", "cj", "dp"],
-          "moves": [],
-          "labels": { "kc": "a", "qf": "b" },
+          "moves": ["Bqf"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Соседи сменились. Что теперь?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "Клещи a сами окажутся между двумя белыми камнями. Ход b держит угол, и слабых камней у вас нет."
+        "alternatives": [["Bqg"], ["Bpg"], ["Bpf"], ["Bqh"], ["Bpi"], ["Bnd"], ["Bqe"]],
+        "task": "Теперь соседи белые. Белый камень подошёл к углу справа. Ответьте.",
+        "explanation": "Угол держится, и слабых камней у вас нет. Клещи здесь сами оказались бы между двумя белыми камнями."
       }
     ],
     "sources": ["Pincer"]
@@ -10858,38 +11164,32 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["dj", "dp", "pp"],
           "white": ["dd", "pd", "jp", "cq"],
-          "moves": [],
-          "labels": { "cp": "a", "dq": "b" },
+          "moves": ["Bcp"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Белые вошли в угол. Откуда закрыть?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "Со стороны a у вас есть камень, и стена строит вместе с ним. Со стороны b стоит соперник."
+        "task": "Белые вошли в угол слева внизу. Закройте с той стороны, где стена будет работать.",
+        "explanation": "С этой стороны у вас уже есть камень, и стена строит вместе с ним. С другой стороны стоит соперник."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["dp", "jp", "pp"],
           "white": ["dd", "pd", "pj", "qq"],
-          "moves": [],
-          "labels": { "qp": "a", "pq": "b" },
+          "moves": ["Bpq"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Угол тот же, соседи другие. Откуда закрыть?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "Теперь ваш помощник со стороны b. Та же ветвь, но повёрнута к нему."
+        "task": "Теперь вошли справа внизу, и соседи другие. Закройте.",
+        "explanation": "Помощник стоит вдоль нижней стороны, поэтому и стена смотрит туда. Ветвь та же, но повёрнута к нему."
       }
     ],
     "sources": ["Joseki", "WholeBoardThinking"]
@@ -10999,38 +11299,33 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
-          "black": ["ec", "pc", "cd", "dd", "dp"],
-          "white": ["cc", "dc", "pp"],
-          "moves": [],
-          "labels": { "eb": "b", "ed": "a" },
+          "black": ["dc", "dd", "pd", "ce", "cp"],
+          "white": ["cc", "cd", "pp"],
+          "moves": ["Wbe"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Вы играете белыми. Куда ходить?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "Разрез a и есть приманка: после него белые теряют угол. Ход b держит угол и сохраняет разрез на потом."
+        "task": "Чёрные снова оставили разрез и ждут, что вы его схватите. Ответьте за белых.",
+        "explanation": "Простое атари держит угол, и разрез остаётся на потом. Кто режет сразу, теряет угол."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["dd", "od", "pd", "ne", "qp"],
           "white": ["nc", "nd", "dp"],
-          "moves": [],
-          "labels": { "me": "b", "oe": "a" },
+          "moves": ["Wme"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Ещё одна приманка. Что сыграть белым?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "После разреза a белым не хватает дыханий. Ход b не даёт чёрным накрыть голову ряда."
+        "alternatives": [["Wle"], ["Wmd"], ["Wld"]],
+        "task": "Ещё одна приманка, справа вверху. Сыграйте за белых.",
+        "explanation": "Белые не дали накрыть голову своего ряда. После разреза им не хватило бы дыханий."
       }
     ],
     "sources": ["Hamete"]
@@ -11073,21 +11368,19 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["gc", "dd", "pd", "cf", "qn", "pp", "fq"],
           "white": ["nc", "qf", "dj", "fj", "hj", "cn", "dp", "jq", "nq"],
-          "moves": [],
-          "labels": { "fl": "a", "dq": "b" },
+          "moves": ["Bdq"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Напасть на белую группу или укрепить свой камень?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "Белая группа уже вышла в центр, а чёрный камень стоит один, без базы. Ход b её даёт."
+        "alternatives": [["Bdr"]],
+        "task": "Напасть на белых слева или помочь чёрному камню внизу? Сыграйте.",
+        "explanation": "Белая группа уже вышла в центр, а чёрный камень стоял один, без базы. Этот ход её даёт."
       },
       {
         "kind": "choice",
@@ -11217,38 +11510,34 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["cc", "dd", "fd", "pd", "ce", "ee", "cj", "pp", "nq"],
           "white": ["nc", "bd", "cd", "de", "df", "qf", "dg", "qj", "dl", "dp"],
-          "moves": [],
-          "labels": { "dc": "a", "fq": "b" },
+          "moves": ["Bdc"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "У чёрных в углу есть слабое место. Что важнее?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "После b белые разрежут в a, и чёрные потеряют больше, чем даёт любая сторона."
+        "alternatives": [["Bbc"]],
+        "task": "Угол слева вверху или большая сторона? Сыграйте там, где дороже.",
+        "explanation": "Уйдёте, и белые разрежут: чёрные потеряют больше, чем даёт любая сторона."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["fc", "dd", "qd", "pj", "cn", "cp", "pp", "cq"],
           "white": ["jd", "nd", "qn", "fp", "np", "iq"],
-          "moves": [],
-          "labels": { "dp": "a", "jp": "b" },
+          "moves": ["Bjp"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Угол чёрных крепкий. Что теперь?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "Ход a охраняет то, что никто не заберёт. Ход b мешает двум белым камням помочь друг другу."
+        "alternatives": [["Blq"], ["Bno"], ["Bmo"], ["Bon"], ["Bho"]],
+        "task": "Угол слева внизу крепкий. Сыграйте на нижней стороне активно.",
+        "explanation": "Ход мешает двум белым камням помочь друг другу. Ещё один камень у угла охранял бы то, что никто не заберёт."
       }
     ],
     "sources": ["Honte"]
@@ -11291,38 +11580,34 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["fc", "dd", "cj", "cn", "dp", "fq", "hq"],
           "white": ["nc", "jd", "pd", "jg", "qg", "qj", "jm", "jp", "pp", "nq"],
-          "moves": [],
-          "labels": { "hj": "a", "nk": "b" },
+          "moves": ["Bnk"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Белый каркас ещё открыт. Как далеко идти?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "Внутри пока мало белых камней, и b найдёт себе место. Ход a слишком робкий: каркас останется почти целым."
+        "alternatives": [["Bpk"], ["Bmk"], ["Bml"], ["Bnl"], ["Bok"], ["Bnj"], ["Bmj"]],
+        "task": "Белый каркас справа ещё открыт. Как глубоко идти? Сыграйте.",
+        "explanation": "Внутри пока мало белых камней, и место для базы найдётся. Робкий ход издали оставил бы каркас почти целым."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["fc", "jc", "dd", "pd", "cf", "qf", "gg", "mg", "ch", "qh"],
           "white": ["dj", "pj", "gk", "mk", "cn", "qn", "dp", "gp", "pp", "jq", "mq"],
-          "moves": [],
-          "labels": { "jk": "a", "jn": "b" },
+          "moves": ["Bjk"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Каркас почти закрыт. А теперь?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "Ход a срезает край и связан со своими. Камень b отрежут, и спасать его придётся до конца партии."
+        "alternatives": [["Bjj"], ["Bij"], ["Bhj"], ["Bkj"], ["Bkk"], ["Bik"], ["Blj"], ["Bhk"]],
+        "task": "Каркас внизу почти закрыт. А теперь как глубоко?",
+        "explanation": "Чёрные срезали край и остались связаны со своими. Глубже камень отрезали бы, и спасать его пришлось бы до конца партии."
       }
     ],
     "sources": ["Reduction"]
@@ -11425,21 +11710,30 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
-          "text": "Обычная потеря. Чёрные пропустили слабое место и ушли, белые разрезали: минус восемь очков за один ход",
+          "text": "",
           "size": 19,
-          "black": ["cc", "ec", "jc", "dd", "ee", "df", "qn", "dp", "pp"],
-          "white": ["db", "dc", "ed", "fd", "gd", "ld", "pd", "cn", "fq", "jq"],
-          "moves": [],
+          "black": [
+            "na", "nb", "bc", "ic", "nc", "oc", "ed", "gd", "id", "ld", "od", "pd", "ce", "de", "ee", "fe",
+            "he", "qe", "re", "ff", "lf", "gg", "hg", "ig", "jg", "kg", "qg", "jh", "lh", "mh", "nh", "oh",
+            "ph", "bi", "cj", "dj", "fj", "bk", "ek", "hk", "jk", "kk", "lk", "al", "cl", "dl", "cm", "pm",
+            "rm", "sm", "mn", "on", "qn", "go", "ho", "oo", "qo", "fp", "bq", "dq", "hq", "qq", "rq", "fr",
+            "hr", "rr"
+          ],
+          "white": [
+            "bb", "mb", "ob", "pb", "rb", "cc", "dc", "ec", "fc", "pc", "fd", "qd", "rd", "ge", "ke", "le",
+            "ef", "gf", "hf", "if", "jf", "kf", "bg", "dg", "fg", "dh", "eh", "fh", "hh", "kh", "qh", "ii",
+            "ji", "ki", "li", "mi", "ni", "oi", "pi", "ck", "ik", "bl", "el", "il", "kl", "pl", "ql", "rl",
+            "bm", "em", "gm", "im", "om", "qm", "cn", "co", "eo", "hp", "jp", "np", "pp", "iq", "pq", "ir",
+            "pr", "qr", "hs"
+          ],
+          "moves": ["Bmd"],
           "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "В партии пять неточностей по одному очку и один пропущенный разрез на двенадцать. С чего начать разбор?",
-        "options": ["С неточностей, их больше", "С разреза"],
-        "right": 1,
-        "explanation": "Пять мелочей дают пять очков, а один разрез двенадцать. Уберите его, и партия уже другая."
+        "task": "Ход чёрных. Один пункт стоит здесь больше двадцати очков. Найдите его.",
+        "explanation": "Чёрные успели раньше разреза. В разборе своей партии ищите сначала такие пропуски: один дороже десяти мелочей."
       },
       {
         "kind": "choice",
@@ -11459,7 +11753,7 @@
         "explanation": "Ошибка повторяется, значит, нужна привычка. Один вопрос перед ходом помогает больше новой ветви."
       }
     ],
-    "sources": ["GuideToReviewing", "BadHabits"]
+    "sources": ["GuideToReviewing", "BadHabits", "Партия мастеров (Joe’s Go Database)"]
   },
   {
     "id": "5.25",
@@ -11564,6 +11858,24 @@
         "moves": ["Bab", "Wdc", "Bac", "Wca"],
         "labels": {},
         "marks": []
+      },
+      {
+        "text": "Зажим. Чёрные ставят камень с другой стороны от белых и проходят по первой линии",
+        "size": 9,
+        "black": ["gb", "gc", "ed", "fd", "gd", "ee", "ef", "gf", "eg", "eh", "ei"],
+        "white": ["ec", "fc", "bd", "cd", "dd", "de", "df", "dg", "ch", "dh", "di"],
+        "moves": ["Beb", "Wdb", "Bfb", "Wdc", "Bea", "Wda", "Bfa"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Жертва. Белые отдают два камня и спускаются на первую линию с атари, ход 5. Чёрным приходится ответить",
+        "size": 9,
+        "black": ["db", "bc", "dc", "ec", "bd", "cd", "ed", "fd", "gd", "hd", "id"],
+        "white": ["cc", "dd", "be", "ce", "de", "ee", "fe", "ge", "he", "ie", "eg"],
+        "moves": ["Wbb", "Bcb", "Wac", "Bad", "Wae", "Bab"],
+        "labels": {},
+        "marks": []
       }
     ],
     "trap": null,
@@ -11605,7 +11917,7 @@
         "task": "Вы играете белыми. Возьмите в углу больше обычного."
       }
     ],
-    "sources": ["EndgameProblem7", "EndgameProblem3", "EndgameProblem15"]
+    "sources": ["EndgameProblem7", "EndgameProblem3", "EndgameProblem15", "EndgameClamp", "EndgameTesuji3"]
   },
   {
     "id": "5.27",
@@ -11765,6 +12077,227 @@
     "sources": ["HalfPointKo"]
   },
   {
+    "id": "5.29",
+    "title": "Камни под камнями",
+    "skill": "Отдаёшь камни, чтобы сыграть на их месте",
+    "idea": "Когда соперник снимает ваши камни, на доске остаётся пустое место. Иногда первый ход туда решает всё: вы встаёте под снятыми камнями и ловите тех, кто снимал. Поэтому не бросайте чтение на снятии. Посмотрите, какой стала доска.",
+    "diagrams": [
+      {
+        "text": "В углу у чёрных один глаз. Четырём камням сверху не хватает дыханий",
+        "size": 13,
+        "black": ["ca", "ea", "fa", "ab", "bb", "eb", "fb", "cc", "dc", "jk", "kk"],
+        "white": [
+          "ga", "db", "gb", "bc", "ec", "fc", "gc", "bd", "cd", "dd", "ed", "gd", "kd", "bf", "df", "ff",
+          "dj", "jj"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Чёрные их не спасают, а сами дают атари. Белые снимают четыре камня",
+        "size": 13,
+        "black": ["ca", "ea", "fa", "ab", "bb", "eb", "fb", "cc", "dc", "jk", "kk"],
+        "white": [
+          "ga", "db", "gb", "bc", "ec", "fc", "gc", "bd", "cd", "dd", "ed", "gd", "kd", "bf", "df", "ff",
+          "dj", "jj"
+        ],
+        "moves": ["Bcb", "Wda"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Ход на пустое место. Два белых камня уже не уйдут, и второй глаз готов",
+        "size": 13,
+        "black": ["ca", "ab", "bb", "cb", "cc", "dc", "jk", "kk"],
+        "white": [
+          "da", "ga", "db", "gb", "bc", "ec", "fc", "gc", "bd", "cd", "dd", "ed", "gd", "kd", "bf", "df",
+          "ff", "dj", "jj"
+        ],
+        "moves": ["Beb"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 13,
+          "black": ["ca", "ab", "bb", "cb", "cc", "dc", "jk", "kk"],
+          "white": [
+            "da", "ga", "db", "gb", "bc", "ec", "fc", "gc", "bd", "cd", "dd", "ed", "gd", "kd", "bf", "df",
+            "ff", "dj", "jj"
+          ],
+          "moves": ["Beb"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Белые только что сняли четыре чёрных камня. Живите.",
+        "explanation": "Чёрные встали под снятые камни и поймали тех, кто снимал."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 13,
+          "black": ["ca", "ea", "fa", "ab", "bb", "eb", "fb", "cc", "dc", "jk", "kk"],
+          "white": [
+            "ga", "db", "gb", "bc", "ec", "fc", "gc", "bd", "cd", "dd", "ed", "gd", "kd", "bf", "df", "ff",
+            "dj", "jj"
+          ],
+          "moves": ["Bcb", "Wda", "Beb"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Теперь с самого начала. Чёрные живут, если отдадут четыре камня.",
+        "explanation": "Соединиться значило бы погибнуть целиком. Отдали четыре камня, вернули два и получили второй глаз."
+      }
+    ],
+    "sources": ["UnderTheStones"]
+  },
+  {
+    "id": "5.30",
+    "title": "Не спасать, а сжать",
+    "skill": "Отвечаешь на атари сжатием",
+    "idea": "Сказали «атари», а камень всё равно не спасти? Не соединяйтесь по привычке: дайте атари в ответ. Соперник снимает, его камни слипаются в комок, а вы закрываете последние дыхания. Так сжимают: каждый ваш ход грозит, и опомниться ему некогда.",
+    "diagrams": [
+      {
+        "text": "Белый камень в углу зажат. Белые не вытягивают его, а добавляют второй",
+        "size": 13,
+        "black": ["cb", "db", "dc", "gc", "kc", "ed", "fd", "jk"],
+        "white": ["eb", "cc", "ec", "dd", "ce", "df", "fk"],
+        "moves": ["Wbb", "Bbc", "Wcd"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Чёрные снимают, белые каждым ходом дают атари. Чёрные слиплись, а дыханий не прибавилось",
+        "size": 13,
+        "black": ["cb", "db", "dc", "gc", "kc", "ed", "fd", "jk"],
+        "white": ["eb", "cc", "ec", "dd", "ce", "df", "fk"],
+        "moves": ["Wbb", "Bbc", "Wcd", "Bba", "Wab", "Bac", "Wda", "Baa"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 13,
+          "black": ["ib", "hc", "ic", "kc", "lc", "jd", "ck", "jk"],
+          "white": ["gb", "hb", "jb", "cc", "gc", "gd", "hd", "id", "ld", "je", "ke"],
+          "moves": ["Bja"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Чёрные камни вверху в опасности. Не спасайте их по одному, сожмите белых.",
+        "explanation": "Белым не хватает дыханий, чтобы всё снять и всё соединить."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 13,
+          "black": ["ga", "fb", "hb", "dc", "ec", "gc", "hc", "kc", "fk"],
+          "white": ["eb", "fc", "ed", "fd", "gd", "be", "ce", "jk"],
+          "moves": ["Wdb"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Теперь за белых, угол слева вверху. С какого хода начать сжатие?",
+        "explanation": "Белые жертвуют и каждым следующим ходом грозят. Прямое атари отпустило бы чёрных."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 13,
+          "black": ["eb", "fb", "cc", "dc", "gc", "cd", "ce", "kk"],
+          "white": ["cb", "db", "bc", "ec", "kc", "dd", "ed", "bf", "df", "cg", "fk"],
+          "moves": ["Bbb"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "И ещё раз за чёрных в том же углу.",
+        "explanation": "Чёрные разрезали и сжимают угол. Спокойный ход дал бы белым починиться."
+      }
+    ],
+    "sources": [
+      "SqueezeTesuji",
+      "GokyoShumyoSection4Problem19",
+      "GokyoShumyoSection1Problem19",
+      "GokyoShumyoSection4Problem33",
+      "GokyoShumyoSection4Problem21"
+    ]
+  },
+  {
+    "id": "5.31",
+    "title": "Вынуждающий ход",
+    "skill": "Сначала заставляешь ответить, потом играешь, куда хотел",
+    "idea": "Хотите сыграть в одном месте? Проверьте, нет ли рядом хода, на который обязаны ответить. Сначала он, потом ваш главный ход: тот же камень сделает больше. В обратном порядке не выйдет, соперник уже не ответит.",
+    "diagrams": [
+      {
+        "text": "Чёрные просто соединились. Разрез закрыт, но белым это ничем не грозит",
+        "size": 19,
+        "black": ["pd", "el", "gl", "dm", "qn", "dp"],
+        "white": ["dd", "cf", "qf", "fk", "em", "nq", "pq"],
+        "moves": ["Bfl"],
+        "labels": {},
+        "marks": []
+      },
+      {
+        "text": "Сначала атари, белые вытягиваются. Теперь соединение ещё и режет белых",
+        "size": 19,
+        "black": ["pd", "el", "gl", "dm", "qn", "dp"],
+        "white": ["dd", "cf", "qf", "fk", "em", "nq", "pq"],
+        "moves": ["Ben", "Wfm", "Bfl"],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["pd", "el", "gl", "dm", "qn", "dp"],
+          "white": ["dd", "cf", "qf", "fk", "em", "nq", "pq"],
+          "moves": ["Ben", "Wfm", "Bfl"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Чёрным нужно соединиться. Сначала заставьте белых ответить.",
+        "explanation": "Камень встал туда же, но теперь он работает в обе стороны."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["pd", "cl", "qn", "co", "io", "gp", "lp", "qp", "fq", "mq", "pq", "qr"],
+          "white": ["dd", "cj", "en", "on", "ho", "cp", "ep", "np", "dq", "iq", "oq", "pr"],
+          "moves": ["Bhp", "Wip", "Bin"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Чёрные хотят вытянуть камень снизу в центр. С какого хода начать?",
+        "explanation": "Белые ответили на угрозу, и камень пошёл вверх вовремя. В другом порядке чёрные потеряли бы несколько очков."
+      }
+    ],
+    "sources": ["Attack and Defense (Ishida, Davies), с. 130–136", "InducingMove", "Партия мастеров (Joe’s Go Database)"]
+  },
+  {
     "id": "6.01",
     "title": "Из счёта в план",
     "skill": "Объясняешь, сколько и где нужно выиграть",
@@ -11855,7 +12388,7 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
@@ -11871,42 +12404,34 @@
             "rj", "bk", "ck", "ek", "fk", "qk", "dl", "el", "fl", "fm", "rn", "co", "go", "dp", "kp", "dq",
             "fq", "qq"
           ],
-          "moves": [],
-          "labels": { "kd": "a", "ie": "b" },
-          "marks": []
-        },
-        "before": [],
-        "question": "Чёрные впереди на 16 очков. Какой ход подходит к их плану?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "Ход a соединяет камни и сохраняет перевес. Ход b интереснее, но стоит около восьми очков."
-      },
-      {
-        "kind": "choice",
-        "position": {
-          "text": "Чёрные впереди примерно на 16 очков. Им достаточно ничего крупного не отдать",
-          "size": 19,
-          "black": [
-            "cc", "mc", "pc", "cd", "pd", "qd", "bf", "cf", "ef", "pf", "dg", "qg", "ch", "gh", "di", "gi",
-            "ji", "cj", "dj", "fj", "hj", "qj", "ck", "ek", "fk", "pk", "qk", "rk", "em", "fm", "pm", "cn",
-            "gn", "hn", "pn", "co", "do", "eo", "go", "qo", "ro", "ep", "jp", "op", "pp", "hq", "kq", "oq",
-            "lr", "pr"
-          ],
-          "white": [
-            "dc", "fc", "qc", "dd", "kd", "ce", "ge", "rf", "fg", "dh", "eh", "fh", "bi", "ci", "ei", "fi",
-            "qi", "ej", "pj", "rj", "dk", "hk", "jk", "bl", "cl", "dl", "gl", "am", "im", "qm", "dn", "in",
-            "qn", "ho", "bp", "cp", "dp", "fp", "gp", "eq", "fq", "jq", "lq", "mq", "nq", "pq", "qq", "kr",
-            "or", "qr"
-          ],
-          "moves": [],
+          "moves": ["Bkd"],
           "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Вы позади на 12 очков. Все границы вместе дадут вам около трёх. Что делать?",
-        "options": ["Закрывать границы", "Искать бой"],
-        "right": 1,
-        "explanation": "Три очка не покроют двенадцать. Нужен бой, и чем раньше, тем больше для него места."
+        "task": "Чёрные впереди на 16 очков. Сыграйте ход, который подходит к их плану.",
+        "explanation": "Камни соединены, и перевес остаётся. Ход поинтереснее стоил бы около восьми очков."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "qc", "pd", "de", "cf", "ef", "gf", "pf", "dg", "fj", "gk", "il", "jl", "pl", "im", "km", "nm",
+            "om", "fn", "gn", "hn", "pn", "rn", "co", "do", "fo", "po", "qo", "bp", "cp", "dp", "lp", "pp",
+            "aq", "cq", "kq", "lq", "pq", "ar", "br", "dr", "er", "fr", "gr", "jr", "as"
+          ],
+          "white": [
+            "pb", "dc", "nc", "ed", "gd", "ld", "be", "ce", "ee", "dj", "gj", "fk", "fl", "kl", "ol", "cm",
+            "gm", "hm", "jm", "pm", "qm", "rm", "en", "in", "jn", "qn", "ho", "ro", "jp", "kp", "qp", "rp",
+            "dq", "eq", "fq", "gq", "hq", "qq", "cr", "hr", "bs", "ds", "gs"
+          ],
+          "moves": ["Bkk"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Чёрные немного позади. Где они ещё могут догнать?",
+        "explanation": "Чёрные вышли вперёд раньше белых. Любой другой ход отдаёт ещё три очка и больше."
       },
       {
         "kind": "choice",
@@ -12075,31 +12600,26 @@
         "explanation": "После уступки вы всё ещё впереди на пять. Ради пяти очков рисковать группой незачем."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
-          "text": "Чёрные впереди на 16 очков. Их камни внизу ещё не соединены",
+          "text": "",
           "size": 19,
           "black": [
-            "cc", "mc", "pc", "cd", "pd", "qd", "bf", "cf", "ef", "pf", "dg", "qg", "ch", "gh", "di", "gi",
-            "ji", "cj", "dj", "fj", "hj", "qj", "ck", "ek", "fk", "pk", "qk", "rk", "em", "fm", "pm", "cn",
-            "gn", "hn", "pn", "co", "do", "eo", "go", "qo", "ro", "ep", "jp", "op", "pp", "hq", "kq", "oq",
-            "lr", "pr"
+            "ca", "bb", "db", "bc", "cc", "gc", "hd", "md", "pd", "be", "ce", "de", "fe", "ge", "df", "ef",
+            "if", "jf", "bg", "cg", "hg", "dh", "di", "ei", "fi", "cj", "fj", "ck", "fk", "hk", "bl", "dl",
+            "el", "bm", "dm", "bn", "cn", "ho", "ep", "qp", "cq", "dq", "fq", "oq", "pq"
           ],
           "white": [
-            "dc", "fc", "qc", "dd", "kd", "ce", "ge", "rf", "fg", "dh", "eh", "fh", "bi", "ci", "ei", "fi",
-            "qi", "ej", "pj", "rj", "dk", "hk", "jk", "bl", "cl", "dl", "gl", "am", "im", "qm", "dn", "in",
-            "qn", "ho", "bp", "cp", "dp", "fp", "gp", "eq", "fq", "jq", "lq", "mq", "nq", "pq", "qq", "kr",
-            "or", "qr"
+            "eb", "dc", "fc", "bd", "cd", "dd", "fd", "kd", "ae", "je", "af", "bf", "cf", "dg", "eg", "gg",
+            "bh", "ch", "eh", "gh", "ih", "ci", "gi", "bj", "bk", "ek", "gk", "fl", "cm", "em", "hm", "dn",
+            "en", "pn", "bo", "co", "dp", "gp", "ip", "np", "op", "hq", "nq"
           ],
-          "moves": [],
+          "moves": ["Wgj"],
           "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Вы впереди на 20 очков. Соперник сыграл явно слабый ход. Что делать?",
-        "options": ["Наказать как можно строже", "Ответить просто и надёжно"],
-        "right": 1,
-        "explanation": "Наказание открывает бой, а бой нужен только сопернику. Возьмите своё спокойно."
+        "task": "Вы играете белыми и впереди почти на двадцать очков. Сыграйте просто и надёжно.",
+        "explanation": "Белые закрыли чёрным дорогу, и неясного стало меньше. Другой ход отдал бы около четырёх очков и оставил бы сопернику бой."
       }
     ],
     "sources": ["Партия мастеров (Joe’s Go Database)"]
@@ -12245,33 +12765,30 @@
         "task": "Соперник ошибся, и у вас появился шанс. Где решающий ход?"
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
-          "text": "Чёрные позади почти на 30 очков, но белые камни в центре стоят редко",
+          "text": "",
           "size": 19,
           "black": [
-            "ra", "cb", "db", "qb", "sb", "bc", "dc", "fc", "qc", "bd", "cd", "ed", "fd", "jd", "od", "pd",
-            "qd", "ee", "le", "ne", "ef", "nf", "fg", "ig", "jg", "fh", "qh", "fi", "gi", "oi", "pi", "cj",
-            "gj", "nj", "qj", "rj", "ck", "dk", "hk", "jk", "kk", "lk", "nk", "ol", "pl", "ql", "lm", "bn",
-            "dn", "nn", "bo", "ko", "lo", "no", "cp", "fp", "jp", "np", "pp", "qp", "cq", "dq", "eq", "jq",
-            "oq", "qq", "rq", "fr"
+            "kb", "mb", "nb", "pb", "cc", "fc", "jc", "oc", "qc", "cd", "fd", "gd", "hd", "id", "jd", "kd",
+            "pd", "de", "ee", "je", "le", "oe", "pe", "cf", "kf", "nf", "of", "qf", "hg", "ng", "qg", "eh",
+            "hh", "nh", "oh", "ii", "ji", "ki", "mi", "dj", "mj", "gk", "mk", "pk", "gl", "ll", "ml", "pl",
+            "rl", "bm", "fm", "lm", "qm", "cn", "gn", "hn", "ln", "pn", "do", "ho", "io", "lo", "po", "qo",
+            "cp", "ip", "jp", "kp", "np", "qp", "cq", "iq", "kq", "nq", "br", "nr"
           ],
           "white": [
-            "eb", "fb", "nb", "pb", "rb", "ec", "gc", "nc", "dd", "gd", "nd", "be", "ce", "de", "me", "oe",
-            "qe", "cf", "gf", "lf", "of", "qf", "gg", "ng", "gh", "ih", "oh", "ci", "di", "hi", "ni", "dj",
-            "fj", "oj", "ek", "gk", "ok", "rk", "gl", "ll", "ml", "nl", "rl", "im", "km", "nm", "om", "pm",
-            "on", "qn", "co", "do", "fo", "oo", "po", "bp", "dp", "ep", "lp", "op", "rp", "bq", "fq", "gq",
-            "iq", "cr", "gr"
+            "ia", "cb", "eb", "fb", "hb", "jb", "dc", "gc", "hc", "ic", "lc", "nc", "dd", "ld", "md", "od",
+            "ne", "jf", "mf", "cg", "dg", "kg", "mg", "pg", "ih", "jh", "kh", "mh", "ph", "qh", "hi", "ni",
+            "oi", "pi", "bj", "fj", "gj", "fk", "hk", "kk", "lk", "ok", "dl", "fl", "ol", "cm", "em", "hm",
+            "im", "mm", "om", "pm", "dn", "fn", "jn", "mn", "qn", "rn", "eo", "go", "mo", "fp", "hp", "mp",
+            "dq", "fq", "gq", "jq", "mq", "oq", "cr", "dr", "hr", "jr", "kr", "lr", "mr"
           ],
-          "moves": [],
+          "moves": ["Wlh"],
           "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Вы отстаёте. Где усложнять?",
-        "options": ["Рядом со слабой группой соперника", "Рядом со своей слабой группой"],
-        "right": 0,
-        "explanation": "В таком бою рискует соперник. Рядом с вашей слабой группой рисковали бы вы."
+        "task": "Белые отстают примерно на 12 очков. Сначала не дайте разнице вырасти.",
+        "explanation": "Белые держат свои камни вместе. Отыгрываться можно, только пока ничего не разваливается."
       },
       {
         "kind": "choice",
@@ -12403,7 +12920,7 @@
         "task": "Спасите камень и разделите соперника одним ходом."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
@@ -12415,40 +12932,33 @@
             "hb", "ib", "jc", "mc", "fe", "fg", "pj", "qm", "qn", "qo", "cp", "dp", "ep", "hp", "pp", "gq",
             "hq", "iq", "jq", "nq", "pq", "or"
           ],
-          "moves": [],
-          "labels": { "kc": "b", "jd": "a" },
-          "marks": []
-        },
-        "before": [],
-        "question": "Куда нападать: с какой стороны ход делает два дела?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "Ход a гонит группу от центра. После b она сама выходит туда, где вы хотели строить."
-      },
-      {
-        "kind": "choice",
-        "position": {
-          "text": "Чёрный камень сверху почти окружён, а белые с двух сторон не соединены",
-          "size": 19,
-          "black": [
-            "dc", "pc", "cd", "ld", "md", "nd", "qd", "ce", "ke", "le", "oe", "pe", "jf", "kg", "lh", "mh",
-            "ni", "qi", "kj", "oj", "pj", "qj", "nk", "nl", "nm", "co", "dp", "ep", "fp", "kp", "cq", "eq",
-            "nq", "cr", "er", "ds"
-          ],
-          "white": [
-            "kc", "mc", "nc", "oc", "kd", "de", "ie", "je", "cf", "kf", "lf", "of", "pf", "qf", "jg", "mg",
-            "ng", "qh", "oi", "pi", "mj", "nj", "mk", "kl", "ml", "cn", "pn", "do", "bp", "cp", "hp", "pp",
-            "bq", "br"
-          ],
-          "moves": [],
+          "moves": ["Bjd"],
           "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Вы нашли ход, который только защищает. Время ещё есть. Что дальше?",
-        "options": ["Сразу сыграть", "Посмотреть соседние пункты"],
-        "right": 1,
-        "explanation": "Часто в шаге от защиты стоит ход, который ещё и угрожает. Он стоит этой минуты."
+        "alternatives": [["Big"], ["Bhg"], ["Bih"], ["Bhh"], ["Bhi"], ["Bii"], ["Bie"], ["Bif"]],
+        "task": "Нападите на белых вверху так, чтобы ход работал и на центр.",
+        "explanation": "Белым труднее устроиться, а центр остаётся вам. Удар с другой стороны выгнал бы их туда, где вы хотели строить."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "hb", "ec", "fc", "gc", "hc", "oc", "ed", "hd", "id", "pd", "ce", "fe", "qe", "df", "ff", "fg",
+            "gg", "ql", "qp", "fq", "kq"
+          ],
+          "white": [
+            "gb", "bc", "dc", "ic", "jc", "mc", "dd", "fd", "gd", "de", "ee", "ge", "ke", "ef", "gf", "hf",
+            "qg", "dh", "qj", "cn", "dp"
+          ],
+          "moves": ["Bkd"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Найдите ход, который выводит чёрных и разделяет белых.",
+        "explanation": "Чёрные прошли между белыми камнями. Одна задача нашлась бы и у соседних ходов, две есть только здесь."
       }
     ],
     "sources": ["Партия мастеров (Joe’s Go Database)", "Shape Up! (Matthews, Kim), CC BY-SA 4.0"]
@@ -12586,31 +13096,30 @@
         "task": "Бой почти кончился. Найдите ход, который его решает."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
-          "text": "До боя. Чёрные немного позади, около четырёх очков",
+          "text": "",
           "size": 19,
           "black": [
-            "qb", "rb", "bc", "nc", "qc", "gd", "id", "pd", "ce", "je", "oe", "pe", "qe", "re", "cf", "kf",
-            "nf", "ng", "ch", "dh", "fh", "mh", "oh", "qh", "oi", "jj", "pj", "jk", "kk", "pk", "qk", "bl",
-            "cl", "ql", "rl", "cm", "em", "jm", "nm", "om", "sm", "dn", "fn", "hn", "in", "co", "po", "ro",
-            "so", "cp", "ep", "ip", "np", "op", "qp", "hq", "nq", "fr", "nr", "or"
+            "cb", "db", "lb", "hc", "kc", "nc", "cd", "dd", "hd", "kd", "ld", "qd", "be", "ee", "fe", "he",
+            "le", "qe", "bf", "cf", "ff", "hf", "lf", "of", "pf", "qf", "bg", "dg", "gg", "ig", "jg", "kg",
+            "dh", "gh", "hh", "lh", "nh", "qh", "di", "hi", "li", "ni", "qi", "cj", "gj", "gk", "kk", "mk",
+            "fl", "gl", "km", "cn", "dn", "kn", "ln", "mn", "co", "eo", "go", "no", "oo", "ep", "np", "eq",
+            "fq", "oq", "pq", "qq"
           ],
           "white": [
-            "qa", "pb", "sb", "dc", "gc", "hc", "ic", "pc", "rc", "ed", "qd", "rd", "df", "jf", "of", "pf",
-            "qf", "dg", "jg", "og", "qg", "kh", "ph", "li", "pi", "qi", "cj", "fj", "kj", "mj", "oj", "qj",
-            "rj", "ck", "rk", "dl", "el", "fl", "hl", "ml", "nl", "ol", "dm", "qm", "rm", "rn", "eo", "ho",
-            "dp", "gp", "rp", "sp", "bq", "cq", "fq", "oq", "pq", "qq", "rq", "er", "pr"
+            "eb", "gb", "hb", "jb", "kb", "mb", "ec", "ic", "jc", "lc", "mc", "ed", "jd", "ce", "de", "ie",
+            "ke", "ne", "pe", "df", "ef", "if", "jf", "nf", "cg", "eg", "fg", "mg", "ng", "og", "pg", "ch",
+            "fh", "ih", "ci", "fi", "gi", "ii", "ki", "oi", "pi", "bj", "dj", "fj", "hj", "ij", "bk", "dk",
+            "fk", "lk", "ok", "il", "kl", "dm", "lm", "mm", "en", "fn", "nn", "on", "pn", "do", "fo", "po",
+            "fp", "gp", "op", "pp", "gq"
           ],
-          "moves": [],
+          "moves": ["Bjl"],
           "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Вы отдали угол на 15 очков и получили толстую стену. Что сделать первым?",
-        "options": ["Пересчитать всю доску", "Продолжить прежний план"],
-        "right": 0,
-        "explanation": "Стена меняет цену всех соседних мест. Без нового счёта вы не знаете, что теперь крупнее."
+        "task": "Белые только что сыграли внизу, и всё изменилось. Где решающий ход?",
+        "explanation": "Чёрные не дали белым камням соединиться. После каждого хода рядом с боем смотрите заново: старый план мог бы это пропустить."
       },
       {
         "kind": "choice",
@@ -13053,21 +13562,18 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["dj", "pj", "cn", "qn", "dp", "jp", "pp"],
           "white": ["jc", "dd", "pd", "cf", "qf", "qq"],
-          "moves": [],
-          "labels": { "jm": "b", "pq": "a" },
+          "moves": ["Wpq"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Белым нужен план внутри чужого мойо. Какой ход его начинает?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "Ход a даёт углу базу. После b чёрные сами занимают этот пункт, и угол гибнет."
+        "task": "Вы играете белыми внутри чужого мойо. С чего начать?",
+        "explanation": "Ход даёт углу базу. Уйдёте в центр, и чёрные сами займут этот пункт, а угол погибнет."
       },
       {
         "kind": "solve",
@@ -13353,7 +13859,7 @@
         "task": "Две слабые группы, ход ваш. Помогите своей и ударьте по чужой."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
@@ -13367,40 +13873,37 @@
             "di", "ei", "ki", "mi", "fj", "kj", "ck", "dk", "el", "hl", "il", "jl", "em", "hm", "ep", "gp",
             "hp", "dq", "jq", "lq"
           ],
-          "moves": [],
-          "labels": { "of": "b", "ek": "a" },
-          "marks": []
-        },
-        "before": [],
-        "question": "Ход важнее по эту сторону или по другую?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "Ход a спасает свою группу и режет чужую. После b соперник сам занимает этот пункт."
-      },
-      {
-        "kind": "choice",
-        "position": {
-          "text": "Слева две группы без глаз, чёрная и белая",
-          "size": 19,
-          "black": [
-            "bc", "nc", "qd", "ce", "he", "je", "df", "ef", "gg", "ig", "ch", "dh", "gh", "fi", "hi", "li",
-            "ej", "fk", "gk", "jk", "cl", "em", "nm", "pm", "kn", "fo", "no", "ep", "fp", "dq", "iq", "jq",
-            "nq", "oq", "cr", "er"
-          ],
-          "white": [
-            "dc", "jc", "lc", "ed", "gd", "hd", "eg", "hg", "eh", "hh", "ih", "jh", "ci", "di", "fj", "kj",
-            "dk", "ek", "kk", "mk", "kl", "dm", "dn", "pn", "qn", "eo", "cp", "dp", "jp", "pp", "cq", "lq",
-            "pq", "br", "pr", "cs"
-          ],
-          "moves": [],
+          "moves": ["Bek"],
           "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Обе группы бегут рядом. Ваша на шаг впереди. Что это даёт?",
-        "options": ["Ничего, обе ещё слабые", "Соперник бежит за вами, и вы выбираете дорогу"],
-        "right": 1,
-        "explanation": "Тот, кто впереди, ведёт бой. Он может свернуть и закрыть дорогу второй группе."
+        "alternatives": [["Bdj"]],
+        "task": "Слева две слабые группы. Помогите своей и ударьте по чужой.",
+        "explanation": "Ход спасает свою группу и режет чужую. Уйдёте, и соперник сам встанет сюда."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "qc", "pd", "de", "cf", "ef", "gf", "pf", "dg", "fj", "gk", "kk", "il", "jl", "pl", "em", "im",
+            "km", "lm", "nm", "om", "fn", "gn", "hn", "ln", "pn", "rn", "co", "do", "fo", "mo", "po", "qo",
+            "bp", "cp", "dp", "ep", "lp", "pp", "aq", "cq", "kq", "lq", "pq", "ar", "br", "dr", "er", "fr",
+            "gr", "jr", "as"
+          ],
+          "white": [
+            "pb", "dc", "nc", "ed", "gd", "ld", "be", "ce", "ee", "dj", "gj", "fk", "fl", "kl", "ll", "ol",
+            "cm", "gm", "hm", "jm", "mm", "pm", "qm", "rm", "dn", "en", "in", "jn", "mn", "qn", "eo", "ho",
+            "ro", "fp", "jp", "kp", "qp", "rp", "dq", "eq", "fq", "gq", "hq", "qq", "cr", "hr", "bs", "ds",
+            "gs"
+          ],
+          "moves": ["Bfm"],
+          "labels": {},
+          "marks": []
+        },
+        "task": "Слабые камни у обоих. Найдите разрез.",
+        "explanation": "Чёрные разрезали белых раньше, чем те соединились. Теперь спасаться будут они."
       }
     ],
     "sources": ["Партия мастеров (Joe’s Go Database)", "SplittingAttack"]
@@ -13549,21 +14052,18 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
           "black": ["jc", "dd", "pd", "cf", "qf", "cq"],
           "white": ["dj", "pj", "cn", "qn", "dp", "jp", "pp"],
-          "moves": [],
-          "labels": { "jj": "b", "dq": "a" },
+          "moves": ["Bdq"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Чем продолжить своё мойо?",
-        "options": ["a", "b"],
-        "right": 0,
-        "explanation": "Сначала дыра в углу, потом высота. Ход b оставляет сопернику готовую жизнь внутри."
+        "task": "Продолжите своё мойо.",
+        "explanation": "Сначала дыра в углу, потом высота. Красивый ход в центр оставил бы белым готовую жизнь внутри."
       },
       {
         "kind": "choice",
@@ -13600,7 +14100,7 @@
         "explanation": "Общий для обоих пункт обычно самый крупный. Середина часто ничего не решает."
       }
     ],
-    "sources": ["Moyo", "MoyoVersusTerritory"]
+    "sources": ["Moyo", "MoyoVersusTerritory", "Партия мастеров (Joe’s Go Database)"]
   },
   {
     "id": "6.14",
@@ -13762,21 +14262,19 @@
         "explanation": "Обычно портит не начало, а один и тот же ход после него. Его и исправляйте."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
-          "text": "Начало для тех, кто любит стороны: три хоси в ряд",
+          "text": "",
           "size": 19,
           "black": ["pd", "pj", "pp"],
-          "white": ["dd", "dp"],
-          "moves": [],
+          "white": ["dd", "qf", "dp"],
+          "moves": ["Bnd"],
           "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Что записать после партии?",
-        "options": ["Все ходы дебюта", "Один вопрос, на который не было ответа"],
-        "right": 1,
-        "explanation": "Ходы и так сохранились. Вопрос напомнит, что искать."
+        "alternatives": [["Bqe"], ["Bre"], ["Bqc"]],
+        "task": "Ваше начало: три хоси в ряд. Белые подошли сбоку справа вверху. Ответьте по плану.",
+        "explanation": "Угол держится, а камни растут вместе. Один твёрдый ответ в запасе лучше десяти выученных веток."
       },
       {
         "kind": "choice",
@@ -13796,7 +14294,7 @@
         "explanation": "В списке этого хода может не быть. План подскажет, что вам важно сохранить."
       }
     ],
-    "sources": ["OpeningRepertoire"]
+    "sources": ["OpeningRepertoire", "Партия мастеров (Joe’s Go Database)"]
   },
   {
     "id": "6.16",
@@ -14787,7 +15285,7 @@
     "checks": [],
     "extras": [
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
           "text": "",
           "size": 19,
@@ -14805,15 +15303,13 @@
             "bl", "dl", "gl", "ml", "dm", "mm", "dn", "eo", "ho", "jo", "no", "qo", "ep", "lp", "op", "pp",
             "dq", "eq", "pq", "qq", "er", "hr", "pr"
           ],
-          "moves": [],
-          "labels": { "rc": "a", "mj": "b" },
+          "moves": ["Wrc"],
+          "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Равная партия, ход белых. Где не нужно начинать бой?",
-        "options": ["a", "b"],
-        "right": 1,
-        "explanation": "Ход a спокойно берёт своё в углу. Ход b начал бой, который белые проиграли."
+        "alternatives": [["Wod"]],
+        "task": "Равная партия, ход белых. Начать бой в центре или спокойно взять своё? Сыграйте.",
+        "explanation": "Белые берут своё в углу. Бой в центре они в этой партии начали и проиграли."
       },
       {
         "kind": "choice",
@@ -14845,33 +15341,28 @@
         "explanation": "Атари решится само. Начатый бой назад не возьмёшь."
       },
       {
-        "kind": "choice",
+        "kind": "solve",
         "position": {
-          "text": "Почти равная партия, ход 146. Белые торопятся начать бой в центре",
+          "text": "",
           "size": 19,
           "black": [
-            "ca", "bb", "db", "ib", "ob", "cc", "ic", "kc", "lc", "mc", "oc", "rc", "dd", "qd", "rd", "ce",
-            "de", "re", "cf", "qg", "lh", "nh", "oh", "qh", "ci", "di", "ii", "mi", "ri", "bj", "cj", "hj",
-            "ij", "rj", "ck", "gk", "pk", "rk", "bl", "el", "fl", "gl", "ll", "ml", "ql", "rl", "bm", "cm",
-            "dm", "em", "mm", "pm", "qm", "en", "fn", "mn", "nn", "qn", "no", "lp", "dq", "gq", "mq", "nq",
-            "oq", "pq", "qq", "br", "cr", "er", "fr", "gr"
+            "pb", "pd", "pe", "qe", "cf", "ef", "pf", "cg", "dg", "lg", "ih", "jh", "lh", "nh", "ki", "li",
+            "mi", "oi", "pi", "qi", "cj", "dj", "jj", "lj", "nj", "pj", "ck", "gk", "pk", "dl", "el", "fl",
+            "il", "jl", "ll", "ml", "pl", "ql", "jm", "cn", "in", "mn", "bo", "fo", "go", "io", "mo", "no",
+            "oo", "ep", "ip", "pp", "qp", "fq", "iq", "oq", "er", "ir", "jr", "or"
           ],
           "white": [
-            "eb", "hb", "pb", "dc", "ec", "pc", "qc", "ed", "ld", "od", "pd", "ee", "he", "je", "ne", "qe",
-            "df", "dg", "mg", "bh", "dh", "gh", "mh", "ei", "fi", "hi", "ni", "qi", "dj", "ej", "gj", "oj",
-            "qj", "bk", "dk", "fk", "qk", "cl", "dl", "ol", "pl", "fm", "gm", "im", "km", "lm", "om", "gn",
-            "on", "pn", "rn", "do", "eo", "fo", "ko", "lo", "mo", "qo", "ro", "cp", "gp", "pp", "cq", "fq",
-            "hq", "kq", "lq", "hr", "mr", "nr", "or"
+            "fc", "nc", "dd", "ce", "de", "df", "of", "qf", "kg", "mg", "ng", "pg", "qg", "kh", "mh", "oh",
+            "hi", "ii", "ji", "ri", "kj", "qj", "rj", "dk", "ek", "kk", "lk", "qk", "cl", "gl", "kl", "nl",
+            "rl", "hm", "im", "lm", "mm", "qm", "fn", "gn", "hn", "kn", "ln", "nn", "on", "qn", "do", "eo",
+            "po", "bp", "cp", "jp", "lp", "dq", "jq", "nq", "dr", "kr"
           ],
-          "moves": [],
+          "moves": ["Wkf"],
           "labels": {},
           "marks": []
         },
-        "before": [],
-        "question": "Соперник ходит мгновенно. Как играть вам?",
-        "options": ["Так же быстро", "В своём темпе"],
-        "right": 1,
-        "explanation": "Его скорость это его выбор. Ваше время тоже ваше."
+        "task": "Ход белых. Это привычный ответ, на него хватит пары секунд.",
+        "explanation": "Белые не дали накрыть голову своего камня. Такие ответы играйте сразу, а минуту берегите для боя."
       }
     ],
     "sources": ["Партия мастеров (Joe’s Go Database)"]

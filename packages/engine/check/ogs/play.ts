@@ -2,7 +2,7 @@
 import { spawn } from 'node:child_process'
 import { createInterface } from 'node:readline'
 import { Board, type Color, otherColor, type Point, pointAt, sideOf } from '@tropa/go'
-import { STYLES, think } from '../../src/index.ts'
+import { type StyleId, styleOn, think } from '../../src/index.ts'
 import { type Answer, gtpOf, pointOf, type Question } from '../katago.ts'
 import { ANCHORS, GNUGO, isAnchor, type PlayerId } from './players.ts'
 
@@ -30,10 +30,11 @@ interface Player {
   close?(): void
 }
 
-function ourBot(id: keyof typeof STYLES): Player {
+function ourBot(id: StyleId, size: number): Player {
+  const style = styleOn(id, size)
   return {
     async move(board, color) {
-      const thought = await think(board.grid, sideOf(color), { komi: KOMI, style: STYLES[id], ms: 1 }, world)
+      const thought = await think(board.grid, sideOf(color), { komi: KOMI, style, ms: 1 }, world)
       if (thought.win < HOPELESS && board.moves > board.size * 3.3) return undefined
       return board.pointOf(thought.move)
     },
@@ -111,7 +112,7 @@ function gnuGo(size: number): Player {
 }
 
 function sit(id: PlayerId, size: number, ask: Ask): Player {
-  if (!isAnchor(id)) return ourBot(id)
+  if (!isAnchor(id)) return ourBot(id, size)
   const anchor = ANCHORS[id]
   return 'profile' in anchor ? humanLike(anchor.profile, size, ask) : gnuGo(size)
 }

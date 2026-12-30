@@ -31,6 +31,18 @@ export const route: (TrailStep & { district: District })[] = districts.flatMap((
   district.steps.map((step) => ({ ...step, district })),
 )
 
+/** Уроки на ветках: дорога их не ждёт, но каждый это обычный урок. */
+export const sideLessons: (TrailStep & { district: District })[] = districts.flatMap((district) =>
+  district.branches.flatMap(({ stops }) =>
+    stops.flatMap((stop) =>
+      'lesson' in stop ? [{ kind: 'lesson' as const, id: stop.lesson, district }] : [],
+    ),
+  ),
+)
+
+/** Сцена перед партией: её имя совпадает с именем встречи. */
+export const talkBefore = (duel: string): Story | undefined => stories[duel]
+
 const byName = new Map(Object.entries(people).map(([id, person]) => [person.name, id as PersonId]))
 export const personByName = (name: string): PersonId | undefined => byName.get(name)
 

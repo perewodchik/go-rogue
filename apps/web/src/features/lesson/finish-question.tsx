@@ -24,11 +24,12 @@ export async function finishQuestion(
   sheet: SheetContent,
   played?: readonly Move[],
 ): Promise<Answered> {
-  const { desk, mix, mentor, steps, last, tries } = context
+  const { desk, mix, mentor, steps, tries } = context
   const result = tries.misses ? 'miss' : 'clean'
   tellAnswer(step, context, true)
   context.solved(result)
   mix?.onAnswer(result === 'clean')
+  const last = context.last && !mix?.returns?.()
   const topic = mix && topicOf(step)
   const game = played?.length ? new PlayOn(desk, step.position, played) : null
   const foot = (choose: (choice: Choice) => void) => (

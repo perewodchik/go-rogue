@@ -128,6 +128,7 @@ export function goAfterLogin(): void {
 export const originOf = (activity: Activity): string | null => {
   if (activity.kind === 'step') return activity.step
   if (activity.kind === 'problems') return `problems:${activity.lesson}`
+  if (activity.kind === 'set') return activity.set
   return activity.kind === 'position' ? `position:${activity.index}` : null
 }
 /** from: куда вернётся взгляд, если это не сама остановка. */
@@ -149,6 +150,8 @@ export function open(activity: Activity, from = originOf(activity)): void {
 export function openStop(stop: BranchStop): void {
   if ('page' in stop) go({ screen: 'book', place: { shelf: 'manual', page: stop.page } })
   else if ('problems' in stop) open({ kind: 'problems', lesson: stop.problems })
+  else if ('set' in stop) open({ kind: 'set', set: stop.set })
+  else if ('lesson' in stop) open({ kind: 'step', step: stop.lesson })
   else open({ kind: 'position', index: stop.position })
 }
 /** Встать из-за стола. Без адреса возвращает на тот экран, с которого ушли заниматься. */

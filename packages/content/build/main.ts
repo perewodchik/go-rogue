@@ -1,4 +1,5 @@
 // npm run content: собирает packages/content/src/data из curriculum/ и build/source.
+import { chooseArticles } from './articles.ts'
 import { countTopics } from './collection.ts'
 import { saveData } from './json.ts'
 import { buildLessons } from './lessons.ts'
@@ -34,6 +35,7 @@ saveData('problem-counts', countTopics())
 saveData('notes', notes)
 saveData('manual', manual)
 saveData('page-index', Object.fromEntries(manual.pages.map(({ id, title, lead }) => [id, { title, lead }])))
+saveData('articles', chooseArticles(manual.pages))
 
 // Ссылки смотрим в том, что приложение загрузит: поэтому после записи.
 const { verifyLinks } = await import('./verify-links.ts')

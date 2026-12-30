@@ -2,7 +2,7 @@
 // кнопка возврата и конец урока спрашивают здесь.
 import { type Branch, type BranchStop, type District, route } from '@tropa/content'
 import type { Saved } from './saved/types.ts'
-import { branchStatus, currentStep, isDone, type RouteStep } from './trail.ts'
+import { branchStatus, currentStep, isDone, type RouteStep, skipMark } from './trail.ts'
 
 /** Следующий шаг дороги. */
 export interface StepAhead {
@@ -20,9 +20,6 @@ export interface BranchAhead {
   onward?: RouteStep
 }
 export type NextStop = StepAhead | BranchAhead
-
-/** Отметка «ветку пропустили» лежит среди пройденного: формат прежний, другие устройства её увидят. */
-export const skipMark = (at: string): string => `skip-${at}`
 
 /** Нет ничего: пройдена вся тропа и ветки последнего урока. */
 export function nextStop(state: Saved): NextStop | undefined {

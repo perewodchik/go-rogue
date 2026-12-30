@@ -1,7 +1,19 @@
 import { route } from '@tropa/content'
 import { expect, test } from 'vitest'
-import { nextStop, skipMark } from './next-stop.ts'
+import { nextStop } from './next-stop.ts'
 import { blank } from './saved/v1.ts'
+import {
+  canSkip,
+  currentStep,
+  findStep,
+  hasTalkAhead,
+  nextNote,
+  notesAt,
+  notesOn,
+  skipMark,
+  stepStatus,
+  talkMark,
+} from './trail.ts'
 
 /** Дорога пройдена до шага id, сам он ещё впереди. */
 const before = (id: string | null, done: string[] = [], read: string[] = []) => {
@@ -27,18 +39,21 @@ test('после урока без ветки предлагаем следую�
 
 test('после урока с веткой идут её остановки по порядку, потом дорога', () => {
   expect(offered('0.03')).toEqual({ problems: '0.02' })
-  expect(offered('0.03', ['drill-0.02'])).toEqual({ page: 'breath' })
-  expect(offered('0.03', ['drill-0.02'], ['manual/breath'])).toBe('0.03')
+  expect(offered('0.03', ['drill-0.02'])).toBe('0.03')
+  const [first, second] = [{ problems: '0.12' }, { problems: '0.13' }]
+  expect(offered('st-nao')).toEqual(first)
+  expect(offered('st-nao', ['drill-0.12'])).toEqual(second)
+  expect(offered('st-nao', ['drill-0.12', 'drill-0.13'])).toBe('st-nao')
 })
 
 test('пройденную раньше остановку пропускаем, а не ждём', () => {
-  expect(offered('0.03', [], ['manual/breath'])).toEqual({ problems: '0.02' })
+  expect(offered('st-nao', ['drill-0.13'])).toEqual({ problems: '0.12' })
   expect(offered('mika', ['drill-0.09', 'drill-0.10'])).toEqual({ problems: '0.11' })
 })
 
 test('партия после урока ветку не отменяет, следующий урок отменяет', () => {
   expect(offered('0.12', ['drill-0.09'])).toEqual({ problems: '0.10' })
-  expect(offered('0.13')).toBe('0.13')
+  expect(offered('st-nao', ['drill-0.12', 'drill-0.13'])).toBe('st-nao')
 })
 
 test('начатую партию продолжаем, назад за веткой не зовём', () => {
@@ -62,4 +77,55 @@ test('в новом районе не зовём назад, в конце до�
   expect(offered('st-market')).toBe('st-market')
   expect(nextStop(before(null))).toEqual(expect.not.objectContaining({ onward: expect.anything() }))
   expect(offered(null, [], ['manual/sente', 'manual/border'])).toBeNull()
+})
+
+test('камень с задачами зовёт того, кто до него дошёл, и не зовёт назад того, кто ушёл дальше', () => {
+  expect(currentStep(before('set-tea-1'))?.id).toBe('set-tea-1')
+  const { 'set-tea-1': _, ...done } = before('0.06').done
+  const ahead = { ...blank(), done }
+  expect(currentStep(ahead)?.id).toBe('0.06')
+  expect(stepStatus(ahead, 'set-tea-1')).toBe('skip')
+  expect(stepStatus(ahead, '0.13')).toBe('lock')
+})
+
+test('мимо задач пропускаем сразу, мимо босса после двух поражений, мимо урока никогда', () => {
+  const skip = (id: string, l = 0) => canSkip({ ...before(id), beat: { [id]: { w: 0, l } } }, findStep(id)!)
+  expect(skip('set-tea-1')).toBe(true)
+  expect([skip('goro', 0), skip('goro', 1), skip('goro', 2)]).toEqual([false, false, true])
+  expect(skip('0.09', 5)).toBe(false)
+  const past = before('goro', [skipMark('goro')])
+  expect(currentStep(past)?.district.id).toBe('market')
+  expect(stepStatus(past, 'goro')).toBe('skip')
+})
+
+test('урок, который переставили в пройденный район, назад не зовёт, но открыт', () => {
+  const { '5.08': _, 'st-enso': __, ...done } = before('3.05').done
+  const moved = { ...blank(), done }
+  expect(currentStep(moved)?.id).toBe('3.05')
+  expect(stepStatus(moved, '5.08')).toBe('skip')
+})
+
+test('перед первой партией соперник говорит, за начатой и сыгранной доской уже нет', () => {
+  const [state, duel] = [before('mika2'), findStep('mika2')!]
+  expect(hasTalkAhead(state, duel)).toBe(true)
+  expect(hasTalkAhead({ ...state, done: { ...state.done, [talkMark('mika2')]: 1 } }, duel)).toBe(false)
+  expect(hasTalkAhead({ ...state, beat: { mika2: { w: 0, l: 1 } } }, duel)).toBe(false)
+  expect(hasTalkAhead(state, findStep('st-fumi')!)).toBe(false)
+})
+
+test('записки у соперника свои на каждой доске и открываются вместе со встречей', () => {
+  const ids = (state: ReturnType<typeof before>, size: number) =>
+    notesOn(state, 'fumi', size).all.map(({ step }) => step)
+  expect(ids(before('1.05'), 9)).toEqual([])
+  expect(new Set(ids(before('st-port'), 9))).toEqual(new Set(['fumi', 'fumi2']))
+  expect(ids(before('st-port'), 13)).toEqual([])
+  expect(new Set(ids(before('st-school'), 13))).toEqual(new Set(['fumi3']))
+})
+
+test('за победу дают записку этой встречи, а когда они кончились, остальные с той же доски', () => {
+  const state = before('st-port')
+  const own = notesAt(state, 'fumi2').all.map(({ id }) => id)
+  expect(nextNote(state, 'fumi', 9, 'fumi2')?.id).toBe(own[0])
+  expect(nextNote({ ...state, notes: own }, 'fumi', 9, 'fumi2')?.step).toBe('fumi')
+  expect(nextNote(state, 'fumi', 13)).toBeUndefined()
 })

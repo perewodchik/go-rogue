@@ -1,7 +1,7 @@
 <!-- Файл собран: node curriculum/build.mjs -->
 # Карта статей Sensei's Library
 
-Здесь 193 страниц. Основа списка: [Beginner Study Section](https://senseis.xmp.net/?BeginnerStudySection) и [Pages for Beginners](https://senseis.xmp.net/?PagesForBeginners), без страниц людей и служебных. К ним добавлены статьи, из которых собраны готовые уроки.
+Здесь 199 страниц. Основа списка: [Beginner Study Section](https://senseis.xmp.net/?BeginnerStudySection) и [Pages for Beginners](https://senseis.xmp.net/?PagesForBeginners), без страниц людей и служебных. К ним добавлены статьи, из которых собраны готовые уроки.
 
 Все страницы карты есть в официальной копии сайта. Уроки со ссылкой уже написаны по статьям, остальные пока только привязаны по теме.
 
@@ -20,6 +20,7 @@
 | [ALifePointsTheory](https://senseis.xmp.net/?ALifePointsTheory) | 2.14 Как решать, не угадывая |
 | [AliveIntroductory](https://senseis.xmp.net/?AliveIntroductory) | 1.18 [Выжить: расширить или занять жизненный пункт](08-lessons.md#118-выжить-расширить-или-занять-жизненный-пункт) |
 | [Atari](https://senseis.xmp.net/?Atari) | 0.09 [Атари и выход из него](08-lessons.md#009-атари-и-выход-из-него) |
+| [AttackFromADistance](https://senseis.xmp.net/?AttackFromADistance) | 4.32 Нападать издали |
 | [BadHabits](https://senseis.xmp.net/?BadHabits) | 1.24 [Не давать атари без цели](08-lessons.md#124-не-давать-атари-без-цели) |
 | [Balance](https://senseis.xmp.net/?Balance) | 4.03 Направление игры |
 | [BambooJoint](https://senseis.xmp.net/?BambooJoint) | 1.09 [Тигриная пасть и бамбук](08-lessons.md#109-тигриная-пасть-и-бамбук) |
@@ -49,6 +50,7 @@
 | [CuttingTheKeima](https://senseis.xmp.net/?CuttingTheKeima) | 1.11 [Прыжок, косой ход, ход конём](08-lessons.md#111-прыжок-косой-ход-ход-конём) |
 | [CuttingTheOnePointJump](https://senseis.xmp.net/?CuttingTheOnePointJump) | 1.11 [Прыжок, косой ход, ход конём](08-lessons.md#111-прыжок-косой-ход-ход-конём) |
 | [DeadIntroductory](https://senseis.xmp.net/?DeadIntroductory) | 0.03 [Запрет самоубийства и его исключение](08-lessons.md#003-запрет-самоубийства-и-его-исключение) |
+| [DontAttachWhenAttacking](https://senseis.xmp.net/?DontAttachWhenAttacking) | 4.32 Нападать издали |
 | [DoubleAtari](https://senseis.xmp.net/?DoubleAtari) | 0.10 [Двойное атари](08-lessons.md#010-двойное-атари) |
 | [Endgame](https://senseis.xmp.net/?Endgame) | 5.25 Цена одного хода |
 | [Equivalence](https://senseis.xmp.net/?Equivalence) | 5.08 Миаи |
@@ -75,6 +77,7 @@
 | [HowToAttack](https://senseis.xmp.net/?HowToAttack) | 4.16 Атака ради выгоды |
 | [HowToHoldAndPlayAGoStone](https://senseis.xmp.net/?HowToHoldAndPlayAGoStone) | 0.20 [Этикет и как держать камень](08-lessons.md#020-этикет-и-как-держать-камень) |
 | [HowToReadDiagrams](https://senseis.xmp.net/?HowToReadDiagrams) | 0.14 [Как читать диаграммы и записи](08-lessons.md#014-как-читать-диаграммы-и-записи) |
+| [InducingMove](https://senseis.xmp.net/?InducingMove) | 5.31 Вынуждающий ход |
 | [InsideLiberties](https://senseis.xmp.net/?InsideLiberties) | 2.17 [Общие и внешние дыхания](08-lessons.md#217-общие-и-внешние-дыхания) |
 | [InTheBeginning/StudyNotes](https://senseis.xmp.net/?InTheBeginning%2FStudyNotes) | 4.04 Расстановка и баланс высоты |
 | [IntroductionToLifeAndDeath](https://senseis.xmp.net/?IntroductionToLifeAndDeath) | 0.13 [Зачем нужны два глаза](08-lessons.md#013-зачем-нужны-два-глаза) |
@@ -130,6 +133,7 @@
 | [SmallestGroupWithTwoEyes](https://senseis.xmp.net/?SmallestGroupWithTwoEyes) | 1.14 [Глаз на краю, в углу и в центре](08-lessons.md#114-глаз-на-краю-в-углу-и-в-центре) |
 | [Snapback](https://senseis.xmp.net/?Snapback) | 1.04 [Обратный захват](08-lessons.md#104-обратный-захват) |
 | [SnapbackWorkshop](https://senseis.xmp.net/?SnapbackWorkshop) | 1.04 [Обратный захват](08-lessons.md#104-обратный-захват) |
+| [SqueezeTesuji](https://senseis.xmp.net/?SqueezeTesuji) | 5.30 Не спасать, а сжать |
 | [StoneCountingTeachingMethod](https://senseis.xmp.net/?StoneCountingTeachingMethod) | 0.05 [Территория и площадь](08-lessons.md#005-территория-и-площадь) |
 | [StraightFour](https://senseis.xmp.net/?StraightFour) | 1.16 [Четыре пункта: пять фигур](08-lessons.md#116-четыре-пункта-пять-фигур) |
 | [StrategicConcepts](https://senseis.xmp.net/?StrategicConcepts) | 6.04 Связь трёх областей доски |
@@ -145,11 +149,13 @@
 | [TheEmptyTriangleIsBad](https://senseis.xmp.net/?TheEmptyTriangleIsBad) | 1.10 [Пустой треугольник](08-lessons.md#110-пустой-треугольник) |
 | [ThereIsDeathInTheHane](https://senseis.xmp.net/?ThereIsDeathInTheHane) | 1.17 [Убить: сначала сузить, потом поставить внутрь](08-lessons.md#117-убить-сначала-сузить-потом-поставить-внутрь) |
 | [Thickness](https://senseis.xmp.net/?Thickness) | 4.14 Толщина |
+| [ThreeSpaceExtensionInvasions](https://senseis.xmp.net/?ThreeSpaceExtensionInvasions) | 4.33 Вторжение между камнями через три пункта |
 | [ThrowIn](https://senseis.xmp.net/?ThrowIn) | 2.12 [Вброс и ложный глаз](08-lessons.md#212-вброс-и-ложный-глаз) |
 | [TigersMouth](https://senseis.xmp.net/?TigersMouth) | 1.09 [Тигриная пасть и бамбук](08-lessons.md#109-тигриная-пасть-и-бамбук) |
 | [TripletOfTriplets](https://senseis.xmp.net/?TripletOfTriplets) | 3.18 Прижимать, вытягиваться, отгибать |
 | [TripodGroup](https://senseis.xmp.net/?TripodGroup) | 3.03 [Группа-тренога и её варианты](08-lessons.md#303-группа-тренога-и-её-варианты) |
 | [TwoEyes](https://senseis.xmp.net/?TwoEyes) | 0.13 [Зачем нужны два глаза](08-lessons.md#013-зачем-нужны-два-глаза); 1.13 [Настоящий и ложный глаз](08-lessons.md#113-настоящий-и-ложный-глаз) |
+| [UnderTheStones](https://senseis.xmp.net/?UnderTheStones) | 5.29 Камни под камнями |
 | [Unsettled](https://senseis.xmp.net/?Unsettled) | 2.10 [Ханэ, которое убивает](08-lessons.md#210-ханэ-которое-убивает); 2.15 [Жива ли группа без моего ответа](08-lessons.md#215-жива-ли-группа-без-моего-ответа) |
 | [VitalPoint](https://senseis.xmp.net/?VitalPoint) | 1.15 [Три пункта: прямая и изогнутая тройка](08-lessons.md#115-три-пункта-прямая-и-изогнутая-тройка) |
 | [Yose](https://senseis.xmp.net/?Yose) | 4.24 Каждый ход имеет цену |

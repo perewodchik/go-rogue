@@ -6,26 +6,77 @@ import {
   findLesson,
   type Note,
   notes,
-  people,
-  personByName,
   type PersonId,
   positions,
   route,
+  sideLessons,
+  talkBefore,
   type TrailStep,
 } from '@tropa/content'
 import type { Saved } from './saved/types.ts'
 
-export type StepStatus = 'done' | 'now' | 'lock'
+/** skip: мимо прошли, но вернуться можно. */
+export type StepStatus = 'done' | 'now' | 'skip' | 'lock'
 export type RouteStep = (typeof route)[number]
 
 export const isDone = (state: Saved, id: string): boolean => !!state.done[id]
-export const findStep = (id: string): RouteStep | undefined => route.find((step) => step.id === id)
-/** Первый непройденный шаг. Нет: тропа пройдена. */
+/** Шаг дороги или урок на ветке. */
+export const findStep = (id: string): RouteStep | undefined =>
+  route.find((step) => step.id === id) ?? sideLessons.find((step) => step.id === id)
+
+/** Отметка «пропустили» лежит среди пройденного: формат прежний, другие устройства её увидят. */
+export const skipMark = (id: string): string => `skip-${id}`
+/** Дорога дальше этого шага открыта: он пройден или его пропустили. У урока такая отметка значит ветку. */
+export const isPassed = (state: Saved, { id, kind }: TrailStep): boolean =>
+  isDone(state, id) || (kind !== 'lesson' && isDone(state, skipMark(id)))
+
+/** Камни с задачами и часть встреч появились на дороге позже уроков. */
+const isLate = (step: TrailStep): boolean => step.kind === 'tasks' || (step.kind === 'duel' && !!step.late)
+const isBoss = (step: TrailStep): boolean => step.kind === 'duel' && !!step.boss
+/**
+ * Мимо шага прошли ещё до того, как он встал на это место. Подпись района уже есть: назад не зовём.
+ * Внутри района поздний шаг пройден мимо, когда следующий за ним обычный уже пройден.
+ */
+function isOvertaken(state: Saved, at: number): boolean {
+  const step = route[at]!
+  const boss = step.district.steps.find(isBoss)
+  if (boss && boss.id !== step.id && isPassed(state, boss)) return true
+  if (!isLate(step)) return false
+  const after = route.slice(at + 1).find((step) => !isLate(step))
+  return !!after && isPassed(state, after)
+}
+/** Первый непройденный шаг. Нет: тропа пройдена. Поздние шаги назад не зовут. */
 export const currentStep = (state: Saved): RouteStep | undefined =>
-  route.find((step) => !isDone(state, step.id))
+  route.find((step, i) => !isPassed(state, step) && !isOvertaken(state, i))
+/** Дошли ли до шага или прошли мимо него. */
+const isBehind = (state: Saved, id: string): boolean => {
+  const step = findStep(id)
+  const now = currentStep(state)
+  return !!step && (!now || route.indexOf(step) < route.indexOf(now))
+}
 export function stepStatus(state: Saved, id: string): StepStatus {
   if (isDone(state, id)) return 'done'
-  return currentStep(state)?.id === id ? 'now' : 'lock'
+  if (currentStep(state)?.id === id) return 'now'
+  return isBehind(state, id) ? 'skip' : 'lock'
+}
+/** Отметка «разговор перед партией уже был» лежит среди пройденного, как и пропуск. */
+export const talkMark = (duel: string): string => `talk-${duel}`
+/** Перед первой партией соперник говорит с игроком. За доской уже сидели: второй раз не говорим. */
+export const hasTalkAhead = (state: Saved, { id, kind }: TrailStep): boolean =>
+  kind === 'duel' &&
+  !!talkBefore(id) &&
+  !isDone(state, talkMark(id)) &&
+  !isDone(state, id) &&
+  !state.beat[id] &&
+  !state.open[id]
+
+/** Сколько раз надо проиграть хозяину доски, чтобы его можно было пропустить. */
+const ENOUGH_LOSSES = 2
+/** Можно ли идти дальше, не пройдя шаг: мимо задач всегда, мимо босса после двух поражений. */
+export function canSkip(state: Saved, step: RouteStep): boolean {
+  if (stepStatus(state, step.id) !== 'now') return false
+  if (step.kind === 'tasks') return true
+  return step.kind === 'duel' && !!step.boss && (state.beat[step.id]?.l ?? 0) >= ENOUGH_LOSSES
 }
 /** Русское название: переводит экран. */
 export const stepTitle = (step: TrailStep): string =>
@@ -48,34 +99,46 @@ export function districtCount(state: Saved, district: District): Count {
   return { done: own.filter((step) => isDone(state, step.id)).length, all: own.length }
 }
 
+type Duel = Extract<RouteStep, { kind: 'duel' }>
+const duelOf = new Map(
+  route.flatMap((step): [string, Duel][] => (step.kind === 'duel' ? [[step.id, step as Duel]] : [])),
+)
+const boardOf = (duel: Duel): number => duel.size ?? 9
+const hasReached = (state: Saved, { id }: Duel): boolean =>
+  stepStatus(state, id) !== 'lock' || !!state.beat[id]
+
 /** Встретился ли соперник на тропе или за доской. */
 export const hasMet = (state: Saved, who: PersonId): boolean =>
-  route.some(
-    (step) =>
-      step.kind === 'duel' &&
-      step.rival === who &&
-      (stepStatus(state, step.id) !== 'lock' || !!state.beat[step.id]),
-  )
+  [...duelOf.values()].some((duel) => duel.rival === who && hasReached(state, duel))
 
-/** Какую записку соперник отдаст следующей. */
-export function nextNote(state: Saved, who: PersonId): Note | undefined {
-  const chapters = route.filter((step) => isDone(state, step.id)).map((step) => step.district.chapter)
-  const reached = Math.max(...chapters, 0)
-  return notes.find(
-    (note) =>
-      personByName(note.giver) === who &&
-      note.parts &&
-      note.stage <= reached &&
-      !state.notes.includes(note.id),
+export interface NotesHere {
+  all: Note[]
+  have: Note[]
+}
+const counted = (state: Saved, all: Note[]): NotesHere => ({
+  all,
+  have: all.filter((note) => state.notes.includes(note.id)),
+})
+/** Записки одной встречи. */
+export const notesAt = (state: Saved, duel: string): NotesHere =>
+  counted(
+    state,
+    notes.filter((note) => note.parts && note.step === duel),
+  )
+/** Записки, которые соперник отдаёт на такой доске: со всех встреч, до которых дошли. */
+export function notesOn(state: Saved, who: PersonId, size: number): NotesHere {
+  const isOpen = (duel: Duel | undefined) =>
+    duel?.rival === who && boardOf(duel) === size && hasReached(state, duel)
+  return counted(
+    state,
+    notes.filter((note) => note.parts && isOpen(duelOf.get(note.step))),
   )
 }
-
-/** Записки соперника, которые уже можно получить, и полученные. */
-export function notesOf(state: Saved, who: PersonId): { all: Note[]; have: Note[] } {
-  const met = people[who] && route.find((step) => step.kind === 'duel' && step.rival === who)
-  const reached = Math.max(currentDistrict(state).chapter, met ? met.district.chapter : 0)
-  const all = notes.filter((note) => note.parts && personByName(note.giver) === who && note.stage <= reached)
-  return { all, have: all.filter((note) => state.notes.includes(note.id)) }
+/** Что подарят за победу: сначала записки этой встречи, потом остальные с такой же доски. */
+export function nextNote(state: Saved, who: PersonId, size: number, duel?: string): Note | undefined {
+  const isNew = (note: Note) => !state.notes.includes(note.id)
+  const own = duel ? notesAt(state, duel).all.find(isNew) : undefined
+  return own ?? notesOn(state, who, size).all.find(isNew)
 }
 
 /** Урок, после которого позицию можно доиграть. */
@@ -88,7 +151,9 @@ export function branchStatus(state: Saved, stop: BranchStop, at: string): StopSt
   const open = (unlocked: boolean): StopStatus => (unlocked ? 'open' : 'lock')
   if ('problems' in stop)
     return isDone(state, `drill-${stop.problems}`) ? 'done' : open(isDone(state, stop.problems))
+  if ('set' in stop) return isDone(state, stop.set) ? 'done' : open(isDone(state, at))
   if ('page' in stop) return state.read[`manual/${stop.page}`] ? 'done' : open(isDone(state, at))
+  if ('lesson' in stop) return isDone(state, stop.lesson) ? 'done' : open(isDone(state, at))
   const lesson = lessonOfPosition(stop.position)
   if (isDone(state, `pos-${stop.position}`)) return 'done'
   return open((!!lesson && isDone(state, lesson)) || isDone(state, at))

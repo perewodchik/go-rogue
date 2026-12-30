@@ -1,5 +1,5 @@
 export { artFile } from './art.ts'
-export { loadManual, manualIndex, notes } from './book.ts'
+export { articleOf, loadManual, manualIndex, newArticleOf, notes } from './book.ts'
 export type * from './book-types.ts'
 export {
   lifeAnswer,
@@ -17,6 +17,7 @@ export {
   type LessonStep,
   lessonSteps,
   problemSteps,
+  refOf,
   sourceProblems,
   sourceSteps,
   type SolveStep,

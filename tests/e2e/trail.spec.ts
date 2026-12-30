@@ -53,7 +53,7 @@ test('Т-6 у закрытого шага сказано, что пройти с
   await stone(page, 'Два способа подсчёта и коми. Пока закрыто').click()
   await expect(card(page)).toContainText('Сначала «Мёртвые камни в конце партии».')
   await expect(card(page).getByRole('button')).toHaveCount(0)
-  await stone(page, 'Двойное атари. Пока закрыто').click()
+  await stone(page, 'Соединение и разрез. Пока закрыто').click()
   await expect(card(page)).toContainText('Сначала «Мёртвые камни в конце партии» и ещё 2 шага.')
 })
 

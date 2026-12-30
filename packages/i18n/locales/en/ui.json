@@ -110,10 +110,8 @@
   "У Нао ещё {n}": "Nao has {n} more",
   "У Томы ещё {n}": "Toma has {n} more",
   "У Фуми ещё {n}": "Fumi has {n} more",
-  "У Рёко ещё {n}": "Ryoko has {n} more",
   "У Энсё ещё {n}": "Enso has {n} more",
   "У Чжэна ещё {n}": "Zheng has {n} more",
-  "У Со Юн ещё {n}": "So Yun has {n} more",
   "У Кэй ещё {n}": "Kei has {n} more",
   "У Аои ещё {n}": "Aoi has {n} more",
   "У Виктора ещё {n}": "Viktor has {n} more",
@@ -1153,5 +1151,11 @@
   "Белые +{k}": "White +{k}",
   "Ход {k}: потеряно ≈{n}": "Move {k}: lost ≈{n}",
   "Ветка стёрта.": "Branch erased.",
-  "Вернуть ветку": "Bring it back"
+  "Вернуть ветку": "Bring it back",
+  "Приёмы прошлых уроков, которые пригодятся рядом.": "Techniques from earlier lessons that come in handy here.",
+  "К этому месту такое уже надо решать. Ошибётесь, задача вернётся в конце.": "By this point you should be able to solve these. Miss one and it comes back at the end.",
+  "Ворота открыты. За подписью можно вернуться.": "The gate is open. You can come back for the signature.",
+  "Все задачи решены": "All problems solved",
+  "Верно. В конце решите её ещё раз.": "Correct. You will solve it once more at the end.",
+  "Пропущено, можно вернуться": "Skipped, you can come back"
 }

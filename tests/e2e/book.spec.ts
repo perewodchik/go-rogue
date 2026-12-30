@@ -15,8 +15,8 @@ const number = (page: Page) => main(page).locator('[data-number]').first()
 
 test('К-1 полка: сколько собрано и прочитано', async ({ open }) => {
   const page = await open({ hash: 'book', state: READER })
-  await expect(main(page).getByText('Собрано 8 записок')).toBeVisible()
-  await expect(main(page).getByText('7 ещё не прочитаны')).toBeVisible()
+  await expect(main(page).getByText('Собрано 7 записок')).toBeVisible()
+  await expect(main(page).getByText('6 ещё не прочитаны')).toBeVisible()
   await expect(main(page).getByText('Прочитано 2 из 59 страниц')).toBeVisible()
   await link(page, 'Записки').click()
   await expect(page).toHaveURL(/#book\/notes$/)
@@ -217,6 +217,6 @@ test('У-7 с итога урока на страницу учебника', asy
   await passSteps(table, '0.02', 0)
   await expect(table.sheet.getByText(/^Решено \d из \d$/)).toBeVisible()
   await table.button('Страница учебника').click()
-  await expect(page).toHaveURL(/#book\/manual\/atari$/)
+  await expect(page).toHaveURL(/#book\/manual\/breath$/)
   await expect(main(page).getByRole('heading', { level: 1 })).toBeVisible()
 })

@@ -41,7 +41,7 @@ const FILES = import.meta.glob<{ default: unknown }>('../measured/ogs-*.json')
 
 /** Бота с тех пор настроили иначе: ни его партии, ни его кю больше ничего не говорят. */
 export function readMeasured(file: MeasuredFile, size: number, print = printOf): Measured {
-  const isSame = (id: PlayerId) => isAnchor(id) || file.prints[id] === print(id)
+  const isSame = (id: PlayerId) => isAnchor(id) || file.prints[id] === print(id, size)
   const strengths = Object.entries(file.strengths).filter(([id]) => isSame(id as PlayerId))
   return {
     date: file.date,

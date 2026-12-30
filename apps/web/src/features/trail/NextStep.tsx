@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 import { faceOf, type NextStop, openGames, type Saved } from '../../model/index.ts'
 import { open } from '../../nav/index.ts'
 import { describe } from './branch-about.tsx'
-import { skipAction } from './skip-action.ts'
+import { skipAction, skipStep } from './skip-action.ts'
 import { StepAbout } from './StepAbout.tsx'
 import type { CardAction } from './StepCard.tsx'
 import { actionOf } from './texts.ts'
@@ -44,7 +44,7 @@ export function NextStep({ here, state, next, onTravel }: NextStepProps) {
   )
 }
 
-/** Что показать, чем начать и как пропустить. Пропускают только ветку. */
+/** Что показать, чем начать и как пропустить. */
 function useOffer(state: Saved, next: NextStop) {
   const i18n = useI18n()
   if (next.kind === 'branch')
@@ -54,7 +54,7 @@ function useOffer(state: Saved, next: NextStop) {
     label: actionOf(state, step, i18n)!,
     run: () => open({ kind: 'step', step: step.id }),
   }
-  return { body: <StepAbout step={step} />, action, skip: null }
+  return { body: <StepAbout step={step} />, action, skip: skipStep(state, step, i18n) }
 }
 
 function Waiting({ state }: { state: Saved }) {

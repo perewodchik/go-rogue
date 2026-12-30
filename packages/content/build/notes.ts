@@ -5,6 +5,7 @@ import { readSenseis, type SenseisDiagram, toDiagram } from './sources.ts'
 interface SenseisPage {
   title: string
   about: string
+  step: string
   where: string
   note: string | null
   stage: number
@@ -13,11 +14,12 @@ interface SenseisPage {
 }
 
 export const buildNotes = ({ notes }: Numbers): Note[] =>
-  readSenseis<SenseisPage[]>('book').map(({ title, about, where, note, stage, page, parts }) => ({
+  readSenseis<SenseisPage[]>('book').map(({ title, about, step, where, note, stage, page, parts }) => ({
     id: (notes[page] ??= title),
     title,
     about,
     giver: where,
+    step,
     words: note,
     stage,
     page,

@@ -31,6 +31,8 @@ export interface Person {
   color: string
   /** Хозяин доски: ставит подпись. */
   boss?: true
+  /** С тропы ушёл. Имя, лицо и реплики нужны старым партиям в истории. */
+  gone?: true
 }
 
 export interface LessonStop {
@@ -49,22 +51,40 @@ export interface DuelStop {
   /** Играют до первого снятого камня. */
   first?: true
   boss?: true
+  /** Встреча появилась на дороге позже соседей: кто уже прошёл дальше, того назад не зовём. */
+  late?: true
 }
 export interface StoryStop {
   kind: 'story'
   id: string
   title: string
 }
-export type TrailStep = LessonStop | DuelStop | StoryStop
+/** Задача из материалов: 0.09/1 это вторая задача урока 0.09, 0.09:4 его пятый шаг. */
+export type TaskName = string
+/** Камень с задачами, которые к этому месту надо уметь решать: недавние уроки вперемешку с давними. */
+export interface TasksStop {
+  kind: 'tasks'
+  id: string
+  title: string
+  tasks: TaskName[]
+}
+export type TrailStep = LessonStop | DuelStop | StoryStop | TasksStop
 
-/** Остановка на ветке: задачи урока, позиция или страница учебника. */
-export type BranchStop = { problems: string } | { position: number } | { page: string }
+/** Подборка задач на ветке: старые приёмы, которые помогут рядом с этим уроком. */
+export interface SetStop {
+  set: string
+  tasks: TaskName[]
+}
+/** Остановка на ветке: урок в стороне от дороги, задачи урока, подборка, позиция или страница учебника. */
+export type BranchStop =
+  { lesson: string } | { problems: string } | SetStop | { position: number } | { page: string }
 
 /**
  * Ветка растёт из шага at и добавляет то, чему этот шаг научил. Не больше трёх остановок.
  * Открывается, когда шаг пройден, и её предлагают следующей, но дорога её никогда не ждёт.
  * Ставьте ветки не чаще, чем через шаг:
  * на шаге с веткой дорога поворачивает, а ветка уходит внутрь поворота.
+ * Страницу ставьте только ту, что не стоит кружочком у урока: на ветке новое, а не повтор.
  */
 export interface Branch {
   at: string

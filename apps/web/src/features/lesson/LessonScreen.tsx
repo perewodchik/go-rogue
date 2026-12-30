@@ -9,9 +9,10 @@ import { homeOf } from './exercises.ts'
 import { teachLesson } from './lesson.tsx'
 import { prepareMix, solveMix } from './mix.tsx'
 import { solveLessonProblems, solveMistakes, solveTopic } from './problems.tsx'
+import { findSet, solveSet } from './set.ts'
 
 /** Занятия, которые проходят за столом с учителем. */
-export type Studies = Extract<Activity, { kind: 'step' | 'problems' | 'topic' | 'mistakes' | 'mix' }>
+export type Studies = Extract<Activity, { kind: 'step' | 'problems' | 'set' | 'topic' | 'mistakes' | 'mix' }>
 interface Plan {
   district: District
   isLesson?: boolean
@@ -25,6 +26,8 @@ function planOf(activity: Studies): Plan | null {
   switch (activity.kind) {
     case 'step': {
       const stop = findStep(activity.step)!
+      if (stop.kind === 'tasks')
+        return { district: stop.district, run: (desk) => solveSet(desk, stop.district, stop) }
       return { district: stop.district, isLesson: true, run: (desk) => teachLesson(desk, stop) }
     }
     case 'problems':
@@ -32,6 +35,10 @@ function planOf(activity: Studies): Plan | null {
         district: homeOf(activity.lesson),
         run: (desk) => solveLessonProblems(desk, activity.lesson),
       }
+    case 'set': {
+      const found = findSet(activity.set)
+      return found && { district: found.district, run: (desk) => solveSet(desk, found.district, found) }
+    }
     case 'topic': {
       const topic = findTopic(activity.topic)
       const refs = topic ? chooseTasks(state, topic).filter(exerciseOf) : []

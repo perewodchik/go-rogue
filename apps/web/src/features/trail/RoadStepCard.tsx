@@ -1,11 +1,11 @@
 // Карточка шага: что внутри, главная кнопка, ссылки. У закрытого сказано, что пройти сначала.
-import { manualIndex, route, topicOfLesson } from '@tropa/content'
+import { articleOf, manualIndex, route, topicOfLesson } from '@tropa/content'
 import { type Translator, useI18n } from '@tropa/i18n'
 import {
   currentStep,
   findStep,
   isDone,
-  notesOf,
+  notesAt,
   type RouteStep,
   type Saved,
   stepTitle,
@@ -14,6 +14,7 @@ import { open } from '../../nav/index.ts'
 import { noteLinks, openPage } from './book-links.ts'
 import type { Frame } from './layout/frame.ts'
 import type { TaggedStop } from './layout/types.ts'
+import { skipStep } from './skip-action.ts'
 import { StepAbout } from './StepAbout.tsx'
 import { type CardAction, StepCard } from './StepCard.tsx'
 import { actionOf } from './texts.ts'
@@ -23,12 +24,14 @@ export function RoadStepCard({ stop, state, frame }: { stop: TaggedStop; state: 
   const i18n = useI18n()
   const step = findStep(stop.id)!
   const label = actionOf(state, step, i18n)
+  const skip = skipStep(state, step, i18n)
+  const notes = step.kind === 'duel' && stop.notes ? noteLinks(notesAt(state, step.id).have, i18n) : []
   return (
     <StepCard
       at={stop}
       frame={frame}
       action={label === null ? null : { label, run: () => open({ kind: 'step', step: step.id }) }}
-      links={step.kind === 'duel' && stop.notes ? noteLinks(notesOf(state, step.rival).have, i18n) : []}
+      links={skip ? [...notes, skip] : notes}
       book={bookOf(state, step, i18n)}
     >
       <StepAbout step={step} />
@@ -60,6 +63,6 @@ function whatFirst(state: Saved, step: RouteStep, { t }: Translator): string {
 /** У пройденного урока есть страница учебника. */
 function bookOf(state: Saved, step: RouteStep, { t }: Translator): CardAction | undefined {
   if (step.kind !== 'lesson' || !isDone(state, step.id)) return undefined
-  const page = topicOfLesson(step.id)?.page
+  const page = articleOf(step.id) ?? topicOfLesson(step.id)?.page
   return page && manualIndex[page] ? { label: t('Страница учебника'), run: () => openPage(page) } : undefined
 }

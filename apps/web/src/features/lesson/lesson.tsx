@@ -3,7 +3,6 @@ import {
   type Diagram,
   findLesson,
   lessonSteps,
-  people,
   route,
   topicOfLesson,
   type Topic,
@@ -22,9 +21,10 @@ import {
 import { close, markFresh, open } from '../../nav/index.ts'
 import type { Desk } from '../../table/index.ts'
 import { CountedTopic } from './NamedTopic.tsx'
+import { nextLabel } from './next-label.ts'
 import { runSteps } from './run-steps.ts'
 import { SourceNote } from './SourceNote.tsx'
-import { manualPage, type Step } from './teaching.ts'
+import { lessonPage, type Step } from './teaching.ts'
 import { withDot } from './texts.ts'
 
 const EMPTY: Diagram = { text: '', size: 9, black: [], white: [], moves: [], labels: {}, marks: [] }
@@ -90,7 +90,7 @@ async function showEnding(desk: Desk, stop: RouteStep, props: EndingProps): Prom
     go: next ? nextLabel(next) : t('На тропу'),
     onward: !!next,
   })
-  if (answer === 'alt') return close(manualPage(topic!))
+  if (answer === 'alt') return close(lessonPage(stop.id, topic!))
   if (answer === 'again') {
     close()
     return open({ kind: 'step', step: stop.id })
@@ -98,10 +98,4 @@ async function showEnding(desk: Desk, stop: RouteStep, props: EndingProps): Prom
   if (!next) return close()
   close({ screen: 'trail' })
   open({ kind: 'step', step: next.id })
-}
-
-function nextLabel(next: TrailStep): string {
-  const { t } = i18n.now
-  if (next.kind === 'lesson') return t('Дальше: {s}', { s: t(findLesson(next.id)!.title) })
-  return next.kind === 'duel' ? t('Дальше: {s}', { s: t(people[next.rival].name) }) : t('Дальше')
 }

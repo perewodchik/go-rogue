@@ -12,15 +12,17 @@ import { Button, cx, multiply } from '@tropa/ui'
 import { type CSSProperties, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   artUrl,
+  findStep,
   finishStep,
   getSaved,
   isDone,
   skipTo,
+  talkMark,
   themeNow,
   useIsNight,
   usePlayerName,
 } from '../../model/index.ts'
-import { close, markFresh, paintAs, useEscape } from '../../nav/index.ts'
+import { close, markFresh, open, paintAs, useEscape } from '../../nav/index.ts'
 import { OptionList } from '../../table/index.ts'
 import { type Beat, nextBeat, startStory, type StoryState } from './story.ts'
 import styles from './StoryScreen.module.css'
@@ -36,8 +38,15 @@ const SKY: Record<DistrictId, string> = {
   hall: '#1D1841',
 }
 
+const isTalk = (step: string): boolean => findStep(step)?.kind === 'duel'
+
 /** Сцену дошли до конца или пропустили. level: игрок сказал, что уже умеет. */
 function finish(step: string, level: SkipLevel | null): void {
+  if (isTalk(step)) {
+    // Поговорили, и сразу за доску.
+    finishStep(talkMark(step))
+    return open({ kind: 'step', step })
+  }
   if (!level && !isDone(getSaved(), step)) markFresh(step)
   finishStep(step)
   if (level) skipTo(level)
@@ -70,7 +79,7 @@ export function StoryScreen({ step }: { step: string }) {
         {t('Пропустить')}
       </button>
       <Cast cast={cast} speaker={speaker} />
-      {beat && <Speech beat={beat} onNext={go} />}
+      {beat && <Speech beat={beat} last={isTalk(step) ? t('За доску') : t('В путь')} onNext={go} />}
     </div>
   )
 }
@@ -103,7 +112,13 @@ function Cast({ cast, speaker }: { cast: PersonId[]; speaker: PersonId | null })
   )
 }
 
-function Speech({ beat, onNext }: { beat: Beat; onNext(answer?: StoryAnswer): void }) {
+interface SpeechProps {
+  beat: Beat
+  /** Кнопка на последней реплике. */
+  last: string
+  onNext(answer?: StoryAnswer): void
+}
+function Speech({ beat, last, onNext }: SpeechProps) {
   const { t } = useI18n()
   const box = useRef<HTMLDivElement>(null)
   const own = usePlayerName()
@@ -127,7 +142,7 @@ function Speech({ beat, onNext }: { beat: Beat; onNext(answer?: StoryAnswer): vo
       </b>
       <p>{t(beat.text)}</p>
       <Button variant="primary" onClick={() => onNext()}>
-        {beat.last ? t('В путь') : t('Дальше')}
+        {beat.last ? last : t('Дальше')}
       </Button>
     </div>
   )

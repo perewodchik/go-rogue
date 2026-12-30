@@ -4,7 +4,7 @@ import { Icon, Portrait } from '@tropa/ui'
 import { useId } from 'react'
 import { faceOf, type Saved } from '../../../model/index.ts'
 import type { RoadLayout } from '../layout/types.ts'
-import { isSigned } from '../texts.ts'
+import { isOpen as isRoadOpen, isSigned } from '../texts.ts'
 import type { Travel } from '../travel.ts'
 import { Arch, archPlace } from './Arch.tsx'
 import styles from './Gate.module.css'
@@ -24,10 +24,12 @@ export function Gate({ here, next, state, layout, onTravel }: GateProps) {
   const { t } = useI18n()
   const about = useId()
   const boss = here.people.at(-1)!
-  const isOpen = isSigned(state, here)
-  const words = isOpen
+  const isOpen = isRoadOpen(state, here)
+  const words = isSigned(state, here)
     ? t('Подпись получена, ворота открыты.')
-    : t('Ворота открывает подпись. Её ставит {t}, нужны две победы.', { t: t(people[boss].name) })
+    : isOpen
+      ? t('Ворота открыты. За подписью можно вернуться.')
+      : t('Ворота открывает подпись. Её ставит {t}, нужны две победы.', { t: t(people[boss].name) })
   const offer = isOpen ? t('В путь') : t('Заглянуть вперёд')
   return (
     <button

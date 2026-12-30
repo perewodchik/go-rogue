@@ -54,6 +54,8 @@ export type Extra =
       /** Другие верные ответы. */
       alternatives?: MoveText[][]
       task: string
+      /** Почему этот ход: видно после ответа. */
+      explanation?: string
     }
   | {
       kind: 'choice'
@@ -134,6 +136,7 @@ export interface SolveStep extends StepBase {
   /** Условие. У проверки себя вместо него goal: одна цель без слов о том, чей ход. */
   task?: string
   goal?: string
+  explanation?: string
   /** Страница Sensei's Library, откуда взята задача. */
   source?: string
 }

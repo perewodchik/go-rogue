@@ -102,6 +102,25 @@
   gap: var(--s-6);
 }
 
+/* Три числа стоят ровно под тремя досками. */
+.notes {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  color: var(--soft);
+  font-size: var(--t-small);
+  text-align: center;
+}
+
+.notes .whole {
+  color: var(--ok);
+}
+
+.notes .current {
+  color: var(--ink);
+  font-weight: 800;
+}
+
 /* Кнопка видна всегда, даже когда условия длиннее экрана. */
 .foot {
   position: sticky;

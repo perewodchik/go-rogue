@@ -3,7 +3,7 @@ import { districts, people } from '../../packages/content/src/index.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { lessonOf } from '../support/lessons.ts'
 import { RESUME } from '../support/matches.ts'
-import { stepStone } from '../support/start.ts'
+import { savedIn, stepStone } from '../support/start.ts'
 import { STATES } from '../support/states.ts'
 import { passStep, Table } from '../support/table.ts'
 
@@ -11,10 +11,10 @@ const chapters = districts.filter(({ id }) => ['temple', 'port', 'school', 'salo
 const road = districts.flatMap(({ steps }) => steps.map(({ id }) => id))
 const added = chapters.flatMap(({ steps }) => steps)
 
-/** Пройдено всё до этого шага. */
-const stateBefore = (id: string) => ({
+/** Пройдено всё до этого шага, разговоры перед партиями уже были. */
+const stateBefore = (id: string, before = road.slice(0, road.indexOf(id))) => ({
   ...STATES[0]!.state,
-  done: Object.fromEntries(road.slice(0, road.indexOf(id)).map((step) => [step, 1])),
+  done: Object.fromEntries([...before, ...road.map((step) => `talk-${step}`)].map((step) => [step, 1])),
 })
 
 for (const { id } of added.filter(({ kind }) => kind === 'lesson'))
@@ -39,6 +39,19 @@ for (const step of added)
       await page.getByRole('dialog').getByRole('button', { name: 'Сесть за доску' }).click()
       await expect(new Table(page).sheet).toContainText(people[step.rival].name)
     })
+
+test('перед партией соперник говорит, а потом сразу садится за доску', async ({ open }) => {
+  const { done, ...state } = stateBefore('goro2')
+  const { 'talk-goro2': _, ...rest } = done
+  const page = await open({ state: { ...state, done: rest }, hurry: 8 })
+  await stepStone(page, 'goro2').click()
+  await page.getByRole('dialog').getByRole('button', { name: 'Сесть за доску' }).click()
+  await expect(page.getByText('Не узнаёшь меня без чайника?')).toBeVisible()
+  const onward = page.getByRole('button', { name: /^(Дальше|За доску|Почему уехали\?)$/ })
+  for (let i = 0; i < 9 && (await onward.count()); i++) await onward.first().click()
+  await expect(new Table(page).sheet).toContainText('Горо')
+  expect((await savedIn(page))['done']).toHaveProperty(['talk-goro2'], 1)
+})
 
 test('Х-3 партия на полной доске доходит до подсчёта, Аои ставит подпись', async ({ open }) => {
   const step = added.find(({ id }) => id === 'aoi')!

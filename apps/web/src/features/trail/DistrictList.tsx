@@ -3,7 +3,7 @@ import { type Translator, useI18n } from '@tropa/i18n'
 import { cx, Icon } from '@tropa/ui'
 import type { CSSProperties } from 'react'
 import { artUrl, currentDistrict, districtCount, type Saved, themeNow } from '../../model/index.ts'
-import { districtText, isSigned, lessonsText } from './texts.ts'
+import { districtText, isOpen, isSigned, lessonsText } from './texts.ts'
 import type { Travel } from './travel.ts'
 import styles from './DistrictList.module.css'
 
@@ -51,9 +51,7 @@ function Walked({ state, district }: { state: Saved; district: District }) {
 /** Сюда уже можно прийти по дороге. */
 function isReached(state: Saved, district: District): boolean {
   const before = districts[districts.indexOf(district) - 1]
-  return (
-    !before || currentDistrict(state) === district || isSigned(state, district) || isSigned(state, before)
-  )
+  return !before || currentDistrict(state) === district || isSigned(state, district) || isOpen(state, before)
 }
 function about(state: Saved, district: District, i18n: Translator): string {
   if (isSigned(state, district))

@@ -1,4 +1,4 @@
-import { type LessonStep, topicOfLesson } from '@tropa/content'
+import { articleOf, type LessonStep, topicOfLesson } from '@tropa/content'
 import type { Lesson, PersonId, Topic } from '@tropa/content'
 import { addMistake, record } from '../../model/index.ts'
 import { close, type Route } from '../../nav/index.ts'
@@ -13,7 +13,11 @@ export interface Teaching {
   /** Порядковый номер урока на тропе: виден в строке шагов. */
   lessonNumber?: number
   /** Темы вперемешку: называем их только после ответа. */
-  mix?: { onAnswer(clean: boolean): void }
+  mix?: {
+    onAnswer(clean: boolean): void
+    /** Подборка: решённое с ошибкой вернётся в конце, и последняя задача может оказаться не последней. */
+    returns?: () => boolean
+  }
   /** Сколько вопросов решили раньше: смесь можно бросить и продолжить. */
   before?: number
 }
@@ -35,10 +39,10 @@ export type Answered = 'clean' | 'miss'
 /** Показали, решено с первого раза или с ошибками. */
 export type StepResult = 'shown' | Answered
 
-export const manualPage = (topic: Topic): Route => ({
-  screen: 'book',
-  place: { shelf: 'manual', page: topic.page },
-})
+const pageAt = (page: string): Route => ({ screen: 'book', place: { shelf: 'manual', page } })
+export const manualPage = (topic: Topic): Route => pageAt(topic.page)
+/** Страница про сам урок, а если её нет, про его тему. */
+export const lessonPage = (lesson: string, topic: Topic): Route => pageAt(articleOf(lesson) ?? topic.page)
 export const topicOf = (step: Step): Topic | undefined => step.ref && topicOfLesson(step.ref.lesson)
 
 /** Встать из-за стола посреди занятия. */

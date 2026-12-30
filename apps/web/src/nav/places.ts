@@ -60,6 +60,8 @@ export type Activity =
   /** Шаг тропы: урок, партия или сцена. */
   | { kind: 'step'; step: string }
   | { kind: 'problems'; lesson: string }
+  /** Подборка задач с ветки тропы. */
+  | { kind: 'set'; set: string }
   | { kind: 'topic'; topic: string }
   | { kind: 'mistakes' }
   /** Без задач: та смесь, которую не дорешали, или новая. */

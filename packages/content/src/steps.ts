@@ -13,12 +13,19 @@ import type {
   SolveStep,
 } from './types.ts'
 import { onWholeBoard } from './whole-board.ts'
+import type { TaskName } from './world-types.ts'
 
 export type { ExerciseRef, LessonStep, SolveStep }
 
 /** Шаги для урока: позиции стоят на целой доске. */
 export const lessonSteps = (lesson: Lesson): LessonStep[] =>
   sourceSteps(lesson).map((step, i) => onWholeBoard(step, lesson.id, i))
+
+/** 0.09/1 → вторая задача урока, 0.09:4 → пятый шаг урока. */
+export function refOf(name: TaskName): ExerciseRef {
+  const [lesson = '', at] = name.split(/[/:]/)
+  return name.includes('/') ? { lesson, i: Number(at) } : { lesson, step: Number(at) }
+}
 
 /** Те же шаги на досках, как в материалах. */
 export function sourceSteps(lesson: Lesson): LessonStep[] {
@@ -102,6 +109,7 @@ function extraStep(extra: Extra): LessonStep {
     alternatives: extra.alternatives ?? [],
     answers: extra.answers ?? starter(line),
     task: extra.task,
+    ...(extra.explanation && { explanation: extra.explanation }),
   })
 }
 

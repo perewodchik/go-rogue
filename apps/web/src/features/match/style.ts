@@ -1,9 +1,9 @@
-import { type Style, STYLES, type StyleId } from '@tropa/engine'
+import { type Style, STYLES, type StyleId, styleOn } from '@tropa/engine'
 import { getSaved } from '../../model/index.ts'
 
 /** Нао растёт вместе с человеком: сначала считает дальше, а с салона переходит на нейросеть. */
-export function styleOf(rival: string): Style {
-  const style = STYLES[rival as StyleId] ?? STYLES.nao
+export function styleOf(rival: string, size: number): Style {
+  const style = rival in STYLES ? styleOn(rival as StyleId, size) : STYLES.nao
   if (rival !== 'nao') return style
   const wins = Object.values(getSaved().beat).reduce((sum, record) => sum + record.w, 0)
   if (wins < 4) return { ...style, visits: style.visits + 300 * wins }

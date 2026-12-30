@@ -91,6 +91,7 @@ function toExtra(step: ExtraSource, lesson: Lesson, lessons: Lesson[]): Extra {
         ...(answers && { answers }),
         ...(alternatives && { alternatives }),
         task: step.task!,
+        ...(explanation && { explanation }),
       }
     case 'choice': {
       const { before = [], options = [], right = 0 } = step

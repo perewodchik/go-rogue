@@ -1,17 +1,11 @@
 // Всё, на что ссылаются тропа, темы, сюжет и учебник, должно существовать.
+import { articleOf } from '../src/book.ts'
 import type { Manual, Note } from '../src/book-types.ts'
 import { lessons, positions, problems, program } from '../src/lessons.ts'
-import {
-  districts,
-  people,
-  personByName,
-  rivalLines,
-  route,
-  stories,
-  topicGroups,
-  topics,
-} from '../src/world.ts'
-import type { BranchStop, StoryLine } from '../src/world-types.ts'
+import { findLesson } from '../src/lessons.ts'
+import { lessonSteps, problemSteps, refOf } from '../src/steps.ts'
+import { districts, people, rivalLines, route, stories, topicGroups, topics } from '../src/world.ts'
+import type { BranchStop, StoryLine, TaskName } from '../src/world-types.ts'
 import type { Report } from './verify.ts'
 
 const lessonIds = new Set(lessons.map(({ id }) => id))
@@ -30,10 +24,16 @@ export function verifyLinks(manual: Manual, notes: Note[], report: Report): void
     if (!found) report(message)
   }
   verifyRoute(need)
+  verifyTasks(need)
   verifyDistricts(pages, need)
   verifyTopics(pages, need)
   verifyStories(need)
-  for (const { title, giver } of notes) need(personByName(giver), `записка «${title}»: нет дарителя ${giver}`)
+  for (const { title, giver, step, stage } of notes) {
+    const duel = route.find(({ id }) => id === step)
+    const isRight =
+      duel?.kind === 'duel' && people[duel.rival].name === giver && duel.district.chapter === stage
+    need(isRight, `записка «${title}»: ${giver} не встречается на шаге ${step} в главе ${stage}`)
+  }
   verifyManual(manual, pages, need)
 }
 
@@ -43,14 +43,48 @@ function verifyRoute(need: Need): void {
   for (const step of route) {
     if (step.kind === 'lesson') need(lessonIds.has(step.id), `тропа: нет урока ${step.id}`)
     if (step.kind === 'story') need(stories[step.id], `тропа: нет сюжета ${step.id}`)
-    if (step.kind === 'duel') need(rivalLines[step.rival], `тропа: у ${step.rival} нет реплик`)
+    if (step.kind === 'duel') {
+      need(rivalLines[step.rival], `тропа: у ${step.rival} нет реплик`)
+      need(!people[step.rival].gone, `тропа: ${step.rival} уже ушёл`)
+    }
   }
+}
+
+/** Задачу дают только после её урока, и в одной подборке она стоит один раз. */
+function verifyTasks(need: Need): void {
+  const ids = route.map(({ id }) => id)
+  const question = (name: TaskName) => {
+    const ref = refOf(name)
+    if ('i' in ref) return problemSteps(ref.lesson)[ref.i]
+    const lesson = findLesson(ref.lesson)
+    const step = lesson && lessonSteps(lesson)[ref.step]
+    return step?.kind !== 'show' && step
+  }
+  const check = (id: string, tasks: TaskName[], at: number) => {
+    need(new Set(tasks).size === tasks.length, `подборка ${id}: задача стоит дважды`)
+    for (const name of tasks) {
+      need(question(name), `подборка ${id}: нет задачи ${name}`)
+      need(ids.indexOf(refOf(name).lesson) <= at, `подборка ${id}: задача ${name} раньше своего урока`)
+    }
+  }
+  route.forEach((step, at) => step.kind === 'tasks' && check(step.id, step.tasks, at))
+  const sets = districts.flatMap(({ branches }) =>
+    branches.flatMap(({ at, stops }) => stops.flatMap((stop) => ('set' in stop ? [{ at, ...stop }] : []))),
+  )
+  for (const { at, set, tasks } of sets) {
+    need(!ids.includes(set), `подборка ${set}: имя занято`)
+    check(set, tasks, ids.indexOf(at))
+  }
+  const names = sets.map(({ set }) => set)
+  need(new Set(names).size === names.length, 'у двух подборок одно имя')
 }
 
 function verifyDistricts(pages: Set<string>, need: Need): void {
   const leads = (stop: BranchStop) => {
     if ('problems' in stop) return problems[stop.problems]
     if ('position' in stop) return positions[stop.position]
+    if ('set' in stop) return stop.tasks.length
+    if ('lesson' in stop) return lessonIds.has(stop.lesson)
     return pages.has(stop.page)
   }
   for (const { id, people: who, teacher, steps, branches } of districts) {
@@ -61,7 +95,11 @@ function verifyDistricts(pages: Set<string>, need: Need): void {
         `ветка «${title}»: нет шага ${at}`,
       )
       need(stops.length > 0 && stops.length < 4, `ветка «${title}»: остановок ${stops.length}`)
-      for (const stop of stops) need(leads(stop), `ветка «${title}»: некуда вести ${JSON.stringify(stop)}`)
+      for (const stop of stops) {
+        const isKnown = 'page' in stop && route.some((step) => articleOf(step.id) === stop.page)
+        need(!isKnown, `ветка «${title}»: страница ${JSON.stringify(stop)} уже стоит у урока`)
+        need(leads(stop), `ветка «${title}»: некуда вести ${JSON.stringify(stop)}`)
+      }
     }
   }
 }

@@ -1,6 +1,6 @@
 // Двадцать разных прогрессов: от пустого до законченного второго района.
 // Построены по правилам, а не списаны с людей.
-import { notes as book, problems, topics } from '../../packages/content/src/index.ts'
+import { notes as book, problems, route, topics } from '../../packages/content/src/index.ts'
 import { NOW } from './browser.ts'
 import { seededRandom } from './random.ts'
 
@@ -8,8 +8,12 @@ const DAY = 864e5
 const range = (stage: number, from: number, to: number) =>
   Array.from({ length: to - from + 1 }, (_, i) => `${stage}.${String(from + i).padStart(2, '0')}`)
 
-/** Порядок шагов тропы. */
-export const ROUTE = [
+/** Дорога первых двух районов как сейчас. Камни с задачами ставит setsBefore. */
+export const ROUTE = route.flatMap(({ kind, id, district }) =>
+  kind !== 'tasks' && district.stage < 2 ? [id] : [],
+)
+/** Так она шла раньше: у людей остался прогресс, набранный в этом порядке. */
+const OLD_ROUTE = [
   'st-arrive',
   ...range(0, 1, 3),
   'mika-first',
@@ -32,6 +36,9 @@ export const ROUTE = [
   'fumi',
 ]
 
+/** Разговоры перед партиями уже были: иначе каждая партия начиналась бы со сцены. */
+const TALKS = route.flatMap(({ kind, id }) => (kind === 'duel' ? [`talk-${id}`] : []))
+
 const SET = {
   theme: 'auto',
   scene: 'auto',
@@ -42,11 +49,25 @@ const SET = {
   light: true,
 }
 
-export function progressAt(steps: number, seed: number, options: { skill?: boolean; fix?: number } = {}) {
+/** Задачи на дороге перед этим шагом тоже решены: следующий шаг остаётся тем, до которого дошли. */
+function setsBefore(steps: number, road: string[]): string[] {
+  const next = road[steps] ?? 'st-temple'
+  const until = steps ? route.findIndex(({ id }) => id === next) : 0
+  return route.slice(0, until).flatMap(({ kind, id }) => (kind === 'tasks' ? [id] : []))
+}
+
+interface Options {
+  skill?: boolean
+  fix?: number
+  road?: string[]
+}
+export function progressAt(steps: number, seed: number, options: Options = {}) {
   const random = seededRandom(seed)
-  const walked = ROUTE.slice(0, steps)
+  const { road = ROUTE } = options
+  const walked = road.slice(0, steps)
   const lessons = walked.filter((id) => /^\d/.test(id))
-  const done: Record<string, 1> = Object.fromEntries(walked.map((id) => [id, 1]))
+  const marks = [...walked, ...setsBefore(steps, road), ...TALKS]
+  const done: Record<string, 1> = Object.fromEntries(marks.map((id) => [id, 1]))
   const drills = lessons.filter((id) => problems[id] && random() < 0.5)
   drills.forEach((id) => (done[`drill-${id}`] = 1))
   if (steps > 22 && random() < 0.7) done['pos-0'] = 1
@@ -101,10 +122,10 @@ function evidence(lessons: string[], random: () => number) {
 export const STATES: { name: string; state: object }[] = [
   ...[0, 1, 2, 3, 5, 8, 13, 18, 24, 30].map((steps, i) => ({
     name: `шагов ${steps}, без доказательств`,
-    state: progressAt(steps, 10 + i, { fix: i % 3 }),
+    state: progressAt(steps, 10 + i, { fix: i % 3, road: OLD_ROUTE }),
   })),
   ...[6, 10, 16, 21, 26, 33, 40, 47, 54, 57].map((steps, i) => ({
     name: `шагов ${steps}, с доказательствами`,
-    state: progressAt(steps, 40 + i, { skill: true, fix: (i + 1) % 4 }),
+    state: progressAt(steps, 40 + i, { skill: true, fix: (i + 1) % 4, road: OLD_ROUTE }),
   })),
 ]

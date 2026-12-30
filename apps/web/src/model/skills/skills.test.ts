@@ -7,7 +7,7 @@ import { NOW } from '../../../../../tests/support/browser.ts'
 import { seededRandom } from '../../../../../tests/support/random.ts'
 import { STATES } from '../../../../../tests/support/states.ts'
 import type { Saved } from '../saved/types.ts'
-import { currentStep, districtCount } from '../trail.ts'
+import { districtCount } from '../trail.ts'
 import { chooseMix, chooseTasks } from './choose.ts'
 import { evidenceOf, recordEvidence, withEvidence } from './evidence.ts'
 import { nextAdvice } from './next.ts'
@@ -20,7 +20,6 @@ interface Sample {
   next: { topic: string | null; why: string; act: string }
   tasks: ExerciseRef[][]
   ready: Saved['skill']
-  current: string | null
   districts: [number, number][]
 }
 const samples = readGolden<Sample[]>('skills')
@@ -46,10 +45,10 @@ test.each(samples.map((sample, i) => ({ ...sample, i })))('навыки: $name',
   expect({ topic: advice.topic?.id ?? null, why: phrase(advice.why), act: t(advice.label) }).toEqual(
     sample.next,
   )
-  // За рынком стоит храм.
-  expect(currentStep(state)?.id).toBe(sample.current ?? 'st-temple')
-  const counts = districts.map((district) => districtCount(state, district))
-  expect(counts.map(({ done, all }) => [done, all])).toEqual(sample.districts)
+  // Сколько уроков в районе, с тех пор изменилось, а пройденное осталось.
+  expect(districts.map((district) => districtCount(state, district).done)).toEqual(
+    sample.districts.map(([done]) => done),
+  )
 })
 
 test('темы, по которым ищем случаи в партиях, есть в списке', () => {

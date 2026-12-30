@@ -77,7 +77,7 @@ export const SCENARIOS: readonly SimScenario[] = [
     mode: 'bot',
     title: 'С соперником с тропы (9×9)',
     summary: 'Портрет, реплики, чай, песок и веер с остатком, пас и сдача.',
-    rival: 'ryoko',
+    rival: 'fumi',
     district: 'temple',
     size: 9,
     moves: MID_9,

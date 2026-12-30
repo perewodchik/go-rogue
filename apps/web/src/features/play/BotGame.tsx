@@ -3,13 +3,15 @@ import { people, type PersonId, rivalLines } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Bubble, Button, Chips, cx, Icon } from '@tropa/ui'
 import { type CSSProperties, useEffect, useRef } from 'react'
-import { artUrl, getSaved, hasMet } from '../../model/index.ts'
+import { artUrl, getSaved, hasMet, notesOn } from '../../model/index.ts'
 import { open } from '../../nav/index.ts'
 import { chooseRival, setBot, useChoice, usualKomi } from './choice.ts'
 import rail from './Rivals.module.css'
 import styles from './Setup.module.css'
 import { TermsForm } from './TermsForm.tsx'
 import { equalRival, rivalsFor, strengthText } from './words.ts'
+
+const SIZES = [9, 13, 19]
 
 const colorOf = (who: PersonId) => ({ '--c': people[who].color }) as CSSProperties
 
@@ -30,7 +32,12 @@ export function BotGame() {
       <section className={styles['card']} aria-label={t('Условия партии')}>
         <Figure who={rival} size={bot.size} />
         <div className={styles['terms']}>
-          <TermsForm terms={bot} sizes={[9, 13]} onChange={setBot} />
+          <TermsForm
+            terms={bot}
+            sizes={SIZES}
+            onChange={setBot}
+            underBoard={<NotesByBoard who={rival} size={bot.size} />}
+          />
         </div>
         <div className={styles['foot']}>
           <Button variant="primary" wide onClick={sit}>
@@ -38,6 +45,31 @@ export function BotGame() {
           </Button>
         </div>
       </section>
+    </div>
+  )
+}
+
+/** Записки соперника стоят под досками, на которых он их отдаёт. */
+function NotesByBoard({ who, size }: { who: PersonId; size: number }) {
+  const { t } = useI18n()
+  const boards = SIZES.map((on) => ({ on, ...notesOn(getSaved(), who, on) }))
+  if (boards.every(({ all }) => !all.length)) return null
+  return (
+    <div className={styles['row']}>
+      <span>{t('Записки')}</span>
+      <div className={styles['notes']}>
+        {boards.map(({ on, have, all }) => (
+          <span
+            key={on}
+            className={cx(
+              on === size && styles['current'],
+              all.length > 0 && have.length === all.length && styles['whole'],
+            )}
+          >
+            {all.length ? t('{k} из {n}', { k: have.length, n: all.length }) : '–'}
+          </span>
+        ))}
+      </div>
     </div>
   )
 }
@@ -65,6 +97,21 @@ function Figure({ who, size }: { who: PersonId; size: number }) {
       </div>
       <Bubble className={styles['bubble']}>{t(rivalLines[who]?.greet[0] ?? 'Прошу.')}</Bubble>
     </div>
+  )
+}
+
+/** Сколько записок с этой доски соперник ещё не отдал. */
+function NotesLeft({ who, size }: { who: PersonId; size: number }) {
+  const { t } = useI18n()
+  const { have, all } = notesOn(getSaved(), who, size)
+  const left = all.length - have.length
+  if (!left) return null
+  const text = t('Не отдал {n} записку|Не отдал {n} записки|Не отдал {n} записок', { n: left })
+  return (
+    <em title={text} aria-label={text}>
+      <Icon name="note" />
+      {left}
+    </em>
   )
 }
 
@@ -109,6 +156,7 @@ function Rivals({ chosen, equal, size }: RivalsProps) {
                   ? strengthText(who, size)
                   : t('на тропе')}
           </small>
+          <NotesLeft who={who} size={size} />
         </button>
       ))}
     </div>

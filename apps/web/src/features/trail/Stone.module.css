@@ -23,14 +23,23 @@
 .stone:active {
   transform: translateY(3px);
 }
+/* Камень го выпуклый: свет сверху плавно уходит в тёмный край, снизу отсвет от дороги и мягкая тень. */
 .done .stone {
   color: white;
   background:
-    radial-gradient(ellipse 26% 14% at 32% 24%, var(--done-glint) 98%, transparent),
-    radial-gradient(circle at 44% 41%, var(--done-top) 0 62%, var(--done-rim) 63%);
+    radial-gradient(ellipse 30% 17% at 35% 23%, var(--done-glint) 20%, transparent),
+    radial-gradient(
+      circle at 42% 34%,
+      color-mix(in srgb, var(--done-top), var(--done-glint) 24%),
+      var(--done-top) 34%,
+      var(--done-rim) 62%,
+      var(--done-edge) 78%
+    );
   box-shadow:
-    0 var(--lift-7) 0 var(--done-edge),
-    0 11px 0 4px var(--stone-shade);
+    inset 0 -4px 5px -3px color-mix(in srgb, var(--done-glint) 70%, transparent),
+    0 3px 4px var(--stone-shade),
+    0 8px 10px 1px var(--stone-shade),
+    0 10px 18px 2px var(--stone-shade);
 }
 .now .stone {
   color: var(--accent-ink);
@@ -165,6 +174,59 @@
 .won svg {
   width: 18px;
 }
+/* камень с задачами: доска, а не кружок */
+.node.tasks .stone {
+  border-radius: var(--r-16);
+}
+.node.tasks .stone svg {
+  width: 40px;
+  height: 40px;
+}
+.node.tasks .ring {
+  border-radius: var(--r-16);
+}
+/* мимо прошли, но камень ждёт: светлый, с ободком дороги */
+.skip .stone {
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 var(--ring-4) var(--road2),
+    0 var(--lift-7) 0 var(--road2);
+}
+/* статья учебника про пройденный урок: кружочек на краю камня. Нажимается и рядом с собой. */
+.article {
+  position: absolute;
+  z-index: var(--z-raised);
+  left: calc(var(--r) * var(--at) - var(--size) / 2);
+  top: calc(var(--r) * var(--at) - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: var(--r-round);
+  display: grid;
+  place-items: center;
+  color: var(--cloth-ink);
+  background: var(--cloth);
+  box-shadow: 0 0 0 var(--ring-4) var(--road);
+  transition: transform var(--time-hover);
+}
+.article::after {
+  content: '';
+  position: absolute;
+  inset: -4px -6px -8px -4px;
+  border-radius: var(--r-round);
+}
+.article:hover {
+  transform: translateY(-2px);
+}
+.article svg {
+  width: 20px;
+  height: 20px;
+}
+/* прочитана: больше не зовёт */
+.article.read {
+  color: var(--soft);
+  background: var(--paper);
+}
 .tag {
   position: absolute;
   font: 800 var(--t-body)/1.25 var(--font-text);
@@ -248,7 +310,8 @@
     width: 27px;
     height: 27px;
   }
-  .node.story .stone svg {
+  .node.story .stone svg,
+  .node.tasks .stone svg {
     width: 34px;
     height: 34px;
   }

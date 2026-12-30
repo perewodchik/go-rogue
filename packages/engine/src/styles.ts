@@ -53,5 +53,10 @@ export const STYLES: Record<StyleId, Style> = {
   nao: { visits: 260, atari: 0.6, cut: 0.8, solid: 0.5, slack: 0.1, explore },
 }
 
+/** На 9×9 Чжэн играет, как при первой встрече в порту. К большой доске он готовился и считает дальше. */
+const ON_BIG_BOARD: Partial<Record<StyleId, Style>> = { zheng: { ...STYLES.zheng, visits: 2300 } }
+/** Как соперник играет на такой доске. */
+export const styleOn = (who: StyleId, size: number): Style => (size > 9 && ON_BIG_BOARD[who]) || STYLES[who]
+
 /** Подсказки и разбор считает не соперник: предел только по времени. Меньше секунды на ход давать нельзя. */
 export const DEEP: Style = { ...STYLES.fumi, visits: 40000, slack: 0 }

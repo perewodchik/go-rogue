@@ -8,6 +8,8 @@ export interface Note {
   about: string
   /** Имя того, кто дарит. */
   giver: string
+  /** За какую встречу на тропе дарят. От неё же размер доски, на которой записку можно выиграть. */
+  step: string
   /** Слова при вручении. */
   words: string | null
   stage: number

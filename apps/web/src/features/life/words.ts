@@ -2,9 +2,9 @@
 import type { LifeAnswer, LifeProblem, PersonId } from '@tropa/content'
 import { i18n } from '@tropa/i18n'
 
-/** Энсё ищет смерть групп, Рёко строит глаза заранее, Со Юн мастер ко. */
-export const mentorOf = ({ goal }: LifeProblem): PersonId => (goal === 'kill' ? 'enso' : 'ryoko')
-export const KO_MASTER: PersonId = 'soyun'
+/** Энсё ищет смерть групп, Фуми сшивает глаза заранее, Чжэн любит драку, а ко это драка. */
+export const mentorOf = ({ goal }: LifeProblem): PersonId => (goal === 'kill' ? 'enso' : 'fumi')
+export const KO_MASTER: PersonId = 'zheng'
 
 export const goalText = ({ goal }: LifeProblem): string => {
   const { t } = i18n.now
@@ -51,7 +51,7 @@ export function solvedText(problem: LifeProblem, { end, eyes }: LifeAnswer): { t
           : t('Белые мертвы: на любой их ход у вас есть ответ.'),
     }
   return {
-    title: pick([t('Склеили, не развалится.'), t('Тонкая работа.'), t('Жить будет!')], n),
+    title: pick([t('Сшито крепко, не разойдётся.'), t('Тонкая работа.'), t('Жить будет!')], n),
     note: seki
       ? t('Это сэки. Глаз не хватает обоим, но кто нападёт первым, тот и потеряет камни.')
       : eyes

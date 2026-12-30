@@ -1,13 +1,21 @@
+import { manualIndex } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx, Icon, Portrait } from '@tropa/ui'
 import type { CSSProperties } from 'react'
 import { faceOf, findStep, lessonNumber, type RouteStep, type Saved, stepStatus } from '../../model/index.ts'
+import { openPage } from './book-links.ts'
+import { PAGE_AT, PAGE_SIZE } from './layout/lay-road.ts'
 import type { TaggedStop } from './layout/types.ts'
 import { NotesRing } from './NotesRing.tsx'
 import { spot } from './spot.ts'
 import styles from './Stone.module.css'
 
-const STATUS = { done: 'Пройдено', now: 'Следующий шаг', lock: 'Пока закрыто' }
+const STATUS = {
+  done: 'Пройдено',
+  now: 'Следующий шаг',
+  skip: 'Пропущено, можно вернуться',
+  lock: 'Пока закрыто',
+}
 
 /** Шаг тропы: камень с толщиной и подпись рядом. */
 export function StepStone(props: {
@@ -19,7 +27,7 @@ export function StepStone(props: {
 }) {
   const { stop, state, isNext, onOpen } = props
   const { t } = useI18n()
-  const { id, kind, boss, title, small, notes, tag, r } = stop
+  const { id, kind, boss, title, small, notes, page, tag, r } = stop
   const status = stepStatus(state, id)
   const step = findStep(id)!
   /** Шаг открыт, но сначала предлагаем ветку перед ним. */
@@ -55,6 +63,7 @@ export function StepStone(props: {
             <Icon name="passed" />
           </i>
         )}
+        {page && status === 'done' && <Article page={page} isRead={!!state.read[`manual/${page}`]} />}
       </div>
       <div
         className={cx(styles['tag'], styles[tag.how], status === 'lock' && styles['far'])}
@@ -67,7 +76,25 @@ export function StepStone(props: {
     </>
   )
 }
+/** Статья учебника про пройденный урок. */
+function Article({ page, isRead }: { page: string; isRead: boolean }) {
+  const { t } = useI18n()
+  const title = t(manualIndex[page]!.title)
+  return (
+    <button
+      type="button"
+      className={cx(styles['article'], isRead && styles['read'])}
+      style={{ '--at': PAGE_AT, '--size': `${PAGE_SIZE}px` } as CSSProperties}
+      aria-label={t('Учебник: {t}', { t: title })}
+      title={title}
+      onClick={() => openPage(page)}
+    >
+      <Icon name="page" />
+    </button>
+  )
+}
 function Sign({ step }: { step: RouteStep }) {
   if (step.kind === 'duel') return <Portrait {...faceOf(step.rival)} className={styles['face']} />
-  return step.kind === 'story' ? <Icon name="talk" /> : <b>{lessonNumber(step)}</b>
+  if (step.kind === 'lesson') return <b>{lessonNumber(step)}</b>
+  return <Icon name={step.kind === 'story' ? 'talk' : 'drill'} />
 }

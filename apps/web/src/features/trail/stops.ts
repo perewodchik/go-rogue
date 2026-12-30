@@ -1,11 +1,14 @@
 // Шаги района с готовыми подписями: из них раскладка строит дорогу.
-import { type District, people, program, type TrailStep } from '@tropa/content'
+import { type District, newArticleOf, people, program, type TrailStep } from '@tropa/content'
 import type { Translator } from '@tropa/i18n'
-import { notesOf, type Saved, stepStatus, stepTitle } from '../../model/index.ts'
+import { notesAt, type Saved, stepStatus, stepTitle } from '../../model/index.ts'
 import type { Stop } from './layout/types.ts'
+import { tasksText } from './texts.ts'
 
-/** Подпись под названием: имя соперника, у босса счёт побед. */
-export function subtitleOf(state: Saved, step: TrailStep, { t }: Translator): string {
+/** Подпись под названием: имя соперника, у босса счёт побед, у камня с задачами их число. */
+export function subtitleOf(state: Saved, step: TrailStep, translator: Translator): string {
+  const { t } = translator
+  if (step.kind === 'tasks') return tasksText(step.tasks.length, translator)
   if (step.kind !== 'duel') return ''
   if (!step.boss) return t(people[step.rival].name)
   const record = state.beat[step.id]
@@ -13,9 +16,9 @@ export function subtitleOf(state: Saved, step: TrailStep, { t }: Translator): st
 }
 
 /** Сколько записок собрано у соперника. У того, до кого не дошли, об этом не пишем. */
-function notesAt(state: Saved, step: TrailStep, { t }: Translator): Stop['notes'] {
+function notesHere(state: Saved, step: TrailStep, { t }: Translator): Stop['notes'] {
   if (step.kind !== 'duel' || stepStatus(state, step.id) === 'lock') return undefined
-  const { all, have } = notesOf(state, step.rival)
+  const { all, have } = notesAt(state, step.id)
   if (!all.length) return undefined
   const text = t('{a} из {n} записки|{a} из {n} записок|{a} из {n} записок', {
     a: have.length,
@@ -26,11 +29,19 @@ function notesAt(state: Saved, step: TrailStep, { t }: Translator): Stop['notes'
 
 export function stopsOf(state: Saved, district: District, translator: Translator): Stop[] {
   const { t } = translator
-  const sections = program.find(({ number }) => number === district.stage)!.sections
+  const { sections } = program.find(({ number }) => number === district.stage)!
+  // Табличка раздела стоит у того его урока, который на дороге встретится первым.
+  const first = new Map(
+    sections.map(({ lessons, title }) => [
+      district.steps.find(({ id }) => lessons.some((lesson) => lesson.id === id))?.id,
+      title,
+    ]),
+  )
   return district.steps.map((step) => {
-    const sign = step.kind === 'lesson' && sections.find(({ lessons }) => lessons[0]?.id === step.id)
+    const sign = first.get(step.id)
     const branch = district.branches.find(({ at }) => at === step.id)
-    const notes = notesAt(state, step, translator)
+    const notes = notesHere(state, step, translator)
+    const page = step.kind === 'lesson' && newArticleOf(step.id)
     return {
       id: step.id,
       kind: step.kind,
@@ -38,7 +49,8 @@ export function stopsOf(state: Saved, district: District, translator: Translator
       title: t(stepTitle(step)),
       small: subtitleOf(state, step, translator),
       ...(notes && { notes }),
-      ...(sign && { sign: t(sign.title) }),
+      ...(page && { page }),
+      ...(sign && { sign: t(sign) }),
       ...(branch && { branch: { ...branch, name: t(branch.title) } }),
     }
   })

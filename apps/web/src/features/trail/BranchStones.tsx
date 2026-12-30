@@ -1,4 +1,4 @@
-import type { BranchStop } from '@tropa/content'
+import type { Branch, BranchStop } from '@tropa/content'
 import { findLesson, manualIndex, positions } from '@tropa/content'
 import { type Translator, useI18n } from '@tropa/i18n'
 import { cx, Icon } from '@tropa/ui'
@@ -50,7 +50,7 @@ export function BranchStones(props: {
           <button
             type="button"
             className={styles['stone']}
-            aria-label={nameOf(stop, i18n) + (stop === next ? `. ${i18n.t('Следующий шаг')}` : '')}
+            aria-label={nameOf(stop, branch, i18n) + (stop === next ? `. ${i18n.t('Следующий шаг')}` : '')}
             onClick={() => onOpen(i)}
           >
             <Sign stop={stop} />
@@ -62,20 +62,24 @@ export function BranchStones(props: {
 }
 
 const kindOf = (stop: BranchStop) => {
-  if ('problems' in stop) return 'problems'
-  return 'page' in stop ? 'page' : 'position'
+  if ('problems' in stop || 'set' in stop) return 'problems'
+  return 'page' in stop || 'lesson' in stop ? 'page' : 'position'
 }
 /** Как эту остановку помнит nav: сюда вернётся взгляд после занятия. */
 function placeOf(stop: BranchStop): string | undefined {
   if ('problems' in stop) return originOf({ kind: 'problems', lesson: stop.problems }) ?? undefined
+  if ('set' in stop) return stop.set
+  if ('lesson' in stop) return stop.lesson
   return 'position' in stop ? (originOf({ kind: 'position', index: stop.position }) ?? undefined) : undefined
 }
-function nameOf(stop: BranchStop, { t }: Translator): string {
+function nameOf(stop: BranchStop, { title }: Branch, { t }: Translator): string {
+  if ('set' in stop) return t('Задачи: {t}', { t: t(title) })
   if ('problems' in stop) return t('Задачи: {t}', { t: t(findLesson(stop.problems)!.title) })
+  if ('lesson' in stop) return t('Урок: {t}', { t: t(findLesson(stop.lesson)!.title) })
   if ('page' in stop) return t('Учебник: {t}', { t: t(manualIndex[stop.page]?.title) })
   return t(positions[stop.position]!.title)
 }
 function Sign({ stop }: { stop: BranchStop }) {
-  if ('problems' in stop) return <Icon name="drill" />
-  return <Icon name={'page' in stop ? 'page' : 'position'} />
+  if ('problems' in stop || 'set' in stop) return <Icon name="drill" />
+  return <Icon name={'position' in stop ? 'position' : 'page'} />
 }

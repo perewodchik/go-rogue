@@ -92,7 +92,7 @@ export class Arena {
     const { winner, margin, moves } = await playGame({
       size,
       engine,
-      styles: { B: styleOf(pairing.black), W: styleOf(pairing.white) },
+      styles: { B: styleOf(pairing.black, size), W: styleOf(pairing.white, size) },
       signal,
       onMove: async (progress) => {
         last = progress

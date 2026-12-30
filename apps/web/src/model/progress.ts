@@ -4,9 +4,9 @@ import { note as tell } from '../platform/index.ts'
 import { changeSaved, getSaved, replaceSaved } from './saved/store.ts'
 import type { Bookmark, DuelRecord, OpenGame, Saved } from './saved/types.ts'
 import { blank, sample } from './saved/v1.ts'
-import { skipMark } from './next-stop.ts'
 import { SKIP_TO } from './skills/evidence.ts'
 import { keyOf, sameRef } from './skills/exercises.ts'
+import { skipMark } from './trail.ts'
 
 const mark = (record: Record<string, 1>, ids: string[]): Record<string, 1> => ({
   ...record,
@@ -19,13 +19,14 @@ export function finishStep(...ids: string[]): void {
   changeSaved(({ done }) => ({ done: mark(done, ids) }))
 }
 
-/** Дальше по дороге: ветку этого шага больше не предлагаем, но пройти её можно. */
-export const skipBranch = (at: string): void => finishStep(skipMark(at))
+/** Дальше по дороге: этот шаг или ветку у него больше не предлагаем, но пройти их можно. */
+export const skipPast = (id: string): void => finishStep(skipMark(id))
 
 /** Кто уже играет, начинает не с первого шага: открываем тропу до его уровня. */
 export function skipTo(level: SkipLevel): void {
   const end = route.findIndex((step) => step.id === SKIP_TO[level])
-  const ids = route.slice(0, end).map((step) => step.id)
+  // Задач он не решал: они ждут позади открытыми.
+  const ids = route.slice(0, end).map(({ kind, id }) => (kind === 'tasks' ? skipMark(id) : id))
   tell('skip', { level, steps: ids.length })
   changeSaved(({ done }) => ({ done: mark(done, ids), skip: level }))
 }

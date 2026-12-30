@@ -1,7 +1,7 @@
 // Боты OGS, которых можно запустить у себя: их рейтинг на каждой доске известен, а программа открыта.
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { type StyleId, STYLES } from '../../src/index.ts'
+import { type StyleId, styleOn } from '../../src/index.ts'
 import { WORK } from '../katago.ts'
 
 export interface Anchor {
@@ -41,7 +41,8 @@ export type PlayerId = StyleId | AnchorId
 export const isAnchor = (id: PlayerId): id is AnchorId => id in ANCHORS
 export const anchorIds = Object.keys(ANCHORS) as AnchorId[]
 /** Отпечаток силы: бота настроили иначе, и его старые партии не считаются. */
-export const printOf = (id: PlayerId): string => (isAnchor(id) ? id : JSON.stringify(STYLES[id]))
+export const printOf = (id: PlayerId, size: number): string =>
+  isAnchor(id) ? id : JSON.stringify(styleOn(id, size))
 
 const own = (name: string) => [resolve(WORK, 'ogs/bin', name), resolve(WORK, 'ogs/bin', `${name}.exe`)]
 /** Без своей сборки берём ту, что стоит в системе. */

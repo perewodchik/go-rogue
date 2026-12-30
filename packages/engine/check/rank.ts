@@ -7,7 +7,7 @@ import { appendFileSync, existsSync, readFileSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
 import { resolve } from 'node:path'
 import { Board, type Color, otherColor, type Point, pointAt, sideOf } from '@tropa/go'
-import { type StyleId, STYLES, think } from '../src/index.ts'
+import { type StyleId, STYLES, styleOn, think } from '../src/index.ts'
 import { type Answer, type Question as Asked, startKatago, WORK } from './katago.ts'
 
 const LOG = resolve(WORK, 'rank.jsonl')
@@ -25,6 +25,8 @@ interface Done extends Task {
   won: boolean
   moves: number
   why: 'счёт' | 'сдался'
+  /** С какой силой играли. Нет в старых записях: тогда на всех досках играли одинаково. */
+  print?: string
 }
 interface Question extends Asked {
   id: number
@@ -85,7 +87,8 @@ async function play({ bot, size, kyu, color: mine }: Task): Promise<Omit<Done, k
   while (board.passes < 2 && board.moves < size * size * 0.85) {
     let point: Point | null
     if (color === mine) {
-      const thought = await think(board.grid, sideOf(color), { komi: KOMI, style: STYLES[bot], ms: 1 }, world)
+      const style = styleOn(bot, size)
+      const thought = await think(board.grid, sideOf(color), { komi: KOMI, style, ms: 1 }, world)
       if (thought.win < 0.04 && board.moves > size * 3.3)
         return { won: false, moves: board.moves, why: 'сдался' }
       point = board.pointOf(thought.move)
@@ -130,10 +133,8 @@ const GUESS: [StyleId, number][] = [
   ['goro', 30],
   ['toma', 25],
   ['fumi', 22],
-  ['ryoko', 21],
   ['enso', 20],
   ['zheng', 18],
-  ['soyun', 17],
   ['kei', 15],
   ['aoi', 13],
   ['viktor', 12],
@@ -154,7 +155,12 @@ async function main(): Promise<void> {
   const katago = startKatago()
   const games = readLog()
   const gamesOf = ({ bot, size }: Pick<Task, 'bot' | 'size'>) =>
-    games.filter((game) => game.bot === bot && game.size === size)
+    games.filter(
+      (game) =>
+        game.bot === bot &&
+        game.size === size &&
+        (game.print ?? JSON.stringify(STYLES[bot])) === JSON.stringify(styleOn(bot, size)),
+    )
   const pairs = sizes
     .split(',')
     .flatMap((size) => bots.split(',').map((bot) => ({ bot: bot as StyleId, size: Number(size) })))
@@ -183,8 +189,10 @@ async function main(): Promise<void> {
           return void katago(message).then(
             (answer) => child.connected && child.send({ ...answer, id: message.id }),
           )
-        games.push(message.done)
-        appendFileSync(LOG, `${JSON.stringify(message.done)}\n`)
+        const { bot, size } = message.done
+        const done: Done = { ...message.done, print: JSON.stringify(styleOn(bot, size)) }
+        games.push(done)
+        appendFileSync(LOG, `${JSON.stringify(done)}\n`)
         give()
       })
       child.once('error', fail)

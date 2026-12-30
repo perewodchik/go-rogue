@@ -30,7 +30,7 @@ test('без партий сила считается по урокам: про�
   const after = ['tea', 'market', 'temple', 'port', 'school'].map((id) => kyuOf(state([], doneBy(id))))
   expect(after).toEqual([...after].sort((a, b) => b - a))
   expect(after[1]).toBe(rivalKyu('fumi', 9)! - 1)
-  expect(after[3]).toBe(rivalKyu('soyun', 13)! - 1)
+  expect(after[3]).toBe(rivalKyu('zheng', 13)! - 1)
 })
 test('победы над сильным поднимают, поражения от слабого нет', () => {
   expect(kyu(times(10, game('fumi', true)))).toBeLessThan(24)
@@ -45,7 +45,9 @@ test('поровну с соперником, значит и сила така�
 test('та же победа на большой доске значит меньше: соперник там слабее', () => {
   const on = (n: number) => kyu(times(10, game('fumi', true, { n })))
   expect(on(13)).toBeGreaterThan(on(9))
-  for (const { kyu } of Object.values(people)) if (kyu) expect(kyu[13]).toBeGreaterThanOrEqual(kyu[9]!)
+  // Чжэн к большой доске готовился отдельно.
+  for (const [who, { kyu }] of Object.entries(people))
+    if (kyu && who !== 'zheng') expect(kyu[13]).toBeGreaterThanOrEqual(kyu[9]!)
 })
 test('по доскам отдельно, когда партий там хватает', () => {
   const games = [

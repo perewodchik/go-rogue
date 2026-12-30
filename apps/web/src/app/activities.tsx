@@ -8,7 +8,7 @@ import { MatchScreen } from '../features/match/index.ts'
 import { LiveScreen } from '../features/ogs/index.ts'
 import { LinkedGameScreen, ReplayScreen } from '../features/records/index.ts'
 import { StoryScreen } from '../features/story/index.ts'
-import { findStep } from '../model/index.ts'
+import { findStep, getSaved, hasTalkAhead } from '../model/index.ts'
 import type { Activity } from '../nav/index.ts'
 
 type Screens = { [Kind in Activity['kind']]: (activity: Extract<Activity, { kind: Kind }>) => ReactNode }
@@ -19,11 +19,13 @@ const match = (activity: Activity) => <MatchScreen activity={activity} />
 
 const SCREENS: Screens = {
   step(activity) {
-    const kind = findStep(activity.step)?.kind
-    if (kind === 'story') return <StoryScreen step={activity.step} />
-    return kind === 'lesson' ? study(activity) : match(activity)
+    const step = findStep(activity.step)!
+    const { kind } = step
+    if (kind === 'story' || hasTalkAhead(getSaved(), step)) return <StoryScreen step={activity.step} />
+    return kind === 'duel' ? match(activity) : study(activity)
   },
   problems: study,
+  set: study,
   topic: study,
   mistakes: study,
   mix: study,
