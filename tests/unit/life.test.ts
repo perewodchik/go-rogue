@@ -111,3 +111,17 @@ test.each(
     }
   })
 })
+
+test('На верный ход белые отвечают так, чтобы дошло до ко, а не умирают чисто', () => {
+  const first = (n: number, point: Point) => lifeAnswer(answers.cho.get(n)![0]!, point)
+  // Ответ ac в задаче 24 отдавал группу без ко.
+  expect(first(24, 'ab').reply).toBe('aa')
+  const after = answers.cho.get(24)![first(24, 'ab').next!]!
+  expect(lifeAnswer(after, 'ba')).toEqual({ good: 1, end: 'ko' })
+})
+
+test('Изогнутая четвёрка отмечена в ответе, которым кончается задача', () => {
+  for (const { n } of lifeBooks.cho.filter(({ worth }) => worth === 3))
+    for (const turn of answers.cho.get(n)!)
+      for (const { good, end, bent } of Object.values(turn)) if (good && end) expect(bent, `${n}`).toBe(1)
+})

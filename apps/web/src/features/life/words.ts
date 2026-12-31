@@ -68,7 +68,10 @@ export function bookWords(book: LifeBookId): BookWords {
 const pick = (lines: readonly string[], n: number): string => lines[n % lines.length]!
 
 /** Решено: слово персонажа и что стоит на доске. */
-export function solvedText(problem: LifeProblem, { end, eyes }: LifeAnswer): { title: string; note: string } {
+export function solvedText(
+  problem: LifeProblem,
+  { end, eyes, bent }: LifeAnswer,
+): { title: string; note: string } {
   const { t } = i18n.now
   const { goal, worth, seki, n } = problem
   if (end === 'ko')
@@ -82,10 +85,9 @@ export function solvedText(problem: LifeProblem, { end, eyes }: LifeAnswer): { t
   if (goal === 'kill')
     return {
       title: pick([t('Тихо и чисто.'), t('Терпение победило.'), t('Дышать им больше нечем.')], n),
-      note:
-        worth === 3
-          ? t('В углу изогнутая четвёрка. По правилам такая группа мертва, хотя её ещё не сняли.')
-          : t('Белые мертвы: на любой их ход у вас есть ответ.'),
+      note: bent
+        ? t('Белые мертвы. Если они не ответят, в углу выйдет изогнутая четвёрка.')
+        : t('Белые мертвы: на любой их ход у вас есть ответ.'),
     }
   return {
     title: pick([t('Сшито крепко, не разойдётся.'), t('Тонкая работа.'), t('Жить будет!')], n),
