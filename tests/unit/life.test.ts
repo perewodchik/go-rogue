@@ -111,3 +111,11 @@ test.each(
     }
   })
 })
+
+test('Чо Чикун, 19: белые мертвы после ac, ea и ba, а не дошли до ко', () => {
+  const turns = answers.cho.get(19)!
+  const afterFirst = lifeAnswer(turns[0]!, 'ac')
+  const afterSecond = lifeAnswer(turns[afterFirst.next!]!, 'ea')
+  expect(lifeAnswer(turns[afterSecond.next!]!, 'ba')).toEqual({ good: 1, end: 'done' })
+  expect(turns.flatMap((turn) => Object.values(turn)).some(({ end }) => end === 'ko')).toBe(false)
+})
