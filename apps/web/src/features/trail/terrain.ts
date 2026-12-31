@@ -31,66 +31,70 @@ export interface Terrain {
   /** После какого шага дорогу пересекает вода. */
   river?: { after: string; kind: 'stream' | 'canal' }
 }
-/** Рисунок кончается там, где дорога на нём ещё узкая: ниже она расходится, а наша нет. */
+/**
+ * Дорожка на всех рисунках узкая, почти как наша, и уходит вниз у середины:
+ * переход короткий и везде одинаковый.
+ * Рисунок кончается под последней вещью на переднем плане.
+ */
 export const terrains: Record<DistrictId, Terrain> = {
   tea: {
     soil: '#D1E3B8',
-    cut: 0.86,
-    mouth: { left: 0.4808, right: 0.6031, lean: [-0.45, 0.54], tint: '#FAF3DA' },
-    clear: 0.3,
+    cut: 0.87,
+    clear: 0.235,
     wave: 1,
+    mouth: { left: 0.484, right: 0.5504, lean: [-0.19, 0.03], tint: '#FCF4D9' },
     river: { after: '0.09', kind: 'stream' },
   },
   market: {
-    soil: '#FCD97F',
-    cut: 0.79,
-    clear: 0.09,
+    soil: '#EDD9B6',
+    cut: 0.87,
+    clear: 0.29,
     wave: 0.16,
     kerb: true,
-    mouth: { left: 0.4022, right: 0.5971, lean: [-0.78, 0.78], tint: '#FEF3D7' },
+    mouth: { left: 0.502, right: 0.564, lean: [-0.83, -0.36], tint: '#F7F3E7' },
     river: { after: '1.12', kind: 'canal' },
   },
   temple: {
-    soil: '#95CBA7',
-    cut: 0.757,
+    soil: '#97CAA4',
+    cut: 0.9,
     shore: 'tufts',
-    clear: 0.2,
+    clear: 0.24,
     wave: 0.8,
-    mouth: { left: 0.492, right: 0.6062, lean: [-0.5, 0.5], tint: '#E4F0DA' },
+    mouth: { left: 0.4802, right: 0.5499, lean: [-0.59, -0.45], tint: '#E9EAD6' },
   },
   port: {
-    soil: '#A1D0E0',
-    cut: 0.754,
-    clear: 0.2,
+    soil: '#B7D8DF',
+    cut: 0.785,
+    clear: 0.25,
     wave: 0.4,
     shore: 'wave',
-    mouth: { left: 0.3985, right: 0.6008, lean: [-0.58, 0.58], tint: '#F5E5CD', planks: '#D4C1AE' },
+    mouth: { left: 0.503, right: 0.5475, lean: [-0.53, -0.2], tint: '#F9F0D8', planks: '#D2B9A2' },
   },
   school: {
-    soil: '#D9D8ED',
-    cut: 0.85,
-    clear: 0.2,
+    soil: '#DBDEEC',
+    cut: 0.93,
+    clear: 0.26,
     wave: 1,
     mouth: {
-      left: 0.4844,
-      right: 0.596,
-      lean: [-0.25, 0.75],
-      tint: '#F6F3FB',
-      rim: { left: 0.004, right: 0.009, color: '#BAB9E0' },
+      left: 0.5055,
+      right: 0.5959,
+      lean: [-1.2, -0.7],
+      tint: '#F8F8FA',
+      rim: { left: 0.004, right: 0.004, color: '#C6C8E4' },
     },
   },
   salon: {
-    soil: '#2C2C62',
-    cut: 0.75,
-    clear: 0.12,
+    soil: '#2D3447',
+    cut: 0.88,
+    clear: 0.27,
     wave: 0.2,
-    mouth: { left: 0.4598, right: 0.5394, lean: [-0.54, 0.54], tint: '#7A6295' },
+    mouth: { left: 0.475, right: 0.5245, lean: [-0.2, 0.2], tint: '#685D6D' },
   },
   hall: {
-    soil: '#314868',
-    cut: 0.862,
-    clear: 0.1,
+    soil: '#54626F',
+    cut: 0.8,
+    clear: 0.3,
     wave: 0.2,
-    mouth: { left: 0.4025, right: 0.5968, lean: [-0.54, 0.54], tint: '#9E8082' },
+    mouth: { left: 0.4742, right: 0.5142, lean: [0, 0.37], tint: '#AC9183' },
   },
 }

@@ -1,14 +1,35 @@
-// Конец дороги: ворота стоят посередине страницы, дорога входит в них петлёй снизу,
-// над крышей табличка следующего района.
+// Конец дороги у всех районов одинаковый: последний камень слева над воротами, дорога огибает их снизу,
+// справа у подножия показатель главы, над крышей табличка следующего района.
 import { describe, expect, it } from 'vitest'
 import { lay, named } from '../trail.samples.ts'
+import type { Frame } from './frame.ts'
 import { cross } from './geometry.ts'
 import { gateObstacle, signObstacle } from './tail.ts'
+
+/** Камень босса и показатель главы от подножия ворот: у телефона, узкого и широкого окна. */
+const PLACES = {
+  phone: [-88, -495, 161, -28],
+  narrow: [-248, -479, 203, -34],
+  wide: [-276, -514, 227, -38],
+}
+const placeOf = ({ phone, width }: Frame) => PLACES[phone ? 'phone' : width < 900 ? 'narrow' : 'wide']
 
 describe.each(named)('%s', (_, sample) => {
   const now = lay(sample)
   const { gate, road, frame, sizes, low } = now
   const [door, sign] = [gateObstacle(gate), signObstacle(gate)]
+  it('камень босса, ворота и показатель стоят друг к другу так же, как у остальных районов', () => {
+    const last = now.stops.at(-1)!
+    const place = [last.x - gate.x, last.y - gate.y, now.badge.x - gate.x, now.badge.y - gate.y]
+    // Нечётная ширина окна даёт половину пикселя.
+    place.forEach((at, i) => expect(Math.abs(at - placeOf(frame)[i]!)).toBeLessThanOrEqual(1))
+  })
+  it('показатель у подножия ворот не накрывает дорогу и не уходит за край', () => {
+    const { x, y, r } = now.badge
+    const away = Math.min(...road.map((point) => Math.hypot(point.x - x, point.y - y)))
+    expect(away).toBeGreaterThan(r + sizes.road / 2)
+    expect(x + r).toBeLessThanOrEqual(frame.width / 2)
+  })
   it('ворота посередине страницы, сколько бы колонок ни стояло по бокам', () => {
     expect(frame.center + gate.x).toBeCloseTo(frame.page / 2, 5)
   })

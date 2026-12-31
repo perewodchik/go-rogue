@@ -112,7 +112,6 @@
   "У Фуми ещё {n}": "Fumi has {n} more",
   "У Энсё ещё {n}": "Enso has {n} more",
   "У Чжэна ещё {n}": "Zheng has {n} more",
-  "У Кэй ещё {n}": "Kei has {n} more",
   "У Аои ещё {n}": "Aoi has {n} more",
   "У Виктора ещё {n}": "Viktor has {n} more",
   "У Сидзуки ещё {n}": "Shizuka has {n} more",
@@ -564,7 +563,6 @@
   "Сцена": "Scene",
   "Всё окно с доской. Меняется и посреди партии.": "The whole window with the board. Changeable mid-game.",
   "Цвета приложения": "App colors",
-  "На тропе цвет всегда задаёт район.": "On the trail the district always sets the color.",
   "Место для вашей сцены": "Room for your own scene",
   "Например, трёхмерный пруд с рыбками. Один файл в папке scenes, образец лежит рядом.": "For example, a 3D pond with fish. One file in the scenes folder; a sample sits next to it.",
   "Удобство": "Comfort",
@@ -1222,5 +1220,9 @@
   "Разница": "Difference",
   "Пленников у чёрных {b}, у белых {w}.": "Prisoners: Black has {b}, White has {w}.",
   "Разница больше.": "The difference is bigger.",
-  "Разница меньше.": "The difference is smaller."
+  "Разница меньше.": "The difference is smaller.",
+  "На тропе цвет задаёт район, если не выбрана общая схема.": "On the trail the district sets the colours, unless the shared scheme is chosen.",
+  "Общая": "Shared",
+  "Меню и кнопки одни на все главы": "One menu and one set of buttons for all chapters",
+  "У Кэя ещё {n}": "Kei has {n} more"
 }

@@ -1,6 +1,6 @@
 import { findScene } from '@tropa/board'
 import { findTheme } from '@tropa/ui'
-import { useIsNight, useSettings } from '../model/index.ts'
+import { pageTheme, useIsNight, useSettings } from '../model/index.ts'
 
 /** Во сколько раз темнее рисунок стола ночью. То же число стоит в --scene-filter. */
 const TABLE_LIGHT = 0.38
@@ -13,9 +13,9 @@ export function dimmed(color: string): string {
 
 /** Цвет верхнего края стола: им красится строка с часами. home: сцена района, если своей не выбрали. */
 export function useTableEdge(district: string, home: string): string {
-  const { scene, light } = useSettings()
+  const { scene, light, theme } = useSettings()
   const isNight = useIsNight()
   const edge = findScene(scene === 'auto' ? home : scene).top?.[light ? 0 : 1]
-  const color = edge ?? findTheme(district, isNight).colors.ground2
+  const color = edge ?? findTheme(pageTheme(theme, district), isNight).colors.ground2
   return isNight ? dimmed(color) : color
 }

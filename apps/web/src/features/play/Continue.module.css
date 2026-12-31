@@ -39,6 +39,7 @@
   padding: var(--s-6);
   border-radius: var(--r-20);
   background: var(--paper);
+  box-shadow: var(--rest-4);
 }
 
 .open {

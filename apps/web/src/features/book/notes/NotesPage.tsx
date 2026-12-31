@@ -8,6 +8,7 @@ import { chapterAt, chaptersOf, openBookNote } from '../draft/draft-chapters.ts'
 import { Reader } from '../draft/Reader.tsx'
 import { Wall } from '../draft/Wall.tsx'
 import { toBook } from '../links.ts'
+import { TrailBack } from '../TrailBack.tsx'
 
 export function NotesPage({ at }: { at: string | undefined }) {
   const { t } = useI18n()
@@ -23,7 +24,12 @@ export function NotesPage({ at }: { at: string | undefined }) {
         <Wall
           chapters={chapters}
           state={state}
-          back={<BackLink {...toBook({ shelf: 'all' })}>{t('Полка')}</BackLink>}
+          back={
+            <>
+              <BackLink {...toBook({ shelf: 'all' })}>{t('Полка')}</BackLink>
+              <TrailBack always />
+            </>
+          }
           onOpen={openBookNote}
         />
       )}

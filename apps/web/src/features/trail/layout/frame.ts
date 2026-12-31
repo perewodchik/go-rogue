@@ -76,14 +76,15 @@ export interface Vista {
   /** Дорога на рисунке, края и бортики в пикселях, края от середины дороги. */
   mouth: Mouth
 }
-const ART = { w: 1344, h: 756 }
+const ART = { w: 1920, h: 1080 }
 export function vistaOf({ page, center, phone }: Frame, { cut, clear, mouth }: Terrain): Vista {
   const w = Math.max(page, phone ? 760 : 1000)
   const h = (w * ART.h) / ART.w
   const { left, right, rim } = mouth
   const middle = (left + right) / 2
   const x = Math.max(page - w, Math.min(0, center - w * middle))
-  const top = Math.max(0, Math.round((phone ? 116 : 236) - clear * h))
+  // На широком окне рисунок высокий: лишнее небо уходит вверх, за край страницы.
+  const top = Math.round((phone ? 116 : 236) - clear * h)
   return {
     left: Math.round(x),
     top,

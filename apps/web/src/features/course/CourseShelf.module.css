@@ -26,6 +26,7 @@
   padding: var(--s-20);
   border-radius: var(--r-24);
   background: var(--paper);
+  box-shadow: var(--rest-4);
 }
 
 .card svg {

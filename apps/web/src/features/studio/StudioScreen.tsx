@@ -46,7 +46,11 @@ export function StudioScreen() {
         </section>
         <Rack kind="board" title={t('Доска')} />
         <Rack kind="stones" title={t('Камни')} />
-        <Rack kind="theme" title={t('Цвета приложения')} note={t('На тропе цвет всегда задаёт район.')} />
+        <Rack
+          kind="theme"
+          title={t('Цвета приложения')}
+          note={t('На тропе цвет задаёт район, если не выбрана общая схема.')}
+        />
         <section className={styles['comfort']}>
           <h2>{t('Удобство')}</h2>
           <LookSwitches only={['coords', 'light', 'land', 'sound']} />

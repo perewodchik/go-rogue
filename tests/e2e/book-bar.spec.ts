@@ -20,7 +20,7 @@ for (const width of [375, 402])
         height: node.getBoundingClientRect().height,
         over: Math.max(...[...node.children].map((item) => item.getBoundingClientRect().right)),
       }))
-      const step = bar.getByRole('link').first()
+      const step = bar.locator('a, button').first()
       await expect(step.locator('svg + span')).toBeVisible()
       expect((await step.boundingBox())!.x, hash).toBeLessThan(16)
       expect(height, hash).toBeLessThanOrEqual(60)
@@ -43,7 +43,8 @@ for (const lang of ['ru', 'en', 'zh'])
         await expect(trail).toBeVisible()
         const box = (await trail.boundingBox())!
         expect.soft(box.width, hash).toBe(44)
-        expect.soft(width - box.x - box.width, hash).toBe(16)
+        // Лист записки чуть шире страницы учебника.
+        expect.soft(width - box.x - box.width, hash).toBe(hash.includes('notes') ? 14 : 16)
         const texts = bar.locator('p, h1, b, a:first-child > span')
         const right = await texts.evaluateAll((all) =>
           Math.max(
@@ -56,7 +57,7 @@ for (const lang of ['ru', 'en', 'zh'])
           ),
         )
         expect.soft(right, `${hash} ${width}: текст не заходит на значок`).toBeLessThan(box.x)
-        if (hash.split('/').length > 2) continue
+        if (hash !== 'book/manual') continue
         const title = (await bar.locator('div').boundingBox())!
         expect.soft(Math.abs(title.x + title.width / 2 - width / 2), hash).toBeLessThan(1)
         expect.soft((await bar.getByRole('link').first().boundingBox())!.width, hash).toBe(52)

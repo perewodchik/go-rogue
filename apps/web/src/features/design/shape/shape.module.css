@@ -67,6 +67,7 @@
 .nest > div {
   border-radius: var(--r-28);
   background: var(--ground);
+  box-shadow: var(--rest-7);
 }
 
 .nest > div > div {

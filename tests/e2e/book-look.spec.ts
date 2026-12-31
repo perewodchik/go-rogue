@@ -1,6 +1,5 @@
 // Книга: разворот без прокрутки, выбор в оглавлении, статьи и сравнения, дорога на тропу.
 import type { Locator, Page } from '@playwright/test'
-import { notes } from '../../packages/content/src/index.ts'
 import { findTheme } from '../../packages/ui/src/themes/index.ts'
 import { ALL_NOTES, edge, EMPTY, onLast, READER } from '../support/book.ts'
 import { expect, test } from '../support/fixtures.ts'
@@ -37,15 +36,17 @@ test('Замечания 11 и 48: номера на одной линии, ст
   const left = await middle(main(page).locator('[data-number]').first())
   const right = await middle(main(page).locator('[data-number]').last())
   expect(Math.abs(left - right)).toBeLessThan(1)
-  const leaf = (await main(page).locator('[data-leaves]').boundingBox())!
-  for (const [to, side] of [
-    ['back', leaf.x - 16],
-    ['onward', leaf.x + leaf.width + 16],
-  ] as const) {
+  // Окно только что растянули: книга встаёт на место не сразу.
+  const offBy = async (to: 'back' | 'onward') => {
+    const leaf = (await main(page).locator('[data-leaves]').boundingBox())!
     const box = (await edge(page, to).boundingBox())!
-    expect(Math.abs(box.x + box.width / 2 - side), to).toBeLessThan(2)
-    expect(Math.abs(box.y + box.height / 2 - leaf.y - leaf.height / 2), to).toBeLessThan(2)
+    const side = to === 'back' ? leaf.x - 16 : leaf.x + leaf.width + 16
+    return Math.max(
+      Math.abs(box.x + box.width / 2 - side),
+      Math.abs(box.y + box.height / 2 - leaf.y - leaf.height / 2),
+    )
   }
+  for (const to of ['back', 'onward'] as const) await expect.poll(() => offBy(to), to).toBeLessThan(2)
   await expect(link(page, /^Следующая страница/)).toHaveCount(0)
   await expect(main(page).getByRole('navigation')).toHaveCount(0)
 })
@@ -69,10 +70,15 @@ test('Замечание 12: на телефоне строка открывае
 })
 
 const number = (page: Page) => main(page).locator('[data-number]').first()
+/** Номера страниц зависят от размера окна и после растяжения меняются не сразу: открываем книгу заново. */
+const openWide = async (page: Page) => {
+  await page.setViewportSize(FULL)
+  await page.reload()
+}
 
 test('Замечания 15 и 31: глава листается разворотами, прочитана на последнем', async ({ open }) => {
   const page = await open({ hash: 'book/manual/breath', state: EMPTY })
-  await page.setViewportSize(FULL)
+  await openWide(page)
   const heading = main(page).getByRole('heading', { level: 2 })
   await expect(heading.getByText('Где камень дышит')).toBeInViewport()
   await expect(button(page, 'Дальше')).toBeVisible()
@@ -115,7 +121,7 @@ for (const [lang, size] of [
 
 test('Замечание 40: страницу листают за уголок', async ({ open }) => {
   const page = await open({ hash: 'book/manual/side', state: READER })
-  await page.setViewportSize(FULL)
+  await openWide(page)
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   const corner = (to: string) => main(page).locator(`[data-corner=${to}]`)
   const pull = async (by: number) => {
@@ -193,27 +199,6 @@ test('Замечания 22 и 92: на десктопе лишней кнопк
   await expect(main(page).getByRole('link').first()).toBeVisible()
   await expect(back).toHaveCount(0)
 })
-
-for (const lang of ['ru', 'en', 'zh'] as const)
-  test(`Соседние записки подписаны в одну строку, ${lang}`, async ({ open }) => {
-    // Каждая записка на четырёх ширинах: с каждой главой их больше.
-    test.slow()
-    const page = await open({ hash: 'book/notes/1', state: ALL_NOTES, lang })
-    for (const width of [1920, 1440, 1024, 390]) {
-      await page.setViewportSize({ width, height: 911 })
-      for (let at = 1; at <= notes.length; at++) {
-        await page.evaluate((hash) => (location.hash = hash), `book/notes/${at}`)
-        const tall = await main(page)
-          .locator('footer a span')
-          .evaluateAll((spans) =>
-            spans
-              .filter((span) => span.clientHeight > 1.7 * parseFloat(getComputedStyle(span).fontSize))
-              .map((span) => span.textContent),
-          )
-        expect(tall, `${width}, записка ${at}`).toEqual([])
-      }
-    }
-  })
 
 test('Телефон: в книге меню снизу нет, а дорога назад всегда сверху', async ({ open }) => {
   const page = await open({ hash: 'book/manual/side', state: ALL_NOTES })

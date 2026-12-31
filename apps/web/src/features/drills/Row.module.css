@@ -5,6 +5,7 @@
   padding: var(--s-16) var(--s-16) var(--s-16) var(--s-24);
   border-radius: var(--r-24);
   background: var(--paper);
+  box-shadow: var(--rest-4);
 }
 
 .row > header {

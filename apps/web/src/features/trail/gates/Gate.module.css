@@ -53,6 +53,7 @@
   border-radius: var(--r-20);
   background: var(--paper);
   color: var(--ink);
+  box-shadow: var(--rest-5);
   line-height: 1.25;
   text-align: center;
   transform: translateX(-50%);

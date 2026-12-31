@@ -13,7 +13,9 @@
   max-width: 560px;
   border-radius: var(--r-16);
   background: var(--paper);
-  box-shadow: 0 0 0 var(--ring-3) var(--accent);
+  box-shadow:
+    0 0 0 var(--ring-3) var(--accent),
+    var(--rest-5);
 }
 
 .strip > div {

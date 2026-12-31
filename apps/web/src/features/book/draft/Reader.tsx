@@ -13,6 +13,7 @@ import { DiagramBoard } from '../player/DiagramBoard.tsx'
 import { MovePlayer } from '../player/MovePlayer.ts'
 import { PlayerBar } from '../player/PlayerBar.tsx'
 import { useMoveKeys } from '../player/use-move-keys.ts'
+import { TrailBack } from '../TrailBack.tsx'
 import { type DraftPlace, openBookNote } from './draft-chapters.ts'
 import styles from './Reader.module.css'
 
@@ -47,6 +48,7 @@ export function Reader({
         <p>
           <b>{t(chapter.name)}</b> <span>{t('{k} из {n}', { k: at + 1, n: chapter.have.length })}</span>
         </p>
+        <TrailBack always />
       </div>
       <NoteSheet key={note.id} note={note} />
       {(before || after) && (

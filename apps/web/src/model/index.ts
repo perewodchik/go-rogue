@@ -51,7 +51,7 @@ export type {
 } from './saved/types.ts'
 export { chime, getSettings, knock, setSetting, useSettings } from './settings.ts'
 export * from './skills/index.ts'
-export { isNightNow, themeNow, trailTheme, useIsNight } from './tone.ts'
+export { isNightNow, landTheme, pageTheme, themeNow, trailTheme, useIsNight } from './tone.ts'
 export {
   bossOf,
   branchStatus,
@@ -81,5 +81,5 @@ export { rememberGame, seatName } from './friend-game.ts'
 export { findPerson, foxSum, phraseText, rankText, sumText, wonBy } from './words.ts'
 export { foxRank } from './fox-rank.ts'
 export { resultMessage } from './game-result.ts'
-export { chosenName, heroIds, NO_NAME, playerName, setHero, usePlayerName } from './player.ts'
+export { chosenName, heroChoices, heroIds, NO_NAME, playerName, setHero, usePlayerName } from './player.ts'
 export { kyuByBoard, kyuGrounds, kyuOf, rivalKyu, WEAKEST_KYU } from './kyu.ts'

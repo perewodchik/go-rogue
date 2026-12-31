@@ -18,6 +18,7 @@
   z-index: var(--z-under);
   border-radius: var(--r-12);
   background: var(--paper);
+  box-shadow: var(--rest-4);
 }
 
 @media (hover: hover) {

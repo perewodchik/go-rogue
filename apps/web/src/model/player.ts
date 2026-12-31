@@ -9,6 +9,10 @@ import type { Hero } from './saved/types.ts'
 /** Имя, пока человек его не выбрал. */
 export const NO_NAME = 'Вы'
 export const heroIds = Object.keys(heroes) as HeroId[]
+/** Больше не предлагаем, но у кого этот портрет уже стоит, у того он и останется. */
+const RETIRED: HeroId = 'hero-d'
+/** Портреты на выбор. face: какой стоит сейчас. */
+export const heroChoices = (face: HeroId): HeroId[] => heroIds.filter((id) => id !== RETIRED || id === face)
 
 export function setHero(part: Partial<Hero>): void {
   note('hero', part)

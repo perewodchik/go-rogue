@@ -37,7 +37,7 @@
   background: var(--paper);
   color: var(--ink);
   text-align: left;
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
+  box-shadow: var(--rest-4);
   transition:
     transform var(--time-press),
     box-shadow var(--time-press),
@@ -47,12 +47,12 @@
 .card:hover {
   background: var(--paper2);
   transform: translateY(-2px);
-  box-shadow: 0 calc(var(--lift-4) + 2px) 0 var(--edge);
+  box-shadow: var(--rest-5);
 }
 
 .card:active {
   transform: translateY(2px);
-  box-shadow: 0 var(--lift-1) 0 var(--edge);
+  box-shadow: var(--rest-1);
 }
 
 .top {

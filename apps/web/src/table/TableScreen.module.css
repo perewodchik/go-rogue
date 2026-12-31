@@ -81,6 +81,7 @@ body[data-keys] .desk:focus {
   border-radius: var(--r-16);
   background: var(--paper);
   font-weight: 800;
+  box-shadow: var(--rest-4);
 }
 
 .leave {

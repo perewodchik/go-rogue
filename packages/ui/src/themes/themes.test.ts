@@ -1,11 +1,13 @@
 import { describe, expect, test } from 'vitest'
 import { contrast, READABLE, TEXT_PAIRS } from './contrast.ts'
-import { themes } from './index.ts'
+import { neutral, themes, withNeutral } from './index.ts'
 
-const all = themes.flatMap((theme) => [
+const all = [neutral, ...themes].flatMap((theme) => [
   { name: theme.name, colors: theme.colors },
   { name: `${theme.name}, ночь`, colors: theme.night.colors },
   { name: `${theme.name}, вечер`, colors: theme.evening.colors },
+  { name: `${theme.name}, общая схема`, colors: withNeutral(theme).colors },
+  { name: `${theme.name}, общая схема вечером`, colors: withNeutral(theme.evening).colors },
 ])
 
 test('у тёмных районов на тропе свои цвета и при тёмной теме', () => {

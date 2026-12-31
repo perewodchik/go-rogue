@@ -48,6 +48,7 @@
   border-radius: var(--r-20);
   background: var(--paper);
   text-align: left;
+  box-shadow: var(--rest-4);
   transition: background var(--time-hover);
 }
 
@@ -77,6 +78,7 @@
 .modes button[aria-selected='true'] {
   background: var(--cloth);
   color: var(--cloth-ink);
+  box-shadow: var(--rest-4);
 }
 
 .modes button[aria-selected='true'] small {

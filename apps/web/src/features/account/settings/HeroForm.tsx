@@ -2,7 +2,7 @@ import { useI18n } from '@tropa/i18n'
 import { Card, Field, Icon, Portrait } from '@tropa/ui'
 import { useId, useRef, useState } from 'react'
 import { type HeroId } from '@tropa/content'
-import { faceOf, heroIds, NO_NAME, setHero, useSaved } from '../../../model/index.ts'
+import { faceOf, heroChoices, NO_NAME, setHero, useSaved } from '../../../model/index.ts'
 import styles from './Settings.module.css'
 
 /** Имя и портрет. Кнопки «Сохранить» нет: выбранное сразу видно на табличке вверху. */
@@ -57,7 +57,7 @@ function FacePicker({ face }: { face: HeroId }) {
         <Icon name="next" />
       </button>
       <div id={list} hidden={!isOpen} className={styles['faces']} role="radiogroup" aria-label={t('Портрет')}>
-        {heroIds.map((id, i) => (
+        {heroChoices(face).map((id, i) => (
           <button
             key={id}
             type="button"

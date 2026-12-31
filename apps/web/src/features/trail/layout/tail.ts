@@ -1,17 +1,52 @@
-// Конец дороги: она спускается мимо ворот, огибает их снизу и входит в них.
+// Конец дороги: он одинаковый у всех районов. Последний камень слева над воротами, дорога спускается
+// мимо них, огибает снизу и входит. Справа у подножия ворот показатель главы: там дороги нет никогда.
 // Ворота стоят посередине страницы, над крышей табличка следующего района.
-import type { Frame } from './frame.ts'
-import { bezier, type Heading, type Point } from './geometry.ts'
+import { type Frame, sizesOf } from './frame.ts'
+import { bezier, type Point } from './geometry.ts'
 import type { GatePlace, Obstacle, RoadLayout } from './types.ts'
 
 const TURN = 26
-const PHONE_DEEP = 54
-/** Как далеко от середины ворот стоит показатель на телефоне. */
-const BESIDE = 161
-/** Ворота в натуральную величину: высота и половина ширины по краю крыши. */
-const GATE = { height: 250, half: 171 }
+/** Ворота в натуральную величину: высота и половина ширины у подножия. */
+const GATE = { height: 250, foot: 142 }
 /** Табличка над крышей, когда она развёрнута. На телефоне она уже, но выше. */
 export const SIGN = { w: 340, h: 204 }
+/** Самое узкое поле, на котором последний камень ещё помещается с краю телефона. */
+const EDGE = 98
+
+interface Shape {
+  /** Величина ворот. */
+  scale: number
+  /** Половина петли: от спуска до середины ворот две таких. */
+  turn: number
+  /** Глубина петли и насколько она начинается ниже подножия ворот. */
+  deep: number
+  under: number
+  /** На сколько последний камень левее середины ворот и сколько от него вниз до таблички. */
+  last: number
+  top: number
+  /** Радиус показателя главы и сколько до него от подножия ворот. */
+  badge: number
+  beside: number
+}
+const SHAPES = {
+  // На телефоне петля мелкая, со скруглёнными углами: под воротами не остаётся пустого места.
+  phone: { scale: 0.74, turn: 74, deep: 54, under: -14, last: 88, top: 106, badge: 28, beside: 28 },
+  narrow: { scale: 0.94, turn: 124, deep: 129, under: 34, last: 248, top: 40, badge: 34, beside: 36 },
+  wide: { scale: 1.08, turn: 138, deep: 144, under: 34, last: 276, top: 40, badge: 38, beside: 36 },
+} satisfies Record<string, Shape>
+
+function shapeOf(frame: Frame): Shape {
+  const { phone, width } = frame
+  if (!phone) return width < 900 ? SHAPES.narrow : SHAPES.wide
+  // На самом узком телефоне и петля, и камень ближе к воротам: дорога не должна уходить за край.
+  const { turn, last } = SHAPES.phone
+  const { road } = sizesOf(frame)
+  return {
+    ...SHAPES.phone,
+    turn: Math.min(turn, (width / 2 - road / 2 - 4) / 2),
+    last: Math.min(last, width / 2 - EDGE),
+  }
+}
 
 export interface Tail {
   points: Point[]
@@ -24,79 +59,46 @@ export interface Tail {
 }
 /** Середина страницы: под ней стоят название района, меню и ворота. */
 export const middleOf = ({ page, center }: Frame): number => page / 2 - center
+/** Где стоит последний камень: сюда приходит последняя дуга дороги. */
+export const lastX = (frame: Frame): number => middleOf(frame) - shapeOf(frame).last
 
-/** last: радиус последнего камня. Нет камня: 0. heading: куда дорога смотрит у этого камня. */
-export function layTail(
-  x: number,
-  y: number,
-  frame: Frame,
-  last: number,
-  { tx, ty }: Pick<Heading, 'tx' | 'ty'> = { tx: 0, ty: 1 },
-): Tail {
-  const { phone, width } = frame
-  const narrow = width < 900
-  const scale = phone ? 0.74 : narrow ? 0.94 : 1.08
-  const road = phone ? 74 : narrow ? 88 : 98
+/** y: высота последнего камня. */
+export function layTail(y: number, frame: Frame): Tail {
+  const { scale, turn, deep, under, last, top, badge: r, beside } = shapeOf(frame)
   const middle = middleOf(frame)
-  // На самом узком телефоне петля уже: дорога не должна уходить за край.
-  const turn = Math.min(phone ? 74 : narrow ? 124 : 138, (width / 2 - road / 2 - 4) / 2)
-  const near = Math.sign(x - middle) || 1
-  const fits = Math.abs(middle + near * 2 * turn) + road / 2 + 8 <= width / 2
-  const from = fits || phone ? near : -near
-  const down = middle + from * 2 * turn
-
-  // Чем дальше в сторону, тем длиннее спуск: иначе у широкой дороги излом вместо изгиба.
-  const run = Math.max(phone ? 110 : 150, Math.PI * Math.sqrt((Math.abs(down - x) * road * 0.75) / 2))
-  // Последний камень сбоку: табличка встаёт рядом с ним. Иначе она ниже места, где дорога ушла в сторону.
-  const isAside = !!last && from === near && Math.abs(x - middle) > GATE.half * scale + last + 10
-  const top = isAside
-    ? -60
-    : last
-      ? from === near
-        ? Math.max(phone ? 106 : 110, run * 0.7)
-        : run * 0.85 + 20
-      : 20
-  const gate: GatePlace = { x: middle, y: y + top + SIGN.h + GATE.height * scale, side: -from, scale }
-  const bottom = Math.max(gate.y + (phone ? -14 : 34), y + run)
-  // На телефоне петля мелкая, со скруглёнными углами: под воротами не остаётся пустого места.
-  const deep = phone ? PHONE_DEEP : turn * 1.04
-  const across = phone ? Math.min(deep, turn) : turn
-
-  // Дорога уходит от камня туда же, куда шла, и сворачивает плавно.
-  const glide = Math.min(bottom - y, run * (phone ? 2.2 : 1.35))
-  const start = glide * 0.36
+  const gate: GatePlace = { x: middle, y: y + top + SIGN.h + GATE.height * scale, scale }
+  const down = middle - 2 * turn
+  const bottom = gate.y + under
+  const x = middle - last
+  const across = Math.min(deep, turn)
   const points = [
-    ...bezier([x, y], [x + tx * start, y + ty * start], [down, y + glide * 0.45], [down, y + glide]),
+    ...bezier([x, y], [x, y + 100], [down, y + 126], [down, y + 280]),
     { x: down, y: bottom },
+    ...Array.from({ length: TURN }, (_, i) => {
+      const angle = (Math.PI * (i + 1)) / TURN
+      const aside = across * (1 - Math.abs(Math.cos(angle)))
+      return {
+        x: i + 1 > TURN / 2 ? middle - aside : down + aside,
+        y: bottom + Math.sin(angle) * deep,
+      }
+    }),
+    { x: gate.x, y: gate.y - 8 },
   ]
-  for (let i = 1; i <= TURN; i++) {
-    const angle = (Math.PI * i) / TURN
-    const isLeaving = i > TURN / 2
-    const aside = across * (1 - Math.abs(Math.cos(angle)))
-    points.push({
-      x: isLeaving ? middle + from * aside : down - from * aside,
-      y: bottom + Math.sin(angle) * deep,
-    })
-  }
-  points.push({ x: gate.x, y: gate.y - 8 })
-  // Показатель главы внутри петли. На телефоне петля мелкая: там он сбоку от ворот, где дороги нет.
-  const r = phone ? 28 : narrow ? 36 : 42
-  const badge = phone
-    ? { x: middle - from * Math.min(BESIDE, width / 2 - r - 6), y: gate.y - r, r }
-    : { x: middle + from * turn, y: bottom + 28, r }
+  const room = frame.width / 2 - middle - r - 6
+  const badge = { x: middle + Math.min(GATE.foot * scale + beside + r, room), y: gate.y - r, r }
   return {
     points,
     gate,
     badge,
-    low: bottom + deep + road / 2 + 4,
+    low: bottom + deep + sizesOf(frame).road / 2 + 4,
     hard: [gateObstacle(gate), signObstacle(gate), { x: badge.x - r, y: badge.y - r, w: 2 * r, h: 2 * r }],
   }
 }
 
 export const gateObstacle = ({ x, y, scale }: GatePlace): Obstacle => ({
-  x: x - 142 * scale,
-  y: y - 250 * scale,
-  w: 284 * scale,
+  x: x - GATE.foot * scale,
+  y: y - GATE.height * scale,
+  w: 2 * GATE.foot * scale,
   h: 262 * scale,
 })
 export const signObstacle = ({ x, y, scale }: GatePlace): Obstacle => ({

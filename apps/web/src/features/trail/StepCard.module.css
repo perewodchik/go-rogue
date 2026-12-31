@@ -8,6 +8,7 @@
   border-radius: var(--r-24);
   background: var(--paper);
   color: var(--ink);
+  box-shadow: var(--rest-7);
   display: grid;
   gap: var(--s-8);
   animation: appear var(--time-move) cubic-bezier(0.3, 1.5, 0.5, 1);

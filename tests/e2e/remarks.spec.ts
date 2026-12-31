@@ -96,7 +96,7 @@ test('Разделы мастерской свёрнуты, на строке в
   }
 })
 
-test('Новые записки живут в «Разработке», книга прежняя', async ({ open }) => {
+test('Черновик записок в «Разработке» ведёт к тем же запискам в книге', async ({ open }) => {
   const page = await open({ state: FAR, hash: 'dev/notes' })
   await main(page).getByRole('radio', { name: 'Все готовые' }).click()
   await main(page).locator('[data-note]', { hasText: 'Лестница Ли Седоля' }).click()
@@ -107,7 +107,7 @@ test('Новые записки живут в «Разработке», книг
   await expect(figures.nth(1)).toHaveAttribute('aria-pressed', 'true')
   await main(page).getByRole('button', { name: 'Все записки' }).click()
   await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('Записки')
-  await main(page).getByRole('link', { name: 'Сравнить с нынешней' }).click()
+  await main(page).getByRole('link', { name: 'Открыть в «Книге»' }).click()
   await expect(page).toHaveURL(/#book\/notes/)
 })
 
