@@ -1,4 +1,5 @@
-// «Где ходить?»: ошибка показывает ответ белых и причину, хороший ход пускает дальше.
+// «Где ходить?»: ошибка показывает ответ белых и причину и закрывает остальные ходы.
+// Хороший ход пускает дальше.
 import { WHERE } from '../../apps/web/src/features/course/where/positions.ts'
 import { main, press, tap } from '../support/corner-lesson.ts'
 import { expect, test } from '../support/fixtures.ts'
@@ -17,12 +18,35 @@ for (const [i, [id, list]] of Object.entries(WHERE).entries())
       await expect(status).toContainText(`Соперник ответит на ${wrong.reply}.`)
       await expect(main(page).getByRole('button', { name: 'Далее' })).toBeDisabled()
       const good = answers.find(({ isGood }) => isGood)!
-      await main(page)
-        .getByRole('button', { name: new RegExp(`^[A-D] ${good.point}$`) })
-        .click()
+      const option = main(page).getByRole('button', { name: new RegExp(`^[A-D] ${good.point}$`) })
+      // Пока не нажали «Попробовать ещё раз», другой ход не выбрать ни кнопкой, ни на доске.
+      await expect(option).toBeDisabled()
+      await option.click({ force: true })
+      await tap(page, good.point, WHOLE)
+      await expect(status).toContainText(`${wrong.point}. Теряет примерно`)
+      if (process.env.SHOTS && !at) await page.screenshot({ path: `.work/shots/miss-${id}.png` })
+      await press(page, 'Попробовать ещё раз')
+      await expect(status).toHaveCount(0)
+      await expect(main(page).getByRole('button', { name: 'Попробовать ещё раз' })).toHaveCount(0)
+      await option.click()
       await expect(status).toContainText('Лучший ход')
       if (process.env.SHOTS && at < 4) await page.screenshot({ path: `.work/where-${id}-${at}.png` })
       await press(page, 'Далее')
     }
     await expect(page).toHaveURL(new RegExp(`course/${NEXT[i]}$`))
   })
+
+test('на телефоне варианты и «Попробовать ещё раз» стоят в одну строку', async ({ open }) => {
+  const page = await open({ hash: 'drills/course/where-key' })
+  await page.setViewportSize({ width: 375, height: 812 })
+  const { answers } = WHERE['where-key']![0]!
+  const wrong = answers.find(({ isGood }) => !isGood)!
+  await main(page)
+    .getByRole('button', { name: new RegExp(`^[A-D] ${wrong.point}$`) })
+    .click()
+  const all = main(page).getByRole('group', { name: 'Варианты ответа' }).getByRole('button')
+  await expect(all).toHaveCount(answers.length + 1)
+  const tops = await all.evaluateAll((list) => list.map((one) => Math.round(one.getBoundingClientRect().y)))
+  if (process.env.SHOTS) await page.screenshot({ path: '.work/shots/miss-phone.png' })
+  expect(new Set(tops).size).toBe(1)
+})

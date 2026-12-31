@@ -27,6 +27,7 @@ for (const [i, { id, ideas, places }] of ATTACK.entries())
       await tap(page, wrong(first).point, WHOLE)
       await expect(status).toContainText(`${wrong(first).point}. `)
       await expect(main(page).getByRole('button', { name: 'Далее' })).toBeDisabled()
+      await press(page, 'Попробовать ещё раз')
       await choose(page, best(first).point)
       await expect(status).toContainText(ideas[0]!.why)
       await press(page, 'Далее')
@@ -47,7 +48,10 @@ for (const [i, { id, ideas, places }] of ATTACK.entries())
     const list = [...places, ...ideas]
     for (const [round, { position }] of [...list, list[0]!].entries()) {
       const own = turned(positionOf(position), turnFor(round))
-      if (!round) await choose(page, wrong(own).point)
+      if (!round) {
+        await choose(page, wrong(own).point)
+        await press(page, 'Попробовать ещё раз')
+      }
       await choose(page, best(own).point)
       await press(page, 'Далее')
     }
