@@ -49,7 +49,7 @@ export interface Built {
 const split = (points: string) => points.split(' ')
 
 export function solve({ n, goal, ...source }: Source): Built {
-  const { reach = 3, weak = 0, deep = 27, threats = 3, strike, ...tune } = source.tune ?? {}
+  const { reach = 3, weak = 0, deep = 41, threats = 3, strike, ...tune } = source.tune ?? {}
   const black = split(source.black)
   const white = split(source.white)
   const target = goal === 'kill' ? 'W' : 'B'
@@ -76,15 +76,27 @@ export function solve({ n, goal, ...source }: Source): Built {
 }
 
 function hintOf(judge: Judge, { moves }: Turn, board: Board): Hint {
-  const good = Object.keys(moves).filter((move) => moves[move]!.good)
+  const good = Object.keys(moves).filter((move) => move !== 'else' && moves[move]!.good)
   const { start, me, rival } = judge
   const isShared = good.some((point) => {
     const taken = judge.move(start, point, rival)
     return taken && judge.worth(taken, me, 4) === 0
   })
   if (isShared) return 'swap'
+  if (judge.goal === 'kill') {
+    const open = outsideOf(board)
+    return good.some((point) => open.has(point)) ? 'outside' : 'inside'
+  }
   const reaches = (point: Point) => near(board, point).some((side) => board.at(side) === 'B')
   return good.some(reaches) ? 'outside' : 'inside'
+}
+
+/** Всё, куда можно дойти с открытой доски, не перешагивая через белых. Пленники внутри группы сюда не входят. */
+function outsideOf(board: Board): Set<Point> {
+  const open = new Set<Point>(['ss'])
+  for (const point of open)
+    for (const next of near(board, point)) if (board.at(next) !== 'W') open.add(next)
+  return open
 }
 
 /** Одинаковые ответы на разные ходы пишем один раз: "aa ba ca": ответ. */

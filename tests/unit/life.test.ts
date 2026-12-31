@@ -111,3 +111,34 @@ test.each(
     }
   })
 })
+
+test('На верный ход белые отвечают так, чтобы дошло до ко, а не умирают чисто', () => {
+  const first = (n: number, point: Point) => lifeAnswer(answers.cho.get(n)![0]!, point)
+  // Ответ ac в задаче 24 отдавал группу без ко.
+  expect(first(24, 'ab').reply).toBe('aa')
+  const after = answers.cho.get(24)![first(24, 'ab').next!]!
+  expect(lifeAnswer(after, 'ba')).toEqual({ good: 1, end: 'ko' })
+})
+
+test('Белые, которым ко только продлевает жизнь, мертвы: в этих задачах решение не кончается словом «ко»', () => {
+  // При глубине 27 расчёт принимал их за ко: каждая угроза удлиняет путь.
+  for (const n of [128, 161, 200, 201, 206, 298, 356, 358, 360, 369, 371, 373, 386, 387, 411, 423, 426]) {
+    expect(lifeBooks.cho.find((problem) => problem.n === n)!.worth, `${n}`).toBe(4)
+    for (const turn of answers.cho.get(n)!)
+      for (const { good, end } of Object.values(turn)) if (good) expect(end, `${n}`).not.toBe('ko')
+  }
+})
+
+test('Изогнутая четвёрка отмечена в ответе, которым кончается задача', () => {
+  for (const { n } of lifeBooks.cho.filter(({ worth }) => worth === 3))
+    for (const turn of answers.cho.get(n)!)
+      for (const { good, end, bent } of Object.values(turn)) if (good && end) expect(bent, `${n}`).toBe(1)
+})
+
+test('Чо Чикун, 19: белые мертвы после ac, ea и ba, а не дошли до ко', () => {
+  const turns = answers.cho.get(19)!
+  const afterFirst = lifeAnswer(turns[0]!, 'ac')
+  const afterSecond = lifeAnswer(turns[afterFirst.next!]!, 'ea')
+  expect(lifeAnswer(turns[afterSecond.next!]!, 'ba')).toEqual({ good: 1, end: 'done' })
+  expect(turns.flatMap((turn) => Object.values(turn)).some(({ end }) => end === 'ko')).toBe(false)
+})

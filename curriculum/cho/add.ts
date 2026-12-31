@@ -27,8 +27,8 @@ const answers = byNumber(read<Packed[]>(here(`${DATA}cho-answers.json`)), found.
 writeFileSync(here(`${DATA}cho-answers.json`), lines(answers))
 const own = new Map(sources.map((source) => [source.n, source]))
 const problems = answers.map(({ n, worth, hint }) => {
-  const { tune: _, ...source } = own.get(n)!
-  return { ...source, worth, hint }
+  const { tune, ...source } = own.get(n)!
+  return { ...source, worth, hint, ...(tune?.stones && { target: tune.stones }) }
 })
 writeFileSync(here(`${DATA}cho-problems.json`), lines(problems))
 console.log(`Добавлено ${found.length}, всего ${answers.length}`)

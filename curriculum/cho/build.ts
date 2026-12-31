@@ -44,9 +44,11 @@ function save(ready: Packed): void {
   write(OUT, [...built.values()].sort((a, b) => a.n - b.n))
   write(
     PROBLEMS,
-    solvable.flatMap(({ tune: _, ...problem }) => {
+    solvable.flatMap(({ tune, ...problem }) => {
       const own = built.get(problem.n)
-      return own ? [{ ...problem, worth: own.worth, hint: own.hint }] : []
+      // Бой идёт не за все камни цвета: на доске эти камни отметят.
+      const target = tune?.stones && { target: tune.stones }
+      return own ? [{ ...problem, worth: own.worth, hint: own.hint, ...target }] : []
     }),
   )
 }

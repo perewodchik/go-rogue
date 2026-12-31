@@ -5,6 +5,7 @@
 // пока не станет видно, что уже не выйдет: два глаза, снятая группа или группа, которой не помогут и два хода подряд.
 import type { Point } from '../../packages/go/src/index.ts'
 import type { Judge, Stand, Worth } from './judge.ts'
+import type { Side } from './solver.ts'
 
 export type End =
   /** Получилось. */
@@ -21,6 +22,8 @@ export interface Answer {
   /** Куда дальше: номер узла. */
   next?: number
   end?: End
+  /** Мертва, потому что в углу выйдет изогнутая четвёрка: сама она ещё не стоит. */
+  bent?: 1
   /** Два глаза живой группы: показать, почему всё. */
   eyes?: Point[][]
 }
@@ -46,11 +49,21 @@ export function growTree(judge: Judge, { right, wrong, hope, bent = [] }: Limits
   const turns: Turn[] = []
   const known = new Map<string, number>()
 
+  /** Точная цена. Где ждут чистого решения, изогнутая четвёрка без этого сошла бы за ко. */
+  const priceOf = (stand: Stand, side: Side, upTo: Worth): Worth => {
+    const worth = judge.worth(stand, side, upTo)
+    if (goal === 'live' || upTo !== 4 || worth !== 2) return worth
+    // Сама позиция ещё не четвёрка, но к ней ведёт любой ответ.
+    const isForced = () =>
+      judge.options(stand, side).every((point) => priceOf(judge.move(stand, point, side)!, me, 4) >= 3)
+    return judge.worth(stand, side, 3) === 3 || (side === rival && isForced()) ? 3 : 2
+  }
+
   /** Ходы решающего и чего стоит каждый. */
   const judged = (stand: Stand, best: Worth) =>
     judge.tries(stand).map(({ point, next }) => {
       const isBent = stand === judge.start && !!point && bent.includes(point)
-      return { point, next, worth: isBent ? 3 : judge.worth(next, rival, best) }
+      return { point, next, worth: isBent ? 3 : priceOf(next, rival, best) }
     })
 
   const best = ([4, 3, 1] as const)
@@ -71,7 +84,7 @@ export function growTree(judge: Judge, { right, wrong, hope, bent = [] }: Limits
     return { end, ...(eyes && { eyes }) }
   }
 
-  /** Самое трудное сопротивление на верный ход. null: отвечать нечем. */
+  /** Самое трудное сопротивление на верный ход, при котором исход не лучше прежнего. null: отвечать нечем. */
   function resist(stand: Stand, worth: Worth): { point: Point | null; next: Stand } | null {
     let found: { point: Point | null; next: Stand; ways: number; length: number } | null = null
     for (const point of judge.options(stand, rival)) {
@@ -79,6 +92,8 @@ export function growTree(judge: Judge, { right, wrong, hope, bent = [] }: Limits
       const next = judge.move(stand, point, rival)!
       if (judge.isTaken(next) || !next[4]) continue
       if (judge.worth(judge.move(next, null, me)!, rival, worth) === worth) continue
+      // Слабый ответ: после него выйдет больше, чем при лучшей защите. Ко, например, превратится в чистую смерть.
+      if (worth < 4 && judge.worth(next, me, 4) > worth) continue
       const ways = judge.options(next, me).filter((own) => {
         const after = judge.move(next, own, me)!
         return judge.worth(after, rival, worth) === worth
@@ -95,7 +110,7 @@ export function growTree(judge: Judge, { right, wrong, hope, bent = [] }: Limits
     let found: { point: Point | null; next: Stand; score: number } | null = null
     const replies = judge.options(stand, rival).flatMap((point) => {
       const next = judge.move(stand, point, rival)!
-      return next[4] ? [{ point, next, left: judge.worth(next, me, best) }] : []
+      return next[4] ? [{ point, next, left: priceOf(next, me, best) }] : []
     })
     const least = Math.min(...replies.map(({ left }) => left))
     if (least > worth) return null
@@ -125,12 +140,13 @@ export function growTree(judge: Judge, { right, wrong, hope, bent = [] }: Limits
   ): Answer | null {
     const good = isGood ? ({ good: 1 } as const) : {}
     // Решающий взял ко: дальше спор об угрозах, на доске его не решить.
-    if (worth < 4 && worth > 0 && stand[0].ko >= 0) return { ...good, ...ending(stand, 'ko') }
+    if ((worth === 1 || worth === 2) && stand[0].ko >= 0) return { ...good, ...ending(stand, 'ko') }
     if (isGood) {
       // Можно и пропустить ход: значит, уже решено.
       if (isAway) return { ...good, ...ending(stand, worth === 4 ? 'done' : 'ko') }
       const reply = left.right > 0 && worth !== 3 ? resist(stand, worth) : null
-      if (!reply) return { ...good, ...ending(stand, worth === 4 || worth === 3 ? 'done' : 'ko') }
+      if (!reply && worth === 3) return { ...good, ...ending(stand, 'done'), bent: 1 }
+      if (!reply) return { ...good, ...ending(stand, worth === 4 ? 'done' : 'ko') }
       if (worth < 4 && reply.next[0].ko >= 0)
         return { ...good, reply: reply.point!, ...ending(reply.next, 'ko') }
       return { ...good, reply: reply.point!, next: turnOf(reply.next, worth, left) }
