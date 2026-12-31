@@ -17,7 +17,7 @@ export type PersonId =
   | 'nao'
 /** Лица игрока. Имя буквой: так его принимает и сервер. */
 export type HeroId =
-  `hero-${'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j' | 'k' | 'l' | 'm' | 'n' | 'q'}`
+  `hero-${'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h' | 'i' | 'j' | 'k' | 'l' | 'm' | 'n' | 'o' | 'p' | 'q'}`
 export type DistrictId = 'tea' | 'market' | 'temple' | 'port' | 'school' | 'salon' | 'hall'
 
 export interface Person {

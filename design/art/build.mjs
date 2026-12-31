@@ -82,7 +82,7 @@ for (const file of readdirSync(resolve(here, 'raw')).filter((name) => name.endsW
   if (existsSync(ready) && statSync(ready).mtimeMs >= statSync(resolve(here, 'raw', file)).mtimeMs) continue
   const portrait = !/^(place|table|cover)-/.test(name)
   const data = `data:image/png;base64,${readFileSync(resolve(here, 'raw', file), 'base64')}`
-  const [big, small] = await page.evaluate(convert, { data, portrait, near: CLOSE[name] ?? 34, face: FACE[name], sizes: portrait ? [768, 208] : [name.startsWith('cover-') ? 768 : 1344] })
+  const [big, small] = await page.evaluate(convert, { data, portrait, near: CLOSE[name] ?? 34, face: FACE[name], sizes: portrait ? [768, 208] : [name.startsWith('cover-') ? 768 : name.startsWith('place-') ? 1920 : 1344] })
   writeFileSync(ready, big, 'base64')
   if (small) writeFileSync(resolve(art, 'small', `${name}.webp`), small, 'base64')
   const drawn = resolve(art, `${name}.svg`)

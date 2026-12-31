@@ -68,13 +68,13 @@ export const looks: Record<DistrictId, Look> = {
   port: {
     mark: '#C4E4EF',
     dash: 'q9-7 18 0t18 0',
-    large: [lighthouse, boat, nets, cargo, jetty, storehouse, buoys],
+    large: [boat, nets, cargo, jetty, storehouse, buoys, lighthouse],
     foot: () => planter('#FF6B4A'),
   },
   school: {
     mark: '#F4F2FF',
     dash: 'q12-10 26 0',
-    large: [skis, firs, rink, snowman, cabin, fort],
+    large: [skis, firs, rink, cabin, fort, snowman],
     foot: () => place(-6, 0, 0.62, snowLantern()),
   },
   salon: {

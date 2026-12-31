@@ -69,8 +69,10 @@ test('состояния кнопок взяты из настоящих сти�
     await look('secondary', calm!, 'background-color'),
   )
   expect(await look('primary', press!, 'box-shadow')).not.toBe(await look('primary', calm!, 'box-shadow'))
-  expect(await look('primary', focus!, 'outline-style')).toBe('solid')
-  expect(await look('primary', calm!, 'outline-style')).toBe('none')
+  // У главной кнопки рамка нарисована тенью, у остальных это обычный контур.
+  expect(await look('primary', focus!, 'box-shadow')).not.toBe(await look('primary', calm!, 'box-shadow'))
+  expect(await look('secondary', focus!, 'outline-style')).toBe('solid')
+  expect(await look('secondary', calm!, 'outline-style')).toBe('none')
   await page.getByRole('navigation', { name: 'Страницы каталога' }).getByText('Цвет').click()
   await expect(title(page)).toHaveText('Цвет')
   expect(await page.evaluate(() => document.adoptedStyleSheets.length)).toBe(0)

@@ -13,10 +13,11 @@ const cases = districts.flatMap(({ id }) =>
 )
 
 // Ровный срез выдаёт стык: у края рисунка не должно быть ни луж, ни крыльца, ни ящиков.
-it('рисунок кончается там, где дорога на нём ещё узкая', () => {
+// Широкая дорога на рисунке долго сужалась бы под ним: выходит длинный кривой кусок.
+it('дорога на рисунке почти такая же узкая, как наша', () => {
   for (const { id } of districts) {
     const { left, right } = terrains[id].mouth
-    expect(right - left, id).toBeLessThan(0.21)
+    expect(right - left, id).toBeLessThan(0.1)
   }
 })
 

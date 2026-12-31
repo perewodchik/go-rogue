@@ -25,7 +25,7 @@ Square 1:1. Head and shoulders, cropped by the bottom edge at mid-chest, slightl
 
 ## PLACE
 
-Wide 16:9 landscape, eye level slightly above the ground. The place sits in the upper two thirds. The bottom quarter is empty flat ground in the given ground colour. A smooth pale road in the given road colour starts at the place and leaves the picture exactly through the centre of the bottom edge. No people. Any signs, cloths and shop fronts are blank.
+Wide 16:9 landscape, eye level slightly above the ground. The place stands between 22% and 75% of the picture height; the top 20% is calm sky, a title lies there. The bottom fifth is empty flat ground in the given ground colour. One slim path in the given road colour starts at the door, makes one gentle bend and leaves straight down through the exact centre of the bottom edge. The path is a clean ribbon of constant width, 6 to 7% of the picture width: it does not get wider towards the viewer. Neighbouring hues for sky and ground, soft and light, with clear lightness contrast; one or two small accents in the opposite hue. No people. Any signs, cloths and shop fronts are blank.
 
 ## TABLE
 
@@ -107,21 +107,21 @@ Portrait 3:4. The front of a book cover seen perfectly flat and straight on: onl
 
 ## Set 3. Districts
 
-**place-market.png** — PLACE. An old covered market at noon. Rows of stalls with big striped awnings in teal, raspberry and white, rolls of fabric, crates of persimmons and lemons, a red courier bicycle leaning on a post, strings of small blank flags. Sky #BDE6F2, ground sunny yellow #FFD77A, second ground #FBC255, road #FFF4D9, accents raspberry #D23B5A and teal #16787A.
+Drawn in Google Flow (Nano Banana 3, 16:9, 2k), saved at 1920 by 1080. After a new picture measure where the path meets the cut and update `apps/web/src/features/trail/terrain.ts`.
 
-**place-temple.png** — PLACE. A small quiet temple in a tall bamboo grove after rain. Dark-green sweeping roof, white walls, stone steps, a round stone water basin, thick bamboo trunks as big vertical shapes on both sides, a few puddles. Sky #D9EFE6, ground #8FCBA6, second ground #74B891, road #E3F1DC, accents deep green #17594A and yellow #F6B23C.
+**place-tea.png** — PLACE. A small tea house by a country railway in spring. Blue tiled roof, round window, blue door cloth, a plum tree in blossom, a cream-and-red local train at a wooden platform, round green hills. Sky #F5E5D3, ground #D7E4C3, path #FAF3E2, accents navy and coral red.
 
-**place-port.png** — PLACE. A working harbour at golden hour. Two chunky fishing boats, a coral-red crane, stacked blank colourful crates, a small white lighthouse, calm water made of big flat shapes. Sky #FFD3B0, water #7ABBD6, ground #9BD0E4, road (a wooden pier) #F3EBDD, accents navy #124B74 and coral #FF6F4E.
+**place-market.png** — PLACE. An old market street on a festive noon, seen straight on through a big wooden gate with a tiled roof. Rows of stalls on both sides with striped awnings in teal, raspberry and white, baskets of persimmons and lemons, flowers, fabric, a tea cart, a red bicycle, paper lanterns and strings of small blank flags. Sky #D1ECF2, ground #EED9B9, path #FBF4E8.
 
-**place-school.png** — PLACE. A mountain school at dusk in light snow. A long two-storey wooden school with rows of warm windows and a small clock tower without numbers, big faceted mountains, a cable-car cabin on a wire, snowy pine trees as simple cones. Sky pink #F5B8C4 to lavender, ground #CFCBEF, second ground #B5AFE2, road #FAF8FF, accents violet #4A3D94 and orange #F08A4B.
+**place-temple.png** — PLACE. A small quiet temple in a tall bamboo grove. Dark-green sweeping roof, white walls, stone steps, a stone water basin and a pond with one koi, a stone lantern, a round garden gate behind, thick bamboo trunks on both sides. Sky #DFF0E6, ground #C0DDC6, path #EFF4E6, small yellow accents.
 
-**place-salon.png** — PLACE. The capital at night. An elegant corner building with a glowing round window on the upper floor and a small awning, tall simple city blocks with a few lit windows behind it, wet street reflections as flat shapes, a big pale moon, a tram stop. Sky #1B1440, ground #33235A, second ground #422E70, road #6B54A3, accents warm light #FFC65C and pink #FF8FA3.
+**place-port.png** — PLACE. A white lighthouse with a coral roof and a small house on a rocky islet at sunrise, two moored boats, a low sun over the water, a tiny crane far away, two gulls. The path is a slim wooden pier with thin planks across. Sky #FADDC4, water #BBDDE5, pier #F8EFE1, accents navy and coral.
 
-Новая палитра салона.
+**place-school.png** — PLACE. A long two-storey wooden mountain school in fresh snow at a pink dusk. Warm windows, a small clock tower without numbers, icicles, a snowman, big mountains, a cable-car cabin on a wire, snowy firs. Sky #F4CFDA, ground #DEDDF1, path #FAFAFE with a soft lavender shadow edge.
 
-**place-salon.png** — PLACE. The capital at night. An elegant corner building of dark brick with a glowing round window on the upper floor and a small wine-red awning, tall simple city blocks with a few lit windows behind it, a tram stop on the right, a big pale moon in the open sky. The road starts exactly at the horizontal centre of the image and widens evenly and symmetrically towards the bottom edge, no wider than one third of the image there. Sky #1D1840, ground ink navy #26265A, second ground #2F306B, road dusty mauve #7A6399, accents warm light #FFC65C and wine #8E2F56. No violet ground.
+**place-salon.png** — PLACE. The capital at night. An elegant dark-brick corner building with a glowing round window, cafe tables under striped awnings, street lamps, a tram on the right, quiet dark blocks behind. A big pale moon at the far upper left; the sky above the middle is empty. Sky #1D203B, ground #272D47, path #6B607C, warm light from the windows.
 
-**place-hall.png** — PLACE. The same corner building seen from its roof terrace just before dawn. A large wooden table with a Go board stands by tall arched windows on the left, paper lanterns are going out, low city roofs lie below, a coral strip of light on the horizon, the last stars above. A stone terrace path starts exactly at the horizontal centre and widens evenly towards the bottom edge, no wider than one third of the image there. Sky #1D1840 fading to coral #FF9F6B at the horizon, ground #2B4168, second ground #345078, path rose-beige #B98A93, accents ivory #F2DCC4.
+**place-hall.png** — PLACE. A wooden pavilion with a teal roof on a city roof terrace just before dawn. Open glowing doors, paper lanterns on wires, bonsai and red maples in pots, a stone lantern, low roofs and hills behind. Sky #212A46 fading to coral at the horizon, ground #304259, path #967C7C.
 
 ## Set 4. Tables
 

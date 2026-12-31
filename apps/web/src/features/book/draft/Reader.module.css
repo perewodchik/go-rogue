@@ -30,9 +30,15 @@
 }
 
 .bar p {
+  margin-left: auto;
   color: var(--soft);
   font-size: var(--t-small);
   font-weight: 700;
+}
+
+/* Место в главе стоит у самого значка тропы, как в учебнике. */
+.bar p + [href] {
+  margin-left: 0;
 }
 
 .bar b {

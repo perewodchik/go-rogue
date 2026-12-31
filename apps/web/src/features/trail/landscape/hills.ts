@@ -39,6 +39,8 @@ function behind(crest: Crest, index: number, ground: Ground): Art {
   const { phone } = layout.frame
   const middle = crest.kind === 'middle'
   const room = terrain.kerb ? 330 : 190
+  // Прямо под рисунком рынка улица свободна: дома вплотную к лавкам спорили бы с ним.
+  if (terrain.kerb && crest.y < room + 120) return ''
   const near = busy.filter(({ y, h }) => y < crest.y + 24 && y + h > crest.y - room * (phone ? 0.55 : 1))
   const until = Math.min(right, ...near.map(({ x }) => x)) - 14
   const from = Math.max(left, ...near.map(({ x, w }) => x + w)) + 14

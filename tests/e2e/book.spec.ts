@@ -23,37 +23,39 @@ test('К-1 полка: сколько собрано и прочитано', asy
 })
 
 test('К-2 чего нет в записках, видно по главам: у кого осталось и куда ещё не дошли', async ({ open }) => {
-  const page = await open({ hash: 'book/notes/c1', state: EMPTY })
-  await expect(main(page).getByText('0 из 8 записок')).toBeVisible()
-  await expect(main(page).getByText('У Горо ещё 4')).toBeVisible()
-  await expect(main(page).getByText('У Мики ещё 3')).toBeVisible()
-  await link(page, 'Порт').click()
-  await expect(page).toHaveURL(/#book\/notes\/c4$/)
-  await expect(main(page).getByText('Глава откроется, когда вы дойдёте до этого района.')).toBeVisible()
+  const page = await open({ hash: 'book/notes', state: EMPTY })
+  const tea = main(page).getByRole('region', { name: 'Чайная у станции' })
+  await expect(tea.getByText('0 из 7 записок')).toBeVisible()
+  await expect(tea.getByRole('button', { name: 'У Мики ещё 3' })).toBeVisible()
+  const port = main(page).getByRole('listitem').filter({ hasText: 'Порт' })
+  await expect(port).toContainText('Глава откроется, когда вы дойдёте до этого района.')
+  // Записки ещё нет: вместо неё все записки.
   await page.goto(`${page.url().split('#')[0]}#book/notes/${numberOf(PICTURED.title)}`)
-  await expect(
-    main(page).getByText('Этой записки у вас ещё нет. Её отдаст соперник за победу.'),
-  ).toBeVisible()
-  await page.goto(`${page.url().split('#')[0]}#book/notes/c1`)
-  await link(page, 'К соперникам').click()
-  await expect(page).toHaveURL(/#play$/)
+  await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('Записки')
+  await tea.getByRole('button', { name: 'У Горо ещё 3' }).click()
+  await expect(page).toHaveURL(/#play/)
 })
 
-test('К-2 записки главы листаются по порядку, за последней начало главы', async ({ open }) => {
-  const page = await open({ hash: 'book/notes/c1', state: ALL_NOTES })
+test('К-2 записки главы листаются по порядку, а из последней дорога ко всем', async ({ open }) => {
+  const page = await open({ hash: 'book/notes', state: ALL_NOTES })
   await page.setViewportSize({ width: 1481, height: 866 })
-  const list = main(page).getByRole('listitem').getByRole('link')
-  const count = await list.count()
-  expect(count).toBe(8)
-  await list.first().click()
+  const cards = main(page).getByRole('region', { name: 'Чайная у станции' }).locator('[data-note]')
+  await expect(cards.first()).toBeVisible()
+  const count = await cards.count()
+  expect(count).toBeGreaterThan(5)
+  await cards.first().click()
+  const title = main(page).getByRole('heading', { level: 1 })
+  const near = main(page).getByRole('navigation', { name: 'Записки' }).getByRole('button')
   for (let i = 1; i < count; i++) {
-    const before = await main(page).getByRole('heading', { level: 1 }).innerText()
-    await main(page).locator('footer').getByRole('link').last().click()
-    await expect(main(page).getByRole('heading', { level: 1 })).not.toHaveText(before)
+    await expect(main(page).getByText(`${i} из ${count}`, { exact: true })).toBeVisible()
+    const next = await near.last().innerText()
+    await near.last().click()
+    await expect(title).toHaveText(next)
   }
-  await main(page).locator('footer').getByRole('link', { name: 'К началу главы' }).click()
-  await expect(page).toHaveURL(/#book\/notes\/c1$/)
-  await expect(main(page).getByText('8 из 8 записок')).toBeVisible()
+  await expect(main(page).getByText(`${count} из ${count}`, { exact: true })).toBeVisible()
+  await expect(near).toHaveCount(1)
+  await main(page).getByRole('button', { name: 'Все записки' }).click()
+  await expect(page).toHaveURL(/#book\/notes$/)
 })
 
 test('К-3 источник записки спрятан, пока его не раскрыли', async ({ open }) => {
