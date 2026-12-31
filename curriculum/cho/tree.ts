@@ -22,6 +22,8 @@ export interface Answer {
   /** Куда дальше: номер узла. */
   next?: number
   end?: End
+  /** Мертва, потому что в углу выйдет изогнутая четвёрка: сама она ещё не стоит. */
+  bent?: 1
   /** Два глаза живой группы: показать, почему всё. */
   eyes?: Point[][]
 }
@@ -78,7 +80,7 @@ export function growTree(judge: Judge, { right, wrong, hope, bent = [] }: Limits
     return { end, ...(eyes && { eyes }) }
   }
 
-  /** Самое трудное сопротивление на верный ход. null: отвечать нечем. */
+  /** Самое трудное сопротивление на верный ход, при котором исход не лучше прежнего. null: отвечать нечем. */
   function resist(stand: Stand, worth: Worth): { point: Point | null; next: Stand } | null {
     let found: { point: Point | null; next: Stand; ways: number; length: number } | null = null
     for (const point of judge.options(stand, rival)) {
@@ -86,6 +88,8 @@ export function growTree(judge: Judge, { right, wrong, hope, bent = [] }: Limits
       const next = judge.move(stand, point, rival)!
       if (judge.isTaken(next) || !next[4]) continue
       if (judge.worth(judge.move(next, null, me)!, rival, worth) === worth) continue
+      // Слабый ответ: после него выйдет больше, чем при лучшей защите. Ко, например, превратится в чистую смерть.
+      if (worth < 4 && judge.worth(next, me, 4) > worth) continue
       const ways = judge.options(next, me).filter((own) => {
         const after = judge.move(next, own, me)!
         return judge.worth(after, rival, worth) === worth
@@ -137,7 +141,8 @@ export function growTree(judge: Judge, { right, wrong, hope, bent = [] }: Limits
       // Можно и пропустить ход: значит, уже решено.
       if (isAway) return { ...good, ...ending(stand, worth === 4 ? 'done' : 'ko') }
       const reply = left.right > 0 && worth !== 3 ? resist(stand, worth) : null
-      if (!reply) return { ...good, ...ending(stand, worth === 4 || worth === 3 ? 'done' : 'ko') }
+      if (!reply && worth === 3) return { ...good, ...ending(stand, 'done'), bent: 1 }
+      if (!reply) return { ...good, ...ending(stand, worth === 4 ? 'done' : 'ko') }
       if (worth < 4 && reply.next[0].ko >= 0)
         return { ...good, reply: reply.point!, ...ending(reply.next, 'ko') }
       return { ...good, reply: reply.point!, next: turnOf(reply.next, worth, left) }
