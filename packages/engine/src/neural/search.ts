@@ -77,10 +77,15 @@ function rootCandidates(
  * Доля замечаемых ходов на доске (1 − blur): из случайного подмножества возможных ходов
  * берётся лучший по оценке сети. На большой доске охват растёт чуть медленнее площади.
  */
-function pickBySight(moves: MoveEntry[], blur: number, size: number, random: Random): MoveEntry {
+function pickBySight(
+  moves: MoveEntry[],
+  { blur = 0, alert }: Style,
+  size: number,
+  random: Random,
+): MoveEntry {
   if (blur <= 0 || moves.length <= 1) return moves[0]!
   const sight = Math.max(0.04, Math.min(1, 1 - blur))
-  const obvious = 0.96 - sight * 0.25
+  const obvious = alert ?? 0.96 - sight * 0.25
   if (moves[0]!.prior >= obvious) return moves[0]!
   const scaled = moves.length * (9 / size) ** 0.25
   const seen = Math.max(1, Math.min(moves.length, Math.round(sight * scaled)))
@@ -198,7 +203,7 @@ export async function neuralThink(
     if (ahead) return ahead
   }
 
-  const chosen = pickBySight(moves, style.blur ?? 0, grid.size, world.random)
+  const chosen = pickBySight(moves, style, grid.size, world.random)
   return {
     move: chosen.move,
     win: rootWin,

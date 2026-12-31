@@ -57,15 +57,15 @@ export const STYLES: Record<StyleId, Style> = {
 const ON_BIG_BOARD: Partial<Record<StyleId, Style>> = { zheng: { ...STYLES.zheng, visits: 1900 } }
 /**
  * На 19×19 нейросеть сильнее, чем нужно главе: она замечает только часть ходов и не считает вперёд.
- * blur подобран партиями с ботами OGS, шаг между соседями около полутора кю.
- * Виктор на 19×19 обгонял тех, кто стоит на тропе после него, поэтому считает здесь меньше.
+ * Срочный ход она видит при уверенности от alert: иначе тот, кто считает варианты, наказывает каждый зевок.
+ * Подобрано партиями соседей по тропе, уровень сверен с ботами OGS.
  */
 const ON_19: Partial<Record<StyleId, Style>> = {
   viktor: { ...STYLES.viktor, visits: 6000 },
-  shizuka: { ...STYLES.shizuka, blur: 0.68 },
-  lin: { ...STYLES.lin, blur: 0.63 },
-  leon: { ...STYLES.leon, visits: 1, blur: 0.585 },
-  arata: { ...STYLES.arata, visits: 1, blur: 0.54 },
+  shizuka: { ...STYLES.shizuka, blur: 0.75, alert: 0.65 },
+  lin: { ...STYLES.lin, blur: 0.7, alert: 0.63 },
+  leon: { ...STYLES.leon, visits: 1, blur: 0.65, alert: 0.6 },
+  arata: { ...STYLES.arata, visits: 1, blur: 0.6, alert: 0.57 },
 }
 /** Как соперник играет на такой доске. */
 export const styleOn = (who: StyleId, size: number): Style =>

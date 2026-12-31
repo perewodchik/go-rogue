@@ -19,6 +19,8 @@ export interface Style {
   neural?: boolean
   /** Разброс выбора у нейросети: чем больше, тем чаще берёт спокойный или соседний по силе ход. */
   blur?: number
+  /** С какой уверенности сети (0–1) ход виден всегда, несмотря на blur. Нет: почти только единственный. */
+  alert?: number
 }
 
 export interface MoveRequest {
