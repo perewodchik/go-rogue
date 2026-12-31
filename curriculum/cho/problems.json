@@ -379,7 +379,7 @@
   {"n":478,"goal":"live","black":"da ea eb ac bc cc dc","white":"fa cb fb ec fc ad bd cd dd"},
   {"n":481,"goal":"live","black":"ca ea cb eb fb bc cc dc","white":"bb gb ac ec fc gc ic bd cd dd cf","tune":{"stones":"bc ca cb cc dc"}},
   {"n":482,"goal":"live","black":"ea ab eb fb bc cc dc","white":"ba ca da bb gb ec fc gc bd cd dd"},
-  {"n":484,"goal":"live","black":"bb eb fb ac bc cc dc bd","white":"ga cb db gb ec fc gc cd dd ed be cf","tune":{"stones":"ac bb bc bd cc dc","weak":2}},
+  {"n":484,"goal":"live","black":"bb eb fb ac bc cc dc bd","white":"ga cb db gb ec fc gc cd dd ed be cf","tune":{"stones":"ac bb bc bd cc dc","weak":2,"reach":4}},
   {"n":485,"goal":"kill","black":"ga cb db gb ac ec fc gc ad bd cd dd","white":"ba ca ab bb eb fb bc cc dc"},
   {"n":486,"goal":"kill","black":"ga db gb ac ec fc gc ad bd cd dd","white":"ab cb eb fb bc cc dc","tune":{"stones":"bc cb cc dc","weak":2}},
   {"n":488,"goal":"kill","black":"ga cb db gb ec fc ad bd cd dd gd","white":"ba da bb eb fb bc cc dc","tune":{"deep":41}},
