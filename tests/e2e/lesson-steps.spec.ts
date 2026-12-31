@@ -136,14 +136,14 @@ test('Замечание 23: рука только там, где можно н�
 })
 
 test.describe('Замечание 37: повторённый урок', () => {
-  const again = async (open: Open) => {
+  const again = async (open: Open, id = '2.03') => {
     const state = progressAt(ROUTE.length, 1)
     const done = Object.fromEntries(route.map(({ id }) => [id, 1]))
     const page = await open({ state: { ...state, done }, hash: 'trail/temple', hurry: 8 })
-    await stepStone(page, '2.02').click()
+    await stepStone(page, id).click()
     await page.getByRole('dialog').first().getByRole('button').first().click()
     const table = new Table(page)
-    await passSteps(table, '2.02', 0)
+    await passSteps(table, id, 0)
     await expect(table.sheet.getByRole('heading', { name: 'Урок повторён' })).toBeVisible()
     return { page, table }
   }
@@ -154,6 +154,13 @@ test.describe('Замечание 37: повторённый урок', () => {
     await table.sheet.locator('[data-main]').click()
     await expect(table.sheet.getByRole('heading', { name: 'Урок повторён' })).toHaveCount(0)
     await expect(at(table, 1)).toBeVisible()
+  })
+
+  test('дальше практика: открывается она, с первой задачи', async ({ open }) => {
+    const { table } = await again(open, '2.02')
+    await expect(table.button('Дальше: Главный пункт фигуры')).toBeVisible()
+    await table.sheet.locator('[data-main]').click()
+    await expect(table.sheet.getByText('1 из 5', { exact: true })).toBeVisible()
   })
 
   test('кнопка внизу одна, на ветку не зовёт', async ({ open }) => {

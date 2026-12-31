@@ -2,8 +2,9 @@
 // окно с доской можно заменить посреди партии, и ничего не потеряется.
 import { crop, type Mark, type Scene, type Territory, type View, wholeBoard } from '@tropa/board'
 import type { Diagram } from '@tropa/content'
+import { partSums } from './counted-land.ts'
 import { note } from '../platform/index.ts'
-import { Board, type Color, coordsOf, enclosedLand, otherColor, type Point, pointAt } from '@tropa/go'
+import { Board, type Color, coordsOf, enclosedLand, otherColor, type Point, pointAt, score } from '@tropa/go'
 
 interface Waiting {
   color: Color | null
@@ -20,6 +21,10 @@ export const marksOf = ({ labels, marks }: Pick<Diagram, 'labels' | 'marks'>): M
   ...Object.entries(labels).map(([point, text]): Mark => ({ point, kind: 'text', text })),
   ...marks.map((point): Mark => ({ point, kind: 'dot' })),
 ]
+
+/** Земля обеих сторон. Названы куски: доска поделена вся, и большое поле тоже чьё-то. */
+const landOf = (board: Board, parts?: Diagram['parts']): Territory =>
+  parts ? { ...score(board, [], 0).territory, sums: partSums(board, parts) } : enclosedLand(board)
 
 export class TableController {
   board = new Board(9)
@@ -103,7 +108,7 @@ export class TableController {
   lay(diagram: Diagram): void {
     this.setView(diagram.part || diagram.window ? crop(diagram) : wholeBoard(diagram.size))
     this.show(Board.from(diagram))
-    if (diagram.territory) this.territory(enclosedLand(this.board))
+    if (diagram.territory) this.territory(landOf(this.board, diagram.parts))
     this.marks(marksOf(diagram))
   }
   show(board: Board, last: Point | null = null): void {

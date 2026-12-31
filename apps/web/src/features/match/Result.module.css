@@ -62,7 +62,6 @@
   background: var(--paper2);
   line-height: 1.25;
   text-align: left;
-  box-shadow: 0 var(--lift-4) 0 var(--line);
 }
 
 @media (hover: hover) {

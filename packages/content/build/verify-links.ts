@@ -1,6 +1,7 @@
 // Всё, на что ссылаются тропа, темы, сюжет и учебник, должно существовать.
 import { articleOf } from '../src/book.ts'
 import type { Manual, Note } from '../src/book-types.ts'
+import { lifeByName } from '../src/life.ts'
 import { lessons, positions, problems, program } from '../src/lessons.ts'
 import { findLesson } from '../src/lessons.ts'
 import { lessonSteps, problemSteps, refOf } from '../src/steps.ts'
@@ -67,7 +68,14 @@ function verifyTasks(need: Need): void {
       need(ids.indexOf(refOf(name).lesson) <= at, `подборка ${id}: задача ${name} раньше своего урока`)
     }
   }
-  route.forEach((step, at) => step.kind === 'tasks' && check(step.id, step.tasks, at))
+  route.forEach((step, at) => step.kind === 'tasks' && !step.practice && check(step.id, step.tasks, at))
+  const practices = route.flatMap((step) => (step.kind === 'tasks' && step.practice ? [step] : []))
+  for (const { id, tasks } of practices) {
+    need(tasks.length >= 3 && tasks.length <= 7, `практика ${id}: задач ${tasks.length}, а нужно от 3 до 7`)
+    each(tasks, lifeByName, need, `практика ${id}: в сборниках нет задачи`)
+  }
+  const given = practices.flatMap(({ tasks }) => tasks)
+  each(given, (name) => given.indexOf(name) === given.lastIndexOf(name), need, 'в практике дважды стоит')
   const sets = districts.flatMap(({ branches }) =>
     branches.flatMap(({ at, stops }) => stops.flatMap((stop) => ('set' in stop ? [{ at, ...stop }] : []))),
   )

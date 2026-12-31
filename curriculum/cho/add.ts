@@ -1,0 +1,34 @@
+// Кладёт в сборник то, что нашёл find.ts: node curriculum/cho/add.ts 201-500
+// Каких номеров нет, на месте тех в сборнике заглушки.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import type { Outcome } from './find.ts'
+import type { Packed, Source } from './solve.ts'
+
+const here = (name: string) => new URL(name, import.meta.url)
+const SOURCES = here('problems.json')
+const DATA = '../../packages/content/src/data/'
+const read = <T>(file: URL) => JSON.parse(readFileSync(file, 'utf8')) as T
+const lines = (list: readonly unknown[], indent = '') =>
+  `[\n${list.map((one) => indent + JSON.stringify(one)).join(',\n')}\n]\n`
+const byNumber = <T extends { n: number }>(old: readonly T[], added: readonly T[]) =>
+  [...new Map([...old, ...added].map((one) => [one.n, one])).values()].sort((a, b) => a.n - b.n)
+
+/** Записанный ответ белых на настоящей доске невозможен: так говорит tests/unit/life.test.ts. */
+const BROKEN = new Set([224, 261, 331, 394, 427])
+
+const [from, to] = process.argv[2]!.split('-').map(Number) as [number, number]
+const LOG = '.work/cho-found.jsonl'
+const outcomes = (existsSync(LOG) ? readFileSync(LOG, 'utf8').trim().split('\n') : []).map((line) => JSON.parse(line) as Outcome)
+const found = outcomes.flatMap((one) => ('source' in one && !BROKEN.has(one.n) && one.n >= from && one.n <= to ? [one] : []))
+
+const sources = byNumber(read<Source[]>(SOURCES), found.map(({ source }) => source))
+writeFileSync(SOURCES, lines(sources, '  '))
+const answers = byNumber(read<Packed[]>(here(`${DATA}cho-answers.json`)), found.map(({ answer }) => answer))
+writeFileSync(here(`${DATA}cho-answers.json`), lines(answers))
+const own = new Map(sources.map((source) => [source.n, source]))
+const problems = answers.map(({ n, worth, hint }) => {
+  const { tune: _, ...source } = own.get(n)!
+  return { ...source, worth, hint }
+})
+writeFileSync(here(`${DATA}cho-problems.json`), lines(problems))
+console.log(`Добавлено ${found.length}, всего ${answers.length}`)

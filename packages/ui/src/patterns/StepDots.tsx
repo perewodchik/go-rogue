@@ -8,11 +8,16 @@ export interface StepDotsProps {
   at: number
   count: number
   className?: string
+  /** Всегда в одну строку: сколько бы ни было шагов, кружки уменьшаются. */
+  oneLine?: boolean
   /** По кружкам ходят. reach: самый дальний шаг, до которого дошли, дальше него нажать нельзя. */
   walk?: { reach: number; labelOf(step: number): string; go(step: number): void }
 }
 
-export function StepDots({ label, at, count, className, walk }: StepDotsProps) {
+/** Больше стольких в одну строку встают только мелкие. Нажимаемые не мельчим: в них попадают пальцем. */
+const FIT = 12
+
+export function StepDots({ label, at, count, className, oneLine, walk }: StepDotsProps) {
   const reach = walk?.reach ?? at
   const look = (i: number) => {
     if (i === at) return styles['now']
@@ -20,7 +25,16 @@ export function StepDots({ label, at, count, className, walk }: StepDotsProps) {
     return i === reach ? styles['open'] : undefined
   }
   return (
-    <div className={cx(styles['steps'], className)} role={walk ? 'group' : 'img'} aria-label={label}>
+    <div
+      className={cx(
+        styles['steps'],
+        count > FIT && !walk && styles['many'],
+        oneLine && styles['line'],
+        className,
+      )}
+      role={walk ? 'group' : 'img'}
+      aria-label={label}
+    >
       {Array.from({ length: count }, (_, i) =>
         walk && i <= reach && i !== at ? (
           <button

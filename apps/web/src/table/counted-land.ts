@@ -1,5 +1,14 @@
 import type { Territory } from '@tropa/board'
-import { type Block, blocksOf, type Board, type Color, coordsOf, type Counting, type Point } from '@tropa/go'
+import {
+  type Block,
+  blocksOf,
+  type Board,
+  type Color,
+  coordsOf,
+  type Counting,
+  type Point,
+  score,
+} from '@tropa/go'
 
 /** Земля обеих сторон кусками: в каждом стоит, сколько в нём очков. Мёртвые камни уже сняты. */
 export function countedLand(board: Board, counting: Counting): Territory {
@@ -14,6 +23,13 @@ export function countedLand(board: Board, counting: Counting): Territory {
       count: block.points.length,
     })),
   }
+}
+
+/** Числа в кусках, на которые урок режет землю. */
+export function partSums(board: Board, parts: Record<Point, number>): NonNullable<Territory['sums']> {
+  const land = score(board, [], 0).territory
+  const colorAt = (point: Point): Color => board.at(point) ?? (land.B.includes(point) ? 'B' : 'W')
+  return Object.entries(parts).map(([point, count]) => ({ point, color: colorAt(point), count }))
 }
 
 /** Пункт для числа: ближе к середине куска и, если есть куда, не на камне. */

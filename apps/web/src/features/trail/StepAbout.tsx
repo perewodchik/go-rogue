@@ -1,7 +1,7 @@
 import { findLesson, people, type PersonId, stories } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx, Portrait } from '@tropa/ui'
-import { faceOf, type RouteStep, stepTitle } from '../../model/index.ts'
+import { EXAM, faceOf, type RouteStep, stepTitle } from '../../model/index.ts'
 import { tasksText } from './texts.ts'
 import styles from './StepAbout.module.css'
 
@@ -18,12 +18,17 @@ export function StepAbout({ step }: { step: RouteStep }) {
       </>
     )
   }
+  if (step.kind === 'tasks' && step.exam) return <ExamAbout title={step.title} />
   if (step.kind === 'tasks')
     return (
       <>
         <h3>{t(step.title)}</h3>
         <p className={styles['small']}>{tasksText(step.tasks.length, i18n)}</p>
-        <p>{t('К этому месту такое уже надо решать. Ошибётесь, задача вернётся в конце.')}</p>
+        <p>
+          {step.practice
+            ? t('Новые задачи на то, что уже прошли. Белые отвечают на каждый ход.')
+            : t('К этому месту такое уже надо решать. Ошибётесь, задача вернётся в конце.')}
+        </p>
       </>
     )
   if (step.kind === 'story')
@@ -55,3 +60,20 @@ export function StepAbout({ step }: { step: RouteStep }) {
   )
 }
 const castOf = (story: string): PersonId[] => [...new Set(stories[story]!.lines.map(({ who }) => who))]
+
+function ExamAbout({ title }: { title: string }) {
+  const { t } = useI18n()
+  const { tasks, theory, pass } = EXAM
+  return (
+    <>
+      <h3>{t(title)}</h3>
+      <p className={styles['small']}>{t('{a} задач и {b} вопроса', { a: tasks, b: theory })}</p>
+      <p>
+        {t('Темы не называем, в зачёт идёт первый ответ. Нужно {a} задач и {b} вопроса.', {
+          a: pass.tasks,
+          b: pass.theory,
+        })}
+      </p>
+    </>
+  )
+}

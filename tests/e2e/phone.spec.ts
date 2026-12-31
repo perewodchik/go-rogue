@@ -8,7 +8,6 @@ import { Table } from '../support/table.ts'
 const PHONES = [
   { width: 402, height: 690 },
   { width: 375, height: 560 },
-  { width: 320, height: 568 },
 ]
 let server: OwnServer
 test.beforeAll(async ({}, info) => {

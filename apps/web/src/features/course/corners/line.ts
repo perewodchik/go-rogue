@@ -63,6 +63,7 @@ export interface Part {
 }
 interface Source {
   article?: string
+  /** Короткое имя и, если речь о главе, страницы: 'attack 4–18'. */
   book?: string
   /** Не статья и не книга: программа. */
   name?: string

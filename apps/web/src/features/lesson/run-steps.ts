@@ -1,5 +1,6 @@
 import { dropMistake } from '../../model/index.ts'
 import { choose, clearDead } from './questions.ts'
+import { nameScore } from './name-score.tsx'
 import { revisit } from './revisit.ts'
 import { show } from './show.tsx'
 import { solve } from './solve.tsx'
@@ -19,6 +20,7 @@ interface Memory {
 function runStep(step: Step, context: StepContext): Promise<StepResult> {
   if (step.kind === 'show') return show(step, context)
   if (step.kind === 'solve') return solve(step, context)
+  if (step.kind === 'count') return nameScore(step, context)
   return step.kind === 'choice' ? choose(step, context) : clearDead(step, context)
 }
 

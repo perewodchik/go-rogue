@@ -3,10 +3,10 @@
 import { type LifeAnswer, lifeAnswer, lifeMoves, type LifeProblem, type LifeTurn } from '@tropa/content'
 import { type Move, type Point, replay } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
-import type { Choice, Desk, SheetContent } from '../../table/index.ts'
+import type { ReactNode } from 'react'
+import { type Choice, type Desk, marksOf, type SheetContent } from '../../table/index.ts'
 import { Corner, type Help } from './Corner.tsx'
 import { diagramOf } from './diagram.ts'
-import { SetProgress } from './SetProgress.tsx'
 import { goalText, hintText, KO_MASTER, lostText, mentorOf, missedText, solvedText } from './words.ts'
 
 /** Столько белые думают перед ответом: видно, что это их ход, а не часть вашего. */
@@ -15,7 +15,7 @@ const REPLY = 380
 /** После стольких неудачных попыток предлагают подсказку, а за ней и решение. */
 const PATIENCE = 5
 /** Сколько раз ошиблись в задаче. Помнит, пока открыта страница: можно уйти к соседней и вернуться. */
-const misses = new Map<number, number>()
+const misses = new Map<LifeProblem, number>()
 
 /** Что вышло из хода. isAside: он в стороне от боя, такой ответ заранее не посчитан. */
 type Played = LifeAnswer & { isAside?: true }
@@ -26,12 +26,19 @@ interface Stop {
   count: number
 }
 
+/** Чем лист задачи отличается в сборнике и в практике на тропе. */
+export interface Frame {
+  /** Справа от имени: номер задачи. */
+  number: ReactNode
+  /** Под последним словом: сколько решено. */
+  foot(): ReactNode
+}
+
 export class LifeTable {
   private readonly desk: Desk
   private readonly problem: LifeProblem
   private readonly turns: readonly LifeTurn[]
-  /** Перейти к другой задаче. */
-  private readonly onPick: (n: number) => void
+  private readonly frame: Frame
   private moves: Move[] = []
   /** Последнее положение, где всё ещё верно. */
   private safe: Stop = { at: 0, count: 0 }
@@ -41,11 +48,11 @@ export class LifeTable {
   /** Решили сами: готового решения не смотрели. Ошибки до этого не в счёт. */
   isOwn = true
 
-  constructor(desk: Desk, problem: LifeProblem, turns: readonly LifeTurn[], onPick: (n: number) => void) {
+  constructor(desk: Desk, problem: LifeProblem, turns: readonly LifeTurn[], frame: Frame) {
     this.desk = desk
     this.problem = problem
     this.turns = turns
-    this.onPick = onPick
+    this.frame = frame
   }
 
   /** Решает до конца. Возвращает последний ответ: по нему видно, чем кончилось. */
@@ -102,7 +109,7 @@ export class LifeTable {
     const answer = this.answerTo(point)
     if (!answer.good && !this.isLost) {
       this.isLost = true
-      misses.set(this.problem.n, (misses.get(this.problem.n) ?? 0) + 1)
+      misses.set(this.problem, (misses.get(this.problem) ?? 0) + 1)
     }
     await table.put(point, 'B')
     this.moves.push({ color: 'B', point })
@@ -157,7 +164,9 @@ export class LifeTable {
     this.isLost = false
     this.moves = this.moves.slice(0, count)
     const last = this.moves.findLast(({ point }) => point)?.point ?? null
-    this.desk.table.show(replay(diagramOf(this.problem), this.moves), last)
+    const diagram = diagramOf(this.problem)
+    this.desk.table.show(replay(diagram, this.moves), last)
+    if (!count) this.desk.table.marks(marksOf(diagram))
   }
 
   /** Показывает решение с последнего верного места. */
@@ -195,13 +204,17 @@ export class LifeTable {
 
   /** isOver: помощь уже ни к чему, справа от имени только номер. */
   private head(isOver = false): SheetContent {
-    const { n } = this.problem
-    const isStuck = !isOver && (misses.get(n) ?? 0) >= PATIENCE
+    const { problem } = this
+    const isStuck = !isOver && (misses.get(problem) ?? 0) >= PATIENCE
     const help: Help | null = isStuck ? (this.isHinted ? 'show' : 'hint') : null
     return {
-      mentor: { who: mentorOf(this.problem) },
-      top: <Corner n={n} help={help} onHelp={(help) => this.desk.choose(help)} onPick={this.onPick} />,
-      title: goalText(this.problem),
+      mentor: { who: mentorOf(problem) },
+      top: (
+        <Corner help={help} onHelp={(help) => this.desk.choose(help)}>
+          {this.frame.number}
+        </Corner>
+      ),
+      title: goalText(problem),
       pinned: true,
     }
   }
@@ -224,18 +237,17 @@ export class LifeTable {
   }
 
   /** Решено: последнее слово и дорога дальше. */
-  tellSolved(answer: LifeAnswer, go: string): Promise<Choice> {
+  tellSolved(answer: LifeAnswer, go: string, alt?: string): Promise<Choice> {
     const { t } = i18n.now
     const { title, note } = solvedText(this.problem, answer)
     const isKo = answer.end === 'ko'
-    misses.delete(this.problem.n)
+    misses.delete(this.problem)
     return this.desk.ask({
       ...this.head(true),
       ...(isKo && { mentor: { who: KO_MASTER } }),
       ...{ title: this.isOwn ? title : t('Теперь попробуйте сами'), note, go, tone: 'ok', onward: true },
-      foot: () => <SetProgress at={this.problem.n} />,
-      // Посмотрели решение: задача не засчитана, пока не повторят сами.
-      ...(!this.isOwn && { alt: t('Ещё раз') }),
+      foot: this.frame.foot,
+      ...(alt && { alt }),
     })
   }
 }

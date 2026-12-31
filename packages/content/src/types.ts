@@ -1,4 +1,4 @@
-import type { Color, Point } from '@tropa/go'
+import type { Color, Counting, Point } from '@tropa/go'
 
 /** Ход одной строкой: 'Bcd' чёрные в cd, 'W--' белые пасуют. */
 export type MoveText = `${Color}${string}`
@@ -24,6 +24,8 @@ export interface Diagram {
   fragment?: true
   /** Показать территорию цветом. */
   territory?: true
+  /** Из чего складывается счёт: число стоит на пункте и относится к куску вокруг него. */
+  parts?: Record<Point, number>
   /** Показать только кусок доски вокруг камней, а не всю. */
   part?: true
   /** Показать только этот кусок доски, края включены: слева, сверху, справа, снизу. */
@@ -42,6 +44,25 @@ export interface Check {
   /** Другие верные продолжения до поворота диаграммы. */
   alternatives?: MoveText[][]
   goal: string
+}
+
+/** Чего нет, решает размер доски: 9×9 считают по площади, доски побольше по территории. */
+export interface CountTask {
+  counting?: Counting
+  /** Спросить только об одной стороне. Нет: об обеих. */
+  side?: Color
+  /** Спросить разницу: на сколько очков эта сторона впереди без коми. */
+  lead?: Color
+  /** На сколько можно ошибиться. */
+  spare?: number
+  /** Мёртвые камни ещё стоят: их снимут вместе с ответом. */
+  dead?: Point[]
+  /** Нет: партия окончена, назвать счёт. */
+  task?: string
+  /** Что нужно знать до подсчёта: стоит под вопросом. */
+  given?: string
+  /** Как это считают быстрее. */
+  explanation?: string
 }
 
 /** Шаг, придуманный для приложения. */
@@ -68,6 +89,8 @@ export type Extra =
       explanation: string
     }
   | { kind: 'dead'; position: Diagram; dead: Point[]; question: string; explanation: string }
+  /** Назвать счёт. Пленники и коми лежат в position.count, куски для подсказки в position.parts. */
+  | ({ kind: 'count'; position: Diagram } & CountTask)
 
 export interface Lesson {
   id: string
@@ -114,7 +137,6 @@ export interface PlayPosition {
 export interface Stage {
   number: number
   title: string
-  exam: string
   kyu: string
   sections: { title: string; lessons: { id: string; title: string; ready: boolean }[] }[]
 }
@@ -145,3 +167,4 @@ export type LessonStep =
   | SolveStep
   | (StepBase & Omit<Extract<Extra, { kind: 'choice' }>, 'position'>)
   | (StepBase & Omit<Extract<Extra, { kind: 'dead' }>, 'position'>)
+  | (StepBase & { kind: 'count' } & CountTask)

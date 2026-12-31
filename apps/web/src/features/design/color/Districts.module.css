@@ -12,9 +12,7 @@
   color: var(--ink);
   text-align: left;
   overflow: clip;
-  box-shadow:
-    0 0 0 var(--ring-2) var(--line),
-    0 var(--lift-7) 0 var(--ring-2) var(--edge);
+  box-shadow: 0 0 0 var(--ring-2) var(--line);
 }
 
 .days svg {
@@ -45,9 +43,7 @@
 }
 
 .days button[aria-checked='true'] {
-  box-shadow:
-    0 0 0 var(--ring-4) var(--accent),
-    0 var(--lift-5) 0 var(--ring-4) var(--accent-2);
+  box-shadow: 0 0 0 var(--ring-4) var(--accent);
 }
 
 @media (max-width: 980px) {

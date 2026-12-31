@@ -5,7 +5,7 @@ import { collected } from './collection.ts'
 import type { Drawing } from './sources.ts'
 
 export function readDrawing(drawing: Drawing): Diagram {
-  const { text = '', problem, rows = [], size = rows.length, moves = [], territory } = drawing
+  const { text = '', problem, rows = [], size = rows.length, moves = [], territory, parts, count } = drawing
   if (problem) {
     const { size, black, white } = collected(problem)
     return { text, size, black, white, moves, labels: {}, marks: [] }
@@ -13,6 +13,8 @@ export function readDrawing(drawing: Drawing): Diagram {
   if (!size) throw new Error(`«${text}»: нет ни доски, ни размера`)
   const diagram: Diagram = { text, size, black: [], white: [], moves, labels: {}, marks: [] }
   if (territory) diagram.territory = true
+  if (parts) diagram.parts = parts
+  if (count) diagram.count = count
   rows.forEach((row, y) => {
     if (row.length !== size)
       throw new Error(`«${text}»: в строке ${y + 1} пунктов ${row.length}, а не ${size}`)

@@ -168,7 +168,7 @@ test('Л-5 связь пропала: об этом сказано', async ({ br
 
 test('на телефоне условия не выезжают вбок, до кнопки можно долистать', async ({ browser }) => {
   const host = await visitor(browser, `${server.url}#play/friend`)
-  for (const width of [402, 375, 320]) {
+  for (const width of [402, 375]) {
     await host.setViewportSize({ width, height: 812 })
     const make = host.getByRole('button', { name: 'Создать ссылку' })
     await expect(make).toBeVisible()

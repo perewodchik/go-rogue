@@ -27,17 +27,15 @@ export const lessonNames = (): Map<string, { title: string; skill: string }> =>
 function readLine(line: string, stages: Stage[], ready: Set<string>): void {
   const heading = /^## (\d)\. (.+)/.exec(line)
   if (heading) {
-    stages.push({ number: Number(heading[1]), title: heading[2]!, exam: '', kyu: '', sections: [] })
+    stages.push({ number: Number(heading[1]), title: heading[2]!, kyu: '', sections: [] })
     return
   }
   const stage = stages.at(-1)
   if (!stage) return
   const kyu = /^(\d+–\d+ кю)\./.exec(line)
-  const exam = /^\*\*Экзамен:\*\* (.+)/.exec(line)
   const section = /^### (.+)/.exec(line)
   const lesson = ROW.exec(line)
   if (kyu) stage.kyu = kyu[1]!
-  else if (exam) stage.exam = exam[1]!
   else if (section) stage.sections.push({ title: section[1]!, lessons: [] })
   else if (lesson) {
     const [, id, title] = lesson as unknown as [string, string, string]

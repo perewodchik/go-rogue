@@ -1,0 +1,7 @@
+[
+{"n":1,"goal":"live","black":"ba bb cc cf da db dc ec fc ga gb hb","white":"ab bc be cd dd eb ed fb fd gc ha hd ia ib ic","worth":4,"hint":"outside","target":"ga gb hb","source":"https://senseis.xmp.net/?TsumegoFromGames11"},
+{"n":2,"goal":"live","black":"ad ba bb be cc cd","white":"af bf cb ce cf db dc dd","worth":4,"hint":"swap","source":"https://senseis.xmp.net/?TsumegoFromGames23"},
+{"n":3,"goal":"kill","black":"ad ae be ce df ea eb ec ed ee","white":"bb bd cd da db dc dd","worth":4,"hint":"swap","source":"https://senseis.xmp.net/?TsumegoFromGames125"},
+{"n":4,"goal":"live","black":"bb bd cd ce da db dc dd","white":"ad af bc cc cf de dg ea eb ec ed ee","worth":4,"hint":"swap","source":"https://senseis.xmp.net/?TsumegoFromGames13"},
+{"n":5,"goal":"kill","black":"bc bd cd dd ed fc ga gb gc","white":"bb cc db dc ec fa fb","worth":1,"hint":"swap","target":"cc db dc ec","source":"https://senseis.xmp.net/?TsumegoFromGames146"}
+]

@@ -74,7 +74,7 @@ const Nest = () => (
 
 function Thickness() {
   return (
-    <Section name="Толщина" about="Ровная полоска снизу, как у камня на доске. Чем крупнее вещь, тем она толще.">
+    <Section name="Толщина" about="Полоска снизу есть только у кнопок и камней тропы: при нажатии они уходят вниз.">
       <ul className={styles['slabs']}>
         {tokens('lift').map(({ name, value, note }) => (
           <li key={name}>
@@ -100,7 +100,7 @@ function Thickness() {
         good={<Button variant="primary">Сесть за доску</Button>}
         bad={<span className={styles['blurred']}>Сесть за доску</span>}
       >
-        {['Полоска без размытия: вещь лежит на столе', 'Размытая тень: вещь висит в воздухе']}
+        {['Полоска без размытия: кнопку можно продавить', 'Размытая тень: вещь висит в воздухе']}
       </Rule>
     </Section>
   )

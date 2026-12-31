@@ -54,23 +54,6 @@
 }
 .about {
   font-weight: 800;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--s-12);
-}
-.about > i {
-  width: 6px;
-  height: 6px;
-  border-radius: var(--r-round);
-  background: currentColor;
-  opacity: 0.45;
-}
-/* Процент под названием только на телефоне: на компьютере хватает кольца у дороги. */
-@media (min-width: 761px) {
-  .about > :not(:first-child) {
-    display: none;
-  }
 }
 .flying {
   background: none;

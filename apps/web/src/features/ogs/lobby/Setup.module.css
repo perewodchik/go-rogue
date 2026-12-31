@@ -1,7 +1,6 @@
 .card {
   border-radius: var(--r-28);
   background: var(--paper);
-  box-shadow: 0 var(--lift-7) 0 var(--edge);
 }
 
 .head {

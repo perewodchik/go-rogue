@@ -1,6 +1,7 @@
 import { useI18n } from '@tropa/i18n'
-import { Card, Field, Portrait } from '@tropa/ui'
-import { useState } from 'react'
+import { Card, Field, Icon, Portrait } from '@tropa/ui'
+import { useId, useRef, useState } from 'react'
+import { type HeroId } from '@tropa/content'
 import { faceOf, heroIds, NO_NAME, setHero, useSaved } from '../../../model/index.ts'
 import styles from './Settings.module.css'
 
@@ -25,20 +26,50 @@ export function HeroForm() {
         onBlur={keep}
         onKeyDown={({ key }) => key === 'Enter' && keep()}
       />
-      <div className={styles['faces']} role="radiogroup" aria-label={t('Портрет')}>
+      <FacePicker face={hero.face} />
+    </Card>
+  )
+}
+
+/** Виден текущий портрет, остальные под ним. Выбрали: список закрылся. */
+function FacePicker({ face }: { face: HeroId }) {
+  const { t } = useI18n()
+  const [isOpen, setOpen] = useState(false)
+  const opener = useRef<HTMLButtonElement>(null)
+  const list = useId()
+  const pick = (id: HeroId) => {
+    setHero({ face: id })
+    setOpen(false)
+    opener.current?.focus()
+  }
+  return (
+    <>
+      <button
+        ref={opener}
+        type="button"
+        className={styles['current']}
+        aria-expanded={isOpen}
+        aria-controls={list}
+        onClick={() => setOpen(!isOpen)}
+      >
+        <Portrait {...faceOf(face)} className={styles['face']} />
+        <span>{t('Портрет')}</span>
+        <Icon name="next" />
+      </button>
+      <div id={list} hidden={!isOpen} className={styles['faces']} role="radiogroup" aria-label={t('Портрет')}>
         {heroIds.map((id, i) => (
           <button
             key={id}
             type="button"
             role="radio"
-            aria-checked={id === hero.face}
+            aria-checked={id === face}
             aria-label={t('Портрет {k}', { k: i + 1 })}
-            onClick={() => setHero({ face: id })}
+            onClick={() => pick(id)}
           >
             <Portrait {...faceOf(id)} className={styles['face']} />
           </button>
         ))}
       </div>
-    </Card>
+    </>
   )
 }

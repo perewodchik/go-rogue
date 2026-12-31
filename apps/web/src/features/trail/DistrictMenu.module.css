@@ -22,9 +22,8 @@
   border-radius: var(--r-round);
   background: var(--paper);
   color: var(--ink);
-  /* Середина значка вместе с толщиной на середине букв, между заглавными и строчными. */
-  vertical-align: calc(0.04em + 2px);
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
+  /* Середина значка на середине букв, между заглавными и строчными. */
+  vertical-align: 0.04em;
   transition:
     background var(--time-hover),
     color var(--time-hover);
@@ -39,57 +38,16 @@
 .menu.open h1 i {
   background: var(--accent);
   color: var(--accent-ink);
-  box-shadow: 0 var(--lift-4) 0 var(--accent-2);
 }
 /* Наведение только у мыши: на телефоне цвет оставался и после закрытия списка. */
 @media (hover: hover) {
   .menu h1 button:hover i {
     background: var(--accent);
     color: var(--accent-ink);
-    box-shadow: 0 var(--lift-4) 0 var(--accent-2);
   }
-}
-.menu h1 button:active i {
-  transform: translateY(2px);
 }
 .menu.open h1 svg {
   transform: rotate(-90deg);
-}
-/* Процент под названием, по нажатию сводка главы. Она посередине страницы, а не кнопки. */
-.chapter > button {
-  display: flex;
-  align-items: center;
-  gap: var(--s-8);
-  /* Попасть пальцем легче, а строка выше не становится. */
-  margin: calc(-1 * var(--s-10)) 0;
-  padding: var(--s-10) 0;
-  color: inherit;
-  font: inherit;
-  text-shadow: inherit;
-  white-space: nowrap;
-  border-radius: var(--r-12);
-}
-.chapter > button svg {
-  width: 13px;
-  height: 13px;
-  transform: rotate(90deg);
-  transition: transform var(--time-move);
-}
-.chapter.open > button svg {
-  transform: rotate(-90deg);
-}
-.chapter > button b {
-  padding: 0 var(--s-8);
-  border-radius: var(--r-12);
-  background: var(--paper);
-  color: var(--ink);
-  text-shadow: none;
-}
-@media (hover: hover) {
-  .chapter > button:hover b {
-    background: var(--accent);
-    color: var(--accent-ink);
-  }
 }
 .list {
   position: absolute;
@@ -109,13 +67,9 @@
   color: var(--ink);
   text-align: left;
   text-shadow: none;
-  box-shadow: 0 var(--lift-7) 0 var(--edge);
   animation: unfold var(--time-move) cubic-bezier(0.3, 1.5, 0.5, 1);
 }
-/* Сводка в шапке ближе к своей кнопке. У ворот она раскрывается вверх: внизу кончается страница. */
-.chapter .list {
-  top: calc(100% + var(--s-16));
-}
+/* У ворот сводка раскрывается вверх: внизу кончается страница. */
 .badge .list {
   top: auto;
   bottom: calc(100% + var(--s-16));
@@ -143,7 +97,6 @@
   color: var(--ink);
   font: 800 var(--t-body) / 1 var(--font-text);
   white-space: nowrap;
-  box-shadow: 0 var(--lift-5) 0 var(--edge);
   transition: transform var(--time-hover);
 }
 .badge > button > b {

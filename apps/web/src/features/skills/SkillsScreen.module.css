@@ -19,7 +19,6 @@
 .group {
   border-radius: var(--r-24);
   background: var(--paper);
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
   padding: var(--s-20) var(--s-14) var(--s-14);
 }
 

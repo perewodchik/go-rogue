@@ -10,13 +10,17 @@ export interface Diagram {
   who?: 'B' | 'W' | 0
 }
 export interface LessonStep {
-  kind: 'show' | 'solve' | 'choice' | 'dead'
+  kind: 'show' | 'solve' | 'choice' | 'dead' | 'count'
   d: Diagram
   alt?: string[][]
   opts?: string[]
   right?: number
   play?: string[]
   dead?: string[]
+  /** Очки тех, о ком спросили, без коми. */
+  score?: { B?: number; W?: number }
+  /** Вместо очков спросили разницу. */
+  isLead?: boolean
 }
 /** Верхний левый пункт видимой части доски. */
 export interface View {
@@ -41,6 +45,9 @@ export function asShown(step: content.LessonStep): LessonStep {
   const d = { n: size, b: black, w: white, v: step.kind === 'solve' ? step.line : moves }
   if (step.kind === 'solve') return { kind: 'solve', d: { ...d, who: step.answers } }
   if (step.kind === 'choice') return { kind: 'choice', d, opts: step.options, right: step.right }
+  if (step.kind === 'count') {
+    return { kind: 'count', d, score: content.askedPoints(step), isLead: !!step.lead }
+  }
   if (step.kind === 'dead') return { kind: 'dead', d, dead: step.dead }
   return { kind: 'show', d }
 }

@@ -1,5 +1,5 @@
 // Позицию доигрывают: на каждый ход соперник отвечает по дереву, которое посчитал перебор.
-import { lifeAnswer } from '@tropa/content'
+import { lifeAnswer, type LifeTurn } from '@tropa/content'
 import type { Point } from '@tropa/go'
 import { useEffect, useMemo, useState } from 'react'
 import { framesOf, nameOf, turnAfter } from '../positions.ts'
@@ -21,15 +21,30 @@ interface Reply {
 }
 const START = { moves: '', node: 0, outcome: 'play' as Outcome }
 
+/** Доска и дерево ответов к ней. Дерево посчитано на неповёрнутой доске. */
+interface Table {
+  setup: string
+  /** Нет: ход здесь не нужен. */
+  turns: LifeTurn[] | undefined
+  /** Пункт с доски ученика в дерево и обратно, ходом с координатами. */
+  toTree(point: Point): Point
+  toBoard(point: Point): string
+}
 export function usePlay(task: Prove) {
-  const position = positionOf(task)
   const setup = useMemo(() => boardOf(task, task.side), [task])
+  return useTree({
+    setup,
+    turns: positionOf(task).turns,
+    toTree: (point) => pointBack(task, point),
+    toBoard: (point) => movesOn(task, point),
+  })
+}
+
+export function useTree({ setup, turns, toTree, toBoard }: Table) {
   const [game, setGame] = useState(START)
   const [reply, setReply] = useState<Reply | null>(null)
   const [misses, setMisses] = useState(0)
   const { moves, node, outcome } = game
-  // Дерево есть только там, где ход и правда нужен.
-  const { turns } = position
   useEffect(() => {
     if (!reply) return
     const timer = setTimeout(() => {
@@ -53,11 +68,11 @@ export function usePlay(task: Prove) {
       setMisses(misses + 1)
       return setGame({ moves: name, node, outcome: 'idler' })
     }
-    const answer = lifeAnswer(turns[node]!, pointBack(task, picked as Point))
+    const answer = lifeAnswer(turns[node]!, toTree(picked as Point))
     if (!answer.good) setMisses(misses + 1)
     setGame({ ...game, moves: `${moves} ${name}`.trim() })
     setReply({
-      ...(answer.reply && { move: movesOn(task, answer.reply) }),
+      ...(answer.reply && { move: toBoard(answer.reply) }),
       next: answer.next ?? node,
       outcome: !answer.end ? 'play' : answer.good ? 'won' : 'lost',
     })

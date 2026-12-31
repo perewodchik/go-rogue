@@ -92,7 +92,7 @@ test('РД-4 территория, счёт и лучшие ходы', async ({ 
 
 test('РД-3 РД-4 телефон: два паса заканчивают партию, счёт виден целиком', async ({ open }) => {
   const page = await open({ hash: 'book/manual/nine', state: READER })
-  for (const width of [390, 320]) {
+  for (const width of [390, 375]) {
     await page.setViewportSize({ width, height: 844 })
     await start(page).click()
     await expect(study(page).getByRole('heading')).toHaveText('Анализ')

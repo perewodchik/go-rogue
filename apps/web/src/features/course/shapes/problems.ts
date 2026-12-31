@@ -1,7 +1,7 @@
 // Задачи Чо Чикуна к занятиям: в позиции или после первых ходов видна форма из занятия.
 // Номера как в книге «Энциклопедия жизни и смерти», часть 1, там их 900. Сборник растёт:
 // задача, которой в нём ещё нет, сама станет ссылкой, когда появится.
-import { lifeProblems } from '@tropa/content'
+import { lifeBooks } from '@tropa/content'
 
 export interface ProblemGroup {
   /** Название формы. */
@@ -38,7 +38,7 @@ export const PROBLEMS: Record<string, readonly ProblemGroup[]> = {
   ],
 }
 
-const ready = new Set(lifeProblems.map(({ n }) => n))
+const ready = new Set(lifeBooks.cho.map(({ n }) => n))
 export const isReady = (n: number): boolean => ready.has(n)
 
 /** Занятие, из которого ушли решать задачу: вернувшись, попадают на тот же шаг. */

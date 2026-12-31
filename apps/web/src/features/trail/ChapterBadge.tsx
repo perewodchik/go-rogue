@@ -9,38 +9,23 @@ import type { RoadLayout } from './layout/types.ts'
 import { spot } from './spot.ts'
 import { usePopover } from './use-popover.ts'
 
-interface ChapterMenuProps {
+interface ChapterBadgeProps {
   here: District
   state: Saved
+  layout: RoadLayout
 }
-/** Какая часть главы пройдена, на телефоне под её названием. Под кнопкой сводка: что ещё осталось. */
-export function ChapterMenu(props: ChapterMenuProps) {
-  return <Fold {...props} />
-}
-
-/** То же в конце главы: кольцо рядом с дорогой. Сводка раскрывается вверх, посередине, как ворота. */
-export function ChapterBadge({ layout, ...props }: ChapterMenuProps & { layout: RoadLayout }) {
-  const { badge, gate } = layout
-  const place = { ...spot(badge), '--r': `${badge.r}px`, '--mid': `${gate.x - badge.x}px` } as CSSProperties
-  return <Fold {...props} badge={{ place, r: badge.r }} />
-}
-
-interface FoldProps extends ChapterMenuProps {
-  badge?: { place: CSSProperties; r: number }
-}
-function Fold({ here, state, badge }: FoldProps) {
+/** Кольцо в конце главы: какая часть пройдена. Сводка раскрывается вверх, посередине, как ворота. */
+export function ChapterBadge({ here, state, layout }: ChapterBadgeProps) {
   const { t } = useI18n()
   const { isOpen, root, id, button } = usePopover()
+  const { badge, gate } = layout
+  const place = { ...spot(badge), '--r': `${badge.r}px`, '--mid': `${gate.x - badge.x}px` } as CSSProperties
   const percent = chapterPercent(chapterRows(state, here))
   return (
-    <div
-      ref={root}
-      className={cx(styles[badge ? 'badge' : 'chapter'], isOpen && styles['open'])}
-      style={badge?.place}
-    >
+    <div ref={root} className={cx(styles['badge'], isOpen && styles['open'])} style={place}>
       <button {...button} aria-label={t('Глава пройдена на {n} %', { n: percent })}>
-        {badge && <Ring r={badge.r} percent={percent} />}
-        {badge && percent === 100 ? (
+        <Ring r={badge.r} percent={percent} />
+        {percent === 100 ? (
           <Icon name="passed" />
         ) : (
           <>

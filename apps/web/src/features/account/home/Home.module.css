@@ -91,6 +91,11 @@
 }
 
 @media (max-width: 760px) {
+  /* «Последние партии» и кнопка помещаются в одну строку. */
+  .head h2 {
+    font-size: var(--t-title-s);
+  }
+
   .strip,
   .guest {
     padding: var(--s-16);

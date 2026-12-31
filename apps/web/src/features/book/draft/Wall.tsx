@@ -11,7 +11,6 @@ import { LockedCard, NoteCard } from './NoteCard.tsx'
 import { Themed } from './Themed.tsx'
 import styles from './Wall.module.css'
 
-const LAST_CHAPTER = 7
 /** Какие главы записок свёрнуты, помнит этот браузер. */
 const FOLDED_KEY = 'tropa.notes.folded'
 const foldedNow = (): number[] => {
@@ -64,11 +63,7 @@ export function Wall({ chapters, state, back, onOpen = openBookNote }: WallProps
             <img src={artUrl(district.picture)} alt="" />
             <span>
               <b>{t(name)}</b>
-              <small>
-                {no === LAST_CHAPTER
-                  ? t('Вторая часть салона откроется после экзамена на 4 кю.')
-                  : t('Глава откроется, когда вы дойдёте до этого района.')}
-              </small>
+              <small>{t('Глава откроется, когда вы дойдёте до этого района.')}</small>
             </span>
           </li>
         ))}

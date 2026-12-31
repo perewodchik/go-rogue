@@ -27,7 +27,6 @@
   border-radius: var(--r-16);
   background: var(--paper);
   font-weight: 800;
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
 }
 
 .skip:hover {
@@ -81,7 +80,6 @@
   border-radius: var(--r-28);
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 var(--lift-7) 0 var(--edge);
   transform: translateX(-50%);
 }
 

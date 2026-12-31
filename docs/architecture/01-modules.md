@@ -97,7 +97,7 @@ lessons: Lesson[]; problems: Record<string, Problem[]>; positions: PlayPosition[
 lessonSteps(lesson): LessonStep[]; problemSteps(lesson)   // показать, решить, выбрать, снять мёртвых
 notes: Note[]; loadManual(): Promise<Manual>; manualIndex   // учебник загружается, когда его открыли
 districts; route; people; heroes; stories; rivalLines; topics; topicGroups
-lifeProblems: LifeProblem[]; loadLifeAnswers()   // сборник «Жизнь и смерть»: на каждый ход записан ответ
+lifeBooks: Record<LifeBookId, LifeProblem[]>; loadLifeAnswers(book)   // сборники на жизнь и смерть, cho и senseis: на каждый ход записан ответ
 ```
 
 `src/data/*.json` пишут руками: районы, люди, сюжет, реплики, темы. `src/data/built/*.json` собирает `npm run content` из `curriculum/` и `build/source`, руками их не правят.
@@ -173,6 +173,7 @@ type ErrorCode = 'auth' | 'taken' | 'conflict' | 'slow' | …
 | `account/` | `identity` кто вошёл, `session` вход, выход и аккаунт, `sync` отправка прогресса и слияние версий, `start` запуск | `useAccount`, `login`, `register`, `logout`, `claimGuest`, `accountReady` |
 | `player`, `friend-game` | Имя и портрет человека, запись партии с человеком | `playerName`, `setHero`, `rememberGame` |
 | `trail` | Вычисления по пути: текущий шаг, состояние шага, район, уровень | чистые функции от `progress` |
+| `exam` | Экзамен главы: какие задачи и вопросы взять, сдан ли он, отметка о печати | чистые функции, запас задач в `districts.json`, вопросы в `exams.json`, партии для счёта в `counts.json` |
 
 Событий с именами-строками нет. Кому нужно, тот подписан на хранилище.
 
@@ -264,11 +265,11 @@ stateDiagram-v2
 
 | Папка | Экран | Главное внутри | Откуда |
 |---|---|---|---|
-| `trail` | Тропа | `layout/` раскладка дороги, чистые функции от шагов и ширины; `landscape/` холмы, река, сценки; `gates/` ворота и полёт; `Road` дорога с камнями и карточкой; `NextStep`, `Journey` боковые колонки; `ChapterMenu` процент главы в шапке и кольцом у ворот, `ChapterSummary` сводка под ним; `arrival.ts` куда смотрит тропа, когда на неё пришли | `ui/trail.js`, `ui/land.js`, `ui/gate.js`, `data/scenery.js`, `ui/story.js` частично |
+| `trail` | Тропа | `layout/` раскладка дороги, чистые функции от шагов и ширины; `landscape/` холмы, река, сценки; `gates/` ворота и полёт; `Road` дорога с камнями и карточкой; `NextStep`, `Journey` боковые колонки; `ChapterBadge` процент главы кольцом у ворот, `ChapterSummary` сводка под ним; `arrival.ts` куда смотрит тропа, когда на неё пришли | `ui/trail.js`, `ui/land.js`, `ui/gate.js`, `data/scenery.js`, `ui/story.js` частично |
 | `story` | Сюжет | `story` порядок реплик и ответы, `StoryScreen` | `ui/story.js` |
-| `lesson` | Урок и задачи за столом | `show`, `solve`, `questions` виды шагов, `refute` ответ на неверный ход, `lesson`, `problems`, `mix` занятия целиком | `ui/lesson.js` |
-| `course` | Курсы внутри «Практики»: «Первые 20 ходов», «Углы» и «Живые и мёртвые формы» | `courses.ts` список курсов (новый курс это запись в нём), `corners/` курс, где варианты учат наизусть (`briefs` список занятий, `session` «Всё вместе», `lessons/` тексты с источниками), `shapes/` курс, где узнают формы (позиции и ответы считает `curriculum/shapes`), `lessons/` тексты и позиции занятий, `Theory`, `Practice`, `FigureBoard`, `CourseShelf` полка для вкладки «Практика» | новый |
-| `life` | Сборник «Жизнь и смерть» внутри «Практики» | `sets` сотни и отметки, `solve` одна задача за столом, `solve-set` задачи подряд и итог сотни, `Corner` номер со стрелками или подсказка справа от имени, `SetProgress` сколько решено, `words` реплики и подсказки, `LifePage` список, `Hundred` сотня таблицей, `LifeShelf` карточка на вкладке | новый |
+| `lesson` | Урок и задачи за столом | `show`, `solve`, `questions`, `name-score` виды шагов, `refute` ответ на неверный ход, `lesson`, `problems`, `mix`, `exam` занятия целиком | `ui/lesson.js` |
+| `course` | Курсы внутри «Практики»: «Первые 20 ходов», «Углы», «Живые и мёртвые формы» и «Приёмы» (`tesuji/`, позиции собирает `curriculum/tesuji/build.ts`), «Где ходить?» (`where/`, позиции собирает `curriculum/where/build.ts`), «Атака и защита» (`attack/`, вопрос и причины общие с `where/`, позиции собирает `curriculum/attack/build.ts`) | `courses.ts` список курсов (новый курс это запись в нём), `corners/` курс, где варианты учат наизусть (`briefs` список занятий, `session` «Всё вместе», `lessons/` тексты с источниками), `shapes/` курс, где узнают формы (позиции и ответы считает `curriculum/shapes`), `lessons/` тексты и позиции занятий, `Theory`, `Practice`, `FigureBoard`, `CourseShelf` полка для вкладки «Практика» | новый |
+| `life` | Сборники на жизнь и смерть внутри «Практики»: Чо Чикун и Sensei's Library | `sets` сотни и отметки, `solve` одна задача за столом, `solve-set` задачи подряд и итог сотни, `Corner` номер со стрелками или подсказка справа от имени, `SetProgress` сколько решено, `words` реплики и подсказки, `LifePage` список, `Hundred` сотня таблицей, `LifeShelf` карточка на вкладке | новый |
 | `drills` | Вкладка «Практика» | `choose-main` какое дело главное, `next-lesson` что добавит урок, `topic-tasks` счёт по теме, `Row` полка страницы, `TopicGroup`, `TopicTile`, `MainBanner` | `ui/drills.js` |
 | `play` | Вкладка «Играть» | Соперники, условия, разделы. Их содержимое дают `friend`, `ogs` и `fox` через `app` | `ui/play.js` |
 | `match` | Партия с персонажем | `scenario` партия по порядку, `player-turn` ход и помощь, `rival-turn` ход соперника, `count` подсчёт и спор, `finish` что записать, `handicap-rule` авто-фора, `lines` реплики, `moments` и `review` разбор, `use-stage-game` партия для общего стола; `draft/` симуляция для вкладки «Разработка» | `ui/match.js` |

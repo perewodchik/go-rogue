@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import { FoxScreen } from '../features/fox/index.ts'
 import { FriendScreen } from '../features/friend/index.ts'
 import { LessonScreen, type Studies } from '../features/lesson/index.ts'
-import { LifeScreen } from '../features/life/index.ts'
+import { LifeScreen, PracticeScreen } from '../features/life/index.ts'
 import { MatchScreen } from '../features/match/index.ts'
 import { LiveScreen } from '../features/ogs/index.ts'
 import { LinkedGameScreen, ReplayScreen } from '../features/records/index.ts'
@@ -22,6 +22,7 @@ const SCREENS: Screens = {
     const step = findStep(activity.step)!
     const { kind } = step
     if (kind === 'story' || hasTalkAhead(getSaved(), step)) return <StoryScreen step={activity.step} />
+    if (kind === 'tasks' && step.practice) return <PracticeScreen stop={step} />
     return kind === 'duel' ? match(activity) : study(activity)
   },
   problems: study,
@@ -29,7 +30,7 @@ const SCREENS: Screens = {
   topic: study,
   mistakes: study,
   mix: study,
-  life: ({ problem }) => <LifeScreen problem={problem} />,
+  life: ({ book, problem }) => <LifeScreen book={book} problem={problem} />,
   position: match,
   free: match,
   resume: match,

@@ -32,7 +32,6 @@
 .contents button[aria-current] {
   background: var(--paper);
   font-weight: 800;
-  box-shadow: 0 var(--lift-3) 0 var(--edge);
 }
 
 .page {

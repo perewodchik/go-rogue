@@ -39,7 +39,6 @@
   gap: var(--s-12);
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
   transition: background-color var(--time-hover);
 }
 
@@ -117,7 +116,6 @@
 .plate[aria-current]:active {
   background: var(--accent);
   color: var(--accent-ink);
-  box-shadow: 0 var(--lift-4) 0 var(--accent-2);
 }
 
 .plate[aria-current] small {
@@ -147,7 +145,6 @@
   background:
     linear-gradient(90deg, var(--wood-dark) 7px, transparent 0 calc(100% - 7px), var(--wood-dark) 0),
     linear-gradient(var(--wood) 0 7px, var(--wood-dark) 0);
-  box-shadow: 0 var(--lift-3) 0 var(--edge);
 }
 
 .tabs::after {
@@ -177,9 +174,7 @@
   font: 800 var(--t-small) / 1.25 var(--font-text);
   white-space: nowrap;
   /* Тонкий кант: полотно видно и над карточкой того же цвета. */
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--flag), black 24%),
-    0 var(--lift-4) 0 1px color-mix(in srgb, var(--flag), black 24%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--flag), black 24%);
   transition:
     height var(--time-move) cubic-bezier(0.2, 0.8, 0.3, 1),
     background-color var(--time-hover),

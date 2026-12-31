@@ -1,11 +1,16 @@
 /* Можно подстроить: --card-pad, --card-radius. */
 .card {
   --card-pad-auto: var(--s-28) var(--s-32) var(--s-32);
+  /*
+   * Нажимаемые строки: текст стоит по линии заголовка, подложка выходит за него на --row-out.
+   * Последняя строка опускается на --row-low: до низа карточки столько же, сколько до боков.
+   */
+  --row-out: var(--s-12);
+  --row-low: var(--s-12);
 
   padding: var(--card-pad, var(--card-pad-auto));
   border-radius: var(--card-radius, var(--r-28));
   background: var(--paper);
-  box-shadow: 0 var(--lift-7) 0 var(--edge);
 }
 
 @media (min-width: 1560px) and (min-height: 900px) {
@@ -17,12 +22,14 @@
 @media (max-width: 1239px) {
   .card {
     --card-pad-auto: var(--s-24) var(--s-24) var(--s-28);
+    --row-low: var(--s-16);
   }
 }
 
 @media (max-width: 760px) {
   .card {
     --card-pad-auto: var(--s-20) var(--s-16) var(--s-24);
+    --row-out: var(--s-8);
 
     border-radius: var(--card-radius, var(--r-24));
   }

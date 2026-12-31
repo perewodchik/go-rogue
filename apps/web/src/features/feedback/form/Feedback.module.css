@@ -69,9 +69,7 @@
   z-index: var(--z-dialog);
   background: var(--paper);
   color: var(--ink);
-  box-shadow:
-    0 0 0 var(--ring-4) var(--cloth),
-    0 var(--s-12) 0 var(--edge);
+  box-shadow: 0 0 0 var(--ring-4) var(--cloth);
   animation: rise var(--time-hover) cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 

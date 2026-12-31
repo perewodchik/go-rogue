@@ -99,6 +99,19 @@ function toExtra(step: ExtraSource, lesson: Lesson, lessons: Lesson[]): Extra {
     }
     case 'dead':
       return { kind: 'dead', position, dead: step.dead!, question, explanation }
+    case 'count':
+      return {
+        kind: 'count',
+        position,
+        ...(step.counting && { counting: step.counting }),
+        ...(step.side && { side: step.side }),
+        ...(step.lead && { lead: step.lead }),
+        ...(step.spare !== undefined && { spare: step.spare }),
+        ...(step.dead && { dead: step.dead }),
+        ...(step.task && { task: step.task }),
+        ...(step.given && { given: step.given }),
+        ...(explanation && { explanation }),
+      }
   }
 }
 
@@ -114,7 +127,10 @@ function positionOf(step: ExtraSource, lesson: Lesson, lessons: Lesson[]): Diagr
     moves = [],
     count,
   } = step
-  if (step.rows || step.problem) return readDrawing({ text, rows: step.rows, problem: step.problem, moves })
+  if (step.rows || step.problem) {
+    const { rows, problem, parts } = step
+    return readDrawing({ text, rows, problem, moves, parts, count })
+  }
   const own: Diagram = { text, size, black, white, moves, labels, marks: [] }
   if (!from) return own
   const { diagrams, trap } = from.lesson ? lessons.find(({ id }) => id === from.lesson)! : lesson

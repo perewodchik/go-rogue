@@ -1,0 +1,786 @@
+{
+  "temple": [
+    {
+      "game": "ogs5k-gnugo",
+      "rows": [
+        ".........",
+        "....X....",
+        "..XX.XX..",
+        "X.X.X.XXX",
+        "OX.X.XXXO",
+        "OOXXXXXOO",
+        "OOOOOOOO.",
+        ".........",
+        "........."
+      ],
+      "prisoners": {
+        "B": 4,
+        "W": 1
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "gnugo-ogs10k",
+      "rows": [
+        ".........",
+        "X..XX....",
+        "X...X....",
+        "X.XXXXXXX",
+        ".XOOXOOOX",
+        "XXXOO...O",
+        ".XOO..OO.",
+        "XXXO.....",
+        "XOOO....."
+      ],
+      "prisoners": {
+        "B": 8,
+        "W": 0
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "ogs10k-gnugo",
+      "rows": [
+        "OOX......",
+        "OXX...X..",
+        "OOXX.X.XX",
+        ".OOXXX.X.",
+        "...OOOX.X",
+        "...OXXXX.",
+        "..O.OXX.X",
+        "....OX.X.",
+        "....OOX.."
+      ],
+      "prisoners": {
+        "B": 6,
+        "W": 0
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "ogs10k-gnugo",
+      "rows": [
+        "...XXXOO.",
+        "...X.XO..",
+        "...XXO.OO",
+        ".X.XXOO..",
+        "..XOXOOOO",
+        "..XOXO.O.",
+        "..XOOO...",
+        "..XO.O.O.",
+        "..XO..OO."
+      ],
+      "prisoners": {
+        "B": 4,
+        "W": 16
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "ogs10k-ogs5k",
+      "rows": [
+        ".......XX",
+        "......XXO",
+        "..X.XXXOO",
+        "XXX.X.XO.",
+        "OX.X.XOOO",
+        "OXXXXO.O.",
+        "OOOXXOO.O",
+        "..OOO..O.",
+        "........."
+      ],
+      "prisoners": {
+        "B": 1,
+        "W": 2
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "ogs10k-ogs15k",
+      "rows": [
+        ".....X...",
+        ".X..X.XX.",
+        "X.XXXXX..",
+        "XXOOOOOX.",
+        "OOO..OX.X",
+        "..O.OOXX.",
+        "..OOOXX.X",
+        "..O.OOXX.",
+        ".....OX.."
+      ],
+      "prisoners": {
+        "B": 4,
+        "W": 0
+      },
+      "komi": 6.5
+    }
+  ],
+  "port": [
+    {
+      "game": "ogs10k-ogs15k",
+      "rows": [
+        "...X.XX.X....",
+        "..XXXX.X.XXX.",
+        ".XX.X.X.XX.X.",
+        "X.X.XX.X.X.X.",
+        ".XX.XXX.X.X.X",
+        "X.XXXOOXXX.XX",
+        "XXXOOO.OXXXXO",
+        "XOO.OO.OOOXXO",
+        "OOO..OO..OOOO",
+        "OO..O..O.OOO.",
+        ".O.O.OO.OO..O",
+        "..O..O...OOO.",
+        "....O.OOO...."
+      ],
+      "prisoners": {
+        "B": 2,
+        "W": 16
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "ogs15k-ogs10k",
+      "rows": [
+        "..OXX.X.XXO..",
+        "..OX.X.X.XOO.",
+        "..OOXXXXXO..O",
+        "...OOOOXOOOO.",
+        ".O..OXXXXO.OO",
+        "...O.OOXOOOXX",
+        "...O.OOXXXX.X",
+        "......OXXX.X.",
+        "OOO.OOOOOOX.X",
+        "XXXOOXXOXX.XX",
+        "..XXX..XXX..X",
+        ".....XX.X.X..",
+        "........X.XXX"
+      ],
+      "prisoners": {
+        "B": 17,
+        "W": 5
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "ogs15k-ogs5k",
+      "rows": [
+        "O.OOO.OO.O...",
+        "O.O.O.O..O.O.",
+        "OO..O.O.OOO.O",
+        ".OOOOOO.OXXOO",
+        "OOO.OXOOOXXOX",
+        "..OOXXO..OXXX",
+        "OOOXXXO..OX..",
+        "OOXX.XOO.OX..",
+        "OXX.X.XO.OX..",
+        "X.X...XOOXX..",
+        ".X.X.XXOXX...",
+        "....XXOOXXXX.",
+        "...XOOOOOOOX."
+      ],
+      "prisoners": {
+        "B": 0,
+        "W": 15
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "ogs5k-gnugo",
+      "rows": [
+        "OX.XOOOOXXX..",
+        "OXX.XOOXX.X.X",
+        "OOXXXOOOOXXXX",
+        "..OOXO...OOOX",
+        ".O.OXXOO...OO",
+        "....OXXO..OXO",
+        "..OOOOXOO.OXX",
+        ".OO.OOXOOOOX.",
+        "O.O.OXXXXOXX.",
+        "OOXOOX.X.XX.X",
+        "XXXOXX.X.XXX.",
+        "..XX.X..X.X..",
+        "....X....X..."
+      ],
+      "prisoners": {
+        "B": 6,
+        "W": 3
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "ogs5k-gnugo",
+      "rows": [
+        ".XOO....OOXX.",
+        "X.XOOO..OOOX.",
+        "..XO..OOOXX..",
+        "..XO..OXOX.XX",
+        ".XO.OOXXX..XO",
+        ".XOOOXX..XXOO",
+        ".XXO.OXXXOO.O",
+        "..XXO.OXOO.OO",
+        "...XXO.OOOOXO",
+        "...XO.OOXOXXX",
+        ".XXO.OXOXOXX.",
+        "XXOO.OXXXX...",
+        "XOO..OOX..X.."
+      ],
+      "prisoners": {
+        "B": 0,
+        "W": 7
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "ogs5k-ogs10k",
+      "rows": [
+        "...OOX...XXO.",
+        ".O.OXX.X.XO..",
+        "...OOX..XOOO.",
+        "OOO.OX..XO.O.",
+        "OXXOOOXXOO...",
+        "OOXXOX.XXXOOO",
+        "OOXXOXXXOOXXO",
+        "XXX.XXXO.OX.X",
+        "XXXXXOO.OOXX.",
+        "..X.XXO.OOX..",
+        "XX..XOO.OXX..",
+        ".X.XXXOOXXX..",
+        "..X..XXOOX..."
+      ],
+      "prisoners": {
+        "B": 8,
+        "W": 0
+      },
+      "komi": 6.5
+    }
+  ],
+  "school": [
+    {
+      "game": "val/0008/00008592",
+      "rows": [
+        "...OOO........OXX..",
+        "..O....O......OOX..",
+        "..O...OO.....O.OXX.",
+        ".OOO.O.OOOO...OOOX.",
+        ".O..O.O.OXXOOOXOOOX",
+        "....O.O.OOXXOXXXXX.",
+        "......OOXXX.X......",
+        "....OOXX...........",
+        ".O.OXXXX.X.........",
+        "...OOOXX.X.....X...",
+        ".O..O.OXXX.......XX",
+        ".O..O.OOOX.......XO",
+        "OO.O...OXX......XOO",
+        "XOOXOOOOOX......XO.",
+        "XXXXXXXXX.......XO.",
+        "..XXXX.X.X.....XO..",
+        "XXOXOX.......X.XOO.",
+        "OOOOOOXXX.....XOO..",
+        ".....OOOX....XOO..."
+      ],
+      "prisoners": {
+        "B": 6,
+        "W": 25
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "val/0009/00009884",
+      "rows": [
+        "....OOOXX..........",
+        "....OXXX.X.X.......",
+        ".OO.OOOX..XX...XXX.",
+        ".O.O..OX.XX.X.XXOXX",
+        "...O..OOXX..XXXOOOX",
+        ".OO....OOX..XOXXO.O",
+        ".........OX.XOOO.O.",
+        ".......O.OOXXXXOOO.",
+        "........OOOOOOOXXOO",
+        "......O..OXOXXXX.XO",
+        ".....O.OOOXXX....XX",
+        ".....O..OXXX..X..X.",
+        ".O..O.O.OOXX...X.X.",
+        "..O..OOOXXX......X.",
+        ".O.OOXOX.....XXX.X.",
+        "..OOXXOXXXX.XX..X..",
+        ".O..OXOOX.XX....X..",
+        ".OO.OXOOOX.........",
+        "...OOXXXXX........."
+      ],
+      "prisoners": {
+        "B": 27,
+        "W": 21
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "val/0007/00007023",
+      "rows": [
+        "...OXXOOO.OX.......",
+        "....OXXOOOOX.......",
+        "...OOXOOXXXX.X.....",
+        "...OXXXOXOXOX...XX.",
+        "..OXXXOOOOOOXXX....",
+        "..OXOXXO.OOOOOX....",
+        "...OOXOOOOOOXOX...X",
+        "..O.OXXOXXOXXXXXXXO",
+        "..OOXXOOOXX.XXXOXOO",
+        "OOOXXXOXOX.XOXOOOO.",
+        "XXOOXXXXXX.XOOO....",
+        "..XXXXXXOXXXXOXO...",
+        "XXXXOOXOOOOOOOXO...",
+        "OXOXOOOO....OXXXO..",
+        "OOOXXO..OOO.OXXOOO.",
+        "..OOXOOOXXOOX..XO..",
+        "....OOXX.XXX.X.XXOO",
+        "...OXX.XX.......XXO",
+        "...OOXX..........XO"
+      ],
+      "prisoners": {
+        "B": 6,
+        "W": 8
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "val/0004/00004486",
+      "rows": [
+        "........XOOOOO.OOOO",
+        "........XXXXO.OOOXO",
+        ".....X.....XOOXXXXX",
+        "..X.......XXXOOX.X.",
+        "...........XOOXX.X.",
+        "...........XXXOX.X.",
+        "............XOOOX..",
+        ".......XXX..XXOXXX.",
+        "...XXXXXOXXXOOOX..X",
+        ".XXXOOXOOOOO.OXX.XX",
+        "X.XXO.X.OXXO.OOXXOO",
+        "OXXOO.XXXXOO.OOOO.O",
+        "OOXOXXXOOOO...O.OO.",
+        "O.OOXOO........OO..",
+        ".O..OO......OO.OXOO",
+        "..O.......O...OXXX.",
+        "......O.......OOX.X",
+        "...........OOOOX.X.",
+        "...........OXXXXX.."
+      ],
+      "prisoners": {
+        "B": 18,
+        "W": 20
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "val/0008/00008729",
+      "rows": [
+        "OXX................",
+        "OOXX....X.X.X......",
+        ".OX.X...X.XXOXX..XX",
+        "..OX..XXXXOOOX.X.XO",
+        ".OOX.XOOOOOOXX.XXOO",
+        "O..OXXO..XXOOXXXOO.",
+        ".OOOOXOXXXOOOOOXO..",
+        "..OXXXXOOXXOOXXO.O.",
+        ".OXXOXOO.OXOXXO.O..",
+        ".OOOO.O..OOXXO..OOO",
+        ".....OOOOOXXXOOOOXO",
+        "....OXXXOOXXOOXOOXX",
+        ".....OOXOX.XOXXXOOX",
+        ".OO..OOXX.X.X..XOXX",
+        "...OO.OXX...X...X.X",
+        "...O.OXX....X...X..",
+        "....O.OOXX.XX......",
+        ".....O.OOXX........",
+        ".......OXX........."
+      ],
+      "prisoners": {
+        "B": 10,
+        "W": 13
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "val/0006/00006169",
+      "rows": [
+        "...OXXXXXO.........",
+        "...OX.X.XOO.OO.OO..",
+        "...OOXX.XXOOXO..O..",
+        "....OOX.X.XXXXO.O..",
+        "...OXXX...X..XO....",
+        "..OOOOX.X....XOOO..",
+        "...OXXXXXX...XXO...",
+        "..O.OOX.X.X..XXO...",
+        "OOOOOX...X..XXOOO.O",
+        "XXOOXX.......XO..O.",
+        "X.XOOX...X...XXOO.O",
+        ".XXXX......X..XOOOX",
+        "X.........X..X.XXXX",
+        "....X...XXOXX...X..",
+        "..X..XXXOXOXOX...XX",
+        "XX.XXOXOOOOOOX.XXOX",
+        "OXXOOOO....OXXXOOOO",
+        "OOO........OOXOO.O.",
+        "...........OXXXO..."
+      ],
+      "prisoners": {
+        "B": 26,
+        "W": 12
+      },
+      "komi": 6.5
+    }
+  ],
+  "salon": [
+    {
+      "game": "val/0002/00002315",
+      "rows": [
+        ".........OXO.O.....",
+        ".....O.OOOXOOOOOOO.",
+        "....OXOOXXXXXOXXO.O",
+        ".O.OOXOXX..XOXXXXOO",
+        "..OXXXX...XXOOOX.XO",
+        "..OOXXX..X.XOOXX.XO",
+        "...OXOOXX..XOOOX.XX",
+        "..OOXOX..XXOO.OOX..",
+        ".OO.OOX....XOOXOX..",
+        "O...OXX.XXXXXOXXX..",
+        ".O.OOOXXXOXOXOOX...",
+        ".OOXXXXXOOOOOOXX...",
+        ".OXXOXXOO..OOX.....",
+        "..OOOOXOXOOOXXX....",
+        "....OXXOXXOOXOX....",
+        "...OOOXXXXOOOOX.XX.",
+        ".OOXXXX..XXOXXX....",
+        ".O.OX......X.X...X.",
+        "..OOX.......X......"
+      ],
+      "prisoners": {
+        "B": 16,
+        "W": 15
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "val/0006/00006482",
+      "rows": [
+        "OXXX............XXX",
+        "OOXXXX.X..XX...XXOX",
+        "OOOXOXXXXXOX...XOOX",
+        ".O.OOOXOOOOX.X.XXOO",
+        ".O....O.OOXX..X.O.O",
+        "..O..O.OXOOX.XXOOO.",
+        ".....OOXXXOOXXO...O",
+        ".....OXXXOOOOO.O...",
+        "...OOX...XOO.......",
+        "...OXX.X.XXO....OOO",
+        "....OX...XXO...OXOO",
+        "OOOOOXXXXOXO...OXXO",
+        "OXXO.OOOOOOXOOOOXXX",
+        "XXO.OXO...OXXOOXX.X",
+        ".XOOOXOO..OXXXOX..X",
+        "..XO.XXXOOXXXOOOXX.",
+        ".XXXXXOXOXXX.XXX.X.",
+        "...XOOOOOX.X..XX.X.",
+        "..XXX.O.OOX........"
+      ],
+      "prisoners": {
+        "B": 23,
+        "W": 19
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "val/0003/00003909",
+      "rows": [
+        "...........OXX.....",
+        "....O..OOO.OOX.....",
+        ".OO.O..O....OXXXX..",
+        ".O.OOOOXOOO..OOOX..",
+        "O.OXOXXXXO...OXX...",
+        ".OXXXXOOO.OOOXX....",
+        ".OOXX.XXOOOXXXX....",
+        ".OOOX.XXXOOX.X..XX.",
+        ".OOXX..XOOX..X.....",
+        "..OOXX..X.XX.......",
+        "..OXX..X.X.OXXX..XX",
+        ".OXXXX..XOOOOOOXX..",
+        ".OOXOOXXXXOXO.OOOXX",
+        "..OO.OOX.XXXO..O.XX",
+        "......OOX..XO..OXXX",
+        "OOOOOOOXXXXOO..OXOX",
+        "XXOXXOOOX.XOO..OOOX",
+        ".XXXXXOX.XXXO....OO",
+        "X.X..XOX..XOO......"
+      ],
+      "prisoners": {
+        "B": 33,
+        "W": 29
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "val/0007/00007619",
+      "rows": [
+        "...........OOXXX...",
+        "..O.O....OO.OXOX...",
+        "...OXOOOOXXOXXOX...",
+        "..OXXXXXXXOOXOOX.X.",
+        "OOOX..XXXXXOO..OX..",
+        "OOXX.XOXOOXO..OOOX.",
+        "OXX.XOOO.OXXOO.OOX.",
+        "OOX.XXOO.OOXXXOOX.X",
+        "XXXXOOO.O.OXOXXOXXX",
+        "...XO....OXOOOXXOOO",
+        ".XXXXO.OOXXXOOXXXO.",
+        "...XOOOXX.XOOOXXOOO",
+        "...XXOXOXXXXO.OOOXX",
+        ".X.XXXXOOXOOOOOOOOX",
+        "..XOOXOOOXXOXOXXOXX",
+        "XXOO.O.OX.XXXXX.X.X",
+        "XO.OO.OOX..X.X..X.X",
+        "O.O....OOX..X....X.",
+        ".......OXX........."
+      ],
+      "prisoners": {
+        "B": 12,
+        "W": 9
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "val/0006/00006327",
+      "rows": [
+        "...................",
+        "..OOOO.....OOO...O.",
+        "OO.OXXOO..OXXXOOO.O",
+        "XOOX.XOOOO.OX.XO..O",
+        "XX.X..XOXOOOXXXXOO.",
+        "XX.X.X.XXXXOOOOXXOO",
+        "XOOOX......XOOXXXOX",
+        "OOOX......XXXOOXXOX",
+        "O.OX.......XOOOOXXX",
+        ".OXX......XOO.OXX.X",
+        "O.OOX......XOOXXOOX",
+        ".OOXX......XXOOXXOO",
+        "...OX........XXXO..",
+        "...OOX......XXXOOOO",
+        ".OOOX.XXX..XOOOOOXX",
+        "OOOX..XOXXXO.OOXOOX",
+        "XOXXXXOOOXO.OOXXXXX",
+        "XXX.XXO..OOO.OX....",
+        "...XOOO.....OXX..X."
+      ],
+      "prisoners": {
+        "B": 5,
+        "W": 12
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "val/0006/00006383",
+      "rows": [
+        "XO..OXXXXXOO..OOX..",
+        "XOO.OXOOXXXO..OXX..",
+        "XXOO.OOOXXOOOOOX...",
+        ".XXOOOXXXXXXXOX.XXX",
+        ".XOOOOOOXXOOOOX..XO",
+        "XXXXOOXX.XXOXXXXXOO",
+        "XOOXXOX..XOOOXXOOO.",
+        "XOXX.XXX.XXXOOOO..O",
+        "OOOXXXOX..XXO.OXOOO",
+        "..OOXOOX..XOOOXXXXX",
+        "OO..OOOX..XXXOOOX..",
+        "XXOOOOXOXXX.XOXXXXX",
+        ".XXOOOXOOXX..XXOXOX",
+        "X.XOXOXXOOOXXXOOXOX",
+        ".X.XXXXOOOXXOO.OXOX",
+        "....X.XXOOXXO..OXOO",
+        "..XXXXOO.OOO.O.OO.O",
+        "..XOOOOO.O......OO.",
+        "..XXXXXOO.........."
+      ],
+      "prisoners": {
+        "B": 16,
+        "W": 9
+      },
+      "komi": 6.5
+    }
+  ],
+  "hall": [
+    {
+      "game": "val/0007/00007052",
+      "rows": [
+        "........XXXO.OXXX.X",
+        "..........XOO.OOXX.",
+        ".X.X....XXOO..OXX..",
+        "..X.X.XX.XOO...OX..",
+        ".......X.XO.OO.OX..",
+        ".......XXOO.OXOOX..",
+        ".XXX.....XXOOXXXX..",
+        "XXXXXXX.X.XO.X.XXX.",
+        "OXOXOOOXX.XOXXXOOXX",
+        "OOOXO..OXX.X.XOO.OX",
+        "...OO.OOOX...XO.OOO",
+        "OOOO.O..OX..XXXO...",
+        "OXOXOO.OXXXXOOOO...",
+        "XXXXXXO.OXXOO..OO..",
+        ".XO.XO.OOOXXO......",
+        ".XOOO..OXXXXXO.OO..",
+        ".XXO.O..OX.XO.O....",
+        ".XOO....OXOO.OOO...",
+        ".XXO...O.O....O...."
+      ],
+      "prisoners": {
+        "B": 21,
+        "W": 18
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "val/0007/00007524",
+      "rows": [
+        "........OOX........",
+        "..O....OOXX..XX....",
+        "OO....OOX....X.....",
+        "OXOOOO.OX....X.XXXX",
+        "XXO..OOXX..XX..XXOO",
+        "XXOO.OX......XXXOO.",
+        "XXXXOOX...XXXXOOO..",
+        "XX.XXOX...XOOO.O...",
+        ".X.X.XX.XXO..O.O...",
+        "X....X.XXXOOO.O.O..",
+        "...X.XXOOXO..OXO...",
+        "X.X.X.XXOOO.OXXO...",
+        "X.XX.XOOOXOOXXO.O..",
+        "XX.XXXXOXXXXXOOO...",
+        "..XXOOXXOX.XXOXO...",
+        "XXOXO.OXOOXX.XXO...",
+        "XOOO..OOO.OX..XOO..",
+        "OO.......OOOX.XXOO.",
+        "..........OXX..XXO."
+      ],
+      "prisoners": {
+        "B": 32,
+        "W": 16
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "val/0003/00003972",
+      "rows": [
+        ".......OOX....XOOOO",
+        "OOOO..OOXX..XXXO...",
+        "...O.O.OOX..XOOO.OO",
+        "O.O..O.OXXX.XXXO..O",
+        ".O...O.OOXXXXOOOOOO",
+        "O.O..O.O.XXXXXOOXXX",
+        ".O.O.OOXXXOX.XOOOOX",
+        "OOO.OXXXOOOX..XXOXX",
+        "OXO.OOOOOOX....XXX.",
+        "XXXO.O...OX...X....",
+        "X.XXO..OOOX..XXXX..",
+        "X..XO.O.O.X.X....X.",
+        ".XXOOO.OO.X.XXXXXX.",
+        "...XOOOXOXX.XOXXOXX",
+        "..XXOXOXXX.XOOXOOOX",
+        "..XOOXX....XXOO.O.O",
+        "...XX.....XX.OO.OO.",
+        "........XXXOOO...OO",
+        "........XOOOOOOOO.."
+      ],
+      "prisoners": {
+        "B": 37,
+        "W": 55
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "val/0008/00008071",
+      "rows": [
+        "...XOOO.....OOOX...",
+        ".XXXOXO.OO.OOXX.X..",
+        "X.XXXXO....OXXXXXXX",
+        "XXOXXO.OO.OXXXOXOOO",
+        "XOOOXO...OOOXXOXXO.",
+        "O..OOO.OOOXXXXOXOOO",
+        ".....O.OXOOXXOOXXO.",
+        "..OOOXOOXXXOOOXXO.O",
+        ".OXOXXXOXXXXOOOOOO.",
+        ".OXXXX.XXO.XXO.XOOO",
+        ".OXOOXX.XOOXOOOXXXX",
+        "..OO.OXXOOOOXX.X...",
+        ".O..OOOOXXO.OXX.X..",
+        "OO.OOXOXXOO.OOXX...",
+        "XOOXOXX.XXO..OOXX..",
+        "XXOXX.X.XOO.O.OX.X.",
+        "X.X....XO..OXOOXX..",
+        ".X.....XOOOOXXX....",
+        ".......XXXOOOOXX..."
+      ],
+      "prisoners": {
+        "B": 16,
+        "W": 22
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "val/0008/00008911",
+      "rows": [
+        "..X......XXO.OOOX..",
+        "OXXX.....XO.O..OX..",
+        "OOX..X...XOOOOOXX.X",
+        ".OX.......XOXXOOX..",
+        ".OOXXXX...XX.XOOXXX",
+        "..OX..X.....XXXOOXO",
+        ".OOOX..XXXXXXOOOXXO",
+        "..OXX..XOOOXO.O.OOO",
+        "..OOX...XOOXOOO.O..",
+        ".O.OOXX.XXOXXXXOO..",
+        "..OXX.X.XXOOOOO.O..",
+        "..OX...XXO...O..O..",
+        "OOOOXXXXXO...O.OOOO",
+        "OOXOXXXOO.OOO.OXOXO",
+        "OXXOOXO..OOXXOOXXXX",
+        "XXXO.OO...OXXOXXX..",
+        ".XXO...O.OOOXX...X.",
+        "..XXOOOOO.OXX.X..X.",
+        ".X.XXO...OXX......."
+      ],
+      "prisoners": {
+        "B": 26,
+        "W": 29
+      },
+      "komi": 6.5
+    },
+    {
+      "game": "val/0004/00004503",
+      "rows": [
+        ".OXXXOO...OXXX.X.XX",
+        ".OO.XXO..OOOX.X.XXO",
+        "O.OOXOOOOOXOX..XXOO",
+        "..OXXXO.OXXOXX.XXO.",
+        "OOOXXOOOOXXOOXXOO..",
+        "XOXXXOOXXXOO.OO.OOO",
+        "XX.XOOOXXO.....OXO.",
+        ".XXXXOOXXO...OOOXOX",
+        "..XOOOXXOOO..OXXXXX",
+        "...XXXXOOO...OOX...",
+        "XXXXX..XOOOO.OX..X.",
+        "XXOOX...XXXO.OXX...",
+        "XOO.X....XXXOOOX...",
+        "XOOXX..XXXXOOOXX.XX",
+        "O.OOOX...X.X.OOX.XO",
+        ".O.OXXX..XXXXOXXXXO",
+        "..OXXX.XX.XOXOXOXOO",
+        "..OOOXX..XOOO.OOO.O",
+        "....OX..XOOO.....O."
+      ],
+      "prisoners": {
+        "B": 31,
+        "W": 24
+      },
+      "komi": 6.5
+    }
+  ]
+}

@@ -72,6 +72,49 @@
   text-underline-offset: 3px;
 }
 
+.scores {
+  display: flex;
+  gap: var(--s-8);
+  margin: 0;
+}
+
+.scores div {
+  flex: 1;
+  padding: var(--s-8) var(--s-14);
+  border-radius: var(--r-16);
+  background: var(--paper2);
+}
+
+.scores dt {
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
+.scores dd {
+  margin: 0;
+  font-weight: 800;
+}
+
+.scores dd small {
+  margin-left: var(--s-8);
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+
+.weak button {
+  position: relative;
+  padding-right: var(--s-28);
+}
+
+.weak svg {
+  position: absolute;
+  top: calc(50% - 8px);
+  right: var(--s-4);
+  width: 16px;
+  height: 16px;
+}
+
 /* После решения: ходы назад и вперёд одним лотком. */
 .on {
   display: grid;
@@ -151,7 +194,6 @@
   background: var(--stone-laid);
   color: white;
   font: 800 var(--t-title-l) / 1 var(--font-display);
-  box-shadow: 0 var(--lift-7) 0 var(--edge);
   animation: laid var(--time-slide) cubic-bezier(0.3, 0, 0.5, 1.3) both;
 }
 
@@ -185,6 +227,17 @@
 }
 
 @media (max-width: 760px) {
+  .scores div {
+    display: flex;
+    gap: var(--s-8);
+    align-items: baseline;
+    padding: var(--s-8) var(--s-12);
+  }
+
+  .scores dd small {
+    display: none;
+  }
+
   .laid {
     width: 46px;
     height: 46px;
@@ -224,4 +277,35 @@
   .mixed li + li {
     border-top: 2px solid var(--line);
   }
+}
+
+/* Назовите счёт: поля обеих сторон рядом. */
+.score {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-12);
+}
+
+/* Поле одно: подпись в той же строке, чтобы на телефоне всё поместилось. */
+.single > div {
+  grid-column: 1 / -1;
+  grid-template-columns: auto minmax(0, 160px);
+  align-items: center;
+  gap: var(--s-6) var(--s-12);
+}
+
+.single > div > p {
+  grid-column: 1 / -1;
+}
+
+/* Кнопка прилипла к низу листа: прокручиваем с запасом на неё. */
+.score input {
+  scroll-margin-bottom: 92px;
+}
+
+.rules {
+  grid-column: 1 / -1;
+  color: var(--soft);
+  font-size: var(--t-small);
+  line-height: 1.4;
 }

@@ -1,10 +1,15 @@
 .list {
   display: grid;
   gap: var(--s-4);
-  margin: var(--s-14) 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
   container-type: inline-size;
+}
+
+/* Под списком ничего нет: последняя строка ближе к низу карточки. */
+.list:last-child {
+  margin-bottom: calc(-1 * var(--row-low));
 }
 
 .list > li + li {
@@ -21,18 +26,22 @@
   grid-template-columns: 90px minmax(0, 1fr) 110px 170px;
   align-items: center;
   gap: var(--s-16);
-  width: 100%;
-  padding: var(--s-8) var(--s-12) var(--s-8) var(--s-8);
+  width: calc(100% + 2 * var(--row-out));
+  margin: 0 calc(-1 * var(--row-out));
+  padding: var(--s-8) var(--row-out);
   border-radius: var(--r-16);
   line-height: 1.25;
   text-align: left;
 }
 
-button.row:hover {
-  --shot-paper: var(--paper);
-  --row-paper: var(--paper2);
+/* Наведение только у мыши: на телефоне подложка прилипает к строке. */
+@media (hover: hover) {
+  button.row:hover {
+    --shot-paper: var(--paper);
+    --row-paper: var(--paper2);
 
-  background: var(--paper2);
+    background: var(--paper2);
+  }
 }
 
 .row small {
@@ -126,12 +135,6 @@ button.row:hover {
 .row .ogs,
 .row .fox {
   background: color-mix(in srgb, var(--cloth), var(--paper) 82%);
-}
-
-@media (max-width: 760px) {
-  .row {
-    padding: var(--s-6) var(--s-4);
-  }
 }
 
 @container (max-width: 760px) {

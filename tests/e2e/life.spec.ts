@@ -1,6 +1,6 @@
 // Сборник «Жизнь и смерть»: сотня одной таблицей, ответы белых, ошибка до конца, подсказка, шаг к соседней.
 import type { Page } from '@playwright/test'
-import { lifeMoves, lifeProblems, loadLifeAnswers } from '../../packages/content/src/index.ts'
+import { lifeBooks, lifeByName, lifeMoves, loadLifeAnswers, route } from '../../packages/content/src/index.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { savedIn } from '../support/start.ts'
 import { progressAt } from '../support/states.ts'
@@ -8,7 +8,8 @@ import { Table } from '../support/table.ts'
 
 const hurry = 8
 const LIST = 'drills/life'
-const answers = await loadLifeAnswers()
+const answers = await loadLifeAnswers('cho')
+const lifeProblems = lifeBooks.cho
 const readWith = (keys: string[]) => ({
   ...progressAt(3, 1),
   read: Object.fromEntries(keys.map((key) => [key, 1])),
@@ -21,8 +22,8 @@ async function awaitTurn(table: Table): Promise<void> {
   await expect(table.board).toHaveAttribute('data-can')
 }
 /** Решает задачу верными ходами до кнопки «Дальше» или итога. */
-async function solve(table: Table, n: number): Promise<void> {
-  const turns = answers.get(n)!
+async function solve(table: Table, n: number, from = answers): Promise<void> {
+  const turns = from.get(n)!
   for (let at = 0; ;) {
     const [point] = lifeMoves(turns[at]!)
     await awaitTurn(table)
@@ -72,7 +73,10 @@ test('З-10 сборник виден в «Практике», вся карто
   await expect(page.getByText('Решено 0 из 98')).toBeVisible()
   await expect(hundredOf(page, 1).getByRole('radio')).toHaveCount(98)
   await expect(page.getByText('Решено 0 из 93')).toBeVisible()
-  await expect(hundredOf(page, 101).getByRole('radio')).toHaveCount(93)
+  for (const first of [101, 201, 301, 401]) {
+    const own = lifeProblems.filter(({ n }) => n >= first && n < first + 100)
+    await expect(hundredOf(page, first).getByRole('radio')).toHaveCount(own.length)
+  }
   await expect(cellOf(page, 1)).toBeChecked()
   await cellOf(page, 100).click()
   await expect(page.getByText('Задача 100', { exact: true })).toBeInViewport()
@@ -188,3 +192,49 @@ for (const [width, height] of [
     await expect(numberOn(table, 1)).toBeInViewport({ ratio: 1 })
     expect(await isWide(page)).toBe(false)
   })
+
+test('З-15 второй сборник: своя карточка, своя отметка, ссылка на страницу задачи', async ({ open }) => {
+  const page = await open({ hash: 'drills', state: progressAt(3, 1), hurry })
+  await page.getByRole('button', { name: 'Убить или спасти' }).click()
+  await expect(page).toHaveURL(/drills\/life\/senseis$/)
+  await expect(page.getByRole('link', { name: 'Sensei’s Library' })).toHaveAttribute(
+    'href',
+    lifeBooks.senseis[0]!.source!,
+  )
+  expect(await isWide(page)).toBe(false)
+  await page.getByRole('button', { name: 'Решать' }).first().click()
+  const table = new Table(page)
+  await solve(table, 1, await loadLifeAnswers('senseis'))
+  await expect(table.button('Дальше')).toBeVisible()
+  const { read } = (await savedIn(page)) as unknown as { read: Record<string, number> }
+  expect(read).toHaveProperty(['life-sl/1'])
+  expect(read).not.toHaveProperty(['life/1'])
+})
+
+test('З-16 практика на тропе: задачи подряд, пропустить нельзя, после неё следующий шаг', async ({
+  open,
+}) => {
+  const stop = route.find((step) => step.kind === 'tasks' && step.practice)!
+  if (stop.kind !== 'tasks') return
+  const done = Object.fromEntries(
+    route
+      .slice(0, route.indexOf(stop))
+      .flatMap(({ id }) => [id, `talk-${id}`])
+      .map((id) => [id, 1]),
+  )
+  const page = await open({ hash: 'trail', state: { ...progressAt(3, 1), done }, hurry })
+  await page.locator(`[data-step="${stop.id}"]`).getByRole('button').click()
+  const card = page.getByRole('main').getByRole('dialog')
+  await expect(card.getByRole('button', { name: 'Решать' })).toBeVisible()
+  await expect(card.getByRole('button', { name: 'Пропустить и идти дальше' })).toHaveCount(0)
+  await card.getByRole('button', { name: 'Решать' }).click()
+  const table = new Table(page)
+  for (const [i, name] of stop.tasks.entries()) {
+    const { book, n } = lifeByName(name)!
+    await expect(table.sheet.getByText(`${i + 1} из ${stop.tasks.length}`, { exact: true })).toBeVisible()
+    await solve(table, n, await loadLifeAnswers(book))
+    await table.button('Дальше').click()
+  }
+  await expect(table.sheet.getByRole('heading', { name: 'Практика решена' })).toBeVisible()
+  expect((await savedIn(page))['done']).toHaveProperty([stop.id])
+})

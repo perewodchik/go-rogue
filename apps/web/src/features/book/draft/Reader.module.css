@@ -46,7 +46,6 @@
   border-radius: var(--r-24);
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 var(--lift-5) 0 var(--edge);
 }
 
 .wide {

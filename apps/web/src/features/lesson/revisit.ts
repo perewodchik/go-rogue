@@ -2,6 +2,7 @@
 import { i18n } from '@tropa/i18n'
 import type { SheetContent } from '../../table/index.ts'
 import { countFoot } from './count-foot.tsx'
+import { scoredWords, showLand } from './name-score.tsx'
 import { clearedWords } from './questions.ts'
 import { wordsOf } from './solve.tsx'
 import { standAfter } from './stand-after.ts'
@@ -35,6 +36,8 @@ function standSolved(step: Question, desk: StepContext['desk']): void {
     if (table.at(point)) table.marks([{ point, kind: 'good' }])
   } else if (step.kind === 'choice') {
     if (step.before.length) standAfter(desk, position, step.before)
+  } else if (step.kind === 'count') {
+    showLand(step, table)
   } else {
     const board = table.board.copy()
     board.remove(step.dead)
@@ -45,6 +48,7 @@ function standSolved(step: Question, desk: StepContext['desk']): void {
 function wordsAfter(step: Question): SheetContent {
   const { t } = i18n.now
   if (step.kind === 'dead') return clearedWords()
+  if (step.kind === 'count') return scoredWords(step)
   if (step.kind === 'choice')
     return { title: t(step.question), note: t('Верно. {why}', { why: t(step.explanation) }) }
   return { ...wordsOf(step), note: t('Этот шаг вы уже решили.') }

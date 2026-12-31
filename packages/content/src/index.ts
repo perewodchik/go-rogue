@@ -4,13 +4,25 @@ export type * from './book-types.ts'
 export {
   lifeAnswer,
   type LifeAnswer,
+  type LifeBookId,
+  lifeBooks,
+  lifeByName,
   type LifeGoal,
   lifeMoves,
   type LifeProblem,
-  lifeProblems,
   type LifeTurn,
   loadLifeAnswers,
-} from './cho.ts'
+} from './life.ts'
+export { type ExamQuestion, examTheory } from './exams.ts'
+export {
+  type CountedDiagram,
+  askedPoints,
+  countedPoints,
+  countingOf,
+  examCounts,
+  settled,
+  spareOf,
+} from './counts.ts'
 export { findLesson, lessons, positions, problemCounts, problems, program, toMove } from './lessons.ts'
 export {
   type ExerciseRef,

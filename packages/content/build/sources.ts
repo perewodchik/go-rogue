@@ -1,6 +1,6 @@
 // Чтение исходников: curriculum/ с материалами Sensei's Library и ручные данные рядом.
 import { readFileSync } from 'node:fs'
-import type { Color, Point } from '@tropa/go'
+import type { Color, Counting, Point } from '@tropa/go'
 import type { Check, Diagram, MoveText, Reckoning } from '../src/types.ts'
 
 const ROOT = new URL('../../../', import.meta.url)
@@ -55,9 +55,13 @@ export interface Drawing {
   moves?: MoveText[]
   /** Показать территорию. */
   territory?: true
+  /** И числа в её кусках. */
+  parts?: Record<Point, number>
+  /** Показать счёт. */
+  count?: Reckoning
 }
 export interface ExtraSource extends Partial<Omit<Diagram, 'territory' | 'fragment'>> {
-  kind: 'show' | 'solve' | 'choice' | 'dead'
+  kind: 'show' | 'solve' | 'choice' | 'dead' | 'count'
   /** Взять позицию из диаграммы этого или другого урока. */
   from?: { lesson?: string; diagram: number }
   without?: Point[]
@@ -73,6 +77,12 @@ export interface ExtraSource extends Partial<Omit<Diagram, 'territory' | 'fragme
   options?: string[]
   right?: number
   dead?: Point[]
+  /** Как спрашивают о счёте. */
+  counting?: Counting
+  side?: Color
+  lead?: Color
+  given?: string
+  spare?: number
   explanation?: string
 }
 /** Урок, у которого нет статьи в Sensei's Library. Название и навык берутся из программы. */

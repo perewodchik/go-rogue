@@ -51,3 +51,7 @@
   height: 18px;
   color: var(--accent);
 }
+
+.count {
+  padding-right: var(--s-12);
+}

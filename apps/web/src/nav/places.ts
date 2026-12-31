@@ -1,5 +1,5 @@
 // Куда можно попасть: экраны со своим адресом и занятия поверх них.
-import type { DistrictId, ExerciseRef, PersonId } from '@tropa/content'
+import type { DistrictId, ExerciseRef, LifeBookId, PersonId } from '@tropa/content'
 import type { Color, Counting, Move, Point, Position } from '@tropa/go'
 import type { HistoryKind, RecordPlayer, Words } from '@tropa/protocol'
 
@@ -13,8 +13,8 @@ export type AccountTab = 'games' | 'skills' | 'studio' | 'settings' | 'login' | 
 export type Route =
   | { screen: 'trail'; district?: DistrictId }
   | { screen: 'book'; place: BookPlace }
-  /** course: курс «Первые 20 ходов», lesson: его занятие. life: сборник «Жизнь и смерть». */
-  | { screen: 'drills'; course?: true; lesson?: string; life?: true }
+  /** course: курс «Первые 20 ходов», lesson: его занятие. life: сборник на жизнь и смерть. */
+  | { screen: 'drills'; course?: true; lesson?: string; life?: LifeBookId }
   | { screen: 'play'; section?: 'friend' | 'live' | 'fox'; rival?: PersonId }
   | { screen: 'account'; tab?: AccountTab; kind?: HistoryKind }
   /** Инструменты разработчика. page: страница внутри инструмента, её понимает он сам. */
@@ -66,8 +66,8 @@ export type Activity =
   | { kind: 'mistakes' }
   /** Без задач: та смесь, которую не дорешали, или новая. */
   | { kind: 'mix'; items?: ExerciseRef[] }
-  /** Задача сборника «Жизнь и смерть», номер как в книге. */
-  | { kind: 'life'; problem: number }
+  /** Задача сборника на жизнь и смерть, номер как в книге. */
+  | { kind: 'life'; book: LifeBookId; problem: number }
   | { kind: 'position'; index: number }
   | { kind: 'free'; terms: FreeTerms }
   /** Продолжить партию, которую оставили на середине. */

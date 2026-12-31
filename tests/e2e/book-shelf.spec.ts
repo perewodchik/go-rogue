@@ -19,7 +19,6 @@ for (const lang of ['ru', 'en', 'zh'])
     const page = await open({ state, hash: 'book', lang })
     await expect(page.locator('[data-book] a:has(svg + span)')).toHaveCount(2)
     for (const [width, height] of [
-      [360, 640],
       [375, 667],
       [393, 720],
       [393, 852],

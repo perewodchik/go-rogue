@@ -14,7 +14,6 @@
   border-radius: var(--r-24);
   background: var(--paper);
   line-height: 1.2;
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
   transition: background var(--time-hover);
 }
 
@@ -52,9 +51,7 @@
 }
 
 .rivals button[aria-checked='true'] {
-  box-shadow:
-    0 0 0 var(--ring-4) var(--accent),
-    0 var(--lift-4) 0 var(--ring-4) var(--accent-2);
+  box-shadow: 0 0 0 var(--ring-4) var(--accent);
 }
 
 .rivals button:disabled {

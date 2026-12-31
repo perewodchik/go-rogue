@@ -81,6 +81,13 @@ export async function solveStep(table: Table, step: LessonStep, view: View): Pro
     const answer = step.opts![step.right!]!
     await table.sheet.getByRole('button', { name: answer, exact: true }).click()
   }
+  if (step.kind === 'count') {
+    const { B, W } = step.score!
+    if (step.isLead) await table.sheet.getByLabel('Разница').fill(String(B ?? W))
+    else if (B !== undefined) await table.sheet.getByLabel('Чёрные').fill(String(B))
+    if (!step.isLead && W !== undefined) await table.sheet.getByLabel('Белые').fill(String(W))
+    await table.button('Проверить').click()
+  }
   if (step.kind === 'dead') {
     await expect(table.sheet.getByText(/^Остал(ся|ось) \d+ кам/)).toBeVisible()
     for (const point of step.dead!) await tap(point)

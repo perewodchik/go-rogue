@@ -1,0 +1,1985 @@
+{
+  "beginnerexercise185": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "np op qp rp mq pq mr ms ns qs",
+    "white": "nq qq rq nr pr rr os rs",
+    "marks": "nq nr",
+    "box": [11, 18, 14, 18],
+    "line": "or oq or",
+    "turns": [
+      {
+        "oq lo mo no oo po qo lp mp pp lq lr qr ls ps else": { "reply": "or", "end": "lost" },
+        "or": { "good": 1, "reply": "oq", "next": 1 }
+      },
+      {
+        "or": { "good": 1, "end": "done" },
+        "lo mo no oo po qo lp mp pp lq lr qr ls ps else": { "reply": "or", "end": "lost" }
+      }
+    ],
+    "source": "BeginnerExercise185"
+  },
+  "beginnerexercise4": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "bq cq ar dr bs cs",
+    "white": "ap bp cp dp aq eq er ds es",
+    "marks": "dr",
+    "box": [0, 5, 14, 18],
+    "line": "cr dq br",
+    "turns": [
+      {
+        "cr": { "good": 1, "reply": "dq", "next": 1 },
+        "dq bo co do eo fo ep fp fq br fr fs else": { "reply": "cr", "end": "lost" }
+      },
+      {
+        "br": { "good": 1, "end": "done" },
+        "bo co do eo fo ep fp fq fr fs else": { "reply": "br", "end": "lost" }
+      }
+    ],
+    "source": "BeginnerExercise4"
+  },
+  "beginnerexercise36": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "gh hh ih kh lh gi ii ji hj kj lj hk ik jk",
+    "white": "gg hg ig jg kg lg fh jh mh fi mi gj jj mj gk kk lk mk gl hl il jl",
+    "marks": "kh lh",
+    "box": [4, 13, 5, 12],
+    "line": "ki li ki",
+    "turns": [
+      {
+        "ki": { "good": 1, "reply": "li", "next": 1 },
+        "li if jf kf lf mf nf mg ng nh ni nj nk else": { "reply": "ki", "end": "lost" }
+      },
+      {
+        "ki": { "good": 1, "end": "done" },
+        "if jf kf lf mf nf mg ng nh ni nj nk else": { "reply": "ki", "end": "lost" }
+      }
+    ],
+    "source": "BeginnerExercise36"
+  },
+  "beginnerexercise281": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "gh hh ih jh gi ki li mi gj hj mj hk ik kk lk mk",
+    "white": "fg gg hg ig jg fh kh lh mh nh fi ji ni fj nj fk gk jk nk hl il jl kl ll ml nl",
+    "marks": "ji",
+    "box": [4, 14, 5, 12],
+    "line": "jj ij ii",
+    "turns": [
+      {
+        "ii ij": { "reply": "jj", "end": "lost" },
+        "jj": { "good": 1, "reply": "ij", "next": 1 },
+        "kg lg hi kj lj else": { "reply": "ii", "end": "lost" }
+      },
+      {
+        "ii": { "good": 1, "end": "done" },
+        "kg lg hi kj lj": { "reply": "ii", "end": "lost" },
+        "else": { "reply": "kj", "end": "lost" }
+      }
+    ],
+    "source": "BeginnerExercise281"
+  },
+  "beginnerexercise191": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "ap bp cp dp dq dr cs ds",
+    "white": "ao bo co do eo ep aq bq eq cr er es",
+    "marks": "cr",
+    "box": [0, 5, 13, 18],
+    "line": "br cq ar",
+    "turns": [
+      { "br": { "good": 1, "reply": "cq", "next": 1 }, "cq ar as bs else": { "reply": "br", "end": "lost" } },
+      {
+        "ar": { "good": 1, "end": "done" },
+        "as else": { "reply": "bs", "end": "lost" },
+        "bs": { "reply": "ar", "end": "lost" }
+      }
+    ],
+    "source": "BeginnerExercise191"
+  },
+  "beginnerexercise21": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "dl cm dn gn hn bo do fo ho cp fp hp bq dq eq hq br gr hr",
+    "white": "gl fm cn fn go gp cq fq gq cr dr er fr",
+    "marks": "fo fp",
+    "box": [0, 8, 10, 18],
+    "line": "eo ep dp",
+    "turns": [
+      {
+        "eo": { "good": 1, "reply": "ep", "next": 1 },
+        "ep dm em gm hm en co dp else": { "reply": "eo", "end": "lost" }
+      },
+      { "dp": { "good": 1, "end": "done" }, "dm em gm hm en co else": { "reply": "dp", "end": "lost" } }
+    ],
+    "source": "BeginnerExercise21"
+  },
+  "beginnerexercise228": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "ca ga ab cb db gb bc cc fc gc bd fd hd ee fe ge",
+    "white": "ba fa eb hb dc ec ic ad cd ed id be ce de ie ef ff gf hf dg",
+    "marks": "fa",
+    "box": [0, 9, 0, 7],
+    "line": "ea fb dd",
+    "turns": [
+      {
+        "ea": { "good": 1, "reply": "fb", "next": 1 },
+        "fb da ha hc gd else": { "reply": "ea", "end": "lost" }
+      },
+      { "dd": { "good": 1, "end": "done" }, "da ha hc gd else": { "reply": "dd", "end": "lost" } }
+    ],
+    "source": "BeginnerExercise228"
+  },
+  "beginnerexercise95": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "ao bo co cp fp eq fr as bs cs ds fs",
+    "white": "ap bp cr dr er es",
+    "marks": "ap bp",
+    "box": [0, 6, 13, 18],
+    "line": "bq",
+    "turns": [
+      {
+        "aq an bn cn dn do dp cq dq ar br else": { "reply": "bq", "end": "lost" },
+        "bq": { "good": 1, "end": "done" }
+      }
+    ],
+    "source": "BeginnerExercise95"
+  },
+  "kyuexercise114": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "cj bk cl dm em fm dn fn hn ho cp hp aq bq cq eq fq dr gr hr bs",
+    "white": "bl bn cn en ao co do fo go ap bp dp ep dq gq ar",
+    "marks": "bl",
+    "box": [0, 8, 8, 18],
+    "line": "bm am al",
+    "turns": [
+      {
+        "al ak am": { "reply": "bm", "end": "lost" },
+        "bm": { "good": 1, "reply": "am", "next": 1 },
+        "aj bj dj ck dk dl cm an else": { "reply": "al", "end": "lost" }
+      },
+      { "al": { "good": 1, "end": "done" }, "aj bj dj ak ck dk dl cm else": { "reply": "al", "end": "lost" } }
+    ],
+    "source": "KyuExercise114"
+  },
+  "beginnerexercise90": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "ga ha db eb fb hb kb cc jc cd fd gd jd ce je df ef ff gf hf if",
+    "white": "gb ib dc ec fc gc hc ic dd id de ee fe ge he",
+    "marks": "ga ha hb",
+    "box": [1, 11, 0, 6],
+    "line": "fa ia ja",
+    "turns": [
+      {
+        "fa": { "good": 1, "reply": "ia", "next": 1 },
+        "ia da ea ja ka jb kc hd else": { "reply": "fa", "end": "lost" }
+      },
+      { "ja": { "good": 1, "end": "done" }, "da ea ka jb kc hd else": { "reply": "ja", "end": "lost" } }
+    ],
+    "source": "BeginnerExercise90"
+  },
+  "beginnerexercise167": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "dn cp dp cq eq cr",
+    "white": "ep fp dq fq hq br dr cs",
+    "marks": "dq dr",
+    "box": [0, 8, 12, 18],
+    "line": "er bq ds",
+    "turns": [
+      {
+        "er": { "good": 1, "reply": "bq", "next": 1 },
+        "ds bo co do eo fo bp gp bq gq fr gr bs es fs gs else": { "reply": "er", "end": "lost" }
+      },
+      {
+        "ds": { "good": 1, "end": "done" },
+        "bo co do eo fo bp gp gq fr gr bs es fs gs else": { "reply": "ds", "end": "lost" }
+      }
+    ],
+    "source": "BeginnerExercise167"
+  },
+  "gokyoshumyosection5problem21": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "cb fb cc dc ec gc hc bd be cf",
+    "white": "ba bb bc fc cd dd ed fd",
+    "marks": "cb cc dc ec",
+    "box": [0, 8, 0, 6],
+    "line": "eb",
+    "turns": [
+      {
+        "db ca da": { "reply": "eb", "end": "lost" },
+        "eb": { "good": 1, "end": "done" },
+        "aa ea fa ga ab gb ac ad gd ae ce de ee fe ge else": { "reply": "db", "end": "lost" }
+      }
+    ],
+    "source": "GokyoShumyoSection5Problem21"
+  },
+  "beginnerexercise190": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "bb eb fb bc fc cd ed ce ee bf bg bh",
+    "white": "cc dc ec gc bd fd be ge cf cg",
+    "marks": "cd ce",
+    "box": [0, 7, 0, 8],
+    "line": "de cb dd",
+    "turns": [
+      {
+        "dd fe ef": { "reply": "de", "end": "lost" },
+        "de": { "good": 1, "reply": "cb", "next": 1 },
+        "ab cb db ac ad ae af df ff ag dg eg fg else": { "reply": "dd", "end": "lost" }
+      },
+      {
+        "dd": { "good": 1, "end": "done" },
+        "ab db ac ad ae fe af df ef ff ag dg eg fg else": { "reply": "dd", "end": "lost" }
+      }
+    ],
+    "source": "BeginnerExercise190"
+  },
+  "gokyoshumyosection5problem31": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "fb gb hb dc ec ic dd id df",
+    "white": "db eb ib jb cc fc gc hc fe ef dg",
+    "marks": "fc gc hc",
+    "box": [1, 10, 0, 7],
+    "line": "fd",
+    "turns": [
+      {
+        "fd": { "good": 1, "end": "done" },
+        "gd hd da ea fa ga ha ia ja jc ed jd de ee ge he ie je ff gf hf if jf else": {
+          "reply": "fd",
+          "end": "lost"
+        }
+      }
+    ],
+    "source": "GokyoShumyoSection5Problem31"
+  },
+  "beginnerexercise180": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "en gn bo do ho io jo bp jp bq cq fq jq dr fr ir jr",
+    "white": "cp ep fp gp hp ip dq gq iq gr hr",
+    "marks": "fq fr",
+    "box": [0, 10, 12, 18],
+    "line": "er fs eq es gs cr ds",
+    "turns": [
+      {
+        "eq fs": { "reply": "er", "end": "lost" },
+        "er": { "good": 1, "reply": "fs", "next": 1 },
+        "co eo fo go dp hq cr cs ds es gs hs else": { "reply": "eq", "end": "lost" }
+      },
+      {
+        "eq": { "good": 1, "reply": "es", "next": 2 },
+        "gs": { "good": 1, "reply": "eq", "next": 4 },
+        "es": { "good": 1, "reply": "eq", "next": 5 },
+        "co eo fo go dp hq cr cs ds hs else": { "reply": "eq", "end": "lost" }
+      },
+      {
+        "gs": { "good": 1, "reply": "cr", "next": 3 },
+        "ds": { "reply": "cs", "end": "lost" },
+        "co eo fo go dp hq hs else": { "reply": "ds", "end": "lost" },
+        "cr": { "good": 1, "end": "done" },
+        "cs": { "reply": "cr", "end": "lost" }
+      },
+      {
+        "ds": { "good": 1, "end": "done" },
+        "co eo fo go dp hq cs hs else": { "reply": "ds", "end": "lost" }
+      },
+      {
+        "es": { "good": 1, "end": "done" },
+        "co eo fo go dp hq cr cs hs else": { "reply": "es", "end": "lost" },
+        "ds": { "reply": "dp", "end": "lost" }
+      },
+      {
+        "gs": { "good": 1, "end": "done" },
+        "co eo fo go hq cr cs ds hs else": { "reply": "dp", "end": "lost" },
+        "dp": { "reply": "ds", "end": "lost" }
+      }
+    ],
+    "source": "BeginnerExercise180"
+  },
+  "beginnerexercise93": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "hp ip jp fq gq kq lq fr lr fs ls",
+    "white": "kp lp mp hq iq jq mq gr kr gs is ks",
+    "marks": "kr ks",
+    "box": [4, 13, 14, 18],
+    "line": "jr js hr hs ir",
+    "turns": [
+      {
+        "jr": { "good": 1, "reply": "js", "next": 1 },
+        "js hr ir mr hs ms else": { "reply": "jr", "end": "lost" }
+      },
+      {
+        "hs ir": { "reply": "hr", "end": "lost" },
+        "hr": { "good": 1, "reply": "hs", "next": 2 },
+        "mr ms else": { "reply": "ir", "end": "lost" }
+      },
+      { "ir": { "good": 1, "end": "done" }, "mr ms else": { "reply": "ir", "end": "lost" } }
+    ],
+    "source": "BeginnerExercise93"
+  },
+  "gokyoshumyosection4problem3": {
+    "turn": "B",
+    "aim": "save",
+    "black": "db fb bc ec cd dd ed",
+    "white": "cb eb cc dc bd be ce",
+    "marks": "bc",
+    "box": [0, 6, 0, 5],
+    "line": "bb ba ca",
+    "turns": [
+      {
+        "ac ba ca da": { "reply": "bb", "end": "lost" },
+        "bb": { "good": 1, "reply": "ba", "next": 1 },
+        "aa ab ad ae de else": { "reply": "ac", "end": "lost" }
+      },
+      {
+        "ac ab aa ad ae de else": { "reply": "da", "end": "lost" },
+        "ca": { "good": 1, "end": "done" },
+        "da": { "good": 1, "reply": "ac", "next": 2 }
+      },
+      {
+        "ab": { "reply": "aa", "end": "lost" },
+        "aa ad ae de else": { "reply": "ab", "end": "lost" },
+        "ca": { "good": 1, "end": "done" }
+      }
+    ],
+    "source": "GokyoShumyoSection4Problem3"
+  },
+  "snapbackproblem21": {
+    "turn": "B",
+    "aim": "save",
+    "black": "ea ab bb eb cc ec cd dd ed",
+    "white": "fa cb fb ac bc fc bd fd be ce de ee fe",
+    "marks": "ab bb",
+    "box": [0, 6, 0, 5],
+    "line": "ca ba db",
+    "turns": [
+      {
+        "aa da": { "reply": "ba", "end": "lost" },
+        "ba db": { "reply": "ca", "end": "lost" },
+        "ca": { "good": 1, "reply": "ba", "next": 1 },
+        "dc ad else": { "reply": "aa", "end": "lost" }
+      },
+      {
+        "aa": { "reply": "ba", "end": "lost" },
+        "da dc ad else": { "reply": "aa", "end": "lost" },
+        "db": { "good": 1, "end": "done" }
+      }
+    ],
+    "source": "SnapbackProblem21"
+  },
+  "beginnerexercise150": {
+    "turn": "B",
+    "aim": "save",
+    "black": "kb jc lc id ld ie le gf hf jf lf lg",
+    "white": "hc ic kc hd kd he ke if kf ig jh",
+    "marks": "id ie",
+    "box": [5, 12, 0, 8],
+    "line": "kg jd je",
+    "turns": [
+      {
+        "jd": { "reply": "jb", "end": "lost" },
+        "je": { "reply": "jg", "end": "lost" },
+        "gb hb ib jb lb gc gd ge gg hg jg else": { "reply": "jd", "end": "lost" },
+        "kg": { "good": 1, "reply": "jd", "next": 1 }
+      },
+      {
+        "je": { "good": 1, "end": "done" },
+        "gb hb ib jb lb gc gd ge gg hg jg else": { "reply": "je", "end": "lost" }
+      }
+    ],
+    "source": "BeginnerExercise150"
+  },
+  "gokyoshumyosection5problem33": {
+    "turn": "W",
+    "aim": "save",
+    "black": "ja ib kb dc gc ic kc nc fd ld md ee",
+    "white": "jb jc lc id jd kd fe he ff",
+    "marks": "lc",
+    "box": [2, 14, 0, 6],
+    "line": "lb mb ka",
+    "turns": [
+      {
+        "mc ka mb nb": { "reply": "lb", "end": "lost" },
+        "lb": { "good": 1, "reply": "mb", "next": 1 },
+        "la ma na oa ob oc nd od je ke le me ne oe else": { "reply": "mc", "end": "lost" }
+      },
+      {
+        "mc": { "reply": "la", "end": "lost" },
+        "la ma na oa nb ob oc nd od je ke le me ne oe else": { "reply": "ka", "end": "lost" },
+        "ka": { "good": 1, "end": "done" }
+      }
+    ],
+    "source": "GokyoShumyoSection5Problem33"
+  },
+  "snapbackproblem6": {
+    "turn": "B",
+    "aim": "save",
+    "black": "ha bb hb ac gc ad bd cd gd de fe bf df",
+    "white": "ga ab cb db fb gb bc cc ec dd ed",
+    "marks": "bb",
+    "box": [0, 8, 0, 6],
+    "line": "aa ba ab",
+    "turns": [
+      {
+        "ba": { "reply": "ca", "end": "lost" },
+        "aa": { "good": 1, "reply": "ba", "next": 1 },
+        "ca da else": { "reply": "ba", "end": "lost" }
+      },
+      { "ab ca": { "good": 1, "end": "done" }, "da else": { "reply": "ab", "end": "lost" } }
+    ],
+    "source": "SnapbackProblem6"
+  },
+  "beginnerexercise96": {
+    "turn": "B",
+    "aim": "save",
+    "black": "do eo cp fp cq fq br cr dr gr bs ds",
+    "white": "cn co bp dp aq bq dq eq ar er es",
+    "marks": "cp cq cr dr br ds bs",
+    "box": [0, 7, 12, 18],
+    "line": "bo as ap",
+    "turns": [
+      {
+        "cs an bn dn en ao ep fr fs else": { "reply": "as", "end": "lost" },
+        "as": { "reply": "cs", "end": "lost" },
+        "bo": { "good": 1, "reply": "as", "next": 1 },
+        "ap": { "reply": "ao", "end": "lost" }
+      },
+      { "an bn dn en ao ep fr fs else": { "reply": "cs", "end": "lost" }, "ap": { "good": 1, "end": "done" } }
+    ],
+    "source": "BeginnerExercise96"
+  },
+  "gokyoshumyosection6problem46": {
+    "turn": "B",
+    "aim": "save",
+    "black": "cb db eb ib cc ec ic fd id he ie",
+    "white": "ab hb dc gc bd cd ed hd ee fe ge",
+    "marks": "fd",
+    "box": [0, 9, 0, 5],
+    "line": "fc",
+    "turns": [
+      {
+        "gd da ea fa ga ha fb gb hc dd de df ef ff gf hf if else": { "reply": "fc", "end": "lost" },
+        "fc": { "good": 1, "end": "done" }
+      }
+    ],
+    "source": "GokyoShumyoSection6Problem46"
+  },
+  "snapbackproblem11": {
+    "turn": "B",
+    "aim": "save",
+    "black": "bm cm dm em bn fn go dp gp gq fr gr",
+    "white": "cn dn en bo fo cp fp dq fq er",
+    "marks": "dp",
+    "box": [0, 7, 11, 18],
+    "line": "eo ep eq ep do co fo",
+    "turns": [
+      {
+        "ep": { "reply": "do", "end": "lost" },
+        "do fm gn co bp bq cq eq br cr dr else": { "reply": "ep", "end": "lost" },
+        "eo": { "good": 1, "reply": "ep", "next": 1 }
+      },
+      {
+        "do": { "reply": "co", "end": "lost" },
+        "fm gn co bp bq cq br cr dr else": { "reply": "do", "end": "lost" },
+        "eq": { "good": 1, "reply": "ep", "next": 2 }
+      },
+      {
+        "do": { "good": 1, "reply": "co", "next": 3 },
+        "fm gn co fo bp bq cq fq br cr dr else": { "reply": "do", "end": "lost" },
+        "fp": { "good": 1, "reply": "do", "next": 4 }
+      },
+      {
+        "fo fp": { "good": 1, "end": "done" },
+        "fm gn bp bq cq fq br cr dr else": { "reply": "fo", "end": "lost" }
+      },
+      {
+        "ep": { "good": 1, "end": "done" },
+        "fm gn fo bp bq cq fq br cr dr else": { "reply": "ep", "end": "lost" },
+        "co": { "good": 1, "reply": "do", "next": 5 }
+      },
+      {
+        "ep dn": { "good": 1, "end": "done" },
+        "fm cn en gn fo bp bq cq fq br cr dr else": { "reply": "ep", "end": "lost" }
+      }
+    ],
+    "source": "SnapbackProblem11"
+  },
+  "beginnerexercise91": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "cb db gb bc fc hc bd gd ce fe cf df ef ff",
+    "white": "bb eb cc dc ec cd ed de ee",
+    "marks": "bb",
+    "box": [0, 8, 0, 6],
+    "line": "ba aa ab",
+    "turns": [
+      {
+        "ab ac": { "reply": "ba", "end": "lost" },
+        "ba": { "good": 1, "reply": "aa", "next": 1 },
+        "aa ca da ad else": { "reply": "ab", "end": "lost" }
+      },
+      {
+        "ab": { "good": 1, "end": "done" },
+        "ca da ad": { "reply": "ab", "end": "lost" },
+        "ac else": { "reply": "ca", "end": "lost" }
+      }
+    ],
+    "source": "BeginnerExercise91"
+  },
+  "beginnerexercise55": {
+    "turn": "B",
+    "aim": "save",
+    "black": "ca ea fa ab bb eb fb cc dc",
+    "white": "ga db gb bc ec fc gc bd cd dd ed",
+    "marks": "cc dc",
+    "box": [0, 7, 0, 4],
+    "line": "cb da eb ea fa",
+    "turns": [
+      {
+        "cb": { "good": 1, "reply": "da", "next": 1 },
+        "aa ba da ac ad fd ae be ce de ee fe else": { "reply": "cb", "end": "lost" }
+      },
+      {
+        "ba aa": { "reply": "ac", "end": "lost" },
+        "ac fb ad fd ae be ce de ee fe else": { "reply": "ea", "end": "lost" },
+        "ea fa": { "reply": "eb", "end": "lost" },
+        "eb": { "good": 1, "reply": "ea", "next": 2 }
+      },
+      {
+        "ba ac aa fb ad fd ae be ce de ee fe else": { "reply": "fa", "end": "lost" },
+        "fa": { "good": 1, "end": "done" }
+      }
+    ],
+    "source": "BeginnerExercise55"
+  },
+  "xuanxuanqijingproblem205": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "lb mb nb ob pb qb rc rd",
+    "white": "la jb kb rb lc mc nc oc pc qc kd qd re se",
+    "marks": "rb",
+    "box": [8, 18, 0, 5],
+    "line": "sb sa ra",
+    "turns": [
+      {
+        "sb": { "good": 1, "reply": "sa", "next": 1 },
+        "ra pa qa sa sc pd sd else": { "reply": "sb", "end": "lost" }
+      },
+      {
+        "ra": { "good": 1, "end": "done" },
+        "pa sc pd sd": { "reply": "ra", "end": "lost" },
+        "qa": { "reply": "pa", "end": "lost" },
+        "else": { "reply": "sc", "end": "lost" }
+      }
+    ],
+    "source": "XuanxuanQijingProblem205"
+  },
+  "beginnersendgameexercise2": {
+    "turn": "B",
+    "aim": "save",
+    "black": "ga ha gb jb kb gc hc ic",
+    "white": "ia la hb ib lb jc kc lc",
+    "marks": "jb kb",
+    "box": [5, 12, 0, 3],
+    "line": "ja",
+    "turns": [
+      {
+        "ja": { "good": 1, "end": "done" },
+        "ka ma mb mc hd id jd kd ld md else": { "reply": "ja", "end": "lost" }
+      }
+    ],
+    "source": "BeginnersEndgameExercise2"
+  },
+  "snapbackproblem27": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "ca cb gb bc cc cd dd ed fd gd",
+    "white": "da db fb hb dc ec hc bd hd be ce de ee fe ge he",
+    "marks": "da db dc ec",
+    "box": [0, 8, 0, 5],
+    "line": "ea fc gc",
+    "turns": [
+      {
+        "ea": { "good": 1, "reply": "fc", "next": 1 },
+        "eb fc ba fa ga ha bb gc else": { "reply": "ea", "end": "lost" }
+      },
+      { "eb fa ba ga ha bb else": { "reply": "gc", "end": "lost" }, "gc": { "good": 1, "end": "done" } }
+    ],
+    "source": "SnapbackProblem27"
+  },
+  "beginnerexercise10": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "hn jn ln nn io gp hp mp np gq iq jq nq er gr jr nr js ns",
+    "white": "ip jp kp lp hq lq mq hr kr mr ks ms",
+    "marks": "iq jq jr js",
+    "box": [3, 14, 12, 18],
+    "line": "is hs gs ir kq",
+    "turns": [
+      {
+        "ir gs": { "reply": "is", "end": "lost" },
+        "kq": { "reply": "hs", "end": "lost" },
+        "is": { "good": 1, "reply": "hs", "next": 1 },
+        "go ho jo ko lo mo lr ls else": { "reply": "ir", "end": "lost" },
+        "hs": { "reply": "go", "end": "lost" }
+      },
+      {
+        "kq go ho jo ko lo mo lr ls else": { "reply": "ir", "end": "lost" },
+        "gs": { "good": 1, "reply": "ir", "next": 2 }
+      },
+      {
+        "kq": { "good": 1, "end": "done" },
+        "go": { "reply": "ho", "end": "lost" },
+        "ho jo ko lo mo lr hs ls": { "reply": "go", "end": "lost" },
+        "else": { "reply": "hs", "end": "lost" }
+      }
+    ],
+    "source": "BeginnerExercise10"
+  },
+  "beginnerexercise296": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "nj pj lk qk ql jm km nm jn ln mn on jo mo qo jp pp kq oq pq kr mr nr or ks",
+    "white": "kl ll ml nl ol pl lm om kn pn qn ko lo oo kp lp mp op lq mq nq lr ms",
+    "marks": "kn ko lo kp lp mp lq mq lr nq",
+    "box": [8, 17, 8, 18],
+    "line": "np mm ls",
+    "turns": [
+      {
+        "np": { "good": 1, "reply": "mm", "next": 1 },
+        "ls il jl im mm in nn io no po ip iq jq ir jr pr js ns os ps else": { "reply": "np", "end": "lost" }
+      },
+      {
+        "ls": { "good": 1, "end": "done" },
+        "il jl im in nn io no po ip iq jq ir jr pr js os ps": { "reply": "ls", "end": "lost" },
+        "ns": { "reply": "il", "end": "lost" },
+        "else": { "reply": "no", "end": "lost" }
+      }
+    ],
+    "source": "BeginnerExercise296"
+  },
+  "snapbackproblem34": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "in jn go ho fp gp jp kp np eq jq lq mq fr gr hr ir nr hs",
+    "white": "im jm lm fn gn hn kn fo lo lp iq kq jr kr is",
+    "marks": "jp kp jq",
+    "box": [3, 14, 11, 18],
+    "line": "ip",
+    "turns": [
+      {
+        "ip": { "good": 1, "end": "done" },
+        "jo ko hm km mm ln mn io mo hp mp gq hq lr mr js ks ls else": { "reply": "ip", "end": "lost" }
+      }
+    ],
+    "source": "SnapbackProblem34"
+  },
+  "net-09407-114": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "ch dh ei ej",
+    "white": "di ck",
+    "marks": "di",
+    "box": [0, 5, 6, 11],
+    "line": "cj ci bi dj dk",
+    "turns": [
+      {
+        "ci bi": { "reply": "dj", "end": "lost" },
+        "dj ag bg cg dg eg fg ah bh eh fh ai fi aj bj fj ak bk dk ek fk bl cl dl el fl else": {
+          "reply": "ci",
+          "end": "lost"
+        },
+        "cj": { "good": 1, "reply": "ci", "next": 1 }
+      },
+      {
+        "dj bj dk": { "reply": "bi", "end": "lost" },
+        "bi": { "good": 1, "reply": "dj", "next": 2 },
+        "ag bg cg dg eg fg ah bh eh fh ai fi aj fj ak bk ek fk bl cl dl el fl else": {
+          "reply": "dj",
+          "end": "lost"
+        }
+      },
+      {
+        "dk": { "good": 1, "end": "done" },
+        "ag bg cg dg eg fg ah bh eh fh ai fi aj bj fj ak bk ek fk bl cl dl el fl else": {
+          "reply": "dk",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009407, ход 114"
+  },
+  "net-09770-84": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "kc kd le me",
+    "white": "mb ld",
+    "marks": "ld",
+    "box": [9, 14, 0, 5],
+    "line": "mc md nd lc lb",
+    "turns": [
+      {
+        "md nd": { "reply": "lc", "end": "lost" },
+        "lc ja ka la ma na jb kb lb nb ob jc nc oc jd od je ke ne oe jf kf lf mf nf of else": {
+          "reply": "md",
+          "end": "lost"
+        },
+        "mc": { "good": 1, "reply": "md", "next": 1 }
+      },
+      {
+        "lc lb nc": { "reply": "nd", "end": "lost" },
+        "nd": { "good": 1, "reply": "lc", "next": 2 },
+        "ja ka la ma na jb kb nb ob jc oc jd od je ke ne oe jf kf lf mf nf of else": {
+          "reply": "lc",
+          "end": "lost"
+        }
+      },
+      {
+        "lb": { "good": 1, "end": "done" },
+        "ja ka la ma na jb kb nb ob jc nc oc jd od je ke ne oe jf kf lf mf nf of else": {
+          "reply": "lb",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009770, ход 84"
+  },
+  "net-09601-99": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "jj il",
+    "white": "ii ji kj kk",
+    "marks": "jj",
+    "box": [6, 11, 7, 12],
+    "line": "ik ij hj jk jl",
+    "turns": [
+      {
+        "ij hj": { "reply": "jk", "end": "lost" },
+        "jk gh hh ih jh kh lh gi hi ki li gj lj gk hk lk gl hl jl kl ll hm im jm km lm else": {
+          "reply": "ij",
+          "end": "lost"
+        },
+        "ik": { "good": 1, "reply": "ij", "next": 1 }
+      },
+      {
+        "jk hk jl": { "reply": "hj", "end": "lost" },
+        "hj": { "good": 1, "reply": "jk", "next": 2 },
+        "gh hh ih jh kh lh gi hi ki li gj lj gk lk gl hl kl ll hm im jm km lm else": {
+          "reply": "jk",
+          "end": "lost"
+        }
+      },
+      {
+        "jl": { "good": 1, "end": "done" },
+        "gh hh ih jh kh lh gi hi ki li gj lj gk hk lk gl hl kl ll hm im jm km lm else": {
+          "reply": "jl",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009601, ход 99"
+  },
+  "net-09505-126": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "qf ph",
+    "white": "og oh pi qi",
+    "marks": "ph",
+    "box": [13, 18, 4, 9],
+    "line": "qg qh rh pg pf",
+    "turns": [
+      {
+        "qh rh": { "reply": "pg", "end": "lost" },
+        "pg ne oe pe qe re nf of pf rf sf ng rg sg nh sh ni oi ri si nj oj pj qj rj sj else": {
+          "reply": "qh",
+          "end": "lost"
+        },
+        "qg": { "good": 1, "reply": "qh", "next": 1 }
+      },
+      {
+        "pg pf rg": { "reply": "rh", "end": "lost" },
+        "rh": { "good": 1, "reply": "pg", "next": 2 },
+        "ne oe pe qe re nf of rf sf ng sg nh sh ni oi ri si nj oj pj qj rj sj else": {
+          "reply": "pg",
+          "end": "lost"
+        }
+      },
+      {
+        "pf": { "good": 1, "end": "done" },
+        "ne oe pe qe re nf of rf sf ng rg sg nh sh ni oi ri si nj oj pj qj rj sj else": {
+          "reply": "pf",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009505, ход 126"
+  },
+  "net-09734-60": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "ic jd he je",
+    "white": "ib jc id",
+    "marks": "id",
+    "box": [5, 10, 0, 6],
+    "line": "hc hd gd ie if",
+    "turns": [
+      {
+        "hd": { "reply": "hc", "end": "lost" },
+        "ie fb gb hb jb kb fc gc kc fd kd fe ge ke ff gf hf if jf kf gg hg ig jg kg else": {
+          "reply": "hd",
+          "end": "lost"
+        },
+        "hc": { "good": 1, "reply": "hd", "next": 1 },
+        "gd": { "reply": "ie", "end": "lost" }
+      },
+      {
+        "ie hf if ig": { "reply": "gd", "end": "lost" },
+        "gd": { "good": 1, "reply": "ie", "next": 2 },
+        "fb gb hb jb kb fc gc kc fd kd fe ge ke ff gf jf kf gg hg jg kg else": {
+          "reply": "ie",
+          "end": "lost"
+        }
+      },
+      {
+        "if": { "good": 1, "end": "done" },
+        "fb gb hb jb kb fc gc kc fd kd fe ge ke ff gf jf kf gg hg jg kg else": {
+          "reply": "if",
+          "end": "lost"
+        },
+        "hf": { "good": 1, "reply": "hb", "next": 3 },
+        "ig": { "good": 1, "reply": "hb", "next": 4 }
+      },
+      {
+        "if": { "good": 1, "end": "done" },
+        "fb gb jb kb fc gc kc fd kd fe ge ke ff gf jf kf gg hg ig jg kg else": {
+          "reply": "if",
+          "end": "lost"
+        }
+      },
+      {
+        "if": { "good": 1, "end": "done" },
+        "fb gb jb kb fc gc kc fd kd fe ge ke ff gf hf jf kf gg hg jg kg else": {
+          "reply": "if",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009734, ход 60"
+  },
+  "net-09799-177": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "eo gp",
+    "white": "ho hp fq gq",
+    "marks": "gp",
+    "box": [3, 8, 12, 17],
+    "line": "fo fp ep go gn",
+    "turns": [
+      {
+        "fp ep": { "reply": "go", "end": "lost" },
+        "go em fm gm hm im dn en fn gn hn in do io dp ip dq eq hq iq dr er fr gr hr ir else": {
+          "reply": "fp",
+          "end": "lost"
+        },
+        "fo": { "good": 1, "reply": "fp", "next": 1 }
+      },
+      {
+        "go fn gn": { "reply": "ep", "end": "lost" },
+        "ep": { "good": 1, "reply": "go", "next": 2 },
+        "em fm gm hm im dn en hn in do io dp ip dq eq hq iq dr er fr gr hr ir else": {
+          "reply": "go",
+          "end": "lost"
+        }
+      },
+      {
+        "gn": { "good": 1, "end": "done" },
+        "em fm hm im dn en hn in do io dp ip dq eq hq iq dr er fr gr hr ir else": {
+          "reply": "gn",
+          "end": "lost"
+        },
+        "gm": { "reply": "fn", "end": "lost" },
+        "fn": { "good": 1, "reply": "fm", "next": 3 }
+      },
+      {
+        "gn": { "good": 1, "end": "done" },
+        "em gm hm im dn en hn in do io dp ip dq eq hq iq dr er fr gr hr ir else": {
+          "reply": "gn",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009799, ход 177"
+  },
+  "net-09796-174": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "ol pl nm nn",
+    "white": "om qn",
+    "marks": "om",
+    "box": [12, 17, 10, 15],
+    "line": "pn pm qm on oo",
+    "turns": [
+      {
+        "pm qm": { "reply": "on", "end": "lost" },
+        "on mk nk ok pk qk rk ml nl ql rl mm rm mn rn mo no oo po qo ro mp np op pp qp else": {
+          "reply": "pm",
+          "end": "lost"
+        },
+        "pn": { "good": 1, "reply": "pm", "next": 1 }
+      },
+      {
+        "on oo po": { "reply": "qm", "end": "lost" },
+        "qm": { "good": 1, "reply": "on", "next": 2 },
+        "mk nk ok pk qk rk ml nl ql rl mm rm mn rn mo no qo ro mp np op pp qp else": {
+          "reply": "on",
+          "end": "lost"
+        }
+      },
+      {
+        "oo": { "good": 1, "end": "done" },
+        "mk nk ok pk qk rk ml nl ql rl mm rm mn rn mo no qo ro mp np pp qp else": {
+          "reply": "oo",
+          "end": "lost"
+        },
+        "po": { "good": 1, "reply": "ql", "next": 3 },
+        "op": { "reply": "po", "end": "lost" }
+      },
+      {
+        "oo": { "good": 1, "end": "done" },
+        "mk nk ok pk qk rk ml nl rl mm rm mn rn mo no qo ro mp np op pp qp else": {
+          "reply": "oo",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009796, ход 174"
+  },
+  "net-09579-90": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "in jo ip",
+    "white": "io jp hq jq",
+    "marks": "ip",
+    "box": [5, 10, 12, 18],
+    "line": "ho hp gp iq ir",
+    "turns": [
+      {
+        "hp": { "reply": "ho", "end": "lost" },
+        "iq fn gn hn jn kn fo go ko fp kp fq gq kq fr gr hr ir jr kr gs hs is js ks else": {
+          "reply": "hp",
+          "end": "lost"
+        },
+        "ho": { "good": 1, "reply": "hp", "next": 1 },
+        "gp": { "reply": "iq", "end": "lost" }
+      },
+      {
+        "iq hr ir jr is": { "reply": "gp", "end": "lost" },
+        "gp": { "good": 1, "reply": "iq", "next": 2 },
+        "fn gn hn jn kn fo go ko fp kp fq gq kq fr gr kr gs hs js ks else": { "reply": "iq", "end": "lost" }
+      },
+      {
+        "ir": { "good": 1, "end": "done" },
+        "fn gn hn jn kn fo go ko fp kp fq gq kq fr gr kr gs hs js ks else": { "reply": "ir", "end": "lost" },
+        "hr": { "good": 1, "reply": "hn", "next": 3 },
+        "jr": { "good": 1, "reply": "hn", "next": 4 },
+        "is": { "good": 1, "reply": "hn", "next": 5 }
+      },
+      {
+        "ir": { "good": 1, "end": "done" },
+        "fn gn jn kn fo go ko fp kp fq gq kq fr gr jr kr gs hs is js ks else": {
+          "reply": "ir",
+          "end": "lost"
+        }
+      },
+      {
+        "ir": { "good": 1, "end": "done" },
+        "fn gn jn kn fo go ko fp kp fq gq kq fr gr hr kr gs hs is js ks else": {
+          "reply": "ir",
+          "end": "lost"
+        }
+      },
+      {
+        "ir": { "good": 1, "end": "done" },
+        "fn gn jn kn fo go ko fp kp fq gq kq fr gr hr jr kr gs hs js ks else": {
+          "reply": "ir",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009579, ход 90"
+  },
+  "race-09894-123": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "rd pf ng og pg qg rg sg oh ph",
+    "white": "pe nf of qf rf sf qh rh pi",
+    "marks": "qf rf sf",
+    "box": [12, 18, 2, 9],
+    "line": "qe re se",
+    "turns": [
+      {
+        "qe": { "good": 1, "reply": "re", "next": 1 },
+        "re se oc pc qc rc sc od pd qd sd oe sh else": { "reply": "qe", "end": "lost" }
+      },
+      {
+        "se qd": { "good": 1, "end": "done" },
+        "oc pc qc rc sc od pd sd oe sh else": { "reply": "qd", "end": "lost" }
+      }
+    ],
+    "game": "00009894, ход 123"
+  },
+  "race-09725-30": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "qa mb qb nc qc rc nd od pd",
+    "white": "oa pa nb pb oc pc rd",
+    "marks": "oa pa pb pc oc",
+    "box": [10, 18, 0, 4],
+    "line": "ma lb na la ob",
+    "turns": [
+      {
+        "na la lb mc": { "reply": "ma", "end": "lost" },
+        "ma": { "good": 1, "reply": "lb", "next": 1 },
+        "ra rb lc md qd me ne oe pe qe re else": { "reply": "la", "end": "lost" }
+      },
+      {
+        "na": { "good": 1, "reply": "la", "next": 2 },
+        "la else": { "reply": "mc", "end": "lost" },
+        "ra rb lc md qd me ne oe pe qe re": { "reply": "la", "end": "lost" },
+        "mc": { "good": 1, "end": "done" }
+      },
+      {
+        "ob": { "good": 1, "end": "done" },
+        "ra": { "reply": "rb", "end": "lost" },
+        "rb lc mc md qd me ne oe pe qe re": { "reply": "ra", "end": "lost" },
+        "else": { "reply": "mc", "end": "lost" }
+      }
+    ],
+    "game": "00009725, ход 30"
+  },
+  "race-09715-177": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "pl rl pm qm qn rn no np pp qp rp oq",
+    "white": "pk ol ql om rm sm oo po qo ro so op sp",
+    "marks": "pl pm qm qn rn",
+    "box": [12, 18, 9, 17],
+    "line": "qk sn pn",
+    "turns": [
+      {
+        "pn sn nj oj pj qj rj nk ok rk sk nl sl nm nn on else": { "reply": "qk", "end": "lost" },
+        "qk": { "good": 1, "reply": "sn", "next": 1 }
+      },
+      {
+        "pn": { "good": 1, "end": "done" },
+        "nj oj pj qj rj nk ok rk sk nl nm nn on else": { "reply": "sl", "end": "lost" },
+        "sl": { "reply": "sk", "end": "lost" }
+      }
+    ],
+    "game": "00009715, ход 177"
+  },
+  "race-09550-90": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "dj ll jn jo ko kp",
+    "white": "km lm kn io lo ip jp lp kq",
+    "marks": "jn jo ko kp",
+    "box": [2, 12, 8, 17],
+    "line": "im in hn jm jl",
+    "turns": [
+      {
+        "in hn": { "reply": "jm", "end": "lost" },
+        "jm hk ik jk kk lk gl hl il jl kl gm hm mm gn ln mn go ho mo gp hp mp hq iq jq lq mq ir jr kr lr mr else": {
+          "reply": "in",
+          "end": "lost"
+        },
+        "im": { "good": 1, "reply": "in", "next": 1 }
+      },
+      {
+        "jm jl hm gn": { "reply": "hn", "end": "lost" },
+        "hn": { "good": 1, "reply": "jm", "next": 2 },
+        "hk ik jk kk lk gl hl il kl gm mm ln mn go ho mo gp hp mp hq iq jq lq mq ir jr kr lr mr else": {
+          "reply": "jm",
+          "end": "lost"
+        }
+      },
+      {
+        "jl": { "good": 1, "end": "done" },
+        "hk ik jk kk lk gl hl il kl gm hm mm gn ln mn go ho mo gp hp mp hq iq jq lq mq ir jr kr lr mr else": {
+          "reply": "jl",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009550, ход 90"
+  },
+  "race-09863-45": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "qn rn po so op pp sp nq oq pq qq nr pr",
+    "white": "pn oo qo ro qp rp rq or qr sr ps qs rs ss",
+    "marks": "qo ro qp rp rq",
+    "box": [12, 18, 11, 18],
+    "line": "sn qm sq rm rr",
+    "turns": [
+      {
+        "sq qm": { "reply": "sn", "end": "lost" },
+        "om pm rm sm on else": { "reply": "qm", "end": "lost" },
+        "sn": { "good": 1, "reply": "qm", "next": 1 }
+      },
+      {
+        "sq": { "good": 1, "reply": "rm", "next": 2 },
+        "om pm sm on else": { "reply": "rm", "end": "lost" },
+        "rm": { "reply": "sm", "end": "lost" }
+      },
+      {
+        "rr": { "good": 1, "end": "done" },
+        "om pm sm on": { "reply": "rr", "end": "lost" },
+        "else": { "reply": "sm", "end": "lost" }
+      }
+    ],
+    "game": "00009863, ход 45"
+  },
+  "race-09900-48": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "bp cp bq dq eq fq dr fr cs",
+    "white": "dp ep fp aq cq br cr gr as",
+    "marks": "cq cr br",
+    "box": [0, 7, 13, 18],
+    "line": "ds bo bs co ar",
+    "turns": [
+      {
+        "bs bo co": { "reply": "ds", "end": "lost" },
+        "ao do eo er es else": { "reply": "bo", "end": "lost" },
+        "ap": { "reply": "ao", "end": "lost" },
+        "ds": { "good": 1, "reply": "bo", "next": 1 }
+      },
+      {
+        "bs": { "good": 1, "reply": "co", "next": 2 },
+        "ao do eo er es else": { "reply": "co", "end": "lost" },
+        "co": { "good": 1, "end": "done" },
+        "ap": { "reply": "ao", "end": "lost" }
+      },
+      {
+        "ar": { "good": 1, "end": "done" },
+        "ao do eo er es": { "reply": "ar", "end": "lost" },
+        "ap": { "reply": "ao", "end": "lost" },
+        "else": { "reply": "ap", "end": "lost" }
+      }
+    ],
+    "game": "00009900, ход 48"
+  },
+  "race-09868-195": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "fm gm hn do ho cp gp gq hq",
+    "white": "fn gn eo fo go dp ep hp ip fq hr ir",
+    "marks": "gp gq hq",
+    "box": [1, 10, 11, 18],
+    "line": "gr iq jq io fp",
+    "turns": [
+      {
+        "fp iq dn en in io jo ko jp kp dq eq jq kq dr er jr kr es fs hs is js ks else": {
+          "reply": "gr",
+          "end": "lost"
+        },
+        "gr": { "good": 1, "reply": "iq", "next": 1 },
+        "fr gs": { "reply": "iq", "end": "lost" }
+      },
+      {
+        "fp dn en in io jo ko jp kp dq eq kq dr er fr jr kr es fs gs hs is js ks else": {
+          "reply": "jq",
+          "end": "lost"
+        },
+        "jq": { "good": 1, "reply": "io", "next": 2 }
+      },
+      {
+        "fp jp": { "good": 1, "end": "done" },
+        "dn en in jo ko kp dq eq kq dr er fr jr kr es fs gs hs is js ks else": {
+          "reply": "jp",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009868, ход 195"
+  },
+  "race-09622-78": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "kb lb kc jd ke",
+    "white": "mb jc lc kd ld le",
+    "marks": "kb lb kc",
+    "box": [7, 13, 0, 5],
+    "line": "jb ib ka la ma",
+    "turns": [
+      {
+        "jb": { "good": 1, "reply": "ib", "next": 1 },
+        "ka la ha ia ja ma na hb ib nb hc ic mc nc hd id md nd ie je me else": {
+          "reply": "jb",
+          "end": "lost"
+        }
+      },
+      {
+        "ka": { "good": 1, "reply": "la", "next": 2 },
+        "la": { "good": 1, "reply": "ja", "next": 5 },
+        "ha ma na hb nb hc mc nc hd id md nd ie je me else": { "reply": "ja", "end": "lost" },
+        "ia": { "reply": "ic", "end": "lost" },
+        "ja": { "good": 1, "reply": "ic", "next": 7 },
+        "ic": { "good": 1, "reply": "ka", "next": 10 }
+      },
+      {
+        "ma": { "good": 1, "end": "done" },
+        "ha ia na hb nb hc mc nc hd id md nd ie je me else": { "reply": "ja", "end": "lost" },
+        "ja": { "good": 1, "reply": "ia", "next": 3 },
+        "ic": { "good": 1, "reply": "ma", "next": 4 }
+      },
+      {
+        "ma": { "good": 1, "end": "done" },
+        "ha hb nb hc ic mc nc hd id md nd ie je me": { "reply": "ma", "end": "lost" },
+        "na": { "reply": "ha", "end": "lost" },
+        "else": { "reply": "ic", "end": "lost" }
+      },
+      {
+        "na": { "good": 1, "end": "done" },
+        "ha ia ja hb nb hc mc nc hd id md nd ie je me else": { "reply": "na", "end": "lost" }
+      },
+      {
+        "ka": { "good": 1, "end": "done" },
+        "ha ia ma na hb nb hc mc nc hd id md nd ie je me else": { "reply": "ic", "end": "lost" },
+        "ic": { "good": 1, "reply": "ka", "next": 6 }
+      },
+      {
+        "ia": { "good": 1, "end": "done" },
+        "ha ma na hb nb hc mc nc hd id md nd ie je me": { "reply": "ia", "end": "lost" },
+        "else": { "reply": "ma", "end": "lost" }
+      },
+      {
+        "ka": { "good": 1, "reply": "la", "next": 8 },
+        "la": { "good": 1, "reply": "ia", "next": 9 },
+        "ha ma na hb nb hc mc nc hd id md nd ie je me else": { "reply": "ia", "end": "lost" },
+        "ia": { "reply": "ha", "end": "lost" }
+      },
+      {
+        "ma": { "good": 1, "end": "done" },
+        "ha ia hb nb hc mc nc hd id md nd ie je me": { "reply": "ma", "end": "lost" },
+        "na": { "reply": "ha", "end": "lost" },
+        "else": { "reply": "ia", "end": "lost" }
+      },
+      {
+        "ka": { "good": 1, "end": "done" },
+        "ha ma na hb nb hc mc nc hd id md nd ie je me else": { "reply": "ka", "end": "lost" }
+      },
+      {
+        "la": { "good": 1, "reply": "ja", "next": 11 },
+        "ja ha ma hb": { "good": 1, "end": "done" },
+        "ia": { "good": 1, "reply": "ja", "next": 12 },
+        "na nb hc mc nc hd id md nd ie je me else": { "reply": "ja", "end": "lost" }
+      },
+      {
+        "ia": { "good": 1, "end": "done" },
+        "ha ma na hb nb hc mc nc hd id md nd ie je me": { "reply": "ia", "end": "lost" },
+        "else": { "reply": "ma", "end": "lost" }
+      },
+      {
+        "la": { "good": 1, "end": "done" },
+        "ha na hb nb hc mc nc hd id md nd ie je me": { "reply": "la", "end": "lost" },
+        "ma else": { "reply": "ha", "end": "lost" }
+      }
+    ],
+    "game": "00009622, ход 78"
+  },
+  "join-09163-140": {
+    "turn": "B",
+    "aim": "join",
+    "black": "jh ji kk kl",
+    "white": "jk jl",
+    "marks": "jh ji kk kl",
+    "box": [8, 11, 6, 12],
+    "line": "kj ki jj",
+    "turns": [
+      {
+        "kh": { "reply": "ih", "end": "lost" },
+        "ih jg ii lk ll km he ie je ke le gf hf if jf kf lf mf gg hg ig kg lg mg gh hh lh mh gi hi li mi ni gj hj ij lj mj nj gk hk ik mk nk hl il ml nl im jm lm mm nm in jn kn ln mn nn io jo ko lo mo": {
+          "reply": "kh",
+          "end": "lost"
+        },
+        "ki jj": { "reply": "kj", "end": "lost" },
+        "kj": { "good": 1, "reply": "ki", "next": 1 },
+        "else": { "reply": "ki", "end": "lost" }
+      },
+      {
+        "kh": { "reply": "ih", "end": "lost" },
+        "ih jg ii lk ll km lj he ie je ke le gf hf if jf kf lf mf gg hg ig kg lg mg gh hh lh mh gi hi li mi ni gj hj ij mj nj gk hk ik mk nk hl il ml nl im jm lm mm nm in jn kn ln mn nn io jo ko lo mo": {
+          "reply": "kh",
+          "end": "lost"
+        },
+        "jj": { "good": 1, "end": "done" },
+        "else": { "reply": "jj", "end": "lost" }
+      }
+    ],
+    "game": "00009163, ход 140"
+  },
+  "join-09136-56": {
+    "turn": "B",
+    "aim": "join",
+    "black": "lb mb nc le me",
+    "white": "mc",
+    "marks": "lb mb le me",
+    "box": [10, 14, 0, 5],
+    "line": "lc ld md",
+    "turns": [
+      {
+        "kb ld md else": { "reply": "lc", "end": "lost" },
+        "lc": { "good": 1, "reply": "ld", "next": 1 },
+        "la ma ke lf ne mf ia ja ka na oa pa ib jb ob pb ic jc kc oc pc id jd kd od pd ie je oe pe if jf kf nf of pf ig jg kg lg mg ng og pg jh kh lh mh nh oh": {
+          "reply": "kb",
+          "end": "lost"
+        },
+        "nb": { "reply": "nd", "end": "lost" },
+        "nd": { "reply": "nb", "end": "lost" }
+      },
+      {
+        "kb": { "reply": "la", "end": "lost" },
+        "la nb ma kc ke lf ne mf ia ja ka na oa pa ib jb ob pb ic jc oc pc id jd kd nd od pd ie je oe pe if jf kf nf of pf ig jg kg lg mg ng og pg jh kh lh mh nh oh": {
+          "reply": "kb",
+          "end": "lost"
+        },
+        "md": { "good": 1, "end": "done" },
+        "else": { "reply": "md", "end": "lost" }
+      }
+    ],
+    "game": "00009136, ход 56"
+  },
+  "join-09132-175": {
+    "turn": "W",
+    "aim": "join",
+    "black": "nm",
+    "white": "nl ol lm ln",
+    "marks": "nl ol lm ln",
+    "box": [10, 15, 10, 14],
+    "line": "ml ll mm",
+    "turns": [
+      {
+        "ml": { "good": 1, "reply": "ll", "next": 1 },
+        "nk pl om ok mm km ll mn kn lo li mi ni oi pi qi jj kj lj mj nj oj pj qj rj ik jk kk lk mk pk qk rk il jl kl ql rl im jm pm qm rm in jn nn on pn qn rn io jo ko mo no oo po qo ip jp kp lp mp np op jq kq lq mq nq else": {
+          "reply": "ml",
+          "end": "lost"
+        }
+      },
+      {
+        "nk": { "reply": "pl", "end": "lost" },
+        "pl om ok mk km mn kn lo li mi ni oi pi qi jj kj lj mj nj oj pj qj rj ik jk kk lk pk qk rk il jl kl ql rl im jm pm qm rm in jn nn on pn qn rn io jo ko mo no oo po qo ip jp kp lp mp np op jq kq lq mq nq": {
+          "reply": "nk",
+          "end": "lost"
+        },
+        "mm": { "good": 1, "end": "done" },
+        "else": { "reply": "mm", "end": "lost" }
+      }
+    ],
+    "game": "00009132, ход 175"
+  },
+  "join-09120-161": {
+    "turn": "W",
+    "aim": "join",
+    "black": "ni oi pj",
+    "white": "nh oh qi qj",
+    "marks": "nh oh qi qj",
+    "box": [12, 17, 6, 10],
+    "line": "ph qh pi",
+    "turns": [
+      {
+        "mh": { "reply": "ng", "end": "lost" },
+        "ng og ri rj qk le me ne oe pe qe kf lf mf nf of pf qf rf sf kg lg mg pg qg rg sg kh lh rh sh ki li mi si kj lj mj nj oj sj nk ok pk rk sk ol pl ql rl sl om pm qm rm sm": {
+          "reply": "mh",
+          "end": "lost"
+        },
+        "ph": { "good": 1, "reply": "qh", "next": 1 },
+        "pi qh else": { "reply": "ph", "end": "lost" }
+      },
+      {
+        "mh": { "reply": "ng", "end": "lost" },
+        "ng og pg ri rj qk le me ne oe pe qe kf lf mf nf of pf qf rf sf kg lg mg qg rg sg kh lh rh sh ki li mi si kj lj mj nj oj sj nk ok pk rk sk ol pl ql rl sl om pm qm rm sm": {
+          "reply": "mh",
+          "end": "lost"
+        },
+        "pi": { "good": 1, "end": "done" },
+        "else": { "reply": "pi", "end": "lost" }
+      }
+    ],
+    "game": "00009120, ход 161"
+  },
+  "join-09229-175": {
+    "turn": "W",
+    "aim": "join",
+    "black": "gp hp fq",
+    "white": "hq iq er fr",
+    "marks": "hq iq er fr",
+    "box": [3, 9, 14, 18],
+    "line": "gr gq hr",
+    "turns": [
+      {
+        "gq hr": { "reply": "gr", "end": "lost" },
+        "jq ir ip dr es eq fs gn hn in jn kn co do eo fo go ho io jo ko lo bp cp dp ep fp jp kp lp bq cq dq kq lq br cr jr kr lr bs cs ds gs hs is js ks ls else": {
+          "reply": "gq",
+          "end": "lost"
+        },
+        "gr": { "good": 1, "reply": "gq", "next": 1 }
+      },
+      {
+        "hr": { "good": 1, "end": "done" },
+        "jq ir ip dr es eq fs gs gn hn in jn kn co do eo fo go ho io jo ko lo bp cp dp ep fp jp kp lp bq cq dq kq lq br cr jr kr lr bs cs ds hs is js ks ls else": {
+          "reply": "hr",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009229, ход 175"
+  },
+  "join-09157-161": {
+    "turn": "W",
+    "aim": "join",
+    "black": "qc qd qe",
+    "white": "pb qb oc pe pf",
+    "marks": "pb qb pe pf",
+    "box": [13, 17, 0, 6],
+    "line": "od ob pc pd oe",
+    "turns": [
+      {
+        "ob": { "reply": "od", "end": "lost" },
+        "pc": { "reply": "pd", "end": "lost" },
+        "pa rb qa qf of pg ma na oa ra sa mb nb sb mc nc rc sc md nd rd sd me ne re se mf nf rf sf mg ng og qg rg sg mh nh oh ph qh rh sh ni oi pi qi ri else": {
+          "reply": "ob",
+          "end": "lost"
+        },
+        "oe pd": { "reply": "pc", "end": "lost" },
+        "od": { "good": 1, "reply": "ob", "next": 1 }
+      },
+      {
+        "pc": { "good": 1, "reply": "pd", "next": 2 },
+        "pa rb qa oe pd qf of pg ma na oa ra sa mb nb sb mc nc rc sc md nd rd sd me ne re se mf nf rf sf mg ng og qg rg sg mh nh oh ph qh rh sh ni oi pi qi ri else": {
+          "reply": "pc",
+          "end": "lost"
+        }
+      },
+      {
+        "pa": { "reply": "rb", "end": "lost" },
+        "rb qa nc nd qf of pg ma na oa ra sa mb nb sb mc rc sc md rd sd me ne re se mf nf rf sf mg ng og qg rg sg mh nh oh ph qh rh sh ni oi pi qi ri": {
+          "reply": "pa",
+          "end": "lost"
+        },
+        "oe": { "good": 1, "end": "done" },
+        "else": { "reply": "oe", "end": "lost" }
+      }
+    ],
+    "game": "00009157, ход 161"
+  },
+  "join-09307-175": {
+    "turn": "W",
+    "aim": "join",
+    "black": "co cp",
+    "white": "bl cl dm dn bo bp",
+    "marks": "bl cl bo bp",
+    "box": [0, 4, 10, 16],
+    "line": "bn bm cn dl cm",
+    "turns": [
+      {
+        "al dl cm else": { "reply": "bm", "end": "lost" },
+        "bm cn": { "reply": "bn", "end": "lost" },
+        "bk ck ao ap bq ai bi ci di ei aj bj cj dj ej fj ak dk ek fk el fl am em fm an en fn do eo dp aq cq dq ar br cr dr as bs cs ds": {
+          "reply": "al",
+          "end": "lost"
+        },
+        "bn": { "good": 1, "reply": "bm", "next": 1 }
+      },
+      {
+        "al": { "reply": "bk", "end": "lost" },
+        "bk ck ao ap bq an ai bi ci di ei aj bj cj dj ej fj ak dk ek fk el fl am em fm en fn do eo dp aq cq dq ar br cr dr as bs cs ds": {
+          "reply": "al",
+          "end": "lost"
+        },
+        "dl cm": { "reply": "cn", "end": "lost" },
+        "cn": { "good": 1, "reply": "dl", "next": 2 },
+        "else": { "reply": "dl", "end": "lost" }
+      },
+      {
+        "al": { "reply": "bk", "end": "lost" },
+        "bk ck ao ap bq an en do em ai bi ci di ei aj bj cj dj ej fj ak dk ek fk el fl am fm fn eo dp aq cq dq ar br cr dr as bs cs ds": {
+          "reply": "al",
+          "end": "lost"
+        },
+        "cm": { "good": 1, "end": "done" },
+        "else": { "reply": "cm", "end": "lost" }
+      }
+    ],
+    "game": "00009307, ход 175"
+  },
+  "join-09322-154": {
+    "turn": "B",
+    "aim": "join",
+    "black": "na nb oc rc sc pd qd",
+    "white": "qb rb rd",
+    "marks": "na nb rc sc",
+    "box": [12, 18, 0, 4],
+    "line": "qc ob nc pc od",
+    "turns": [
+      {
+        "oa": { "reply": "ma", "end": "lost" },
+        "ma mb sd sb ka la pa qa ra sa kb lb pb kc lc mc kd ld md nd le me ne oe pe qe re se qf rf sf": {
+          "reply": "oa",
+          "end": "lost"
+        },
+        "ob nc": { "reply": "pc", "end": "lost" },
+        "qc": { "good": 1, "reply": "ob", "next": 1 },
+        "pc od else": { "reply": "ob", "end": "lost" }
+      },
+      {
+        "oa": { "reply": "ma", "end": "lost" },
+        "ma mb sd sb qe pe ka la pa qa ra sa kb lb pb kc lc mc kd ld md nd le me ne oe re se qf rf sf": {
+          "reply": "oa",
+          "end": "lost"
+        },
+        "nc": { "good": 1, "reply": "pc", "next": 2 },
+        "pc od else": { "reply": "nc", "end": "lost" }
+      },
+      {
+        "oa": { "reply": "ma", "end": "lost" },
+        "ma mb mc nd sd sb qe pe ka la pa qa ra sa kb lb pb kc lc kd ld md le me ne oe re se qf rf sf": {
+          "reply": "oa",
+          "end": "lost"
+        },
+        "od": { "good": 1, "end": "done" },
+        "else": { "reply": "od", "end": "lost" }
+      }
+    ],
+    "game": "00009322, ход 154"
+  },
+  "atari-09782-138": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "dj ck ek cl fm gm cn en do eo",
+    "white": "dk dl fl gl dm em dn fn gn",
+    "marks": "dk dl dm em dn",
+    "box": [0, 7, 8, 15],
+    "line": "el cm bm",
+    "turns": [
+      {
+        "el": { "good": 1, "reply": "cm", "next": 1 },
+        "cm bi ci di ei fi bj cj ej fj gj ak bk fk gk al bl am bm an bn ao bo co fo go bp cp dp ep fp else": {
+          "reply": "el",
+          "end": "lost"
+        }
+      },
+      {
+        "bm": { "good": 1, "end": "done" },
+        "bi ci di ei fi bj cj ej fj gj ak bk fk gk al bl am an bn ao bo co fo go bp cp dp ep fp else": {
+          "reply": "bm",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009782, ход 138"
+  },
+  "atari-09590-111": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "bm cm cn dn ao bo co bp cp dp eq br dr cs",
+    "white": "bl cl dm an en do eo ap ep aq bq cq dq ar cr",
+    "marks": "bm cm cn dn co bo cp ao bp dp",
+    "box": [0, 5, 10, 18],
+    "line": "am dl bn",
+    "turns": [
+      {
+        "am": { "good": 1, "reply": "dl", "next": 1 },
+        "bn": { "reply": "am", "end": "lost" },
+        "ak al else": { "reply": "dl", "end": "lost" },
+        "bk ck dk ek dl el fl em fm fn fo fp fq er fr": { "reply": "al", "end": "lost" }
+      },
+      {
+        "bn": { "good": 1, "end": "done" },
+        "ak bk ck dk ek al el fl fm fn fo fp fq er fr else": { "reply": "em", "end": "lost" },
+        "em": { "good": 1, "reply": "al", "next": 2 }
+      },
+      {
+        "bn": { "good": 1, "end": "done" },
+        "ak": { "reply": "bk", "end": "lost" },
+        "bk ck dk ek el fl fm fn fo fp fq er fr else": { "reply": "bn", "end": "lost" }
+      }
+    ],
+    "game": "00009590, ход 111"
+  },
+  "atari-09602-150": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "op qp pq qq or rr",
+    "white": "oo pp oq nr pr qr",
+    "marks": "pr qr",
+    "box": [12, 18, 13, 18],
+    "line": "os ns nq ps qs",
+    "turns": [
+      {
+        "ps qs nq": { "reply": "os", "end": "lost" },
+        "np rp sp rq sq sr rs ss else": { "reply": "ps", "end": "lost" },
+        "ns": { "reply": "qs", "end": "lost" },
+        "os": { "good": 1, "reply": "ns", "next": 1 }
+      },
+      {
+        "ps": { "reply": "qs", "end": "lost" },
+        "qs np rp sp rq sq sr rs ss else": { "reply": "ps", "end": "lost" },
+        "nq": { "good": 1, "reply": "ps", "next": 2 }
+      },
+      {
+        "qs": { "good": 1, "end": "done" },
+        "np rp sp oq rq sq sr ss": { "reply": "qs", "end": "lost" },
+        "rs": { "reply": "np", "end": "lost" },
+        "else": { "reply": "oq", "end": "lost" }
+      }
+    ],
+    "game": "00009602, ход 150"
+  },
+  "atari-09710-117": {
+    "turn": "W",
+    "aim": "catch",
+    "black": "bn bo do cp ep bq",
+    "white": "bm cn dn co bp dp",
+    "marks": "bn bo",
+    "box": [0, 5, 11, 17],
+    "line": "ap aq cq ao an",
+    "turns": [
+      {
+        "an ao cq": { "reply": "ap", "end": "lost" },
+        "al bl cl dl cm dm dq": { "reply": "an", "end": "lost" },
+        "am else": { "reply": "ao", "end": "lost" },
+        "ap": { "good": 1, "reply": "aq", "next": 1 },
+        "aq": { "reply": "bl", "end": "lost" }
+      },
+      {
+        "an am else": { "reply": "ao", "end": "lost" },
+        "ao al bl cl dl cm dm dq": { "reply": "an", "end": "lost" },
+        "cq": { "good": 1, "reply": "ao", "next": 2 }
+      },
+      {
+        "an": { "good": 1, "end": "done" },
+        "al bl cl dl cm dm cp dq": { "reply": "an", "end": "lost" },
+        "am": { "reply": "al", "end": "lost" },
+        "else": { "reply": "cp", "end": "lost" }
+      }
+    ],
+    "game": "00009710, ход 117"
+  },
+  "atari-09732-78": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "fk cl el gl hl dm em hm gn do fo",
+    "white": "ck bl fl cm fm gm en fn hn",
+    "marks": "fl fm gm fn en",
+    "box": [0, 8, 9, 16],
+    "line": "go dn cn eo ep",
+    "turns": [
+      {
+        "dn eo": { "reply": "go", "end": "lost" },
+        "dj ej fj gj hj dk ek gk hk ik dl il bm im bn bo co ho io bp cp dp ep fp hp cq dq eq fq gq else": {
+          "reply": "dn",
+          "end": "lost"
+        },
+        "cn in gp": { "reply": "eo", "end": "lost" },
+        "go": { "good": 1, "reply": "dn", "next": 1 }
+      },
+      {
+        "eo dp ep eq": { "reply": "cn", "end": "lost" },
+        "cn": { "good": 1, "reply": "eo", "next": 2 },
+        "dj ej fj gj hj dk ek gk hk ik dl il bm im bn in bo co ho io bp cp fp gp hp cq dq fq gq else": {
+          "reply": "eo",
+          "end": "lost"
+        }
+      },
+      {
+        "ep": { "good": 1, "end": "done" },
+        "dj ej fj gj hj dk ek gk hk ik dl il bm im bn in bo co ho io bp cp dp fp gp hp cq dq eq fq gq else": {
+          "reply": "ep",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009732, ход 78"
+  },
+  "atari-09550-99": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "re nf rf ng og qg ph qh oi",
+    "white": "of pf qf pg oh ni pi",
+    "marks": "of pf qf pg",
+    "box": [12, 18, 2, 9],
+    "line": "oe pe pd od qe",
+    "turns": [
+      {
+        "oe": { "good": 1, "reply": "pe", "next": 1 },
+        "pe qe mc nc oc pc qc rc sc md nd pd qd rd sd me se mf sf mg rg sg mh nh rh sh qi ri else": {
+          "reply": "oe",
+          "end": "lost"
+        },
+        "od ne": { "reply": "rg", "end": "lost" }
+      },
+      {
+        "qe mc nc oc pc qc rc sc md nd od qd rd sd me ne se mf sf mg rg sg mh nh rh sh qi ri else": {
+          "reply": "pd",
+          "end": "lost"
+        },
+        "pd": { "good": 1, "reply": "od", "next": 2 }
+      },
+      {
+        "qe": { "good": 1, "end": "done" },
+        "mc nc pc qc rc sc md nd qd rd sd se mf sf mg rg sg mh nh rh sh qi ri else": {
+          "reply": "ne",
+          "end": "lost"
+        },
+        "oc": { "good": 1, "reply": "qe", "next": 3 },
+        "me": { "good": 1, "reply": "qe", "next": 4 },
+        "ne": { "good": 1, "reply": "qe", "next": 5 }
+      },
+      {
+        "qd": { "good": 1, "end": "done" },
+        "mc nc pc qc rc sc md nd rd sd me ne se mf sf mg rg sg mh nh rh sh qi ri else": {
+          "reply": "qd",
+          "end": "lost"
+        }
+      },
+      {
+        "qd": { "good": 1, "end": "done" },
+        "mc nc oc pc qc rc sc md nd rd sd ne se mf sf mg rg sg mh nh rh sh qi ri else": {
+          "reply": "qd",
+          "end": "lost"
+        }
+      },
+      {
+        "qd": { "good": 1, "end": "done" },
+        "mc nc oc pc qc rc sc md nd rd sd me se mf sf mg rg sg mh nh rh sh qi ri else": {
+          "reply": "qd",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009550, ход 99"
+  },
+  "atari-09795-108": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "jn mo jp kq mq lr",
+    "white": "jm in jo lp lq",
+    "marks": "lp lq",
+    "box": [7, 14, 11, 18],
+    "line": "lo mp np kp ko",
+    "turns": [
+      {
+        "mp": { "reply": "lo", "end": "lost" },
+        "kp km lm mm nm kn ln mn nn on io ko no oo ip op iq jq nq oq ir jr kr mr nr or js ks ls ms ns else": {
+          "reply": "mp",
+          "end": "lost"
+        },
+        "lo": { "good": 1, "reply": "mp", "next": 1 },
+        "np": { "reply": "kp", "end": "lost" }
+      },
+      {
+        "kp kn io ko op nq": { "reply": "np", "end": "lost" },
+        "np": { "good": 1, "reply": "kp", "next": 2 },
+        "km lm mm nm ln mn nn on no oo ip iq jq oq ir jr kr mr nr or js ks ls ms ns else": {
+          "reply": "kp",
+          "end": "lost"
+        }
+      },
+      {
+        "ko": { "good": 1, "end": "done" },
+        "km lm mm nm ln mn nn on no oo ip op iq jq nq oq ir jr kr mr nr or js ks ls ms ns else": {
+          "reply": "ko",
+          "end": "lost"
+        },
+        "kn": { "good": 1, "reply": "ko", "next": 3 },
+        "io": { "good": 1, "reply": "ko", "next": 4 }
+      },
+      {
+        "io": { "good": 1, "end": "done" },
+        "km lm mm nm ln mn nn on no oo ip op iq jq nq oq ir jr kr mr nr or js ks ls ms ns else": {
+          "reply": "io",
+          "end": "lost"
+        }
+      },
+      {
+        "kn": { "good": 1, "end": "done" },
+        "km lm mm nm ln mn nn on no oo ip op iq jq nq oq ir jr kr mr nr or js ks ls ms ns else": {
+          "reply": "kn",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009795, ход 108"
+  },
+  "atari-09881-96": {
+    "turn": "B",
+    "aim": "catch",
+    "black": "me of mg pg oi pi",
+    "white": "md le ne og oh",
+    "marks": "og oh",
+    "box": [10, 17, 2, 9],
+    "line": "nh ng nf ph qh",
+    "turns": [
+      {
+        "ng ph": { "reply": "nh", "end": "lost" },
+        "nh": { "good": 1, "reply": "ng", "next": 1 },
+        "oe pe qe lf mf pf qf rf lg qg rg lh qh rh li mi qi ri lj mj nj oj pj qj rj else": {
+          "reply": "ng",
+          "end": "lost"
+        },
+        "nf mh ni": { "reply": "ph", "end": "lost" }
+      },
+      {
+        "nf": { "good": 1, "reply": "ph", "next": 2 },
+        "ph oe pe qe lf mf pf qf rf lg qg rg lh mh qh rh li mi ni qi ri lj mj nj oj pj qj rj else": {
+          "reply": "nf",
+          "end": "lost"
+        }
+      },
+      {
+        "qh": { "good": 1, "end": "done" },
+        "oe pe qe lf mf pf qf rf lg rg lh mh li mi ni ri lj mj nj oj pj qj rj else": {
+          "reply": "qh",
+          "end": "lost"
+        },
+        "qg": { "good": 1, "reply": "rg", "next": 3 },
+        "rh": { "good": 1, "reply": "pf", "next": 4 },
+        "qi": { "good": 1, "reply": "oe", "next": 5 }
+      },
+      {
+        "qh": { "good": 1, "end": "done" },
+        "oe pe qe lf mf pf qf rf lg lh mh rh li mi ni qi ri lj mj nj oj pj qj rj else": {
+          "reply": "qh",
+          "end": "lost"
+        }
+      },
+      {
+        "qh": { "good": 1, "end": "done" },
+        "oe pe qe lf mf qf rf lg qg rg lh mh li mi ni qi ri lj mj nj oj pj qj rj": {
+          "reply": "qh",
+          "end": "lost"
+        },
+        "else": { "reply": "qg", "end": "lost" }
+      },
+      {
+        "qh": { "good": 1, "end": "done" },
+        "pe qe lf mf pf qf rf lg qg rg lh mh rh li mi ni ri lj mj nj oj pj qj rj else": {
+          "reply": "qh",
+          "end": "lost"
+        }
+      }
+    ],
+    "game": "00009881, ход 96"
+  },
+  "form-07025-27": {
+    "turn": "W",
+    "aim": "form",
+    "black": "kc qc hd id jd kd qd ce fe oe pe pf qh dp",
+    "white": "dc gc hc ic jc pd ne qe of qf di cm pq",
+    "marks": "pf",
+    "box": [10, 18, 1, 11],
+    "line": "pg",
+    "turns": [{ "pg": { "good": 1, "end": "done" }, "else": { "end": "lost" } }],
+    "game": "00007025, ход 27"
+  },
+  "form-07021-48": {
+    "turn": "B",
+    "aim": "form",
+    "black": "oc kd ld nd od pd qd ce de me ne re bf ef qf bg gg eh pj pn qn po cp fq",
+    "white": "mb ob dc gc nc pc qc rc bd cd md rd be gf hf pf cg ch cj ej qo qp nq pq",
+    "marks": "ch",
+    "box": [0, 7, 0, 10],
+    "line": "cf",
+    "turns": [{ "cf": { "good": 1, "end": "done" }, "else": { "end": "lost" } }],
+    "game": "00007021, ход 48"
+  },
+  "form-07021-108": {
+    "turn": "B",
+    "aim": "form",
+    "black": "ga ha db eb fb gb jb ec fc oc ed kd ld nd od pd qd ce de ee me ne re bf cf ef ff qf bg dg bh eh ih jh kh ai bi ei fi gi hi dj pj ek gk pn qn eo po cp fq",
+    "white": "fa ia ab cb hb ib mb ob dc gc ic nc pc qc rc bd cd dd fd gd md rd be fe he gf hf pf cg eg fg hg ch dh fh gh hh ci ii ki bj cj ej fj ij fk fl cn qo qp hq nq pq",
+    "marks": "fj",
+    "box": [2, 12, 5, 15],
+    "line": "hk",
+    "turns": [{ "hk": { "good": 1, "end": "done" }, "else": { "end": "lost" } }],
+    "game": "00007021, ход 108"
+  },
+  "form-07024-40": {
+    "turn": "B",
+    "aim": "form",
+    "black": "kc nc oc pd qd qh ol ql cm cn en do po dp fp pp qp eq oq fr",
+    "white": "pc qc dd nd od rd qf ph qi pj dm dn qn co fo qo cp dq dr er",
+    "marks": "dm",
+    "box": [0, 8, 6, 16],
+    "line": "dl",
+    "turns": [{ "dl": { "good": 1, "end": "done" }, "else": { "end": "lost" } }],
+    "game": "00007024, ход 40"
+  },
+  "form-07025-56": {
+    "turn": "B",
+    "aim": "form",
+    "black": "kc qc hd id jd kd od qd ce fe oe pe nf pf og qh em fm dn co do qo dp ip jq mq cr jr",
+    "white": "dc gc hc ic jc pd ne qe qf pg qg ph di pj el cm dm qm cn en op dq fq hq iq pq dr",
+    "marks": "dq",
+    "box": [0, 7, 11, 18],
+    "line": "cq",
+    "turns": [{ "cq": { "good": 1, "end": "done" }, "else": { "end": "lost" } }],
+    "game": "00007025, ход 56"
+  },
+  "form-07021-56": {
+    "turn": "B",
+    "aim": "form",
+    "black": "ec oc kd ld nd od pd qd ce de me ne re bf cf ef ff qf bg gg bh eh pj pn qn po cp fq",
+    "white": "mb ob dc gc nc pc qc rc bd cd dd md rd be gf hf pf cg fg ch fh ci cj ej qo qp nq pq",
+    "marks": "dd",
+    "box": [0, 9, 0, 8],
+    "line": "ed",
+    "turns": [{ "ed": { "good": 1, "end": "done" }, "else": { "end": "lost" } }],
+    "game": "00007021, ход 56"
+  },
+  "form-07021-65": {
+    "turn": "W",
+    "aim": "form",
+    "black": "db gb ec oc ed kd ld nd od pd qd ce de ee ge me ne re bf cf ef ff qf bg gg bh eh pj pn qn po cp fq",
+    "white": "hb mb ob dc gc nc pc qc rc bd cd dd fd md rd be fe he gf hf pf cg fg ch fh ci cj ej qo qp nq pq",
+    "marks": "db",
+    "box": [0, 7, 0, 6],
+    "line": "cb",
+    "turns": [{ "cb": { "good": 1, "end": "done" }, "else": { "end": "lost" } }],
+    "game": "00007021, ход 65"
+  },
+  "form-07026-52": {
+    "turn": "B",
+    "aim": "form",
+    "black": "bb cc fc lc cd ld qd ce cf bg lg ch bi ci qj qk ql nm pm qm on pn po np oq pq",
+    "white": "cb db dc kc dd jd de df jf cg dg bh dh pi pj pk ol pl om nn no oo qo dp op pp",
+    "marks": "pp",
+    "box": [11, 18, 10, 18],
+    "line": "qp",
+    "turns": [{ "qp": { "good": 1, "end": "done" }, "else": { "end": "lost" } }],
+    "game": "00007026, ход 52"
+  },
+  "form-07025-70": {
+    "turn": "B",
+    "aim": "form",
+    "black": "kc qc dd hd id jd kd od qd ce fe oe pe nf pf og qh bk ck cl fl em fm dn bo co do qo dp ip cq jq mq cr jr",
+    "white": "cc dc gc hc ic jc pd ne qe qf cg pg qg ph di pj dk ek dl el cm dm qm cn en fo ho op dq fq hq iq pq dr",
+    "marks": "dl",
+    "box": [0, 6, 7, 17],
+    "line": "bm",
+    "turns": [{ "bm": { "good": 1, "end": "done" }, "else": { "end": "lost" } }],
+    "game": "00007025, ход 70"
+  }
+}

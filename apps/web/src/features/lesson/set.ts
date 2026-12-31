@@ -3,9 +3,8 @@ import { type District, districts, refOf, type TaskName } from '@tropa/content'
 import { i18n } from '@tropa/i18n'
 import { currentStep, exerciseOf, finishStep, getSaved, isDone } from '../../model/index.ts'
 import { close, markFresh, open } from '../../nav/index.ts'
-import type { Desk } from '../../table/index.ts'
+import { type Desk, nextLabel } from '../../table/index.ts'
 import { disguise, markSolved } from './exercises.ts'
-import { nextLabel } from './next-label.ts'
 import { runSteps } from './run-steps.ts'
 
 interface TaskSet {

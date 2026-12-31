@@ -34,8 +34,8 @@ export const STYLES: Record<StyleId, Style> = {
   zheng: { visits: 1000, atari: 1.5, cut: 3, solid: -0.5, slack: 0, explore, wise: true, height: 3 },
   soyun: { visits: 2300, atari: 2, cut: 2, solid: 0, slack: 0, explore, wise: true },
   kei: { visits: 2700, atari: 0.5, cut: 1, solid: 0.5, slack: 0, explore, wise: true, height: -2 },
-  aoi: { visits: 6200, atari: 0.5, cut: 1, solid: 0.5, slack: 0, explore, wise: true, height: 2 },
-  viktor: { visits: 9500, atari: 0.5, cut: 1, solid: 0.5, slack: 0, explore, wise: true },
+  aoi: { visits: 4600, atari: 0.5, cut: 1, solid: 0.5, slack: 0, explore, wise: true, height: 2 },
+  viktor: { visits: 7500, atari: 0.5, cut: 1, solid: 0.5, slack: 0, explore, wise: true },
   shizuka: { visits: 1, blur: 0.24, atari: 1, cut: 1.5, solid: 0.5, slack: 0, explore, neural: true },
   lin: { visits: 1, blur: 0.08, atari: 0.5, cut: 1, solid: 0.5, slack: 0, explore, neural: true, height: 1 },
   leon: {
@@ -55,8 +55,21 @@ export const STYLES: Record<StyleId, Style> = {
 
 /** На 9×9 Чжэн играет, как при первой встрече в порту. К большой доске он готовился и считает дальше. */
 const ON_BIG_BOARD: Partial<Record<StyleId, Style>> = { zheng: { ...STYLES.zheng, visits: 1900 } }
+/**
+ * На 19×19 нейросеть сильнее, чем нужно главе: она замечает только часть ходов и не считает вперёд.
+ * blur подобран партиями с ботами OGS, шаг между соседями около полутора кю.
+ * Виктор на 19×19 обгонял тех, кто стоит на тропе после него, поэтому считает здесь меньше.
+ */
+const ON_19: Partial<Record<StyleId, Style>> = {
+  viktor: { ...STYLES.viktor, visits: 6000 },
+  shizuka: { ...STYLES.shizuka, blur: 0.68 },
+  lin: { ...STYLES.lin, blur: 0.63 },
+  leon: { ...STYLES.leon, visits: 1, blur: 0.585 },
+  arata: { ...STYLES.arata, visits: 1, blur: 0.54 },
+}
 /** Как соперник играет на такой доске. */
-export const styleOn = (who: StyleId, size: number): Style => (size > 9 && ON_BIG_BOARD[who]) || STYLES[who]
+export const styleOn = (who: StyleId, size: number): Style =>
+  (size > 13 && ON_19[who]) || (size > 9 && ON_BIG_BOARD[who]) || STYLES[who]
 
 /** Подсказки и разбор считает не соперник: предел только по времени. Меньше секунды на ход давать нельзя. */
 export const DEEP: Style = { ...STYLES.fumi, visits: 40000, slack: 0 }

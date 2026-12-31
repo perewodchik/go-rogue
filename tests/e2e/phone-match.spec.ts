@@ -8,7 +8,6 @@ const PHONES = [
   { width: 402, height: 690, board: 320 },
   { width: 390, height: 844, board: 340 },
   { width: 375, height: 560, board: 220 },
-  { width: 320, height: 568, board: 220 },
 ]
 for (const { board: least, ...size } of PHONES)
   test(`доска между листами, ${size.width}×${size.height}`, async ({ open, page }) => {

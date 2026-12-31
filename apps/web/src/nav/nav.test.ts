@@ -49,6 +49,7 @@ test.each([
   'drills',
   'drills/course',
   'drills/life',
+  'drills/life/senseis',
   'drills/course/urgent',
 ])('адрес %s собирается обратно', (hash) => expect(formatRoute(parseAddress(hash).route)).toBe(hash))
 

@@ -109,6 +109,8 @@ test('счёт с ботами OGS: у каждой доски своя табл
 test('кого обыгрывает: у каждого бота все три доски рядом', async ({ open }) => {
   const page = await open({ hash: 'dev/bots' })
   const board = main(page).getByRole('region', { name: '9×9' })
+  // Сначала открыт самый сильный из измеренных, а он меняется с каждым замером.
+  await main(page).getByRole('group', { name: 'Наш бот' }).getByRole('button', { name: 'Кэй' }).click()
   // Счёт сыгранных партий и расчёт по рейтингу видны оба.
   await expect(board.getByRole('listitem').filter({ hasText: 'GnuGo' })).toContainText(/\d+ из \d+/)
   await expect(board.getByRole('listitem').filter({ hasText: 'Amaranthus' })).toContainText('≈')

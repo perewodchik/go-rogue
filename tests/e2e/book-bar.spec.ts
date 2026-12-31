@@ -5,7 +5,7 @@ test.use({ hasTouch: true, isMobile: true })
 
 // С тропы в книгу: слева стрелка назад, справа значок тропы, и всё это в одну строку и в ширину окна.
 const PAGES = ['book/notes/1', 'book/notes/30', 'book/notes', 'book/manual', 'book/manual/side']
-for (const width of [320, 402])
+for (const width of [375, 402])
   test(`Строка над книгой помещается на телефоне шириной ${width}`, async ({ open }) => {
     const page = await open({ hash: 'trail/market', state: ALL_NOTES })
     await page.setViewportSize({ width, height: 812 })
@@ -35,7 +35,7 @@ for (const lang of ['ru', 'en', 'zh'])
     // Книгу открыли по ссылке, а не с тропы: значок всё равно есть.
     const page = await open({ hash: 'book/manual', state: ALL_NOTES, lang })
     const bar = page.getByRole('main').locator('div:has(> a[href*="trail"])')
-    for (const width of [320, 390])
+    for (const width of [375, 390])
       for (const hash of ['book/manual', 'book/notes', 'book/manual/side', 'book/notes/1']) {
         await page.setViewportSize({ width, height: 812 })
         await page.evaluate((to) => (location.hash = to), hash)

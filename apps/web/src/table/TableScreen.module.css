@@ -81,7 +81,6 @@ body[data-keys] .desk:focus {
   border-radius: var(--r-16);
   background: var(--paper);
   font-weight: 800;
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
 }
 
 .leave {
@@ -200,6 +199,21 @@ body[data-keys] .desk:focus {
   .look {
     min-height: 44px;
     padding: var(--s-8) var(--s-16) var(--s-8) var(--s-12);
+  }
+}
+
+/* Узкий телефон: три кнопки в ряд, между ними всегда есть зазор. */
+@media (max-width: 380px) {
+  .leave,
+  .look {
+    gap: var(--s-6);
+    padding-inline: var(--s-8) var(--s-10);
+  }
+
+  .leave svg,
+  .look svg {
+    width: 20px;
+    height: 20px;
   }
 }
 

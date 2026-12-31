@@ -1,13 +1,15 @@
 // Шаги района с готовыми подписями: из них раскладка строит дорогу.
 import { type District, newArticleOf, people, program, type TrailStep } from '@tropa/content'
 import type { Translator } from '@tropa/i18n'
-import { notesAt, type Saved, stepStatus, stepTitle } from '../../model/index.ts'
+import { EXAM, notesAt, type Saved, stepStatus, stepTitle } from '../../model/index.ts'
 import type { Stop } from './layout/types.ts'
 import { tasksText } from './texts.ts'
 
 /** Подпись под названием: имя соперника, у босса счёт побед, у камня с задачами их число. */
 export function subtitleOf(state: Saved, step: TrailStep, translator: Translator): string {
   const { t } = translator
+  if (step.kind === 'tasks' && step.exam)
+    return t('{a} задач и {b} вопроса', { a: EXAM.tasks, b: EXAM.theory })
   if (step.kind === 'tasks') return tasksText(step.tasks.length, translator)
   if (step.kind !== 'duel') return ''
   if (!step.boss) return t(people[step.rival].name)

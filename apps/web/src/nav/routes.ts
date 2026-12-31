@@ -56,7 +56,7 @@ function parseRoute(screen: string, [first, second]: string[]): Route | null {
     case 'book':
       return { screen, place: bookPlace(first, second) }
     case 'drills':
-      if (first === 'life') return { screen, life: true }
+      if (first === 'life') return { screen, life: second === 'senseis' ? second : 'cho' }
       return first === 'course' ? { screen, course: true, ...(second && { lesson: second }) } : { screen }
     case 'play': {
       const section = PLAY_SECTIONS.find((known) => known === first)
@@ -99,7 +99,8 @@ function partsOf(route: Route): [string, ...(string | undefined)[]] {
       return ['book', place.shelf, place.shelf === 'notes' ? place.at : place.page]
     }
     case 'drills':
-      return ['drills', route.life ? 'life' : route.course && 'course', route.lesson]
+      if (route.life) return ['drills', 'life', route.life === 'cho' ? undefined : route.life]
+      return ['drills', route.course && 'course', route.lesson]
     case 'play':
       return ['play', route.section ?? route.rival]
     case 'account':

@@ -3,7 +3,7 @@ import { type ExerciseRef, findLesson, lessonSteps, problems, type Topic } from 
 
 export interface Question {
   ref: ExerciseRef
-  /** Вопрос с вариантами ответа, а не с ходом на доске. */
+  /** Вопрос с вариантами ответа или счёт, а не ход на доске. */
   choice?: boolean
 }
 
@@ -22,7 +22,7 @@ export function questionsOfLesson(id: string): Question[] {
   const lesson = findLesson(id)
   const steps = lesson ? lessonSteps(lesson) : []
   const questions = steps.flatMap(({ kind, ref }) =>
-    kind !== 'show' && ref && 'step' in ref ? [{ ref, choice: kind === 'choice' }] : [],
+    kind !== 'show' && ref && 'step' in ref ? [{ ref, choice: kind === 'choice' || kind === 'count' }] : [],
   )
   cache.set(id, questions)
   return questions

@@ -1063,6 +1063,242 @@
     "sources": ["HowToHoldAndPlayAGoStone", "PlayingTheFirstMoveInTheUpperRightCorner", "GoodHabits"]
   },
   {
+    "id": "0.21",
+    "title": "Земля прямоугольниками",
+    "skill": "Считаешь землю умножением, а не по одному пункту",
+    "idea": "По одному пункту считать долго и легко сбиться. Найдите в земле самый большой прямоугольник и умножьте ширину на высоту. Остаток тоже режьте на прямоугольники. Камень внутри своей земли занимает один пункт, поэтому его вычитают.",
+    "diagrams": [
+      {
+        "text": "Четыре в ширину, четыре в высоту. Четырежды четыре шестнадцать",
+        "size": 9,
+        "black": ["ee", "fe", "ge", "he", "ie", "ef", "eg", "eh", "ei"],
+        "white": ["dd", "ed", "fd", "gd", "hd", "id", "de", "df", "dg", "dh", "di"],
+        "moves": [],
+        "labels": {},
+        "marks": [],
+        "territory": true,
+        "parts": { "gg": 16 }
+      },
+      {
+        "text": "Земля углом режется на два прямоугольника. Пятнадцать и девять, вместе двадцать четыре",
+        "size": 9,
+        "black": ["da", "db", "dc", "dd", "ed", "fd", "fe", "ff", "fg", "gg", "hg", "ig"],
+        "white": ["ca", "cb", "cc", "cd", "ce", "de", "ee", "ef", "eg", "eh", "fh", "gh", "hh", "ih"],
+        "moves": [],
+        "labels": {},
+        "marks": [],
+        "territory": true,
+        "parts": { "gb": 15, "he": 9 }
+      },
+      {
+        "text": "Шесть на четыре двадцать четыре. Внутри стоит свой камень, вычитаем его: двадцать три",
+        "size": 9,
+        "black": ["ga", "cb", "gb", "gc", "gd", "ae", "be", "ce", "de", "ee", "fe", "ge"],
+        "white": ["ha", "hb", "hc", "hd", "he", "af", "bf", "cf", "df", "ef", "ff", "gf", "hf"],
+        "moves": [],
+        "labels": {},
+        "marks": [],
+        "territory": true,
+        "parts": { "db": 23 }
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": ["ea", "eb", "ec", "ed", "fd", "gd", "hd", "id"],
+          "white": ["da", "db", "dc", "dd", "de", "ee", "fe", "ge", "he", "ie"],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "gb": 12 }
+        },
+        "counting": "territory",
+        "side": "B",
+        "spare": 0,
+        "task": "Сколько очков у чёрных?",
+        "explanation": "Четыре на три двенадцать."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": ["ga", "gb", "gc", "gd", "de", "ee", "fe", "ge", "df", "dg", "dh", "di"],
+          "white": ["fa", "fb", "fc", "cd", "dd", "ed", "fd", "ce", "cf", "cg", "ch", "ci"],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "cb": 15, "af": 12 }
+        },
+        "counting": "territory",
+        "side": "W",
+        "spare": 0,
+        "task": "Сколько очков у белых?",
+        "explanation": "Пять на три пятнадцать, два на шесть двенадцать. Вместе двадцать семь."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": ["ae", "be", "ce", "de", "ee", "fe", "ge", "he", "ie", "cg", "gg"],
+          "white": ["ad", "bd", "cd", "dd", "ed", "fd", "gd", "hd", "id"],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "eg": 34 }
+        },
+        "counting": "territory",
+        "side": "B",
+        "spare": 0,
+        "task": "Сколько очков у чёрных?",
+        "explanation": "Девять на четыре тридцать шесть, минус два своих камня."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": ["ea", "eb", "ec", "dd", "ed", "de", "df", "dg", "dh", "di"],
+          "white": ["fa", "fb", "fc", "fd", "ee", "fe", "ef", "eg", "eh", "ei"],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "bb": 12, "bf": 18, "hc": 15, "gg": 16 }
+        },
+        "counting": "territory",
+        "spare": 0,
+        "task": "Сколько очков у каждой стороны?",
+        "explanation": "У чёрных двенадцать и восемнадцать, у белых пятнадцать и шестнадцать."
+      }
+    ],
+    "sources": ["EstimatingTheScore", "Territory"]
+  },
+  {
+    "id": "0.22",
+    "title": "Японский и китайский счёт",
+    "skill": "Считаешь одну доску по обоим правилам",
+    "idea": "Одну доску считают двумя способами. По-японски складывают пустые пункты и пленников. По-китайски складывают пустые пункты и свои камни. Мёртвый камень внутри по-японски даёт два очка: пункт под ним и самого пленника. По-китайски только одно: пункт.",
+    "diagrams": [
+      {
+        "text": "Одна доска, два счёта. Переключайте способ и сравнивайте: числа другие, разница одна и та же",
+        "size": 9,
+        "black": ["ea", "eb", "ec", "fc", "cd", "dd", "ce", "cf", "cg", "ch", "ci"],
+        "white": ["fa", "fb", "gc", "ed", "fd", "gd", "de", "ee", "df", "dg", "dh", "di"],
+        "moves": [],
+        "labels": {},
+        "marks": [],
+        "count": { "prisoners": { "B": 2, "W": 3 } }
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": ["da", "db", "dc", "dd", "de", "df", "dg", "dh", "di"],
+          "white": ["ea", "eb", "ec", "ed", "ee", "ef", "eg", "eh", "ei"],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "be": 27 },
+          "count": { "prisoners": { "B": 3, "W": 3 } }
+        },
+        "counting": "territory",
+        "side": "B",
+        "spare": 0,
+        "task": "По-японски: сколько очков у чёрных?",
+        "explanation": "Три на девять двадцать семь, и ещё три пленника."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": ["da", "db", "dc", "dd", "de", "df", "dg", "dh", "di"],
+          "white": ["ea", "eb", "ec", "ed", "ee", "ef", "eg", "eh", "ei"],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "be": 36 },
+          "count": { "prisoners": { "B": 3, "W": 3 } }
+        },
+        "counting": "area",
+        "side": "B",
+        "spare": 0,
+        "task": "Та же доска по-китайски: сколько очков у чёрных?",
+        "explanation": "Камни считают вместе с землёй: четыре на девять тридцать шесть. Пленники не нужны."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": ["fa", "fb", "fc", "fd", "ae", "be", "ce", "de", "ee", "fe"],
+          "white": ["ga", "bb", "gb", "cc", "gc", "gd", "ge", "af", "bf", "cf", "df", "ef", "ff", "gf"],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "count": { "prisoners": { "B": 0, "W": 4 } }
+        },
+        "counting": "territory",
+        "side": "B",
+        "spare": 0,
+        "dead": ["bb", "cc"],
+        "task": "По-японски: сколько очков у чёрных?",
+        "given": "Два белых камня мёртвые.",
+        "explanation": "Пять на четыре двадцать, и ещё по очку за каждый мёртвый камень."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": ["fa", "fb", "fc", "fd", "ae", "be", "ce", "de", "ee", "fe"],
+          "white": ["ga", "bb", "gb", "cc", "gc", "gd", "ge", "af", "bf", "cf", "df", "ef", "ff", "gf"],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "count": { "prisoners": { "B": 0, "W": 4 } }
+        },
+        "counting": "area",
+        "side": "B",
+        "spare": 0,
+        "dead": ["bb", "cc"],
+        "task": "По-китайски: сколько очков у чёрных?",
+        "given": "Два белых камня мёртвые.",
+        "explanation": "Весь кусок вместе с камнями: шесть на пять. Мёртвые ничего не прибавляют."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": ["ca", "cb", "cc", "cd", "dd", "ed", "ee", "ef", "eg", "fg", "gg", "hg", "ig"],
+          "white": ["da", "db", "dc", "ec", "fc", "fd", "fe", "ff", "gf", "hf", "if"],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "ab": 8, "bf": 12, "eh": 18, "ga": 10, "hd": 9 },
+          "count": { "prisoners": { "B": 3, "W": 1 } }
+        },
+        "counting": "territory",
+        "spare": 0,
+        "task": "По-японски: сколько очков у каждой стороны?",
+        "explanation": "Сначала земля кусками, потом к ней пленники."
+      }
+    ],
+    "sources": ["JapaneseCounting", "ChineseCounting", "TerritoryAndAreaScoring"]
+  },
+  {
     "id": "1.01",
     "title": "Лестница",
     "skill": "Прочитываешь лестницу до края",
@@ -3007,6 +3243,110 @@
       }
     ],
     "sources": ["BeginnerFrustrations"]
+  },
+  {
+    "id": "1.27",
+    "title": "Считать парами и рядами",
+    "skill": "Не сбиваешься на неровных кусках",
+    "idea": "Неровный кусок на прямоугольники не режется. Считайте его рядами или парами: два, четыре, шесть. Короткий ряд складывайте с длинным, чтобы вышло круглое число. Маленькие куски считайте после большого, чтобы не забыть.",
+    "diagrams": [
+      {
+        "text": "Ряды сверху вниз: пять, четыре, три, два, один. Пять, четыре и один дают десять, ещё три и два: пятнадцать",
+        "size": 9,
+        "black": ["fa", "eb", "fb", "dc", "ec", "cd", "dd", "be", "ce", "af", "bf"],
+        "white": ["ga", "gb", "fc", "gc", "ed", "fd", "de", "ee", "cf", "df", "ag", "bg", "cg"],
+        "moves": [],
+        "labels": {},
+        "marks": [],
+        "territory": true,
+        "parts": { "ca": 5, "bb": 4, "bc": 3, "ad": 2, "ae": 1 }
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": ["ga", "ha", "fb", "gb", "ec", "fc", "dd", "ed", "ce", "de", "bf", "cf", "ag", "bg", "ah", "ai"],
+          "white": ["ia", "hb", "ib", "gc", "hc", "fd", "gd", "ee", "fe", "df", "ef", "cg", "dg", "bh", "ch", "bi"],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "ic": 1, "hd": 2, "he": 3, "gf": 4, "gg": 5, "fh": 6, "fi": 7 }
+        },
+        "counting": "territory",
+        "side": "W",
+        "spare": 0,
+        "task": "Сколько очков у белых?",
+        "explanation": "Один и семь, два и шесть, три и пять: три раза по восемь. И ещё четыре."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": [
+            "da", "db", "bc", "dc", "ad", "bd", "cd", "dd", "ee", "fe", "ge", "he", "ie", "ef", "eg", "eh",
+            "hh", "ei"
+          ],
+          "white": ["ea", "eb", "ec", "ed", "fd", "gd", "hd", "id", "ae", "be", "ce", "de", "df", "dg", "dh", "di"],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "bb": 8, "gg": 15, "gb": 12, "bg": 12 }
+        },
+        "counting": "territory",
+        "spare": 0,
+        "task": "Сколько очков у каждой стороны?",
+        "explanation": "У каждой стороны по два куска. У чёрных восемь и пятнадцать, у белых двенадцать и двенадцать."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": [
+            "ca", "fa", "bb", "cb", "fb", "ac", "bc", "dc", "fc", "ad", "bd", "cd", "dd", "fd", "ae", "ce",
+            "de", "ee", "fe", "af", "bf", "cf"
+          ],
+          "white": ["ga", "gb", "gc", "gd", "ge", "df", "ef", "ff", "gf", "ag", "bg", "cg", "dg"],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "db": 6, "aa": 3, "cc": 1, "be": 1 }
+        },
+        "counting": "territory",
+        "side": "B",
+        "spare": 0,
+        "task": "По-японски: сколько очков у чёрных?",
+        "explanation": "Сначала большой кусок, шесть. Потом три и два глаза по одному."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": [
+            "ca", "fa", "bb", "cb", "fb", "ac", "bc", "dc", "fc", "ad", "bd", "cd", "dd", "fd", "ae", "ce",
+            "de", "ee", "fe", "af", "bf", "cf"
+          ],
+          "white": ["ga", "gb", "gc", "gd", "ge", "df", "ef", "ff", "gf", "ag", "bg", "cg", "dg"],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "cc": 33 }
+        },
+        "counting": "area",
+        "side": "B",
+        "spare": 0,
+        "task": "Та же доска по-китайски: сколько очков у чёрных?",
+        "explanation": "Делить на камни и пустоту не нужно. Весь кусок шесть на шесть, в нём три белых камня."
+      }
+    ],
+    "sources": ["EstimatingTheScore"]
   },
   {
     "id": "2.01",
@@ -5020,6 +5360,22 @@
         "options": ["47", "41", "44"],
         "right": 2,
         "explanation": "44 против 37 это семь очков разницы. При 43 против 38 было бы пять, и коми не хватит."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": [
+            "ba", "bb", "bc", "cc", "cd", "ce", "ee", "cf", "df", "ef", "ff", "gf", "hf", "eg", "fg", "hg",
+            "ig"
+          ],
+          "white": ["ca", "cb", "db", "dc", "dd", "ed", "fd", "de", "fe", "ge", "he", "ie", "if"],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "count": { "prisoners": { "B": 1, "W": 0 }, "komi": 6.5 }
+        }
       }
     ],
     "sources": ["Territory", "Counting"]
@@ -5147,6 +5503,95 @@
       }
     ],
     "sources": ["TheArtOf9x9Go/game1", "GuideToReviewing"]
+  },
+  {
+    "id": "2.35",
+    "title": "Считать одну сторону",
+    "skill": "По одной стороне знаешь счёт всей доски",
+    "idea": "Китайский счёт можно сделать вдвое короче. Когда все границы закрыты, на 9×9 обе стороны вместе занимают 81 пункт. Посчитайте ту, которую легче, а другой достанется остальное. У чёрных 45, значит, у белых 36.",
+    "diagrams": [
+      {
+        "text": "Белых посчитать легче: 41. Чёрным остаётся 40",
+        "size": 9,
+        "black": [
+          "da", "ea", "db", "dc", "ec", "cd", "dd", "ed", "ce", "de", "cf", "bg", "cg", "dg", "eg", "ch",
+          "dh", "eh", "di"
+        ],
+        "white": [
+          "fa", "ga", "eb", "fb", "hb", "ib", "fc", "gc", "fd", "gd", "hd", "ee", "ie", "df", "ef", "ff",
+          "gf", "hf", "if", "fg", "fh", "ei", "fi", "gi", "hi"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": [],
+        "territory": true
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": [
+            "ca", "da", "db", "eb", "fb", "gb", "dc", "fc", "fd", "gd", "hd", "he", "hf", "gg", "hg", "eh",
+            "fh", "hh", "fi", "gi"
+          ],
+          "white": [
+            "ba", "bb", "cb", "cc", "ec", "bd", "cd", "dd", "ed", "ce", "de", "fe", "ge", "cf", "ef", "ff",
+            "gf", "dg", "eg", "fg", "dh", "ci", "di", "ei"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "count": { "prisoners": { "B": 7, "W": 3 }, "komi": 6.5 }
+        },
+        "explanation": "Хватит одной стороны: другая это 81 без неё."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": [
+            "ib", "ic", "hd", "id", "ee", "fe", "ge", "he", "df", "ef", "cg", "dg", "fg", "ch", "eh", "bi",
+            "ci"
+          ],
+          "white": [
+            "aa", "ba", "da", "fa", "ga", "ha", "ia", "bb", "cb", "db", "fb", "hb", "ac", "cc", "gc", "hc",
+            "ed", "fd", "gd", "ae", "ce", "de", "bf", "cf", "ag", "bg", "ah", "bh", "ai"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "count": { "prisoners": { "B": 4, "W": 15 }, "komi": 6.5 }
+        },
+        "explanation": "Хватит одной стороны: другая это 81 без неё."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": [
+            "ba", "ca", "da", "ea", "cb", "eb", "ec", "gc", "dd", "ce", "de", "ee", "fe", "ge", "he", "cf",
+            "ff", "if", "fg", "hg", "ig", "gh", "hh", "hi", "ii"
+          ],
+          "white": [
+            "aa", "ab", "bb", "db", "ac", "cc", "dc", "bd", "cd", "ae", "be", "bf", "df", "ef", "cg", "eg",
+            "ch", "eh", "fh", "di", "fi", "gi"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "count": { "prisoners": { "B": 4, "W": 3 }, "komi": 6.5 }
+        },
+        "explanation": "Хватит одной стороны: другая это 81 без неё."
+      }
+    ],
+    "sources": ["HalfCounting", "ChineseCounting"]
   },
   {
     "id": "3.01",
@@ -7240,7 +7685,7 @@
           "marks": []
         },
         "answers": "B",
-        "task": "Белые вошли в угол, ваш помощник слева. С какой стороны закрыть?"
+        "task": "Белые вошли в угол. Найдите камень-помощник: с какой стороны закрыть?"
       },
       {
         "kind": "solve",
@@ -7254,7 +7699,7 @@
           "marks": []
         },
         "answers": "B",
-        "task": "Теперь помощник внизу. С какой стороны закрыть?"
+        "task": "Теперь помощник стоит иначе. С какой стороны закрыть?"
       },
       {
         "kind": "solve",
@@ -7609,6 +8054,121 @@
       }
     ],
     "sources": ["Exchange", "Furikawari"]
+  },
+  {
+    "id": "3.39",
+    "title": "Счёт на 13×13",
+    "skill": "Сравниваешь куски и считаешь разницу",
+    "idea": "На 13×13 кусков больше. Сначала сравните их глазами: кусок чёрных и такой же кусок белых друг друга съедают, и считать остаётся разницу. А по-китайски вместе выходит 169, поэтому хватит одной стороны.",
+    "diagrams": [
+      {
+        "text": "Два куска сверху по тридцать: они друг друга съедают. Снизу сорок и сорок один. Белые впереди на одно очко",
+        "size": 13,
+        "black": ["ga", "gb", "gc", "gd", "ge", "ff", "gf", "fg", "fh", "fi", "fj", "fk", "fl", "fm"],
+        "white": ["ha", "hb", "hc", "hd", "he", "hf", "gg", "hg", "gh", "gi", "gj", "gk", "gl", "gm"],
+        "moves": [],
+        "labels": {},
+        "marks": [],
+        "territory": true,
+        "parts": { "cc": 30, "ci": 40, "kc": 30, "jj": 41 }
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 13,
+          "black": [
+            "fa", "fb", "cc", "fc", "fd", "fe", "ff", "ag", "bg", "cg", "dg", "eg", "fg", "hh", "ih", "jh",
+            "kh", "lh", "mh", "hi", "hj", "hk", "hl", "hm"
+          ],
+          "white": [
+            "ga", "gb", "gc", "gd", "ge", "gf", "gg", "hg", "ig", "jg", "kg", "lg", "mg", "ah", "bh", "ch",
+            "dh", "eh", "fh", "gh", "gi", "gj", "gk", "gl", "gm"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "cd": 29, "kk": 25, "jc": 36, "ck": 30 }
+        },
+        "counting": "territory",
+        "lead": "W",
+        "spare": 0,
+        "task": "На сколько белые впереди?",
+        "explanation": "Верхний левый кусок чёрных почти равен нижнему левому белых: двадцать девять и тридцать. Осталось сравнить двадцать пять и тридцать шесть: одиннадцать, да ещё одно."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 13,
+          "black": [
+            "ga", "fb", "hb", "fc", "gc", "lc", "fd", "jd", "md", "de", "ee", "fe", "je", "ke", "le", "ff",
+            "hf", "if", "kf", "fg", "gg", "hg", "hh", "gi", "ii", "gj", "hj", "jj", "ak", "ck", "fk", "jk",
+            "kk", "al", "bl", "cl", "dl", "el", "kl", "ll", "lm"
+          ],
+          "white": [
+            "ea", "fa", "eb", "ec", "cd", "dd", "ed", "ce", "me", "df", "ef", "jf", "lf", "mf", "eg", "ig",
+            "jg", "kg", "lg", "ch", "eh", "fh", "gh", "ih", "jh", "lh", "fi", "ji", "ki", "mi", "aj", "bj",
+            "cj", "dj", "fj", "kj", "lj", "bk", "dk", "ek", "lk", "mk", "ml", "mm"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "count": { "prisoners": { "B": 2, "W": 2 }, "komi": 6.5 }
+        }
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 13,
+          "black": [
+            "fa", "ga", "ha", "la", "ma", "db", "eb", "fb", "hb", "mb", "ec", "fc", "gc", "lc", "mc", "ed",
+            "gd", "kd", "ld", "ee", "fe", "je", "ef", "if", "kf", "eg", "hg", "ig", "jg", "hh", "gi", "ji",
+            "fj", "gj", "hj", "kj", "lj", "gk", "ik", "jk", "mk", "al", "bl", "dl", "el", "fl", "gl", "ll",
+            "ml", "bm", "cm", "em"
+          ],
+          "white": [
+            "ba", "ca", "da", "ea", "ia", "ka", "ab", "cb", "ib", "kb", "lb", "bc", "cc", "dc", "hc", "ic",
+            "kc", "dd", "hd", "jd", "de", "ge", "ie", "cf", "df", "ff", "hf", "dg", "fg", "gg", "eh", "gh",
+            "ci", "fi", "ej", "ak", "bk", "ck", "dk", "ek", "fk", "cl"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "count": { "prisoners": { "B": 12, "W": 2 }, "komi": 6.5 }
+        }
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 13,
+          "black": [
+            "ec", "fc", "fd", "be", "de", "ee", "fe", "ge", "af", "bf", "cf", "df", "ef", "gf", "hf", "if",
+            "bg", "dg", "fg", "gg", "ig", "jg", "ch", "fh", "lh", "mh", "ei", "ki", "mi", "cj", "ej", "jj",
+            "kj", "lj", "mj", "ek", "fk", "ik", "jk", "mk", "cl", "el", "il", "ml", "dm", "im", "lm", "mm"
+          ],
+          "white": [
+            "ca", "da", "bb", "eb", "fb", "gb", "hb", "ib", "bc", "dc", "gc", "jc", "kc", "lc", "ad", "bd",
+            "cd", "dd", "ed", "gd", "ld", "ae", "ce", "he", "ie", "je", "ke", "jf", "hg", "kg", "lg", "mg",
+            "gh", "hh", "ih", "jh", "kh", "fi", "gi", "hi", "ji", "fj", "ij", "gk", "hk", "fl", "hl", "em",
+            "fm", "hm"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "count": { "prisoners": { "B": 6, "W": 13 }, "komi": 6.5 }
+        },
+        "counting": "area",
+        "explanation": "Хватит одной стороны: другая это 169 без неё."
+      }
+    ],
+    "sources": ["EstimatingTheScore", "HalfCounting"]
   },
   {
     "id": "4.01",
@@ -9604,6 +10164,33 @@
         "options": ["64", "67", "70"],
         "right": 2,
         "explanation": "Три нижних ряда дают тридцать девять. Полоса слева это три на девять, двадцать семь. И ещё четыре между ними."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "ma", "na", "oa", "ob", "pb", "mc", "nc", "oc", "pc", "gd", "hd", "id", "jd", "kd", "nd", "fe",
+            "ge", "ie", "ke", "me", "ne", "ff", "if", "mf", "nf", "pf", "gg", "jg", "ng", "og", "pg", "qg",
+            "gh", "hh", "ih", "jh", "mh", "qh", "rh", "sh", "ii", "li", "mi", "ri", "gj", "hj", "ij", "jj",
+            "kj", "qj", "gk", "sk", "hl", "sl", "hm", "km", "qm", "rm", "en", "hn", "pn", "eo", "fo", "go",
+            "po", "ap", "bp", "gp", "jp", "pp", "qp", "aq", "cq", "fq", "gq", "jq", "pq", "br", "cr", "dr",
+            "gr", "hr", "pr", "qr", "cs", "hs", "ps"
+          ],
+          "white": [
+            "la", "pa", "qa", "db", "eb", "fb", "lb", "mb", "nb", "qb", "gc", "hc", "ic", "jc", "kc", "lc",
+            "qc", "dd", "ed", "fd", "ld", "md", "od", "pd", "rd", "de", "je", "le", "oe", "pe", "qe", "re",
+            "cf", "ef", "jf", "kf", "lf", "of", "qf", "sf", "cg", "eg", "fg", "lg", "mg", "rg", "sg", "ch",
+            "fh", "kh", "lh", "di", "fi", "gi", "hi", "ji", "ki", "ej", "fj", "dk", "fk", "fl", "gl", "em",
+            "fm", "sm", "dn", "fn", "gn", "qn", "rn", "sn", "ao", "bo", "do", "qo", "cp", "dp", "ep", "fp",
+            "rp", "dq", "eq", "qq", "rq", "er", "fr", "rr", "ds", "es", "fs", "gs", "qs", "rs"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "count": { "prisoners": { "B": 4, "W": 11 }, "komi": 6.5 }
+        }
       }
     ],
     "sources": ["EstimatingTheScore", "Counting"]
@@ -10043,6 +10630,179 @@
       "ThreeSpaceExtensionInvasions",
       "Партия мастеров (Joe’s Go Database)"
     ]
+  },
+  {
+    "id": "4.34",
+    "title": "Большая доска по кускам",
+    "skill": "Считаешь простую доску 19×19 без ошибок",
+    "idea": "Доска 19×19 пугает размером, но считают на ней так же. Обойдите её по кругу и считайте кусок за куском: угол, сторона, следующий угол. Большие прямоугольники дают почти весь счёт. Сложили кусок, запомнили сумму и идите к следующему.",
+    "diagrams": [
+      {
+        "text": "У чёрных два куска. Угол шесть на пять, тридцать. Сторона три на десять, ещё тридцать. Вместе шестьдесят",
+        "size": 19,
+        "black": [
+          "ga", "gb", "gc", "gd", "ge", "af", "bf", "cf", "df", "ef", "ff", "gf", "pi", "qi", "ri", "si",
+          "pj", "pk", "pl", "pm", "pn", "po", "pp", "pq", "pr", "ps"
+        ],
+        "white": [
+          "ha", "hb", "hc", "hd", "he", "hf", "ag", "bg", "cg", "dg", "eg", "fg", "gg", "hg", "oh", "ph",
+          "qh", "rh", "sh", "oi", "oj", "ok", "ol", "om", "on", "oo", "op", "oq", "or", "os"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": [],
+        "territory": true,
+        "parts": { "cc": 30, "rn": 30 }
+      },
+      {
+        "text": "Восемьдесят восемь и девяносто почти равны: у белых на два больше. Справа шестьдесят три против сорока восьми: у чёрных на пятнадцать больше. Чёрные впереди на тринадцать",
+        "size": 19,
+        "black": [
+          "la", "lb", "lc", "ld", "le", "lf", "lg", "lh", "ai", "bi", "ci", "di", "ei", "fi", "gi", "hi",
+          "ii", "ji", "ki", "li", "lj", "mj", "nj", "oj", "pj", "qj", "rj", "sj", "lk", "ll", "lm", "ln",
+          "lo", "lp", "lq", "lr", "ls"
+        ],
+        "white": [
+          "ma", "mb", "mc", "md", "me", "mf", "mg", "mh", "mi", "ni", "oi", "pi", "qi", "ri", "si", "aj",
+          "bj", "cj", "dj", "ej", "fj", "gj", "hj", "ij", "jj", "kj", "kk", "kl", "km", "kn", "ko", "kp",
+          "kq", "kr", "ks"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": [],
+        "territory": true,
+        "parts": { "fd": 88, "po": 63, "pd": 48, "eo": 90 }
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "ia", "ib", "ic", "id", "ie", "af", "bf", "cf", "df", "ef", "ff", "gf", "hf", "if", "dp", "ep",
+            "fp", "gp", "hp", "ip", "jp", "kp", "lp", "mp", "np", "op", "dq", "oq", "dr", "or", "ds", "os"
+          ],
+          "white": [
+            "ja", "jb", "jc", "jd", "je", "jf", "ag", "bg", "cg", "dg", "eg", "fg", "gg", "hg", "ig", "jg",
+            "co", "do", "eo", "fo", "go", "ho", "io", "jo", "ko", "lo", "mo", "no", "oo", "po", "cp", "pp",
+            "cq", "pq", "cr", "pr", "cs", "ps"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "dc": 40, "ir": 30 }
+        },
+        "counting": "territory",
+        "side": "B",
+        "spare": 0,
+        "task": "Сколько очков у чёрных?",
+        "explanation": "Угол восемь на пять, сорок. Сторона десять на три, тридцать."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "ka", "kb", "kc", "kd", "ke", "kf", "lf", "mf", "nf", "of", "pf", "qf", "rf", "sf", "nh", "oh",
+            "ph", "qh", "rh", "sh", "ni", "nj", "nk", "al", "bl", "cl", "dl", "el", "fl", "gl", "nl", "gm",
+            "nm", "gn", "nn", "go", "no", "gp", "np", "op", "pp", "qp", "rp", "sp", "gq", "gr", "gs"
+          ],
+          "white": [
+            "la", "lb", "lc", "ld", "le", "me", "ne", "oe", "pe", "qe", "re", "se", "oi", "pi", "qi", "ri",
+            "si", "oj", "ok", "ol", "am", "bm", "cm", "dm", "em", "fm", "om", "fn", "on", "fo", "oo", "po",
+            "qo", "ro", "so", "fp", "fq", "fr", "fs"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "pb": 28, "ql": 20, "cp": 30 }
+        },
+        "counting": "territory",
+        "side": "W",
+        "spare": 0,
+        "task": "Сколько очков у белых?",
+        "explanation": "По кругу: двадцать восемь, двадцать и тридцать. Вместе семьдесят восемь."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": ["am", "bm", "cm", "dm", "em", "fm", "gm", "hm", "im", "in", "io", "ip", "iq", "ir", "is"],
+          "white": [
+            "al", "bl", "cl", "dl", "el", "fl", "gl", "hl", "il", "jl", "jm", "jn", "jo", "cp", "fp", "jp",
+            "dq", "jq", "jr", "js"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "count": { "prisoners": { "B": 4, "W": 9 } }
+        },
+        "counting": "territory",
+        "side": "B",
+        "spare": 0,
+        "dead": ["cp", "dq", "fp"],
+        "task": "По-японски: сколько очков у чёрных?",
+        "given": "Три белых камня мёртвые.",
+        "explanation": "Восемь на шесть, три мёртвых камня и четыре прежних пленника."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "ha", "hb", "hc", "hd", "he", "hf", "ag", "bg", "cg", "dg", "eg", "fg", "gg", "hg", "lk", "mk",
+            "nk", "ok", "pk", "qk", "rk", "sk", "ll", "lm", "ln", "lo", "lp", "lq", "lr", "ls"
+          ],
+          "white": [
+            "ga", "gb", "gc", "gd", "ge", "af", "bf", "cf", "df", "ef", "ff", "gf", "ml", "nl", "ol", "pl",
+            "ql", "rl", "sl", "mm", "mn", "mo", "mp", "mq", "mr", "ms"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "dc": 42, "po": 56 }
+        },
+        "counting": "area",
+        "side": "W",
+        "spare": 0,
+        "task": "По-китайски: сколько очков у белых?",
+        "explanation": "Камни вместе с землёй: семь на шесть и семь на восемь. Чёрным остаётся 361 без 98."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "ja", "jb", "jc", "jd", "je", "jf", "jg", "jh", "ai", "bi", "ci", "di", "ei", "fi", "gi", "hi",
+            "ii", "ji", "jj", "kj", "lj", "mj", "nj", "oj", "pj", "qj", "rj", "sj", "jk", "jl", "jm", "jn",
+            "jo", "jp", "jq", "jr", "js"
+          ],
+          "white": [
+            "ka", "kb", "kc", "kd", "ke", "kf", "kg", "kh", "ki", "li", "mi", "ni", "oi", "pi", "qi", "ri",
+            "si", "aj", "bj", "cj", "dj", "ej", "fj", "gj", "hj", "ij", "ik", "il", "im", "in", "io", "ip",
+            "iq", "ir", "is"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "parts": { "ed": 72, "oo": 81, "od": 64, "do": 72 }
+        },
+        "counting": "territory",
+        "lead": "B",
+        "spare": 0,
+        "task": "На сколько чёрные впереди?",
+        "explanation": "Слева по семьдесят два: они друг друга съедают. Справа восемьдесят один против шестидесяти четырёх."
+      }
+    ],
+    "sources": ["EstimatingTheScore", "HalfCounting", "ChineseCounting"]
   },
   {
     "id": "5.01",
@@ -12296,6 +13056,114 @@
       }
     ],
     "sources": ["Attack and Defense (Ishida, Davies), с. 130–136", "InducingMove", "Партия мастеров (Joe’s Go Database)"]
+  },
+  {
+    "id": "5.32",
+    "title": "Одно число в уме",
+    "skill": "Знаешь разницу, а не две длинные суммы",
+    "idea": "Два больших числа в голове путаются. Держите одно. Сложите куски одной стороны, а потом отнимайте от суммы куски другой. Осталось больше нуля: первая сторона впереди, и вы уже знаете, на сколько. В конце не забудьте коми.",
+    "diagrams": [
+      {
+        "text": "Сложите куски чёрных и пленников, потом отнимайте куски белых. Что осталось, то и разница",
+        "size": 19,
+        "black": [
+          "ca", "la", "ab", "bb", "cb", "db", "kb", "lb", "ac", "cc", "ec", "fc", "jc", "kc", "mc", "nc",
+          "oc", "rc", "dd", "ed", "fd", "ld", "md", "pd", "qd", "rd", "sd", "fe", "ge", "he", "ie", "je",
+          "me", "ne", "qe", "se", "ef", "ff", "hf", "jf", "nf", "eg", "ig", "jg", "kg", "hh", "ih", "ii",
+          "ki", "kj", "jk", "kk", "lk", "kl", "ml", "nl", "jm", "km", "mm", "om", "sm", "gn", "hn", "in",
+          "jn", "on", "pn", "rn", "sn", "bo", "co", "eo", "fo", "go", "po", "qo", "so", "ap", "bp", "gp",
+          "ip", "rp", "bq", "cq", "dq", "fq", "pq", "dr", "er", "fr"
+        ],
+        "white": [
+          "da", "ea", "ia", "ja", "ka", "eb", "fb", "gb", "jb", "bc", "gc", "ic", "ad", "bd", "cd", "gd",
+          "hd", "id", "jd", "kd", "nd", "od", "ce", "de", "ee", "ke", "le", "oe", "pe", "re", "df", "kf",
+          "mf", "of", "qf", "rf", "sf", "dg", "fg", "gg", "hg", "lg", "ng", "rg", "ch", "eh", "gh", "jh",
+          "kh", "lh", "nh", "oh", "rh", "sh", "fi", "hi", "ji", "li", "pi", "qi", "ri", "dj", "ej", "gj",
+          "hj", "lj", "mj", "oj", "sj", "dk", "hk", "ik", "mk", "nk", "ok", "qk", "sk", "hl", "il", "jl",
+          "ol", "rl", "sl", "em", "fm", "gm", "im", "pm", "qm", "rm", "an", "bn", "cn", "dn", "en", "fn",
+          "qn", "ao", "do", "cp", "dp", "ep", "fp", "eq"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": [],
+        "count": { "prisoners": { "B": 9, "W": 23 }, "komi": 6.5 }
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "bc", "ec", "fc", "gc", "mc", "nc", "oc", "pc", "qc", "rc", "sc", "ad", "cd", "dd", "ed", "hd",
+            "id", "jd", "kd", "ld", "nd", "qd", "sd", "ae", "be", "de", "he", "je", "ke", "ne", "oe", "pe",
+            "af", "jf", "of", "ag", "bg", "hg", "mg", "hh", "mh", "nh", "di", "ei", "fi", "gi", "hi", "ii",
+            "ji", "mi", "oi", "fj", "gj", "ij", "mj", "nj", "oj", "ek", "fk", "ik", "jk", "kk", "lk", "mk",
+            "ok", "pk", "il", "kl", "ol", "pl", "sl", "cm", "dm", "em", "fm", "im", "jm", "km", "lm", "nm",
+            "om", "pm", "qm", "sm", "fn", "gn", "qn", "rn", "sn", "do", "fo", "jo", "po", "qo", "ro", "so",
+            "dp", "ep", "fp", "gp", "ip", "jp", "mp", "sp", "fq", "gq", "hq", "jq", "kq", "lq", "mq", "nq",
+            "oq", "fr", "mr", "nr", "or", "es", "fs", "ms"
+          ],
+          "white": [
+            "fd", "gd", "md", "rd", "ce", "ee", "fe", "ge", "ie", "le", "me", "qe", "re", "se", "bf", "cf",
+            "df", "hf", "if", "kf", "mf", "nf", "pf", "cg", "gg", "ig", "jg", "lg", "ng", "og", "pg", "ah",
+            "bh", "dh", "eh", "fh", "gh", "ih", "jh", "lh", "oh", "qh", "ci", "ki", "li", "pi", "qi", "ri",
+            "dj", "ej", "hj", "jj", "kj", "lj", "pj", "sj", "dk", "gk", "hk", "nk", "qk", "rk", "sk", "cl",
+            "dl", "el", "fl", "gl", "hl", "ll", "ml", "nl", "ql", "rl", "bm", "gm", "hm", "mm", "rm", "cn",
+            "dn", "en", "hn", "in", "jn", "kn", "ln", "mn", "nn", "on", "pn", "bo", "co", "eo", "go", "ho",
+            "io", "ko", "mo", "oo", "cp", "hp", "kp", "lp", "np", "op", "pp", "qp", "rp", "dq", "eq", "pq",
+            "rq", "sq", "br", "cr", "dr", "er", "pr", "ds", "ns", "os", "ps"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "count": { "prisoners": { "B": 8, "W": 12 }, "komi": 6.5 }
+        },
+        "lead": "B",
+        "spare": 3,
+        "task": "На сколько чёрные впереди без коми?",
+        "given": "Партия окончена.",
+        "explanation": "Сложите куски и пленников чёрных, потом отнимайте белых."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "oc", "nd", "od", "ne", "oe", "pe", "mf", "pf", "qf", "sf", "gg", "hg", "mg", "ng", "pg", "qg",
+            "rg", "sg", "ch", "fh", "hh", "lh", "mh", "oh", "qh", "ci", "fi", "gi", "hi", "ii", "ji", "mi",
+            "cj", "dj", "ej", "fj", "hj", "ij", "mj", "dk", "ek", "lk", "mk", "dl", "el", "gl", "hl", "il",
+            "jl", "ll", "cm", "em", "fm", "jm", "lm", "mm", "an", "cn", "en", "fn", "gn", "hn", "in", "jn",
+            "ln", "mn", "nn", "qn", "sn", "ao", "bo", "co", "do", "io", "ko", "lo", "oo", "po", "ro", "so",
+            "ap", "fp", "hp", "lp", "pp", "qp", "sp", "bq", "dq", "eq", "fq", "gq", "hq", "kq", "lq", "cr",
+            "hr", "lr", "is", "ks", "ls", "ms"
+          ],
+          "white": [
+            "ea", "ga", "ha", "ia", "ka", "la", "ma", "na", "fb", "hb", "kb", "lb", "nb", "ob", "pb", "fc",
+            "gc", "nc", "pc", "dd", "fd", "hd", "jd", "ld", "md", "pd", "qd", "fe", "je", "ke", "le", "me",
+            "qe", "re", "se", "cf", "ef", "ff", "gf", "hf", "kf", "lf", "rf", "cg", "eg", "fg", "ig", "jg",
+            "kg", "lg", "bh", "dh", "eh", "ih", "jh", "kh", "bi", "di", "ei", "ki", "li", "aj", "bj", "gj",
+            "kj", "lj", "bk", "ck", "fk", "gk", "hk", "ik", "jk", "kk", "al", "cl", "fl", "kl", "am", "bm",
+            "km", "bn", "kn", "mo", "no", "np", "op", "rp", "nq", "pq", "qq", "rq", "sq", "mr", "nr", "rr",
+            "ns", "os", "qs", "ss"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "count": { "prisoners": { "B": 41, "W": 40 }, "komi": 6.5 }
+        },
+        "lead": "B",
+        "spare": 3,
+        "task": "На сколько чёрные впереди без коми?",
+        "given": "Партия окончена.",
+        "explanation": "Сложите куски и пленников чёрных, потом отнимайте белых."
+      }
+    ],
+    "sources": ["EstimatingTheScore"]
   },
   {
     "id": "6.01",
@@ -15050,6 +15918,65 @@
         "options": ["Чёрные", "Белые"],
         "right": 1,
         "explanation": "53 и 6,5 дают 59,5. Белые впереди на полтора очка."
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "ja", "ka", "jb", "cc", "ic", "jc", "kc", "nc", "dd", "ed", "fd", "gd", "hd", "jd", "ld", "md",
+            "nd", "od", "be", "ce", "de", "fe", "ke", "le", "oe", "bf", "if", "jf", "mf", "cg", "jg", "lg",
+            "mg", "bh", "ch", "kh", "mh", "nh", "oh", "ph", "ai", "bi", "ki", "li", "ni", "aj", "jj", "kj",
+            "oj", "lk", "nk", "ok", "pk", "kl", "ll", "pl", "ql", "hm", "lm", "om", "pm", "gn", "hn", "in",
+            "jn", "ln", "mn", "nn", "rn", "ho", "ko", "mo", "oo", "po", "qo", "ro", "gp", "ip", "lp", "mp",
+            "np", "pp", "rp", "sp", "fq", "gq", "iq", "jq", "mq", "pq", "sq", "fr", "gr", "hr", "kr", "lr",
+            "rr", "hs", "ms", "qs", "ss"
+          ],
+          "white": [
+            "la", "kb", "lb", "nb", "pb", "lc", "mc", "oc", "id", "pd", "ee", "ge", "he", "ie", "je", "me",
+            "ne", "pe", "cf", "df", "ef", "ff", "hf", "nf", "pf", "dg", "ig", "ng", "pg", "dh", "ih", "jh",
+            "qh", "ci", "di", "ji", "oi", "pi", "bj", "dj", "ij", "pj", "qj", "ak", "ck", "gk", "jk", "kk",
+            "qk", "rk", "hl", "il", "jl", "rl", "fm", "gm", "jm", "km", "qm", "rm", "sm", "cn", "fn", "kn",
+            "on", "pn", "qn", "sn", "fo", "go", "cp", "fp", "dq", "eq", "er", "es", "fs", "gs"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "count": { "prisoners": { "B": 26, "W": 3 }, "komi": 6.5 }
+        }
+      },
+      {
+        "kind": "count",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "ba", "ka", "la", "bb", "cb", "lb", "mb", "ob", "cc", "dc", "nc", "pc", "rc", "sc", "bd", "gd",
+            "od", "qd", "rd", "be", "ge", "oe", "pe", "cf", "df", "ef", "ff", "gf", "lf", "mf", "nf", "of",
+            "dg", "eg", "kg", "lg", "og", "pg", "bh", "ch", "eh", "kh", "lh", "qh", "bi", "gi", "li", "ni",
+            "oi", "pi", "qi", "aj", "gj", "hj", "ij", "kj", "lj", "mj", "nj", "qj", "bk", "ck", "dk", "ek",
+            "fk", "gk", "hk", "nk", "ok", "bl", "dl", "hl", "il", "jl", "ml", "nl", "ol", "pl", "bm", "hm",
+            "im", "km", "mm", "nm", "om", "an", "bn", "dn", "en", "fn", "hn", "in", "kn", "ln", "mn", "do",
+            "eo", "lo", "qo", "ro", "dp", "ep", "ip", "jp", "kp", "qp", "sp", "cq", "dq", "jq", "kq", "pq",
+            "qq", "ar", "br", "cr", "er", "fr", "jr", "lr", "mr", "nr", "or", "es", "fs", "gs", "js"
+          ],
+          "white": [
+            "ca", "da", "ea", "fa", "ha", "ja", "db", "fb", "gb", "jb", "kb", "ec", "gc", "hc", "kc", "lc",
+            "mc", "cd", "dd", "fd", "hd", "jd", "ld", "nd", "sd", "ce", "de", "ee", "fe", "he", "le", "me",
+            "ne", "qe", "re", "se", "hf", "jf", "kf", "pf", "qf", "sf", "fg", "gg", "hg", "jg", "qg", "sg",
+            "dh", "fh", "gh", "hh", "ih", "jh", "rh", "ci", "di", "ei", "fi", "hi", "ii", "ji", "ki", "ri",
+            "bj", "cj", "dj", "ej", "fj", "jj", "oj", "pj", "rj", "ik", "jk", "kk", "lk", "mk", "pk", "qk",
+            "cl", "el", "fl", "gl", "kl", "ll", "ql", "cm", "dm", "em", "fm", "gm", "jm", "lm", "pm", "cn",
+            "gn", "jn", "nn", "on", "pn", "qn", "rn", "sn", "ao", "bo", "co", "fo", "ho", "io", "jo", "ko",
+            "mo", "oo", "po", "so", "ap", "cp", "fp", "gp", "hp", "lp", "np", "pp", "aq", "bq", "eq", "fq",
+            "gq", "hq", "iq", "lq", "mq", "nq", "oq", "gr", "ir", "hs", "is"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": [],
+          "count": { "prisoners": { "B": 12, "W": 25 }, "komi": 6.5 }
+        }
       }
     ],
     "sources": ["Партия мастеров (Joe’s Go Database)", "Counting"]
@@ -15538,5 +16465,137 @@
       }
     ],
     "sources": ["Партия мастеров (Joe’s Go Database)", "HowAndWhatToStudy"]
+  },
+  {
+    "id": "6.23",
+    "title": "Счёт посреди партии",
+    "skill": "Видишь, кто впереди, пока граница ещё не закрыта",
+    "idea": "Партия ещё идёт, а знать счёт нужно уже сейчас. Незакрытую границу продлите прямо до края. Центр не считайте, пока он не закрыт. Точного числа не выйдет, и не надо: хватит понять, кто впереди и намного ли.",
+    "diagrams": [
+      {
+        "text": "До конца ещё восемьдесят ходов, но большие куски уже видно. KataGo: чёрные впереди на 11,8. Партия закончилась так: чёрные выиграли 11,5.",
+        "size": 19,
+        "black": [
+          "qa", "cb", "db", "fb", "qb", "bc", "dc", "nc", "qc", "ed", "fd", "hd", "jd", "ld", "md", "nd",
+          "od", "de", "he", "ke", "le", "pe", "qe", "cf", "df", "if", "jf", "rf", "bg", "eg", "jg", "kg",
+          "lg", "og", "pg", "rg", "ah", "eh", "fh", "hh", "ih", "lh", "oh", "bi", "ci", "ei", "ii", "ji",
+          "ki", "dj", "ej", "fj", "ij", "ek", "bl", "pl", "pm", "cn", "en", "fn", "gn", "co", "eo", "go",
+          "io", "ko", "no", "bp", "dp", "hp", "lp", "mp", "bq", "dq", "gq", "kq", "nq", "rq", "br", "cr",
+          "gr", "jr", "kr", "pr", "qr", "rr", "bs", "ds"
+        ],
+        "white": [
+          "oa", "eb", "mb", "nb", "pb", "cc", "ec", "fc", "gc", "ic", "kc", "lc", "mc", "oc", "pc", "bd",
+          "dd", "gd", "id", "kd", "pd", "ce", "ge", "ie", "je", "ef", "ff", "hf", "kf", "fg", "gg", "hg",
+          "ig", "qg", "sg", "gh", "ph", "rh", "ai", "fi", "hi", "qi", "ri", "aj", "bj", "cj", "gj", "hj",
+          "jj", "oj", "qj", "bk", "dk", "fk", "hk", "ik", "dl", "el", "ql", "cm", "fm", "gm", "qm", "bn",
+          "qn", "bo", "fo", "lo", "ep", "fp", "gp", "jp", "kp", "pp", "rp", "cq", "eq", "hq", "iq", "jq",
+          "qq", "dr", "er", "fr", "hr", "ir", "es", "gs"
+        ],
+        "moves": [],
+        "labels": {},
+        "marks": []
+      }
+    ],
+    "trap": null,
+    "checks": [],
+    "extras": [
+      {
+        "kind": "choice",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "rb", "qc", "rc", "ed", "ld", "nd", "pd", "ee", "ne", "pe", "bf", "cf", "df", "gf", "pf", "cg",
+            "dg", "gg", "hg", "mg", "ng", "og", "bh", "dh", "kh", "lh", "mh", "ph", "qh", "ci", "ei", "cj",
+            "fj", "gj", "mj", "nj", "oj", "qj", "dk", "ek", "mk", "nl", "hm", "km", "nm", "om", "hn", "jn",
+            "kn", "ln", "on", "pn", "co", "do", "eo", "ho", "jo", "lo", "po", "bp", "cp", "hp", "lp", "np",
+            "qp", "aq", "dq", "fq", "iq", "lq", "nq", "oq", "cr", "dr", "kr", "or", "pr", "qr", "bs", "rs"
+          ],
+          "white": [
+            "ra", "pb", "qb", "ec", "kc", "lc", "nc", "oc", "dd", "fd", "kd", "md", "be", "ce", "fe", "he",
+            "af", "ff", "hf", "lf", "mf", "nf", "of", "bg", "eg", "ig", "jg", "lg", "pg", "qg", "eh", "nh",
+            "oh", "bk", "ck", "fk", "gk", "hk", "jk", "lk", "nk", "ok", "dl", "el", "il", "kl", "ml", "im",
+            "jm", "mm", "bn", "cn", "in", "mn", "nn", "go", "ko", "no", "oo", "dp", "ep", "fp", "gp", "kp",
+            "op", "bq", "cq", "eq", "hq", "jq", "kq", "br", "er", "ir", "jr", "lr", "mr", "nr", "ms", "os",
+            "ps", "qs"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
+        "before": [],
+        "question": "Коми 6,5. Пленников у чёрных 0, у белых 2. Кто впереди?",
+        "options": ["Чёрные, намного", "Почти поровну", "Белые, намного"],
+        "right": 1,
+        "explanation": "KataGo: белые впереди на 1,8. Партия закончилась так: белые выиграли 0,5. Такой разрыв решает один ход."
+      },
+      {
+        "kind": "choice",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "ha", "ma", "ab", "cb", "eb", "gb", "ib", "jb", "lb", "nb", "pb", "qb", "bc", "dc", "fc", "hc",
+            "jc", "lc", "mc", "pc", "rc", "ad", "ed", "fd", "nd", "pd", "rd", "ee", "pe", "qe", "ef", "ff",
+            "kf", "nf", "pf", "dg", "ig", "lg", "dh", "fh", "hh", "jh", "lh", "mh", "nh", "oh", "qh", "rh",
+            "ji", "pi", "ri", "fj", "nj", "oj", "qj", "ck", "gk", "lk", "mk", "ok", "qk", "sk", "bl", "cl",
+            "gl", "hl", "ll", "rl", "cm", "dm", "fm", "gm", "im", "jm", "bn", "dn", "fn", "jn", "nn", "pn",
+            "fo", "ho", "jo", "qo", "ro", "ep", "fp", "gp", "kp", "mp", "np", "pp", "qp", "dq", "eq", "hq",
+            "iq", "kq", "lq", "mq", "dr", "hr", "ir", "jr", "mr", "nr", "gs", "is"
+          ],
+          "white": [
+            "ka", "la", "ra", "kb", "rb", "cc", "ic", "kc", "bd", "cd", "dd", "gd", "hd", "id", "jd", "be",
+            "fe", "ke", "le", "ne", "re", "cf", "gf", "jf", "lf", "of", "qf", "rf", "cg", "gg", "jg", "ng",
+            "og", "pg", "qg", "ch", "gh", "ih", "ph", "fi", "mi", "ni", "oi", "bj", "cj", "dj", "gj", "kj",
+            "lj", "mj", "rj", "bk", "dk", "fk", "hk", "ik", "nk", "fl", "il", "jl", "ml", "nl", "ol", "ql",
+            "km", "lm", "pm", "rm", "an", "cn", "rn", "bo", "co", "do", "ko", "lo", "so", "dp", "lp", "rp",
+            "cq", "gq", "nq", "oq", "qq", "sq", "cr", "fr", "gr", "kr", "or", "rr", "ds", "es", "fs"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
+        "before": [],
+        "question": "Коми 6,5. Пленников у чёрных 18, у белых 5. Кто впереди?",
+        "options": ["Чёрные, намного", "Почти поровну", "Белые, намного"],
+        "right": 2,
+        "explanation": "KataGo: белые впереди на 10,9. Партия закончилась так: белые выиграли 13,5."
+      },
+      {
+        "kind": "choice",
+        "position": {
+          "text": "",
+          "size": 19,
+          "black": [
+            "da", "pa", "sa", "cb", "eb", "ib", "mb", "pb", "rb", "dc", "ec", "hc", "lc", "mc", "nc", "pc",
+            "rc", "sc", "fd", "gd", "id", "jd", "nd", "pd", "de", "ee", "ge", "ne", "oe", "cf", "df", "ff",
+            "jf", "mf", "of", "qf", "rf", "sf", "ag", "bg", "dg", "gg", "lg", "mg", "ng", "og", "rg", "ch",
+            "ih", "jh", "kh", "mh", "oh", "ph", "qh", "rh", "ei", "fi", "mi", "pi", "qi", "gj", "ij", "jj",
+            "lj", "mj", "nj", "qj", "bk", "ck", "dk", "fk", "gk", "mk", "pk", "qk", "rk", "cl", "el", "ll",
+            "ml", "pl", "ql", "sl", "am", "bm", "em", "im", "jm", "km", "an", "en", "fn", "ln", "mn", "ao",
+            "bo", "fo", "no", "bp", "ip", "aq", "cq", "gq", "hq", "nq", "br", "cr", "nr", "pr", "gs", "os",
+            "ps", "qs"
+          ],
+          "white": [
+            "ba", "ma", "qa", "ra", "bb", "kb", "lb", "nb", "qb", "bc", "cc", "fc", "jc", "kc", "qc", "bd",
+            "dd", "kd", "ld", "md", "qd", "ce", "je", "ke", "me", "pe", "qe", "re", "se", "af", "bf", "gf",
+            "hf", "kf", "lf", "pf", "eg", "fg", "ig", "jg", "kg", "pg", "qg", "eh", "gh", "hh", "lh", "nh",
+            "li", "ni", "oi", "ri", "oj", "pj", "hk", "ik", "jk", "kk", "ok", "bl", "dl", "fl", "gl", "hl",
+            "ol", "rl", "cm", "dm", "hm", "lm", "om", "pm", "qm", "rm", "bn", "cn", "gn", "in", "jn", "pn",
+            "rn", "do", "eo", "go", "cp", "dp", "fp", "gp", "jp", "lp", "pp", "dq", "fq", "iq", "jq", "kq",
+            "oq", "qq", "dr", "gr", "hr", "jr", "lr", "or", "qr", "rr", "bs", "cs", "es", "fs", "is", "rs"
+          ],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
+        "before": [],
+        "question": "Коми 6,5. Пленников у чёрных 12, у белых 10. Кто впереди?",
+        "options": ["Чёрные, намного", "Почти поровну", "Белые, намного"],
+        "right": 1,
+        "explanation": "KataGo: чёрные впереди на 1,2. Партия закончилась так: белые выиграли 0,5. Такой разрыв решает один ход."
+      }
+    ],
+    "sources": ["EstimatingTheScore", "PositionalJudgement"]
   }
 ]

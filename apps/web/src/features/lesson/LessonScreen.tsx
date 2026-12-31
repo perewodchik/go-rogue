@@ -5,6 +5,7 @@ import { type Desk, DeskSheet, studyOfDesk, TableScreen, useDesk } from '../../t
 import { findTopic } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { type KeyboardEvent, useState } from 'react'
+import { takeExam } from './exam.tsx'
 import { homeOf } from './exercises.ts'
 import { teachLesson } from './lesson.tsx'
 import { prepareMix, solveMix } from './mix.tsx'
@@ -16,6 +17,7 @@ export type Studies = Extract<Activity, { kind: 'step' | 'problems' | 'set' | 't
 interface Plan {
   district: District
   isLesson?: boolean
+  isExam?: boolean
   run(desk: Desk): Promise<void>
 }
 
@@ -26,6 +28,12 @@ function planOf(activity: Studies): Plan | null {
   switch (activity.kind) {
     case 'step': {
       const stop = findStep(activity.step)!
+      if (stop.kind === 'tasks' && stop.exam)
+        return {
+          district: stop.district,
+          isExam: true,
+          run: (desk) => takeExam(desk, stop.district, stop.id),
+        }
       if (stop.kind === 'tasks')
         return { district: stop.district, run: (desk) => solveSet(desk, stop.district, stop) }
       return { district: stop.district, isLesson: true, run: (desk) => teachLesson(desk, stop) }
@@ -61,7 +69,7 @@ export function LessonScreen({ activity }: { activity: Studies }) {
   const [plan] = useState(() => planOf(activity))
   const desk = useDesk(async (opened) => (plan ? plan.run(opened) : close()))
   if (!desk || !plan) return null
-  const { district, isLesson } = plan
+  const { district, isLesson, isExam } = plan
   const onKey = (event: KeyboardEvent) => {
     const { walk, content } = desk.state.getState()
     if (event.key === 'Backspace' && content.steps) walk?.go(content.steps.at - 1)
@@ -72,7 +80,7 @@ export function LessonScreen({ activity }: { activity: Studies }) {
       district={district}
       leaveLabel={isLesson ? undefined : t('Закончить')}
       onKey={onKey}
-      study={() => studyOfDesk(desk, isLesson ? t('Урок') : t('Задача'))}
+      study={isExam ? undefined : () => studyOfDesk(desk, isLesson ? t('Урок') : t('Задача'))}
       teaches
     >
       <DeskSheet desk={desk} />

@@ -16,7 +16,6 @@
 
 .tabs button[aria-selected='true'] {
   background: var(--paper);
-  box-shadow: 0 var(--lift-3) 0 var(--edge);
 }
 
 .tabs button:not([aria-selected='true']):hover {

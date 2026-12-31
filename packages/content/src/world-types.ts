@@ -37,6 +37,8 @@ export interface LessonStop {
   kind: 'lesson'
   /** Он же номер урока. */
   id: string
+  /** Урок появился на дороге позже соседей: кто уже прошёл дальше, того назад не зовём. */
+  late?: true
 }
 export interface DuelStop {
   kind: 'duel'
@@ -57,7 +59,10 @@ export interface StoryStop {
   id: string
   title: string
 }
-/** Задача из материалов: 0.09/1 это вторая задача урока 0.09, 0.09:4 его пятый шаг. */
+/**
+ * Задача из материалов: 0.09/1 это вторая задача урока 0.09, 0.09:4 его пятый шаг.
+ * В практике это задача сборника: cho:9 или senseis:12.
+ */
 export type TaskName = string
 /** Камень с задачами, которые к этому месту надо уметь решать: недавние уроки вперемешку с давними. */
 export interface TasksStop {
@@ -65,6 +70,10 @@ export interface TasksStop {
   id: string
   title: string
   tasks: TaskName[]
+  /** Новые задачи из сборников, белые отвечают на каждый ход. Мимо такой практики не проходят. */
+  practice?: true
+  /** Экзамен главы: tasks это запас, из которого каждый раз берут другие задачи. */
+  exam?: true
 }
 export type TrailStep = LessonStop | DuelStop | StoryStop | TasksStop
 

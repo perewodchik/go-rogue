@@ -40,7 +40,7 @@ function Group({ title, numbers, lesson }: ProblemGroup & { lesson: string }) {
   const { read } = useSaved()
   const solve = (problem: number) => {
     leaveFrom(lesson)
-    open({ kind: 'life', problem })
+    open({ kind: 'life', book: 'cho', problem })
   }
   return (
     <section>

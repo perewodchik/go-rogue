@@ -146,7 +146,6 @@
   border-radius: var(--r-round);
   background: var(--paper);
   color: var(--soft);
-  box-shadow: 0 var(--lift-3) 0 var(--edge);
 }
 
 .locked b {

@@ -2,7 +2,7 @@
 // Они играют с ботами OGS, чья программа открыта, и с соседями по тропе. Партии с записью копятся
 // в .work/ogs/games.jsonl, прерванный замер продолжается. С нулём партий только пересчитывает итог.
 // Итог ложится в apps/web/src/features/bots/measured, его показывает «Разработка», вкладка «Боты».
-import { fork } from 'node:child_process'
+import { fork, spawnSync } from 'node:child_process'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { availableParallelism } from 'node:os'
 import { resolve } from 'node:path'
@@ -10,7 +10,7 @@ import type { StyleId } from '../../src/index.ts'
 import { type Answer, type Question, startKatago, WORK } from '../katago.ts'
 import { fit, type Known, rankOf } from './fit.ts'
 import { KOMI, play, type Played, type Task } from './play.ts'
-import { anchorIds, ANCHORS, HUMAN, type PlayerId, printOf, RIVALS } from './players.ts'
+import { anchorIds, ANCHORS, GNUGO, HUMAN, type PlayerId, printOf, RIVALS } from './players.ts'
 
 const LOG = resolve(WORK, 'ogs/games.jsonl')
 const RATINGS = resolve(WORK, 'ogs/ratings.json')
@@ -34,6 +34,7 @@ interface Asked extends Question {
   id: number
 }
 type Pair = readonly [PlayerId, PlayerId]
+const hasGnugo = !spawnSync(GNUGO, ['--version']).error
 
 function readLog(): Done[] {
   if (!existsSync(LOG)) return []
@@ -52,7 +53,8 @@ function pairsOf(bots: readonly StyleId[]): Pair[] {
   const neighbours = bots.slice(1).map((bot, i): Pair => [bot, bots[i]!])
   const abroad = bots.flatMap((bot) => anchorIds.map((anchor): Pair => [bot, anchor]))
   const own = anchorIds.flatMap((one, i) => anchorIds.slice(i + 1).map((two): Pair => [two, one]))
-  return [...neighbours, ...abroad, ...own]
+  // Без GNU Go меряем по остальным, его прежние партии в расчёте остаются.
+  return [...neighbours, ...abroad, ...own].filter((pair) => hasGnugo || !pair.includes('gnugo'))
 }
 
 const winnerOf = ({ black, white, winner }: Done) => (winner === 'B' ? black : white)

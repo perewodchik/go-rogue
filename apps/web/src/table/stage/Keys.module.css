@@ -104,7 +104,7 @@
   --primary-height: 46px;
   --secondary-line: 1.15;
   --secondary-height: 46px;
-  --secondary-lift: 0 var(--lift-5) 0 var(--line);
+  --secondary-lift: var(--lift-5);
 
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
@@ -118,12 +118,6 @@
   gap: var(--s-8);
   padding-bottom: var(--s-6);
   container-type: inline-size;
-}
-
-/* Толщина как у подтверждения: весь ряд одного роста. */
-.drop,
-.arrows {
-  box-shadow: 0 var(--lift-4) 0 var(--line);
 }
 
 .drop {

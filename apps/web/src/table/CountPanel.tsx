@@ -13,12 +13,14 @@ export interface CountPanelProps {
   known: Reckoning
   /** Пока спрашивают, кто выиграл, итога не говорим. */
   isAsking?: boolean
+  /** Какой счёт показать сначала. */
+  first?: Counting
 }
 
 /** Счёт двумя способами: на доске закрашены куски с числами, здесь из них складывается итог. */
-export function CountPanel({ table, known, isAsking }: CountPanelProps) {
+export function CountPanel({ table, known, isAsking, first = 'territory' }: CountPanelProps) {
   const { t } = useI18n()
-  const [counting, setCounting] = useState<Counting>('territory')
+  const [counting, setCounting] = useState<Counting>(first)
   const { board } = table
   const sums = useMemo(() => sumUp(board, counting, known), [board, counting, known])
   useEffect(() => {

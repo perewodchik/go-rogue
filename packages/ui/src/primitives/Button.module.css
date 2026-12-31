@@ -4,6 +4,7 @@
  * --secondary-height, --secondary-pad, --secondary-pad-y, --secondary-font, --secondary-weight,
  * --button-icon для значка,
  * --secondary-line, --secondary-paper, --secondary-hover, --secondary-lift для обычной.
+ * Толщина есть только у того, что при нажатии уходит вниз.
  */
 .button {
   display: inline-flex;
@@ -80,8 +81,16 @@
   font-weight: var(--secondary-weight, 700);
   line-height: var(--secondary-line, inherit);
   text-align: center;
-  box-shadow: var(--secondary-lift, none);
-  transition: background var(--time-hover);
+  box-shadow: 0 var(--secondary-lift, 0) 0 color-mix(in srgb, var(--line), black 16%);
+  transition:
+    background var(--time-hover),
+    transform var(--time-press),
+    box-shadow var(--time-press);
+}
+
+.secondary:active:not(:disabled) {
+  transform: translateY(max(0px, var(--secondary-lift, 0px) - 1px));
+  box-shadow: 0 min(1px, var(--secondary-lift, 0px)) 0 color-mix(in srgb, var(--line), black 16%);
 }
 
 .secondary:hover {

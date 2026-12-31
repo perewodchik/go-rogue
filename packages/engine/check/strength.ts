@@ -1,5 +1,6 @@
 // npm run strength [-- партий доска кто/с-кем …]: соперники играют друг с другом, видно, кто сильнее.
-// Вместо имени можно написать «goro:400», тогда вариантов будет 400.
+// Вместо имени можно написать «goro:400», тогда вариантов будет 400. У сети третьим числом размытие:
+// «shizuka:1:0.35» не видит 35% ходов.
 import { fork } from 'node:child_process'
 import { availableParallelism } from 'node:os'
 import { Board, type Color, otherColor, sideOf } from '@tropa/go'
@@ -16,10 +17,10 @@ const KOMI = 6.5
 const world = { random: Math.random, now: () => 0, slice: Infinity, breathe: async () => {} }
 
 function readStyle(text: string): Style {
-  const [name, visits] = text.split(':')
+  const [name, visits, blur] = text.split(':')
   const style = STYLES[name as StyleId]
   if (!style) throw new Error(`Нет такого соперника: ${name}`)
-  return visits ? { ...style, visits: Number(visits) } : style
+  return { ...style, ...(visits && { visits: Number(visits) }), ...(blur && { blur: Number(blur) }) }
 }
 
 /** Кто выиграл: до двух пасов или до безнадёжной позиции. */

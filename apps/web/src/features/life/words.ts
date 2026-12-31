@@ -1,13 +1,14 @@
 // Что говорят персонажи. О позиции говорим только то, что доказал перебор: см. curriculum/cho.
-import type { LifeAnswer, LifeProblem, PersonId } from '@tropa/content'
+import type { LifeAnswer, LifeBookId, LifeProblem, PersonId } from '@tropa/content'
 import { i18n } from '@tropa/i18n'
 
 /** Энсё ищет смерть групп, Фуми сшивает глаза заранее, Чжэн любит драку, а ко это драка. */
 export const mentorOf = ({ goal }: LifeProblem): PersonId => (goal === 'kill' ? 'enso' : 'fumi')
 export const KO_MASTER: PersonId = 'zheng'
 
-export const goalText = ({ goal }: LifeProblem): string => {
+export const goalText = ({ goal, target }: LifeProblem): string => {
   const { t } = i18n.now
+  if (target) return goal === 'kill' ? t('Снимите отмеченные камни') : t('Спасите отмеченные камни')
   return goal === 'kill' ? t('Убейте белых') : t('Спасите чёрных')
 }
 
@@ -26,6 +27,42 @@ export function hintText({ goal, hint, worth }: LifeProblem): string {
   return goal === 'kill'
     ? t('Идите внутрь. Снаружи эту группу не взять.')
     : t('Ход, который спасает, стоит отдельно от ваших камней.')
+}
+
+interface BookWords {
+  /** На карточке в «Практике». */
+  title: string
+  about: string
+  /** На странице сборника. */
+  heading: string
+  intro: string
+  credits: string
+}
+export function bookWords(book: LifeBookId): BookWords {
+  const { t } = i18n.now
+  if (book === 'cho')
+    return {
+      title: t('Задачи на жизнь и смерть'),
+      about: t('Пять сотен из книги Чо Чикуна, часть номеров пока пустая. Белые отвечают на каждый ваш ход.'),
+      heading: t('Жизнь и смерть'),
+      intro: t(
+        'Группа живёт, если может построить два глаза. Если не может, её рано или поздно снимут с доски. Здесь первые пять сотен номеров из «Энциклопедии жизни и смерти» Чо Чикуна: спасайте чёрных и убивайте белых. Где ответ ещё не проверен, номер пустой.',
+      ),
+      credits: t(
+        'Позиции: Чо Чикун, «Энциклопедия жизни и смерти», часть 1. Ответы посчитаны перебором и сверены с разборами на OGS.',
+      ),
+    }
+  return {
+    title: t('Убить или спасти'),
+    about: t('Задачи из Sensei’s Library, от простых к трудным. Белые отвечают на каждый ваш ход.'),
+    heading: t('Убить или спасти'),
+    intro: t(
+      'Сначала простые: часто хватает одного верного хода. Чем дальше, тем больше ходов придётся считать. Спасайте чёрных и убивайте белых.',
+    ),
+    credits: t(
+      'Позиции: участники Sensei’s Library, Open Content License. Доски повёрнуты, в части задач цвета поменяны местами. Ответы посчитаны перебором, верный ход тот же, что на странице задачи.',
+    ),
+  }
 }
 
 const pick = (lines: readonly string[], n: number): string => lines[n % lines.length]!

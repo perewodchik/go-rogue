@@ -73,3 +73,17 @@ test('А-1 на обзоре один главный совет, подробн�
   await open(page, 'me')
   await expect(main.getByRole('button', { name: /Подписи/ })).toHaveCount(0)
 })
+
+test('портреты свёрнуты: виден текущий, выбор закрывает список', async ({ browser }) => {
+  const page = await guest(browser)
+  await open(page, 'me/settings')
+  const current = page.getByRole('button', { name: 'Портрет', exact: true })
+  await expect(current).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByRole('radio', { name: 'Портрет 3' })).toBeHidden()
+  await current.click()
+  await page.getByRole('radio', { name: 'Портрет 3' }).click()
+  await expect(page.getByRole('radio', { name: 'Портрет 3' })).toBeHidden()
+  await expect(current).toBeFocused()
+  await current.click()
+  await expect(page.getByRole('radio', { name: 'Портрет 3' })).toBeChecked()
+})

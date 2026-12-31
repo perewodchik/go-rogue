@@ -34,7 +34,11 @@ export async function finishQuestion(
   const game = played?.length ? new PlayOn(desk, step.position, played) : null
   const foot = (choose: (choice: Choice) => void) => (
     <>
-      {topic ? <NamedTopic topic={topic} onRead={() => choose('page')} /> : sheet.foot?.(choose)}
+      {topic ? (
+        <NamedTopic topic={topic} onRead={mix.exam ? undefined : () => choose('page')} />
+      ) : (
+        sheet.foot?.(choose)
+      )}
       {game && <PlayOnBar game={game} />}
     </>
   )

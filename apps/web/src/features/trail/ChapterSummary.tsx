@@ -8,6 +8,7 @@ import {
   chapterPercent,
   type ChapterRow,
   chapterRows,
+  isExamPassed,
   type Saved,
 } from '../../model/index.ts'
 import { open, openStop } from '../../nav/index.ts'
@@ -17,6 +18,7 @@ import styles from './ChapterSummary.module.css'
 const ICONS: Record<ChapterRow['kind'], IconName> = {
   road: 'trail',
   tasks: 'drill',
+  exam: 'done',
   games: 'match',
   notes: 'note',
   pages: 'book',
@@ -26,6 +28,7 @@ const nameOf = (kind: ChapterRow['kind'], { t }: Translator): string =>
   ({
     road: t('Уроки'),
     tasks: t('Задачи'),
+    exam: t('Экзамен'),
     games: t('Партии'),
     notes: t('Записки'),
     pages: t('Учебник'),
@@ -44,19 +47,19 @@ export function ChapterSummary({ district, state }: { district: District; state:
   const rows = chapterRows(state, district)
   const fix = chapterFix(state, district)
   const percent = chapterPercent(rows)
+  const hasSeal = isExamPassed(state, district)
   return (
     <>
-      <div className={cx(styles['head'], percent === 100 && styles['sealed'])}>
+      <div className={cx(styles['head'], hasSeal && styles['sealed'])}>
         <h2>
           {percent === 100 ? t('Глава пройдена целиком') : t('Глава пройдена на {n} %', { n: percent })}
         </h2>
-        {percent === 100 ? (
-          <span className={styles['seal']} aria-hidden="true">
+        {hasSeal && (
+          <span className={styles['seal']} role="img" aria-label={t('Экзамен сдан')}>
             <Icon name="done" />
           </span>
-        ) : (
-          <Meter done={percent} of={100} />
         )}
+        {percent < 100 && <Meter done={percent} of={100} />}
       </div>
       <ul className={styles['rows']}>
         {[...rows, ...(fix ? [fix] : [])].map((row) => (
@@ -77,7 +80,9 @@ function Row({ row }: { row: ChapterRow }) {
   const note = next
     ? t('Дальше: {t}', { t: t(next.title) })
     : isWhole
-      ? t('Всё сделано')
+      ? kind === 'exam'
+        ? t('Сдан, печать ваша')
+        : t('Всё сделано')
       : t('Впереди по дороге')
   const inside = (
     <>

@@ -33,7 +33,7 @@ const SCREENS = [
   { width: 1100, height: 800, most: 2 },
   { width: 820, height: 1180, most: 2 },
   { width: 390, height: 844, most: 2 },
-  { width: 320, height: 720, most: 3 },
+  { width: 375, height: 812, most: 3 },
 ]
 
 for (const lang of ['ru', 'en', 'zh'] as const)

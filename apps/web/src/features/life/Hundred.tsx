@@ -16,13 +16,13 @@ export function Hundred({ set }: { set: LifeSet }) {
   const state = useSaved()
   const [picked, setPicked] = useState<LifeProblem | null>(null)
   const range = rangeOf(set)
-  const next = nextLife(state, range.a - 1)
+  const next = nextLife(state, set[0]!.book, range.a - 1)
   const current = picked ?? (next && set.includes(next) ? next : set[0]!)
   const solved = solvedIn(state, set)
   const start = () => {
     // Вернутся к списку уже после задачи: пусть там снова ждёт следующая.
     setPicked(null)
-    open({ kind: 'life', problem: current.n })
+    open({ kind: 'life', book: current.book, problem: current.n })
   }
   return (
     <Card className={styles['hundred']}>
@@ -78,6 +78,11 @@ function Preview({ problem, onStart }: { problem: LifeProblem; onStart(): void }
       <div>
         <b>{t('Задача {n}', { n: problem.n })}</b>
         <p>{goalText(problem)}</p>
+        {problem.source && (
+          <a href={problem.source} target="_blank" rel="noreferrer">
+            Sensei’s Library
+          </a>
+        )}
       </div>
       <Button variant="primary" onClick={onStart}>
         {t('Решать')}

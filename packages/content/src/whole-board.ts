@@ -29,6 +29,8 @@ type Shift = (at: number) => number
 export function onWholeBoard<Step extends LessonStep>(step: Step, lesson: string, index: number): Step {
   const how = SPECIAL[lesson]?.[index]
   const { position } = step
+  // Счёт зависит от каждого пункта: доску не меняем и не обрезаем.
+  if (step.kind === 'count' || position.parts || position.count) return step
   if (how === 'part') return { ...step, position: { ...position, part: true } }
   if (position.size !== BIG || how === 'big' || ABOUT_BIG_BOARD.has(lesson)) return step
   const points = pointsOf(step).map(coordsOf)

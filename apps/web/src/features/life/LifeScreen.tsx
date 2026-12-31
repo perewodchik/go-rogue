@@ -1,14 +1,16 @@
+import type { LifeBookId } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { currentDistrict, getSaved } from '../../model/index.ts'
 import { DeskSheet, studyOfDesk, TableScreen, useDesk } from '../../table/index.ts'
 import { useState } from 'react'
-import { solveSet } from './solve-set.ts'
+import { findLife } from './sets.ts'
+import { solveSet } from './solve-set.tsx'
 
 /** Задача сборника за столом. */
-export function LifeScreen({ problem }: { problem: number }) {
+export function LifeScreen({ book, problem }: { book: LifeBookId; problem: number }) {
   const { t } = useI18n()
   const [district] = useState(() => currentDistrict(getSaved()))
-  const desk = useDesk((opened) => solveSet(opened, problem))
+  const desk = useDesk((opened) => solveSet(opened, findLife(book, problem)))
   if (!desk) return null
   return (
     <TableScreen

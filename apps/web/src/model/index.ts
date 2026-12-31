@@ -4,6 +4,17 @@ export { addGame, findGame, onGameAdded } from './archive.ts'
 export { chapterFix, type ChapterGoal, chapterPercent, type ChapterRow, chapterRows } from './chapter.ts'
 export { artUrl, faceOf } from './art.ts'
 export { askCoach, type CoachMove, wakeCoach } from './coach.ts'
+export {
+  EXAM,
+  examMark,
+  examOf,
+  isExamPassed,
+  type Exam,
+  judge,
+  shuffle,
+  takeQuestions,
+  type Verdict,
+} from './exam.ts'
 export { getEngine, newEngine } from './engine.ts'
 export * from './lab.ts'
 export {

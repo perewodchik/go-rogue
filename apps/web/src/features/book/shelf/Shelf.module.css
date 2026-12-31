@@ -17,7 +17,6 @@
   grid-area: 2 / 1 / 3 / -1;
   margin-inline: calc(var(--side) * -1);
   background: linear-gradient(var(--road) 11px, var(--road2) 0);
-  box-shadow: 0 var(--lift-5) 0 var(--edge);
 }
 
 /* Над книгами есть место для дороги на тропу. */
@@ -194,7 +193,6 @@
     inset: auto calc(var(--side) * -1) 0;
     height: 20px;
     background: linear-gradient(var(--road) 8px, var(--road2) 0);
-    box-shadow: 0 var(--lift-4) 0 var(--edge);
   }
 
   .cover {

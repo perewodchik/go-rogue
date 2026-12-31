@@ -13,7 +13,6 @@
   padding: var(--s-28) var(--s-32) var(--s-32);
   border-radius: var(--r-28);
   background: var(--paper);
-  box-shadow: 0 var(--lift-7) 0 var(--edge);
 }
 
 .card:only-child {

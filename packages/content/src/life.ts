@@ -1,6 +1,9 @@
-// Сборник Чо Чикуна «Жизнь и смерть»: первые двести задач. Позиции из книги, ответы посчитал curriculum/cho.
+// Сборники на жизнь и смерть: Чо Чикун и Sensei's Library. Ответы на каждый ход посчитал curriculum/cho.
 import type { Point } from '@tropa/go'
-import problems from './data/cho-problems.json' with { type: 'json' }
+import choProblems from './data/cho-problems.json' with { type: 'json' }
+import senseisProblems from './data/senseis-problems.json' with { type: 'json' }
+
+export type LifeBookId = 'cho' | 'senseis'
 
 /** kill: чёрные убивают белых. live: чёрные спасают своих. Чёрные всегда ходят первыми. */
 export type LifeGoal = 'kill' | 'live'
@@ -10,6 +13,7 @@ export type LifeGoal = 'kill' | 'live'
  */
 export type LifeWorth = 1 | 2 | 3 | 4
 export interface LifeProblem {
+  book: LifeBookId
   /** Номер в книге. */
   n: number
   goal: LifeGoal
@@ -20,6 +24,10 @@ export interface LifeProblem {
   white: Point[]
   /** Живут, но двух глаз не строят. */
   seki?: true
+  /** Камни, о которых задача, если это не все камни цвета. Их отмечают на доске. */
+  target?: readonly Point[]
+  /** Страница, откуда взята позиция. */
+  source?: string
 }
 
 export interface LifeAnswer {
@@ -38,20 +46,41 @@ export interface LifeAnswer {
 export type LifeTurn = Record<string, LifeAnswer>
 
 const split = (points: string): Point[] => points.split(' ')
-export const lifeProblems: readonly LifeProblem[] = problems.map(
-  ({ black, white, ...problem }) => ({ ...problem, black: split(black), white: split(white) }) as LifeProblem,
-)
+type Stored = Omit<LifeProblem, 'book' | 'black' | 'white' | 'target'> & {
+  black: string
+  white: string
+  target?: string
+}
+const read = (book: LifeBookId, list: readonly unknown[]): readonly LifeProblem[] =>
+  (list as readonly Stored[]).map(({ black, white, target, ...problem }) => ({
+    ...{ book, ...problem, ...(target && { target: split(target) }) },
+    ...{ black: split(black), white: split(white) },
+  }))
+export const lifeBooks: Readonly<Record<LifeBookId, readonly LifeProblem[]>> = {
+  cho: read('cho', choProblems),
+  senseis: read('senseis', senseisProblems),
+}
+
+/** Задача по имени из практики: cho:9. */
+export function lifeByName(name: string): LifeProblem | undefined {
+  const [book, n] = name.split(':')
+  return lifeBooks[book as LifeBookId]?.find((problem) => problem.n === Number(n))
+}
 
 type Answers = ReadonlyMap<number, readonly LifeTurn[]>
-let loaded: Promise<Answers> | undefined
+const FILES = {
+  cho: () => import('./data/cho-answers.json', { with: { type: 'json' } }),
+  senseis: () => import('./data/senseis-answers.json', { with: { type: 'json' } }),
+}
+const loaded: Partial<Record<LifeBookId, Promise<Answers>>> = {}
 /** Ответы загружаются, когда сели решать. */
-export function loadLifeAnswers(): Promise<Answers> {
-  loaded ??= import('./data/cho-answers.json', { with: { type: 'json' } }).then(
+export function loadLifeAnswers(book: LifeBookId): Promise<Answers> {
+  const ready = (loaded[book] ??= FILES[book]().then(
     ({ default: list }) =>
       new Map((list as unknown as { n: number; turns: LifeTurn[] }[]).map((own) => [own.n, own.turns])),
-  )
-  loaded.catch(() => (loaded = undefined))
-  return loaded
+  ))
+  ready.catch(() => delete loaded[book])
+  return ready
 }
 
 export function lifeAnswer(turn: LifeTurn, point: Point): LifeAnswer {

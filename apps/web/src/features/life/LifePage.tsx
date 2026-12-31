@@ -1,13 +1,16 @@
-// Сборник «Жизнь и смерть»: каждая сотня книги одной таблицей.
+// Сборник на жизнь и смерть: каждая сотня книги одной таблицей.
+import type { LifeBookId } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Banner, Icon, Page } from '@tropa/ui'
 import { Hundred } from './Hundred.tsx'
 import styles from './LifePage.module.css'
 import { toDrills } from './links.ts'
 import { sets } from './sets.ts'
+import { bookWords } from './words.ts'
 
-export function LifePage() {
+export function LifePage({ book }: { book: LifeBookId }) {
   const { t } = useI18n()
+  const { heading, intro, credits } = bookWords(book)
   return (
     <Page className={styles['life']}>
       <a className={styles['back']} {...toDrills()}>
@@ -16,22 +19,14 @@ export function LifePage() {
       </a>
       <Banner className={styles['top']}>
         <div>
-          <h1>{t('Жизнь и смерть')}</h1>
-          <p>
-            {t(
-              'Группа живёт, если может построить два глаза. Если не может, её рано или поздно снимут с доски. Здесь первые две сотни задач из «Энциклопедии жизни и смерти» Чо Чикуна: спасайте чёрных и убивайте белых.',
-            )}
-          </p>
+          <h1>{heading}</h1>
+          <p>{intro}</p>
         </div>
       </Banner>
-      {sets.map((set) => (
+      {sets[book].map((set) => (
         <Hundred key={set[0]!.n} set={set} />
       ))}
-      <p className={styles['source']}>
-        {t(
-          'Позиции: Чо Чикун, «Энциклопедия жизни и смерти», часть 1. Ответы посчитаны перебором и сверены с разборами на OGS.',
-        )}
-      </p>
+      <p className={styles['source']}>{credits}</p>
     </Page>
   )
 }

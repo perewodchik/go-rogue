@@ -10,7 +10,7 @@
   --secondary-height: 52px;
   --secondary-font: var(--t-body);
   --secondary-weight: 800;
-  --secondary-lift: 0 var(--lift-5) 0 var(--line);
+  --secondary-lift: var(--lift-5);
 
   display: grid;
   grid-template-areas:

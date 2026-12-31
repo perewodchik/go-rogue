@@ -21,8 +21,8 @@ test('РД-8 окно: прилипает к полям, растёт вмест
   await drag(page, [1006, 159], [-400, -50])
   await stands(page, { x: 546, y: 78, width: 404 })
   await drag(page, [546, 400], [-40, 0])
+  await stands(page, { x: 506, width: 444 })
   const sized = await boxOf(page)
-  expect([sized.x, sized.width]).toEqual([506, 444])
   const wood = (await board(page).boundingBox())!
   expect(wood.width).toBe(sized.width - 24)
   await carry(page, [90, 300])

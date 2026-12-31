@@ -1,6 +1,7 @@
 // Каждая позиция проверяется доской из go: камни стоят по правилам, ходы возможны, ссылки ведут куда надо.
 import { Board, type Color, coordsOf, isPoint } from '@tropa/go'
-import type { Diagram, Lesson, MoveText, PlayPosition, Problem } from '../src/types.ts'
+import { askedPoints, countedPoints, countingOf } from '../src/counts.ts'
+import type { Diagram, Extra, Lesson, MoveText, PlayPosition, Problem } from '../src/types.ts'
 
 export type Report = (problem: string) => void
 type Setup = Pick<Diagram, 'size' | 'black' | 'white'>
@@ -55,8 +56,26 @@ export function verifyLessons(lessons: Lesson[], report: Report): void {
       }
       if (step.kind === 'dead' && step.dead.some((point) => !board.at(point)))
         report(`${where}: мёртвый камень не стоит на доске`)
+      if (step.kind === 'count') verifyCount(where, step, report)
     })
   }
+}
+
+/** Куски подсказки вместе дают ровно то, о чём спрашивают. */
+function verifyCount(where: string, step: Extra & { kind: 'count' }, report: Report): void {
+  const { side, dead = [], position } = step
+  const { parts, count } = position
+  if (!step.task && count?.komi === undefined) report(`${where}: у оконченной партии нет коми`)
+  if (dead.some((point) => !Board.from(position).at(point)))
+    report(`${where}: мёртвый камень не стоит на доске`)
+  if (Object.values(askedPoints(step)).some((points) => points <= 0)) report(`${where}: спрашивать не о чем`)
+  if (!parts) return
+  const points = countedPoints(step)
+  const taken = countingOf(step) === 'territory' ? count?.prisoners : undefined
+  const sides: readonly Color[] = side ? [side] : ['B', 'W']
+  const all = sides.reduce((sum, color) => sum + points[color] - (taken?.[color] ?? 0), 0)
+  const told = Object.values(parts).reduce((sum, part) => sum + part, 0)
+  if (told !== all) report(`${where}: куски дают ${told}, а на доске ${all}`)
 }
 
 export function verifyProblems(problems: Record<string, Problem[]>, lessons: Lesson[], report: Report): void {

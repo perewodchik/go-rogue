@@ -1,7 +1,7 @@
 <!-- Файл собран: node curriculum/build.mjs -->
 # Карта статей Sensei's Library
 
-Здесь 199 страниц. Основа списка: [Beginner Study Section](https://senseis.xmp.net/?BeginnerStudySection) и [Pages for Beginners](https://senseis.xmp.net/?PagesForBeginners), без страниц людей и служебных. К ним добавлены статьи, из которых собраны готовые уроки.
+Здесь 203 страниц. Основа списка: [Beginner Study Section](https://senseis.xmp.net/?BeginnerStudySection) и [Pages for Beginners](https://senseis.xmp.net/?PagesForBeginners), без страниц людей и служебных. К ним добавлены статьи, из которых собраны готовые уроки.
 
 Все страницы карты есть в официальной копии сайта. Уроки со ссылкой уже написаны по статьям, остальные пока только привязаны по теме.
 
@@ -40,6 +40,7 @@
 | [CapturingRace](https://senseis.xmp.net/?CapturingRace) | 2.16 [Счёт дыханий](08-lessons.md#216-счёт-дыханий); 2.17 [Общие и внешние дыхания](08-lessons.md#217-общие-и-внешние-дыхания); 2.18 Глаз против группы без глаза |
 | [CapturingRaces](https://senseis.xmp.net/?CapturingRaces) | 2.16 [Счёт дыханий](08-lessons.md#216-счёт-дыханий) |
 | [CarpentersSquare](https://senseis.xmp.net/?CarpentersSquare) | 5.01 [Квадрат плотника](08-lessons.md#501-квадрат-плотника) |
+| [ChineseCounting](https://senseis.xmp.net/?ChineseCounting) | 0.22 Японский и китайский счёт; 2.35 Считать одну сторону; 4.34 Большая доска по кускам |
 | [Connection](https://senseis.xmp.net/?Connection) | 1.11 [Прыжок, косой ход, ход конём](08-lessons.md#111-прыжок-косой-ход-ход-конём) |
 | [CornersThenSidesThenCenter](https://senseis.xmp.net/?CornersThenSidesThenCenter) | 3.27 [Углы, стороны, центр](08-lessons.md#327-углы-стороны-центр) |
 | [CranesNestTesuji](https://senseis.xmp.net/?CranesNestTesuji) | 3.11 [Журавлиное гнездо](08-lessons.md#311-журавлиное-гнездо) |
@@ -54,7 +55,7 @@
 | [DoubleAtari](https://senseis.xmp.net/?DoubleAtari) | 0.10 [Двойное атари](08-lessons.md#010-двойное-атари) |
 | [Endgame](https://senseis.xmp.net/?Endgame) | 5.25 Цена одного хода |
 | [Equivalence](https://senseis.xmp.net/?Equivalence) | 5.08 Миаи |
-| [EstimatingTheScore](https://senseis.xmp.net/?EstimatingTheScore) | 4.29 Быстрый счёт парами; 6.19 Полный подсчёт под часами |
+| [EstimatingTheScore](https://senseis.xmp.net/?EstimatingTheScore) | 0.21 Земля прямоугольниками; 1.27 Считать парами и рядами; 3.39 Счёт на 13×13; 4.34 Большая доска по кускам; 4.29 Быстрый счёт парами; 5.32 Одно число в уме; 6.19 Полный подсчёт под часами; 6.23 Счёт посреди партии |
 | [Etiquette](https://senseis.xmp.net/?Etiquette) | 0.20 [Этикет и как держать камень](08-lessons.md#020-этикет-и-как-держать-камень) |
 | [ExampleGame](https://senseis.xmp.net/?ExampleGame) | 0.06 [Когда пасовать](08-lessons.md#006-когда-пасовать); 0.08 [Два способа подсчёта и коми](08-lessons.md#008-два-способа-подсчёта-и-коми); 0.16 [Одна граница на двоих](08-lessons.md#016-одна-граница-на-двоих); 0.17 [Починить перед пасом](08-lessons.md#017-починить-перед-пасом); 0.19 [Четыре вопроса перед ходом](08-lessons.md#019-четыре-вопроса-перед-ходом) |
 | [Exchange](https://senseis.xmp.net/?Exchange) | 3.38 Отдать малое, взять большое |
@@ -69,6 +70,7 @@
 | [GoodHabits](https://senseis.xmp.net/?GoodHabits) | 0.20 [Этикет и как держать камень](08-lessons.md#020-этикет-и-как-держать-камень); 1.25 [Полезные привычки](08-lessons.md#125-полезные-привычки) |
 | [Gote](https://senseis.xmp.net/?Gote) | 3.37 Сэнтэ и готэ |
 | [HaengMaTutorialForBeginners](https://senseis.xmp.net/?HaengMaTutorialForBeginners) | 1.11 [Прыжок, косой ход, ход конём](08-lessons.md#111-прыжок-косой-ход-ход-конём) |
+| [HalfCounting](https://senseis.xmp.net/?HalfCounting) | 2.35 Считать одну сторону; 3.39 Счёт на 13×13; 4.34 Большая доска по кускам |
 | [Handicap](https://senseis.xmp.net/?Handicap) | 3.29 Партия с форой |
 | [HandicapStonePlacementOnSmallerBoards](https://senseis.xmp.net/?HandicapStonePlacementOnSmallerBoards) | 0.18 [Лестница форы](08-lessons.md#018-лестница-форы) |
 | [HaneAtTheHeadOfTwoStones](https://senseis.xmp.net/?HaneAtTheHeadOfTwoStones) | 3.07 [Ханэ в голову двух и трёх камней](08-lessons.md#307-ханэ-в-голову-двух-и-трёх-камней) |
@@ -81,6 +83,7 @@
 | [InsideLiberties](https://senseis.xmp.net/?InsideLiberties) | 2.17 [Общие и внешние дыхания](08-lessons.md#217-общие-и-внешние-дыхания) |
 | [InTheBeginning/StudyNotes](https://senseis.xmp.net/?InTheBeginning%2FStudyNotes) | 4.04 Расстановка и баланс высоты |
 | [IntroductionToLifeAndDeath](https://senseis.xmp.net/?IntroductionToLifeAndDeath) | 0.13 [Зачем нужны два глаза](08-lessons.md#013-зачем-нужны-два-глаза) |
+| [JapaneseCounting](https://senseis.xmp.net/?JapaneseCounting) | 0.22 Японский и китайский счёт |
 | [JapaneseCountingExample](https://senseis.xmp.net/?JapaneseCountingExample) | 0.07 [Мёртвые камни в конце партии](08-lessons.md#007-мёртвые-камни-в-конце-партии) |
 | [JGroup](https://senseis.xmp.net/?JGroup) | 3.02 [Группа J](08-lessons.md#302-группа-j) |
 | [Kikashi](https://senseis.xmp.net/?Kikashi) | 5.07 Кикаси |
@@ -110,7 +113,7 @@
 | [Passing](https://senseis.xmp.net/?Passing) | 0.06 [Когда пасовать](08-lessons.md#006-когда-пасовать) |
 | [PlayAwayFromThickness](https://senseis.xmp.net/?PlayAwayFromThickness) | 4.15 Не подходить к толщине |
 | [PlayingTheFirstMoveInTheUpperRightCorner](https://senseis.xmp.net/?PlayingTheFirstMoveInTheUpperRightCorner) | 0.20 [Этикет и как держать камень](08-lessons.md#020-этикет-и-как-держать-камень) |
-| [PositionalJudgement](https://senseis.xmp.net/?PositionalJudgement) | 4.30 Кто впереди и что из этого следует; 6.01 Из счёта в план |
+| [PositionalJudgement](https://senseis.xmp.net/?PositionalJudgement) | 4.30 Кто впереди и что из этого следует; 6.01 Из счёта в план; 6.23 Счёт посреди партии |
 | [PositionalJudgment](https://senseis.xmp.net/?PositionalJudgment) | 4.30 Кто впереди и что из этого следует |
 | [Potential](https://senseis.xmp.net/?Potential) | 5.06 Адзи |
 | [Power](https://senseis.xmp.net/?Power) | 4.14 Толщина |
@@ -139,7 +142,8 @@
 | [StrategicConcepts](https://senseis.xmp.net/?StrategicConcepts) | 6.04 Связь трёх областей доски |
 | [StudyingProfessionalGames](https://senseis.xmp.net/?StudyingProfessionalGames) | 6.16 Угадай ход мастера; 6.17 Разбор целой партии |
 | [TenCommandmentsOfHandicapGo](https://senseis.xmp.net/?TenCommandmentsOfHandicapGo) | 3.29 Партия с форой |
-| [Territory](https://senseis.xmp.net/?Territory) | 0.05 [Территория и площадь](08-lessons.md#005-территория-и-площадь) |
+| [Territory](https://senseis.xmp.net/?Territory) | 0.05 [Территория и площадь](08-lessons.md#005-территория-и-площадь); 0.21 Земля прямоугольниками |
+| [TerritoryAndAreaScoring](https://senseis.xmp.net/?TerritoryAndAreaScoring) | 0.22 Японский и китайский счёт |
 | [Tesuji](https://senseis.xmp.net/?Tesuji) | 3.07 [Ханэ в голову двух и трёх камней](08-lessons.md#307-ханэ-в-голову-двух-и-трёх-камней) |
 | [TheArtOf9x9Go/9x9proverbs](https://senseis.xmp.net/?TheArtOf9x9Go%2F9x9proverbs) | 0.17 [Починить перед пасом](08-lessons.md#017-починить-перед-пасом); 3.21 Белые отыгрываются |
 | [TheArtOf9x9Go/game1](https://senseis.xmp.net/?TheArtOf9x9Go%2Fgame1) | 1.19 [Касание на 9×9](08-lessons.md#119-касание-на-99); 1.20 [Сначала напасть, потом чинить](08-lessons.md#120-сначала-напасть-потом-чинить); 1.22 [Разделить на две слабые группы](08-lessons.md#122-разделить-на-две-слабые-группы); 2.23 [Симметричный ответ](08-lessons.md#223-симметричный-ответ); 2.34 Разбор партии 9×9 |

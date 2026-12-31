@@ -10,6 +10,7 @@ import {
   positions,
   type TrailStep,
 } from '@tropa/content'
+import { examOf, isExamPassed } from './exam.ts'
 import type { Saved } from './saved/types.ts'
 import { branchStatus, findStep, isDone, notesAt, stepStatus, stepTitle } from './trail.ts'
 
@@ -18,7 +19,7 @@ export type ChapterGoal = { title: string } & (
   { step: string } | { stop: BranchStop } | { page: string } | { mistakes: true }
 )
 export interface ChapterRow {
-  kind: 'road' | 'tasks' | 'games' | 'notes' | 'pages' | 'fix'
+  kind: 'road' | 'tasks' | 'exam' | 'games' | 'notes' | 'pages' | 'fix'
   done: number
   all: number
   /** Первое несделанное, до которого уже дошли. Нет: всё сделано или остальное впереди. */
@@ -43,7 +44,8 @@ const stopTitle = (stop: BranchStop, branch: Branch): string => {
 const pageGoal = (page: string): ChapterGoal => ({ title: manualIndex[page]?.title ?? page, page })
 
 /** Строки без ошибок: по ним считается, сколько главы пройдено. */
-export function chapterRows(state: Saved, { steps, branches }: District): ChapterRow[] {
+export function chapterRows(state: Saved, district: District): ChapterRow[] {
+  const { steps, branches } = district
   const stepItem = (step: TrailStep): Item => ({
     done: isDone(state, step.id),
     isOpen: stepStatus(state, step.id) !== 'lock',
@@ -66,9 +68,13 @@ export function chapterRows(state: Saved, { steps, branches }: District): Chapte
   const rows = [
     rowOf('road', lessons.map(stepItem)),
     rowOf('tasks', [
-      ...steps.filter(({ kind }) => kind === 'tasks').map(stepItem),
+      ...steps.filter((step) => step.kind === 'tasks' && !step.exam).map(stepItem),
       ...stops.filter(({ stop }) => !('page' in stop)).map(stopItem),
     ]),
+    rowOf(
+      'exam',
+      [examOf(district)].map((step) => ({ ...stepItem(step), done: isExamPassed(state, district) })),
+    ),
     rowOf('games', duels.map(stepItem)),
     rowOf(
       'notes',

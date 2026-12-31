@@ -30,8 +30,8 @@ export const skipMark = (id: string): string => `skip-${id}`
 export const isPassed = (state: Saved, { id, kind }: TrailStep): boolean =>
   isDone(state, id) || (kind !== 'lesson' && isDone(state, skipMark(id)))
 
-/** Камни с задачами и часть встреч появились на дороге позже уроков. */
-const isLate = (step: TrailStep): boolean => step.kind === 'tasks' || (step.kind === 'duel' && !!step.late)
+/** Камни с задачами, часть встреч и уроков появились на дороге позже соседей. */
+const isLate = (step: TrailStep): boolean => step.kind === 'tasks' || ('late' in step && !!step.late)
 const isBoss = (step: TrailStep): boolean => step.kind === 'duel' && !!step.boss
 type DuelStop = Extract<TrailStep, { kind: 'duel' }>
 /** Хозяин района: он ставит подпись. */
@@ -75,10 +75,13 @@ export const hasTalkAhead = (state: Saved, { id, kind }: TrailStep): boolean =>
 
 /** Сколько раз надо проиграть хозяину доски, чтобы его можно было пропустить. */
 const ENOUGH_LOSSES = 2
-/** Можно ли идти дальше, не пройдя шаг: мимо задач всегда, мимо босса после двух поражений. */
+/**
+ * Можно ли идти дальше, не пройдя шаг: мимо задач всегда, мимо босса после двух поражений,
+ * мимо практики никогда.
+ */
 export function canSkip(state: Saved, step: RouteStep): boolean {
   if (stepStatus(state, step.id) !== 'now') return false
-  if (step.kind === 'tasks') return true
+  if (step.kind === 'tasks') return !step.practice
   return step.kind === 'duel' && !!step.boss && (state.beat[step.id]?.l ?? 0) >= ENOUGH_LOSSES
 }
 /** Русское название: переводит экран. */

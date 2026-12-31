@@ -39,9 +39,7 @@
   max-width: 100%;
   border-radius: var(--r-12);
   background: var(--ground);
-  box-shadow:
-    0 0 0 var(--ring-3) var(--ink),
-    0 var(--lift-5) 0 var(--ring-3) var(--edge);
+  box-shadow: 0 0 0 var(--ring-3) var(--ink);
   overflow: clip;
 }
 

@@ -98,6 +98,17 @@ test('мимо задач пропускаем сразу, мимо босса �
   expect(stepStatus(past, 'goro')).toBe('skip')
 })
 
+test('мимо практики на дороге не пройти, но того, кто ушёл дальше, она назад не зовёт', () => {
+  const at = route.findIndex((step) => step.kind === 'tasks' && step.practice)
+  const { id } = route[at]!
+  expect(currentStep(before(id))?.id).toBe(id)
+  expect(canSkip(before(id), findStep(id)!)).toBe(false)
+  const next = route.slice(at + 1).find(({ kind }) => kind === 'lesson')!
+  const after = route.slice(route.indexOf(next) + 1).find(({ kind }) => kind === 'lesson')!
+  const { [id]: _, ...done } = before(after.id).done
+  expect(stepStatus({ ...blank(), done }, id)).toBe('skip')
+})
+
 test('урок, который переставили в пройденный район, назад не зовёт, но открыт', () => {
   const { '5.08': _, 'st-enso': __, ...done } = before('3.05').done
   const moved = { ...blank(), done }
@@ -128,4 +139,12 @@ test('за победу дают записку этой встречи, а ко
   expect(nextNote(state, 'fumi', 9, 'fumi2')?.id).toBe(own[0])
   expect(nextNote({ ...state, notes: own }, 'fumi', 9, 'fumi2')?.step).toBe('fumi')
   expect(nextNote(state, 'fumi', 13)).toBeUndefined()
+})
+
+test('новый урок внутри района зовёт только тех, кто до него не дошёл', () => {
+  expect(currentStep(before('0.21'))?.id).toBe('0.21')
+  const { '0.21': _, ...done } = before('0.08').done
+  const ahead = { ...blank(), done }
+  expect(currentStep(ahead)?.id).toBe('0.08')
+  expect(stepStatus(ahead, '0.21')).toBe('skip')
 })

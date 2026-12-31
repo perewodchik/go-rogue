@@ -1,9 +1,16 @@
-import { type District, program } from '@tropa/content'
-import { useI18n } from '@tropa/i18n'
+import { type District, people } from '@tropa/content'
+import { type Translator, useI18n } from '@tropa/i18n'
 import { cx, findTheme } from '@tropa/ui'
 import type { CSSProperties } from 'react'
-import { artUrl, type Saved, trailTheme, useIsNight } from '../../model/index.ts'
-import { ChapterMenu } from './ChapterMenu.tsx'
+import {
+  artUrl,
+  bossOf,
+  rivalKyu,
+  type Saved,
+  trailTheme,
+  useIsNight,
+  WEAKEST_KYU,
+} from '../../model/index.ts'
 import type { Frame, Vista as Seat } from './layout/frame.ts'
 import { DistrictMenu } from './DistrictMenu.tsx'
 import type { Travel } from './travel.ts'
@@ -20,7 +27,8 @@ export function Vista(props: {
   isFlying?: boolean
 }) {
   const { district, state, frame, seat, onTravel, isFlying } = props
-  const { t } = useI18n()
+  const i18n = useI18n()
+  const { t } = i18n
   const isNight = useIsNight()
   const name = t(district.name)
   const place = {
@@ -42,11 +50,7 @@ export function Vista(props: {
       </div>
       <div className={styles['title']} data-title>
         <DistrictMenu here={district} state={state} onTravel={(to) => onTravel?.(to)} />
-        <div className={styles['about']}>
-          <span>{t('Темы для {k} кю', { k: kyuRange(district) })}</span>
-          <i />
-          <ChapterMenu here={district} state={state} />
-        </div>
+        <div className={styles['about']}>{hostText(district, i18n)}</div>
       </div>
     </header>
   )
@@ -67,5 +71,12 @@ const Mirrors = ({ district, seat }: { district: District; seat: Seat }) =>
       }}
     />
   ))
-const kyuRange = (district: District): string =>
-  program.find(({ number }) => number === district.stage)!.kyu.replace(/\s*кю$/, '')
+/** Хозяин главы и его измеренная сила на той доске, где с ним играют. */
+function hostText(district: District, { t }: Translator): string {
+  const host = bossOf(district)
+  const duel = district.steps.find((step) => step.kind === 'duel' && step.boss)
+  const size = (duel?.kind === 'duel' && duel.size) || 9
+  const [who, k] = [t(people[host].name), rivalKyu(host, size)]
+  const isWeak = !k || k > WEAKEST_KYU
+  return isWeak ? t('Хозяин: {who}, новичок', { who }) : t('Хозяин: {who}, {k} кю', { who, k })
+}

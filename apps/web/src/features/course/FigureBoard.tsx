@@ -14,6 +14,7 @@ const PAUSE = 1100
 /** Обычное коми на большой доске. */
 const COURSE_KOMI = 6.5
 const WHOLE = wholeBoard(19)
+const NO_SIGNS: readonly string[] = []
 
 export function FigureBoard({ figure }: { figure: Figure }) {
   const { t } = useI18n()
@@ -76,9 +77,11 @@ interface LessonBoardProps {
   setup: string
   label: string
   letters?: Readonly<Record<string, string>>
+  /** Камни, о которых речь: пока стоят, на них знак. */
+  signs?: readonly string[]
   /** Ответ ещё не дан: лучшие ходы в разборе закрыты. */
   isAsked?: boolean
-  /** Метка на показанном ходе вместо номера. */
+  /** Метка на первом показанном ходе вместо номера. */
   verdict?: 'good' | 'cross' | 'last'
   /** Какую часть доски показать. Нет: всю. */
   shown?: View
@@ -125,8 +128,9 @@ function marksOf(
     at,
     setup,
     letters,
+    signs = [],
     verdict,
-  }: Pick<LessonBoardProps, 'frames' | 'at' | 'setup'> & {
+  }: Pick<LessonBoardProps, 'frames' | 'at' | 'setup' | 'signs'> & {
     letters: LessonBoardProps['letters'] | undefined
     verdict: LessonBoardProps['verdict'] | undefined
   },
@@ -146,15 +150,17 @@ function marksOf(
     ...beyond(part, black, white).map((own): Mark => ({ ...own, kind: 'beyond' })),
     ...(before ? [{ point: before, kind: 'dot' } as const] : []),
     ...played.map(({ point }, i): Mark =>
-      verdict ? { point, kind: verdict } : { point, kind: 'text', text: String(i + 1) },
+      verdict && !i ? { point, kind: verdict } : { point, kind: 'text', text: String(i + 1) },
     ),
-    ...free.filter(({ point }) => !stones.has(point)),
+    // Буква под сыгранным камнем не нужна, а на группе, о которой спрашивают, стоит.
+    ...free.filter(({ point }) => !played.some((own) => own.point === point)),
+    ...signs.map(toPoint).flatMap((point): Mark[] => (stones.has(point) ? [{ point, kind: 'ring' }] : [])),
   ]
 }
 
 /** Доска 19×19 с координатами. Ход вперёд ставит камень, любой другой переход меняет позицию сразу. */
 export function LessonBoard(props: LessonBoardProps) {
-  const { frames, at, setup, label, letters, verdict, shown: part = WHOLE, onPick } = props
+  const { frames, at, setup, label, letters, signs = NO_SIGNS, verdict, shown: part = WHOLE, onPick } = props
   const [view, setView] = useState<BoardView | null>(null)
   // Тень не обрезана по краям, а на телефоне не шире полей страницы.
   const isPhone = useIsPhone()
@@ -164,7 +170,7 @@ export function LessonBoard(props: LessonBoardProps) {
   useEffect(() => {
     if (!view) return
     const { black, white, move } = frames[at]!
-    const marks = marksOf({ frames, at, setup, letters, verdict }, part)
+    const marks = marksOf({ frames, at, setup, letters, signs, verdict }, part)
     const isNext = at > 0 && shown.current === frames[at - 1]
     shown.current = frames[at]!
     if (!isNext || !move) {
@@ -180,7 +186,7 @@ export function LessonBoard(props: LessonBoardProps) {
     return () => {
       isOld = true
     }
-  }, [view, frames, at, setup, letters, verdict, part])
+  }, [view, frames, at, setup, letters, signs, verdict, part])
   return (
     <div
       className={cx(styles['board'], canPress && styles['aimed'])}

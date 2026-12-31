@@ -31,7 +31,7 @@ const at = (path: string) => `/${path}`
 async function enter(page: Page, hash = '', name = 'Аграфена'): Promise<FeedbackForm> {
   await keepFonts(page.context())
   await closeOgs(page.context())
-  const state = progressAt(24, 7) as { hero: object }
+  const state = progressAt(ROUTE.indexOf('0.20'), 7) as { hero: object }
   await prepare(page, { lang: 'ru', state: { ...state, hero: { ...state.hero, name } } })
   await spyOnShot(page)
   await page.goto(`${server.url}#${hash}`)
@@ -142,7 +142,7 @@ test('Ф-4 имя, логин и пароль на снимок не попад�
 
 test('Ф-5 за столом: занятие, шаг и позиция. Escape закрывает форму, а не стол', async ({ page }) => {
   const feedback = await enter(page)
-  await stepStone(page, ROUTE[24]!).click()
+  await stepStone(page, '0.20').click()
   await page.getByRole('dialog').first().getByRole('button').first().click()
   const table = new Table(page)
   await expect(table.sheet).toBeVisible()

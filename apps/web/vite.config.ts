@@ -42,13 +42,30 @@ const classicScript = (): Plugin => ({
   },
 })
 
+/**
+ * В обычном скрипте нет `import.meta`, и `new URL('data:…', import.meta.url)` падает на пустом основании.
+ * Файлы к этому времени уже вшиты в страницу, поэтому за основание берём её адрес.
+ */
+const pageAddress = (): Plugin => ({
+  name: 'tropa-page-address',
+  enforce: 'post',
+  transform: (code) =>
+    code.includes('import.meta.url') ? code.replaceAll('import.meta.url', 'document.baseURI') : null,
+})
+
 export default defineConfig(({ mode }) => {
   const asFile = mode === 'file'
   return {
     root: import.meta.dirname,
     base: './',
     define: { __AS_FILE__: JSON.stringify(asFile) },
-    plugins: [react(), serverMark(), plainJson(), freshArt(), ...(asFile ? [classicScript()] : [offline()])],
+    plugins: [
+      react(),
+      serverMark(),
+      plainJson(),
+      freshArt(),
+      ...(asFile ? [classicScript(), pageAddress()] : [offline()]),
+    ],
     server: { port: 5180, strictPort: true, proxy: { '/api': { target: SERVER, changeOrigin: false } } },
     worker: { format: 'es' as const },
     build: {

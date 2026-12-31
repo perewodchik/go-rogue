@@ -22,9 +22,14 @@ const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) =
   trail: ({ district }) => <TrailScreen district={district} />,
   book: ({ place }) => <BookScreen place={place} />,
   drills({ course, lesson, life }) {
-    if (life) return <LifePage />
+    if (life) return <LifePage book={life} />
     if (course) return <CourseScreen lesson={lesson} />
-    return <DrillsScreen life={<LifeShelf />} courses={<CourseShelf />} />
+    return (
+      <DrillsScreen
+        life={[<LifeShelf key="senseis" book="senseis" />, <LifeShelf key="cho" book="cho" />]}
+        courses={<CourseShelf />}
+      />
+    )
   },
   play: ({ section, rival }) => (
     <PlayScreen

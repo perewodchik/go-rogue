@@ -4,6 +4,7 @@ import type { Translator } from '@tropa/i18n'
 import {
   districtCount,
   isDone,
+  isExamPassed,
   isPassed,
   openGame,
   type RouteStep,
@@ -30,6 +31,8 @@ export function actionOf(state: Saved, step: RouteStep, { t }: Translator): stri
   if (status === 'lock') return null
   const again = status === 'done'
   if (step.kind === 'lesson') return again ? t('Повторить') : t('Начать урок')
+  if (step.kind === 'tasks' && step.exam)
+    return isExamPassed(state, step.district) ? t('Сдать ещё раз') : t('Сдать экзамен')
   if (step.kind === 'tasks') return again ? t('Решить ещё раз') : t('Решать')
   if (step.kind === 'story') return again ? t('Посмотреть снова') : t('Подойти')
   if (openGame(state, step.id)) return t('Продолжить партию')

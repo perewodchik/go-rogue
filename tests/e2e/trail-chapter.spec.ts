@@ -11,14 +11,14 @@ const summary = (page: Page) => main(page).getByRole('dialog', { name: 'Свод
 
 test('Сводка главы: свёрнута до процента, строка ведёт к первому несделанному', async ({ open }) => {
   const page = await open({ state: at('0.07') })
-  await expect(main(page).getByText('Темы для')).toBeVisible()
-  // На компьютере только кольцо у дороги, на телефоне ещё процент под названием.
+  await expect(main(page).getByText('Хозяин: Горо, новичок')).toBeVisible()
+  // Процент только в кольце у дороги, под названием главы его нет.
   await expect(percent(page)).toHaveCount(1)
   await page.setViewportSize({ width: 390, height: 844 })
-  await expect(percent(page)).toHaveText([/^\d+ %$/, /^\d+ %$/])
+  await expect(percent(page)).toHaveText([/^\d+ %$/])
   await expect(summary(page)).toHaveCount(0)
   await percent(page).first().click()
-  await expect(summary(page).getByRole('listitem')).toHaveCount(5)
+  await expect(summary(page).getByRole('listitem')).toHaveCount(6)
   await page.keyboard.press('Escape')
   await expect(summary(page)).toBeHidden()
   await percent(page).first().click()
@@ -71,4 +71,28 @@ test('Тёмная тема: тропа остаётся светлой, кни�
   expect(await paper(page)).toBeGreaterThan(180)
   await page.goto(page.url().replace(/#.*/, '#book'))
   await expect.poll(() => paper(page)).toBeLessThan(90)
+})
+
+test('Портрет в меню при наведении остаётся плоским', async ({ open }) => {
+  const page = await open({ state: at('0.07') })
+  const face = page.getByRole('button', { name: 'Аккаунт', exact: true })
+  for (const width of [1280, 1000, 390]) {
+    await page.setViewportSize({ width, height: 844 })
+    for (const isCurrent of [false, true]) {
+      if (isCurrent) await face.click()
+      await page.mouse.move(0, 0)
+      await face.hover()
+      await expect(face).toHaveCSS('box-shadow', 'none')
+    }
+    await page.goBack()
+  }
+})
+
+test('Стрелка у названия главы плоская и при наведении', async ({ open }) => {
+  const page = await open({ state: at('0.07') })
+  const title = main(page).getByRole('heading', { level: 1 }).getByRole('button')
+  await title.hover()
+  await expect(title.locator('i')).toHaveCSS('box-shadow', 'none')
+  await title.click()
+  await expect(title.locator('i')).toHaveCSS('box-shadow', 'none')
 })

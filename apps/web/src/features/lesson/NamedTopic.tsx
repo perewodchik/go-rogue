@@ -9,7 +9,7 @@ interface ToldProps {
   topic: Topic
   /** На телефоне без слова «Тема»: в итоге урока и так тесно. */
   brief?: boolean
-  children: ReactNode
+  children?: ReactNode
 }
 function Told({ topic, brief, children }: ToldProps) {
   const { t } = useI18n()
@@ -25,13 +25,9 @@ function Told({ topic, brief, children }: ToldProps) {
 }
 
 /** После ответа в смеси: какая это была тема и где о ней прочитать. */
-export function NamedTopic({ topic, onRead }: { topic: Topic; onRead(): void }) {
+export function NamedTopic({ topic, onRead }: { topic: Topic; onRead?: () => void }) {
   const { t } = useI18n()
-  return (
-    <Told topic={topic}>
-      <Button onClick={onRead}>{t('Страница учебника')}</Button>
-    </Told>
-  )
+  return <Told topic={topic}>{onRead && <Button onClick={onRead}>{t('Страница учебника')}</Button>}</Told>
 }
 /** Тема занятия и сколько в ней решено. */
 export function CountedTopic({ topic, brief }: { topic: Topic; brief?: boolean }) {

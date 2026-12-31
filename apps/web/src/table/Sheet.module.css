@@ -17,7 +17,6 @@
   border-radius: var(--r-28);
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 var(--lift-7) 0 var(--edge);
 }
 
 .sheet > * {
@@ -135,12 +134,12 @@
   --secondary-height: var(--primary-height, 52px);
   --primary-pad: var(--s-16);
   --secondary-font: var(--t-body);
-  --secondary-lift: 0 var(--lift-5) 0 color-mix(in srgb, var(--line), black 16%);
+  --secondary-lift: var(--lift-5);
 }
 
 .end:has(> [data-main]) > :disabled:not([data-main]) {
   background: var(--paper2);
-  box-shadow: var(--secondary-lift);
+  box-shadow: 0 var(--secondary-lift) 0 color-mix(in srgb, var(--line), black 16%);
 }
 
 /* Кнопки в ряду одного роста. */
@@ -160,7 +159,7 @@
 
 /* Рядом с главной и обычная кнопка с толщиной: выбор равный. */
 .row:has(> [data-main]) {
-  --secondary-lift: 0 var(--lift-5) 0 color-mix(in srgb, var(--line), black 16%);
+  --secondary-lift: var(--lift-5);
 }
 
 /* Лист бывает длинным, кнопка видна всегда. */
@@ -348,7 +347,8 @@
     top: 7px;
     right: var(--s-14);
     justify-content: flex-end;
-    max-width: 250px;
+    /* Слева остаётся место лицу и имени учителя. */
+    max-width: calc(100% - 142px);
     min-height: 44px;
     margin: 0;
   }
@@ -512,7 +512,7 @@
   background: none;
 
   --secondary-paper: var(--paper);
-  --secondary-lift: 0 var(--lift-5) 0 color-mix(in srgb, var(--line), black 16%);
+  --secondary-lift: var(--lift-5);
 }
 
 .over.over > .end.end.end > * {

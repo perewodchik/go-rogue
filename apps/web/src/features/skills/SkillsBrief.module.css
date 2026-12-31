@@ -1,7 +1,7 @@
 .groups {
   display: grid;
   gap: var(--s-2);
-  margin: 0 calc(-1 * var(--s-12));
+  margin: 0 calc(-1 * var(--row-out)) calc(-1 * var(--row-low));
 }
 
 .groups button {
@@ -9,14 +9,17 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: var(--s-6) var(--s-12);
-  padding: var(--s-8) var(--s-12) var(--s-10);
+  padding: var(--s-8) var(--row-out) var(--s-10);
   border-radius: var(--r-12);
   line-height: 1.2;
   text-align: left;
 }
 
-.groups button:hover {
-  background: var(--paper2);
+/* Наведение только у мыши: на телефоне подложка прилипает к строке. */
+@media (hover: hover) {
+  .groups button:hover {
+    background: var(--paper2);
+  }
 }
 
 .groups b {

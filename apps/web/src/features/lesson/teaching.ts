@@ -17,6 +17,8 @@ export interface Teaching {
     onAnswer(clean: boolean): void
     /** Подборка: решённое с ошибкой вернётся в конце, и последняя задача может оказаться не последней. */
     returns?: () => boolean
+    /** Экзамен: уйти в учебник посреди него нельзя, поэтому называем только тему. */
+    exam?: true
   }
   /** Сколько вопросов решили раньше: смесь можно бросить и продолжить. */
   before?: number
@@ -24,6 +26,8 @@ export interface Teaching {
 export type Step = LessonStep & {
   /** Цель без названия приёма. Есть у задач в смеси. */
   aim?: string
+  /** Урок, о котором спрашивают, если своего места в материалах у вопроса нет: так на экзамене. */
+  about?: string
 }
 export interface StepContext extends Teaching {
   steps: NonNullable<SheetContent['steps']>
@@ -43,7 +47,10 @@ const pageAt = (page: string): Route => ({ screen: 'book', place: { shelf: 'manu
 export const manualPage = (topic: Topic): Route => pageAt(topic.page)
 /** Страница про сам урок, а если её нет, про его тему. */
 export const lessonPage = (lesson: string, topic: Topic): Route => pageAt(articleOf(lesson) ?? topic.page)
-export const topicOf = (step: Step): Topic | undefined => step.ref && topicOfLesson(step.ref.lesson)
+export function topicOf(step: Step): Topic | undefined {
+  const lesson = step.ref?.lesson ?? step.about
+  return lesson === undefined ? undefined : topicOfLesson(lesson)
+}
 
 /** Встать из-за стола посреди занятия. */
 export function leaveFor(desk: Desk, route: Route): never {

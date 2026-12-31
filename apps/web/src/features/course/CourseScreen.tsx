@@ -12,12 +12,22 @@ import styles from './course.module.css'
 
 const CornersPage = lazy(() => import('./corners/CornersPage.tsx'))
 const ShapesPage = lazy(() => import('./shapes/ShapesPage.tsx'))
+const TesujiPage = lazy(() => import('./tesuji/TesujiPage.tsx'))
+const WherePage = lazy(() => import('./where/WherePage.tsx'))
+const AttackPage = lazy(() => import('./attack/AttackPage.tsx'))
+const PAGES = {
+  lines: CornersPage,
+  shapes: ShapesPage,
+  tesuji: TesujiPage,
+  where: WherePage,
+  attack: AttackPage,
+}
 
 /** lesson из адреса: занятие или курс. Незнакомое открывает оглавление первого курса. */
 export function CourseScreen({ lesson }: { lesson?: string | undefined }) {
   const { course, at } = findPlace(lesson)
   if (at >= 0 && course.kind !== 'reading') {
-    const StepsPage = course.kind === 'shapes' ? ShapesPage : CornersPage
+    const StepsPage = PAGES[course.kind]
     return (
       <Page className={cx(styles['course'], styles['wide'])}>
         <Suspense fallback={null}>

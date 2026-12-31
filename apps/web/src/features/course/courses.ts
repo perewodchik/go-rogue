@@ -1,6 +1,9 @@
 // Все курсы. Новый курс это одна запись здесь: полка, оглавление и адреса сделаются сами.
 import { BRIEFS } from './corners/briefs.ts'
 import { SHAPE_BRIEFS } from './shapes/briefs.ts'
+import { TESUJI_BRIEFS } from './tesuji/briefs.ts'
+import { ATTACK_BRIEFS } from './attack/briefs.ts'
+import { WHERE_BRIEFS } from './where/briefs.ts'
 import { type Brief, type Lesson, LESSONS } from './lessons/index.ts'
 
 interface About {
@@ -15,10 +18,14 @@ interface About {
 }
 /**
  * reading: теория и практика на одной странице. lines: варианты, которые учат наизусть.
- * shapes: формы, которые узнают.
+ * shapes: формы, которые узнают. tesuji: приёмы, которые находят на доске.
+ * where: места из партий, где выбирают, куда пойти. attack: такие же места по темам, с разбором.
  */
 export type Course = About &
-  ({ kind: 'reading'; lessons: readonly Lesson[] } | { kind: 'lines' | 'shapes'; lessons: readonly Brief[] })
+  (
+    | { kind: 'reading'; lessons: readonly Lesson[] }
+    | { kind: 'lines' | 'shapes' | 'tesuji' | 'where' | 'attack'; lessons: readonly Brief[] }
+  )
 
 export const COURSES: readonly Course[] = [
   {
@@ -40,6 +47,15 @@ export const COURSES: readonly Course[] = [
     lessons: BRIEFS,
   },
   {
+    id: 'where',
+    title: 'Где ходить?',
+    about: 'Тридцать мест из настоящих партий. Выберите ход и узнайте, чего он стоит и почему.',
+    section: 'Начало партии',
+    picture: 'Q16 D16 Q4 D4 C14 F17 R14 O3 K4 K16',
+    kind: 'where',
+    lessons: WHERE_BRIEFS,
+  },
+  {
     id: 'shapes',
     title: 'Живые и мёртвые формы',
     about: 'С одного взгляда понять, что с группой и нужен ли ей ход. Восемь занятий, в каждом задачи.',
@@ -47,6 +63,25 @@ export const COURSES: readonly Course[] = [
     picture: 'R18 Q18 R17 Q17 R16 Q16 S16 R15 D4 S15',
     kind: 'shapes',
     lessons: SHAPE_BRIEFS,
+  },
+  {
+    id: 'tesuji',
+    title: 'Приёмы',
+    about: 'Ходы, которые решают ближний бой. Ответ находите сами, соперник сопротивляется.',
+    section: 'Ближний бой',
+    picture: 'Q16 R16 Q15 R15 P14 R14 Q13 S13 R17 Q17',
+    kind: 'tesuji',
+    lessons: TESUJI_BRIEFS,
+  },
+  {
+    id: 'attack',
+    title: 'Атака и защита',
+    about:
+      'Найти слабую группу, напасть с пользой и вовремя остановиться. Семь занятий на позициях из партий.',
+    section: 'Середина партии',
+    picture: 'Q16 D16 Q4 D4 C10 R10 F17 O17 J16 L4 K10',
+    kind: 'attack',
+    lessons: ATTACK_BRIEFS,
   },
 ]
 

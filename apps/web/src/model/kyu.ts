@@ -24,7 +24,8 @@ export const rivalKyu = (who: PersonId, size: number): number | undefined => peo
 const BY_LESSONS = 20
 /** Сколько шагов дают первые две трети этого пути: сначала узнают больше всего. */
 const PACE = 60
-const isStudy = ({ kind }: TrailStep) => kind === 'lesson' || kind === 'tasks'
+/** Экзамен силу не меняет: он проверяет то, что уже посчитано уроками. */
+const isStudy = (step: TrailStep) => step.kind === 'lesson' || (step.kind === 'tasks' && !step.exam)
 
 /** Осторожное начало: уроки и задачи с дороги. Дальше силу двигают только партии. */
 function byLessons({ done }: Saved): number {

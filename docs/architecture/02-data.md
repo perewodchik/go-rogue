@@ -80,7 +80,8 @@ interface SavedState {
 | `/book/manual`, `/book/manual/c<часть>`, `/book/manual/<страница>` | Учебник |
 | `/drills` | Задачи |
 | `/drills/course`, `/drills/course/<занятие>` | Курс «Первые 20 ходов»: оглавление и занятие. Пройденное лежит в `read` под ключом `course/<занятие>` |
-| `/drills/life` | Сборник «Жизнь и смерть». Решённое лежит в `read`: `life/<номер>`. Посмотрели решение: ключ не пишется |
+| `/drills/life` | Сборник Чо Чикуна «Жизнь и смерть». Решённое лежит в `read`: `life/<номер>`. Посмотрели решение: ключ не пишется |
+| `/drills/life/senseis` | Сборник «Убить или спасти» из Sensei's Library. Решённое: `life-sl/<номер>`. Номера записаны в `curriculum/senseis/life-picked.json`, менять их нельзя |
 | `/play`, `/play/friend`, `/play/live`, `/play/fox` | Играть |
 | `/dev`, `/dev/design/<страница>`, `/dev/bots` | Разработка: каталог дизайн-системы и турнир ботов. Без отладки ведёт на тропу. Сюда же ведёт прежний `/play/bots` |
 | `/me`, `/me/games`, `/me/games/<вид>`, `/me/skills`, `/me/studio`, `/me/settings` | Аккаунт. Прежний адрес мастерской `#studio` ведёт в `/me/studio` |
@@ -98,7 +99,7 @@ type Route =
   | { screen: 'play'; section?: 'friend' | 'live' | 'fox' }
   | { screen: 'account'; tab?: 'games' | 'skills' | 'studio' | 'settings' | 'login' | 'join'; kind?: GameKind }
   | { screen: 'dev'; tool?: string; page?: string }
-  | { screen: 'drills'; course?: true; lesson?: string; life?: true }
+  | { screen: 'drills'; course?: true; lesson?: string; life?: LifeBookId }
 
 parseAddress(path: string): Address  // неизвестное превращается в тропу
 formatRoute(route: Route): string

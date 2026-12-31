@@ -19,13 +19,15 @@ import {
   type RouteStep,
 } from '../../model/index.ts'
 import { close, markFresh, open } from '../../nav/index.ts'
-import type { Desk } from '../../table/index.ts'
+import { type Desk, nextLabel } from '../../table/index.ts'
 import { CountedTopic } from './NamedTopic.tsx'
-import { nextLabel } from './next-label.ts'
 import { runSteps } from './run-steps.ts'
 import { SourceNote } from './SourceNote.tsx'
 import { lessonPage, type Step } from './teaching.ts'
 import { withDot } from './texts.ts'
+
+/** Урок тропы и занятие курса «Приёмы», где тему разбирают подробно. */
+const COURSES: Record<string, string> = { '3.13': 'snapback', '3.14': 'no-link' }
 
 const EMPTY: Diagram = { text: '', size: 9, black: [], white: [], moves: [], labels: {}, marks: [] }
 
@@ -68,6 +70,7 @@ async function showEnding(desk: Desk, stop: RouteStep, props: EndingProps): Prom
   const { fresh, next, topic, count, number } = props
   const { t } = i18n.now
   const lesson = findLesson(stop.id)!
+  const course = COURSES[stop.id]
   const answer = await desk.ask({
     mentor: { who: stop.district.teacher },
     // Все шаги пройдены, по кружкам к ним возвращаются, а справа остаётся номер урока.
@@ -86,11 +89,15 @@ async function showEnding(desk: Desk, stop: RouteStep, props: EndingProps): Prom
     links: [
       { choice: 'again', label: t('Пройти заново'), icon: 'again' },
       ...(topic ? [{ choice: 'alt', label: t('Страница учебника'), icon: 'page' } as const] : []),
+      ...(course
+        ? [{ choice: 'course', label: t('Подробнее в курсе «Приёмы»'), icon: 'page' } as const]
+        : []),
     ],
     go: next ? nextLabel(next) : t('На тропу'),
     onward: !!next,
   })
   if (answer === 'alt') return close(lessonPage(stop.id, topic!))
+  if (answer === 'course') return close({ screen: 'drills', course: true, lesson: course! })
   if (answer === 'again') {
     close()
     return open({ kind: 'step', step: stop.id })

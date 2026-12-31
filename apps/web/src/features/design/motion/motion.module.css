@@ -89,9 +89,7 @@
   border-radius: var(--r-20);
   background: var(--paper2);
   line-height: 1.3;
-  box-shadow:
-    0 0 0 var(--ring-3) var(--paper),
-    0 var(--lift-7) 0 var(--ring-3) var(--edge);
+  box-shadow: 0 0 0 var(--ring-3) var(--paper);
 }
 
 .pile li:nth-child(even) button {

@@ -10,18 +10,13 @@ import styles from './Chapter.module.css'
 import { chapters, type OpenNotes } from './chapters.ts'
 import { remainingAt } from './remaining.ts'
 
-const LAST_CHAPTER = 6
-
 export function ChapterFace({ open, children }: { open: OpenNotes; children: ReactNode }) {
   const { t } = useI18n()
   const { chapter, reached, all, have } = open
   const { name, district, still } = chapters[chapter]!
   const isFar = chapter > reached
   const about = () => {
-    if (isFar)
-      return chapter === LAST_CHAPTER
-        ? t('Вторая часть салона откроется после экзамена на 4 кю.')
-        : t('Глава откроется, когда вы дойдёте до этого района.')
+    if (isFar) return t('Глава откроется, когда вы дойдёте до этого района.')
     const count = { k: have.length, n: all.length }
     return t('{k} из {n} записки|{k} из {n} записок|{k} из {n} записок', count)
   }

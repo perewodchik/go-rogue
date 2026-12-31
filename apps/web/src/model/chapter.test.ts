@@ -2,6 +2,7 @@
 import { districts, newArticleOf, notes, route } from '@tropa/content'
 import { describe, expect, it, test } from 'vitest'
 import { chapterFix, chapterPercent, chapterRows } from './chapter.ts'
+import { examMark } from './exam.ts'
 import { blank } from './saved/v1.ts'
 import type { Saved } from './saved/types.ts'
 
@@ -11,6 +12,7 @@ function everything(): Saved {
   const stops = districts.flatMap(({ branches }) => branches.flatMap(({ stops }) => stops))
   const done = [
     ...route.map(({ id }) => id),
+    ...districts.map(examMark),
     ...stops.flatMap((stop) => {
       if ('problems' in stop) return [`drill-${stop.problems}`]
       if ('set' in stop) return [stop.set]
@@ -47,6 +49,13 @@ describe.each(districts.map((district) => [district.id, district] as const))('%s
   })
 })
 
+test('решённая раньше подборка не заменяет экзамен: строка зовёт его сдать', () => {
+  const [tea] = districts
+  const all = everything()
+  const { [examMark(tea!)]: _, ...done } = all.done
+  const row = chapterRows({ ...all, done }, tea!).find(({ kind }) => kind === 'exam')
+  expect(row).toMatchObject({ done: 0, all: 1, next: { step: 'set-tea-4' } })
+})
 test('новичку открыт только первый урок, остальное ещё впереди', () => {
   const [tea] = districts
   const rows = chapterRows({ ...blank(), done: with1([tea!.steps[0]!.id]) }, tea!)

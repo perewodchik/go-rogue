@@ -13,7 +13,7 @@ import { LaterGroups, TopicGroup } from './TopicGroup.tsx'
 import styles from './DrillsScreen.module.css'
 
 interface Shelves {
-  /** Сборник «Жизнь и смерть» и курсы: их ставит app. */
+  /** Сборники на жизнь и смерть и курсы: их ставит app. */
   life: ReactNode
   courses: ReactNode
 }
@@ -33,8 +33,8 @@ export function DrillsScreen({ life, courses }: Shelves) {
         <MainBanner main={main} />
         {next && <NextLessonRow lesson={next} />}
       </div>
-      <h2>{t('Сборник задач')}</h2>
-      {life}
+      <h2>{t('Сборники задач')}</h2>
+      <div className={styles['rows']}>{life}</div>
       <h2>{t('Курсы')}</h2>
       {courses}
       <h2>{t('По темам')}</h2>

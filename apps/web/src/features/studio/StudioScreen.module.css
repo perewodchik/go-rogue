@@ -19,7 +19,6 @@
   height: calc(var(--view) - 28px);
   overflow: hidden;
   border-radius: var(--r-28);
-  box-shadow: 0 var(--lift-7) 0 var(--edge);
   cursor: pointer;
 }
 
@@ -36,7 +35,6 @@
 .comfort {
   border-radius: var(--r-28);
   background: var(--paper);
-  box-shadow: 0 var(--lift-7) 0 var(--edge);
 }
 
 .comfort {

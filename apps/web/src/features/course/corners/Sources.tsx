@@ -4,7 +4,7 @@ import { type Translator, useI18n } from '@tropa/i18n'
 import { Button } from '@tropa/ui'
 import { Fragment, useId } from 'react'
 import { spaced } from '../Source.tsx'
-import { BOOKS, pagesOf } from './books.ts'
+import { pagesOf } from './books.ts'
 import type { LineLesson, Proof } from './line.ts'
 import styles from './Sources.module.css'
 
@@ -18,8 +18,8 @@ export interface Claim {
   /** Цены стоят у вариантов ответа. */
   isQuestion?: boolean
 }
-/** Кто считал: цены ходов KataGo или перебор всех ходов у группы. */
-export type Count = 'prices' | 'search'
+/** Кто считал: цены ходов KataGo, цены мест из партий или перебор всех ходов у группы. */
+export type Count = 'prices' | 'games' | 'search' | 'tesuji'
 interface SourcesProps {
   count: Count
   sources: LineLesson['sources']
@@ -27,7 +27,8 @@ interface SourcesProps {
 }
 
 export function Sources({ sources, claims, count }: SourcesProps) {
-  const { t } = useI18n()
+  const translator = useI18n()
+  const { t } = translator
   const id = useId()
   return (
     <>
@@ -53,7 +54,7 @@ export function Sources({ sources, claims, count }: SourcesProps) {
               {article ? (
                 <Article name={article}>{spaced(article)}</Article>
               ) : (
-                <b>{name ?? t(BOOKS[book!]!.name)}</b>
+                <b>{name ?? bookWords(translator, book!)}</b>
               )}
               : {t(about)}.
             </li>
@@ -70,6 +71,23 @@ export function Sources({ sources, claims, count }: SourcesProps) {
 
 function CountLine({ count }: { count: Count }) {
   const { t } = useI18n()
+  if (count === 'tesuji')
+    return (
+      <li>
+        <b>{t('Перебор')}</b>:{' '}
+        {t('программа перебрала ходы обеих сторон вокруг спорных камней и доказала каждый верный ход')}.
+      </li>
+    )
+  if (count === 'games')
+    return (
+      <li>
+        <b>KataGo</b>:{' '}
+        {t(
+          'программа посчитала цену каждого хода и что после него станет с группами, не меньше 300 просмотров на ход. Это оценка, а не доказательство',
+        )}
+        .
+      </li>
+    )
   const isSearch = count === 'search'
   return (
     <li>
@@ -91,6 +109,12 @@ const Article = ({ name, children }: { name: string; children: string }) => (
     {children}
   </a>
 )
+
+/** Книга занятия, со страницами или без. */
+const bookWords = ({ t }: Translator, book: string) =>
+  pagesOf(book)
+    .map(({ name, pages }) => (pages ? t('{book}, с. {pages}', { book: t(name), pages }) : t(name)))
+    .join('; ')
 
 /** Цены ходов словами. Число без имени хода: цена того хода, у которого стоит источник. */
 function priceWords({ t, num }: Translator, katago: string): string {

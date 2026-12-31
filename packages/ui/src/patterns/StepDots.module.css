@@ -15,6 +15,15 @@
   transition: background var(--time-move);
 }
 
+.steps.many {
+  gap: var(--s-6);
+}
+
+.many i {
+  width: 18px;
+  height: 18px;
+}
+
 /* Палец крупнее кружка: нажимается и место вокруг, до середины зазора. */
 .steps button::before {
   content: '';
@@ -50,4 +59,30 @@
   .steps button::before {
     inset-block: -12px;
   }
+
+  .steps.many {
+    gap: var(--s-4);
+  }
+
+  .many i {
+    width: 13px;
+    height: 13px;
+  }
+}
+
+.steps.line {
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.line:not(.many):has(> :nth-child(8)) {
+  gap: var(--s-6);
+}
+
+.steps.line :is(i, button) {
+  flex: 0 1 auto;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 1;
 }

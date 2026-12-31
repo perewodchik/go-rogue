@@ -48,7 +48,7 @@ let md = `<!-- Файл собран: node curriculum/build.mjs. Править 
 ${stages.map((s) => `| ${s.id}. ${s.name} | ${s.rank} | ${s.board} | ${lessons.filter((l) => l.stage === s.id).length} |`).join('\n')}
 `
 for (const st of stages) {
-  md += `\n## ${st.id}. ${st.name}\n\n${st.rank}. Место: ${st.place}.\n\n**Экзамен:** ${st.exam}\n`
+  md += `\n## ${st.id}. ${st.name}\n\n${st.rank}. Место: ${st.place}.\n`
   for (const [module] of st.modules) {
     md += `\n### ${module}\n\n| № | Урок | Что умеешь после него | Практика | Источники |\n|---|---|---|---|---|\n`
     md += lessons.filter((l) => l.stage === st.id && l.module === module).map((l) => `| ${l.id} | ${name(l)} | ${l.skill} | ${l.pr.join(', ')} | ${srcCell(l.src)} |`).join('\n') + '\n'
