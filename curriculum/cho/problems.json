@@ -294,7 +294,7 @@
   {"n":370,"goal":"live","black":"ba ea db bc cc dc","white":"fa eb fb ec ad bd cd dd ed"},
   {"n":371,"goal":"kill","black":"eb fb ec bd cd dd ed","white":"ba ea db bc cc dc","tune":{"stones":"bc cc db dc","deep":61}},
   {"n":372,"goal":"kill","black":"eb gb fc ad bd cd dd ed ae","white":"ea db ac bc cc dc be ce bg","tune":{"stones":"ac bc cc db dc","deep":41}},
-  {"n":373,"goal":"kill","black":"eb gb fc ad bd cd dd ed ae","white":"ea bb db bc cc dc be ce bg","tune":{"stones":"bb bc cc db dc","deep":61}},
+  {"n":373,"goal":"kill","black":"eb gb fc ad bd cd dd ed ae","white":"ea bb db bc cc dc be ce bg","tune":{"stones":"bb bc cc db dc","deep":61,"reach":4}},
   {"n":374,"goal":"kill","black":"eb gb ac ec ad bd cd dd ed","white":"ab db bc cc dc"},
   {"n":375,"goal":"live","black":"ab db bc cc dc","white":"eb gb ac ec ad bd cd dd ed"},
   {"n":376,"goal":"live","black":"ab db bc cc dc","white":"ca ea eb ec bd cd dd ed"},
