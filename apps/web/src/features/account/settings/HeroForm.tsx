@@ -1,7 +1,7 @@
 import { useI18n } from '@tropa/i18n'
 import { Card, Field, Portrait } from '@tropa/ui'
 import { useState } from 'react'
-import { faceOf, heroIds, NO_NAME, setHero, useSaved } from '../../../model/index.ts'
+import { faceOf, heroChoices, NO_NAME, setHero, useSaved } from '../../../model/index.ts'
 import styles from './Settings.module.css'
 
 /** Имя и портрет. Кнопки «Сохранить» нет: выбранное сразу видно на табличке вверху. */
@@ -26,7 +26,7 @@ export function HeroForm() {
         onKeyDown={({ key }) => key === 'Enter' && keep()}
       />
       <div className={styles['faces']} role="radiogroup" aria-label={t('Портрет')}>
-        {heroIds.map((id, i) => (
+        {heroChoices(hero.face).map((id, i) => (
           <button
             key={id}
             type="button"

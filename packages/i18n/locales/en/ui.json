@@ -112,7 +112,6 @@
   "У Фуми ещё {n}": "Fumi has {n} more",
   "У Энсё ещё {n}": "Enso has {n} more",
   "У Чжэна ещё {n}": "Zheng has {n} more",
-  "У Кэй ещё {n}": "Kei has {n} more",
   "У Аои ещё {n}": "Aoi has {n} more",
   "У Виктора ещё {n}": "Viktor has {n} more",
   "У Сидзуки ещё {n}": "Shizuka has {n} more",
@@ -1180,5 +1179,6 @@
   "Последние {n}: {a}, {b}": "Last {n}: {a}, {b}",
   "Темп": "Pace",
   "В зале": "In the hall",
-  "{n} человек|{n} человека|{n} человек": "{n} person|{n} people"
+  "{n} человек|{n} человека|{n} человек": "{n} person|{n} people",
+  "У Кэя ещё {n}": "Kei has {n} more"
 }

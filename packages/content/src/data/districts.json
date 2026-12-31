@@ -2061,6 +2061,15 @@
         "id": "5.26"
       },
       {
+        "kind": "duel",
+        "id": "arata2",
+        "title": "Гость сверху",
+        "rival": "arata",
+        "komi": 6.5,
+        "size": 19,
+        "late": true
+      },
+      {
         "kind": "lesson",
         "id": "5.27"
       },
@@ -2330,7 +2339,7 @@
       {
         "kind": "duel",
         "id": "lin",
-        "title": "Партия без эфира",
+        "title": "Помаши в телефон",
         "rival": "lin",
         "komi": 6.5,
         "size": 19
@@ -2422,7 +2431,7 @@
       {
         "kind": "duel",
         "id": "leon",
-        "title": "Умеренный риск",
+        "title": "Последний круассан",
         "rival": "leon",
         "komi": 6.5,
         "size": 19
@@ -2498,7 +2507,7 @@
       {
         "kind": "duel",
         "id": "arata",
-        "title": "Подпись Араты",
+        "title": "Подпись Кайто",
         "rival": "arata",
         "komi": 6.5,
         "size": 19,

@@ -1,6 +1,6 @@
 # Рисунки, которых не хватает «Тропе»
 
-26 картинок. Сейчас вместо них стоят векторные рисунки, нарисованные кодом: игра работает и без новых, но Мика, Горо, Тома, Нао и чайный домик нарисованы лучше. Готовые файлы складывай в `design/art/raw/`, в приложение их потом переносит разработчик. Дальше текст по-английски: его читает Antigravity.
+39 картинок. Сейчас вместо них стоят векторные рисунки, нарисованные кодом: игра работает и без новых, но Мика, Горо, Тома, Нао и чайный домик нарисованы лучше. Готовые файлы складывай в `design/art/raw/`, в приложение их потом переносит разработчик. Дальше текст по-английски: его читает Antigravity.
 
 # Task for the agent
 
@@ -47,13 +47,13 @@ Portrait 3:4. The front of a book cover seen perfectly flat and straight on: onl
 
 **ryoko.png** — PORTRAIT. Ryoko, 23, a student who restores old things. Straight chin-length dark-red hair, large round glasses, a thin brush behind the ear, serious attentive face, grey-green work coat over a white turtleneck. Background #F4C95D.
 
-**enso.png** — PORTRAIT. Enso, 50, a monk. Shaved head, broad calm face, heavy eyelids, almost no smile, simple ochre and dark-brown robe. Background #7FBF9B.
+**enso.png** — PORTRAIT. Enso, 50, a monk. Heavy square stern face, very bushy black eyebrows, eyes closed, wide woven straw hat, ochre and dark-brown robe. Background #A9DCE3.
 
 **zheng.png** — PORTRAIT. Zheng, 45, a sailor from Shanghai. Weathered face, short black beard, navy knitted cap, one gold tooth in a wide storyteller's grin, striped shirt under an open yellow oilskin jacket. Background #6DB7DB.
 
 **soyun.png** — PORTRAIT. So Yun, 30, a mechanic from Busan, once a trainee Go professional. Dark hair in a short ponytail with a shaved side, direct look, oil smudge on the cheek, coral work overalls over a black T-shirt, a wrench on the shoulder. Background #A9DCE3.
 
-**kei.png** — PORTRAIT. Kei, 15, a mountain school pupil. Very neat side-parted black hair, slightly raised chin, clever and a little smug, dark-violet school jacket with a white collar, hugs three thick books. Background #F7B8A0.
+**kei.png** — PORTRAIT. Kei, 14, the best pupil of the mountain school and a cocky know-it-all. Chestnut bowl haircut with a tuft sticking up, square dark-blue glasses, a cocky smirk, dark-violet school jumper with a white collar, hugs old books full of coloured bookmarks. Background #A9DCE3.
 
 **aoi.png** — PORTRAIT. Aoi, 48, the school's mentor. Long dark hair with one wide silver streak, quiet questioning half-smile, one eyebrow slightly up, plain lavender turtleneck, chin resting on her hand. Background #8C80D6.
 
@@ -63,11 +63,11 @@ Portrait 3:4. The front of a book cover seen perfectly flat and straight on: onl
 
 Три профессионала верхнего зала.
 
-**lin.png** — PORTRAIT. Lin, 30, a professional Go player who comments on televised tournaments. Beautiful, confident and composed, sleek black hair cut to the collarbone with a side parting, warm brown eyes, a bright knowing smile, small gold earrings, a slim headset microphone, wine-red tailored blazer over a cream blouse buttoned to the collar. Background #F2A7A0.
+**lin.png** — PORTRAIT. Lin, 16, an insei who streams her games. Tousled black hair to the jaw with raspberry tips, two yellow hairpins, a wide mischievous grin, teal and white varsity jacket with a clip-on microphone, holds up a black go stone. Background #CDBDEB.
 
-**leon.png** — PORTRAIT. Leon, 34, a professional Go player from Paris. Handsome and relaxed, wavy chestnut hair combed back, neat short stubble, thin round glasses, calm calculating grey-green eyes, a half-smile, dark-green suit jacket, white shirt, ochre knitted tie. Background #8FC7B5.
+**leon.png** — PORTRAIT. Leon, 17, an insei from Paris who bets on food. Sandy curls, freckles, a lazy half-smile, dark-green jacket over an ochre hoodie, holds a half-eaten croissant. Background #A9DCE3.
 
-**arata.png** — PORTRAIT. Arata, 41, a Go title-holder. Strikingly handsome and still, black hair brushed back with a little grey at the temples, straight brows, attentive dark eyes, the faintest smile, navy formal haori over a lighter blue kimono with a white collar, closed fan held at the chest. Background #9DB4E0.
+**arata.png** — PORTRAIT. Kaito (the file keeps its old name), 18, the youngest title-holder. Long black hair in a low ponytail with loose strands, straight brows, an intense unblinking look, no smile, navy haori over a white shirt, a closed fan raised in one hand. Background #A9DCE3.
 
 ## Set 2. The player
 
@@ -78,6 +78,32 @@ Portrait 3:4. The front of a book cover seen perfectly flat and straight on: onl
 **hero-c.png** — PORTRAIT. The player, option C: around 40, short greying hair, light stubble, tired kind eyes, brick-red sweater, backpack straps. Background #BBD7F2.
 
 **hero-d.png** — PORTRAIT. The player, option D: around 60, white wavy hair to the chin, lively smile, big green glasses, patterned violet cardigan, backpack straps. Background #FFC9A8.
+
+**hero-e.png** — PORTRAIT. The player, option E: a girl of about 12, two black buns, a cheerful smile, yellow jacket, backpack straps. Background #CDBDEB.
+
+**hero-f.png** — PORTRAIT. The player, option F: a Black man in his 20s, short locs tied up, small beard, calm look, coral hoodie, backpack straps. Background #A9DCE3.
+
+**hero-g.png** — PORTRAIT. The player, option G: a young woman, 20 to 24, long wavy dark-chestnut hair over one shoulder, light freckles, warm smile, sage-green cardigan over a white tee, backpack straps. Background #CDBDEB.
+
+**hero-h.png** — PORTRAIT. The player, option H: a man in his 30s, big ginger beard, green knitted beanie, red checked shirt, backpack straps. Background #A9DCE3.
+
+**hero-i.png** — PORTRAIT. The player, option I: an Indian man of about 65, wavy grey hair, a big handlebar moustache, olive waistcoat, white shirt, backpack straps. Background #CDBDEB.
+
+**hero-j.png** — PORTRAIT. The player, option J: a young woman, 20 to 24, very long straight black hair, a sly friendly smile, crimson track jacket with white stripes, backpack straps. Background #CDBDEB.
+
+**hero-k.png** — PORTRAIT. The player, option K: a boy of about 10, buzz cut, a gap-toothed grin, blue scarf, red puffer vest, backpack straps. Background #CDBDEB.
+
+**hero-l.png** — PORTRAIT. The player, option L: a punk woman in her 20s, asymmetric turquoise hair with a shaved side, dark lipstick, black leather jacket, backpack straps. Background #FFE9A8.
+
+**hero-m.png** — PORTRAIT. The player, option M: a young man, 20 to 24, tousled ash-blond hair, grey-blue eyes, a confident half-smile, navy bomber jacket over a white tee, backpack straps. Background #CDBDEB.
+
+**hero-n.png** — PORTRAIT. The player, option N: a young Black woman, 20 to 24, big curly hair, small gold hoops, a bright smile, mustard turtleneck, backpack straps. Background #A9DCE3.
+
+**hero-o.png** — PORTRAIT. The player, option O: a young Korean man, 20 to 24, black curtain-parted hair, one silver earring, cream turtleneck under a charcoal coat, backpack straps. Background #A9DCE3.
+
+**hero-p.png** — PORTRAIT. The player, option P: a young woman, 20 to 24, a high ponytail of dusty-pink hair with a fringe, a playful smile, sky-blue windbreaker, backpack straps. Background #FFE9A8.
+
+**hero-q.png** — PORTRAIT. The player, option Q: a young Latino man, 20 to 24, wavy dark-brown hair half tied up, light stubble, a bright smile, open olive shirt over a white tee, backpack straps. Background #A9DCE3.
 
 ## Set 3. Districts
 

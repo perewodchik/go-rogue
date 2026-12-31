@@ -1,7 +1,10 @@
-// Дорога идёт широкими дугами почти на всю ширину. Сколько дуг нужно, решает длина: шаги должны лечь ровно.
+// Дорога идёт дугами: на телефоне почти на всю ширину, на компьютере спокойной волной.
+// Сколько дуг нужно, решает длина: шаги должны лечь ровно.
+// Последняя дуга всегда уходит влево, к концу дороги.
 import type { Terrain } from '../terrain.ts'
 import type { Frame, Sizes, Vista } from './frame.ts'
 import { bezier, type Point, type RoadPoint, sweep, walk, withLength } from './geometry.ts'
+import { lastX } from './tail.ts'
 import type { PlacedStop, Stop } from './types.ts'
 
 /** Половина ширины, в которой живут подписи. */
@@ -9,7 +12,10 @@ export const halfOf = ({ width, phone }: Frame): number => width / 2 - (phone ? 
 
 /** Насколько каждая следующая дуга уходит в сторону. */
 const REACH = [1, 0.94, 1, 0.9]
-const ARCS = { from: 2, to: 18 }
+/** Дальше от середины дорога на компьютере не уходит. */
+const CALM = 200
+/** Число дуг чётное: первая вправо, последняя влево. */
+const ARCS = { from: 2, to: 24, by: 2 }
 const STRETCH = { from: 0.88, to: 1.6, by: 0.06 }
 
 interface Trace {
@@ -18,16 +24,12 @@ interface Trace {
 }
 function trace(count: number, stretch: number, frame: Frame, sizes: Sizes, start: number): Trace {
   const half = halfOf(frame)
-  const reach = half - (frame.phone ? 88 : 186)
-  const last = Math.min(
-    frame.phone ? reach : Math.max(reach, half - 200),
-    frame.phone ? 88 : Math.max(270, 768 - half),
-  )
+  const reach = frame.phone ? half - 88 : Math.min(half - 186, CALM)
   const points: Point[] = []
   let x = start
   let y = 0
   for (let i = 0; i < count; i++) {
-    const toX = (i % 2 ? -1 : 1) * (i === count - 1 ? last : reach * REACH[i % 4]!)
+    const toX = i === count - 1 ? lastX(frame) : (i % 2 ? -1 : 1) * reach * REACH[i % 4]!
     const across = Math.abs(toX - x)
     const height = Math.max(stretch * Math.PI * Math.sqrt((across * sizes.arc) / 2), across * 0.8, 150)
     const part = i
@@ -80,7 +82,7 @@ export function layArcs(
   const need = gaps.reduce((sum, gap) => sum + gap, 0)
   const lead = frame.phone ? 96 : 150
   let best = { cost: Infinity, scale: 1, points: [] as RoadPoint[] }
-  for (let count = ARCS.from; count < ARCS.to; count++)
+  for (let count = ARCS.from; count < ARCS.to; count += ARCS.by)
     for (let stretch = STRETCH.from; stretch < STRETCH.to; stretch += STRETCH.by) {
       const { points, length } = trace(count, stretch, frame, sizes, vista.x)
       const scale = (length - lead) / need

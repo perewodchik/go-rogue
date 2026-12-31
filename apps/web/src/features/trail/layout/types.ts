@@ -72,9 +72,8 @@ export interface PlacedBranch {
   scene: Point
   board: Sign
 }
-/** Ворота в конце дороги. side: с какой стороны от спуска, scale: величина. */
+/** Ворота в конце дороги. scale: величина. */
 export interface GatePlace extends Point {
-  side: number
   scale: number
 }
 export interface RoadLayout {
@@ -88,7 +87,7 @@ export interface RoadLayout {
   road: RoadPoint[]
   length: number
   gate: GatePlace
-  /** Показатель, какая часть главы пройдена: у дороги, а не на ней. */
+  /** Показатель, какая часть главы пройдена: у подножия ворот. */
   badge: Point & { r: number }
   /** Самая нижняя точка дороги. */
   low: number

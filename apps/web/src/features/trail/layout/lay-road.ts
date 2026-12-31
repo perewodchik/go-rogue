@@ -22,7 +22,7 @@ export function layRoad(steps: Stop[], { frame, vista, terrain }: Place, ruler: 
   const crossing = crossingOf(steps, terrain)
   const { road, stops } = layArcs(steps, frame, sizes, vista, crossing)
   const last = stops.at(-1)!
-  const tail = layTail(last.x, last.y, frame, last.r, last)
+  const tail = layTail(last.y, frame)
   const whole = withLength([...road.filter((point) => point.l < last.l), ...tail.points])
   const soft = softOf(whole, sizes.road)
   const hard: Obstacle[] = [...stonesOf(stops), ...tail.hard]

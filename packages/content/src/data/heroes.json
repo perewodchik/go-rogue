@@ -1,1 +1,17 @@
-{ "hero-a": "#FFE08A", "hero-b": "#BFE3D0", "hero-c": "#BBD7F2", "hero-d": "#FFC9A8" }
+{
+  "hero-a": "#FFE08A",
+  "hero-b": "#BFE3D0",
+  "hero-c": "#BBD7F2",
+  "hero-d": "#FFC9A8",
+  "hero-e": "#C9E3D2",
+  "hero-f": "#BFE6EA",
+  "hero-g": "#F3D3DE",
+  "hero-h": "#CFE5B4",
+  "hero-i": "#F5D7A3",
+  "hero-j": "#CDBDEB",
+  "hero-k": "#FFE9A8",
+  "hero-l": "#F3C4B4",
+  "hero-m": "#C6D3F5",
+  "hero-n": "#C2E3F2",
+  "hero-q": "#F9D3A8"
+}
