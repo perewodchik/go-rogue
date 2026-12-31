@@ -55,7 +55,7 @@
 
 .langs > * {
   background: var(--paper);
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
+  box-shadow: var(--rest-4);
 }
 
 .color {

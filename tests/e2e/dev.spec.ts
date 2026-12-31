@@ -54,6 +54,26 @@ test('район красит всё приложение, пока открыт
   await expect.poll(() => cloth(page)).toBe(before)
 })
 
+test('общая схема из мастерской: меню одно во всех главах, а земля у каждой своя', async ({ open }) => {
+  const page = await open({ hash: 'me/studio' })
+  const color = (name: string) =>
+    page.evaluate((name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim(), name)
+  await page.getByText('Цвета приложения').click()
+  await page
+    .getByRole('radiogroup', { name: 'Цвета приложения' })
+    .getByRole('radio', { name: 'Общая' })
+    .click()
+  const seen: string[][] = []
+  for (const place of ['tea', 'port', 'school']) {
+    await page.evaluate((place) => (location.hash = `trail/${place}`), place)
+    await expect(page.locator(`[data-theme=${place}]`).first()).toBeAttached()
+    await page.waitForTimeout(900)
+    seen.push([await color('--cloth'), await color('--accent'), await color('--ground')])
+  }
+  expect(new Set(seen.map(([cloth, accent]) => `${cloth} ${accent}`)).size).toBe(1)
+  expect(new Set(seen.map(([, , ground]) => ground)).size).toBe(3)
+})
+
 test('состояния кнопок взяты из настоящих стилей и не остаются после каталога', async ({ open }) => {
   const page = await open({ hash: 'dev/design/controls' })
   const cell = (row: string, column: number) =>

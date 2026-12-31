@@ -18,7 +18,7 @@
   z-index: var(--z-study);
   border-radius: var(--r-24);
   box-shadow:
-    0 var(--lift-5) 0 var(--edge),
+    var(--rest-5),
     0 0 0 var(--ring-2) var(--line),
     0 18px 50px rgb(15 20 30 / 30%);
   transform-origin: 0 0;
@@ -28,7 +28,7 @@
 /* В руке окно чуть выше над страницей. */
 .window.held {
   box-shadow:
-    0 var(--lift-7) 0 var(--edge),
+    var(--rest-7),
     0 0 0 var(--ring-2) var(--line),
     0 30px 70px rgb(15 20 30 / 36%);
 }

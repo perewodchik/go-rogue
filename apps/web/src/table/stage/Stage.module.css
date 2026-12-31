@@ -74,7 +74,7 @@
 
 @media (max-aspect-ratio: 23/20) {
   .top {
-    box-shadow: 0 var(--lift-4) 0 var(--edge);
+    box-shadow: var(--rest-4);
   }
 
   .bottom {
@@ -98,7 +98,7 @@
   text-align: left;
   box-shadow:
     0 0 0 var(--ring-3) var(--accent),
-    0 var(--lift-5) 0 var(--edge);
+    var(--rest-5);
 }
 
 /* Почти квадратное окно: листы от края до края, а слова на них шириной с доску. */
@@ -136,7 +136,7 @@
     align-items: center;
     padding: var(--s-14) var(--s-16) var(--s-16);
     border-radius: var(--r-28);
-    box-shadow: 0 var(--lift-7) 0 var(--edge);
+    box-shadow: var(--rest-7);
   }
 
   .toast {
@@ -191,7 +191,7 @@
     padding: var(--s-14);
     border-radius: var(--r-24);
     background: var(--paper);
-    box-shadow: 0 var(--lift-7) 0 var(--edge);
+    box-shadow: var(--rest-7);
     pointer-events: auto;
   }
 

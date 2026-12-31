@@ -7,7 +7,7 @@
   padding: var(--s-20) var(--s-28);
   border-radius: var(--r-24);
   background: var(--paper);
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
+  box-shadow: var(--rest-4);
 }
 
 .words h3 {

@@ -39,7 +39,7 @@
   gap: var(--s-12);
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
+  box-shadow: var(--rest-4);
   transition: background-color var(--time-hover);
 }
 

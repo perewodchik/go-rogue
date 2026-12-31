@@ -29,13 +29,13 @@ import styles from './StoryScreen.module.css'
 
 /** Верхний край рисунка места: в этот цвет красится строка с часами. */
 const SKY: Record<DistrictId, string> = {
-  tea: '#FCE3CB',
-  market: '#C0E3EC',
-  temple: '#C8E3D3',
-  port: '#FCD2B1',
-  school: '#CECBE7',
-  salon: '#1D1841',
-  hall: '#1D1841',
+  tea: '#F7E8D3',
+  market: '#D7EBE9',
+  temple: '#C9E5D3',
+  port: '#FBDFC7',
+  school: '#EFD0D5',
+  salon: '#14243E',
+  hall: '#25304D',
 }
 
 const isTalk = (step: string): boolean => findStep(step)?.kind === 'duel'

@@ -5,7 +5,7 @@
   padding: var(--s-20) var(--s-20) var(--s-24);
   border-radius: var(--r-20);
   background: var(--paper);
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
+  box-shadow: var(--rest-4);
 }
 
 .full {

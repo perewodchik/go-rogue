@@ -1,6 +1,6 @@
 import { boardLooks, boardSample, scenes, stoneLooks, stonesSample } from '@tropa/board'
 import { useI18n } from '@tropa/i18n'
-import { cx, themes } from '@tropa/ui'
+import { cx, neutral, themes } from '@tropa/ui'
 import type { CSSProperties, ReactNode } from 'react'
 import { artUrl, setSetting, themeNow, useSettings } from '../model/index.ts'
 import styles from './LookPicker.module.css'
@@ -49,7 +49,7 @@ const LOOKS: Record<LookKind, () => Look[]> = {
     })),
   theme: () => [
     { id: 'auto', name: 'По району', note: 'Утро, полдень, ночь…', sample: stripes('ground') },
-    ...themes
+    ...[neutral, ...themes]
       .map(({ id }) => themeNow(id))
       .map(({ id, name, when, colors }) => ({
         id,

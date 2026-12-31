@@ -46,6 +46,7 @@
   --ok: #17805a;
   --bad: #d8344f;
   --edge: rgb(20 16 50 / 13%);
+  --shade: rgb(20 16 50 / 15%);
   --step-done: #2b3048;
 
   /* Табличка вместо лица: OGS, файл. */
@@ -131,11 +132,21 @@
   );
 }
 
+/* Карточка лежит на странице: тень мягкая, без жёсткой полоски, у которой на скруглениях торчали бы углы. */
+:root,
+[data-tone] {
+  --rest-1: 0 1px 2px var(--shade);
+  --rest-4: 0 1px 2px var(--shade), 0 3px 8px var(--shade);
+  --rest-5: 0 1px 2px var(--shade), 0 5px 12px var(--shade);
+  --rest-7: 0 1px 3px var(--shade), 0 7px 18px var(--shade);
+}
+
 /* Светлый кусок на странице тёмного района: возвращаем то, что ночь поменяла. */
 [data-tone='light'] {
   --ok: #17805a;
   --bad: #d8344f;
   --edge: rgb(20 16 50 / 13%);
+  --shade: rgb(20 16 50 / 15%);
   --fold-shade: rgb(20 16 50 / 13%);
   --step-done: #2b3048;
   --stone-flat: #2b3048;
@@ -145,6 +156,7 @@
   --ok: #5ed3a2;
   --bad: #ff9aa8;
   --edge: rgb(0 0 0 / 34%);
+  --shade: rgb(0 0 0 / 42%);
   --fold-shade: rgb(0 0 0 / 40%);
   --step-done: var(--cloth);
   --stone-flat: #e9ddf6;

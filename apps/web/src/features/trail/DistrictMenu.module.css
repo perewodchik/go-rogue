@@ -24,7 +24,7 @@
   color: var(--ink);
   /* Середина значка вместе с толщиной на середине букв, между заглавными и строчными. */
   vertical-align: calc(0.04em + 2px);
-  box-shadow: 0 var(--lift-4) 0 var(--edge);
+  box-shadow: var(--rest-4);
   transition:
     background var(--time-hover),
     color var(--time-hover);
@@ -109,7 +109,7 @@
   color: var(--ink);
   text-align: left;
   text-shadow: none;
-  box-shadow: 0 var(--lift-7) 0 var(--edge);
+  box-shadow: var(--rest-7);
   animation: unfold var(--time-move) cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 /* Сводка в шапке ближе к своей кнопке. У ворот она раскрывается вверх: внизу кончается страница. */
@@ -143,7 +143,7 @@
   color: var(--ink);
   font: 800 var(--t-body) / 1 var(--font-text);
   white-space: nowrap;
-  box-shadow: 0 var(--lift-5) 0 var(--edge);
+  box-shadow: var(--rest-5);
   transition: transform var(--time-hover);
 }
 .badge > button > b {

@@ -15,7 +15,7 @@
   background: var(--paper);
   box-shadow:
     0 0 0 var(--ring-3) var(--accent),
-    0 var(--lift-5) 0 var(--edge);
+    var(--rest-5);
 }
 
 .strip > div {

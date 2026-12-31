@@ -40,7 +40,7 @@ export type {
 } from './saved/types.ts'
 export { chime, getSettings, knock, setSetting, useSettings } from './settings.ts'
 export * from './skills/index.ts'
-export { isNightNow, themeNow, trailTheme, useIsNight } from './tone.ts'
+export { isNightNow, landTheme, pageTheme, themeNow, trailTheme, useIsNight } from './tone.ts'
 export {
   bossOf,
   branchStatus,

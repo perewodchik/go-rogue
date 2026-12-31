@@ -24,7 +24,7 @@
   inset: 6px 0;
   border-radius: var(--r-round);
   background: linear-gradient(var(--sky) 0 40%, var(--cloth) 40% 72%, var(--accent) 72%);
-  box-shadow: 0 var(--lift-3) 0 var(--edge);
+  box-shadow: var(--rest-4);
   transition: transform var(--time-hover);
 }
 

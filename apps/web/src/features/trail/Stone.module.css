@@ -1,5 +1,8 @@
 /* шаг: круг с толщиной вниз. Середина круга это точка раскладки, от неё же идут кольца */
 .node {
+  --stone-rest:
+    0 3px 4px var(--stone-shade), 0 8px 10px 1px var(--stone-shade), 0 10px 18px 2px var(--stone-shade);
+
   position: absolute;
   width: 0;
   height: 0;
@@ -37,14 +40,19 @@
     );
   box-shadow:
     inset 0 -4px 5px -3px color-mix(in srgb, var(--done-glint) 70%, transparent),
-    0 3px 4px var(--stone-shade),
-    0 8px 10px 1px var(--stone-shade),
-    0 10px 18px 2px var(--stone-shade);
+    var(--stone-rest);
 }
-.now .stone {
+/* Цветные шаги тоже камни, а не фишки с плоским дном: та же выпуклость и мягкая тень. */
+.now .stone,
+.node.branch .stone {
   color: var(--accent-ink);
-  background: var(--accent);
-  box-shadow: 0 var(--lift-7) 0 var(--accent-2);
+  background: radial-gradient(
+    circle at 42% 30%,
+    color-mix(in srgb, var(--body, var(--accent)), white 9%),
+    var(--body, var(--accent)) 46%,
+    color-mix(in srgb, var(--body, var(--accent)), var(--rim, var(--accent-2)) 75%) 82%
+  );
+  box-shadow: var(--stone-rest);
 }
 /* Открыт, но человека сначала зовёт ветка: два ярких камня рядом спорили бы. */
 .node.waiting .stone {
@@ -52,7 +60,7 @@
   background: var(--paper);
   box-shadow:
     inset 0 0 0 var(--ring-4) var(--accent),
-    0 var(--lift-7) 0 var(--accent-2);
+    var(--stone-rest);
 }
 .lock .stone {
   color: var(--soft);
@@ -67,13 +75,13 @@
   padding: var(--s-4) var(--s-6);
   border-radius: var(--r-6);
 }
-/* Кольцо повторяет форму шага вместе с его толщиной снизу, поэтому расходится ровно от середины. */
+/* Кольцо повторяет форму шага и расходится от середины. */
 .ring {
   position: absolute;
   left: calc(-1 * var(--r));
   top: calc(-1 * var(--r));
   width: calc(2 * var(--r));
-  height: calc(2 * var(--r) + 7px);
+  height: calc(2 * var(--r));
   border-radius: var(--r);
   background: var(--accent);
   opacity: 0;
@@ -98,9 +106,7 @@
 }
 .node.duel .stone {
   background: var(--rival);
-  box-shadow:
-    0 var(--lift-8) 0 var(--rival-edge),
-    0 13px 0 5px var(--stone-shade);
+  box-shadow: var(--stone-rest);
 }
 .node.duel .face {
   width: calc(2 * var(--r) - 16px);
@@ -108,7 +114,7 @@
 }
 .node.duel.now .stone {
   background: var(--accent);
-  box-shadow: 0 var(--lift-7) 0 var(--accent-2);
+  box-shadow: var(--stone-rest);
 }
 .node.duel.lock .stone {
   background: var(--road);
@@ -191,7 +197,7 @@
   background: var(--paper);
   box-shadow:
     inset 0 0 0 var(--ring-4) var(--road2),
-    0 var(--lift-7) 0 var(--road2);
+    var(--stone-rest);
 }
 /* статья учебника про пройденный урок: кружочек на краю камня. Нажимается и рядом с собой. */
 .article {
@@ -254,9 +260,10 @@
 
 /* ветки: светлые остановки, у пройденных зелёная отметка */
 .node.branch .stone {
-  background: var(--cloth);
+  --body: var(--cloth);
+  --rim: var(--cloth2);
+
   color: var(--cloth-ink);
-  box-shadow: 0 var(--lift-6) 0 var(--cloth2);
 }
 .node.branch .stone svg {
   width: 32px;
@@ -288,9 +295,10 @@
   box-shadow: 0 0 0 var(--ring-3) var(--road);
 }
 .node.branch.next .stone {
-  background: var(--accent);
+  --body: var(--accent);
+  --rim: var(--accent-2);
+
   color: var(--accent-ink);
-  box-shadow: 0 var(--lift-6) 0 var(--accent-2);
 }
 .node.page .ring {
   border-radius: var(--r-16);

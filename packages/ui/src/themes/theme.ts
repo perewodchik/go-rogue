@@ -71,8 +71,10 @@ export function applyTheme(
   element: HTMLElement = document.documentElement,
 ): void {
   // Открыли приложение: сразу свои цвета, без перехода от чужих. Иначе ночью вспыхивает дневная страница.
-  const isFirst = !element.dataset['theme']
-  if (isFirst) element.style.transition = 'none'
+  // С тропы на страницы общей схемы и обратно тоже: экран сменяется сразу, земля не должна догонять.
+  const last = element.dataset['theme']
+  const isAtOnce = !last || (last === 'neutral') !== (id === 'neutral')
+  if (isAtOnce) element.style.transition = 'none'
   for (const [name, color] of Object.entries(colors) as [string, string][])
     element.style.setProperty(`--${name}`, color)
   element.style.setProperty('--dusk', dusk ?? '#ffffff')
@@ -81,7 +83,7 @@ export function applyTheme(
   element.dataset['tone'] = dark ? 'dark' : 'light'
   // Салон и зал тёмные и днём. Ночью приглушаются ещё дерево, стол и доска.
   element.toggleAttribute('data-night', dark && !!dusk)
-  if (!isFirst) return
+  if (!isAtOnce) return
   getComputedStyle(element).getPropertyValue('--ground')
   element.style.transition = ''
 }

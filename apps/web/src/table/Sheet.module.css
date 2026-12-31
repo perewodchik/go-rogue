@@ -17,7 +17,7 @@
   border-radius: var(--r-28);
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 var(--lift-7) 0 var(--edge);
+  box-shadow: var(--rest-7);
 }
 
 .sheet > * {
