@@ -52,7 +52,11 @@ export function growTree(judge: Judge, { right, wrong, hope, bent = [] }: Limits
   /** Точная цена. Где ждут чистого решения, изогнутая четвёрка без этого сошла бы за ко. */
   const priceOf = (stand: Stand, side: Side, upTo: Worth): Worth => {
     const worth = judge.worth(stand, side, upTo)
-    return upTo === 4 && worth === 2 ? judge.worth(stand, side, 3) : worth
+    if (goal === 'live' || upTo !== 4 || worth !== 2) return worth
+    // Сама позиция ещё не четвёрка, но к ней ведёт любой ответ.
+    const isForced = () =>
+      judge.options(stand, side).every((point) => priceOf(judge.move(stand, point, side)!, me, 4) >= 3)
+    return judge.worth(stand, side, 3) === 3 || (side === rival && isForced()) ? 3 : 2
   }
 
   /** Ходы решающего и чего стоит каждый. */

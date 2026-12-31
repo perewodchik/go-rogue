@@ -120,6 +120,15 @@ test('На верный ход белые отвечают так, чтобы д
   expect(lifeAnswer(after, 'ba')).toEqual({ good: 1, end: 'ko' })
 })
 
+test('Белые, которым ко только продлевает жизнь, мертвы: в этих задачах решение не кончается словом «ко»', () => {
+  // При глубине 27 расчёт принимал их за ко: каждая угроза удлиняет путь.
+  for (const n of [128, 161, 200, 201, 206, 298, 356, 358, 360, 369, 371, 373, 386, 387, 411, 423, 426]) {
+    expect(lifeBooks.cho.find((problem) => problem.n === n)!.worth, `${n}`).toBe(4)
+    for (const turn of answers.cho.get(n)!)
+      for (const { good, end } of Object.values(turn)) if (good) expect(end, `${n}`).not.toBe('ko')
+  }
+})
+
 test('Изогнутая четвёрка отмечена в ответе, которым кончается задача', () => {
   for (const { n } of lifeBooks.cho.filter(({ worth }) => worth === 3))
     for (const turn of answers.cho.get(n)!)
