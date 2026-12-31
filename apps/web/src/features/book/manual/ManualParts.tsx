@@ -5,7 +5,6 @@ import { ButtonLink, cx, Icon } from '@tropa/ui'
 import type { MouseEvent } from 'react'
 import book from '../Book.module.css'
 import { toPage } from '../links.ts'
-import { flipFrom } from '../spread/flip.ts'
 import styles from './ManualPage.module.css'
 import { chapterTurn, nextOf } from './chapter-turn.ts'
 
@@ -35,7 +34,7 @@ export function NextPage({ manual, page, className }: ManualPageProps & { classN
   const turn = (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return
     event.preventDefault()
-    flipFrom(event.currentTarget, 1, chapterTurn(manual, page, 1))
+    chapterTurn(manual, page, 1).go()
   }
   return (
     <ButtonLink

@@ -2,18 +2,14 @@
 import { cx } from '@tropa/ui'
 import type { ReactNode } from 'react'
 import { TrailBack } from '../TrailBack.tsx'
-import { Corner } from './Corner.tsx'
 import { EdgeArrow } from './EdgeArrow.tsx'
-import type { Turn } from './flip.ts'
 import styles from './Spread.module.css'
-import { useTurn } from './use-turn.ts'
+import type { Turn } from './turn.ts'
 
 interface SpreadProps {
   book: 'notes' | 'manual'
-  /** Который это разворот в книге, с нуля: от него номера страниц и куда перелистывать. */
+  /** Который это разворот в книге, с нуля: от него номера страниц. */
   at: number
-  /** Который разворот одной длинной страницы. Номера у них общие, а лист переворачивается. */
-  leaf?: number
   /** Строка над книгой: она не принадлежит ни одной странице. */
   bar: ReactNode
   tabs?: ReactNode
@@ -24,7 +20,7 @@ interface SpreadProps {
   across?: ReactNode
   /** Свои номера страниц. false: номеров нет, как у оглавления. */
   numbers?: readonly [number, number] | false
-  /** Куда ведут уголки и стрелки у краёв страниц. */
+  /** Куда ведут стрелки у краёв страниц. */
   turns?: Turns | undefined
   /** Невидимая мерка размером с разворот. */
   ruler?: ReactNode
@@ -34,9 +30,8 @@ export interface Turns {
   back?: Turn | undefined
 }
 export function Spread(props: SpreadProps) {
-  const { book, at, leaf = 0, bar, tabs, left, right, across, turns, ruler } = props
+  const { book, at, bar, tabs, left, right, across, turns, ruler } = props
   const { numbers = [at * 2 + 2, at * 2 + 3] } = props
-  const sheet = useTurn(book, at + leaf / 100)
   const isOpen = !!across || (!!left && !!right)
   return (
     <div className={cx(styles['spread'], styles[book], !!tabs && styles['tabbed'], isOpen && styles['open'])}>
@@ -80,9 +75,6 @@ export function Spread(props: SpreadProps) {
                   </span>
                 </>
               )}
-              <div ref={sheet} className={styles['turning']} aria-hidden="true" />
-              {turns?.back && <Corner by={-1} turn={turns.back} />}
-              {turns?.onward && <Corner by={1} turn={turns.onward} />}
               {turns?.back && <EdgeArrow by={-1} turn={turns.back} />}
               {turns?.onward && <EdgeArrow by={1} turn={turns.onward} />}
             </>

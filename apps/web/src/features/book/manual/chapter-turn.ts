@@ -1,7 +1,7 @@
 // Листать учебник подряд: развороты главы, за последним следующая глава, перед первым прошлая.
 import type { Manual, ManualPage } from '@tropa/content'
 import { go } from '../../../nav/index.ts'
-import type { Turn } from '../spread/flip.ts'
+import type { Turn } from '../spread/turn.ts'
 import { pagesOf, partAddress, partOf } from './parts.ts'
 import { openAtEnd } from './use-pages.ts'
 

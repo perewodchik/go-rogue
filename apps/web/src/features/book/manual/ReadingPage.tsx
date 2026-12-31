@@ -3,7 +3,7 @@ import { useI18n } from '@tropa/i18n'
 import { cx } from '@tropa/ui'
 import { useEffect, useRef, useState } from 'react'
 import { getSaved, setBookmark } from '../../../model/index.ts'
-import { flipFrom, type Turn } from '../spread/flip.ts'
+import type { Turn } from '../spread/turn.ts'
 import { useIsWide } from '../spread/use-is-wide.ts'
 import { Chapter } from './Chapter.tsx'
 import { type ManualPageProps, NextPage } from './ManualParts.tsx'
@@ -32,8 +32,7 @@ export function ReadingPage({ manual, page }: ManualPageProps) {
   useReadAtEnd(page, end, count > 0 && leaf === count - 1)
   const turnOf = (by: 1 | -1): Turn => {
     const next = leaf + by
-    if (next >= 0 && next < count)
-      return { go: () => show(next), peek: (copy) => showLeaf(copy, next, first) }
+    if (next >= 0 && next < count) return { go: () => show(next) }
     const turn = chapterTurn(manual, page, by)
     if (by < 0) return turn
     const chapter = nextOf(manual, page)
@@ -42,12 +41,11 @@ export function ReadingPage({ manual, page }: ManualPageProps) {
       name: chapter ? `${t('Следующая страница')}: ${t(chapter.title)}` : t('К оглавлению'),
     }
   }
-  const turn = (by: 1 | -1) => flipFrom(flow.current!, by, turnOf(by))
   const { players, touch } = useReadingPlayers({
     blocks,
     isHere: count ? (block) => leafAt(block + 1) === leaf : undefined,
     leaf,
-    onTurn: turn,
+    onTurn: (by) => turnOf(by).go(),
   })
   /** Клавиатура ушла к кнопке на другом развороте: открываем его. */
   const follow = (target: Element) => {
@@ -77,13 +75,4 @@ export function ReadingPage({ manual, page }: ManualPageProps) {
       </article>
     </PageSpread>
   )
-}
-
-/** Копия разворота для перелистывания: в ней открыт соседний. */
-function showLeaf(copy: HTMLElement, leaf: number, first: number | null): void {
-  copy.querySelector<HTMLElement>('[data-flow]')!.style.translate = `${-100 * leaf}%`
-  if (!first) return
-  copy
-    .querySelectorAll('[data-number]')
-    .forEach((number, i) => (number.textContent = `${first + leaf * 2 + i}`))
 }

@@ -119,32 +119,6 @@ for (const [lang, size] of [
     }
   })
 
-test('Замечание 40: страницу листают за уголок', async ({ open }) => {
-  const page = await open({ hash: 'book/manual/side', state: READER })
-  await openWide(page)
-  await page.emulateMedia({ reducedMotion: 'no-preference' })
-  const corner = (to: string) => main(page).locator(`[data-corner=${to}]`)
-  const pull = async (by: number) => {
-    const { x, y } = (await corner('onward').boundingBox())!
-    await page.mouse.move(x + 30, y + 30)
-    await page.mouse.down()
-    await page.mouse.move(x + 30 + by, y, { steps: 6 })
-    await expect(main(page).locator('[data-flip]')).toHaveCount(1)
-    await page.mouse.up()
-    await expect(main(page).locator('[data-flip]')).toHaveCount(0)
-  }
-  const first = await number(page).innerText()
-  await pull(-60)
-  await expect(number(page)).toHaveText(first)
-  await pull(-700)
-  await expect(number(page)).toHaveText(`${Number(first) + 2}`)
-  await corner('back').click()
-  await expect(number(page)).toHaveText(first)
-  await expect(main(page).locator('[data-flip]')).toHaveCount(0)
-  await corner('back').click()
-  await expect(page).toHaveURL(/#book\/manual\/words$/)
-})
-
 test('Замечание 15: на телефоне статья идёт лентой, прочитана в конце', async ({ open }) => {
   const page = await open({ hash: 'book/manual/seki', state: EMPTY })
   await page.setViewportSize(PHONE)

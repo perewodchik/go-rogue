@@ -61,8 +61,6 @@
   height: clamp(230px, calc(var(--view) * 0.54), 580px);
   aspect-ratio: 3 / 4;
   margin-bottom: -1.2%;
-  transition: transform var(--time-move) cubic-bezier(0.3, 1.4, 0.5, 1);
-  transform-origin: 10% 100%;
 }
 
 .cover svg {
@@ -71,18 +69,6 @@
   height: 100%;
   font: 800 var(--t-title-s) var(--font-display);
   overflow: visible;
-}
-
-.cover:hover {
-  transform: rotate(-2.4deg);
-}
-
-[data-book='manual'] .cover {
-  transform-origin: 90% 100%;
-}
-
-[data-book='manual'] .cover:hover {
-  transform: rotate(2.4deg);
 }
 
 .cover b {

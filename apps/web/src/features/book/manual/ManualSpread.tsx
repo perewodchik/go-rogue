@@ -33,7 +33,6 @@ export function PageSpread({ manual, page, leaf = 0, first, ruler, turns, childr
       <Spread
         book="manual"
         at={spreadOf(manual, part, page)}
-        leaf={leaf}
         numbers={first !== null && [first + leaf * 2, first + leaf * 2 + 1]}
         ruler={ruler}
         turns={turns}

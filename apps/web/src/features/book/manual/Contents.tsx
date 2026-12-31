@@ -12,7 +12,6 @@ import { toBook, toPage } from '../links.ts'
 import { scrollerOf } from '../spread/scroller.ts'
 import { Spread } from '../spread/Spread.tsx'
 import { useIsWide } from '../spread/use-is-wide.ts'
-import { withoutTurn } from '../spread/use-turn.ts'
 import { contentsTurn } from './chapter-turn.ts'
 import { firstNumber } from './numbers.ts'
 import styles from './Contents.module.css'
@@ -34,17 +33,15 @@ export function Contents({ manual, at }: { manual: Manual; at: string | undefine
   const { root, hold } = useSteadyPlace(part.id, isOpen, isWide)
   const toggle = (chosen: ManualPart, button: HTMLElement) => {
     hold(button)
-    // Часть остаётся в адресе: обновили страницу или вернулись, и раскрыта она же. Лист при этом не летит.
-    withoutTurn(() =>
-      flushSync(() => {
-        setClosed(chosen === part && isOpen ? part : null)
-        if (chosen !== part)
-          turnTo(
-            { screen: 'book', place: { shelf: 'manual', page: partAddress(manual, chosen) } },
-            { replace: true },
-          )
-      }),
-    )
+    // Часть остаётся в адресе: обновили страницу или вернулись, и раскрыта она же.
+    flushSync(() => {
+      setClosed(chosen === part && isOpen ? part : null)
+      if (chosen !== part)
+        turnTo(
+          { screen: 'book', place: { shelf: 'manual', page: partAddress(manual, chosen) } },
+          { replace: true },
+        )
+    })
   }
   const { leaves, ruler } = useLeaves(manual, state, isWide)
   // Оглавление тоже страница: номера книги начинаются с него.
