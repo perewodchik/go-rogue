@@ -5,6 +5,7 @@
 // пока не станет видно, что уже не выйдет: два глаза, снятая группа или группа, которой не помогут и два хода подряд.
 import type { Point } from '../../packages/go/src/index.ts'
 import type { Judge, Stand, Worth } from './judge.ts'
+import type { Side } from './solver.ts'
 
 export type End =
   /** Получилось. */
@@ -46,11 +47,17 @@ export function growTree(judge: Judge, { right, wrong, hope, bent = [] }: Limits
   const turns: Turn[] = []
   const known = new Map<string, number>()
 
+  /** Точная цена. Где ждут чистого решения, изогнутая четвёрка без этого сошла бы за ко. */
+  const priceOf = (stand: Stand, side: Side, upTo: Worth): Worth => {
+    const worth = judge.worth(stand, side, upTo)
+    return upTo === 4 && worth === 2 ? judge.worth(stand, side, 3) : worth
+  }
+
   /** Ходы решающего и чего стоит каждый. */
   const judged = (stand: Stand, best: Worth) =>
     judge.tries(stand).map(({ point, next }) => {
       const isBent = stand === judge.start && !!point && bent.includes(point)
-      return { point, next, worth: isBent ? 3 : judge.worth(next, rival, best) }
+      return { point, next, worth: isBent ? 3 : priceOf(next, rival, best) }
     })
 
   const best = ([4, 3, 1] as const)
@@ -95,7 +102,7 @@ export function growTree(judge: Judge, { right, wrong, hope, bent = [] }: Limits
     let found: { point: Point | null; next: Stand; score: number } | null = null
     const replies = judge.options(stand, rival).flatMap((point) => {
       const next = judge.move(stand, point, rival)!
-      return next[4] ? [{ point, next, left: judge.worth(next, me, best) }] : []
+      return next[4] ? [{ point, next, left: priceOf(next, me, best) }] : []
     })
     const least = Math.min(...replies.map(({ left }) => left))
     if (least > worth) return null
@@ -125,7 +132,7 @@ export function growTree(judge: Judge, { right, wrong, hope, bent = [] }: Limits
   ): Answer | null {
     const good = isGood ? ({ good: 1 } as const) : {}
     // Решающий взял ко: дальше спор об угрозах, на доске его не решить.
-    if (worth < 4 && worth > 0 && stand[0].ko >= 0) return { ...good, ...ending(stand, 'ko') }
+    if ((worth === 1 || worth === 2) && stand[0].ko >= 0) return { ...good, ...ending(stand, 'ko') }
     if (isGood) {
       // Можно и пропустить ход: значит, уже решено.
       if (isAway) return { ...good, ...ending(stand, worth === 4 ? 'done' : 'ko') }

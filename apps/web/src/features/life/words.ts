@@ -81,7 +81,7 @@ export function solvedText(problem: LifeProblem, { end, eyes }: LifeAnswer): { t
     }
   if (goal === 'kill')
     return {
-      title: pick([t('Тихо и чисто.'), t('Терпение победило.'), t('Дышать им больше нечем.')], n),
+      title: pick([t('Тихо и чисто.'), t('Спокойно и точно.'), t('Им уже не выжить.')], n),
       note:
         worth === 3
           ? t('В углу изогнутая четвёрка. По правилам такая группа мертва, хотя её ещё не сняли.')
@@ -108,7 +108,7 @@ interface Missed {
 /** Ошибка, но доска ещё живая: чем ответили белые. */
 export function missedText({ answer, captured, isShared }: Missed): string {
   const { t } = i18n.now
-  if (!answer.reply) return t('Белые даже не ответили: этот ход им не мешает.')
+  if (!answer.reply) return t('Белые не ответили. Верный ход был другой.')
   if (captured) return t('Белые ответили и сняли камни. Верный ход был другой.')
   if (isShared) return t('Белые заняли главное место. Их лучший ход часто и ваш.')
   return t('Белые нашли ответ. Верный ход был другой.')
