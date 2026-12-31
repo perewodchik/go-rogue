@@ -159,7 +159,7 @@
   {"n":158,"goal":"live","black":"ba ea db eb bc cc","white":"fa ab fb dc ec fc ad bd cd"},
   {"n":159,"goal":"live","black":"ba ea db eb bc cc","white":"fa fb ac dc ec fc bd cd"},
   {"n":160,"goal":"kill","black":"ab fb dc ec fc bd cd","white":"ca db eb ac bc cc"},
-  {"n":161,"goal":"kill","black":"da ab fb dc ec fc hc ad bd cd de","white":"ba ca db eb ac bc cc dd"},
+  {"n":161,"goal":"kill","black":"da ab fb dc ec fc hc ad bd cd de","white":"ba ca db eb ac bc cc dd","tune":{"deep":35}},
   {"n":162,"goal":"live","black":"db eb ac bc cc ec cd dd ed","white":"da ea fa fb fc ad bd fd be ce de ee"},
   {"n":163,"goal":"live","black":"ea db ac bc cc","white":"eb fb dc bd cd dd"},
   {"n":164,"goal":"kill","black":"dc ec gc ad bd cd fd","white":"aa db ac bc cc"},
