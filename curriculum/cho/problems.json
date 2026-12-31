@@ -120,7 +120,7 @@
   {"n":119,"goal":"kill","black":"ba bb fb cc fc bd cd dd ed","white":"aa ca ea cb eb ac bc dc"},
   {"n":120,"goal":"kill","black":"ab db eb ec ad ed be ce de ee","white":"aa ca cb ac bc dc cd dd"},
   {"n":121,"goal":"live","black":"ba fa bb db fb dc fc fd","white":"da ga ab gb bc gc bd cd dd gd ee fe"},
-  {"n":122,"goal":"live","black":"bb cb db fb dc fc fd","white":"ab gb ib bc cc gc dd gd ce ee fe"},
+  {"n":122,"goal":"live","black":"bb cb db fb dc fc fd","white":"ab gb ib bc cc gc dd gd ce ee fe","tune":{"reach":4}},
   {"n":123,"goal":"live","black":"ab bb cb eb cc ec cd dd ed","white":"ba ca ea fb bc dc fc bd fd ce ee fe bf","skip":true},
   {"n":124,"goal":"live","black":"ba db ac bc dc dd","white":"ea ab eb ec ad bd ed ce de"},
   {"n":125,"goal":"live","black":"ea ab bb eb bc ec","white":"ca fa fb ac fc bd dd fd be de","tune":{"area":"aa ba da cb db cc dc cd ed ce ee ad ae ab ac bb bc bd be ca dd de ea eb ec fa fb fc fd","threats":1,"deep":41}},
