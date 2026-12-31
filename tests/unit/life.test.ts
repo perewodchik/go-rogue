@@ -125,3 +125,11 @@ test('Изогнутая четвёрка отмечена в ответе, ко
     for (const turn of answers.cho.get(n)!)
       for (const { good, end, bent } of Object.values(turn)) if (good && end) expect(bent, `${n}`).toBe(1)
 })
+
+test('Чо Чикун, 19: белые мертвы после ac, ea и ba, а не дошли до ко', () => {
+  const turns = answers.cho.get(19)!
+  const afterFirst = lifeAnswer(turns[0]!, 'ac')
+  const afterSecond = lifeAnswer(turns[afterFirst.next!]!, 'ea')
+  expect(lifeAnswer(turns[afterSecond.next!]!, 'ba')).toEqual({ good: 1, end: 'done' })
+  expect(turns.flatMap((turn) => Object.values(turn)).some(({ end }) => end === 'ko')).toBe(false)
+})

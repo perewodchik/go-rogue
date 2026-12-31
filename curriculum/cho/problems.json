@@ -17,7 +17,7 @@
   {"n":16,"goal":"kill","black":"fa gb hb bc cc dc ec fc be","white":"ga ab bb cb db eb fb","tune":{"reach":3,"weak":3,"deep":29,"threats":1}},
   {"n":17,"goal":"live","black":"ea cb db eb cc bd cd","white":"fa fb bc dc ec gc ad dd be ce de","tune":{"weak":2}},
   {"n":18,"goal":"kill","black":"fa fb bc dc ec gc bd cd be de","white":"ea bb cb db eb ac cc"},
-  {"n":19,"goal":"kill","black":"fb hb cc dc ec fc bd ce","white":"bb cb db eb bc","tune":{"deep":31,"bent":"ba"}},
+  {"n":19,"goal":"kill","black":"fb hb cc dc ec fc bd ce","white":"bb cb db eb bc","tune":{"deep":41,"bent":"ba"}},
   {"n":20,"goal":"live","black":"ea bb cb db eb ac","white":"ca fa fb cc dc ec ad bd fd"},
   {"n":21,"goal":"kill","black":"ba ca fa fb cc dc ec ad bd ce","white":"ea bb cb db ac bc"},
   {"n":22,"goal":"live","black":"ea bb cb db eb ac","white":"ca fa fb cc dc ec fc ad bd"},
