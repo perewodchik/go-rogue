@@ -49,7 +49,7 @@ export interface Built {
 const split = (points: string) => points.split(' ')
 
 export function solve({ n, goal, ...source }: Source): Built {
-  const { reach = 3, weak = 0, deep = 27, threats = 3, strike, ...tune } = source.tune ?? {}
+  const { reach = 3, weak = 0, deep = 41, threats = 3, strike, ...tune } = source.tune ?? {}
   const black = split(source.black)
   const white = split(source.white)
   const target = goal === 'kill' ? 'W' : 'B'

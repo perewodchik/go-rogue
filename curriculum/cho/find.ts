@@ -17,8 +17,8 @@ const MOST_GOOD = 3
 export type Outcome = { n: number; source: Source; good: string[]; answer: Packed } | { n: number; why: string }
 
 /** Сначала быстрее, потом глубже. */
-const QUICK: Tune[] = [{}, { weak: 2 }, { deep: 31 }]
-const DEEP = 33
+const QUICK: Tune[] = [{}, { weak: 2 }]
+const DEEP = 51
 const isDeep = process.argv.at(-1) === 'again'
 
 function attempt(n: number, setup: Setup): Outcome {

@@ -68,7 +68,7 @@
   {"n":67,"goal":"live","black":"da fa ab db eb fb cc","white":"ga cb gb dc ec fc gc bd cd"},
   {"n":68,"goal":"live","black":"da fa ab bb db eb fb","white":"ga cb gb ac bc dc ec fc gc bd cd","tune":{"reach":3,"weak":2}},
   {"n":69,"goal":"live","black":"ba da bb cb db fb dc","white":"ab gb bc fc gc bd dd ce fe"},
-  {"n":70,"goal":"live","black":"bb cb db fb gb hb","white":"ab ib bc dc fc hc ic bd dd fd","tune":{"area":"aa ba ca da ea fa ga ha ia eb cc ec gc ab bb cb db fb gb hb","threats":1,"deep":25,"filled":"cd ed gd ja"}},
+  {"n":70,"goal":"live","black":"bb cb db fb gb hb","white":"ab ib bc dc fc hc ic bd dd fd","tune":{"area":"aa ba ca da ea fa ga ha ia eb cc ec ed gc ab bb cb db fb gb hb","threats":1,"deep":41,"filled":"cd gd ja"}},
   {"n":71,"goal":"kill","black":"ba fa gb ib gc bd cd dd ed fd ae be","white":"ca ea bb cb db eb fb ad","tune":{"deep":31}},
   {"n":72,"goal":"kill","black":"ea ab gb fc gc ad bd cd dd ed","white":"ba bb fb ac bc cc dc ec"},
   {"n":73,"goal":"live","black":"ba bb ac bc cc dc ec fc","white":"ca fa db gb gc ad bd cd dd ed fd gd","tune":{"reach":3,"weak":3}},
