@@ -237,7 +237,6 @@ test.describe('телефон', () => {
       })
     })
     const feedback = await enter(page, 'drills')
-    await expect(feedback.opener).toHaveCount(0)
     const shake = () =>
       page.evaluate(async () => {
         for (const x of [20, -20, 20, -20]) {

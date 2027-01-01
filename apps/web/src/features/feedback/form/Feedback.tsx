@@ -11,6 +11,7 @@ import { change, closeForm, openForm, shoot, useForm } from '../core/window.ts'
 import { BigShot } from './BigShot.tsx'
 import styles from './Feedback.module.css'
 import { FeedbackForm } from './FeedbackForm.tsx'
+import { Tail } from './Tail.tsx'
 import { Toast } from './Toast.tsx'
 
 function onF2(event: KeyboardEvent): void {
@@ -30,10 +31,8 @@ export function Feedback({ sectionName }: { sectionName(id: string): string | un
   const isAtTable = usePlace(({ activity }) => !!activity)
   /** Симуляция партии открыта адресом, а не занятием, но стол там такой же. */
   const isAtSim = usePlace(({ route }) => route.screen === 'dev' && route.tool === 'match' && !!route.page)
-  const isOnTrail = usePlace(({ activity, route }) => !activity && route.screen === 'trail')
-  /** На телефоне кнопка летает только над тропой, на остальных экранах его трясут. */
+  /** На телефоне вместо кнопки хвостик у края, и ещё его можно потрясти. */
   const isPhone = useMedia('(max-width: 760px)')
-  const hasOpener = isOnTrail || !isPhone
   const { isOpen, toast, enlarged } = useForm()
   useEffect(() => {
     addEventListener('keydown', onF2, true)
@@ -46,13 +45,14 @@ export function Feedback({ sectionName }: { sectionName(id: string): string | un
         styles['feedback'],
         isAtTable && styles['atTable'],
         isAtSim && styles['atSim'],
-        !hasOpener && styles['alone'],
+        isPhone && styles['alone'],
       )}
       data-noshot
       data-own-escape
     >
       {isOpen && <FeedbackForm sectionName={sectionName} />}
-      {hasOpener && (
+      {isPhone && !isOpen && <Tail key={String(isAtTable || isAtSim)} isAtTable={isAtTable || isAtSim} />}
+      {!isPhone && (
         <button
           type="button"
           className={styles['opener']}
