@@ -138,7 +138,7 @@ defineTheme({ id: 'tea', name: 'Чайная', when: 'Утро', dark: false, co
 | `Bubble` | Реплика с хвостиком, тон `say`, `tip`, `idle` |
 | `Mentor` | Портрет, имя, реплика |
 | `NoteBox` | Пояснение, удача, ошибка |
-| `StepDots` | Шаг i из n |
+| `StepBar` | Шаг i из n |
 | `Confirm` | «Точно?» на месте кнопки, без окна |
 | `Banner`, `Chips`, `Columns`, `Page` | Главное дело страницы, ряд меток, раскладка страницы |
 

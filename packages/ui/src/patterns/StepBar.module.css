@@ -1,0 +1,43 @@
+.bar {
+  display: flex;
+  gap: var(--s-4);
+  width: 100%;
+}
+
+.bar :is(i, button) {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 8px;
+  border-radius: var(--r-16);
+  background: var(--line);
+  transition: background var(--time-move);
+}
+
+/* Палец крупнее деления: нажимается и место над ним и под ним. */
+.bar button::before {
+  content: '';
+  position: absolute;
+  inset: -18px calc(var(--s-4) / -2);
+}
+
+.bar button:hover {
+  filter: brightness(1.25);
+}
+
+.bar .done {
+  background: var(--step-done);
+}
+
+/* Сюда дошли, но ещё не решили. */
+.bar .open {
+  background: color-mix(in srgb, var(--step-done), var(--line) 55%);
+}
+
+.bar .now {
+  background: var(--accent);
+}
+
+.bar .solved {
+  background: var(--ok);
+}

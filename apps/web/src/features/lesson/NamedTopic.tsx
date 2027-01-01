@@ -7,7 +7,7 @@ import styles from './lesson.module.css'
 
 interface ToldProps {
   topic: Topic
-  /** На телефоне без слова «Тема»: в итоге урока и так тесно. */
+  /** На телефоне без слова «Тема»: с длинной темой строка не помещается. */
   brief?: boolean
   children?: ReactNode
 }
@@ -28,7 +28,7 @@ function Told({ topic, brief, children }: ToldProps) {
 export function NamedTopic({ topic, onRead }: { topic: Topic; onRead?: () => void }) {
   const { t } = useI18n()
   return (
-    <Told topic={topic}>
+    <Told topic={topic} brief>
       {onRead && (
         <button type="button" className={styles['read']} onClick={onRead}>
           {t('Страница учебника')}

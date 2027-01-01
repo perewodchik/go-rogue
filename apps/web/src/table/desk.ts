@@ -15,10 +15,12 @@ export type Choice = 'go' | 'alt' | number | (string & {})
 
 /** Все строки приходят уже переведёнными. */
 export interface SheetContent {
-  /** solved: столько первых шагов уже решено, у них галочка. */
-  steps?: { at: number; count: number; number?: number; solved?: number }
-  /** Кто ведёт. warning стоит под именем красным. */
-  mentor?: { who: PersonId; warning?: string }
+  /** solved: какие шаги уже решены, у них галочка. */
+  steps?: { at: number; count: number; number?: number; solved?: readonly number[] }
+  /** Кто ведёт. */
+  mentor?: { who: PersonId }
+  /** Красным над заголовком: рядом с именем учителя на телефоне стоят шаги. */
+  warning?: string
   /** Рядом с учителем: камень с номером урока. */
   top?: ReactNode
   title?: string

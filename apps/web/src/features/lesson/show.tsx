@@ -26,7 +26,8 @@ function sheetOf(step: ShowStep, { desk, lesson, steps, mentor }: StepContext): 
   const opening = lesson && steps.at === 0
   const foot = countFoot(step, desk)
   return {
-    mentor: { who: mentor, warning: step.trap && t('Осторожно') },
+    mentor: { who: mentor },
+    warning: step.trap && t('Осторожно'),
     title: lesson && t(lesson.title),
     body: opening ? t(lesson.idea) : text,
     note: opening ? text : '',

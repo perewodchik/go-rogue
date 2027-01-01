@@ -113,30 +113,26 @@ for (const id of ['0.21', '0.22', '1.27', '2.35', '3.39', '4.34', '5.32'])
     await expect(sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()
   })
 
-/** В самом длинном уроке одиннадцать шагов: на телефоне они стоят в одну строку и не задевают имя учителя. */
+/** В самом длинном уроке одиннадцать шагов: на шкале они поровну, в одну строку и над именем учителя. */
 for (const id of ['1.16', '1.23', '4.31', '6.19'])
   for (const width of [375, 1280])
     test(`урок ${id}: шаги в одну строку, ширина ${width}`, async ({ open }) => {
       const page = await openLesson(open, id)
       await page.setViewportSize({ width, height: 720 })
       const line = new Table(page).sheet.getByRole('group', { name: /^Шаг 1 из/ })
-      const dots = line.locator('> *')
-      await expect(dots).toHaveCount(lessonOf(id).steps.length)
-      const all = await dots.evaluateAll((list) => list.map((dot) => dot.getBoundingClientRect().toJSON()))
+      const marks = line.locator('> *')
+      await expect(marks).toHaveCount(lessonOf(id).steps.length)
+      const all = await marks.evaluateAll((list) => list.map((dot) => dot.getBoundingClientRect().toJSON()))
       expect(new Set(all.map(({ y }) => Math.round(y))).size).toBe(1)
-      for (const { width, height } of all) {
-        expect(width).toBeGreaterThan(8)
-        expect(Math.abs(width - height)).toBeLessThan(1)
-      }
-      if (width < 760) {
-        const teacher = page
-          .locator('[data-sheet] b')
-          .filter({ hasText: /[а-яё]/i })
-          .first()
-        const own = (await teacher.boundingBox())!
-        expect(all[0].x).toBeGreaterThan(own.x + own.width)
-      }
-      if (process.env['SHOT']) await page.screenshot({ path: `.work/shots/dots-${id}-${width}.png` })
+      const widths = all.map(({ width }) => width)
+      expect(Math.min(...widths)).toBeGreaterThan(20)
+      expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1)
+      const teacher = page
+        .locator('[data-sheet] b')
+        .filter({ hasText: /[а-яё]/i })
+        .first()
+      expect((await teacher.boundingBox())!.y).toBeGreaterThan(all[0].bottom)
+      if (process.env['SHOT']) await page.screenshot({ path: `.work/shots/marks-${id}-${width}.png` })
     })
 
 /** Кнопки над доской не налезают друг на друга и на узком телефоне. */

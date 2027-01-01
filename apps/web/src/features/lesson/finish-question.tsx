@@ -44,7 +44,7 @@ export async function finishQuestion(
   )
   const answer = await desk.ask({
     mentor: { who: mentor },
-    steps: steps.solved === undefined ? steps : { ...steps, solved: steps.at + 1 },
+    steps: steps.solved === undefined ? steps : { ...steps, solved: [...steps.solved, steps.at] },
     tone: 'ok',
     ...sheet,
     foot,

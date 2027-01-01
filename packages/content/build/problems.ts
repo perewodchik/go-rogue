@@ -9,15 +9,17 @@ interface PickedProblem {
   task: string
   line: MoveText[]
   alternatives?: MoveText[][]
+  /** Камни, если позицию из источника пришлось поправить: там задача труднее, чем нужно уроку. */
+  stones?: Pick<Problem, 'black' | 'white'>
   /** Как задачу проверил человек. */
   checked: string
 }
 
 /** Задачи к урокам: позиция из Sensei's Library, условие и решение проверены руками. */
 export function buildProblems(numbers: Numbers, report: Report): Record<string, Problem[]> {
-  const toProblem = ({ id, task, line, alternatives = [] }: PickedProblem): Problem => {
+  const toProblem = ({ id, task, line, alternatives = [], stones }: PickedProblem): Problem => {
     const { size, black, white, source } = collected(id)
-    return { id, size, black, white, line, alternatives, task, source }
+    return { id, size, black, white, ...stones, line, alternatives, task, source }
   }
   const picked = Object.entries(readOwn<Record<string, PickedProblem[]>>('problems'))
   return Object.fromEntries(

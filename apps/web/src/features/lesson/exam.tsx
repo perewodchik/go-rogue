@@ -3,6 +3,7 @@ import { type District, type ExamQuestion, findLesson, topicOfLesson } from '@tr
 import { i18n } from '@tropa/i18n'
 import {
   currentStep,
+  EXAM,
   examMark,
   exerciseOf,
   finishStep,
@@ -99,13 +100,14 @@ async function showResult(
         title: t('Экзамен сдан'),
         body: isFresh ? t('Печать района теперь стоит в сводке главы.') : '',
         go: next ? nextLabel(next) : t('На тропу'),
-        ...(next && { alt: t('На тропу') }),
       }
     : {
         title: t('Пока не сдан'),
-        body: t('Дорога дальше открыта и так.'),
+        body: t('Нужно {a} задач и {b} вопроса. Дорога дальше открыта и так.', {
+          a: EXAM.pass.tasks,
+          b: EXAM.pass.theory,
+        }),
         go: t('Сдать ещё раз'),
-        alt: t('На тропу'),
       }
   const answer = await desk.ask({
     mentor: { who: district.teacher },
@@ -116,10 +118,10 @@ async function showResult(
     ),
     pinned: true,
   })
-  if (!passed && answer !== 'alt' && !String(answer).startsWith('lesson:')) return true
+  if (!passed && answer === 'go') return true
   close({ screen: 'trail' })
   if (typeof answer === 'string' && answer.startsWith('lesson:'))
     open({ kind: 'step', step: answer.slice(7) })
-  else if (next && answer !== 'alt') open({ kind: 'step', step: next.id })
+  else if (next) open({ kind: 'step', step: next.id })
   return false
 }

@@ -7,7 +7,7 @@ import {
   Confirm,
   Mentor,
   NoteBox,
-  StepDots,
+  StepBar,
   StoneDot,
 } from '@tropa/ui'
 import { useState } from 'react'
@@ -58,7 +58,7 @@ const Voices = () => (
     <Samples>
       <Sample name="Mentor" when="Кто ведёт урок. Предупреждение стоит под именем.">
         <Mentor face={faceOf('mika')} name="Мика" />
-        <Mentor face={faceOf('goro')} name="Горо" warning="Осторожно" />
+        <Mentor face={faceOf('goro')} name="Горо" />
       </Sample>
       <Sample name="Bubble" when="Говорит персонаж.">
         <Bubble>Прошу. Чёрные ваши.</Bubble>
@@ -84,7 +84,7 @@ const Answers = () => (
           <NoteBox small>Мелкое пояснение в карточке.</NoteBox>
         </div>
       </Sample>
-      <Sample name="StepDots" when="Какой шаг урока идёт и сколько осталось.">
+      <Sample name="StepBar" when="Какой шаг урока идёт и сколько осталось.">
         <Steps />
       </Sample>
       <Sample name="StoneDot" when="Чей цвет и чей ход, прямо в строке.">
@@ -116,7 +116,8 @@ function Steps() {
   const [at, setAt] = useState(2)
   return (
     <div className={styles['steps']}>
-      <StepDots label={`Шаг ${at + 1} из 7`} at={at} count={7} />
+      <StepBar label={`Шаг ${at + 1} из 7`} at={at} count={7} />
+        <StepBar label="Шаг 5 из 14" at={4} count={14} />
       <Button onClick={() => setAt((at + 1) % 7)}>Дальше</Button>
     </div>
   )

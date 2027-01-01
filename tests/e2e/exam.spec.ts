@@ -115,7 +115,7 @@ test('не сдан: две ошибки в теории, видны слабы�
   await expect(sheet).toContainText('3 из 4')
   await shot(page, 'passed')
   expect((await savedIn(page))['done']).toHaveProperty(['exam-tea'], 1)
-  await button('На тропу').click()
+  await page.getByRole('button', { name: 'Закончить' }).click()
   await expect(stepStone(page, 'goro')).toBeVisible()
   await page
     .getByRole('button', { name: /^Глава пройдена на/ })

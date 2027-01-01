@@ -1,6 +1,6 @@
 // Карточка занятия: заголовок, кружки шагов и сам шаг. Доска, слова и низ карточки приходят от шага.
 import { useI18n } from '@tropa/i18n'
-import { Card, StepDots } from '@tropa/ui'
+import { Card, StepBar } from '@tropa/ui'
 import { type ReactNode, useRef, useState } from 'react'
 import { FootNote } from './Foot.tsx'
 import { type Claim, type Count, Sources } from './Sources.tsx'
@@ -39,7 +39,7 @@ export function Frame({ title, steps, sources, count = 'prices', start = 0 }: Fr
     <Card className={styles['lesson']}>
       <header ref={head} className={styles['head']}>
         <h1>{t(title)}</h1>
-        <StepDots
+        <StepBar
           label={t('Шаг {k} из {n}', { k: at + 1, n: steps.length })}
           at={at}
           count={steps.length}

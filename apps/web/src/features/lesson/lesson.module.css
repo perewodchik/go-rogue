@@ -236,6 +236,10 @@
     box-shadow: none;
   }
 
+  .told {
+    gap: 0 var(--s-16);
+  }
+
   .brief small {
     display: none;
   }

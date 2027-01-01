@@ -1,4 +1,5 @@
-// Подборка с тропы: задачи недавних и давних уроков без подсказок. Ошиблись, задача вернётся в конце.
+// Подборка с тропы: задачи недавних и давних уроков без подсказок.
+// Ошиблись, задача вернётся в конце, но только раз.
 import { type District, districts, refOf, type TaskName } from '@tropa/content'
 import { i18n } from '@tropa/i18n'
 import { currentStep, exerciseOf, finishStep, getSaved, isDone } from '../../model/index.ts'
@@ -25,34 +26,33 @@ export function findSet(id: string): (TaskSet & { district: District }) | null {
 
 export async function solveSet(desk: Desk, { teacher }: District, set: TaskSet): Promise<void> {
   const seed = Date.now() % 97
-  let left = set.tasks
-  let before = 0
-  let clean = 0
-  while (left.length) {
-    const missed: TaskName[] = []
-    let at = 0
-    const steps = left.flatMap((name, i) => {
-      const step = exerciseOf(refOf(name))
-      return step ? [disguise(step, seed + before * 3 + i * 5)] : []
-    })
-    const outcome = await runSteps(steps, {
+  const tasks = set.tasks.filter((name) => exerciseOf(refOf(name)))
+  /** Решает задачи с этих мест и говорит, где ошиблись. */
+  const pass = async (places: number[], isRepeat: boolean) => {
+    const missed: number[] = []
+    let k = 0
+    const steps = places.map((place, i) =>
+      disguise(exerciseOf(refOf(tasks[place]!))!, seed + (isRepeat ? tasks.length * 3 : 0) + i * 5),
+    )
+    await runSteps(steps, {
       desk,
       mentor: teacher,
-      before,
       stop: set.id,
+      ...(isRepeat && { repeat: { places, count: tasks.length } }),
       mix: {
         onAnswer(isClean) {
-          if (!isClean) missed.push(left[at]!)
-          at++
+          if (!isClean) missed.push(places[k]!)
+          k++
         },
-        returns: () => missed.length > 0,
+        returns: () => !isRepeat && missed.length > 0,
       },
     })
-    if (!before) clean = outcome.clean
-    before += left.length
-    left = missed
+    return missed
   }
-  await showEnd(desk, teacher, set, clean)
+  const missed = await pass([...tasks.keys()], false)
+  // Повтор один. Что и в нём не вышло сразу, остаётся в «Практике», а не крутится без конца.
+  if (missed.length) await pass(missed, true)
+  await showEnd(desk, teacher, set, tasks.length - missed.length)
 }
 
 async function showEnd(desk: Desk, who: District['teacher'], set: TaskSet, clean: number): Promise<void> {
@@ -63,15 +63,14 @@ async function showEnd(desk: Desk, who: District['teacher'], set: TaskSet, clean
   if (isFresh) desk.cheer()
   if (isFresh && set.kind) markFresh(set.id)
   const next = set.kind && isFresh ? currentStep(getSaved()) : undefined
-  const n = set.tasks.length
-  const answer = await desk.ask({
+  const n = set.tasks.filter((name) => exerciseOf(refOf(name))).length
+  await desk.ask({
     mentor: { who },
     title: clean === n ? t('Всё с первого раза') : t('Все задачи решены'),
     body: clean === n ? '' : t('С первого раза {k} из {n}', { k: clean, n }),
     go: next ? nextLabel(next) : t('На тропу'),
     onward: !!next,
-    ...(next && { alt: t('На тропу') }),
   })
   close({ screen: 'trail' })
-  if (next && answer !== 'alt') open({ kind: 'step', step: next.id })
+  if (next) open({ kind: 'step', step: next.id })
 }

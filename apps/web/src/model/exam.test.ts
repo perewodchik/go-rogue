@@ -91,8 +91,8 @@ test('сдан: 8 задач и 3 вопроса, ни одним меньше',
     ...Array.from({ length: EXAM.tasks }, (_, i) => i < tasks),
     ...Array.from({ length: EXAM.theory }, (_, i) => i < theory),
   ]
-  expect(judge(answers(8, 3))).toEqual({ tasks: 8, theory: 3, passed: true })
-  expect(judge(answers(7, 4)).passed).toBe(false)
+  expect(judge(answers(7, 3))).toEqual({ tasks: 7, theory: 3, passed: true })
+  expect(judge(answers(6, 4)).passed).toBe(false)
   expect(judge(answers(10, 2)).passed).toBe(false)
 })
 test('решённая когда-то подборка печати не даёт, отметка о сдаче даёт', () => {

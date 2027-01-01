@@ -76,8 +76,8 @@
     {
       "id": "xuanxuanqijingproblem266",
       "size": 19,
-      "black": ["qm", "pn", "qo", "ro", "so", "pp", "pq", "rq", "pr", "ps", "ss"],
-      "white": ["oo", "po", "op", "qp", "rp", "sp", "mq", "qq", "nr", "rr", "qs"],
+      "black": ["qm", "pn", "qo", "ro", "so", "pp", "pq", "rq", "pr", "ps", "ss", "po"],
+      "white": ["qp", "rp", "sp", "mq", "qq", "nr", "rr", "qs"],
       "line": ["Bqr"],
       "alternatives": [],
       "task": "Чёрные ходят. Поставьте в атари сразу две белые группы",

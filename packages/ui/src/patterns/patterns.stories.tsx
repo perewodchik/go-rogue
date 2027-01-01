@@ -6,7 +6,7 @@ import { Columns } from './Columns.tsx'
 import { Confirm } from './Confirm.tsx'
 import { Mentor } from './Mentor.tsx'
 import { NoteBox } from './NoteBox.tsx'
-import { StepDots } from './StepDots.tsx'
+import { StepBar } from './StepBar.tsx'
 
 export default { title: 'Реплики и пояснения' }
 
@@ -18,9 +18,7 @@ const stay = () => {}
 export const Реплика = () => <Bubble>Прошу. Чёрные ваши.</Bubble>
 export const Молчит = () => <Bubble tone="idle">Мика думает</Bubble>
 export const Подсказка = () => <Bubble tone="tip">Посмотрите на левый верхний угол.</Bubble>
-export const Учитель = () => (
-  <Mentor face={{ color: '#f6b23c', image: FACE }} name="Мика" warning="Осторожно" />
-)
+export const Учитель = () => <Mentor face={{ color: '#f6b23c', image: FACE }} name="Мика" />
 export const Ответы = () => (
   <>
     <NoteBox>Нажмите на пункт.</NoteBox>
@@ -29,9 +27,10 @@ export const Ответы = () => (
     <NoteBox small>Мелкое пояснение в карточке.</NoteBox>
   </>
 )
-export const Шаги = () => <StepDots label="Шаг 3 из 7" at={2} count={7} />
+export const Шаги = () => <StepBar label="Шаг 3 из 7" at={2} count={7} />
+export const Длинный_ряд = () => <StepBar label="Шаг 5 из 14" at={4} count={14} />
 export const Шаги_с_переходом = () => (
-  <StepDots
+  <StepBar
     label="Шаг 2 из 7"
     at={1}
     count={7}

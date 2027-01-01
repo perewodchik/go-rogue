@@ -73,7 +73,7 @@ async function showEnding(desk: Desk, stop: RouteStep, props: EndingProps): Prom
   const course = COURSES[stop.id]
   const answer = await desk.ask({
     mentor: { who: stop.district.teacher },
-    // Все шаги пройдены, по кружкам к ним возвращаются, а справа остаётся номер урока.
+    // Все шаги пройдены, по делениям к ним возвращаются, а справа остаётся номер урока.
     steps: { at: count, count, number },
     title: fresh ? t('Урок пройден') : t('Урок повторён'),
     body: withDot(t(lesson.skill)),

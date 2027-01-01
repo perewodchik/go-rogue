@@ -1,7 +1,7 @@
 // Практика занятия: у хода не «верно или нет», а цена. Ответ выбирают на доске или в списке.
 import { coordsOf, type Point, pointAt } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
-import { Button, cx, StepDots } from '@tropa/ui'
+import { Button, cx, StepBar } from '@tropa/ui'
 import { useMemo, useState } from 'react'
 import styles from './course.module.css'
 import { LessonBoard } from './FigureBoard.tsx'
@@ -89,7 +89,7 @@ export function Practice({ tasks, onDone }: PracticeProps) {
         {...(answer && { verdict: VERDICTS[answer.grade] })}
       />
       <div className={styles['practice']}>
-        <StepDots
+        <StepBar
           label={t('Позиция {k} из {n}', { k: at + 1, n: tasks.length })}
           at={at}
           count={tasks.length}

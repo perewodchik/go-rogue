@@ -9,7 +9,7 @@ export { Mentor } from './patterns/Mentor.tsx'
 export { Meter, type MeterProps } from './patterns/Meter.tsx'
 export { NoteBox, type NoteBoxProps } from './patterns/NoteBox.tsx'
 export { Page } from './patterns/Page.tsx'
-export { StepDots, type StepDotsProps } from './patterns/StepDots.tsx'
+export { StepBar, type StepBarProps } from './patterns/StepBar.tsx'
 export {
   Button,
   ButtonLink,

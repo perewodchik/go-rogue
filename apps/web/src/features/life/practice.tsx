@@ -44,14 +44,13 @@ async function showEnd(desk: Desk, { id, district }: PracticeStop): Promise<void
     markFresh(id)
   }
   const next = isFresh ? currentStep(getSaved()) : undefined
-  const answer = await desk.ask({
+  await desk.ask({
     mentor: { who: district.teacher },
     title: t('Практика решена'),
     body: t('Рука запоминает быстрее головы. Такие группы теперь узнаете и в партии.'),
     go: next ? nextLabel(next) : t('На тропу'),
     onward: !!next,
-    ...(next && { alt: t('На тропу') }),
   })
   close({ screen: 'trail' })
-  if (next && answer !== 'alt') open({ kind: 'step', step: next.id })
+  if (next) open({ kind: 'step', step: next.id })
 }

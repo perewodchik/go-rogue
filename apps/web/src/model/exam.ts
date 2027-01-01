@@ -13,7 +13,7 @@ import {
 import type { Saved } from './saved/types.ts'
 
 /** Сколько спрашивают и сколько нужно с первого раза. */
-export const EXAM = { tasks: 10, older: 3, theory: 4, pass: { tasks: 8, theory: 3 } } as const
+export const EXAM = { tasks: 10, older: 3, theory: 4, pass: { tasks: 7, theory: 3 } } as const
 
 export interface Exam {
   tasks: ExerciseRef[]

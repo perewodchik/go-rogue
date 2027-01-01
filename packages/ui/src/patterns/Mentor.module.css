@@ -9,12 +9,6 @@
   line-height: 1.2;
 }
 
-.mentor span {
-  display: block;
-  color: var(--bad);
-  font-size: var(--t-small);
-}
-
 @media (min-width: 761px) and (max-aspect-ratio: 1/1) {
   .mentor {
     --portrait: var(--mentor, 56px);

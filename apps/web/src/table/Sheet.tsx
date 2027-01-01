@@ -1,7 +1,7 @@
 import { people } from '@tropa/content'
 import type { Color } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
-import { Button, cx, Icon, Mentor, NoteBox, StepDots, StoneDot } from '@tropa/ui'
+import { Button, cx, Icon, Mentor, NoteBox, StepBar, StoneDot } from '@tropa/ui'
 import { type ReactNode, useEffect, useImperativeHandle, useRef } from 'react'
 import { useStore } from 'zustand'
 import { faceOf } from '../model/index.ts'
@@ -62,14 +62,27 @@ export function Act({
   )
 }
 
-function Words({ title, body, note, tone }: SheetContent) {
+function Words({ warning, title, body, note, tone }: SheetContent) {
   if (!title && !body && !note) return null
   return (
     <div className={styles['say']}>
+      {warning && <strong className={styles['warning']}>{warning}</strong>}
       {title && <h2>{title}</h2>}
       {body && <p>{body}</p>}
-      {note && <NoteBox tone={tone}>{note}</NoteBox>}
+      {note && (tone ? <Verdict tone={tone}>{note}</Verdict> : <NoteBox>{note}</NoteBox>)}
     </div>
+  )
+}
+
+/** Верно или нет: строка со значком, без плашки во всю ширину. */
+function Verdict({ tone, children }: { tone: 'ok' | 'bad'; children: string }) {
+  return (
+    <p className={styles['verdict']} data-tone={tone}>
+      <i>
+        <Icon name={tone === 'ok' ? 'tick' : 'close'} />
+      </i>
+      <span>{children}</span>
+    </p>
   )
 }
 
@@ -115,27 +128,34 @@ function Links({ links, choose }: SheetContent & { choose: Choose }) {
   )
 }
 
-/** Какой идёт шаг. В уроке по кружкам возвращаются к пройденным шагам, а справа виден номер урока. */
+/** Какой идёт шаг. В уроке по делениям возвращаются к пройденным шагам. */
 function Steps({ desk, steps }: { desk: Desk; steps: NonNullable<SheetContent['steps']> }) {
   const { t } = useI18n()
   const walk = useStore(desk.state, (state) => state.walk)
   const labelOf = (i: number) => t('Шаг {i} из {n}', { i: i + 1, n: steps.count })
   return (
-    <div className={styles['steps']}>
-      <StepDots
-        oneLine
-        label={steps.at < steps.count ? labelOf(steps.at) : t('Все шаги пройдены')}
-        at={steps.at}
-        count={steps.count}
-        {...(steps.solved !== undefined && { solved: steps.solved })}
-        walk={walk && { ...walk, labelOf }}
-      />
-      {steps.number !== undefined && (
-        <span className={styles['lessonNo']} title={t('Урок {n}', { n: steps.number })}>
-          <em>{t('Урок')}</em> <b>{steps.number}</b>
-        </span>
-      )}
-    </div>
+    <StepBar
+      className={styles['steps']}
+      label={steps.at < steps.count ? labelOf(steps.at) : t('Все шаги пройдены')}
+      at={steps.at}
+      count={steps.count}
+      {...(steps.solved !== undefined && { solved: steps.solved })}
+      walk={walk && { ...walk, labelOf }}
+    />
+  )
+}
+
+/** Напротив учителя: номер урока, а у задач какая по счёту. */
+function Place({ steps: { at, count, number } }: { steps: NonNullable<SheetContent['steps']> }) {
+  const { t } = useI18n()
+  if (number === undefined)
+    return (
+      <span className={styles['place']}>{t('{k} из {n}', { k: Math.min(at + 1, count), n: count })}</span>
+    )
+  return (
+    <span className={styles['place']} title={t('Урок {n}', { n: number })}>
+      {t('Урок')} <b>{number}</b>
+    </span>
   )
 }
 
@@ -171,9 +191,7 @@ export function DeskSheet({ desk, pair }: { desk: Desk; pair?: boolean }) {
     !!steps && styles['stepped'],
     pair && `${styles['pair']} ${styles['tall']}`,
   )
-  const who = mentor && (
-    <Mentor face={faceOf(mentor.who)} name={t(people[mentor.who].name)} warning={mentor.warning} />
-  )
+  const who = mentor && <Mentor face={faceOf(mentor.who)} name={t(people[mentor.who].name)} />
   return (
     <Sheet ref={sheet} className={look}>
       {steps && <Steps desk={desk} steps={steps} />}
@@ -181,6 +199,11 @@ export function DeskSheet({ desk, pair }: { desk: Desk; pair?: boolean }) {
         <div className={styles['top']}>
           {top}
           {who}
+        </div>
+      ) : steps && who ? (
+        <div className={styles['lead']}>
+          {who}
+          <Place steps={steps} />
         </div>
       ) : (
         who

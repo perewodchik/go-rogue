@@ -24,43 +24,65 @@
   flex: none;
 }
 
+/* Шкала идёт первой строкой, над учителем. */
 .steps {
+  margin-top: calc(var(--s-4) * -1);
+}
+
+.lead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s-10);
-  min-height: 34px;
-  margin: calc(var(--s-6) * -1) 0;
+  gap: var(--s-12);
 }
 
-.lessonNo {
-  display: inline-flex;
+.place {
   flex: none;
-  align-items: center;
-  gap: var(--s-4);
-  height: 26px;
-  padding: 0 var(--s-10);
-  border-radius: var(--r-16);
-  background: var(--paper2);
   color: var(--soft);
-  font: 700 var(--t-caption) / 1 var(--font-text);
-  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--t-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
-.lessonNo em {
-  font-style: normal;
-}
-
-.lessonNo b {
+.place b {
   color: var(--ink);
-  font: 800 var(--t-small) / 1 var(--font-display);
+  font-weight: 800;
 }
 
-/* В итоге урока справа лежит камень-награда: шаги встают своей строкой над ним. */
-.stepped:has(> .top) > .steps {
-  position: static;
-  justify-content: flex-start;
-  max-width: none;
+.verdict {
+  display: flex;
+  gap: var(--s-8);
+  color: var(--ink);
+  font-size: var(--t-body);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.verdict i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--r-round);
+  background: var(--ok);
+  color: var(--paper);
+}
+
+.verdict[data-tone='bad'] i {
+  background: var(--bad);
+}
+
+.verdict svg {
+  width: 14px;
+  height: 14px;
+}
+
+.warning {
+  color: var(--bad);
+  font-size: var(--t-small);
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 /* Дополнительные дороги после урока. Главная кнопка ниже и заметнее. */
@@ -299,16 +321,6 @@
     gap: var(--s-10);
   }
 
-  /* Доска над листом: шаги справа, в одной строке с учителем. */
-  .stepped > .steps {
-    position: absolute;
-    top: var(--s-20);
-    right: var(--pad);
-    justify-content: flex-end;
-    min-height: var(--mentor, 46px);
-    margin: 0;
-  }
-
   .pinned > .end,
   .pinned > .end:last-child {
     bottom: -14px;
@@ -336,31 +348,10 @@
     flex: none;
   }
 
-  /* Шаги урока в одной строке с учителем: лист снизу невысокий. */
   .stepped {
     --mentor: 34px;
 
     gap: var(--s-6);
-  }
-
-  .stepped > .steps {
-    position: absolute;
-    top: 7px;
-    right: var(--s-14);
-    justify-content: flex-end;
-    /* Слева остаётся место лицу и имени учителя. */
-    max-width: calc(100% - 142px);
-    min-height: 44px;
-    margin: 0;
-  }
-
-  .lessonNo em {
-    display: none;
-  }
-
-  .lessonNo {
-    height: 22px;
-    padding: 0 var(--s-8);
   }
 
   .links button {
@@ -371,9 +362,13 @@
     line-height: 1.25;
   }
 
-  .stepped .say > p[class] {
+  .stepped .say > p[class]:not(.verdict) {
     padding: var(--s-6) var(--s-12);
     font-size: var(--t-small);
+  }
+
+  .say > .verdict {
+    font-size: var(--t-ui);
   }
 
   /* Задание прилипло к низу листа. Вокруг него бумага: текст уходит под неё, а не под саму строку. */
