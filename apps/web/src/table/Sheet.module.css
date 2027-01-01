@@ -51,11 +51,15 @@
 
 .verdict {
   display: flex;
-  gap: var(--s-8);
+  gap: var(--s-10);
   color: var(--ink);
-  font-size: var(--t-body);
-  font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.4;
+}
+
+.verdict b {
+  display: block;
+  color: color-mix(in srgb, var(--ok), var(--ink) 35%);
+  font-weight: 800;
 }
 
 .verdict i {
@@ -362,12 +366,13 @@
     line-height: 1.25;
   }
 
-  .stepped .say > p[class]:not(.verdict) {
+  .stepped .say > p[class] {
     padding: var(--s-6) var(--s-12);
     font-size: var(--t-small);
   }
 
-  .say > .verdict {
+  .stepped .say > .verdict.verdict {
+    padding-block: var(--s-8);
     font-size: var(--t-ui);
   }
 

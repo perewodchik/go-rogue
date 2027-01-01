@@ -60,6 +60,13 @@ test('А-3 А-4 сорок партий приходят по 30, запись �
   await rows.first().getByRole('button').first().click()
   await expect(new Table(page).sheet.getByText('Ход 0 из 8')).toBeVisible()
   const id = page.url().split(/[#/]g\//)[1]!
+  // О скопированной ссылке говорит всплывающая строка, на лист она текста не добавляет.
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
+  await new Table(page).button('Скопировать ссылку').click()
+  const toast = page.getByText(/^Ссылка скопирована/)
+  await expect(toast).toBeInViewport({ ratio: 1 })
+  await expect(new Table(page).sheet.getByText(/^Ссылка скопирована/)).toHaveCount(0)
+  await expect(toast).toBeHidden()
   await new Table(page).button('Готово').click()
   await expect(rows.first()).toBeVisible()
 
