@@ -5,7 +5,7 @@ import { markRead, type Saved } from '../../model/index.ts'
 
 const SIZE = 100
 /** Докуда размечен сборник, даже если последних задач ещё нет. */
-const PLANNED: Partial<Record<LifeBookId, number>> = { cho: 500 }
+const PLANNED: Partial<Record<LifeBookId, number>> = { cho: 900 }
 const setNo = (n: number) => Math.ceil(n / SIZE)
 /** Задачи одной таблицы: сотня или весь сборник. */
 export type LifeSet = readonly LifeProblem[]

@@ -55,7 +55,7 @@ test('Чо Чикун: номера как в книге', () => {
   expect(own.filter((n) => n <= 200)).toEqual(numbers.filter((n) => !GAPS.includes(n)))
   // Дальше пропусков много, и они заполняются: важно, чтобы номера шли по порядку и без повторов.
   expect(own).toEqual([...new Set(own)].sort((a, b) => a - b))
-  expect(own.at(-1)).toBeLessThanOrEqual(500)
+  expect(own.at(-1)).toBeLessThanOrEqual(900)
 })
 
 test('Sensei’s Library: номера подряд, у каждой задачи своя позиция и страница', () => {

@@ -5,6 +5,7 @@ import type { Page } from '@playwright/test'
 import { dayOf } from '../../apps/web/src/features/course/corners/day.ts'
 import type { Prove, Quiz, ShapeLesson } from '../../apps/web/src/features/course/shapes/lesson.ts'
 import { SHAPES, WHERE } from '../../apps/web/src/features/course/shapes/lessons/index.ts'
+import { isReady, PROBLEMS } from '../../apps/web/src/features/course/shapes/problems.ts'
 import { lookFor, shapeMixFor } from '../../apps/web/src/features/course/shapes/session.ts'
 import {
   type Look,
@@ -64,6 +65,11 @@ for (const [i, lesson] of SHAPES.entries())
     await press(page, 'Жива')
     await press(page, 'Далее')
     await toProblems(page, lesson)
+    // Чего в сборнике ещё нет, то бледное и не нажимается.
+    for (const n of PROBLEMS[lesson.id]!.flatMap(({ numbers }) => numbers))
+      await expect(main(page).getByRole('button', { name: `Задача ${n}` })).toBeEnabled({
+        enabled: isReady(n),
+      })
     await press(page, 'Далее')
     await expect(page).toHaveURL(new RegExp(SHAPES[i + 1]?.id ?? WHERE.id))
     await expect(main(page).getByRole('link', { name: 'Живые и мёртвые формы' })).toBeVisible()
@@ -76,7 +82,6 @@ test('из занятия открывают задачу сборника и в
   await press(page, 'Жива')
   await press(page, 'Далее')
   await toProblems(page, lesson)
-  await expect(main(page).getByRole('button', { name: 'Задача 660' })).toBeDisabled()
   await press(page, 'Задача 14')
   await expect(page.getByText('Задача 14').first()).toBeVisible()
   await page.getByRole('button', { name: 'Список' }).click()

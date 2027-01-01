@@ -73,7 +73,7 @@ test('З-10 сборник виден в «Практике», вся карто
   await expect(page.getByText('Решено 0 из 98')).toBeVisible()
   await expect(hundredOf(page, 1).getByRole('radio')).toHaveCount(98)
   await expect(page.getByText('Решено 0 из 93')).toBeVisible()
-  for (const first of [101, 201, 301, 401]) {
+  for (const first of [101, 201, 301, 401, 501, 601, 701, 801]) {
     const own = lifeProblems.filter(({ n }) => n >= first && n < first + 100)
     await expect(hundredOf(page, first).getByRole('radio')).toHaveCount(own.length)
   }
