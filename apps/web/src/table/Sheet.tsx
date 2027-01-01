@@ -74,15 +74,27 @@ function Words({ warning, title, body, note, tone }: SheetContent) {
   )
 }
 
-/** Верно или нет: строка со значком, без плашки во всю ширину. */
+/** «Верно.» или «Верно!» в начале ответа: коротким заголовком, пояснение под ним. */
+const LEAD = /^([^.!。！]{1,16}[.!。！])\s*(.*)$/s
+
+/** Верно или нет: плашка со значком. */
 function Verdict({ tone, children }: { tone: 'ok' | 'bad'; children: string }) {
+  const [, lead, why] = (tone === 'ok' && LEAD.exec(children)) || []
   return (
-    <p className={styles['verdict']} data-tone={tone}>
+    <NoteBox tone={tone} className={styles['verdict']} data-tone={tone}>
       <i>
         <Icon name={tone === 'ok' ? 'tick' : 'close'} />
       </i>
-      <span>{children}</span>
-    </p>
+      <span>
+        {lead ? (
+          <>
+            <b>{lead}</b> {why}
+          </>
+        ) : (
+          children
+        )}
+      </span>
+    </NoteBox>
   )
 }
 

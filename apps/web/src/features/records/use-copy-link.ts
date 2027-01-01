@@ -4,29 +4,34 @@ import { findGame, getSaved, getUser, isOnline } from '../../model/index.ts'
 import { fullAddress, gamePath } from '../../nav/index.ts'
 import { copyText, isLocalSite } from '../../platform/index.ts'
 
-const SHOWN = 1800
-/** Копирует ссылку на партию и говорит, у кого она откроется. */
+/** Сколько висит сообщение. */
+const SHOWN = 3000
+/** Копирует ссылку на партию и ненадолго говорит, у кого она откроется. */
 export function useCopyLink(id: string) {
   const { t } = useI18n()
-  const [isCopied, setCopied] = useState(false)
-  const [said, setSaid] = useState('')
+  /** Сообщение поверх страницы, само исчезает. */
+  const [toast, setToast] = useState('')
+  /** Не скопировалось: адрес остаётся на листе, его берут рукой. */
+  const [failure, setFailure] = useState('')
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
 
+  const success = () => {
+    if (!isOnServer(id))
+      return t('Ссылка скопирована. Она откроется только в этом браузере: запись хранится в нём.')
+    return isLocalSite()
+      ? t('Ссылка скопирована. Пока сайт открыт только на этом компьютере, другим она не откроется.')
+      : t('Ссылка скопирована.')
+  }
   const copy = async () => {
     const url = fullAddress(gamePath(id))
     const isDone = await copyText(url)
-    setCopied(isDone)
     clearTimeout(timer.current)
-    timer.current = setTimeout(() => setCopied(false), SHOWN)
-    if (!isDone) setSaid(t('Браузер не дал скопировать. Адрес партии: {url}', { url }))
-    else if (!isOnServer(id))
-      setSaid(t('Ссылка скопирована. Она откроется только в этом браузере: запись хранится в нём.'))
-    else if (isLocalSite())
-      setSaid(t('Ссылка скопирована. Пока сайт открыт только на этом компьютере, другим она не откроется.'))
-    else setSaid(t('Ссылка скопирована.'))
+    setToast(isDone ? success() : '')
+    setFailure(isDone ? '' : t('Браузер не дал скопировать. Адрес партии: {url}', { url }))
+    timer.current = setTimeout(() => setToast(''), SHOWN)
   }
-  return { isCopied, said, copy }
+  return { toast, failure, copy }
 }
 
 /** Партии, которой нет в браузере, взяться кроме сервера неоткуда. */

@@ -1,4 +1,4 @@
-/* Кнопка летает в правом нижнем углу, на телефоне только над тропой, форма и «Записано» над ней, снимок во весь экран. */
+/* Кнопка летает в правом нижнем углу, на телефоне вместо неё хвостик у края, форма и «Записано» над ней, снимок во весь экран. */
 .feedback {
   --side: 24px;
   --bottom: calc(var(--foot) + 20px);
@@ -59,6 +59,42 @@
     max-width: 220px;
     padding-right: var(--s-16);
   }
+}
+
+/* Видно 10 пикселей, остальное будто за краем. Нажать можно чуть шире. */
+.tail {
+  position: fixed;
+  right: 0;
+  z-index: var(--z-feedback);
+  width: 20px;
+  height: 64px;
+  transform: translateY(-50%);
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Доска бывает во всю ширину: крайнюю линию не закрываем. */
+:is(.atTable, .atSim) .tail {
+  width: 10px;
+}
+
+.tail::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 10px;
+  border-radius: var(--r-12) 0 0 var(--r-12);
+  background: var(--cloth);
+  box-shadow: 0 0 0 var(--ring-2) color-mix(in srgb, var(--paper), transparent 30%);
+}
+
+.tail::after {
+  content: '';
+  position: absolute;
+  inset: 22px 3px 22px auto;
+  width: 2px;
+  border-radius: var(--r-round);
+  background: var(--cloth-ink);
 }
 
 .form,

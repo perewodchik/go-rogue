@@ -3,6 +3,7 @@ import { type Color, otherColor } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
 import { Button, ButtonLink, Chips, Icon, NoteBox, Portrait } from '@tropa/ui'
 import { type KeyboardEvent, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useStore } from 'zustand'
 import {
   currentDistrict,
@@ -118,14 +119,20 @@ function ReplaySheet({ id, player, onDone }: ReplaySheetProps) {
 
 function CopyLink({ id }: { id: string }) {
   const { t } = useI18n()
-  const { isCopied, said, copy } = useCopyLink(id)
+  const { toast, failure, copy } = useCopyLink(id)
   return (
     <>
-      <NoteBox small className={styles['said']} role="status" hidden={!said}>
-        {said}
+      <NoteBox small className={styles['said']} role="status" hidden={!failure}>
+        {failure}
       </NoteBox>
+      {createPortal(
+        <div className={styles['toast']} role="status" hidden={!toast}>
+          {toast}
+        </div>,
+        document.body,
+      )}
       <Button className={styles['copy']} onClick={() => void copy()}>
-        <Icon name={isCopied ? 'copied' : 'link'} />
+        <Icon name={toast ? 'copied' : 'link'} />
         <span>{t('Скопировать ссылку')}</span>
       </Button>
     </>
