@@ -3,7 +3,7 @@ import { type LifeBookId, lifeBooks, type LifeProblem } from '@tropa/content'
 import type { Saved } from '../../model/index.ts'
 import { go, open } from '../../nav/index.ts'
 import { diagramOf } from './diagram.ts'
-import { nextLife, solvedIn } from './sets.ts'
+import { placeIn, solvedIn } from './sets.ts'
 import { bookWords, goalText } from './words.ts'
 
 /** Цвет сборника: шапка карточки. */
@@ -13,7 +13,7 @@ export const solveLife = ({ book, n }: LifeProblem) => open({ kind: 'life', book
 
 function deckOf(state: Saved, book: LifeBookId) {
   const all = lifeBooks[book]
-  const next = nextLife(state, book)
+  const { next } = placeIn(state, book)
   const shown = next ?? all[0]!
   const { heading, about } = bookWords(book)
   return {
@@ -23,7 +23,7 @@ function deckOf(state: Saved, book: LifeBookId) {
     about,
     done: solvedIn(state, all),
     of: all.length,
-    /** Верхняя карточка: следующая нерешённая. Решено всё: первая. */
+    /** Верхняя карточка: первая новая. Решено всё: первая. */
     next: {
       ...{ n: shown.n, position: diagramOf(shown) },
       ...(!shown.target && { goal: goalText(shown) }),

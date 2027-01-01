@@ -72,7 +72,5 @@
   "Предыдущая задача": "Previous problem",
   "Следующая задача": "Next problem",
   "Заново": "Start over",
-  "Теперь попробуйте сами": "Now try it yourself",
-  "Пропущено: {list}. Ответ пока не удалось надёжно проверить.": "Missing: {list}. We couldn’t verify the answer reliably yet.",
-  "Пропущено: {list}. Составитель предупреждает, что решения нет.": "Missing: {list}. The compiler warns that there is no solution."
+  "Теперь попробуйте сами": "Now try it yourself"
 }

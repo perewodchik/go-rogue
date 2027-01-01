@@ -1228,5 +1228,6 @@
   "Верный пункт обведён.": "The right point is circled.",
   "Знания": "Knowledge",
   "Открыть сборник": "Open the collection",
-  "Предыдущая страница": "Previous page"
+  "Пропущенные: {n}": "Skipped: {n}",
+  "Все задачи": "All problems"
 }

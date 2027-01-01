@@ -9,7 +9,7 @@ import { DrillsScreen, PracticeDesk, PracticeDraft } from '../features/drills/in
 import { openFeedback } from '../features/feedback/index.ts'
 import { FoxPane } from '../features/fox/index.ts'
 import { FriendPane } from '../features/friend/index.ts'
-import { LifeCardsDraft, lifeDecks, LifePage, LifeShelf } from '../features/life/index.ts'
+import { LifeMapDraft, lifeDecks, LifePage, LifeShelf } from '../features/life/index.ts'
 import { OgsPane } from '../features/ogs/index.ts'
 import { PlayScreen } from '../features/play/index.ts'
 import { PastGames, SgfLine } from '../features/records/index.ts'
@@ -37,7 +37,7 @@ const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) =
       return (
         <Suspense>
           <PracticeDesk isPage>
-            <LifeCardsDraft book={life} />
+            <LifeMapDraft book={life} />
           </PracticeDesk>
         </Suspense>
       )

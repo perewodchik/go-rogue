@@ -18,45 +18,69 @@ for (const name of ['Начать разминку', /^Сеть/, /^Две сл�
     await expect(new Table(page).board).toBeVisible()
   })
 
-const withCho = (solved: number) => ({
+/** Решены 1–50, кроме пропущенных 7 и 20. */
+const skipping = {
   ...state,
   read: {
     ...state.read,
-    ...Object.fromEntries(Array.from({ length: solved }, (_, i) => [`life/${i + 1}`, 1 as const])),
+    ...Object.fromEntries(
+      Array.from({ length: 50 }, (_, i) => i + 1)
+        .filter((n) => n !== 7 && n !== 20)
+        .map((n) => [`life/${n}`, 1 as const]),
+    ),
   },
-})
+}
+const problem = (page: Page, n: number) => page.getByText(`Задача ${n}`, { exact: true })
 
-test('сборник: «Продолжить» ведёт к первой нерешённой', async ({ open }) => {
-  const page = await open({ hash: HASH, state: withCho(2) })
+test('сборник: «Продолжить» ведёт к первой новой, пропущенные не мешают', async ({ open }) => {
+  const page = await open({ hash: HASH, state: skipping })
   const cho = main(page)
     .getByRole('listitem')
     .filter({ has: page.getByRole('heading', { name: 'Жизнь и смерть' }) })
-  await expect(cho.getByText(/^Решено 2 из/)).toBeVisible()
+  await expect(cho.getByText(/^Решено 48 из/)).toBeVisible()
   await cho.getByRole('button', { name: 'Продолжить' }).click()
   await expect(new Table(page).board).toBeVisible()
-  await expect(page.getByText('Задача 3', { exact: true })).toBeVisible()
+  await expect(problem(page, 51)).toBeVisible()
 })
 
 for (const width of [1280, 375])
-  test(`сборник внутри: карточки, полоса, пропущенный номер, ${width}`, async ({ open }) => {
-    const page = await open({ hash: HASH, state: withCho(50) })
-    await page.setViewportSize({ width, height: 800 })
-    const button = (name: string | RegExp) => main(page).getByRole('button', { name })
-    await button('Открыть на весь экран').click()
-    await button('Открыть сборник').nth(1).click()
-    // Открыт там, где остановились: порядок как в книге.
-    await expect(button(/^Задача 51\./)).toBeVisible()
-    // Задачи 63 нет, под карточками сказано почему.
-    await button('Следующая страница').click()
-    await expect(button(/^Задача 64\./)).toBeVisible()
-    await expect(button(/^Задача 63\./)).toHaveCount(0)
-    await expect(main(page).getByText(/^Пропущено: 63\./)).toBeVisible()
-    await main(page).getByRole('slider').press('End')
-    await expect(button('Следующая страница')).toBeDisabled()
-    await main(page).getByRole('slider').press('Home')
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
-    await button(/^Задача 7\./).click()
-    await expect(new Table(page).board).toBeVisible()
+  test.describe(`карта сборника, ${width}`, () => {
+    test.use({ viewport: { width, height: 800 }, hasTouch: width < 760 })
+    const enter = async (page: Page) => {
+      const button = (name: string | RegExp) => main(page).getByRole('button', { name })
+      await button('Открыть на весь экран').click()
+      await button('Открыть сборник').nth(1).click()
+      return button
+    }
+
+    test('продолжить и закрыть пропущенные', async ({ open }) => {
+      const page = await open({ hash: HASH, state: skipping })
+      const button = await enter(page)
+      await button('Пропущенные: 2').click()
+      await expect(problem(page, 7)).toBeVisible()
+      await page.goBack()
+      await button('Продолжить').click()
+      await expect(problem(page, 51)).toBeVisible()
+    })
+
+    test('выбрать задачу на карте, у пустого номера сказано почему', async ({ open }) => {
+      const page = await open({ hash: HASH, state: skipping })
+      const button = await enter(page)
+      const isPhone = width < 760
+      const stone = (n: number) => main(page).locator(`[data-n="${n}"]`)
+      await (isPhone ? stone(63).tap() : stone(63).hover())
+      await expect(main(page).getByText(/^Задачи пока нет/)).toBeVisible()
+      // Мышью за задачу садятся сразу, пальцем сначала смотрят.
+      await (isPhone ? stone(512).tap() : stone(512).click())
+      if (isPhone) await button('Решать').click()
+      await expect(problem(page, 512)).toBeVisible()
+    })
+
+    test('страница не шире экрана', async ({ open }) => {
+      const page = await open({ hash: HASH, state: skipping })
+      await enter(page)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    })
   })
 
 test('закрытая тема записана в тетради, но не нажимается', async ({ open }) => {

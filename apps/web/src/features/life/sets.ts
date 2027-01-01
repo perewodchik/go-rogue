@@ -58,3 +58,14 @@ export function nextLife(state: Saved, book: LifeBookId, after = 0): LifeProblem
   const left = lifeBooks[book].filter((problem) => !isSolved(state, problem))
   return left.find(({ n }) => n > after) ?? left[0] ?? null
 }
+
+/** Где остановились: next первая новая за последней решённой, skipped нерешённые до неё. */
+export function placeIn(state: Saved, book: LifeBookId) {
+  const last = lifeBooks[book].findLast((problem) => isSolved(state, problem))?.n ?? 0
+  const left = lifeBooks[book].filter((problem) => !isSolved(state, problem))
+  return {
+    /** Новых не осталось: первая пропущенная. null: решено всё. */
+    next: left.find(({ n }) => n > last) ?? left[0] ?? null,
+    skipped: left.filter(({ n }) => n < last),
+  }
+}

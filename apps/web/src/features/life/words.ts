@@ -22,31 +22,6 @@ export const gapText = (n: number): string =>
         'Задачи пока нет: программа не смогла надёжно проверить ответ. Без проверки мы задачу не показываем.',
       )
 
-/** 228, 229, 230 это 228–230. */
-const inRanges = (numbers: readonly number[]): string =>
-  numbers
-    .filter((n) => !numbers.includes(n - 1))
-    .map((first) => {
-      const last = numbers.find((n) => n >= first && !numbers.includes(n + 1))!
-      return last > first ? `${first}–${last}` : `${first}`
-    })
-    .join(', ')
-
-/** Строка под карточками: каких номеров нет и почему. */
-export function missingText(numbers: readonly number[]): string {
-  const { t } = i18n.now
-  const unsolvable = numbers.filter((n) => UNSOLVABLE.includes(n))
-  const unchecked = numbers.filter((n) => !UNSOLVABLE.includes(n))
-  return [
-    unchecked.length &&
-      t('Пропущено: {list}. Ответ пока не удалось надёжно проверить.', { list: inRanges(unchecked) }),
-    unsolvable.length &&
-      t('Пропущено: {list}. Составитель предупреждает, что решения нет.', { list: inRanges(unsolvable) }),
-  ]
-    .filter(Boolean)
-    .join(' ')
-}
-
 /** Подсказка без ответа. */
 export function hintText({ goal, hint, worth }: LifeProblem): string {
   const { t } = i18n.now
