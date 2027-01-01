@@ -6,7 +6,7 @@ import { useMemo, useRef, useState } from 'react'
 import { Foot } from '../corners/Foot.tsx'
 import styles from '../corners/corners.module.css'
 import { LessonBoard } from '../FigureBoard.tsx'
-import { framesOf, nameOf, turnAfter } from '../positions.ts'
+import { framesOf, nameOn, turnAfter } from '../positions.ts'
 
 export interface Choice {
   point: string
@@ -21,6 +21,8 @@ export interface Choice {
   why: string
 }
 interface ChoiceAskProps {
+  /** Сколько линий на доске. Нет: 19. */
+  size?: number
   setup: string
   title: string
   ask: string
@@ -104,16 +106,26 @@ function Options({ letters, choice, isShut, pick, retry }: OptionsProps) {
   )
 }
 
-export function ChoiceAsk({ setup, title, ask, choices, signs = NO_SIGNS, count, onNext }: ChoiceAskProps) {
+export function ChoiceAsk({
+  size = 19,
+  setup,
+  title,
+  ask,
+  choices,
+  signs = NO_SIGNS,
+  count,
+  onNext,
+}: ChoiceAskProps) {
   const { t } = useI18n()
   const { choice, isClean, isShut, pick, canAim, retry } = useChoice(choices)
   const line = choice?.line ?? ''
-  const frames = useMemo(() => framesOf(setup, line), [setup, line])
+  const frames = useMemo(() => framesOf(setup, line, size), [setup, line, size])
   const letters = useMemo(() => lettersOf(choices), [choices])
   const isSolved = isClean !== undefined
   return (
     <div className={styles['row']}>
       <LessonBoard
+        size={size}
         frames={frames}
         at={frames.length - 1}
         setup={setup}
@@ -121,7 +133,7 @@ export function ChoiceAsk({ setup, title, ask, choices, signs = NO_SIGNS, count,
         letters={letters}
         signs={choice?.signs ?? signs}
         isAsked={!isSolved}
-        onPick={(point) => pick(nameOf(point))}
+        onPick={(point) => pick(nameOn(size, point))}
         aim={(point) => (canAim(point) ? turnAfter(setup) : null)}
         {...(choice && { verdict: choice.isGood ? 'good' : 'cross' })}
       />

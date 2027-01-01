@@ -7,13 +7,13 @@ import { type PointerEvent, useEffect, useMemo, useRef, useState } from 'react'
 import { PlainBoard, type Study, StudyButton, studyOf, useIsPhone } from '../../table/index.ts'
 import styles from './course.module.css'
 import type { Figure } from './lessons/index.ts'
-import { type Frame, framesOf, lastPoint, nameOf, toPoint, turnAfter } from './positions.ts'
+import { type Frame, framesOf, lastPoint, nameOn, pointOn, turnAfter } from './positions.ts'
 
 /** Столько ход стоит на доске, пока не появится следующий. */
 const PAUSE = 1100
 /** Обычное коми на большой доске. */
 const COURSE_KOMI = 6.5
-const WHOLE = wholeBoard(19)
+const SIZE = 19
 const NO_SIGNS: readonly string[] = []
 
 export function FigureBoard({ figure }: { figure: Figure }) {
@@ -72,6 +72,8 @@ const playLook = (isRunning: boolean, isOver: boolean): [IconName, string] =>
   isRunning ? ['pause', 'Пауза'] : isOver ? ['replay', 'Ещё раз'] : ['play', 'Показать']
 
 interface LessonBoardProps {
+  /** Сколько линий на доске. Нет: 19. */
+  size?: number
   frames: Frame[]
   at: number
   setup: string
@@ -91,7 +93,7 @@ interface LessonBoardProps {
 }
 
 /** Полупрозрачный камень под мышкой там, куда можно нажать. Пальцу он не нужен. */
-function useAim(view: BoardView | null, aim: LessonBoardProps['aim']) {
+function useAim(view: BoardView | null, aim: LessonBoardProps['aim'], size: number) {
   const [canPress, setCanPress] = useState(false)
   const leave = () => {
     view?.ghost(null)
@@ -102,21 +104,21 @@ function useAim(view: BoardView | null, aim: LessonBoardProps['aim']) {
     // Кнопка анализа лежит на доске, но доской не считается.
     const isButton = target !== currentTarget && (target as Element).closest('button')
     const point = isButton ? null : view?.pick(clientX, clientY)
-    const color = (point && aim?.(nameOf(point))) || null
+    const color = (point && aim?.(nameOn(size, point))) || null
     view?.ghost(color && point ? point : null, color ?? 'B')
     setCanPress(!!color)
   }
   return { canPress, leave, move }
 }
 
-function studied({ frames, at, setup, label, letters, isAsked }: LessonBoardProps): Study {
+function studied({ size = SIZE, frames, at, setup, label, letters, isAsked }: LessonBoardProps): Study {
   const [{ black, white }, ...played] = frames as [Frame, ...Frame[]]
   const free = Object.entries(letters ?? {})
   return studyOf({
-    ...{ title: label, setup: { size: 19, black, white }, at, komi: COURSE_KOMI },
+    ...{ title: label, setup: { size, black, white }, at, komi: COURSE_KOMI },
     moves: played.flatMap(({ move }) => move ?? []),
     turn: turnAfter(setup),
-    marks: free.map(([name, text]) => ({ point: toPoint(name), kind: 'text', text })),
+    marks: free.map(([name, text]) => ({ point: pointOn(size, name), kind: 'text', text })),
     ...(isAsked ? { help: 'count', until: 'answer' } : { help: 'full' }),
   })
 }
@@ -137,11 +139,12 @@ function marksOf(
   part: View,
 ): Mark[] {
   const { black, white } = frames[at]!
-  const before = lastPoint(setup)
+  const { size } = part
+  const before = lastPoint(setup, size)
   const stones = new Set([...black, ...white])
   const played = frames.slice(1, at + 1).flatMap(({ move }) => move ?? [])
   const free = Object.entries(letters ?? {}).map(([name, text]): Mark => ({
-    point: toPoint(name),
+    point: pointOn(size, name),
     kind: 'text',
     text,
   }))
@@ -154,25 +157,29 @@ function marksOf(
     ),
     // Буква под сыгранным камнем не нужна, а на группе, о которой спрашивают, стоит.
     ...free.filter(({ point }) => !played.some((own) => own.point === point)),
-    ...signs.map(toPoint).flatMap((point): Mark[] => (stones.has(point) ? [{ point, kind: 'ring' }] : [])),
+    ...signs
+      .map((name) => pointOn(size, name))
+      .flatMap((point): Mark[] => (stones.has(point) ? [{ point, kind: 'ring' }] : [])),
   ]
 }
 
-/** Доска 19×19 с координатами. Ход вперёд ставит камень, любой другой переход меняет позицию сразу. */
+/** Доска с координатами. Ход вперёд ставит камень, любой другой переход меняет позицию сразу. */
 export function LessonBoard(props: LessonBoardProps) {
-  const { frames, at, setup, label, letters, signs = NO_SIGNS, verdict, shown: part = WHOLE, onPick } = props
+  const { size = SIZE, frames, at, setup, label, letters, signs = NO_SIGNS, verdict, shown, onPick } = props
+  const whole = useMemo(() => wholeBoard(size), [size])
+  const part = shown ?? whole
   const [view, setView] = useState<BoardView | null>(null)
   // Тень не обрезана по краям, а на телефоне не шире полей страницы.
   const isPhone = useIsPhone()
-  const shown = useRef<Frame>(undefined)
-  const { canPress, leave, move } = useAim(view, props.aim)
+  const before = useRef<Frame>(undefined)
+  const { canPress, leave, move } = useAim(view, props.aim, size)
   useEffect(() => view?.setView(part), [view, part])
   useEffect(() => {
     if (!view) return
     const { black, white, move } = frames[at]!
     const marks = marksOf({ frames, at, setup, letters, signs, verdict }, part)
-    const isNext = at > 0 && shown.current === frames[at - 1]
-    shown.current = frames[at]!
+    const isNext = at > 0 && before.current === frames[at - 1]
+    before.current = frames[at]!
     if (!isNext || !move) {
       view.setStones(black, white)
       return view.marks(marks)

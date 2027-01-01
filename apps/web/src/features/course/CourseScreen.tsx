@@ -15,12 +15,14 @@ const ShapesPage = lazy(() => import('./shapes/ShapesPage.tsx'))
 const TesujiPage = lazy(() => import('./tesuji/TesujiPage.tsx'))
 const WherePage = lazy(() => import('./where/WherePage.tsx'))
 const AttackPage = lazy(() => import('./attack/AttackPage.tsx'))
+const EndgamePage = lazy(() => import('./endgame/EndgamePage.tsx'))
 const PAGES = {
   lines: CornersPage,
   shapes: ShapesPage,
   tesuji: TesujiPage,
   where: WherePage,
   attack: AttackPage,
+  endgame: EndgamePage,
 }
 
 /** lesson из адреса: занятие или курс. Незнакомое открывает оглавление первого курса. */

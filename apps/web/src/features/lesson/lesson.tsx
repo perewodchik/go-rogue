@@ -26,8 +26,22 @@ import { SourceNote } from './SourceNote.tsx'
 import { lessonPage, type Step } from './teaching.ts'
 import { withDot } from './texts.ts'
 
-/** Урок тропы и занятие курса «Приёмы», где тему разбирают подробно. */
-const COURSES: Record<string, string> = { '3.13': 'snapback', '3.14': 'no-link' }
+/** Урок тропы, занятие курса, где тему разбирают подробно, и слова кнопки. */
+const TESUJI = 'Подробнее в курсе «Приёмы»'
+const ENDGAME = 'Подробнее в курсе «Конец партии»'
+const COURSES: Record<string, readonly [lesson: string, label: string]> = {
+  '3.13': ['snapback', TESUJI],
+  '3.14': ['no-link', TESUJI],
+  '2.33': ['last-moves', ENDGAME],
+  '3.37': ['sente-gote', ENDGAME],
+  '4.24': ['move-price', ENDGAME],
+  '4.25': ['sente-gote', ENDGAME],
+  '4.26': ['edge-tricks', ENDGAME],
+  '4.28': ['still-open', ENDGAME],
+  '5.25': ['move-price', ENDGAME],
+  '5.26': ['edge-tricks', ENDGAME],
+  '5.27': ['endgame-order', ENDGAME],
+}
 
 const EMPTY: Diagram = { text: '', size: 9, black: [], white: [], moves: [], labels: {}, marks: [] }
 
@@ -89,15 +103,13 @@ async function showEnding(desk: Desk, stop: RouteStep, props: EndingProps): Prom
     links: [
       { choice: 'again', label: t('Пройти заново'), icon: 'again' },
       ...(topic ? [{ choice: 'alt', label: t('Страница учебника'), icon: 'page' } as const] : []),
-      ...(course
-        ? [{ choice: 'course', label: t('Подробнее в курсе «Приёмы»'), icon: 'page' } as const]
-        : []),
+      ...(course ? [{ choice: 'course', label: t(course[1]), icon: 'page' } as const] : []),
     ],
     go: next ? nextLabel(next) : t('На тропу'),
     onward: !!next,
   })
   if (answer === 'alt') return close(lessonPage(stop.id, topic!))
-  if (answer === 'course') return close({ screen: 'drills', course: true, lesson: course! })
+  if (answer === 'course') return close({ screen: 'drills', course: true, lesson: course![0] })
   if (answer === 'again') {
     close()
     return open({ kind: 'step', step: stop.id })

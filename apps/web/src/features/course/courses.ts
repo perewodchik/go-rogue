@@ -3,6 +3,7 @@ import { BRIEFS } from './corners/briefs.ts'
 import { SHAPE_BRIEFS } from './shapes/briefs.ts'
 import { TESUJI_BRIEFS } from './tesuji/briefs.ts'
 import { ATTACK_BRIEFS } from './attack/briefs.ts'
+import { ENDGAME_BRIEFS } from './endgame/briefs.ts'
 import { WHERE_BRIEFS } from './where/briefs.ts'
 import { type Brief, type Lesson, LESSONS } from './lessons/index.ts'
 
@@ -20,11 +21,12 @@ interface About {
  * reading: теория и практика на одной странице. lines: варианты, которые учат наизусть.
  * shapes: формы, которые узнают. tesuji: приёмы, которые находят на доске.
  * where: места из партий, где выбирают, куда пойти. attack: такие же места по темам, с разбором.
+ * endgame: концы партий на 9×9, где посчитано каждое очко.
  */
 export type Course = About &
   (
     | { kind: 'reading'; lessons: readonly Lesson[] }
-    | { kind: 'lines' | 'shapes' | 'tesuji' | 'where' | 'attack'; lessons: readonly Brief[] }
+    | { kind: 'lines' | 'shapes' | 'tesuji' | 'where' | 'attack' | 'endgame'; lessons: readonly Brief[] }
   )
 
 export const COURSES: readonly Course[] = [
@@ -82,6 +84,16 @@ export const COURSES: readonly Course[] = [
     picture: 'Q16 D16 Q4 D4 C10 R10 F17 O17 J16 L4 K10',
     kind: 'attack',
     lessons: ATTACK_BRIEFS,
+  },
+  {
+    id: 'endgame',
+    title: 'Конец партии',
+    about: 'Сколько стоит ход, кто пойдёт следующим и как доиграть без потерь. Семь занятий на доске 9×9.',
+    section: 'Конец партии',
+    picture:
+      'K18 L18 K17 L17 K16 L16 K15 L15 J14 K14 J13 K13 H12 J12 G11 H11 F11 G10 E11 F10 D11 E10 C11 D10 B11 C10 A11 B10',
+    kind: 'endgame',
+    lessons: ENDGAME_BRIEFS,
   },
 ]
 

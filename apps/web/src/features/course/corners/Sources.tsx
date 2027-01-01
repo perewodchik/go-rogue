@@ -19,7 +19,7 @@ export interface Claim {
   isQuestion?: boolean
 }
 /** Кто считал: цены ходов KataGo, цены мест из партий или перебор всех ходов у группы. */
-export type Count = 'prices' | 'games' | 'search' | 'tesuji'
+export type Count = 'prices' | 'games' | 'search' | 'tesuji' | 'endgame'
 interface SourcesProps {
   count: Count
   sources: LineLesson['sources']
@@ -76,6 +76,16 @@ function CountLine({ count }: { count: Count }) {
       <li>
         <b>{t('Перебор')}</b>:{' '}
         {t('программа перебрала ходы обеих сторон вокруг спорных камней и доказала каждый верный ход')}.
+      </li>
+    )
+  if (count === 'endgame')
+    return (
+      <li>
+        <b>{t('Перебор')}</b>:{' '}
+        {t(
+          'программа перебрала все ходы обеих сторон в каждом открытом месте и сложила места. Позиции из партий KataGo с самой собой или составлены для курса, счёт отдельно проверила KataGo',
+        )}
+        .
       </li>
     )
   if (count === 'games')
