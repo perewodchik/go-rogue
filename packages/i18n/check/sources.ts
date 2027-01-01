@@ -8,7 +8,7 @@ const SKIP =
   /\.(test|stories)\.tsx?$|features[\\/](debug|dev|design|journey|remarks)[\\/]|features[\\/]match[\\/]draft[\\/]|draft[\\/]\w+Draft\.tsx$|app[\\/]dev-tools\.tsx$|model[\\/]lab\.ts$/
 
 /** Занятия курса целиком состоят из текста: переводим каждую строку в кавычках. */
-const LESSONS = 'apps/web/src/features/course/{lessons,corners/lessons,shapes/lessons}/*.ts'
+const LESSONS = 'apps/web/src/features/course/**/lessons/*.ts'
 
 /** t('…'), i18n.now.t('…'), msg('…') и готовые фразы { t: '…' }. */
 const CALLS = /(?:\b(?:t|msg)\(\s*|\bt:\s*)(?:'((?:[^'\\]|\\.)*)'|"((?:[^"\\]|\\.)*)"|`((?:[^`\\$]|\\.)*)`)/g

@@ -4,6 +4,7 @@ export const BOOKS: Record<string, { name: string }> = {
   beginning: { name: 'In the Beginning, Исигурэ' },
   death: { name: 'Life and Death, Дэвис' },
   chikun: { name: 'All About Life and Death, Чо Чикун' },
+  endgame: { name: 'The Endgame, Огава и Дэвис' },
   attack: { name: 'Attack and Defense, Исида и Дэвис' },
 }
 

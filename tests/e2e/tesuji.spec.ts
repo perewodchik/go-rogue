@@ -95,9 +95,17 @@ test('«Всё вместе» проходят целиком и возвращ�
   await expect(page).toHaveURL(/course\/tesuji$/)
 })
 
-const LINKS: Record<string, string> = { '3.13': 'snapback', '3.14': 'no-link' }
+const TESUJI_LINK = 'Подробнее в курсе «Приёмы»'
+const ENDGAME_LINK = 'Подробнее в курсе «Конец партии»'
+const LINKS: Record<string, readonly [course: string, label: string]> = {
+  '3.13': ['snapback', TESUJI_LINK],
+  '3.14': ['no-link', TESUJI_LINK],
+  '2.33': ['last-moves', ENDGAME_LINK],
+  '4.24': ['move-price', ENDGAME_LINK],
+  '5.27': ['endgame-order', ENDGAME_LINK],
+}
 const road = route.flatMap(({ kind, id }) => (kind === 'tasks' ? [] : [id]))
-for (const [id, course] of Object.entries(LINKS))
+for (const [id, [course, label]] of Object.entries(LINKS))
   test(`с урока ${id} ведёт дорога в курс`, async ({ open }) => {
     const page = await open({ state: progressAt(road.indexOf(id), 1, { road }), hurry: 8 })
     await stepStone(page, id).click()
@@ -108,6 +116,6 @@ for (const [id, course] of Object.entries(LINKS))
       await expect(table.sheet.getByRole('group', { name: `Шаг ${i + 1} из ${steps.length}` })).toBeVisible()
       await passStep(table, step, views[i]!)
     }
-    await table.sheet.getByRole('button', { name: 'Подробнее в курсе «Приёмы»' }).click()
+    await table.sheet.getByRole('button', { name: label }).click()
     await expect(page).toHaveURL(new RegExp(`course/${course}$`))
   })

@@ -1,0 +1,1428 @@
+{
+  "still-open-1": {
+    "ask": "choose",
+    "turn": "B",
+    "black": "D9 E9 E8 F8 F7 H7 J7 E6 G6 H6 A5 C5 D5 E5 H5 B4 D4 E4 C3 E3 B2 D2 C1",
+    "white": "B9 C9 A8 C8 D8 A7 D7 E7 B6 C6 D6 J6 B5 G5 J5 G4 H4 J4 F3 J3 E2 F2 G2 D1 E1",
+    "leads": [5, 4],
+    "line": "F5",
+    "options": [
+      { "point": "A4", "loss": 1, "kind": "dame" },
+      { "point": "F5", "loss": 0, "kind": "live", "price": 1 },
+      { "point": "J8", "loss": 2, "kind": "own" },
+      { "point": "H2", "loss": 2, "kind": "foe" }
+    ]
+  },
+  "still-open-2": {
+    "ask": "choose",
+    "turn": "B",
+    "black": "B9 D9 F9 G9 A8 C8 D8 F8 A7 B7 D7 E7 G6 H6 E5 F5 H5 D4 G4 H4 E3 G3 D2 E2 H2 C1 D1",
+    "white": "H9 G8 J8 C7 F7 G7 H7 J7 A6 B6 C6 F6 J6 C5 J5 C4 J4 C3 D3 J3 B2 C2 B1",
+    "leads": [5, 3],
+    "line": "J2",
+    "options": [
+      { "point": "D6", "loss": 2, "kind": "dame" },
+      { "point": "H3", "loss": 2, "kind": "dame" },
+      { "point": "J2", "loss": 0, "kind": "live", "price": 2 },
+      { "point": "A3", "loss": 3, "kind": "foe" }
+    ]
+  },
+  "still-open-3": {
+    "ask": "choose",
+    "turn": "B",
+    "black": "B9 D9 C8 E8 G8 H8 J8 D7 E7 G7 F6 G6 H6 E5 F5 G5 B4 E4 F4 A3 B3 C3 D3 C2 D2 B1 D1 E1",
+    "white": "A8 B8 B7 C7 H7 J7 C6 D6 E6 J6 B5 D5 H5 J5 C4 D4 G4 H4 E3 F3 E2 G2 F1",
+    "leads": [-1, -2],
+    "line": "A5",
+    "options": [
+      { "point": "C9", "loss": 1, "kind": "dame" },
+      { "point": "A5", "loss": 0, "kind": "live", "price": 1 },
+      { "point": "F8", "loss": 2, "kind": "own" },
+      { "point": "H2", "loss": 2, "kind": "foe" }
+    ]
+  },
+  "still-open-4": {
+    "ask": "choose",
+    "turn": "B",
+    "black": "E9 D8 A7 C7 E7 B6 C6 D6 G6 H6 C5 E5 F5 H5 J5 E4",
+    "white": "A6 A5 B5 C4 F4 G4 H4 J4 B3 D3 E3 F2 G2 H2",
+    "leads": [3, 2],
+    "line": "D4",
+    "options": [
+      { "point": "D4", "loss": 0, "kind": "live", "price": 1 },
+      { "point": "G5", "loss": 1, "kind": "dame" },
+      { "point": "F8", "loss": 2, "kind": "own" },
+      { "point": "D2", "loss": 2, "kind": "foe" }
+    ]
+  },
+  "still-open-5": {
+    "ask": "choose",
+    "turn": "B",
+    "black": "C9 C8 C7 G7 C6 D6 F6 G6 H6 J6 E5 F5 B4 E4 F4 C3 D3 F3 A2 C2 B1",
+    "white": "D9 G9 D8 E8 F8 G8 H8 D7 E7 F7 H7 J7 E6 G5 H5 H4 E3 G3 D2 E2 F2 H2 C1 D1",
+    "leads": [5, 4],
+    "line": "J5 J4",
+    "options": [
+      { "point": "J5", "loss": 0, "kind": "live", "price": 1 },
+      { "point": "G4", "loss": 1, "kind": "dame" },
+      { "point": "B5", "loss": 2, "kind": "own" },
+      { "point": "J9", "loss": 2, "kind": "foe" }
+    ]
+  },
+  "still-open-6": {
+    "ask": "choose",
+    "turn": "W",
+    "black": "C9 H9 C8 G8 J8 B7 D7 H7 J7 A6 C6 E6 J6 A5 B5 D5 E5 F5 H5 G4 H4 G3 D2 E2 F2 H2 H1",
+    "white": "C5 A4 B4 C4 D4 F4 C3 D3 F3 B2 C2 A1 C1 D1",
+    "leads": [29, 28],
+    "line": "E1 F1",
+    "options": [
+      { "point": "E4", "loss": 1, "kind": "dame" },
+      { "point": "E1", "loss": 0, "kind": "live", "price": 1 },
+      { "point": "B3", "loss": 2, "kind": "own" },
+      { "point": "E7", "loss": 2, "kind": "foe" }
+    ]
+  },
+  "still-open-7": {
+    "ask": "choose",
+    "turn": "B",
+    "black": "C9 A8 B8 C8 D8 C7 D7 F7 C6 F6 J6 B5 C5 E5 G5 H5 A4 C4 E4 F4 G4 A3 B3 E3 H3 J3 F2 G2",
+    "white": "D9 E9 G9 J9 E8 F8 J8 E7 G7 H7 E6 H6 D4 C3 D3 A2 B2 D2 E2 H2 J2 C1 E1 F1 G1 H1 J1",
+    "leads": [5, 4],
+    "line": "G6",
+    "options": [
+      { "point": "J5", "loss": 1, "kind": "dame" },
+      { "point": "D6", "loss": 1, "kind": "dame" },
+      { "point": "G6", "loss": 0, "kind": "live", "price": 1, "sente": "theirs" },
+      { "point": "B6", "loss": 2, "kind": "own" },
+      { "point": "G8", "loss": 2, "kind": "foe" }
+    ]
+  },
+  "still-open-8": {
+    "ask": "choose",
+    "turn": "B",
+    "black": "B9 E9 F9 C8 D8 F8 D7 E7 A6 B6 C6 H6 A5 H5 A4 B4 F4 G4 H4 A3 E3 F3 D2 E2 G2 H2 H1",
+    "white": "G9 G8 F7 G7 H7 D6 E6 F6 B5 C5 F5 G5 C4 D4 E4 B3 C3 A2 C2 F2 C1 D1 E1 F1 G1",
+    "leads": [8, 6],
+    "line": "J7",
+    "options": [
+      { "point": "J7", "loss": 0, "kind": "live", "price": 2 },
+      { "point": "G6", "loss": 2, "kind": "dame" },
+      { "point": "D3", "loss": 2, "kind": "dame" },
+      { "point": "A7", "loss": 3, "kind": "own" },
+      { "point": "A1", "loss": 3, "kind": "foe" }
+    ]
+  },
+  "move-price-1": {
+    "ask": "price",
+    "turn": "B",
+    "black": "E9 F9 F8 E7 F7 G7 F6 G6 H6 D5 E5 G5 J5 F4 H4 E3 F3 D2 E2 F2 G2 G1",
+    "white": "D9 D8 E8 D7 C6 C5 B4 D4 D3 C2 C1 D1 E1 F1",
+    "leads": [-1, -2],
+    "line": "D6",
+    "price": { "points": "D6 E6", "gap": 1, "black": "D6", "white": "D6" }
+  },
+  "move-price-2": {
+    "ask": "price",
+    "turn": "W",
+    "black": "E9 F9 E8 D7 E7 D6 E5 F5 E4 D3 D2 D1 E1",
+    "white": "G9 F8 H8 F7 G7 E6 G6 G5 F4 E3 F3 E2 F1",
+    "leads": [10, 8],
+    "line": "F6",
+    "price": { "points": "F6", "gap": 2, "black": "F6", "white": "F6" }
+  },
+  "move-price-3": {
+    "ask": "price",
+    "turn": "B",
+    "black": "C9 D9 F9 H9 J9 C8 D8 E8 B7 C7 D7 G7 H7 C6 E6 G6 J6 E5 F5 H5 F4 G4 J4 F3 H3 E2 H2 E1 F1 G1",
+    "white": "B9 A8 B8 A7 B6 D6 A5 C5 D5 B4 C4 D3 E3 D2 D1",
+    "leads": [8, 7],
+    "line": "E4",
+    "price": { "points": "D4 E4", "gap": 1, "black": "E4", "white": "E4" }
+  },
+  "move-price-4": {
+    "ask": "price",
+    "turn": "B",
+    "black": "B8 H8 C7 G7 H7 C6 E6 F6 G6 A5 B5 C5 E5 F5 B4 D4 E4",
+    "white": "H6 G5 H5 A4 C4 F4 A3 B3 C3 D3 E3 F3",
+    "leads": [1, -1],
+    "line": "J6",
+    "price": { "points": "J8 J7 J6 J5", "gap": 2, "black": "J6", "white": "J7 J8 J6" }
+  },
+  "move-price-5": {
+    "ask": "price",
+    "turn": "W",
+    "black": "A8 C8 D8 B7 D7 F7 A6 B6 D6 F6 J6 B5 D5 E5 F5 H5 J5 A4 E4 G4 J4 B3 F3 H3 A2 B2 E2 C1",
+    "white": "H9 E8 F8 G8 E7 H7 J7 E6 G6 H6 G5",
+    "leads": [30, 28],
+    "line": "D9 C9 E9",
+    "price": { "points": "C9 D9 E9 F9", "gap": 2, "black": "E9", "white": "D9 C9 E9" }
+  },
+  "move-price-6": {
+    "ask": "price",
+    "turn": "W",
+    "black": "A7 A6 B6 D6 B5 D5 E5 B4 E4 H4 B3 D3 E3 H3 C2 E2 G2 F1",
+    "white": "G9 A8 G8 J8 B7 C7 D7 E7 H7 C6 E6 F6 H6 C5 F5 H5 C4 D4 F4 G4 F3 F2",
+    "leads": [-2, -4],
+    "line": "J4 J5 J6 J3 J5",
+    "price": { "points": "J6 J5 J4 J3", "gap": 2, "black": "J5", "white": "J4 J5 J6 J3 J5" }
+  },
+  "move-price-7": {
+    "ask": "price",
+    "turn": "B",
+    "black": "B9 D9 B8 D8 A7 B7 C7 D7 B6 D6 B5 D5 D4 B3 C2 C1 D1",
+    "white": "E9 G9 E8 G8 E7 F7 G7 H7 J7 E6 H6 E5 H5 E4 C3 D3 F3 H3 E2 G2 F1",
+    "leads": [-10, -13],
+    "line": "C4",
+    "price": { "points": "C6 C5 A4 B4 C4", "gap": 3, "black": "C4", "white": "C4" }
+  },
+  "move-price-8": {
+    "ask": "price",
+    "turn": "B",
+    "black": "B9 D9 B8 D8 A7 B7 C7 D7 B6 D6 B5 D5 D4 B3 C3 C2 E2 C1 D1 E1",
+    "white": "E9 G9 E8 G8 E7 F7 G7 H7 J7 E6 H6 E5 H5 E4 D3 G3 H3 F2 G2 F1",
+    "leads": [-3, -7],
+    "line": "E3",
+    "price": { "points": "F4 E3 F3 D2", "gap": 4, "black": "E3", "white": "E3" }
+  },
+  "sente-gote-1": {
+    "ask": "sente",
+    "turn": "B",
+    "black": "F9 E8 F8 D7 E7 E6 D5 E5 F5 H5 F4 G4 H4 D3 E3 F3 G2 E1 F1 G1",
+    "white": "C9 D9 E9 B8 D8 C7 C6 D6 C5 C4 D4 E4 C3 B2 D2 E2 F2 C1",
+    "leads": [7, 6],
+    "line": "D1 C2",
+    "sente": { "point": "D1", "isSente": true, "due": 3, "line": "D1 C2" }
+  },
+  "sente-gote-2": {
+    "ask": "sente",
+    "turn": "B",
+    "black": "C9 F9 G9 F8 A7 E7 F7 D6 B5 C5 D5 E5 C4 D3 D2 E2 E1 F1",
+    "white": "H9 G8 J8 G7 F6 G6 D4 E4 G4 E3 F3 F2 G2 G1",
+    "leads": [11, 9],
+    "line": "F5 G5",
+    "sente": { "point": "F5", "isSente": false, "due": 1, "line": "F5 G5" }
+  },
+  "sente-gote-3": {
+    "ask": "sente",
+    "turn": "W",
+    "black": "A6 E6 A5 B5 E5 F5 G5 H5 B4 C4 G4 H4 J4 D3",
+    "white": "D8 F8 G8 H8 A7 C7 E7 J7 B6 C6 D6 F6 G6 H6 C5 D5 J5",
+    "leads": [9, 8],
+    "line": "D4 E4",
+    "sente": { "point": "D4", "isSente": true, "due": 2, "line": "D4 E4" }
+  },
+  "sente-gote-4": {
+    "ask": "sente",
+    "turn": "W",
+    "black": "F6 G6 A5 C5 D5 E5 F5 G5 H5 A4 C4 E4 J4 B3 D3 F3 C2 F2 G2 H2",
+    "white": "C8 D8 B7 E7 F7 G7 H7 J7 A6 B6 C6 D6 E6 H6 B5 J5",
+    "leads": [4, 3],
+    "line": "B4 A3",
+    "sente": { "point": "B4", "isSente": true, "due": 4, "line": "B4 A3" }
+  },
+  "sente-gote-5": {
+    "ask": "sente",
+    "turn": "W",
+    "black": "D8 H8 J8 C7 D7 E7 F7 G7 D6 A5 B5 C5 E5 F5 A4 C4 D4 E4 C3 E3 C2",
+    "white": "H7 J7 G6 H6 G5 B4 F4 A3 B3 D3 F3 G3 B2 D2 E2 C1",
+    "leads": [1, 0],
+    "line": "F6",
+    "sente": { "point": "F6", "isSente": false, "due": 0, "line": "F6" }
+  },
+  "sente-gote-6": {
+    "ask": "sente",
+    "turn": "W",
+    "black": "B9 D9 B8 D8 A7 B7 C7 D7 B6 D6 B5 D5 D4 B3 C3 C2 E2 F2 F1",
+    "white": "E9 G9 E8 G8 E7 F7 G7 H7 J7 E6 H6 E5 H5 E4 F3 G3 H3 G2 G1",
+    "leads": [0, -1],
+    "line": "E3 D3",
+    "sente": { "point": "E3", "isSente": true, "due": 7, "line": "E3 D3" }
+  },
+  "sente-gote-7": {
+    "ask": "sente",
+    "turn": "B",
+    "black": "B9 D9 B8 D8 A7 B7 C7 D7 B6 D6 B5 D5 D4 B3 D2 E2 C1 D1",
+    "white": "E9 G9 E8 G8 E7 F7 G7 H7 J7 E6 H6 E5 H5 E4 G3 H3 F2 F1 G1",
+    "leads": [-3, -5],
+    "line": "E3 F3",
+    "sente": { "point": "E3", "isSente": false, "due": 1, "line": "E3 F3" }
+  },
+  "sente-gote-8": {
+    "ask": "sente",
+    "turn": "W",
+    "black": "B9 D9 B8 D8 A7 B7 C7 D7 B6 D6 B5 D5 D4 B3 C2 C1",
+    "white": "E9 G9 E8 G8 E7 F7 G7 H7 J7 E6 H6 E5 H5 E4 H3 D2 E2 E1 F1",
+    "leads": [-9, -11],
+    "line": "D3 C3",
+    "sente": { "point": "D3", "isSente": false, "due": 1, "line": "D3 C3" }
+  },
+  "edge-tricks-1": {
+    "ask": "play",
+    "turn": "B",
+    "black": "B9 D9 B8 D8 A7 B7 C7 D7 B6 D6 B5 D5 D4 B3 C3 D3 C2 D2 E2 C1 D1",
+    "white": "E9 G9 E8 G8 E7 F7 G7 H7 J7 E6 H6 E5 H5 E4 E3 G3 H3 F1 G1",
+    "leads": [-4, -7],
+    "line": "F2 F3 G2 H2",
+    "tree": [
+      {
+        "good": [["F2", "F3", 1]],
+        "bad": [
+          ["E1", 3],
+          ["F4", 4],
+          ["F3", 4],
+          ["G2", 4],
+          ["H2", 4]
+        ],
+        "other": 4
+      },
+      {
+        "good": [["G2", "H2", null]],
+        "bad": [
+          ["E1", 1],
+          ["F4", 2],
+          ["H2", 2]
+        ],
+        "other": 2
+      }
+    ]
+  },
+  "edge-tricks-2": {
+    "ask": "play",
+    "turn": "W",
+    "black": "B9 D9 B8 D8 A7 B7 C7 D7 B6 D6 B5 D5 B4 C4 D4 B3 D3 B2 D2 F2",
+    "white": "E9 G9 E8 G8 E7 F7 G7 H7 J7 E6 H6 E5 G5 E4 H4 E3 F3 G3 H3 H2",
+    "leads": [-1, -3],
+    "line": "E2 E1 G2 F1 G1 D1",
+    "tree": [
+      {
+        "good": [["E2", "E1", 1]],
+        "bad": [
+          ["G2", 1],
+          ["G1", 1],
+          ["F1", 2],
+          ["H1", 2],
+          ["D1", 3],
+          ["E1", 3]
+        ],
+        "other": 3
+      },
+      {
+        "good": [
+          ["G2", "F1", 2],
+          ["G1", "D1", null]
+        ],
+        "bad": [
+          ["D1", 1],
+          ["H1", 1],
+          ["F1", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["G1", "D1", null]],
+        "bad": [
+          ["D1", 1],
+          ["H1", 1]
+        ],
+        "other": 2
+      }
+    ]
+  },
+  "edge-tricks-3": {
+    "ask": "play",
+    "turn": "B",
+    "black": "B9 B8 C8 D8 A7 C7 B6 D6 H6 J6 A5 B5 E5 G5 H5 E4 F4 F3 G3 E2",
+    "white": "C9 D9 E9 E8 F8 G8 D7 E7 F7 G7 H7 J7 C6 F6 G6 C5 A4 B4 C4 D3 C2 D2 B1",
+    "leads": [6, 4],
+    "line": "D1",
+    "tree": [
+      {
+        "good": [["D1", "", null]],
+        "bad": [
+          ["E1", 1],
+          ["E6", 2],
+          ["D5", 2],
+          ["D4", 2],
+          ["F5", 2],
+          ["E3", 2],
+          ["F1", 2],
+          ["C1", 3]
+        ],
+        "other": 3
+      }
+    ]
+  },
+  "edge-tricks-4": {
+    "ask": "play",
+    "turn": "W",
+    "black": "B9 D9 B8 D8 A7 B7 C7 D7 B6 D6 B5 D5 D4 B3 C3 D2 C1 D1 E1",
+    "white": "E9 G9 E8 G8 E7 F7 G7 H7 J7 E6 H6 E5 H5 E4 E3 F3 G3 H3 G1",
+    "leads": [-4, -5],
+    "line": "E2 F1 F2",
+    "tree": [
+      {
+        "good": [
+          ["E2", "F1", 1],
+          ["F2", "", null],
+          ["F1", "E2", 2]
+        ],
+        "bad": [
+          ["D3", 1],
+          ["G2", 1]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["F2", "", null]],
+        "bad": [
+          ["D3", 1],
+          ["G2", 1]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["F2", "", null]],
+        "bad": [
+          ["D3", 1],
+          ["G2", 1]
+        ],
+        "other": 2
+      }
+    ]
+  },
+  "edge-tricks-5": {
+    "ask": "play",
+    "turn": "B",
+    "black": "B9 D9 B8 D8 A7 B7 C7 D7 B6 D6 D5 B4 D4 C3 D3 B2 D2 E2",
+    "white": "E9 G9 E8 G8 E7 F7 G7 H7 J7 E6 H6 E5 E4 H4 E3 G3 G2",
+    "leads": [-2, -4],
+    "line": "F2",
+    "tree": [
+      {
+        "good": [["F2", "", null]],
+        "bad": [
+          ["G1", 1],
+          ["E1", 2],
+          ["F1", 2],
+          ["F4", 3],
+          ["F3", 3]
+        ],
+        "other": 3
+      }
+    ]
+  },
+  "edge-tricks-6": {
+    "ask": "play",
+    "turn": "W",
+    "black": "B9 D9 B8 D8 A7 B7 C7 D7 B6 D6 B5 D5 D4 B3 D3 D2",
+    "white": "E9 G9 E8 G8 E7 F7 G7 H7 J7 E6 H6 E5 H5 E4 F3 H3 F2 E1 F1",
+    "leads": [-5, -8],
+    "line": "D1",
+    "tree": [
+      {
+        "good": [["D1", "", null]],
+        "bad": [
+          ["E3", 3],
+          ["E2", 3],
+          ["C2", 4],
+          ["B1", 4],
+          ["C1", 4]
+        ],
+        "other": 4
+      }
+    ]
+  },
+  "edge-tricks-7": {
+    "ask": "play",
+    "turn": "B",
+    "black": "B9 D9 B8 D8 A7 B7 C7 D7 B6 D6 B5 D5 D4 B3 C3 C2 E2 C1 E1",
+    "white": "E9 G9 E8 G8 E7 F7 G7 H7 J7 E6 H6 E5 H5 E4 D3 G3 H3 D2 F2 G2 F1",
+    "leads": [-2, -7],
+    "line": "E3 F3 D1",
+    "tree": [
+      {
+        "good": [["E3", "F3", 1]],
+        "bad": [
+          ["D1", 5],
+          ["F4", 6],
+          ["F3", 6]
+        ],
+        "other": 6
+      },
+      { "good": [["D1", "", null]], "bad": [["F4", 11]], "other": 11 }
+    ]
+  },
+  "edge-tricks-8": {
+    "ask": "play",
+    "turn": "B",
+    "black": "B9 D9 B8 D8 A7 B7 C7 D7 B6 D6 B5 D5 D4 B3 C3 D3 D2 F2 C1",
+    "white": "E9 G9 E8 G8 E7 F7 G7 H7 J7 E6 H6 E5 H5 E4 F3 G3 H3 G2 E1 G1",
+    "leads": [-4, -6],
+    "line": "E2 F1",
+    "tree": [
+      {
+        "good": [["E2", "F1", null]],
+        "bad": [
+          ["E3", 1],
+          ["D1", 2],
+          ["F1", 4]
+        ],
+        "other": 3
+      }
+    ]
+  },
+  "endgame-order-1": {
+    "ask": "play",
+    "turn": "W",
+    "black": "C9 C8 C7 G7 C6 D6 F6 G6 H6 J6 E5 E4 F4 C3 D3 F3 A2 C2 B1",
+    "white": "D9 D8 E8 F8 G8 H8 D7 E7 F7 H7 J7 E6 H5 H4 E3 G3 D2 E2 F2 H2 C1 D1",
+    "leads": [5, 4],
+    "line": "G5 F5 J5",
+    "tree": [
+      {
+        "good": [["G5", "F5", 1]],
+        "bad": [
+          ["G4", 1],
+          ["J5", 1],
+          ["F5", 2],
+          ["J4", 2],
+          ["J3", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["J5", "", null]],
+        "bad": [
+          ["G4", 1],
+          ["J4", 1],
+          ["J3", 2]
+        ],
+        "other": 2
+      }
+    ]
+  },
+  "endgame-order-2": {
+    "ask": "choose",
+    "turn": "W",
+    "black": "E7 A6 E6 G6 J6 A5 B5 C5 D5 E5 G5 J5 E4 G4 H4 J4 C3 D3 D2 J2 E1",
+    "white": "E8 G8 A7 C7 D7 F7 G7 H7 B6 C6 F6 H6 H5",
+    "leads": [12, 10],
+    "line": "J7 F5",
+    "options": [
+      { "point": "J7", "loss": 0, "kind": "live", "price": 2 },
+      { "point": "D6", "loss": 2, "kind": "dame" },
+      { "point": "F5", "loss": 1, "kind": "live", "price": 1 },
+      { "point": "A2", "loss": 3, "kind": "foe" }
+    ]
+  },
+  "endgame-order-3": {
+    "ask": "play",
+    "turn": "B",
+    "black": "F9 F8 E7 F7 G7 F6 G6 H6 D5 E5 G5 J5 F4 H4 E3 F3 D2 E2 F2 G2 G1",
+    "white": "D8 E8 D7 C6 C5 B4 D4 D3 C2 C1 D1 E1 F1",
+    "leads": [-1, -2],
+    "line": "E9 D9 D6",
+    "tree": [
+      {
+        "good": [["E9", "D9", 1]],
+        "bad": [
+          ["D6", 1],
+          ["E4", 1],
+          ["C9", 2],
+          ["D9", 2],
+          ["E6", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["D6", "", null]],
+        "bad": [
+          ["E6", 1],
+          ["E4", 1],
+          ["C9", 2]
+        ],
+        "other": 2
+      }
+    ]
+  },
+  "endgame-order-4": {
+    "ask": "choose",
+    "turn": "W",
+    "black": "G9 H9 G8 J8 H7 B6 D6 G6 H6 A5 B5 C5 E5 G5 E4 C3 D3 F3 F2 F1",
+    "white": "F9 F8 A7 B7 C7 D7 E7 F7 G7 A6 C6 H5 J5 F4 G4 G3 H3 G2 G1 H1",
+    "leads": [4, 3],
+    "line": "E6 D5 J6",
+    "options": [
+      { "point": "J6", "loss": 1, "kind": "live", "price": 1 },
+      { "point": "E6", "loss": 0, "kind": "live", "price": 1, "sente": "mine" },
+      { "point": "D8", "loss": 2, "kind": "own" },
+      { "point": "B2", "loss": 2, "kind": "foe" }
+    ]
+  },
+  "endgame-order-5": {
+    "ask": "play",
+    "turn": "W",
+    "black": "C9 A8 B8 C8 D8 C7 D7 F7 C6 F6 J6 B5 C5 E5 G5 H5 A4 C4 E4 F4 G4 A3 B3 E3 H3 J3 F2 G2",
+    "white": "D9 E9 G9 J9 E8 F8 J8 E7 G7 H7 E6 H6 D4 C3 D3 A2 B2 D2 E2 H2 J2 C1 E1 F1 G1 H1 J1",
+    "leads": [5, 4],
+    "line": "G6 F5",
+    "tree": [
+      {
+        "good": [
+          ["J7", "J5", 1],
+          ["G6", "F5", null]
+        ],
+        "bad": [
+          ["J5", 1],
+          ["D6", 1],
+          ["D5", 1]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["G6", "F5", null]],
+        "bad": [
+          ["D6", 1],
+          ["D5", 1]
+        ],
+        "other": 2
+      }
+    ]
+  },
+  "endgame-order-6": {
+    "ask": "choose",
+    "turn": "W",
+    "black": "F9 F8 F7 H7 J7 D6 F6 J6 B5 C5 E5 A4 B4 F4 G4 F3 C2 D2 E2 E1 F1",
+    "white": "C9 E9 B8 D8 E8 B7 D7 E7 A6 B6 C6 H6 A5 H5 J5 H4 G3 F2 G2 H2 G1",
+    "leads": [8, 7],
+    "line": "E6 D5 G6",
+    "options": [
+      { "point": "G6", "loss": 1, "kind": "live", "price": 1 },
+      { "point": "E6", "loss": 0, "kind": "live", "price": 1, "sente": "mine" },
+      { "point": "H3", "loss": 2, "kind": "own" },
+      { "point": "E3", "loss": 2, "kind": "foe" }
+    ]
+  },
+  "endgame-order-7": {
+    "ask": "choose",
+    "turn": "B",
+    "black": "E9 H9 D8 E8 J8 C7 D7 F7 G7 H7 C6 F6 B5 C5 F5 B3 C3 G3 A2 B2 D2 E2 G2 H2 J2 F1",
+    "white": "C9 D9 B8 C8 B7 J7 B6 G6 H6 J6 A5 D5 E5 G5 A4 B4 C4 F4 G4 H4 A3 D3 E3 F3 H3 F2",
+    "leads": [7, 6],
+    "line": "J3 J4 E6",
+    "options": [
+      { "point": "D6", "loss": 1, "kind": "live", "price": 1 },
+      { "point": "J3", "loss": 0, "kind": "live", "price": 1 },
+      { "point": "B1", "loss": 2, "kind": "own" },
+      { "point": "A8", "loss": 2, "kind": "foe" }
+    ]
+  },
+  "endgame-order-8": {
+    "ask": "play",
+    "turn": "W",
+    "black": "B9 C9 D9 B8 C7 C6 E6 F6 E5 B4 C4 A3 C3 D3 B2 D2 B1",
+    "white": "E9 C8 D8 F8 H8 D7 E7 F7 H7 G6 H6 F5 H5 J5 F4 J4 F3 C2 E2 F2 G2 C1 D1 E1 F1",
+    "leads": [-7, -8],
+    "line": "D6 D5 E4 D4",
+    "tree": [
+      {
+        "good": [
+          ["D6", "D5", 1],
+          ["E4", "D6", 2]
+        ],
+        "bad": [
+          ["E3", 1],
+          ["C5", 2],
+          ["D5", 2],
+          ["D4", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["E4", "D4", null]],
+        "bad": [
+          ["E3", 1],
+          ["C5", 2],
+          ["D4", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["D4", "D5", null]],
+        "bad": [
+          ["E3", 1],
+          ["C5", 2],
+          ["D5", 2]
+        ],
+        "other": 2
+      }
+    ]
+  },
+  "last-moves-1": {
+    "ask": "play",
+    "turn": "W",
+    "black": "D9 E9 E8 F8 G8 H7 D6 F6 G6 H6 J6 C5 E5 F5 H5 C4 E4 A3 B3 C3 D3 E2 F2 G2",
+    "white": "C9 D8 B7 C7 D7 E7 F7 A6 C6 B5 G5 J5 B4 G4 H4 J4 F3 G3 J3 H2 G1 H1",
+    "leads": [6, 5],
+    "line": "E6 D5 F1 E1 A4",
+    "tree": [
+      {
+        "good": [["E6", "D5", 1]],
+        "bad": [
+          ["G7", 1],
+          ["A4", 1],
+          ["F4", 1],
+          ["E3", 1],
+          ["F1", 1],
+          ["D5", 2],
+          ["A5", 2],
+          ["D1", 2],
+          ["E1", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["F1", "E1", 2]],
+        "bad": [
+          ["G7", 1],
+          ["A4", 1],
+          ["F4", 1],
+          ["E3", 1],
+          ["A5", 2],
+          ["D1", 2],
+          ["E1", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["A4", "", null]],
+        "bad": [
+          ["G7", 1],
+          ["A5", 1],
+          ["F4", 1],
+          ["E3", 1],
+          ["D1", 2]
+        ],
+        "other": 2
+      }
+    ]
+  },
+  "last-moves-2": {
+    "ask": "play",
+    "turn": "B",
+    "black": "E9 F9 E8 G8 F7 E6 F6 G6 D5 E5 H5 E4 H4 H3 G2 H2 H1",
+    "white": "B9 D9 A8 C8 D8 A7 B7 C7 D7 E7 D6 C5 G5 C4 F4 G4 C3 E3 G3 B2 D2 E2 F2 B1 D1",
+    "leads": [-1, -1],
+    "line": "D4 F1",
+    "tree": [
+      {
+        "good": [
+          ["F5", "F3", 1],
+          ["D4", "F1", null],
+          ["F1", "D4", null],
+          ["G1", "F1", 3]
+        ],
+        "bad": [
+          ["D3", 1],
+          ["E1", 1]
+        ],
+        "other": 1
+      },
+      {
+        "good": [
+          ["D4", "F1", null],
+          ["F1", "D4", null],
+          ["G1", "F1", 2]
+        ],
+        "bad": [
+          ["D3", 1],
+          ["E1", 1]
+        ],
+        "other": 1
+      },
+      { "good": [["D4", "", null]], "bad": [["D3", 2]], "other": 2 },
+      {
+        "good": [
+          ["F5", "F3", 2],
+          ["D4", "", null]
+        ],
+        "bad": [["D3", 2]],
+        "other": 2
+      }
+    ]
+  },
+  "last-moves-3": {
+    "ask": "play",
+    "turn": "B",
+    "black": "E8 F8 C7 E7 A6 B6 C6 F6 G6 C5 D5 E5 G5 B4 C4 G4 H4 F3 G3 F2",
+    "white": "A5 F5 A4 E4 F4 B3 C3 E3 H3 D2 E2 G2 H2 F1",
+    "leads": [17, 16],
+    "line": "J4 J3 D4",
+    "tree": [
+      {
+        "good": [
+          ["B5", "A3", 1],
+          ["J4", "J3", 4],
+          ["J3", "J4", 5]
+        ],
+        "bad": [
+          ["A3", 1],
+          ["J5", 1],
+          ["D4", 1],
+          ["D3", 1],
+          ["J2", 3]
+        ],
+        "other": 2
+      },
+      {
+        "good": [
+          ["J4", "J3", 2],
+          ["J3", "J4", 3]
+        ],
+        "bad": [
+          ["J5", 1],
+          ["D4", 1],
+          ["D3", 1],
+          ["J2", 3]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["D4", "", null]],
+        "bad": [
+          ["J5", 2],
+          ["J2", 2],
+          ["D3", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["J5", "D4", null]],
+        "bad": [
+          ["D3", 2],
+          ["J2", 5]
+        ],
+        "other": 3
+      },
+      {
+        "good": [
+          ["B5", "A3", 2],
+          ["D4", "", null]
+        ],
+        "bad": [
+          ["A3", 1],
+          ["J5", 2],
+          ["J2", 2],
+          ["D3", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [
+          ["B5", "A3", 3],
+          ["J5", "D4", null]
+        ],
+        "bad": [
+          ["A3", 1],
+          ["D3", 2],
+          ["J2", 5]
+        ],
+        "other": 3
+      }
+    ]
+  },
+  "last-moves-4": {
+    "ask": "play",
+    "turn": "W",
+    "black": "E9 F8 E7 F7 B6 C6 E6 B5 E5 G5 A4 E4 G4 H4 J4 A3 B3 G3 A2 C2 B1 C1 D1",
+    "white": "F9 G9 G8 G7 H7 J7 F6 G6 H6 C5 D5 H5 J5 B4 C4 C3 D3 E3 F3 H3 D2 E2 G2 H2 E1",
+    "leads": [6, 5],
+    "line": "D6 D7 J3",
+    "tree": [
+      {
+        "good": [
+          ["D6", "D7", 1],
+          ["F5", "F4", 4],
+          ["F4", "F5", 5]
+        ],
+        "bad": [
+          ["D4", 1],
+          ["J3", 1],
+          ["D8", 2],
+          ["C7", 2],
+          ["D7", 2],
+          ["J2", 2],
+          ["J1", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [
+          ["F5", "F4", 2],
+          ["F4", "F5", 3],
+          ["J3", "", null]
+        ],
+        "bad": [
+          ["D4", 1],
+          ["J2", 1],
+          ["J1", 1],
+          ["D8", 2],
+          ["C7", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["J3", "", null]],
+        "bad": [
+          ["D4", 1],
+          ["J2", 1],
+          ["J1", 1],
+          ["D8", 2],
+          ["C7", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["J3", "", null]],
+        "bad": [
+          ["D4", 1],
+          ["J2", 1],
+          ["J1", 1],
+          ["D8", 2],
+          ["C7", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["D6", "D7", 2]],
+        "bad": [
+          ["D4", 1],
+          ["J3", 1],
+          ["D8", 2],
+          ["C7", 2],
+          ["D7", 2],
+          ["J2", 2],
+          ["J1", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["D6", "D7", 3]],
+        "bad": [
+          ["D4", 1],
+          ["J3", 1],
+          ["D8", 2],
+          ["C7", 2],
+          ["D7", 2],
+          ["J2", 2],
+          ["J1", 2]
+        ],
+        "other": 2
+      }
+    ]
+  },
+  "last-moves-5": {
+    "ask": "play",
+    "turn": "W",
+    "black": "E9 H9 D8 E8 J8 C7 D7 F7 G7 H7 C6 F6 C5 F5 B3 C3 G3 A2 B2 D2 E2 G2 H2 J2 F1",
+    "white": "C9 D9 B8 C8 B7 J7 B6 G6 H6 J6 D5 E5 G5 A4 B4 C4 F4 G4 H4 A3 D3 E3 F3 H3 F2",
+    "leads": [7, 6],
+    "line": "E6 B5 A5 J3 J4",
+    "tree": [
+      {
+        "good": [
+          ["E6", "B5", 1],
+          ["B5", "J3", 3],
+          ["J3", "B5", 5]
+        ],
+        "bad": [
+          ["E7", 1],
+          ["D6", 1],
+          ["A6", 1],
+          ["A5", 1],
+          ["J5", 1],
+          ["J4", 1]
+        ],
+        "other": 2
+      },
+      {
+        "good": [
+          ["A5", "J3", 2],
+          ["J3", "A6", null]
+        ],
+        "bad": [
+          ["E7", 1],
+          ["D6", 1],
+          ["A6", 1],
+          ["J4", 1],
+          ["J5", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["J4", "", null]],
+        "bad": [
+          ["E7", 1],
+          ["D6", 1],
+          ["J5", 1],
+          ["A6", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [
+          ["D6", "E6", 4],
+          ["E6", "J4", null],
+          ["J4", "E6", null]
+        ],
+        "bad": [
+          ["E7", 1],
+          ["A6", 1],
+          ["A5", 1],
+          ["J5", 1]
+        ],
+        "other": 1
+      },
+      {
+        "good": [["J4", "", null]],
+        "bad": [
+          ["J5", 1],
+          ["A6", 2],
+          ["A5", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [
+          ["E6", "A6", null],
+          ["A5", "E6", null]
+        ],
+        "bad": [
+          ["D6", 1],
+          ["A6", 1],
+          ["E7", 2],
+          ["J5", 2],
+          ["J4", 2]
+        ],
+        "other": 2
+      }
+    ]
+  },
+  "last-moves-6": {
+    "ask": "play",
+    "turn": "B",
+    "black": "B9 B8 C8 B7 B6 F6 H6 E5 F5 G5 H5 C4 D4 H4 C3 G3 H3 J3 C2 H2 J2 C1",
+    "white": "C9 D9 D8 G8 C7 D7 E7 F7 G7 H7 J7 G6 E4 F4 G4 D3 F3 D2 E2 F2 G2 D1 H1",
+    "leads": [4, 3],
+    "line": "C6 D6 D5 J6 J5",
+    "tree": [
+      {
+        "good": [
+          ["C6", "D6", 1],
+          ["J6", "C6", 7],
+          ["J1", "G1", 9]
+        ],
+        "bad": [
+          ["D6", 1],
+          ["E6", 1],
+          ["C5", 1],
+          ["D5", 1],
+          ["J5", 1],
+          ["G1", 1],
+          ["B5", 2],
+          ["J4", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [
+          ["D5", "J6", 2],
+          ["J6", "D5", 4],
+          ["J1", "G1", 6]
+        ],
+        "bad": [
+          ["E6", 1],
+          ["C5", 1],
+          ["J5", 1],
+          ["G1", 1],
+          ["B5", 2],
+          ["J4", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [
+          ["J5", "", null],
+          ["J1", "G1", 3]
+        ],
+        "bad": [
+          ["E6", 1],
+          ["J4", 1],
+          ["G1", 1],
+          ["B5", 2],
+          ["C5", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["J5", "", null]],
+        "bad": [
+          ["E6", 1],
+          ["J4", 1],
+          ["B5", 2],
+          ["C5", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [
+          ["C5", "", null],
+          ["J1", "G1", 5]
+        ],
+        "bad": [
+          ["E6", 1],
+          ["B5", 1],
+          ["G1", 1],
+          ["J5", 2],
+          ["J4", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["C5", "", null]],
+        "bad": [
+          ["E6", 1],
+          ["B5", 1],
+          ["J5", 2],
+          ["J4", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [
+          ["D5", "J6", 3],
+          ["J6", "D5", 5]
+        ],
+        "bad": [
+          ["E6", 1],
+          ["C5", 1],
+          ["J5", 1],
+          ["B5", 2],
+          ["J4", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [
+          ["C5", "", null],
+          ["J1", "G1", 8]
+        ],
+        "bad": [
+          ["D6", 1],
+          ["E6", 1],
+          ["B5", 1],
+          ["D5", 1],
+          ["G1", 1],
+          ["J5", 2],
+          ["J4", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["C5", "", null]],
+        "bad": [
+          ["D6", 1],
+          ["E6", 1],
+          ["B5", 1],
+          ["D5", 1],
+          ["J5", 2],
+          ["J4", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [
+          ["C6", "D6", 6],
+          ["J6", "C6", 8]
+        ],
+        "bad": [
+          ["D6", 1],
+          ["E6", 1],
+          ["C5", 1],
+          ["D5", 1],
+          ["J5", 1],
+          ["B5", 2],
+          ["J4", 2]
+        ],
+        "other": 2
+      }
+    ]
+  },
+  "last-moves-7": {
+    "ask": "play",
+    "turn": "B",
+    "black": "F9 B8 E8 G8 F7 G7 H7 D6 E6 H6 J6 A5 B5 C5 D5 E5 J5 A4 A3",
+    "white": "F6 G6 F5 H5 F4 H4 J4 B3 D3 F3 A2 B2",
+    "leads": [2, 1],
+    "line": "B4 C4 D4 C3 E4 E3",
+    "tree": [
+      {
+        "good": [
+          ["B4", "C4", 1],
+          ["C4", "E4", 4],
+          ["D4", "B4", 5],
+          ["E4", "E3", 8]
+        ],
+        "bad": [
+          ["C3", 2],
+          ["E3", 2],
+          ["C2", 2],
+          ["E2", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [
+          ["D4", "C3", 2],
+          ["E4", "D4", 3]
+        ],
+        "bad": [
+          ["C3", 2],
+          ["E3", 2],
+          ["C2", 2],
+          ["E2", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["E4", "E3", null]],
+        "bad": [
+          ["E3", 2],
+          ["C2", 2],
+          ["E2", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["E3", "", null]],
+        "bad": [
+          ["C3", 2],
+          ["C2", 2],
+          ["E2", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["C3", "C2", null]],
+        "bad": [
+          ["B4", 1],
+          ["D4", 1],
+          ["E3", 2],
+          ["C2", 2],
+          ["E2", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [
+          ["C4", "E4", 6],
+          ["E4", "C4", 7]
+        ],
+        "bad": [
+          ["C3", 2],
+          ["E3", 2],
+          ["C2", 2],
+          ["E2", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["C3", "C2", null]],
+        "bad": [
+          ["E3", 2],
+          ["C2", 2],
+          ["E2", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["E3", "", null]],
+        "bad": [
+          ["C3", 2],
+          ["C2", 2],
+          ["E2", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [
+          ["B4", "C4", 9],
+          ["C4", "C3", null],
+          ["D4", "B4", 10]
+        ],
+        "bad": [
+          ["C3", 2],
+          ["C2", 2],
+          ["E2", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["D4", "C3", null]],
+        "bad": [
+          ["C3", 2],
+          ["C2", 2],
+          ["E2", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["C4", "C3", null]],
+        "bad": [
+          ["C3", 2],
+          ["C2", 2],
+          ["E2", 2]
+        ],
+        "other": 2
+      }
+    ]
+  },
+  "last-moves-8": {
+    "ask": "play",
+    "turn": "B",
+    "black": "A8 B8 C8 D8 A7 B7 E7 F7 A6 C6 A5 C5 D5 E5 H5 D4 H4 D3 G3 J3 C2 D2 E2 F2 G2 H2",
+    "white": "H9 E8 F8 G8 G7 B6 G6 H6 B5 G5 J5 A4 B4 C4 F4 G4 C3 F3 A2 B2 B1 C1",
+    "leads": [3, 2],
+    "line": "E9 F6 E6 D1 E1",
+    "tree": [
+      {
+        "good": [
+          ["E9", "D9", 1],
+          ["F6", "D9", 5]
+        ],
+        "bad": [
+          ["D9", 1],
+          ["E6", 1],
+          ["F5", 1],
+          ["E4", 1],
+          ["E3", 1],
+          ["J6", 1],
+          ["J4", 1],
+          ["D1", 1],
+          ["C9", 2],
+          ["F9", 2],
+          ["D6", 2],
+          ["H3", 2],
+          ["E1", 2],
+          ["F1", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["C9", "F6", 2]],
+        "bad": [
+          ["F6", 1],
+          ["D1", 1],
+          ["E6", 2],
+          ["F5", 2],
+          ["E4", 2],
+          ["E3", 2],
+          ["J6", 2],
+          ["E1", 2],
+          ["F9", 3],
+          ["D6", 3],
+          ["H3", 3],
+          ["F1", 3]
+        ],
+        "other": 3
+      },
+      {
+        "good": [["E6", "D1", 3]],
+        "bad": [
+          ["F5", 1],
+          ["D1", 1],
+          ["D9", 2],
+          ["F9", 2],
+          ["D6", 2],
+          ["E4", 2],
+          ["E3", 2],
+          ["J6", 2],
+          ["J4", 2],
+          ["E1", 2],
+          ["H3", 3],
+          ["F1", 3]
+        ],
+        "other": 3
+      },
+      {
+        "good": [
+          ["J4", "J6", 4],
+          ["E1", "", null]
+        ],
+        "bad": [
+          ["D9", 1],
+          ["F9", 1],
+          ["F5", 1],
+          ["E4", 1],
+          ["E3", 1],
+          ["J6", 1],
+          ["F1", 1],
+          ["D6", 2],
+          ["H3", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["E1", "", null]],
+        "bad": [
+          ["D9", 1],
+          ["F9", 1],
+          ["F5", 1],
+          ["E4", 1],
+          ["E3", 1],
+          ["F1", 1],
+          ["D6", 2],
+          ["H3", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["C9", "E9", 6]],
+        "bad": [
+          ["E9", 1],
+          ["F5", 1],
+          ["E4", 1],
+          ["E3", 1],
+          ["J6", 1],
+          ["J4", 1],
+          ["D1", 1],
+          ["F9", 2],
+          ["D6", 2],
+          ["E6", 2],
+          ["H3", 2],
+          ["E1", 2],
+          ["F1", 2]
+        ],
+        "other": 2
+      },
+      {
+        "good": [["D1", "", null]],
+        "bad": [
+          ["F5", 1],
+          ["E4", 1],
+          ["E3", 1],
+          ["J6", 1],
+          ["J4", 1],
+          ["E1", 1],
+          ["F9", 2],
+          ["D6", 2],
+          ["E6", 2],
+          ["H3", 2],
+          ["F1", 2]
+        ],
+        "other": 2
+      }
+    ]
+  }
+}

@@ -19,6 +19,8 @@ export function TrickSlide({ trick, count, onNext }: { trick: Trick; count: stri
 }
 
 interface LineSlideProps {
+  /** Сколько линий на доске. Нет: 19. */
+  size?: number
   title: string
   setup: string
   line: string
@@ -30,9 +32,19 @@ interface LineSlideProps {
   count: string
   onNext(): void
 }
-export function LineSlide({ title, setup, line, steps, signs, view, count, onNext }: LineSlideProps) {
+export function LineSlide({
+  size = 19,
+  title,
+  setup,
+  line,
+  steps,
+  signs,
+  view,
+  count,
+  onNext,
+}: LineSlideProps) {
   const { t } = useI18n()
-  const frames = useMemo(() => framesOf(setup, line), [setup, line])
+  const frames = useMemo(() => framesOf(setup, line, size), [setup, line, size])
   const last = frames.length - 1
   const [at, setAt] = useState(0)
   const [isSeen, setSeen] = useState(false)
@@ -42,7 +54,7 @@ export function LineSlide({ title, setup, line, steps, signs, view, count, onNex
   }
   return (
     <div className={styles['row']}>
-      <LessonBoard {...{ frames, at, setup, signs }} {...(view && { shown: view })} label={t(title)} />
+      <LessonBoard {...{ size, frames, at, setup, signs }} {...(view && { shown: view })} label={t(title)} />
       <div className={styles['side']}>
         <div className={styles['content']}>
           <p className={styles['count']}>{count}</p>
