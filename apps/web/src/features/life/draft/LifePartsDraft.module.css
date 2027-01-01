@@ -24,9 +24,7 @@
   border-radius: var(--r-24);
   background: var(--leaf);
   color: var(--ink);
-  box-shadow:
-    0 3px 0 #cdbd9c,
-    0 20px 26px #0b173080;
+  box-shadow: 0 20px 26px #0b173080;
 }
 
 /* Название и кнопки. */
@@ -115,16 +113,18 @@
 }
 
 .parts button {
+  --edge: 1px;
+
   display: grid;
   align-content: center;
   gap: var(--s-8);
   min-height: 62px;
-  padding: var(--s-8) var(--s-10);
+  padding: calc(var(--s-8) - var(--edge)) calc(var(--s-10) - var(--edge));
+  border: var(--edge) solid var(--line);
   border-radius: var(--r-12);
   background: var(--card);
   color: var(--ink);
   text-align: center;
-  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .parts b {
@@ -148,13 +148,6 @@
   background: var(--done-leaf);
 }
 
-.parts [aria-current],
-.sections [aria-current] {
-  background: var(--book);
-  color: #fffaf0;
-  box-shadow: none;
-}
-
 .parts [aria-current] i,
 .sections [aria-current] i {
   background: linear-gradient(90deg, #fffaf0 var(--full), #fffaf04d var(--full));
@@ -169,18 +162,20 @@
 }
 
 .sections button {
+  --edge: 1px;
+
   display: grid;
   grid-template-columns: 1fr auto;
   align-content: center;
   align-items: center;
   gap: var(--s-6);
   min-height: 50px;
-  padding: var(--s-6) var(--s-12);
+  padding: calc(var(--s-6) - var(--edge)) calc(var(--s-12) - var(--edge));
+  border: var(--edge) solid var(--line);
   border-radius: var(--r-12);
   background: var(--card);
   color: var(--ink);
   text-align: left;
-  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .sections b {
@@ -209,6 +204,17 @@
 
 .sections i {
   grid-column: 1 / -1;
+}
+
+/* Тёмная заливка на глаз крупнее светлой, поэтому она не доходит до края на два пикселя. */
+.parts button[aria-current],
+.sections button[aria-current] {
+  --edge: 2px;
+
+  border-color: transparent;
+  border-radius: calc(var(--r-12) + var(--edge));
+  background: var(--book) padding-box;
+  color: #fffaf0;
 }
 
 /* Карточки: пять на пять. */
@@ -240,9 +246,10 @@
 .card {
   background: var(--card);
   transition: transform var(--time-hover);
+  /* Тень мягкая, без полоски снизу: так у всех карточек. */
   box-shadow:
     inset 0 0 0 1px var(--line),
-    0 2px 0 var(--line);
+    0 2px 6px #6b4f2a1f;
 }
 
 .card b,
@@ -280,9 +287,7 @@
 
 /* Отсюда продолжать: рамка цвета кнопки «Продолжить». */
 .next {
-  box-shadow:
-    inset 0 0 0 2px var(--go),
-    0 2px 0 var(--go);
+  box-shadow: inset 0 0 0 2px var(--go);
 }
 
 /* Номер без задачи. */
@@ -329,7 +334,8 @@
 
   .parts button:not([aria-current]):hover,
   .sections button:not([aria-current]):hover {
-    box-shadow: inset 0 0 0 2px var(--book);
+    border-color: var(--book);
+    box-shadow: inset 0 0 0 1px var(--book);
   }
 }
 
@@ -401,7 +407,7 @@
   .parts button {
     gap: var(--s-6);
     min-height: 48px;
-    padding: var(--s-6) var(--s-4);
+    padding: calc(var(--s-6) - var(--edge)) calc(var(--s-4) - var(--edge));
   }
 
   .parts b {
@@ -415,7 +421,7 @@
   .sections button {
     justify-items: center;
     min-height: 56px;
-    padding: var(--s-6);
+    padding: calc(var(--s-6) - var(--edge));
   }
 
   .sections b {
