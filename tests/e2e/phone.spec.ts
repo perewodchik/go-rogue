@@ -60,7 +60,8 @@ for (const size of PHONES) {
     const pass = black.button('Пас')
     await expect(pass).toBeEnabled({ timeout: 9000 })
     const board = await expectStage(black, 240)
-    await expect(host.getByRole('button', { name: 'Замечание' })).toHaveCount(0)
+    // От замечаний за столом только хвостик у края.
+    expect((await host.getByRole('button', { name: 'Замечание' }).boundingBox())!.width).toBe(10)
 
     await black.tap('cc')
     await expect(white.sheet.getByText('Ваш ход.')).toBeVisible()
