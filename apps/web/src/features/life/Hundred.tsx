@@ -7,6 +7,7 @@ import { useState } from 'react'
 import { useSaved } from '../../model/index.ts'
 import { open } from '../../nav/index.ts'
 import { diagramOf } from './diagram.ts'
+import { GapCell, GapTip, useGap } from './Gaps.tsx'
 import styles from './Hundred.module.css'
 import { isSolved, type LifeSet, nextLife, rangeOf, slotsOf, solvedIn } from './sets.ts'
 import { goalText } from './words.ts'
@@ -15,7 +16,9 @@ export function Hundred({ set }: { set: LifeSet }) {
   const { t } = useI18n()
   const state = useSaved()
   const [picked, setPicked] = useState<LifeProblem | null>(null)
+  const { shown, setShown } = useGap()
   const range = rangeOf(set)
+  const slots = slotsOf(set)
   const next = nextLife(state, set[0]!.book, range.a - 1)
   const current = picked ?? (next && set.includes(next) ? next : set[0]!)
   const solved = solvedIn(state, set)
@@ -31,16 +34,23 @@ export function Hundred({ set }: { set: LifeSet }) {
         <span>{t('Решено {k} из {n}', { k: solved, n: set.length })}</span>
         <Meter className={styles['meter']} done={solved} of={set.length} />
       </header>
-      <div className={styles['table']} role="radiogroup" aria-label={t('Задачи {a}–{b}', range)}>
-        {slotsOf(set).map(({ n, problem }) =>
-          problem ? (
-            <Cell key={n} problem={problem} isPicked={problem === current} onPick={setPicked} />
-          ) : (
-            <span key={n} className={styles['empty']} title={t('Пока нет')}>
-              {n}
-            </span>
-          ),
-        )}
+      <div className={styles['frame']}>
+        <div className={styles['table']} role="radiogroup" aria-label={t('Задачи {a}–{b}', range)}>
+          {slots.map(({ n, problem }) =>
+            problem ? (
+              <Cell
+                key={n}
+                problem={problem}
+                name={`life-${range.a}`}
+                isPicked={problem === current}
+                onPick={setPicked}
+              />
+            ) : (
+              <GapCell key={n} n={n} onShow={setShown} />
+            ),
+          )}
+        </div>
+        {shown !== null && <GapTip n={shown} at={shown - range.a} count={slots.length} />}
       </div>
       <Preview problem={current} onStart={start} />
     </Card>
@@ -49,10 +59,12 @@ export function Hundred({ set }: { set: LifeSet }) {
 
 interface CellProps {
   problem: LifeProblem
+  /** Общее у клеток одной таблицы. */
+  name: string
   isPicked: boolean
   onPick(problem: LifeProblem): void
 }
-function Cell({ problem, isPicked, onPick }: CellProps) {
+function Cell({ problem, name, isPicked, onPick }: CellProps) {
   const { t } = useI18n()
   const isDone = isSolved(useSaved(), problem)
   const { n } = problem
@@ -60,7 +72,7 @@ function Cell({ problem, isPicked, onPick }: CellProps) {
     <label className={cx(isDone && styles['solved'])}>
       <input
         type="radio"
-        name={`life-${Math.ceil(n / 100)}`}
+        name={name}
         aria-label={`${t('Задача {n}', { n })}, ${isDone ? t('решена') : t('не решена')}`}
         checked={isPicked}
         onChange={() => onPick(problem)}

@@ -12,6 +12,16 @@ export const goalText = ({ goal, target }: LifeProblem): string => {
   return goal === 'kill' ? t('Убейте белых') : t('Спасите чёрных')
 }
 
+/** Об этих номерах предупреждает сам составитель. */
+const UNSOLVABLE = [218, 533]
+/** Почему номер в сборнике Чо Чикуна пустой. */
+export const gapText = (n: number): string =>
+  UNSOLVABLE.includes(n)
+    ? i18n.now.t('Этой задачи нет: составитель сборника предупреждает, что она не решается.')
+    : i18n.now.t(
+        'Задачи пока нет: программа не смогла надёжно проверить ответ. Без проверки мы задачу не показываем.',
+      )
+
 /** Подсказка без ответа. */
 export function hintText({ goal, hint, worth }: LifeProblem): string {
   const { t } = i18n.now

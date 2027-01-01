@@ -6,7 +6,7 @@ import { close } from '../../nav/index.ts'
 import type { Desk } from '../../table/index.ts'
 import { ProblemNumber } from './Corner.tsx'
 import { SetProgress } from './SetProgress.tsx'
-import { isSolved, lifeAfter, markSolved, nextLife, setOf } from './sets.ts'
+import { isSolved, isWhole, lifeAfter, markSolved, nextLife, setOf } from './sets.ts'
 import { LifeTable } from './solve.tsx'
 
 export async function solveSet(desk: Desk, first: LifeProblem): Promise<void> {
@@ -33,7 +33,7 @@ export async function solveSet(desk: Desk, first: LifeProblem): Promise<void> {
       // Посмотрели решение: задача не засчитана, пока не повторят сами.
       const chosen = await table.tellSolved(
         answer,
-        isSetDone ? t('Итог сотни') : t('Дальше'),
+        isSetDone ? (isWhole(problem) ? t('Посмотреть итог') : t('Итог сотни')) : t('Дальше'),
         table.isOwn ? undefined : t('Ещё раз'),
       )
       if (chosen === 'alt') return problem
@@ -44,14 +44,14 @@ export async function solveSet(desk: Desk, first: LifeProblem): Promise<void> {
   }
 }
 
-/** Сотня решена: что дальше. */
+/** Таблица решена: что дальше. */
 async function tellSet(desk: Desk, problem: LifeProblem): Promise<LifeProblem> {
   const { t } = i18n.now
   const next = nextLife(getSaved(), problem.book, problem.n)
   desk.cheer()
   await desk.ask({
     mentor: { who: 'enso' },
-    title: t('Сотня решена!'),
+    title: isWhole(problem) ? t('Сборник решён!') : t('Сотня решена!'),
     body: t('Все решили сами. Так держать.'),
     pinned: true,
     go: next ? t('Следующая сотня') : t('К списку задач'),

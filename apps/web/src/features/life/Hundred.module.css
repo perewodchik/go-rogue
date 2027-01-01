@@ -1,5 +1,6 @@
 .hundred {
   display: grid;
+  grid-template-rows: auto 1fr;
   grid-template-columns: minmax(0, 1fr) 280px;
   gap: var(--s-16) var(--s-32);
   align-items: start;
@@ -28,16 +29,20 @@
   grid-column: 1 / -1;
 }
 
-/* Линии таблицы это просветы между клетками. */
+/* Подсказка лежит поверх таблицы: сама таблица обрезает всё по скруглённому краю. */
+.frame {
+  position: relative;
+  grid-column: 1;
+}
+
+/* Линии рисует тень клетки в просвете: после последней задачи место остаётся пустым. */
 .table {
   display: grid;
-  grid-column: 1;
   grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: var(--s-2);
   overflow: hidden;
   border: 2px solid var(--line);
   border-radius: var(--r-12);
-  background: var(--line);
 }
 
 .table > * {
@@ -45,6 +50,7 @@
   display: grid;
   place-items: center;
   height: 44px;
+  box-shadow: 0 0 0 2px var(--line);
   background: var(--paper);
   font-size: var(--t-ui);
   font-weight: 800;
@@ -68,6 +74,52 @@
   color: var(--soft);
   font-weight: 400;
   text-decoration: line-through;
+  cursor: help;
+}
+
+/* Почему номер пустой. Мышь её не задевает: иначе она мигала бы под указателем. */
+.tip {
+  position: absolute;
+  z-index: var(--z-popover);
+  inset: 0;
+  pointer-events: none;
+}
+
+.tip p {
+  --wide: 260px;
+
+  position: absolute;
+  bottom: calc(100% - var(--above) + var(--s-8));
+  left: clamp(0px, var(--x) - var(--wide) / 2, 100% - var(--wide));
+  width: var(--wide);
+  margin: 0;
+  padding: var(--s-12) var(--s-14);
+  border-radius: var(--r-12);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--t-small);
+  line-height: 1.45;
+}
+
+.tip::after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% - var(--above) + var(--s-4));
+  left: var(--x);
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--ink);
+}
+
+.under p {
+  top: calc(var(--below) + var(--s-8));
+  bottom: auto;
+}
+
+.under::after {
+  top: calc(var(--below) + var(--s-4));
+  bottom: auto;
 }
 
 .table .solved {
@@ -120,6 +172,7 @@
 
 @media (max-width: 760px) {
   .hundred.hundred {
+    grid-template-rows: none;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s-12);
     padding: var(--s-16) var(--s-10) 0;

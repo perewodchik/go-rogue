@@ -1,4 +1,5 @@
-// Сборник растёт сотнями: сотня это одна таблица, на месте недостающих задач пустые номера.
+// Чо Чикун растёт сотнями: сотня это одна таблица, на месте недостающих задач пустые номера.
+// Задачи Sensei's Library идут подряд, их немного, и они все в одной таблице.
 import { type LifeBookId, lifeBooks, type LifeProblem } from '@tropa/content'
 import { markRead, type Saved } from '../../model/index.ts'
 
@@ -6,19 +7,22 @@ const SIZE = 100
 /** Докуда размечен сборник, даже если последних задач ещё нет. */
 const PLANNED: Partial<Record<LifeBookId, number>> = { cho: 500 }
 const setNo = (n: number) => Math.ceil(n / SIZE)
-/** Сотня задач подряд. */
+/** Задачи одной таблицы: сотня или весь сборник. */
 export type LifeSet = readonly LifeProblem[]
 const setsOf = (problems: readonly LifeProblem[]): readonly LifeSet[] =>
   Array.from({ length: setNo(problems.at(-1)!.n) }, (_, i) => problems.filter(({ n }) => setNo(n) === i + 1))
 export const sets: Readonly<Record<LifeBookId, readonly LifeSet[]>> = {
   cho: setsOf(lifeBooks.cho),
-  senseis: setsOf(lifeBooks.senseis),
+  senseis: [lifeBooks.senseis],
 }
-/** Все номера сотни, как в книге. Без problem: задачи пока нет, на её месте заглушка. */
+/** Сборник не разбит на сотни. */
+export const isWhole = ({ book }: LifeProblem): boolean => sets[book].length === 1
+/** Все номера таблицы, как в книге. Без problem: задачи пока нет, на её месте заглушка. */
 export function slotsOf(set: LifeSet): { n: number; problem?: LifeProblem }[] {
   const { book, n } = set[0]!
+  if (!PLANNED[book]) return set.map((problem) => ({ n: problem.n, problem }))
   const first = (setNo(n) - 1) * SIZE + 1
-  const last = PLANNED[book] ?? lifeBooks[book].at(-1)!.n
+  const last = PLANNED[book]
   return Array.from({ length: Math.min(SIZE, last - first + 1) }, (_, i) => {
     const problem = set.find((own) => own.n === first + i)
     return { n: first + i, ...(problem && { problem }) }
@@ -26,7 +30,7 @@ export function slotsOf(set: LifeSet): { n: number; problem?: LifeProblem }[] {
 }
 export const setOf = ({ book, n }: LifeProblem): LifeSet =>
   sets[book].find((set) => set.some((problem) => problem.n === n))!
-/** Первый и последний номер сотни. */
+/** Первый и последний номер таблицы. */
 export const rangeOf = (set: LifeSet) => ({ a: slotsOf(set)[0]!.n, b: slotsOf(set).at(-1)!.n })
 export const findLife = (book: LifeBookId, n: number): LifeProblem =>
   lifeBooks[book].find((problem) => problem.n === n) ?? lifeBooks[book][0]!

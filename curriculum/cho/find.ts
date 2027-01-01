@@ -73,7 +73,9 @@ if (first === '--one') {
   const [from, to] = first!.split('-').map(Number) as [number, number]
   const known = existsSync(LOG) ? readFileSync(LOG, 'utf8').trim().split('\n') : []
   const outcomes = known.map((line) => JSON.parse(line) as Outcome)
-  const done = new Set(outcomes.flatMap((one) => ('source' in one || !isDeep ? [one.n] : [])))
+  // Второй проход считает всё, чего ещё нет ни в сборнике, ни среди найденного.
+  const own = JSON.parse(readFileSync(new URL('problems.json', import.meta.url), 'utf8')) as Source[]
+  const done = new Set([...own, ...outcomes.filter((one) => 'source' in one || !isDeep)].map(({ n }) => n))
   const queue = Array.from({ length: to - from + 1 }, (_, i) => from + i).filter((n) => !done.has(n))
   const work = async () => {
     for (let n = queue.shift(); n; n = queue.shift())

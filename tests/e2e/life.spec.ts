@@ -165,10 +165,16 @@ test('З-13 решена первая сотня: дальше вторая', as
   await expect(table.sheet.getByText('Решено 1 из 93')).toBeVisible()
 })
 
-test('З-14 на месте 63-й заглушка, после 62-й идёт 64-я', async ({ open }) => {
+test('З-14 на месте 63-й заглушка с объяснением, после 62-й идёт 64-я', async ({ open }) => {
   const done = Array.from({ length: 61 }, (_, i) => `life/${i + 1}`)
   const page = await open({ hash: LIST, state: readWith(done), hurry })
-  await expect(hundredOf(page, 1).getByTitle('Пока нет')).toHaveText(['63', '85'])
+  const gaps = hundredOf(page, 1).getByRole('button', { name: /Задачи пока нет/ })
+  await expect(gaps).toHaveText(['63', '85'])
+  const why = page.getByRole('status').getByText('не смогла надёжно проверить ответ')
+  await gaps.first().hover()
+  await expect(why).toBeInViewport({ ratio: 1 })
+  await page.mouse.move(0, 0)
+  await expect(why).toHaveCount(0)
   await expect(cellOf(page, 63)).toHaveCount(0)
   await start(page)
   const table = new Table(page)
@@ -201,8 +207,11 @@ test('З-15 второй сборник: своя карточка, своя о�
     'href',
     lifeBooks.senseis[0]!.source!,
   )
+  // Весь сборник одной таблицей, хотя задач больше сотни.
+  await expect(page.getByRole('radiogroup')).toHaveCount(1)
+  await expect(page.getByRole('radio')).toHaveCount(lifeBooks.senseis.length)
   expect(await isWide(page)).toBe(false)
-  await page.getByRole('button', { name: 'Решать' }).first().click()
+  await page.getByRole('button', { name: 'Решать' }).click()
   const table = new Table(page)
   await solve(table, 1, await loadLifeAnswers('senseis'))
   await expect(table.button('Дальше')).toBeVisible()

@@ -1,4 +1,4 @@
-// Собирает из проверенных задач две сотни: node curriculum/senseis/life-pick.ts
+// Собирает сборник из проверенных задач: node curriculum/senseis/life-pick.ts
 // Что проверено, лежит в .work/life-check.jsonl, его пишет life.ts.
 //
 // Первая сотня из простых упражнений, вторая из трудных. Внутри сотни от лёгких к трудным.
@@ -51,13 +51,13 @@ const fresh = [...found.values()].filter((one) => {
 
 function choose(): string[] {
   const byEffort = (list: Found[]) => list.sort((a, b) => effort(a) - effort(b) || a.id.localeCompare(b.id, 'en', { numeric: true }))
-  const simple = byEffort(fresh.filter(({ stage }) => stage === 2))
+  const simple = byEffort(fresh.filter(({ stage }) => stage <= 2))
   const first = simple.slice(0, SIZE)
   const hard = fresh.filter(({ stage }) => stage > 2)
   // Не хватило трудных: добираем самыми трудными из простых.
   const spare = simple.slice(SIZE).reverse()
   const second = byEffort([...hard, ...spare.slice(0, Math.max(0, SIZE - hard.length))]).slice(0, SIZE)
-  console.log(`Проверено ${outcomes.length}, годится ${fresh.length}: простых ${simple.length}, трудных ${hard.length}. Добрано из простых ${second.filter(({ stage }) => stage === 2).length}`)
+  console.log(`Проверено ${outcomes.length}, годится ${fresh.length}: простых ${simple.length}, трудных ${hard.length}. Добрано из простых ${second.filter(({ stage }) => stage <= 2).length}`)
   return [...first, ...second].map(({ id }) => id)
 }
 const isKept = existsSync(here(PICKED)) && !process.argv.includes('--again')
