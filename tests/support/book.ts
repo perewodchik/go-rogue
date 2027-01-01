@@ -60,8 +60,8 @@ export const BOOK_PAGES = [
   ...['breath', 'ladder', 'words', 'head', 'price'].map((id) => page(id, `book/manual/${id}`, READER)),
   page('link-try', 'book/manual/link', READER, ['ru'], [/Попробовать/]),
   page('ladder-try', 'book/manual/ladder', EMPTY, ['ru'], [/Попробовать/]),
-  page('head-mistake', 'book/manual/head', READER, ['ru'], [/Частая ошибка/, /В конец/]),
-  page('ladder-moves', 'book/manual/ladder', READER, ['ru'], [/^Дальше/, /В конец/]),
+  page('head-mistake', 'book/manual/head', READER, ['ru'], [/Частая ошибка/, /^Ход вперёд/]),
+  page('ladder-moves', 'book/manual/ladder', READER, ['ru'], [/^Дальше/, /^Ход вперёд/]),
   page('link', 'book/manual/link', READER, ALL),
   ...['r-before', 'r-capture', 'r-groups', 'r-pass'].map((id) => page(id, `book/manual/${id}`, READER)),
 ]

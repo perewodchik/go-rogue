@@ -6,7 +6,7 @@ export interface Spot {
   column: number
   row: number
   /** Откуда к нему ведёт линия. Нет у начальной позиции. */
-  from: { column: number; row: number } | null
+  from: { id: number; column: number; row: number } | null
 }
 export interface TreeMap {
   spots: ReadonlyMap<number, Spot>
@@ -33,7 +33,7 @@ export function mapOf(tree: Tree): TreeMap {
     ids.forEach((id, i) => {
       const spot: Spot = {
         ...{ id, column: column + i, row },
-        from: before && { column: before.column, row: before.row },
+        from: before && { id: before.id, column: before.column, row: before.row },
       }
       own.add(spot.column)
       spots.set(id, spot)
@@ -49,6 +49,47 @@ export function mapOf(tree: Tree): TreeMap {
   }
   const rows = Array.from(taken, (own) => own ?? new Set()).length
   return { spots, columns, rows }
+}
+
+/** Место хода на карте, свёрнутой в строки: шаги от левого верхнего угла. */
+export interface Cell {
+  spot: Spot
+  /** У начала −1: оно стоит на полях. */
+  x: number
+  y: number
+}
+export interface Folded {
+  cells: ReadonlyMap<number, Cell>
+  /** Строки партии: с какого хода начинается и на какой высоте стоит. */
+  lines: { first: number; y: number }[]
+  height: number
+}
+/** Просвет между строками партии, если под ними лежат ветки. */
+const AIR = 0.4
+
+/** Длинная партия ложится строками по across ходов, как текст. Ветки стоят под своей строкой. */
+export function fold({ spots }: TreeMap, across: number): Folded {
+  const lineOf = ({ column }: Spot) => Math.max(0, Math.floor((column - 1) / across))
+  const all = [...spots.values()]
+  const count = Math.max(...all.map(lineOf)) + 1
+  const used = Array.from({ length: count }, (_, line) =>
+    [...new Set(all.filter((spot) => lineOf(spot) === line).map(({ row }) => row))].sort((a, b) => a - b),
+  )
+  const air = used.some((rows) => rows.length > 1) ? AIR : 0
+  let height = 0
+  const lines = used.map((rows, line) => {
+    const y = height + (line ? air : 0)
+    height = y + rows.length
+    return { first: line * across + 1, y }
+  })
+  const cells = new Map(
+    all.map((spot) => {
+      const line = lineOf(spot)
+      const x = spot.column ? (spot.column - 1) % across : -1
+      return [spot.id, { spot, x, y: lines[line]!.y + used[line]!.indexOf(spot.row) }]
+    }),
+  )
+  return { cells, lines, height }
 }
 
 /** Ход и всё, что идёт за ним без поворотов. */

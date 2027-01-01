@@ -71,7 +71,7 @@ export function StepStone(props: {
         style={{ ...spot({ x: Math.round(tag.x), y: Math.round(tag.y) }), width: Math.ceil(tag.w) + 4 }}
       >
         {title}
-        {small && <small>{small}</small>}
+        {small && <small className={cx(kind === 'lesson' && styles['term'])}>{small}</small>}
         {notes && <small>{notes.text}</small>}
       </div>
     </>

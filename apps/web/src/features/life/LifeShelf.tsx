@@ -7,7 +7,7 @@ import { useSaved } from '../../model/index.ts'
 import { go, open } from '../../nav/index.ts'
 import { diagramOf } from './diagram.ts'
 import styles from './LifeShelf.module.css'
-import { SetProgress } from './SetProgress.tsx'
+import { Progress } from './SetProgress.tsx'
 import { nextLife, solvedIn } from './sets.ts'
 import { bookWords } from './words.ts'
 
@@ -30,7 +30,7 @@ export function LifeShelf({ book }: { book: LifeBookId }) {
           <button onClick={() => go({ screen: 'drills', life: book })}>{title}</button>
         </h3>
         <p>{about}</p>
-        <SetProgress at={shown} />
+        <Progress of={lifeBooks[book]} />
       </div>
       <Button onClick={begin}>{!next ? t('Открыть список') : solved ? t('Продолжить') : t('Начать')}</Button>
     </section>

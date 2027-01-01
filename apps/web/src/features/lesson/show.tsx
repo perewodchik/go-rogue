@@ -3,11 +3,14 @@ import type { Diagram } from '@tropa/content'
 import type { Color, Point } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import type { Mark } from '@tropa/board'
+import { knock } from '../../model/index.ts'
 import { type Desk, marksOf, type SheetContent } from '../../table/index.ts'
 import { countFoot } from './count-foot.tsx'
+import { MovesBar } from './MovesBar.tsx'
 import { standAfter } from './stand-after.ts'
 import type { Step, StepContext } from './teaching.ts'
 import { nextText, withDot } from './texts.ts'
+import styles from './lesson.module.css'
 
 type ShowStep = Step & { kind: 'show' }
 
@@ -42,24 +45,54 @@ export async function show(step: ShowStep, context: StepContext, isSeen = false)
   const { position } = step
   const sheet = sheetOf(step, context)
   const long = position.moves.length > BY_HAND
-  const canRepeat = long || (isSeen && !!position.moves.length)
-  const alt = canRepeat ? i18n.now.t('Показать ещё раз') : undefined
-  const talk = { ...sheet, go: nextText(last), onward: !last, alt }
-  for (let isPlayed = isSeen; ; isPlayed = false) {
-    if (isPlayed) standPlayed(position, long, context)
-    else if (long) await playAll(position, talk, context)
-    else await playByHand(position, sheet, context)
-    const answer = await desk.ask(talk)
-    if (answer !== 'alt') return 'shown'
-    desk.table.lay(position)
+  const count = position.moves.length
+  const canTurn = long || (isSeen && !!count)
+  /** Лист, когда на доске at ходов. */
+  const talk = (at: number, isBusy = false): SheetContent => ({
+    ...sheet,
+    go: nextText(last),
+    onward: !last,
+    isBusy,
+    ...(canTurn && {
+      foot: (choose) => (
+        <>
+          {sheet.foot?.(choose)}
+          <MovesBar at={at} count={count} isBusy={isBusy} onGo={(to) => choose(`move:${to}`)}>
+            <button type="button" className={styles['again']} disabled={isBusy} onClick={() => choose('alt')}>
+              {i18n.now.t('Показать ещё раз')}
+            </button>
+          </MovesBar>
+        </>
+      ),
+      turn: (by) => desk.choose(`move:${at + by}`),
+    }),
+  })
+  if (isSeen) standPlayed(position, count, long, context)
+  else if (long) await playAll(position, talk(0, true), context)
+  else await playByHand(position, sheet, context)
+  for (let at = count; ;) {
+    const answer = await desk.ask(talk(at))
+    if (answer === 'alt') {
+      desk.table.lay(position)
+      await playAll(position, talk(0, true), context)
+      at = count
+      continue
+    }
+    const to = typeof answer === 'string' && answer.startsWith('move:') ? Number(answer.slice(5)) : null
+    if (to === null) return 'shown'
+    if (to < 0 || to > count) continue
+    if (to > at) knock()
+    at = to
+    standPlayed(position, at, true, context)
   }
 }
 
-/** Диаграмма, на которой ходы уже сделаны. */
-function standPlayed(position: Diagram, isNumbered: boolean, { desk }: StepContext): void {
-  if (!position.moves.length) return
-  standAfter(desk, position, position.moves)
-  desk.table.marks(isNumbered ? numbered(desk, position, position.moves.length) : marksOf(position))
+/** Диаграмма, на которой сделаны первые count ходов. */
+function standPlayed(position: Diagram, count: number, isNumbered: boolean, { desk }: StepContext): void {
+  desk.table.lay(position)
+  if (!count) return
+  standAfter(desk, position, position.moves.slice(0, count))
+  desk.table.marks(isNumbered ? numbered(desk, position, count) : marksOf(position))
 }
 
 async function playByHand(position: Diagram, sheet: SheetContent, { desk }: StepContext): Promise<void> {
@@ -89,14 +122,13 @@ async function playAll(position: Diagram, sheet: SheetContent, { desk }: StepCon
   const { t } = i18n.now
   const { table } = desk
   // Кнопки стоят на местах с самого начала: лист от показа не меняется.
-  desk.say({ ...sheet, isBusy: true })
+  desk.say(sheet)
   await desk.sleep(600)
   for (const [i, move] of position.moves.entries()) {
     const [color, point] = [colorOf(move), pointOf(move)]
     await table.put(point, color)
     table.marks(numbered(desk, position, i + 1))
-    if (point === '--')
-      desk.say({ ...sheet, note: color === 'B' ? t('Чёрные пасуют.') : t('Белые пасуют.'), isBusy: true })
+    if (point === '--') desk.say({ ...sheet, note: color === 'B' ? t('Чёрные пасуют.') : t('Белые пасуют.') })
     await desk.sleep(430)
   }
 }

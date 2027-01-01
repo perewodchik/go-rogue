@@ -2,6 +2,7 @@ import { useI18n } from '@tropa/i18n'
 import { cx, Icon } from '@tropa/ui'
 import { DiagramBoard } from '../player/DiagramBoard.tsx'
 import type { MovePlayer } from '../player/MovePlayer.ts'
+import { MoveArrows, MoveCount } from '../player/MoveArrows.tsx'
 import { PlayerBar } from '../player/PlayerBar.tsx'
 import type { Block } from './reading.ts'
 import styles from './ReadingPage.module.css'
@@ -76,7 +77,13 @@ function Figure({ block, player, onTouch, isSketch }: FigureProps) {
   const { t } = useI18n()
   const hasMoves = player.count > 0
   return (
-    <figure {...(hasMoves && { onPointerDown: onTouch, onFocus: onTouch })}>
+    <figure
+      className={cx(hasMoves && styles['played'])}
+      {...(hasMoves && {
+        ...{ role: 'group', 'aria-label': t('Ходы на доске') },
+        ...{ onPointerDown: onTouch, onFocus: onTouch },
+      })}
+    >
       <DiagramBoard
         player={player}
         diagram={block.diagram!}
@@ -87,9 +94,10 @@ function Figure({ block, player, onTouch, isSketch }: FigureProps) {
       {(block.caption || hasMoves) && (
         <figcaption>
           {block.caption && <b>{t(block.caption)}</b>}
-          {hasMoves && <PlayerBar player={player} place="page" />}
+          {hasMoves && <MoveCount player={player} />}
         </figcaption>
       )}
+      {hasMoves && <MoveArrows player={player} />}
     </figure>
   )
 }

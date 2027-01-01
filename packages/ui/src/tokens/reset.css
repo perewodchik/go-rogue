@@ -97,8 +97,9 @@ img {
   outline-offset: 3px;
 }
 
-/* Рамка нужна тем, кто ходит с клавиатуры. */
-body:not([data-keys]) :is(button, a):focus-visible {
+/* Рамка нужна только тем, кто ходит клавишей Tab. У полей с текстом она всегда: видно, куда пишут. */
+body:not([data-keys])
+  :focus-visible:not(textarea, input:not([type='range'], [type='radio'], [type='checkbox'])) {
   outline: 0;
 }
 

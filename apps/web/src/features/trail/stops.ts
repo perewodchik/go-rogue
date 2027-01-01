@@ -1,16 +1,21 @@
 // Шаги района с готовыми подписями: из них раскладка строит дорогу.
-import { type District, newArticleOf, people, program, type TrailStep } from '@tropa/content'
+import { type District, newArticleOf, people, program, termOf, type TrailStep } from '@tropa/content'
 import type { Translator } from '@tropa/i18n'
 import { EXAM, notesAt, type Saved, stepStatus, stepTitle } from '../../model/index.ts'
 import type { Stop } from './layout/types.ts'
 import { tasksText } from './texts.ts'
 
-/** Подпись под названием: имя соперника, у босса счёт побед, у камня с задачами их число. */
+/** Английский термин рядом с русским названием. На других языках слова и так из игры. */
+export const termFor = (lesson: string, { lang }: Translator): string | undefined =>
+  lang === 'ru' ? termOf(lesson) : undefined
+
+/** Подпись под названием: термин урока, имя соперника, у босса счёт побед, у камня с задачами их число. */
 export function subtitleOf(state: Saved, step: TrailStep, translator: Translator): string {
   const { t } = translator
   if (step.kind === 'tasks' && step.exam)
     return t('{a} задач и {b} вопроса', { a: EXAM.tasks, b: EXAM.theory })
   if (step.kind === 'tasks') return tasksText(step.tasks.length, translator)
+  if (step.kind === 'lesson') return termFor(step.id, translator) ?? ''
   if (step.kind !== 'duel') return ''
   if (!step.boss) return t(people[step.rival].name)
   const record = state.beat[step.id]

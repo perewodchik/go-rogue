@@ -62,8 +62,8 @@ test('задачу достаточно решить один раз: ошибк
   const isDone = (state: Saved) => !!evidenceOf(state, 'atari').ok?.['0.02/0']
   const missed = answer(stateOf(0), false)
   expect(isDone(missed)).toBe(false)
-  // Верный пункт показали: это ещё не решение.
-  expect(isDone(answer(missed, true, { hint: true }))).toBe(false)
+  // Решили после показанного пункта: всё равно решили.
+  expect(isDone(answer(missed, true, { hint: true }))).toBe(true)
   const solved = answer(missed, true)
   expect(isDone(solved)).toBe(true)
   expect(isDone(answer(solved, false))).toBe(true)

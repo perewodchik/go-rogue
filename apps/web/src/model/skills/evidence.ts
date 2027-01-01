@@ -64,8 +64,6 @@ export type NewEvidence =
       first: boolean
       hint?: boolean
       mix?: boolean
-      /** Ответ на уроке: засчитываем и после показанного пункта. */
-      taught?: boolean
     }
   | { type: 'position'; index: number; won: boolean }
   | { type: 'game'; id: string; at: number; cases: Record<string, (0 | 1)[]> }
@@ -101,8 +99,8 @@ function add(evidence: Evidence, news: SingleEvidence, at: number): Evidence | n
   if (news.type === 'lesson') return { ...evidence, seen: { ...evidence.seen, [news.lesson]: at } }
   if (news.type === 'position')
     return news.won ? { ...evidence, pos: { ...evidence.pos, [news.index]: at } } : null
-  // Верный пункт уже показали: ответ ещё не свой.
-  if (!news.ok || (news.hint && !news.taught)) return null
+  // Решил, пусть и не сразу: задача решена. Закрепить её поможет повторение.
+  if (!news.ok) return null
   return { ...evidence, ok: { ...evidence.ok, [keyOf(news.ref)]: at } }
 }
 

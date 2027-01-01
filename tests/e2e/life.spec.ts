@@ -74,6 +74,8 @@ test('З-10 сборник виден в «Практике», вся карто
   const card = page.locator('section', {
     has: page.getByRole('button', { name: 'Задачи на жизнь и смерть' }),
   })
+  // На карточке счёт всего сборника, а не одной сотни.
+  await expect(card.last().getByText(`Решено 0 из ${lifeProblems.length}`)).toBeVisible()
   await card.last().click({ position: { x: 40, y: 60 } })
   await expect(page.getByText('Решено 0 из 98')).toBeVisible()
   await expect(hundredOf(page, 1).getByRole('radio')).toHaveCount(98)

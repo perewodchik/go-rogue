@@ -65,6 +65,8 @@ function spreadOut(flow: HTMLElement): number[] {
   })
   return placed.map(({ page }) => page)
 }
+/** По бокам доски стоят стрелки ходов: 44 пикселя и просвет с каждой стороны. */
+const ARROWS = 96
 interface Measured {
   pieces: Piece[]
   sheet: Sheet
@@ -77,7 +79,7 @@ export function measure(flow: HTMLElement): Measured {
     hasBoard: 'board' in node.dataset,
     isGlued: 'glued' in node.dataset,
   }))
-  return { pieces, sheet: { height: flow.clientHeight, width: nodes[0]!.clientWidth } }
+  return { pieces, sheet: { height: flow.clientHeight, width: nodes[0]!.clientWidth - ARROWS } }
 }
 const leavesTo = (page: number): number => Math.floor(page / 2) + 1
 /** Сколько разворотов займёт глава. */

@@ -1,10 +1,11 @@
 .tree {
   display: grid;
-  flex: 1 1 0;
+  flex: 1 1 auto;
   align-content: safe center;
   min-height: 0;
-  padding: var(--s-4);
-  overflow: auto;
+  /* Поля и ширину клетки считает TreeView. */
+  padding: var(--s-4) var(--s-8);
+  overflow: hidden auto;
   overscroll-behavior: contain;
   border-radius: var(--r-16);
   background: var(--paper2);
@@ -13,16 +14,11 @@
 /* Мышью карту тянут за любое место. Пальцу полоса не нужна. */
 .tree::-webkit-scrollbar {
   width: 6px;
-  height: 6px;
 }
 
 .tree::-webkit-scrollbar-thumb {
   border-radius: var(--r-6);
   background: color-mix(in srgb, var(--soft), transparent 55%);
-}
-
-.tree::-webkit-scrollbar-corner {
-  background: transparent;
 }
 
 @media (hover: none) {
@@ -38,6 +34,8 @@
 
 .tree svg {
   display: block;
+  /* С «меньше движения» переход есть у всех свойств: карта выросла бы позже, чем её прокрутили к ходу. */
+  transition: none;
 }
 
 .lines {
@@ -45,6 +43,15 @@
   stroke: var(--soft);
   stroke-width: 2;
   opacity: 0.6;
+}
+
+/* С какого хода начинается строка. */
+.number {
+  fill: var(--soft);
+  font: 700 var(--t-caption) / 1 var(--font-text);
+  font-variant-numeric: tabular-nums;
+  text-anchor: end;
+  dominant-baseline: central;
 }
 
 .spot {

@@ -2,6 +2,7 @@
 import { Board } from '@tropa/go'
 import { wholeBoard } from '@tropa/board'
 import { createStore } from 'zustand'
+import { knock } from '../../model/index.ts'
 import type { Replay } from '../../nav/index.ts'
 import type { TableController } from '../../table/index.ts'
 
@@ -10,7 +11,6 @@ export class ReplayPlayer {
   /** Сколько ходов на доске. */
   readonly state = createStore<{ at: number }>(() => ({ at: 0 }))
   private readonly table: TableController
-  private isBusy = false
 
   constructor(table: TableController, replay: Replay) {
     this.table = table
@@ -35,17 +35,11 @@ export class ReplayPlayer {
     this.state.setState({ at })
     this.table.show(this.boardAt(at), this.replay.moves[at - 1]?.point)
   }
-  /** На один ход вперёд камень падает, остальное появляется сразу. */
-  async go(to: number): Promise<void> {
-    const { at, table, count } = this
-    const target = Math.max(0, Math.min(count, to))
-    if (target === at || this.isBusy) return
-    const next = this.replay.moves[at]
-    if (target !== at + 1 || !next?.point) return this.show(target)
-    this.isBusy = true
-    this.state.setState({ at: target })
-    table.marks([])
-    if ((await table.put(next.point, next.color)) < 0) table.show(this.boardAt(target))
-    this.isBusy = false
+  /** Вперёд и назад одинаково быстро: камень сразу на месте, только стучит. */
+  go(to: number): void {
+    const target = Math.max(0, Math.min(this.count, to))
+    if (target === this.at) return
+    if (target === this.at + 1 && this.replay.moves[this.at]!.point) knock()
+    this.show(target)
   }
 }

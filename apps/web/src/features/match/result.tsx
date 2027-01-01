@@ -40,8 +40,8 @@ export async function showResult(match: Match, outcome: Outcome): Promise<void> 
       if ((await review(match, moments!)) === 'again') return
       showUnder()
       table.show(end, game.lastPoint && end.at(game.lastPoint) ? game.lastPoint : null)
-      if (outcome.score) table.territory(countedLand(table.board, 'territory'))
-    } else return leave(match, (choice === 'alt') !== goesOn)
+      if (outcome.score) table.territory(countedLand(table.board, terms.counting ?? 'area'))
+    } else return leave(match, choice === 'alt' || !outcome.cleared)
   }
 }
 
@@ -75,9 +75,7 @@ function sheetOf(match: Match, outcome: Outcome, moments: Moment[] | null, goesO
   const { t } = i18n.now
   const { score, cleared, note } = outcome
   const again = t('Ещё партию')
-  const home = t('На тропу')
   const step = goesOn && !match.game.terms.simulated && findStep(match.game.terms.id)
-  const main = cleared ? t('Дальше') : home
   return {
     title: titleOf(match, outcome),
     ...(score && { foot: () => <MatchTally match={match} score={score} /> }),
@@ -91,9 +89,10 @@ function sheetOf(match: Match, outcome: Outcome, moments: Moment[] | null, goesO
         choose={choose}
       />
     ),
-    go: goesOn ? again : main,
-    onward: cleared && !goesOn,
-    alt: goesOn ? home : again,
+    // Уйти можно стрелкой назад: второй такой кнопки не нужно.
+    go: cleared ? t('Дальше') : again,
+    onward: cleared,
+    alt: cleared ? again : undefined,
   }
 }
 function titleOf(match: Match, { signed, tie, won }: Outcome): string {

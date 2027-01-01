@@ -1,4 +1,5 @@
 import { useI18n } from '@tropa/i18n'
+import { cx } from '@tropa/ui'
 import { Key } from './Key.tsx'
 import styles from './Parts.module.css'
 import type { StudySession } from './session.ts'
@@ -10,7 +11,7 @@ export function BranchesPart({ session }: { session: StudySession }) {
   const { t } = useI18n()
   const { tree, at, home } = session.use()
   return (
-    <div className={styles['part']}>
+    <div className={cx(styles['part'], styles['branches'])}>
       <TreeView session={session} />
       <div className={styles['row']}>
         <input

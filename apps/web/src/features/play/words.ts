@@ -18,8 +18,9 @@ export const strengthText = (who: PersonId, size: number): string => {
 
 const ALL = (Object.keys(people) as PersonId[]).filter((who) => !people[who].gone)
 /** У Нао сила своя у каждого игрока. */
+export const naoKyu = (): number => Math.max(1, kyuOf(getSaved()) - 1)
 const kyuFor = (who: PersonId, size: number) =>
-  who === 'nao' ? kyuOf(getSaved()) - 1 : (rivalKyu(who, size) ?? WEAKEST_KYU + 1)
+  who === 'nao' ? naoKyu() : (rivalKyu(who, size) ?? WEAKEST_KYU + 1)
 /** Соперники от слабых к сильным: сначала знакомые, за ними те, до кого ещё не дошли. */
 export function rivalsFor(size: number): { who: PersonId; isMet: boolean }[] {
   const saved = getSaved()

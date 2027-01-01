@@ -55,6 +55,25 @@ interface CornerProps extends Pick<TableScreenProps, 'study'> {
   choosing: boolean
   onLook(): void
 }
+const TURNS: Record<string, 1 | -1> = { ArrowLeft: -1, ArrowRight: 1 }
+/** Стрелки листают ходы, что бы ни было в фокусе. Поля, «Вид» и окно анализа берут свои стрелки сами. */
+function useTurnKeys({ state }: Desk): void {
+  useEffect(() => {
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      const { turn } = state.getState().content
+      const by = TURNS[event.key]
+      const target = event.target as Element
+      const isHere = target === document.body || !!target.closest('[data-stage]')
+      if (!turn || !by || !isHere || target.closest('[data-tray], input, textarea')) return
+      event.preventDefault()
+      event.stopPropagation()
+      turn(by)
+    }
+    addEventListener('keydown', onKey, true)
+    return () => removeEventListener('keydown', onKey, true)
+  }, [state])
+}
+
 /** «Вид» и «Разбор» в углу стола. */
 function Corner({ study, hasLook, choosing, onLook }: CornerProps) {
   const { t } = useI18n()
@@ -91,6 +110,7 @@ export function TableScreen(props: TableScreenProps) {
   const cheers = useStore(desk.state, (state) => state.cheers)
   usePaint(district)
   useLandShown(desk, teaches)
+  useTurnKeys(desk)
   useEffect(() => sitAt(desk), [desk])
   const leave = () => {
     desk.leave()

@@ -1,3 +1,4 @@
+import { type Harm, replyTo } from '@tropa/content'
 import { type Board, type Color, coordsOf, otherColor, type Point } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import { knock } from '../../model/index.ts'
@@ -63,21 +64,22 @@ export async function refute(desk: Desk, move: WrongMove): Promise<string> {
       : t('Сюда нельзя: у камня не будет дыханий.')
   }
   await desk.sleep(300)
-  const text = await answerTo(desk, move)
-  await desk.sleep(900)
+  const text = (await capture(desk, move)) ?? (await punish(desk, before, move)) ?? (await guess(desk, move))
+  // Ответ соперника надо успеть разглядеть.
+  await desk.sleep(1300)
   table.show(before)
   return text
 }
 
-async function answerTo({ table }: Desk, { point, color, key, candidates = [] }: WrongMove): Promise<string> {
+/** Камням не хватило дыханий: соперник их сразу снимает. */
+async function capture({ table }: Desk, { point, color }: WrongMove): Promise<string | null> {
   const { t } = i18n.now
-  const unsolved = t('Задача пока не решена. Посмотрите ещё раз.')
   const foe = otherColor(color)
   const [liberty, another] = table.board.liberties(point)
   if (liberty && !another) {
     const taken = await table.put(liberty, foe)
     if (taken > 1) return t('Вашим камням не хватило дыханий, их сняли.')
-    return taken === 1 ? t('Вашему камню не хватило дыханий, его сняли.') : unsolved
+    return taken === 1 ? t('Вашему камню не хватило дыханий, его сняли.') : null
   }
   const ownStones = color === 'B' ? table.board.stones().black : table.board.stones().white
   const seen = new Set<Point>()
@@ -91,6 +93,37 @@ async function answerTo({ table }: Desk, { point, color, key, candidates = [] }:
       if (taken === 1) return t('Вашему камню не хватило дыханий, его сняли.')
     }
   }
+  return null
+}
+
+const wordsOf = (harm: Harm): string => {
+  const { t } = i18n.now
+  const words: Record<Harm, string> = {
+    lost: t('Соперник отвечает сюда, и ваши камни в беде.'),
+    saved: t('Соперник отвечает сюда, и его камни спасаются.'),
+    less: t('Соперник отвечает сюда. Есть ход сильнее.'),
+    fine: t('Так тоже играют, но в этой задаче нужен другой ход.'),
+  }
+  return words[harm]
+}
+
+/** Ответ, который для этой позиции прочитан заранее. */
+async function punish({ table }: Desk, before: Board, { point, color, key }: WrongMove): Promise<string | null> {
+  const reply = await replyTo(before.stones(), color, point)
+  if (!reply) return null
+  if (reply.point) {
+    if (table.at(reply.point) || (await table.put(reply.point, otherColor(color))) < 0) return null
+    table.marks([{ point: reply.point, kind: 'ring' }])
+  }
+  const words = wordsOf(reply.harm)
+  return key ? `${words} ${i18n.now.t('Верный пункт обведён.')}` : words
+}
+
+/** Заранее ответ не прочитан: ищем гонку дыханий, а после второй ошибки соперник занимает важный пункт. */
+async function guess({ table }: Desk, { point, color, key, candidates = [] }: WrongMove): Promise<string> {
+  const { t } = i18n.now
+  const unsolved = t('Задача пока не решена. Посмотрите ещё раз.')
+  const foe = otherColor(color)
   if (!key && isNearFight(table.board, point)) {
     const race = findRaceReply(table.board, color, candidates)
     if (race && (await table.put(race.reply, foe)) >= 0) {

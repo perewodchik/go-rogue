@@ -2,16 +2,8 @@ import type { Move } from '@tropa/go'
 import type { Choice, SheetContent } from '../../table/index.ts'
 import { NamedTopic } from './NamedTopic.tsx'
 import { PlayOn } from './play-on.ts'
-import { PlayOnBar } from './PlayOnBar.tsx'
-import {
-  type Answered,
-  leaveFor,
-  manualPage,
-  type Step,
-  type StepContext,
-  tellAnswer,
-  topicOf,
-} from './teaching.ts'
+import { PlayOnBar } from './MovesBar.tsx'
+import { type Answered, type Step, type StepContext, tellAnswer, topicOf } from './teaching.ts'
 import { nextText } from './texts.ts'
 
 /**
@@ -34,24 +26,20 @@ export async function finishQuestion(
   const game = played?.length ? new PlayOn(desk, step.position, played) : null
   const foot = (choose: (choice: Choice) => void) => (
     <>
-      {topic ? (
-        <NamedTopic topic={topic} onRead={mix.exam ? undefined : () => choose('page')} />
-      ) : (
-        sheet.foot?.(choose)
-      )}
+      {topic ? <NamedTopic topic={topic} /> : sheet.foot?.(choose)}
       {game && <PlayOnBar game={game} />}
     </>
   )
-  const answer = await desk.ask({
+  await desk.ask({
     mentor: { who: mentor },
     steps: steps.solved === undefined ? steps : { ...steps, solved: [...steps.solved, steps.at] },
     tone: 'ok',
     ...sheet,
     foot,
+    turn: game?.turnBy,
     go: nextText(last),
     onward: !last,
   })
   await game?.stop()
-  if (answer === 'page') leaveFor(desk, manualPage(topic!))
   return result
 }

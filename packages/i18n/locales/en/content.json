@@ -3147,5 +3147,17 @@
   "Отдали дом, взяли дом. На стриме я зову это переездом.": "Gave up a house, took a house. On stream I call it moving.",
   "Хороший ход, сыгранный рано, обычно плохой. Проверено в прямом эфире, увы.": "A good move played too early is usually a bad one. Tested live on air, alas.",
   "Каждая группа платит два очка. За такие деньги можно пообедать.": "Every group pays two points. You could buy lunch with that.",
-  "Он сделал скуку оружием. Мой кумир, после круассанов.": "He made boredom a weapon. My idol, right after croissants."
+  "Он сделал скуку оружием. Мой кумир, после круассанов.": "He made boredom a weapon. My idol, right after croissants.",
+  "Глаз один. Белые закрыли дыхания снаружи, поставили камень в глаз и сняли чёрных": "One eye. White filled the outside liberties, played into the eye and captured Black",
+  "Одну чёрную группу белые могут снять. Какую?": "White can capture one of the black groups. Which one?",
+  "У этой группы два глаза, её не снять.": "This group has two eyes, so it can’t be captured.",
+  "Чёрные ходят. Сделайте из одного места два глаза.": "Black to play. Turn one space into two eyes.",
+  "Глаз слева и глаз справа. Оба сразу белым не закрыть.": "An eye on the left and an eye on the right. White can’t fill both at once.",
+  "Белые ходят. Не дайте чёрным сделать два глаза.": "White to play. Don’t let Black make two eyes.",
+  "Середина занята, второго глаза у чёрных уже не будет.": "The middle is taken, so Black can’t make a second eye.",
+  "Чёрных окружили со всех сторон. Нужно ли им спасаться?": "Black is surrounded on all sides. Do they need to escape?",
+  "Нет, с двумя глазами группа живёт": "No, a group with two eyes is alive",
+  "Да, надо бежать наружу": "Yes, they must run out",
+  "Белый камень в любом глазу сразу остаётся без дыханий. Чёрные могут спокойно играть в другом месте.": "A white stone in either eye has no liberties right away. Black can safely play elsewhere.",
+  "Дальше край доски, камень пойман.": "The edge of the board is next, so the stone is caught."
 }

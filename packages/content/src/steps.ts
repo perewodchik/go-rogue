@@ -119,7 +119,9 @@ function checkStep(lesson: Lesson, check: Check, order: number): SolveStep {
   const line = position.moves.slice(0, check.moves)
   const answers = check.answers ?? starter(line)
   const alternatives = (check.alternatives ?? []).map((alt) => alt.slice(0, check.moves))
-  const step: SolveStep = { kind: 'solve', position, line, alternatives, answers, goal: check.goal }
+  const { goal, explanation } = check
+  const why = explanation && { explanation }
+  const step: SolveStep = { kind: 'solve', position, line, alternatives, answers, goal, ...why }
   const turned = turnStep(step, lesson.id.charCodeAt(3) * 3 + order * 5 + 1)
   return withSymmetricAlternatives(turned)
 }

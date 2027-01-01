@@ -95,6 +95,25 @@ export const scenes: Record<string, () => Art> = {
         2.4,
       ),
     ),
+  // Корзина на палочке, под ней камень-приманка: отдать и тут же забрать.
+  trap: () =>
+    shade(124, 14) +
+    `<g transform="rotate(33 -47 -42)">${
+      fill('M-50-66Q-44-104 2-110 44-112 56-84L60-62-46-40Z', WOOD.middle) +
+      fill('M2-110Q44-112 56-84L60-62 14-53Q24-90 2-110Z', WOOD.dark, 'opacity=".45"') +
+      repeat(3, (i) =>
+        stroke(
+          `M${-49 + i * 3} ${-58 - i * 15}Q4 ${-72 - i * 15} ${58 - i * 5} ${-76 - i * 10}`,
+          WOOD.light,
+          4,
+        ),
+      ) +
+      stroke('M-47-42L60-63', WOOD.deep, 8)
+    }</g>` +
+    stroke('M-44-40L-40 0', WOOD.light, 6) +
+    stroke('M-41-4Q-56 6-70-2', '#F6E9CC', 3) +
+    ellipse(-10, -6, 14, 8, INK) +
+    ellipse(-14, -9, 5, 2.2, WHITE, 'opacity=".35"'),
   bike,
   post: signpost,
   pots: () =>

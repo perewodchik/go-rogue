@@ -33,11 +33,6 @@
   outline: 0;
 }
 
-body[data-keys] .board:focus {
-  border-radius: var(--r-12);
-  outline: 3px solid var(--ink);
-}
-
 .panel {
   position: relative;
   z-index: var(--z-content);
@@ -60,13 +55,9 @@ body[data-keys] .board:focus {
   white-space: nowrap;
 }
 
-/* Холст больше дерева на тень: так поля вокруг дерева со всех сторон одинаковые. */
 .canvas {
-  position: absolute;
-  top: calc(-1 * var(--bleed));
-  left: calc(-1 * var(--bleed));
-  width: calc(var(--wide) + 2 * var(--bleed));
-  height: calc(var(--tall) + var(--below));
-  /* Стола под доской нет, и тень легла бы на кнопки: видно одно дерево. */
-  clip-path: inset(var(--bleed) var(--bleed) calc(var(--below) - var(--bleed)) round 9px);
+  width: 100%;
+  height: 100%;
+  overflow: clip;
+  border-radius: var(--r-6);
 }

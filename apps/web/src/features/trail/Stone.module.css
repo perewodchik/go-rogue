@@ -254,6 +254,10 @@
   font-size: var(--t-caption);
   color: var(--soft);
 }
+.tag .term {
+  font-weight: 600;
+  opacity: 0.85;
+}
 .tag.tag.far {
   color: var(--soft);
 }

@@ -200,3 +200,18 @@ test('возврат хода и ничья: просит соперник, пр
   await table.button('Согласиться').click()
   await expect(table.sheet.getByRole('heading', { name: 'Ничья' })).toBeVisible()
 })
+
+test('свой камень ложится сразу, а если Fox не принял ход, снимается', async ({ browser }) => {
+  const page = await visitor(browser, `${server.url}#play/fox`)
+  await login(page)
+  await page.getByRole('radio', { name: '9×9', exact: true }).click()
+  const table = await play(page)
+  await expect(table.sheet.getByText('Ваш ход.')).toBeVisible()
+  fox.ignore.add(GAME.move)
+  await table.tap('ee')
+  // Ответа от Fox ещё нет, а камень уже стоит.
+  const said = (text: string) => page.getByText(new RegExp(`^[A-T]\\d+, ${text}$`))
+  await expect(said('чёрный камень')).toHaveCount(1)
+  expect(fox.last(GAME.move)).toBeTruthy()
+  fox.ignore.delete(GAME.move)
+})

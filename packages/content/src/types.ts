@@ -44,6 +44,7 @@ export interface Check {
   /** Другие верные продолжения до поворота диаграммы. */
   alternatives?: MoveText[][]
   goal: string
+  explanation?: string
 }
 
 /** Чего нет, решает размер доски: 9×9 считают по площади, доски побольше по территории. */
