@@ -75,25 +75,24 @@ test('Под указателем и с клавиатуры ворота отк
   await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('Горная школа')
 })
 
-test('Разделы мастерской свёрнуты, на строке виден выбор', async ({ open }) => {
+test('Мастерская: один раздел за раз, открытая вкладка помнится', async ({ open }) => {
   const page = await open({ state: FAR, hash: 'me/studio' })
-  for (const name of ['Сцена', 'Доска', 'Камни', 'Цвета приложения']) {
-    const [head, choice] = [
-      main(page).getByRole('button', { name: new RegExp(`^${name}`) }),
-      main(page).getByRole('radiogroup', { name }),
-    ]
-    await expect(head).toHaveAttribute('aria-expanded', 'false')
-    await expect(choice).toBeHidden()
-    await head.click()
-    await expect(head).toHaveAttribute('aria-expanded', 'true')
-    await expect(choice).toBeVisible()
-    await choice.getByRole('radio').nth(1).click()
-    const picked = choice.getByRole('radio', { checked: true }).locator('span')
-    const chosen = await picked.evaluate((span) => span.firstChild!.textContent!)
-    await head.click()
-    await expect(choice).toBeHidden()
-    await expect(head).toContainText(chosen)
+  const names = ['Стол', 'Доска', 'Камни', 'Цвета']
+  for (const name of names) {
+    await main(page).getByRole('tab', { name, exact: true }).click()
+    const choices = main(page).getByRole('radiogroup', { name: /^(Стол|Доска|Камни|Цвета)$/ })
+    await expect(choices).toHaveCount(1)
+    await expect(choices).toHaveAccessibleName(name)
+    const second = choices.getByRole('radio').nth(1)
+    await second.click()
+    await expect(second).toHaveAttribute('aria-checked', 'true')
   }
+  await main(page).getByRole('tab', { name: 'Навыки' }).click()
+  await main(page).getByRole('tab', { name: 'Мастерская' }).click()
+  await expect(main(page).getByRole('tab', { name: 'Цвета', exact: true })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  )
 })
 
 test('Черновик записок в «Разработке» ведёт к тем же запискам в книге', async ({ open }) => {

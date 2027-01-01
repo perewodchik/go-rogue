@@ -6,8 +6,8 @@ import { defineTheme, type Theme } from './theme.ts'
  */
 export const neutral = defineTheme({
   id: 'neutral',
-  name: 'Общая',
-  when: 'Меню и кнопки одни на все главы',
+  name: 'Сланец',
+  when: 'Спокойные цвета без района',
   dark: false,
   dusk: '#626B8C',
   colors: {
@@ -47,9 +47,20 @@ export const neutral = defineTheme({
   },
 })
 
-/** Пейзаж района, а меню, кнопки, карточки и буквы общие. */
-export function withNeutral(theme: Theme): Theme {
+/** Пейзаж района, а меню, кнопки, карточки и буквы той схемы, которую выбрал человек. */
+export function withScheme(theme: Theme, scheme: Theme): Theme {
   const { sky, ground, ground2, road, road2 } = theme.colors
-  const common = theme.dark ? neutral.night : theme.dusk ? neutral.evening : neutral
-  return { ...theme, colors: { ...common.colors, sky, ground, ground2, road, road2 } }
+  const own = theme.dark ? scheme.night : theme.dusk ? scheme.evening : scheme
+  // Серый текст подобран к своей земле, на чужой ему чуть не хватает контраста.
+  const soft = nearer(own.colors.soft, own.colors.ink)
+  return { ...theme, scheme: scheme.id, colors: { ...own.colors, soft, sky, ground, ground2, road, road2 } }
+}
+
+/** Цвет #rrggbb, сдвинутый на одну восьмую к другому. */
+function nearer(color: string, to: string): string {
+  const parts = [1, 3, 5].map((at) => {
+    const [from, end] = [color, to].map((hex) => parseInt(hex.slice(at, at + 2), 16)) as [number, number]
+    return Math.round(from + (end - from) / 8)
+  })
+  return `#${parts.map((part) => part.toString(16).padStart(2, '0')).join('')}`
 }

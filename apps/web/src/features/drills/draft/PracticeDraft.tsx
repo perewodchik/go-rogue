@@ -1,5 +1,5 @@
 // Черновик новой «Практики»: стол ученика на рассвете, вид сверху, как за партией.
-// Доски здесь только там, где за них садятся. Сборники это стопки карточек, темы записаны в тетради.
+// Доски здесь только там, где за них садятся. Сборники это стопки карточек, темы на листках.
 import { BoardArt } from '@tropa/board'
 import { positions } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
@@ -10,9 +10,9 @@ import { go, open } from '../../../nav/index.ts'
 import { chooseMain, type MainThing } from '../choose-main.ts'
 import { pictureOfPlay } from '../picture.ts'
 import { type Deck, Decks } from './Decks.tsx'
-import { Diary } from './Diary.tsx'
 import PracticeDesk from './PracticeDesk.tsx'
 import styles from './PracticeDraft.module.css'
+import { Topics } from './Topics.tsx'
 
 interface PracticeProps {
   /** Сборники задач. Их собирает app. */
@@ -36,7 +36,7 @@ export default function PracticeDraft({ decks, isPage }: PracticeProps) {
         <h2 className={styles['title']}>{t('Сборники задач')}</h2>
         <Decks decks={decks(state)} />
       </section>
-      <Diary state={state} />
+      <Topics state={state} />
       {games.length > 0 && (
         <section>
           <h2 className={styles['title']}>{t('Доиграть позицию')}</h2>

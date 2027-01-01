@@ -1,0 +1,105 @@
+/* stylelint-disable color-no-hex -- тень на столе, бумага и чернила из темы */
+.sheets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-28) var(--s-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Листок бумаги, как карточки сборников. Сверху напечатан угол доски: линии уходят за край листка. */
+.sheets li {
+  overflow: hidden;
+  padding-bottom: var(--s-10);
+  border-radius: var(--r-12);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 8px 16px #0b173073;
+}
+
+.sheets header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-12);
+  height: 88px;
+  margin-bottom: var(--s-8);
+  padding-left: var(--s-16);
+  background: var(--paper2);
+}
+
+.sheets h3 {
+  font: 800 var(--t-title-s) / 1.15 var(--font-display);
+}
+
+.sheets header svg {
+  flex: none;
+  align-self: end;
+  width: 132px;
+  height: 78px;
+}
+
+.sheets button,
+.sheets p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-12);
+  width: calc(100% - 2 * var(--s-6));
+  min-height: 38px;
+  margin-inline: var(--s-6);
+  padding: 0 var(--s-10);
+  border-radius: var(--r-12);
+  font-size: var(--t-ui);
+  line-height: 1.2;
+  text-align: left;
+}
+
+.sheets b {
+  font-weight: 700;
+}
+
+.sheets span {
+  flex: none;
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Закрытая тема. */
+.sheets p {
+  opacity: 0.45;
+}
+
+.sheets button svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--ok);
+}
+
+@media (hover: hover) {
+  .sheets button:hover {
+    background: var(--paper2);
+  }
+}
+
+@media (max-width: 980px) {
+  .sheets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .sheets {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-16);
+  }
+
+  .sheets button,
+  .sheets p {
+    min-height: 44px;
+  }
+}

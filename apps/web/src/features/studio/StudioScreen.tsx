@@ -1,12 +1,11 @@
-// Мастерская: живой стол остаётся на месте, рядом листается всё, что можно заменить.
+// Мастерская: живой стол, рядом вкладки с образцами. Всё на одном экране, без прокрутки.
 import type { Diagram } from '@tropa/content'
 import { otherColor, type Color } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
-import { cx, Icon } from '@tropa/ui'
-import { type ReactNode, useEffect, useId, useState } from 'react'
+import { Segmented } from '@tropa/ui'
+import { useEffect, useState } from 'react'
 import { currentDistrict, getSaved, useIsNight } from '../../model/index.ts'
 import {
-  ChosenLook,
   type LookKind,
   LookPicker,
   LookSwitches,
@@ -16,6 +15,7 @@ import {
 } from '../../table/index.ts'
 import styles from './StudioScreen.module.css'
 
+const KINDS: readonly LookKind[] = ['scene', 'board', 'stones', 'theme']
 const SAMPLE: Diagram = {
   text: '',
   size: 9,
@@ -26,75 +26,47 @@ const SAMPLE: Diagram = {
   marks: [],
 }
 
+/** Открытая вкладка. Помним, пока приложение открыто. */
+let lastKind: LookKind = 'scene'
+
 export function StudioScreen() {
   const { t } = useI18n()
+  const [kind, setKind] = useState(lastKind)
+  const labels: Record<LookKind, string> = {
+    scene: t('Стол'),
+    board: t('Доска'),
+    stones: t('Камни'),
+    theme: t('Цвета'),
+  }
+  const open = (kind: LookKind) => {
+    lastKind = kind
+    setKind(kind)
+  }
   return (
     <div className={styles['studio']}>
+      <h2 className={styles['hidden']}>{t('Мастерская')}</h2>
       <Showcase />
       <div className={styles['racks']}>
-        <Rack kind="scene" title={t('Сцена')} note={t('Всё окно с доской. Меняется и посреди партии.')}>
-          <p className={styles['slot']}>
-            <b>{t('Место для вашей сцены')}</b>
-            <span>
-              {t('Например, трёхмерный пруд с рыбками. Один файл в папке scenes, образец лежит рядом.')}
-            </span>
-          </p>
-        </Rack>
-        <section className={styles['tone']}>
-          <h2>{t('Тема')}</h2>
-          <TonePicker />
+        <section>
+          <Segmented
+            tabs
+            width="fill"
+            label={t('Что заменить')}
+            options={KINDS.map((value) => ({ value, label: labels[value] }))}
+            value={kind}
+            onChange={open}
+          />
+          <LookPicker compact kind={kind} label={labels[kind]} />
         </section>
-        <Rack kind="board" title={t('Доска')} />
-        <Rack kind="stones" title={t('Камни')} />
-        <Rack
-          kind="theme"
-          title={t('Цвета приложения')}
-          note={t('На тропе цвет задаёт район, если не выбрана общая схема.')}
-        />
-        <section className={styles['comfort']}>
-          <h2>{t('Удобство')}</h2>
+        <section>
+          <div className={styles['tone']}>
+            <b>{t('Тема')}</b>
+            <TonePicker />
+          </div>
           <LookSwitches only={['coords', 'light', 'land', 'sound']} />
         </section>
       </div>
     </div>
-  )
-}
-
-/** Какие разделы раскрыты. Помним, пока приложение открыто: вернулись, и всё как было. */
-const unfolded = new Set<LookKind>()
-
-interface RackProps {
-  kind: LookKind
-  title: string
-  note?: string
-  children?: ReactNode
-}
-/** Раздел сворачивается. В свёрнутом видно, что выбрано. */
-function Rack({ kind, title, note, children }: RackProps) {
-  const [isOpen, setIsOpen] = useState(() => unfolded.has(kind))
-  const body = useId()
-  const toggle = () => {
-    if (isOpen) unfolded.delete(kind)
-    else unfolded.add(kind)
-    setIsOpen(!isOpen)
-  }
-  return (
-    <section className={cx(styles['rack'], isOpen && styles['open'])}>
-      <h2>
-        <button type="button" aria-expanded={isOpen} aria-controls={body} onClick={toggle}>
-          <span>{title}</span>
-          <ChosenLook kind={kind} />
-          <Icon name="next" />
-        </button>
-      </h2>
-      <div id={body} className={styles['fold']} inert={!isOpen}>
-        <div>
-          {note && <p className={styles['note']}>{note}</p>}
-          <LookPicker kind={kind} label={title} />
-          {children}
-        </div>
-      </div>
-    </section>
   )
 }
 

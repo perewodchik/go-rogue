@@ -1,8 +1,8 @@
-import { boardLooks, boardSample, scenes, stoneLooks, stonesSample } from '@tropa/board'
+import { boardLooks, boardSample, findScene, scenes, stoneLooks, stonesSample } from '@tropa/board'
 import { useI18n } from '@tropa/i18n'
-import { cx, neutral, themes } from '@tropa/ui'
+import { cx, Icon, neutral, type Theme, themes } from '@tropa/ui'
 import type { CSSProperties, ReactNode } from 'react'
-import { artUrl, setSetting, themeNow, useSettings } from '../model/index.ts'
+import { artUrl, currentDistrict, getSaved, setSetting, themeNow, useSettings } from '../model/index.ts'
 import styles from './LookPicker.module.css'
 
 /** Что выбирают: сцену, доску, камни или цвета. */
@@ -15,27 +15,36 @@ interface Look {
   sample: ReactNode
 }
 
-const picture = (style: CSSProperties, look?: string) => (
-  <i className={cx(styles['sample'], look && styles[look])} style={style} />
-)
-const stripes = (color: 'cloth' | 'ground') => (
-  <i className={cx(styles['sample'], styles['many'])}>
-    {themes.map(({ id }) => (
-      <b key={id} style={{ background: themeNow(id).colors[color] }} />
-    ))}
+const picture = (style: CSSProperties) => <i className={styles['sample']} style={style} />
+/** Образец цветов: страница, на ней полотно меню и главная кнопка. */
+const paint = ({ colors }: Theme, badge?: ReactNode) => (
+  <i className={cx(styles['sample'], styles['day'])} style={{ background: colors.ground }}>
+    <b style={{ background: colors.cloth }} />
+    <b style={{ background: colors.accent }} />
+    {badge}
   </i>
 )
+const tableOf = (id: string, badge?: ReactNode) => {
+  const { image, sample } = findScene(id)
+  return (
+    <i
+      className={cx(styles['sample'], styles['scene'])}
+      style={sample ? { background: sample } : { backgroundImage: `url("${artUrl(image!)}")` }}
+    >
+      {badge}
+    </i>
+  )
+}
+/** «По району»: показываем то, что сейчас, а значок тропы говорит, что оно сменится вместе с ней. */
+const along = <Icon name="trail" />
 
-const LOOKS: Record<LookKind, () => Look[]> = {
+const LOOKS: Record<LookKind, (chosen: string) => Look[]> = {
   scene: () => [
-    { id: 'auto', name: 'По району', note: 'Меняется вместе с тропой', sample: stripes('cloth') },
-    ...scenes.map(({ image, sample, ...scene }) => ({
-      ...scene,
-      sample: picture(
-        sample ? { background: sample } : { backgroundImage: `url("${artUrl(image!)}")` },
-        'scene',
-      ),
-    })),
+    {
+      ...{ id: 'auto', name: 'По району', note: 'Меняется вместе с тропой' },
+      sample: tableOf(currentDistrict(getSaved()).scene, along),
+    },
+    ...scenes.map(({ sample: _, ...scene }) => ({ ...scene, sample: tableOf(scene.id) })),
   ],
   board: () =>
     boardLooks.map((look) => ({
@@ -47,24 +56,15 @@ const LOOKS: Record<LookKind, () => Look[]> = {
       ...look,
       sample: picture({ backgroundImage: `url(${stonesSample(look)})` }),
     })),
-  theme: () => [
-    { id: 'auto', name: 'По району', note: 'Утро, полдень, ночь…', sample: stripes('ground') },
+  // Тёмных районов здесь нет: темно или светло, решает «Тема». Кто выбрал их раньше, видит свой выбор.
+  theme: (chosen) => [
+    {
+      ...{ id: 'auto', name: 'По району', note: 'Меняется вместе с тропой' },
+      sample: paint(themeNow(currentDistrict(getSaved()).id), along),
+    },
     ...[neutral, ...themes]
-      .map(({ id }) => themeNow(id))
-      .map(({ id, name, when, colors }) => ({
-        id,
-        name,
-        note: when,
-        sample: (
-          <i
-            className={cx(styles['sample'], styles['day'])}
-            style={{ background: `linear-gradient(${colors.sky} 0 40%,${colors.ground} 40%)` }}
-          >
-            <b style={{ background: colors.cloth }} />
-            <b style={{ background: colors.accent }} />
-          </i>
-        ),
-      })),
+      .filter(({ id, dark }) => !dark || id === chosen)
+      .map(({ id, name, when }) => ({ id, name, note: when, sample: paint(themeNow(id)) })),
   ],
 }
 
@@ -74,11 +74,12 @@ export function LookPicker({ kind, label, compact }: { kind: LookKind; label: st
   const chosen = useSettings()[kind]
   return (
     <div className={cx(styles['picks'], compact && styles['compact'])} role="radiogroup" aria-label={label}>
-      {LOOKS[kind]().map(({ id, name, note, sketch, sample }) => (
+      {LOOKS[kind](chosen).map(({ id, name, note, sketch, sample }) => (
         <button
           key={id}
           type="button"
           role="radio"
+          title={compact ? t(note) : undefined}
           aria-checked={chosen === id}
           onClick={() => setSetting(kind, id)}
         >
@@ -98,7 +99,7 @@ export function LookPicker({ kind, label, compact }: { kind: LookKind; label: st
 export function ChosenLook({ kind }: { kind: LookKind }) {
   const { t } = useI18n()
   const chosen = useSettings()[kind]
-  const looks = LOOKS[kind]()
+  const looks = LOOKS[kind](chosen)
   const { name, sample } = looks.find(({ id }) => id === chosen) ?? looks[0]!
   return (
     <span className={styles['chosen']}>

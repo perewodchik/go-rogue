@@ -35,7 +35,7 @@
   flex: 1 1 auto;
 }
 
-.fill button:not([aria-checked='true'], :disabled):hover {
+.fill button:not([aria-checked='true'], [aria-selected='true'], :disabled):hover {
   background: var(--line);
 }
 

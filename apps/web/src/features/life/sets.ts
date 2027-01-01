@@ -69,3 +69,7 @@ export function placeIn(state: Saved, book: LifeBookId) {
     skipped: left.filter(({ n }) => n < last),
   }
 }
+
+/** Какая доля задач решена: от нуля до единицы. */
+export const shareOf = (state: Saved, problems: readonly LifeProblem[]): number =>
+  problems.length ? solvedIn(state, problems) / problems.length : 0

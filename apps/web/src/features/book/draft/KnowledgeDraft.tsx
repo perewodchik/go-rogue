@@ -1,11 +1,19 @@
-// Черновик раздела «Знания»: сверху курсы досками, под ними полка со справочником и записками.
+// Черновик раздела «Знания»: комната с окном. В окне место, до которого дошли по тропе, на подоконнике
+// справочник и записки, ниже курсы.
 // Живёт во вкладке «Разработка». Понравится, займёт место «Книги».
 import { CornerArt } from '@tropa/board'
 import { manualIndex } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { cx } from '@tropa/ui'
+import { cx, findTheme } from '@tropa/ui'
 import { type CSSProperties, type ReactNode, useState } from 'react'
-import { artUrl, getSaved, type Saved } from '../../../model/index.ts'
+import {
+  artUrl,
+  currentDistrict,
+  getSaved,
+  type Saved,
+  trailTheme,
+  useIsNight,
+} from '../../../model/index.ts'
 import book from '../Book.module.css'
 import { type linkTo, toNote, toPage } from '../links.ts'
 import { collected, colorOf } from '../notes/collected.ts'
@@ -25,9 +33,38 @@ interface CourseInfo {
 export default function KnowledgeDraft({ courses }: { courses(state: Saved): CourseInfo[] }) {
   const { t } = useI18n()
   const [state] = useState(getSaved)
+  const district = currentDistrict(state)
+  const theme = trailTheme(district.id, useIsNight())
   return (
     <div className={styles['knowledge']}>
       <h1 className={book['hidden']}>Знания</h1>
+      <section className={styles['view']} aria-label="Книги">
+        <div
+          className={styles['window']}
+          data-dusk={theme.dusk ? true : undefined}
+          style={{ '--dusk': theme.dusk, '--land': findTheme(district.id).colors.ground } as CSSProperties}
+        >
+          <img src={artUrl(district.picture)} alt="" />
+        </div>
+        <ul className={styles['sill']}>
+          <Book
+            name="Справочник"
+            about="Приёмы, группы и план партии"
+            cover={<ManualCover hasBookmark={!!manualIndex[state.book?.page ?? '']} />}
+            link={toPage()}
+          />
+          <Book
+            name={t('Записки')}
+            about="Истории и находки от соперников"
+            cover={<NotesCover slips={collected(state).slice(-12).map(colorOf)} />}
+            link={toNote()}
+            isLight
+          />
+          <li className={styles['cat']} aria-hidden="true">
+            <img src={artUrl('p-cat')} alt="" />
+          </li>
+        </ul>
+      </section>
       <section>
         <h2>{t('Курсы')}</h2>
         <ul className={styles['courses']}>
@@ -36,21 +73,6 @@ export default function KnowledgeDraft({ courses }: { courses(state: Saved): Cou
           ))}
         </ul>
       </section>
-      <Shelf name="Под рукой" props={['p-stack', 'p-cat']}>
-        <Book
-          name="Справочник"
-          about="Приёмы, группы и план партии"
-          cover={<ManualCover hasBookmark={!!manualIndex[state.book?.page ?? '']} />}
-          link={toPage()}
-        />
-        <Book
-          name={t('Записки')}
-          about="Истории и находки от соперников"
-          cover={<NotesCover slips={collected(state).slice(-12).map(colorOf)} />}
-          link={toNote()}
-          isLight
-        />
-      </Shelf>
     </div>
   )
 }
@@ -79,21 +101,6 @@ function Course({ id, title, about, done, of, link }: CourseInfo) {
     </li>
   )
 }
-
-/** props: предметы на свободных местах. На телефоне их нет, там две книги занимают всю полку. */
-const Shelf = ({ name, props, children }: { name: string; props: string[]; children: ReactNode }) => (
-  <section>
-    <h2>{name}</h2>
-    <ul className={styles['shelf']}>
-      {children}
-      {props.map((prop) => (
-        <li key={prop} className={styles['prop']} aria-hidden="true">
-          <img src={artUrl(prop)} alt="" />
-        </li>
-      ))}
-    </ul>
-  </section>
-)
 
 interface BookProps {
   name: string

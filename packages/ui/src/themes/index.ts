@@ -10,7 +10,7 @@ import { temple } from './temple.ts'
 import type { Theme } from './theme.ts'
 
 export { multiply } from './multiply.ts'
-export { neutral, withNeutral } from './neutral.ts'
+export { neutral, withScheme } from './neutral.ts'
 export { applyTheme, defineTheme, type Theme, type ThemeColors } from './theme.ts'
 
 export const themes: readonly Theme[] = [tea, market, temple, port, school, salon, hall]

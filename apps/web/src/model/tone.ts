@@ -1,5 +1,5 @@
 // Светло или темно: по выбору человека, а в режиме «Авто» как в телефоне или на компьютере.
-import { findTheme, neutral, type Theme, withNeutral } from '@tropa/ui'
+import { findTheme, type Theme, withScheme } from '@tropa/ui'
 import { useMedia } from '../platform/index.ts'
 import { getSettings, useSettings } from './settings.ts'
 
@@ -16,12 +16,16 @@ export function isNightNow(): boolean {
 }
 /** Цвета района такими, какие они сейчас: днём или ночью. */
 export const themeNow = (id: string): Theme => findTheme(id, isNightNow())
-/** Чьими цветами красить страницу или стол: выбранная в мастерской общая схема заменяет район. */
-export const pageTheme = (chosen: string, district: string): string =>
-  chosen === neutral.id ? chosen : district
-/** Кусок с пейзажем района: при общей схеме меню, карточки и буквы на нём общие. */
-export const landTheme = (theme: Theme): Theme =>
-  getSettings().theme === neutral.id ? withNeutral(theme) : theme
+/** Чьими цветами красить страницу или стол: схема, выбранная в мастерской, заменяет район. */
+export const pageTheme = (chosen: string, district: string): string => (chosen === 'auto' ? district : chosen)
+/** Кусок с пейзажем района: меню, карточки и буквы на нём выбранной схемы, земля и дорога свои. */
+export function landTheme(theme: Theme): Theme {
+  const chosen = getSettings().theme
+  if (chosen === 'auto' || chosen === theme.id) return theme
+  const scheme = findTheme(chosen)
+  // Салон и Верхний зал тёмные всегда, их светлые буквы на дневной земле не видны. Их больше не предлагаем.
+  return scheme.dark ? theme : withScheme(theme, scheme)
+}
 /** Тропа ночью не темнеет: у каждого района своё время суток, при тёмной теме оно чуть приглушено. */
 export const trailTheme = (id: string, isNight = isNightNow()): Theme => {
   const theme = findTheme(id)

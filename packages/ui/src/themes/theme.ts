@@ -39,6 +39,8 @@ export interface Theme extends Paints {
   night: Theme
   /** Тропа при тёмной теме: цвета дня чуть приглушены, а тёмный район и так ночной и не меняется. */
   evening: Theme
+  /** Земля района, а всё остальное этой схемы: см. withScheme. */
+  scheme?: string
 }
 /** Сквозь такое стекло видны рисунки мест при тёмной теме. Окна и фонари на них продолжают светить. */
 const EVENING = '#D7D1CE'
@@ -67,19 +69,19 @@ export function defineTheme({ dusk, night, ...day }: ThemeSource): Theme {
 
 /** Красит страницу или её часть. */
 export function applyTheme(
-  { id, colors, dark, dusk }: Theme,
+  { id, colors, dark, dusk, scheme = '' }: Theme,
   element: HTMLElement = document.documentElement,
 ): void {
   // Открыли приложение: сразу свои цвета, без перехода от чужих. Иначе ночью вспыхивает дневная страница.
-  // С тропы на страницы общей схемы и обратно тоже: экран сменяется сразу, земля не должна догонять.
-  const last = element.dataset['theme']
-  const isAtOnce = !last || (last === 'neutral') !== (id === 'neutral')
+  // С тропы на страницы выбранной схемы и обратно тоже: экран сменяется сразу, земля не должна догонять.
+  const isAtOnce = !element.dataset['theme'] || element.dataset['scheme'] !== scheme
   if (isAtOnce) element.style.transition = 'none'
   for (const [name, color] of Object.entries(colors) as [string, string][])
     element.style.setProperty(`--${name}`, color)
   element.style.setProperty('--dusk', dusk ?? '#ffffff')
   element.style.colorScheme = dark ? 'dark' : 'light'
   element.dataset['theme'] = id
+  element.dataset['scheme'] = scheme
   element.dataset['tone'] = dark ? 'dark' : 'light'
   // Салон и зал тёмные и днём. Ночью приглушаются ещё дерево, стол и доска.
   element.toggleAttribute('data-night', dark && !!dusk)

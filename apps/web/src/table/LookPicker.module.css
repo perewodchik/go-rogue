@@ -41,6 +41,7 @@
 }
 
 .sample {
+  position: relative;
   display: block;
   height: 74px;
   border-radius: var(--r-12);
@@ -53,30 +54,32 @@
   background-size: cover !important;
 }
 
-.many {
-  display: flex;
-  overflow: hidden;
-}
-
-.many b {
-  flex: 1;
-}
-
-.day {
-  position: relative;
-}
-
+/* Полотно меню и кнопка на цвете страницы. */
 .day b {
   position: absolute;
-  bottom: 12px;
-  left: 14px;
-  width: 26px;
-  height: 26px;
+  top: 50%;
+  left: calc(50% - 24px);
+  width: 22px;
+  height: 22px;
   border-radius: var(--r-round);
+  translate: 0 -50%;
 }
 
 .day b + b {
-  left: 48px;
+  left: calc(50% + 2px);
+}
+
+/* «По району»: значок тропы в углу. */
+.sample svg {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 22px;
+  height: 22px;
+  padding: var(--s-2);
+  border-radius: var(--r-6);
+  background: var(--paper);
+  color: var(--ink);
 }
 
 /* Выбранное в заголовке свёрнутого раздела: образец мельче, чем на выбор. */
@@ -96,17 +99,6 @@
   flex: none;
   width: 72px;
   height: 40px;
-}
-
-.chosen .day b {
-  bottom: 9px;
-  left: 14px;
-  width: 18px;
-  height: 18px;
-}
-
-.chosen .day b + b {
-  left: 38px;
 }
 
 /* За столом: три в ряд и без пояснений. */

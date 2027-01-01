@@ -3,11 +3,11 @@ import { type LifeBookId, lifeBooks, type LifeProblem } from '@tropa/content'
 import type { Saved } from '../../model/index.ts'
 import { go, open } from '../../nav/index.ts'
 import { diagramOf } from './diagram.ts'
-import { partOf, parts } from './parts.ts'
-import { placeIn, solvedIn } from './sets.ts'
-import { bookWords, goalText } from './words.ts'
+import { parts } from './parts.ts'
+import { placeIn, shareOf, solvedIn } from './sets.ts'
+import { bookWords } from './words.ts'
 
-/** Цвет сборника: шапка карточки. */
+/** Цвет сборника: полоса сверху карточки. */
 const COLORS: Record<LifeBookId, string> = { senseis: '#b04455', cho: '#2f7a68' }
 
 export const solveLife = ({ book, n }: LifeProblem) =>
@@ -15,25 +15,18 @@ export const solveLife = ({ book, n }: LifeProblem) =>
 
 function deckOf(state: Saved, book: LifeBookId) {
   const all = lifeBooks[book]
-  const { next } = placeIn(state, book)
-  const shown = next ?? all[0]!
-  const { heading, about } = bookWords(book)
+  const { heading, author } = bookWords(book)
   return {
     id: book,
     color: COLORS[book],
+    author,
     title: heading,
-    about,
     done: solvedIn(state, all),
     of: all.length,
-    /** Верхняя карточка: первая новая. Решено всё: первая. */
-    next: {
-      ...{ n: shown.n, position: diagramOf(shown) },
-      ...(!shown.target && { goal: goalText(shown) }),
-    },
-    part: { at: partOf(book, shown.n).no, of: parts[book].length },
-    isOver: !next,
-    solveNext: () => solveLife(shown),
-    openList: () => go({ screen: 'drills', life: book }),
+    /** Сверху первая новая. Решено всё: первая. */
+    position: diagramOf(placeIn(state, book).next ?? all[0]!),
+    parts: parts[book].map(({ problems }) => shareOf(state, problems)),
+    open: () => go({ screen: 'drills', life: book }),
   }
 }
 export const lifeDecks = (state: Saved) => [deckOf(state, 'senseis'), deckOf(state, 'cho')]

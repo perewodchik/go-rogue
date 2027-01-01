@@ -1,24 +1,21 @@
-// Сборники: стопка карточек, сверху следующая задача.
+// Сборники: стопка карточек и название. Нажимается всё целиком и открывает сборник, «Продолжить» уже внутри.
 import { type Cropped, MiniBoard } from '@tropa/board'
 import { useI18n } from '@tropa/i18n'
-import { Button } from '@tropa/ui'
 import type { CSSProperties } from 'react'
 import styles from './Decks.module.css'
 
 export interface Deck {
   id: string
   color: string
+  author: string
   title: string
-  about: string
   done: number
   of: number
-  /** Без goal: вопрос об отмеченных камнях, а на карточке отметок не видно. */
-  next: { n: number; goal?: string; position: Cropped }
-  /** На какой части остановились. */
-  part: { at: number; of: number }
-  isOver: boolean
-  solveNext(): void
-  openList(): void
+  /** Задача, до которой дошли: она сверху стопки. */
+  position: Cropped
+  /** Какая доля решена в каждой части. */
+  parts: number[]
+  open(): void
 }
 
 export const Decks = ({ decks }: { decks: Deck[] }) => (
@@ -29,20 +26,26 @@ export const Decks = ({ decks }: { decks: Deck[] }) => (
   </ul>
 )
 
-function DeckPlace(deck: Deck) {
+function DeckPlace({ color, author, title, done, of, position, parts, open }: Deck) {
   const { t } = useI18n()
-  const { color, title, done, of, isOver } = deck
   return (
     <li className={styles['deck']} style={{ '--deck': color } as CSSProperties}>
-      <TopCard {...deck} />
+      <div className={styles['card']} style={{ boxShadow: thickness(of - done) }} aria-hidden="true">
+        <span>{author}</span>
+        <MiniBoard position={position} size={200} />
+      </div>
       <div className={styles['words']}>
-        <h3>{title}</h3>
-        <p>{t('Часть {a} из {n}', { a: deck.part.at, n: deck.part.of })}</p>
+        <h3>
+          <button type="button" onClick={open}>
+            {title}
+          </button>
+        </h3>
         <p>{t('Решено {k} из {n}', { k: done, n: of })}</p>
-        {!isOver && <Button onClick={deck.solveNext}>{done ? t('Продолжить') : t('Начать')}</Button>}
-        <button type="button" className={styles['list']} onClick={deck.openList}>
-          {t('Открыть сборник')}
-        </button>
+        <span className={styles['parts']} aria-hidden="true">
+          {parts.map((share, i) => (
+            <i key={i} style={{ '--full': `${share * 100}%` } as CSSProperties} />
+          ))}
+        </span>
       </div>
     </li>
   )
@@ -59,16 +62,3 @@ function thickness(left: number): string {
   })
   return [...edges, `4px ${under * 2 + 12}px 16px #0b17308c`].join(', ')
 }
-const TopCard = ({ next, done, of, solveNext }: Deck) => (
-  <button
-    type="button"
-    className={styles['card']}
-    style={{ boxShadow: thickness(of - done) }}
-    onClick={solveNext}
-  >
-    <span>
-      <b>{next.n}</b> {next.goal}
-    </span>
-    <MiniBoard position={next.position} size={200} />
-  </button>
-)

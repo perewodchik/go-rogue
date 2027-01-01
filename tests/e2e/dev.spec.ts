@@ -54,15 +54,12 @@ test('район красит всё приложение, пока открыт
   await expect.poll(() => cloth(page)).toBe(before)
 })
 
-test('общая схема из мастерской: меню одно во всех главах, а земля у каждой своя', async ({ open }) => {
+test('схема из мастерской: меню одно во всех главах, а земля у каждой своя', async ({ open }) => {
   const page = await open({ hash: 'me/studio' })
   const color = (name: string) =>
     page.evaluate((name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim(), name)
-  await page.getByText('Цвета приложения').click()
-  await page
-    .getByRole('radiogroup', { name: 'Цвета приложения' })
-    .getByRole('radio', { name: 'Общая' })
-    .click()
+  await page.getByRole('tab', { name: 'Цвета' }).click()
+  await page.getByRole('radiogroup', { name: 'Цвета' }).getByRole('radio', { name: 'Рынок' }).click()
   const seen: string[][] = []
   for (const place of ['tea', 'port', 'school']) {
     await page.evaluate((place) => (location.hash = `trail/${place}`), place)

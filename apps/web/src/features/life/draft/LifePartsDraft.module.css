@@ -8,8 +8,7 @@
   grid-template:
     'head sections' auto
     'head cards' auto
-    'parts cards' auto
-    'source cards' 1fr / 212px minmax(0, 1fr);
+    'parts cards' 1fr / 212px minmax(0, 1fr);
   gap: var(--s-10) var(--s-24);
   /* Чуть выше обычного: двадцать пять карточек целиком на экране ноутбука. */
   margin-top: calc(-1 * var(--s-16));
@@ -69,25 +68,28 @@
   white-space: nowrap;
 }
 
-/* Точка та же, что на карточках пропущенных задач. */
-.head .skips {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--s-8);
+/* Вторая кнопка тише первой. */
+.head div button + button {
   background: var(--paper);
   color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--line);
 }
 
-.skips::before,
-.skipped b::after {
-  content: '';
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: var(--r-round);
-  background: var(--lamp-wait);
+/* Чьи задачи. Откуда позиции и чем проверены ответы, говорит подсказка. */
+.author {
+  justify-self: start;
+  margin-top: var(--s-4);
+  font-size: var(--t-ui);
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.head .author {
+  width: auto;
+  padding: 0;
 }
 
 /* Части: номер и четыре деления, по одному на секцию. */
@@ -290,13 +292,18 @@
 /* Номер без задачи. */
 .gap {
   color: color-mix(in srgb, var(--ink) 50%, transparent);
-  cursor: help;
   box-shadow: inset 0 0 0 1px var(--line);
 }
 
-.gap span {
+/* Пояснение у надписи. */
+.hint {
+  position: relative;
+  cursor: help;
+}
+
+.hint > span {
   position: absolute;
-  top: 32px;
+  top: calc(100% + var(--s-6));
   left: 0;
   z-index: var(--z-raised);
   width: 240px;
@@ -304,24 +311,20 @@
   border-radius: var(--r-12);
   background: var(--ink);
   color: var(--paper2);
-  font-size: var(--t-small);
-  line-height: 1.35;
+  font: 500 var(--t-small) / 1.35 var(--font-text);
+  white-space: normal;
   box-shadow: var(--rest-7);
 }
 
-/* У правого края подсказка растёт влево. */
-.cards li:nth-child(5n) .gap span,
-.cards li:nth-child(5n + 4) .gap span {
-  right: 0;
-  left: auto;
+.gap > span {
+  top: 32px;
 }
 
-.source {
-  grid-area: source;
-  align-self: end;
-  color: var(--soft);
-  font-size: var(--t-caption);
-  line-height: 1.3;
+/* У правого края подсказка растёт влево. */
+.cards li:nth-child(5n) .gap > span,
+.cards li:nth-child(5n + 4) .gap > span {
+  right: 0;
+  left: auto;
 }
 
 @media (hover: hover) {
@@ -352,7 +355,7 @@
 /* Телефон: всё по порядку сверху вниз, лист от края до края. */
 @media (max-width: 760px) {
   .sheet {
-    grid-template: 'head' 'parts' 'sections' 'cards' 'source' / minmax(0, 1fr);
+    grid-template: 'head' 'parts' 'sections' 'cards' / minmax(0, 1fr);
     gap: var(--s-10);
     margin: 0 calc(-1 * var(--s-8));
     padding: var(--s-12);
@@ -383,7 +386,7 @@
     margin-top: var(--s-12);
   }
 
-  .head .skips {
+  .head div button + button {
     flex: none;
     width: auto;
     padding-inline: var(--s-12);
@@ -444,7 +447,12 @@
     height: 14px;
   }
 
-  .gap span {
+  .author > span {
+    right: 0;
+    left: auto;
+  }
+
+  .gap > span {
     width: 200px;
   }
 }

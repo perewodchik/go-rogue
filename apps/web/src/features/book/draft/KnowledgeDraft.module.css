@@ -1,8 +1,10 @@
-/* Узкий шкаф посередине страницы. */
+/* stylelint-disable color-no-hex -- коврики цветные в любом районе, надпись на них тоже одна */
+/* Комната: окно, под ним на стене курсы. */
 .knowledge {
   display: grid;
-  gap: var(--s-28);
-  max-width: 880px;
+  gap: var(--s-32);
+  max-width: 1000px;
+  margin-top: calc(-1 * var(--s-20));
   margin-inline: auto;
 }
 
@@ -39,12 +41,14 @@
   padding: var(--s-16) var(--s-20);
   border-radius: var(--r-24);
   background: var(--mat);
-  color: var(--leaf);
+  /* Не --leaf: ночью она темнеет, а коврик здесь и так приглушён. */
+  color: #fff8e8;
   text-decoration: none;
   box-shadow: var(--rest-4);
   transition:
     transform var(--time-hover),
     box-shadow var(--time-hover);
+  filter: var(--board-filter, none);
 }
 
 .light {
@@ -92,46 +96,98 @@
   overflow: visible;
 }
 
-/* Полка нарисована кусками под каждым местом: на телефоне их два в ряд, и досок становится больше. */
-.shelf {
+/* Окно: рисунок места в деревянной раме. Подоконник шире рамы, вещи на нём стоят перед стеклом. */
+.view {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  row-gap: var(--s-28);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  filter: drop-shadow(0 3px 3px var(--shade));
+  padding-inline: var(--s-24);
 }
 
-.shelf li {
+.window,
+.sill {
+  grid-area: 1 / 1;
+}
+
+.window {
+  position: relative;
+  height: 400px;
+  margin-bottom: var(--s-20);
+  overflow: hidden;
+  border: 12px solid var(--wood);
+  background: var(--land);
+  border-bottom: 0;
+  border-radius: var(--r-20) var(--r-20) 0 0;
+  box-shadow: var(--rest-7);
+}
+
+.window img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+  /* За стеклом чуть мягче, чем вещи на подоконнике. */
+  filter: blur(0.8px) saturate(0.88);
+  scale: 1.01;
+}
+
+/* При тёмной теме за окном вечер: то же стекло, что на тропе. */
+.window[data-dusk]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-content);
+  background: var(--dusk);
+  mix-blend-mode: multiply;
+}
+
+.window[data-dusk] img {
+  filter: blur(0.8px) saturate(0.88) brightness(0.72);
+}
+
+/* Переплёт по бокам: середина остаётся чистой. И тень рамы на стекле. */
+.window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-content);
+  background:
+    linear-gradient(var(--wood) 0 0) 24% 0 / 8px 100% no-repeat,
+    linear-gradient(var(--wood) 0 0) 76% 0 / 8px 100% no-repeat;
+  box-shadow: inset 0 8px 14px var(--shade);
+}
+
+.sill {
   position: relative;
   display: grid;
+  grid-template-columns: 160px 160px 1fr 150px;
   align-items: end;
-  justify-items: center;
-  padding: 0 var(--s-16) var(--s-16);
+  align-self: end;
+  gap: var(--s-20);
+  margin: 0 calc(-1 * var(--s-24));
+  padding: 0 var(--s-40) var(--s-20);
+  list-style: none;
 }
 
-.shelf li::after {
+.sill::after {
   content: '';
   position: absolute;
   inset: auto 0 0;
-  height: 20px;
-  background: linear-gradient(var(--road) 8px, var(--road2) 0);
+  height: 22px;
+  border-radius: var(--r-6);
+  background: linear-gradient(var(--wood) 8px, var(--wood-dark) 0);
+  box-shadow: var(--rest-5);
 }
 
-.shelf li:nth-child(4n + 1)::after {
-  border-radius: var(--r-6) 0 0 var(--r-6);
-}
-
-.shelf li:nth-child(4n)::after {
-  border-radius: 0 var(--r-6) var(--r-6) 0;
-}
-
-.shelf img {
+.cat {
   position: relative;
+  grid-column: 4;
   z-index: var(--z-content);
-  width: 56%;
-  max-height: 120px;
+}
+
+.cat img {
+  display: block;
+  width: 100%;
+  filter: var(--board-filter, none);
 }
 
 .book {
@@ -161,6 +217,7 @@
 }
 
 .book svg {
+  filter: var(--board-filter, none);
   display: block;
   width: 100%;
   height: 100%;
@@ -176,6 +233,10 @@
 }
 
 @media (max-width: 760px) {
+  .knowledge {
+    margin-top: 0;
+  }
+
   .courses {
     gap: var(--s-12);
   }
@@ -202,25 +263,28 @@
     font-size: var(--t-body);
   }
 
-  .shelf {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: var(--s-24);
+  .view {
+    padding-inline: var(--s-8);
   }
 
-  .shelf .prop {
-    display: none;
+  .window {
+    height: 320px;
+    border-width: 10px 10px 0;
   }
 
-  .shelf li {
-    padding-inline: var(--s-12);
+  .window img {
+    height: 230px;
   }
 
-  .shelf li:nth-child(odd)::after {
-    border-radius: var(--r-6) 0 0 var(--r-6);
+  .sill {
+    grid-template-columns: repeat(2, 112px) 1fr;
+    gap: var(--s-12);
+    margin: 0 calc(-1 * var(--s-8));
+    padding-inline: var(--s-20);
   }
 
-  .shelf li:nth-child(even)::after {
-    border-radius: 0 var(--r-6) var(--r-6) 0;
+  .sill .cat {
+    grid-column: 3;
   }
 
   .knowledge h2 {

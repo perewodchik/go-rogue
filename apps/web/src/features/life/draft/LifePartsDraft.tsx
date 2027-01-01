@@ -4,18 +4,16 @@ import { MiniBoard } from '@tropa/board'
 import { type LifeBookId, lifeBooks, type LifeProblem } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Button, cx, Icon } from '@tropa/ui'
-import { type CSSProperties, useState } from 'react'
-import { type Saved, useSaved } from '../../../model/index.ts'
+import { type CSSProperties, type ReactNode, useState } from 'react'
+import { useSaved } from '../../../model/index.ts'
 import { solveLife } from '../decks.ts'
 import { cardOf } from '../diagram.ts'
 import { toDrills } from '../links.ts'
 import { lastSeen, type Part, partOf, parts, type Section, sectionOf, see } from '../parts.ts'
-import { isSolved, nextLife, placeIn, solvedIn } from '../sets.ts'
+import { isSolved, nextLife, placeIn, shareOf, solvedIn } from '../sets.ts'
 import { bookWords, gapText, goalText } from '../words.ts'
 import styles from './LifePartsDraft.module.css'
 
-const shareOf = (state: Saved, problems: readonly LifeProblem[]) =>
-  problems.length ? solvedIn(state, problems) / problems.length : 0
 const fill = (share: number) => ({ '--full': `${share * 100}%` }) as CSSProperties
 
 export default function LifePartsDraft({ book }: { book: LifeBookId }) {
@@ -32,7 +30,6 @@ export default function LifePartsDraft({ book }: { book: LifeBookId }) {
       <Parts book={book} at={at} onOpen={show} />
       <Sections part={partOf(book, at)} at={sectionOf(book, at)} onOpen={show} />
       <Cards section={sectionOf(book, at)} />
-      <p className={styles['source']}>{bookWords(book).credits}</p>
     </div>
   )
 }
@@ -44,13 +41,17 @@ function Head({ book }: { book: LifeBookId }) {
   const all = lifeBooks[book]
   const { next, skipped } = placeIn(state, book)
   const done = solvedIn(state, all)
+  const { heading, author, credits } = bookWords(book)
   return (
     <header className={styles['head']}>
       <a {...toDrills()}>
         <Icon name="stepBack" />
         {t('Практика')}
       </a>
-      <h1>{bookWords(book).heading}</h1>
+      <h1>{heading}</h1>
+      <Hint className={styles['author']} label={`${author}. ${credits}`} text={credits}>
+        {author}
+      </Hint>
       <p>{t('Решено {k} из {n}', { k: done, n: all.length })}</p>
       <div>
         {next && (
@@ -59,7 +60,7 @@ function Head({ book }: { book: LifeBookId }) {
           </Button>
         )}
         {skipped.length > 0 && (
-          <Button className={styles['skips']} onClick={() => solveLife(skipped[0]!)}>
+          <Button onClick={() => solveLife(skipped[0]!)}>
             {t('Пропущенные: {n}', { n: skipped.length })}
           </Button>
         )}
@@ -177,22 +178,39 @@ function Card({ problem, look }: { problem: LifeProblem; look: 'done' | 'next' |
   )
 }
 
-/** Номер без задачи. Почему её нет: мышью достаточно навести, на телефоне нажать. */
+/** Номер без задачи. */
 function Gap({ n }: { n: number }) {
   const { t } = useI18n()
+  const text = gapText(n)
+  return (
+    <Hint className={styles['gap']} label={`${t('Задача {n}', { n })}. ${text}`} text={text}>
+      <b>{n}</b>
+    </Hint>
+  )
+}
+
+interface HintProps {
+  className: string | undefined
+  /** Для диктора: надпись вместе с пояснением. */
+  label: string
+  text: string
+  children: ReactNode
+}
+/** Пояснение к надписи: мышью достаточно навести, на телефоне нажать. */
+function Hint({ className, label, text, children }: HintProps) {
   const [isShown, setIsShown] = useState(false)
   return (
     <button
       type="button"
-      className={styles['gap']}
-      aria-label={`${t('Задача {n}', { n })}. ${gapText(n)}`}
+      className={cx(styles['hint'], className)}
+      aria-label={label}
       onPointerEnter={({ pointerType }) => pointerType === 'mouse' && setIsShown(true)}
       onPointerLeave={({ pointerType }) => pointerType === 'mouse' && setIsShown(false)}
       onBlur={() => setIsShown(false)}
       onClick={() => setIsShown(true)}
     >
-      <b>{n}</b>
-      {isShown && <span>{gapText(n)}</span>}
+      {children}
+      {isShown && <span>{text}</span>}
     </button>
   )
 }

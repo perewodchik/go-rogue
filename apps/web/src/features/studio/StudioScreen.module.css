@@ -23,144 +23,36 @@
   cursor: pointer;
 }
 
-.racks {
-  --looks: repeat(2, 1fr);
+/* Название раздела для диктора: на экране его говорит вкладка. */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 
+.racks {
   display: grid;
   align-content: start;
   gap: var(--s-16);
 }
 
-.rack,
-.tone,
-.comfort {
-  border-radius: var(--r-28);
+.racks section {
+  display: grid;
+  gap: var(--s-14);
+  padding: var(--s-16) var(--s-20);
+  border-radius: var(--r-24);
   background: var(--paper);
-  box-shadow: var(--rest-7);
-}
-
-.comfort {
-  padding: var(--s-20) var(--s-24);
+  box-shadow: var(--rest-4);
 }
 
 .tone {
-  --segment-pad: var(--s-12);
-
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-8) var(--s-16);
-  min-height: 72px;
-  padding: var(--s-12) var(--s-24);
-}
-
-/* Выбор стоит в строке с названием, а не сеткой, как образцы. */
-.racks .tone [role='radiogroup'] {
-  margin-top: 0;
-}
-
-.racks .tone [role='radio'][aria-checked='false'] {
-  background: none;
-}
-
-.comfort h2 {
-  margin-bottom: var(--s-6);
-}
-
-.rack h2 button {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) fit-content(50%) auto;
-  align-items: center;
-  gap: var(--s-16);
-  width: 100%;
-  min-height: 72px;
-  padding: var(--s-12) var(--s-24);
-  border-radius: var(--r-28);
-  letter-spacing: inherit;
-  text-align: left;
-  transition: background var(--time-hover);
-}
-
-.rack h2 button:hover {
-  background: var(--paper2);
-}
-
-/* В заголовке раздела ничего, кроме названия, не набрано шрифтом заголовков. */
-.rack h2 button > span + span {
-  font-family: var(--font-text);
-  letter-spacing: 0;
-  transition: opacity var(--time-move);
-}
-
-/* Уголок смотрит вниз, у раскрытого вверх. */
-.rack svg {
-  width: 24px;
-  height: 24px;
-  color: var(--soft);
-  transform: rotate(90deg);
-  transition: transform var(--time-move);
-}
-
-.open h2 svg {
-  transform: rotate(-90deg);
-}
-
-/* Раскрыто: выбранное и так обведено, повторять его в заголовке незачем. */
-.open h2 button > span + span {
-  opacity: 0;
-}
-
-.fold {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition:
-    grid-template-rows var(--time-slide) cubic-bezier(0.3, 0.8, 0.3, 1),
-    visibility var(--time-slide);
-}
-
-.open .fold {
-  grid-template-rows: 1fr;
-  visibility: visible;
-}
-
-.fold > div {
-  overflow: hidden;
-  padding: 0 var(--s-20);
-}
-
-.fold > div::after {
-  content: '';
-  display: block;
-  height: var(--s-20);
-}
-
-.note {
-  padding: 0 var(--s-4);
-  color: var(--soft);
-}
-
-.racks [role='radiogroup'] {
-  grid-template-columns: var(--looks);
-  margin-top: var(--s-12);
-}
-
-.racks [role='radio'] {
-  background: var(--paper2);
-}
-
-.slot {
-  display: grid;
-  gap: var(--s-2);
-  margin-top: var(--s-14);
-  padding: var(--s-16) var(--s-20);
-  border: 3px dashed var(--soft);
-  border-radius: var(--r-16);
-}
-
-.slot span {
-  font-size: var(--t-small);
 }
 
 @media (min-width: 1240px) and (max-height: 800px) {
@@ -195,9 +87,7 @@
   }
 
   .racks {
-    --looks: repeat(auto-fill, minmax(150px, 1fr));
-
-    padding-top: var(--s-20);
+    padding-top: var(--s-16);
   }
 }
 
@@ -208,5 +98,9 @@
     top: 8px;
     height: 38vh;
     border-radius: var(--r-24);
+  }
+
+  .racks section {
+    padding: var(--s-14);
   }
 }

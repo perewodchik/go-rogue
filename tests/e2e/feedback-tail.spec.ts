@@ -16,8 +16,9 @@ test('хвостик водят вверх и вниз, место помнит�
   await page.mouse.move(x, y - 120, { steps: 4 })
   await page.mouse.up()
   await expect(form).toBeHidden()
+  // Новое место встаёт со следующим кадром.
+  await expect.poll(async () => Math.abs((await box()).y - before.y + 120)).toBeLessThan(2)
   const moved = (await box()).y
-  expect(Math.abs(moved - before.y + 120)).toBeLessThan(2)
   await page.reload()
   await expect(opener).toBeVisible()
   expect(Math.abs((await box()).y - moved)).toBeLessThan(2)
