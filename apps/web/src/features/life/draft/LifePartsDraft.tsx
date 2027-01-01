@@ -6,7 +6,7 @@ import { useI18n } from '@tropa/i18n'
 import { Button, cx, Icon } from '@tropa/ui'
 import { type CSSProperties, useState } from 'react'
 import { type Saved, useSaved } from '../../../model/index.ts'
-import { COLORS, solveLife } from '../decks.ts'
+import { solveLife } from '../decks.ts'
 import { cardOf } from '../diagram.ts'
 import { toDrills } from '../links.ts'
 import { lastSeen, type Part, partOf, parts, type Section, sectionOf, see } from '../parts.ts'
@@ -27,7 +27,7 @@ export default function LifePartsDraft({ book }: { book: LifeBookId }) {
     setAt(n)
   }
   return (
-    <div className={styles['sheet']} style={{ '--book': COLORS[book] } as CSSProperties}>
+    <div className={styles['sheet']}>
       <Head book={book} />
       <Parts book={book} at={at} onOpen={show} />
       <Sections part={partOf(book, at)} at={sectionOf(book, at)} onOpen={show} />

@@ -1,19 +1,15 @@
-/* stylelint-disable color-no-hex -- тетрадь это рисунок: бумага и чернила от района не зависят */
+/* stylelint-disable color-no-hex -- тень на столе, бумага и чернила из темы */
 .diary {
-  --leaf: #fbf2df;
-  --ink: #33291f;
-  --rule: #33291f1f;
-
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border-radius: var(--r-12);
-  background: linear-gradient(90deg, transparent 44%, #6b4f2a2e 50%, transparent 53%), var(--leaf);
+  background: linear-gradient(90deg, transparent 44%, var(--fold-shade) 50%, transparent 53%), var(--paper);
   color: var(--ink);
   /* Листы под раскрытым разворотом. */
   box-shadow:
-    0 3px 0 #e0d2b5,
-    0 5px 0 #fbf2df,
-    0 8px 0 #cdbd9c,
+    0 3px 0 var(--line),
+    0 5px 0 var(--paper),
+    0 8px 0 color-mix(in srgb, var(--line), black 16%),
     0 20px 26px #0b173080;
 }
 
@@ -36,7 +32,7 @@
 }
 
 .diary li {
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--line);
   font-size: var(--t-ui);
 }
 
@@ -86,7 +82,7 @@
 .diary svg {
   width: 20px;
   height: 20px;
-  color: #b5372f;
+  color: var(--ok);
 }
 
 @media (hover: hover) {
@@ -100,7 +96,7 @@
 @media (max-width: 760px) {
   .diary {
     grid-template-columns: minmax(0, 1fr);
-    background: var(--leaf);
+    background: var(--paper);
   }
 
   .page {

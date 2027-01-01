@@ -54,7 +54,7 @@ const PER_CARD = 90
 function thickness(left: number): string {
   const under = Math.ceil(left / PER_CARD)
   const edges = Array.from({ length: under }, (_, i) => {
-    const color = i % 2 ? '#fdf6e6' : '#cbbd9f'
+    const color = i % 2 ? 'var(--paper2)' : 'color-mix(in srgb, var(--line), black 16%)'
     return `${i * 0.6 + 1}px ${i * 2 + 2}px 0 ${color}`
   })
   return [...edges, `4px ${under * 2 + 12}px 16px #0b17308c`].join(', ')

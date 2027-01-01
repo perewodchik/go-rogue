@@ -1,15 +1,8 @@
-/* stylelint-disable color-no-hex -- лист это рисунок: бумага и чернила от района не зависят */
+/* Все цвета из темы: лист меняется вместе с районом, общей схемой и ночью. */
 .sheet {
-  --leaf: #fbf2df;
-  --card: #fffdf8;
-  --ink: #33291f;
-  --soft-ink: #6f604d;
-  --line: #e4d5b7;
-  --skip: #d9822b;
-  --go: #b04455;
-  /* Решённое зелёное в любом сборнике: красное читалось бы как ошибка. */
-  --done: #2f7a68;
-  --done-leaf: #dfe3d2;
+  /* Решённое зелёное в любом районе: цвет района мог бы читаться как ошибка. */
+  --done-leaf: color-mix(in srgb, var(--ok) 15%, var(--paper2));
+  --rest-track: color-mix(in srgb, var(--ink) 14%, transparent);
 
   display: grid;
   grid-template:
@@ -22,9 +15,9 @@
   margin-top: calc(-1 * var(--s-16));
   padding: var(--s-16) var(--s-20);
   border-radius: var(--r-24);
-  background: var(--leaf);
+  background: var(--paper2);
   color: var(--ink);
-  box-shadow: 0 20px 26px #0b173080;
+  box-shadow: var(--rest-7);
 }
 
 /* Название и кнопки. */
@@ -39,7 +32,7 @@
   align-items: center;
   gap: var(--s-6);
   min-height: 32px;
-  color: var(--soft-ink);
+  color: var(--soft);
   font-size: var(--t-small);
   font-weight: 700;
   text-decoration: none;
@@ -59,7 +52,7 @@
 
 .head p {
   margin-top: var(--s-6);
-  color: var(--soft-ink);
+  color: var(--soft);
   font-size: var(--t-small);
   font-weight: 700;
 }
@@ -82,7 +75,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--s-8);
-  background: var(--card);
+  background: var(--paper);
   color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--line);
 }
@@ -94,7 +87,7 @@
   width: 8px;
   height: 8px;
   border-radius: var(--r-round);
-  background: var(--skip);
+  background: var(--lamp-wait);
 }
 
 /* Части: номер и четыре деления, по одному на секцию. */
@@ -122,7 +115,7 @@
   padding: calc(var(--s-8) - var(--edge)) calc(var(--s-10) - var(--edge));
   border: var(--edge) solid var(--line);
   border-radius: var(--r-12);
-  background: var(--card);
+  background: var(--paper);
   color: var(--ink);
   text-align: center;
 }
@@ -141,7 +134,7 @@
 .sections i {
   height: 5px;
   border-radius: var(--r-6);
-  background: linear-gradient(90deg, var(--done) var(--full), #33291f1f var(--full));
+  background: linear-gradient(90deg, var(--ok) var(--full), var(--rest-track) var(--full));
 }
 
 .parts .whole {
@@ -150,7 +143,11 @@
 
 .parts [aria-current] i,
 .sections [aria-current] i {
-  background: linear-gradient(90deg, #fffaf0 var(--full), #fffaf04d var(--full));
+  background: linear-gradient(
+    90deg,
+    var(--cloth-ink) var(--full),
+    color-mix(in srgb, var(--cloth-ink) 32%, transparent) var(--full)
+  );
 }
 
 /* Секции открытой части. */
@@ -173,7 +170,7 @@
   padding: calc(var(--s-6) - var(--edge)) calc(var(--s-12) - var(--edge));
   border: var(--edge) solid var(--line);
   border-radius: var(--r-12);
-  background: var(--card);
+  background: var(--paper);
   color: var(--ink);
   text-align: left;
 }
@@ -193,7 +190,7 @@
 
 .sections svg {
   display: block;
-  color: var(--done);
+  color: var(--ok);
   width: 18px;
   height: 18px;
 }
@@ -213,8 +210,8 @@
 
   border-color: transparent;
   border-radius: calc(var(--r-12) + var(--edge));
-  background: var(--book) padding-box;
-  color: #fffaf0;
+  background: var(--cloth) padding-box;
+  color: var(--cloth-ink);
 }
 
 /* Карточки: пять на пять. */
@@ -244,12 +241,12 @@
 }
 
 .card {
-  background: var(--card);
+  background: var(--paper);
   transition: transform var(--time-hover);
   /* Тень мягкая, без полоски снизу: так у всех карточек. */
   box-shadow:
     inset 0 0 0 1px var(--line),
-    0 2px 6px #6b4f2a1f;
+    var(--rest-1);
 }
 
 .card b,
@@ -277,7 +274,7 @@
 /* Решённая вдавлена в лист и позеленела. */
 .done {
   background: var(--done-leaf);
-  color: var(--done);
+  color: color-mix(in srgb, var(--ok) 60%, var(--ink));
   box-shadow: none;
 }
 
@@ -287,14 +284,14 @@
 
 /* Отсюда продолжать: рамка цвета кнопки «Продолжить». */
 .next {
-  box-shadow: inset 0 0 0 2px var(--go);
+  box-shadow: inset 0 0 0 2px var(--accent);
 }
 
 /* Номер без задачи. */
 .gap {
-  color: #33291f73;
+  color: color-mix(in srgb, var(--ink) 50%, transparent);
   cursor: help;
-  box-shadow: inset 0 0 0 1px #33291f14;
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .gap span {
@@ -306,10 +303,10 @@
   padding: var(--s-12) var(--s-14);
   border-radius: var(--r-12);
   background: var(--ink);
-  color: var(--leaf);
+  color: var(--paper2);
   font-size: var(--t-small);
   line-height: 1.35;
-  box-shadow: 0 8px 20px #0b173066;
+  box-shadow: var(--rest-7);
 }
 
 /* У правого края подсказка растёт влево. */
@@ -322,7 +319,7 @@
 .source {
   grid-area: source;
   align-self: end;
-  color: var(--soft-ink);
+  color: var(--soft);
   font-size: var(--t-caption);
   line-height: 1.3;
 }
@@ -334,8 +331,8 @@
 
   .parts button:not([aria-current]):hover,
   .sections button:not([aria-current]):hover {
-    border-color: var(--book);
-    box-shadow: inset 0 0 0 1px var(--book);
+    border-color: var(--cloth);
+    box-shadow: inset 0 0 0 1px var(--cloth);
   }
 }
 

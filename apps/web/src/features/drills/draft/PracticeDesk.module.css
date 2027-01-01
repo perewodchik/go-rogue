@@ -1,6 +1,5 @@
 /* stylelint-disable color-no-hex -- стол это рисунок: синяя ткань от района не зависит */
 .desk {
-  --cloth-blue: #2c466e;
   --on-cloth: #fff8ea;
 
   position: relative;
@@ -35,6 +34,7 @@
   background: var(--art) 0 0 / 100% auto no-repeat;
   transform: translateX(-50%);
   mask: linear-gradient(black 91%, transparent);
+  filter: var(--scene-filter, none);
 }
 
 .desk > * {

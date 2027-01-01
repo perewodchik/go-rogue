@@ -1,4 +1,4 @@
-/* stylelint-disable color-no-hex -- стол это рисунок: синяя ткань, дерево и бумага от района не зависят */
+/* stylelint-disable color-no-hex -- тень на столе, сам стол рисунок */
 /* Предметы на столе. Сам стол в PracticeDesk. */
 .title {
   margin: 0 0 var(--s-20);
@@ -14,7 +14,7 @@
 .board {
   display: block;
   transition: transform var(--time-hover);
-  filter: drop-shadow(0 10px 9px #0b173066);
+  filter: var(--board-filter, brightness(1)) drop-shadow(0 10px 9px #0b173066);
 }
 
 .board svg {
@@ -39,7 +39,7 @@
 
 .words > div {
   display: flex;
-  color: #33291f;
+  color: var(--ink);
   flex-wrap: wrap;
   gap: var(--s-12);
 }
@@ -47,12 +47,12 @@
 .words h1 {
   font-size: var(--t-title-xl);
   text-wrap: balance;
-  text-shadow: 0 2px 12px #2c466e;
+  text-shadow: 0 2px 12px var(--cloth-blue);
 }
 
 .words p {
   max-width: 34ch;
-  text-shadow: 0 1px 8px #2c466e;
+  text-shadow: 0 1px 8px var(--cloth-blue);
 }
 
 /* Позиции */

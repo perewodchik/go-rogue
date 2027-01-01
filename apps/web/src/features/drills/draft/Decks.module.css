@@ -1,4 +1,4 @@
-/* stylelint-disable color-no-hex -- карточки это рисунок: бумага и чернила от района не зависят */
+/* stylelint-disable color-no-hex -- тень и надписи на столе, бумага и чернила из темы */
 .decks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -9,9 +9,6 @@
 }
 
 .deck {
-  --card: #fffaf0;
-  --ink: #33291f;
-
   display: grid;
   grid-template-columns: 224px minmax(0, 1fr);
   align-content: start;
@@ -22,7 +19,7 @@
   display: block;
   overflow: hidden;
   border-radius: var(--r-12);
-  background: var(--card);
+  background: var(--paper);
   color: var(--ink);
   text-align: left;
   transform: rotate(-2deg);
@@ -40,7 +37,7 @@
   min-height: 46px;
   padding: var(--s-6) var(--s-14);
   background: var(--deck);
-  color: var(--card);
+  color: var(--on-cloth);
   font-size: var(--t-small);
   font-weight: 700;
   line-height: 1.2;
@@ -81,7 +78,7 @@
 
 .words .list {
   min-height: 32px;
-  color: var(--card);
+  color: var(--on-cloth);
   font-size: var(--t-small);
   font-weight: 700;
   text-decoration: underline;
