@@ -1,6 +1,5 @@
 // Позиции курса «Живые и мёртвые формы». Составлены нами: форма известна, окружение своё.
 // Рисунки читает judge.ts, считает build.ts. Второе поле это ответ, который ждём: не совпал с расчётом, сборка падает.
-import type { Point } from '../../packages/go/src/index.ts'
 import type { Goal } from '../cho/judge.ts'
 import type { Shape, Status } from './judge.ts'
 
@@ -9,7 +8,7 @@ export interface Source extends Shape {
   status: Status
   /** Есть и дерево ответов: позицию доигрывают на доске. */
   prove?: Goal
-  begin?: Point
+  begin?: string
   /** Сколько ходов соперника и ответов показать. Дальше идёт борьба за ко, её на доске не покажешь. */
   stop?: number
   /** Показ не из расчёта, а из статьи: соперник, группа, соперник. Расчёт проверяет, что после каждого ответа она жива. */
@@ -26,16 +25,14 @@ type Row = [status: Status, at: Shape['at'], picture: string, prove?: Goal]
 const CORNER = 'sa ra qa sb rb sc rc'
 
 /**
- * Настройки перебора. J снимают долго, поэтому глубже обычного, зато бой не выходит дальше двух линий:
- * на трёх линиях ответ тот же, а считать в сорок раз дольше.
- * begin: с какого из верных ходов начать показ, если их несколько.
+ * Настройки перебора. У J бой не выходит дальше двух линий: на трёх ответ тот же, а считать в сорок раз дольше.
+ * begin: какими из сильнейших ходов начать показ, если их несколько.
  */
-const TUNE: Record<string, Pick<Source, 'deep' | 'reach' | 'begin' | 'stop' | 'field' | 'show' | 'isOpen'>> = {
-  'door-leg': { deep: 45 },
-  j: { deep: 45, reach: 2, begin: 'qa' },
-  'j-live': { deep: 45, reach: 2 },
+const TUNE: Record<string, Pick<Source, 'reach' | 'begin' | 'stop' | 'field' | 'show' | 'isOpen'>> = {
+  j: { reach: 2, begin: 'qa' },
+  'j-live': { reach: 2 },
   'j-hane': { field: `${CORNER} rd se sf sg oa na ob oc`, show: 'qa rb sf sc' },
-  'j-straight': { stop: 7, field: `${CORNER} sd rd sf sg pa oa na ob` },
+  'j-straight': { begin: 'rb ra rc rd sc sb sa', stop: 7, field: `${CORNER} sd rd sf sg pa oa na ob` },
   tripod: { isOpen: true, show: 're sc pb rb' },
   notch: { begin: 'jb' },
   'block-1': { stop: 5 },

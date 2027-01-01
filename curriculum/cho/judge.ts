@@ -1,5 +1,6 @@
 // Чего стоит позиция для того, кто решает: чисто, ко или ничего. Считает solver.ts.
 import type { Color, Point } from '../../packages/go/src/index.ts'
+import { Prover } from './prover.ts'
 import { indexOf, nameOf, PASS, type Side, sideOf, Solver, type Spot, type Task } from './solver.ts'
 
 export type Goal = 'kill' | 'live'
@@ -20,8 +21,8 @@ export interface Settings {
   task: Task
   /** Настоящая позиция, если в task добавлены камни. */
   real?: Pick<Task, 'black' | 'white'>
-  /** Дальше стольких полуходов не считаем: кого не сняли, тот жив. */
-  deepest: number
+  /** Сколько позиций перебрать, прежде чем сдаться. */
+  limit?: number
   /** Сколько угроз у соперника, когда проверяем, чисто ли. */
   threats?: number
 }
@@ -32,27 +33,27 @@ export class Judge {
   readonly rival: Side
   readonly start: Stand
   readonly points: Point[]
-  private readonly deepest: number
+  private readonly prover: Prover
   private readonly theirs: Solver
   private readonly mine: Solver
   private readonly real: Solver
 
-  constructor({ goal, task, real, deepest, threats = 1 }: Settings) {
+  constructor({ goal, task, real, limit, threats = 1 }: Settings) {
     this.goal = goal
-    this.deepest = deepest
     const me: Color = goal === 'kill' ? (task.target === 'B' ? 'W' : 'B') : task.target
     this.me = sideOf(me)
     this.rival = (3 - this.me) as Side
     this.theirs = new Solver(task, me === 'B' ? 'W' : 'B', threats)
     this.mine = new Solver(task, me, 0)
     this.real = new Solver({ ...task, ...real }, me, 0)
+    this.prover = new Prover(this.mine, limit)
     const { start } = this.mine
     this.start = [this.theirs.start, start, { ...start, threats: 1 }, 0, this.real.start]
     this.points = [...task.area]
   }
 
   get nodes(): number {
-    return this.theirs.nodes + this.mine.nodes
+    return this.prover.nodes
   }
 
   move(stand: Stand, point: Point | null, side: Side, byHand?: 'walled'): Stand | null {
@@ -70,27 +71,25 @@ export class Judge {
       : null
   }
 
-  /** За сколько полуходов снимут группу, если всё честно. */
+  /** За сколько полуходов снимут группу в найденном доказательстве. null: не снимут никогда. */
   distance(stand: Stand, side: Side): number | null {
-    return this.theirs.distance(stand[0], side, this.depthAt(stand))
+    return this.prover.length(stand[0], side, this.rival)
   }
 
-  /** С каждым ходом глубины меньше: иначе ответ стоил бы не столько, сколько ход до него. */
-  private depthAt([, , , ply]: Stand): number {
-    return Math.max(1, this.deepest + 1 - ply)
-  }
-
-  private holds(level: 0 | 1 | 2, stand: Stand, side: Side, deepest: number): boolean {
+  /** deepest: смотрим не дальше стольких полуходов. Без него ответ точный. */
+  private holds(level: 0 | 1 | 2, stand: Stand, side: Side, deepest?: number): boolean {
     const solver = level ? this.mine : this.theirs
-    // Углубляемся по шагу: порядок ходов из мелкого перебора ускоряет глубокий.
-    const isTaken = solver.distance(stand[level], side, deepest) !== null
-    return isTaken === (this.goal === 'kill')
+    const length =
+      deepest === undefined
+        ? this.prover.length(stand[level], side, level ? this.me : this.rival)
+        : solver.distance(stand[level], side, deepest)
+    return (length !== null) === (this.goal === 'kill')
   }
 
   /**
    * upTo: выше проверять незачем, столько не выйдет. Изогнутую четвёрку ищем, только когда чисто не выходит ничем.
    */
-  worth(stand: Stand, side: Side, upTo: Worth, deepest = this.depthAt(stand)): Worth {
+  worth(stand: Stand, side: Side, upTo: Worth, deepest?: number): Worth {
     if (upTo === 4 && this.holds(0, stand, side, deepest)) return 4
     if (upTo >= 2 && this.holds(1, stand, side, deepest))
       return upTo === 3 && this.isPatient(stand, side, deepest) ? 3 : 2
@@ -98,7 +97,7 @@ export class Judge {
   }
 
   /** Изогнутая четвёрка: спешить некуда, пропустил ход, а лучше сопернику не стало. */
-  private isPatient(stand: Stand, side: Side, deepest: number): boolean {
+  private isPatient(stand: Stand, side: Side, deepest?: number): boolean {
     if (this.goal === 'live') return false
     if (side === this.me)
       return this.options(stand, side).some((point) => {

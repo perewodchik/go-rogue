@@ -13,7 +13,7 @@ const all = read<Collected[]>('problems.json')
 
 function run(id: string, seconds: number): Promise<Outcome> {
   return new Promise((done) => {
-    const child = spawn(process.execPath, ['--max-old-space-size=3000', fileURLToPath(import.meta.url), '--one', id], {
+    const child = spawn(process.execPath, ['--max-old-space-size=1000', fileURLToPath(import.meta.url), '--one', id], {
       stdio: ['ignore', 'pipe', 'ignore'],
     })
     const timer = setTimeout(() => child.kill(), seconds * 1000)
@@ -44,5 +44,5 @@ if (first === '--one') {
     for (let id = queue.shift(); id; id = queue.shift())
       appendFileSync(LOG, `${JSON.stringify(await run(id, Number(first ?? 40)))}\n`)
   }
-  await Promise.all(Array.from({ length: Number(second ?? 4) }, work))
+  await Promise.all(Array.from({ length: Number(second ?? 2) }, work))
 }

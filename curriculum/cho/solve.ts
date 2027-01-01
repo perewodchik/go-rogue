@@ -9,7 +9,6 @@ export interface Tune {
   /** По умолчанию 3: на самый край области группа ходить не может. */
   reach?: number
   weak?: number
-  deep?: number
   threats?: number
   /** 0: чужие дыхания снаружи не добавляем, область и так велика. Нужные пункты тогда в plus. */
   strike?: 0
@@ -48,8 +47,9 @@ export interface Built {
 
 const split = (points: string) => points.split(' ')
 
-export function solve({ n, goal, ...source }: Source): Built {
-  const { reach = 3, weak = 0, deep = 41, threats = 3, strike, ...tune } = source.tune ?? {}
+/** Расчёт для задачи. limit: сколько позиций перебрать, прежде чем сдаться. */
+export function judgeOf({ goal, ...source }: Omit<Source, 'n'>, limit?: number): Judge {
+  const { reach = 3, weak = 0, threats = 3, strike, ...tune } = source.tune ?? {}
   const black = split(source.black)
   const white = split(source.white)
   const target = goal === 'kill' ? 'W' : 'B'
@@ -68,15 +68,21 @@ export function solve({ n, goal, ...source }: Source): Built {
     white: target === 'B' ? [...white, ...filled] : white,
     ...{ target, stones, area },
   } as const
-  const judge = new Judge({ goal, task, real: { black, white }, deepest: deep, threats })
-  const bent = tune.bent ? split(tune.bent) : []
+  return new Judge({ goal, task, real: { black, white }, limit, threats })
+}
+
+export function solve(source: Source, limit?: number): Built {
+  const { n, tune } = source
+  const judge = judgeOf(source, limit)
+  const bent = tune?.bent ? split(tune.bent) : []
   const turns = growTree(judge, { right: 5, wrong: 3, hope: 13, bent })
-  const hint = hintOf(judge, turns[0]!, Board.from({ size: 19, black, white }))
+  const hint = hintOf(judge, goodOf(turns[0]!), Board.from({ size: 19, black: split(source.black), white: split(source.white) }))
   return { n, worth: turns[0]!.worth, hint, turns }
 }
 
-function hintOf(judge: Judge, { moves }: Turn, board: Board): Hint {
-  const good = Object.keys(moves).filter((move) => move !== 'else' && moves[move]!.good)
+const goodOf = ({ moves }: Turn) => Object.keys(moves).filter((move) => move !== 'else' && moves[move]!.good)
+
+export function hintOf(judge: Judge, good: readonly Point[], board: Board): Hint {
   const { start, me, rival } = judge
   const isShared = good.some((point) => {
     const taken = judge.move(start, point, rival)

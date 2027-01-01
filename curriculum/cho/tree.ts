@@ -93,7 +93,7 @@ export function growTree(judge: Judge, { right, wrong, hope, bent = [] }: Limits
       if (judge.isTaken(next) || !next[4]) continue
       if (judge.worth(judge.move(next, null, me)!, rival, worth) === worth) continue
       // Слабый ответ: после него выйдет больше, чем при лучшей защите. Ко, например, превратится в чистую смерть.
-      if (worth < 4 && judge.worth(next, me, 4) > worth) continue
+      if (worth < 4 && priceOf(next, me, 4) > worth) continue
       const ways = judge.options(next, me).filter((own) => {
         const after = judge.move(next, own, me)!
         return judge.worth(after, rival, worth) === worth

@@ -43,8 +43,6 @@ const LAST = 18
 /** Ниже этой строки перебор доску не видит. */
 const LOWEST = 11
 const MOST_GOOD = 3
-/** Полуходов. На 23 чистая смерть нередко выглядела как ко. */
-const DEEP = 41
 /** Ход чёрных, бой сверху слева: так лежит весь сборник. */
 export function place({ black, white, toMove, answers }: Collected): Placed | null {
   const [own, foe] = toMove === 'B' ? [split(black), split(white)] : [split(white), split(black)]
@@ -75,12 +73,12 @@ const goodOf = ({ turns }: Built) =>
 function check(id: string, stage: number, placed: Placed, guess: Guess): Found {
   const { goal, stones } = guess
   const source = { n: 0, goal, black: placed.black.join(' '), white: placed.white.join(' ') }
-  const tune: Tune = { stones: stones.join(' '), ...REACH, deep: DEEP }
+  const tune: Tune = { stones: stones.join(' '), ...REACH }
   const built = solve({ ...source, tune })
   const good = goodOf(built)
   if (good.length > MOST_GOOD || good.includes('else')) throw new Error('верных ходов много')
   if (!placed.firsts.some((point) => good.includes(point))) throw new Error('ответ другой')
-  if (goodInWide(guess, placed, built.worth, DEEP) !== good.sort().join()) throw new Error('неустойчиво')
+  if (goodInWide(guess, placed, built.worth) !== good.sort().join()) throw new Error('неустойчиво')
   const { black, white } = source
   return { id, stage, goal, black, white, tune, good, answer: pack(built) }
 }

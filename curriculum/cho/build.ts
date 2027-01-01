@@ -1,10 +1,9 @@
 // Собирает деревья ответов: node curriculum/cho/build.ts [номера через запятую] [секунд на задачу]
 //
-// Без номеров считает все, это минут пятнадцать на сотню. С номерами обновляет только их.
-// Настройки перебора каждой задачи лежат в problems.json под tune: где искать, как глубоко, что считать группой.
+// Без номеров считает все, по две сразу, это минуты две на сотню. С номерами обновляет только их.
+// Настройки перебора каждой задачи лежат в problems.json под tune: где искать, что считать группой.
 import { spawn } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { availableParallelism } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import { pack, type Packed, solve, type Source } from './solve.ts'
 
@@ -16,7 +15,7 @@ const solvable = sources.filter(({ skip }) => !skip)
 
 const run = (n: number, seconds: number): Promise<Packed> =>
   new Promise((done, fail) => {
-    const child = spawn(process.execPath, ['--max-old-space-size=6000', fileURLToPath(import.meta.url), '--one', `${n}`], {
+    const child = spawn(process.execPath, ['--max-old-space-size=1000', fileURLToPath(import.meta.url), '--one', `${n}`], {
       stdio: ['ignore', 'pipe', 'inherit'],
     })
     const timer = setTimeout(() => child.kill(), seconds * 1000)
@@ -68,7 +67,7 @@ async function buildAll(numbers: readonly number[], seconds: number): Promise<vo
       }
     }
   }
-  await Promise.all(Array.from({ length: Math.max(1, availableParallelism() - 8) }, work))
+  await Promise.all(Array.from({ length: 2 }, work))
   if (failed.length) throw new Error(`Не сошлись: ${failed.join(', ')}`)
 }
 

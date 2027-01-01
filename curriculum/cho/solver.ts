@@ -18,7 +18,7 @@ const CELLS = STRIDE * ROWS
 const AROUND = [1, -1, STRIDE, -STRIDE] as const
 const NEVER = 99
 /** Сколько положений помним. Степень двойки. */
-const SLOTS = 1 << 23
+const SLOTS = 1 << 20
 /** Где ещё искать место, если своё занято. */
 const PROBES = 4
 export const PASS = -1
@@ -76,8 +76,8 @@ export class Solver {
   readonly attacker: Side
   readonly area: number[]
   readonly start: Spot
-  private readonly master: Side
-  private readonly stones: number[]
+  readonly master: Side
+  readonly stones: number[]
   /** Пункты по порядку: то, что недавно помогало, пробуем первым. */
   private readonly order: [number[], number[]]
   /** Память о положениях. Место занято чужим: старое забываем, потом посчитаем заново. */
@@ -149,7 +149,7 @@ export class Solver {
 
   /**
    * Ход по правилам. null: так нельзя. Сразу отбить ко может только тот, у кого угрозы.
-   * walled: ход человека, а не перебора. Ему можно и на край области, но выхода наружу там нет.
+   * walled: ход человека, а не перебора. Ему можно и на край области, но снаружи там сразу встают чужие камни.
    * open: то же, как на настоящей доске: снаружи камень дышит.
    */
   move(spot: Spot, at: number, side: Side, byHand?: 'walled' | 'open'): Spot | null {
@@ -166,9 +166,9 @@ export class Solver {
       for (const step of AROUND) {
         const near = at + step
         if (cells[near] !== FAR) continue
-        cells[near] = OUTSIDE
-        low ^= LOW[near * 4]!
-        high ^= HIGH[near * 4]!
+        cells[near] = this.attacker
+        low ^= LOW[near * 4 + this.attacker]!
+        high ^= HIGH[near * 4 + this.attacker]!
       }
     let taken = 0
     let gone = PASS

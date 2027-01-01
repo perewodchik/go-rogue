@@ -130,7 +130,7 @@ export function lostText({ problem, answer, isShared }: Missed): string {
   const { t } = i18n.now
   const { goal, worth } = problem
   if (answer.end === 'ko') {
-    if (worth === 4) return t('Дошло до ко. А здесь можно обойтись без него.')
+    if (worth >= 3) return t('Дошло до ко. А здесь можно обойтись без него.')
     return t('Это ко хуже, чем могло быть.')
   }
   const end =

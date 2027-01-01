@@ -6,12 +6,14 @@ import type { Judge, Stand, Worth } from '../cho/judge.ts'
 const LONGEST = 9
 
 /**
- * me в judge добивается своего, соперник мешает. isFirst: начинает me, begin: с этого хода.
+ * me в judge добивается своего, соперник мешает. isFirst: начинает me, begin: этими ходами по очереди.
+ * Записанное начало проверяем: хуже сильнейшего в нём быть не должно ни одного хода.
  * Обе стороны ходят лучшим образом. Конец там, где соперник больше ничем не грозит.
  */
-export function lineOf(judge: Judge, isFirst: boolean, begin?: Point): Point[] {
+export function lineOf(judge: Judge, isFirst: boolean, begin = ''): Point[] {
   const { me, rival, goal } = judge
   const line: Point[] = []
+  const given = begin ? (begin.split(' ') as Point[]) : []
   let stand = judge.start
   const worth = judge.worth(stand, isFirst ? me : rival, 4)
   if (!worth) throw new Error('линии нет: добиться своего нельзя')
@@ -22,16 +24,32 @@ export function lineOf(judge: Judge, isFirst: boolean, begin?: Point): Point[] {
     stand = first.next
   }
   while (line.length < LONGEST) {
-    const own = (!line.length && waysOf(stand).find(({ point }) => point === begin)) || best(stand)
+    const own = isGiven() ? pick(waysOf(stand)) : best(stand)
     line.push(own.point)
     stand = own.next
-    const reply = judge.isTaken(stand) ? null : resist(stand)
+    const reply = judge.isTaken(stand) ? null : isGiven() ? pick(holdsOf(stand)) : resist(stand)
     if (!reply || line.length + 2 > LONGEST) return line
     line.push(reply.point)
     stand = reply.next
   }
   return line
 
+  function isGiven() {
+    return line.length < given.length
+  }
+  function pick<T extends { point: Point }>(list: T[]): T {
+    const point = given[line.length]
+    const own = list.find((one) => one.point === point)
+    if (!own) throw new Error(`${begin}: ход ${point} не лучший`)
+    return own
+  }
+  /** Ответы соперника, после которых большего, чем обещано, не добиться. */
+  function holdsOf(from: Stand) {
+    return judge.options(from, rival).flatMap((point) => {
+      const next = point === null ? null : judge.move(from, point, rival)
+      return next && judge.worth(next, me, 4) <= worth ? [{ point: point!, next }] : []
+    })
+  }
   function waysOf(from: Stand) {
     return judge.options(from, me).flatMap((point) => {
       const next = point === null ? null : judge.move(from, point, me)!

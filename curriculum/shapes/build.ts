@@ -64,7 +64,7 @@ const lines = (list: [string, unknown][]) => `{\n${list.map(([key, value]) => `$
 
 const run = (source: Source): Promise<Built> =>
   new Promise((done, fail) => {
-    const child = spawn(process.execPath, ['--max-old-space-size=6000', fileURLToPath(import.meta.url), '--one', source.id], { stdio: ['ignore', 'pipe', 'inherit'] })
+    const child = spawn(process.execPath, ['--max-old-space-size=1000', fileURLToPath(import.meta.url), '--one', source.id], { stdio: ['ignore', 'pipe', 'inherit'] })
     let text = ''
     child.stdout.on('data', (part: Buffer) => (text += part.toString()))
     child.on('close', (code) => (code === 0 ? done(JSON.parse(text) as Built) : fail(new Error(source.id))))

@@ -23,8 +23,6 @@ export const WIDE: Rules = { reach: 4, weak: 2 }
 const SMALLEST = 3
 /** Пустых пунктов в области больше: группа не окружена, перебор там утонет. */
 const MOST_EMPTY = 26
-/** Полуходов в быстрой примерке. */
-const GLANCE = 23
 
 /** Как считать камни одной группой: через пункт, наискосок или только вплотную. */
 const JOINS = {
@@ -81,9 +79,9 @@ export function guesses({ black, white }: Setup, firsts?: readonly Point[], smal
     .sort((a, b) => (isAny ? 0 : a.empty - b.empty) || b.stones.length - a.stones.length)
 }
 
-function judgeOf({ goal, stones, area }: Guess, { black, white }: Setup, deepest: number): Judge {
+function judgeOf({ goal, stones, area }: Guess, { black, white }: Setup, limit?: number): Judge {
   const target = goal === 'kill' ? 'W' : 'B'
-  return new Judge({ goal, task: { black, white, target, stones, area }, deepest, threats: 3 })
+  return new Judge({ goal, task: { black, white, target, stones, area }, limit, threats: 3 })
 }
 const after = (judge: Judge, point: Point | null): number => {
   const next = judge.move(judge.start, point, judge.me)
@@ -91,8 +89,8 @@ const after = (judge: Judge, point: Point | null): number => {
 }
 
 /** Быстрая примерка: ход чёрных решает, а без него хуже. */
-export function isPlausible(guess: Guess, setup: Setup, firsts?: readonly Point[], glance = GLANCE): boolean {
-  const judge = judgeOf(guess, setup, glance)
+export function isPlausible(guess: Guess, setup: Setup, firsts?: readonly Point[], limit?: number): boolean {
+  const judge = judgeOf(guess, setup, limit)
   const passed = after(judge, null)
   if (passed === 4) return false
   const best = firsts
@@ -101,13 +99,13 @@ export function isPlausible(guess: Guess, setup: Setup, firsts?: readonly Point[
   return best > passed
 }
 
-/** Верные первые ходы, если смотреть шире и глубже. Нашлось лучше прежнего: пусто. */
-export function goodInWide({ goal, stones }: Guess, setup: Setup, worth: number, deepest = 25): string {
+/** Верные первые ходы, если смотреть шире. Нашлось лучше прежнего: пусто. */
+export function goodInWide({ goal, stones }: Guess, setup: Setup, worth: number, limit?: number): string {
   const { black, white } = setup
   const target = goal === 'kill' ? 'W' : 'B'
   const rules = { ...WIDE, canStrike: goal === 'live' }
   const area = battlefield({ size: 19, black: [...black], white: [...white] }, target, stones, rules)
-  const judge = judgeOf({ goal, stones, area, empty: 0 }, setup, deepest)
+  const judge = judgeOf({ goal, stones, area, empty: 0 }, setup, limit)
   const results = judge.points.map((point) => ({ point, worth: after(judge, point) }))
   if (results.some((own) => own.worth > worth)) return ''
   return results

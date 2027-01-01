@@ -34,8 +34,10 @@ export function battlefield(position: Position, target: Color, stones: readonly 
     }
   // Чужие камни, у которых все дыхания внутри: их могут снять, и бой пойдёт на их месте.
   const foe = otherColor(target)
-  for (let grew = true; grew; ) {
-    grew = false
+  /** Дышит только там, где уже бой. */
+  const isShut = (point: Point) => board.liberties(point).some((at) => far.has(at))
+  const grow = (): boolean => {
+    let grew = false
     const { black, white } = board.stones()
     for (const point of foe === 'B' ? black : white) {
       if (far.has(point)) continue
@@ -46,7 +48,16 @@ export function battlefield(position: Position, target: Color, stones: readonly 
       for (const at of group) far.set(at, 0)
       grew = true
     }
+    // Пункт, запертый между нашими: угол доски за двумя пустыми.
+    for (const point of board.points()) {
+      if (board.at(point) || far.has(point) || !near(board, point).every((side) => far.has(side) || board.at(side) === foe)) continue
+      if (!near(board, point).some((side) => far.has(side) || isShut(side))) continue
+      far.set(point, 0)
+      grew = true
+    }
+    return grew
   }
+  while (grow());
   if (canStrike) {
     const { black, white } = board.stones()
     for (const point of foe === 'B' ? black : white) {
@@ -58,8 +69,6 @@ export function battlefield(position: Position, target: Color, stones: readonly 
         if (group.includes(at) || !board.at(at)) far.set(at, 0)
     }
   }
-  // Пункт, запертый между нашими: угол доски за двумя пустыми.
-  for (const point of board.points())
-    if (!board.at(point) && !far.has(point) && near(board, point).every((side) => far.has(side))) far.set(point, 0)
+  while (grow());
   return [...far.keys()].sort()
 }
