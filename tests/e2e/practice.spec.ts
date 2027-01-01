@@ -70,6 +70,15 @@ for (const width of [1280, 375])
       await expect(problem(page, 51)).toBeVisible()
     })
 
+    test('секция видна целиком, без прокрутки', async ({ open }) => {
+      const page = await open({ hash: HASH, state: skipping })
+      const button = await enter(page)
+      await expect(button(/^Задача 7[1-5]\./)).toHaveCount(5)
+      const last = (await button(/^Задача 75\./).boundingBox())!
+      // На телефоне снизу ещё полоса разделов.
+      expect(last.y + last.height).toBeLessThanOrEqual(width < 760 ? 730 : 800)
+    })
+
     test('часть, секция, задача', async ({ open }) => {
       const page = await open({ hash: HASH, state: skipping })
       const button = await enter(page)

@@ -7,8 +7,8 @@ import { partOf, parts } from './parts.ts'
 import { placeIn, solvedIn } from './sets.ts'
 import { bookWords, goalText } from './words.ts'
 
-/** Цвет сборника: шапка карточки. */
-const COLORS: Record<LifeBookId, string> = { senseis: '#b04455', cho: '#2f7a68' }
+/** Цвет сборника: шапка карточки, на странице сборника открытая часть и решённое. */
+export const COLORS: Record<LifeBookId, string> = { senseis: '#b04455', cho: '#2f7a68' }
 
 export const solveLife = ({ book, n }: LifeProblem) =>
   open({ kind: 'life', book, problem: n, inSections: true })
