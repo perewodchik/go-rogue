@@ -11,7 +11,7 @@ const art = resolve(here, '../../apps/web/public/art')
 const list = resolve(here, '../../packages/content/src/painted.json')
 
 /** Кожа почти того же цвета, что фон: с обычным допуском вместе с фоном уходило бы лицо. */
-const CLOSE = { viktor: 22, 'hero-a': 22, 'hero-l': 18 }
+const CLOSE = { viktor: 22, 'hero-a': 22, 'hero-l': 18, 'hero-p': 18 }
 /** Цвет лица совпадает с фоном точь-в-точь: внутрь этого овала (x, y, радиус) вырезание не заходит. */
 const FACE = { 'hero-d': [530, 485, 170] }
 
