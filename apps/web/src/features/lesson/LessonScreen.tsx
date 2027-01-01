@@ -10,7 +10,7 @@ import { homeOf } from './exercises.ts'
 import { teachLesson } from './lesson.tsx'
 import { prepareMix, solveMix } from './mix.tsx'
 import { solveLessonProblems, solveMistakes, solveTopic } from './problems.tsx'
-import { findSet, solveSet } from './set.ts'
+import { findSet, solveSet } from './set.tsx'
 
 /** Занятия, которые проходят за столом с учителем. */
 export type Studies = Extract<Activity, { kind: 'step' | 'problems' | 'set' | 'topic' | 'mistakes' | 'mix' }>

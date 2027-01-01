@@ -34,6 +34,11 @@ function Framed({ session }: { session: StudySession }) {
   const view = isWide ? wholeBoard(study.view.size) : study.view
   const body = (layout: Layout): ReactNode => <StudyBody session={session} layout={layout} />
   return (
-    <Frame title={study.title} ratio={woodRatio(view, coords)} onKeyDown={pressing(session)} body={body} />
+    <Frame
+      title={study.title}
+      ratio={woodRatio(view, coords, true)}
+      onKeyDown={pressing(session)}
+      body={body}
+    />
   )
 }

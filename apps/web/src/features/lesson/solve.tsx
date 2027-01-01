@@ -61,7 +61,7 @@ export async function solve(step: SolveStep, context: StepContext): Promise<Answ
     const isHard = tries.misses > 1
     const key = lines[0]![at]!.slice(1)
     const candidates = [...new Set(lines.flatMap((line) => line.slice(at).map((mv) => mv.slice(1))))]
-    const why = await refute(desk, { point, color: me, key: isHard ? key : null, candidates })
+    const why = await refute(desk, { point, color: me, key: isHard ? key : null, best: key, candidates })
     table.marks(isHard ? [{ point: key, kind: 'ring' }] : [{ point, kind: 'cross' }])
     card(why, 'bad')
   }

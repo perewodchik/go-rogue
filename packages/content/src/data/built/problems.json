@@ -229,12 +229,12 @@
       "id": "ladderexercise2",
       "size": 19,
       "black": [
-        "gb", "nb", "ob", "cc", "ec", "oc", "pd", "qd", "df", "fg", "gg", "fh", "di", "ei", "ki", "fj", "gj",
-        "hj", "ij", "kj", "ck", "jk", "el", "jl", "cn", "po", "pq"
+        "gb", "cc", "ec", "df", "fg", "gg", "fh", "di", "ei", "ki", "fj", "gj", "hj", "ij", "kj", "ck", "jk",
+        "el", "jl", "cn", "po", "pq"
       ],
       "white": [
-        "lc", "nc", "gd", "nd", "od", "ce", "de", "ee", "ef", "eg", "og", "eh", "gh", "ih", "fi", "gi", "ii",
-        "ji", "jj", "kk", "gl", "kl", "cm", "dm", "km", "dp", "fp"
+        "gd", "ce", "de", "ee", "ef", "eg", "eh", "gh", "ih", "fi", "gi", "ii", "ji", "jj", "kk", "gl", "kl",
+        "cm", "dm", "km", "dp", "fp"
       ],
       "line": ["Bhh", "Whi", "Big", "Wjh", "Bjg"],
       "alternatives": [],

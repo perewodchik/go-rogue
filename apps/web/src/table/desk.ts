@@ -42,6 +42,8 @@ export interface SheetContent {
   onward?: boolean
   /** Идёт показ: кнопки на своих местах, но пока не нажимаются. */
   isBusy?: boolean
+  /** Ходы на доске можно листать: сюда же приходят стрелки клавиатуры. */
+  turn?: ((by: 1 | -1) => void) | undefined
   /** Негромкие ссылки над кнопками. */
   links?: readonly { choice: string; label: string; icon: IconName }[]
   /** Кнопки видны всегда, даже если лист прокручен. Со строкой шагов это и так. */

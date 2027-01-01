@@ -43,6 +43,7 @@ export class PlayOn {
     this.stand()
     this.turn.abort()
   }
+  readonly turnBy = (by: 1 | -1): void => this.goTo(this.use.getState().at + by)
   /** Доску отдали: летящий камень уже лёг. */
   async stop(): Promise<void> {
     this.over.abort()

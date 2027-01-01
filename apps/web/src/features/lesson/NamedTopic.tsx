@@ -24,19 +24,8 @@ function Told({ topic, brief, children }: ToldProps) {
   )
 }
 
-/** После ответа в смеси: какая это была тема и где о ней прочитать. */
-export function NamedTopic({ topic, onRead }: { topic: Topic; onRead?: () => void }) {
-  const { t } = useI18n()
-  return (
-    <Told topic={topic} brief>
-      {onRead && (
-        <button type="button" className={styles['read']} onClick={onRead}>
-          {t('Страница учебника')}
-        </button>
-      )}
-    </Told>
-  )
-}
+/** Какая это была тема. В учебник отсюда не зовём: уйдёшь посреди занятия, и начинай его заново. */
+export const NamedTopic = ({ topic }: { topic: Topic }) => <Told topic={topic} brief />
 /** Тема занятия и сколько в ней решено. */
 export function CountedTopic({ topic, brief }: { topic: Topic; brief?: boolean }) {
   const { t } = useI18n()

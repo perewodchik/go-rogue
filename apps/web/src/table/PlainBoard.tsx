@@ -7,6 +7,8 @@ export interface PlainBoardProps {
   ref?: Ref<BoardView>
   className?: string
   coords?: boolean
+  /** Без торца и тени: место занимает одна верхняя плоскость. */
+  flat?: boolean
   /** Сколько тени и дерева видно за краем доски. */
   pad?: number
 }

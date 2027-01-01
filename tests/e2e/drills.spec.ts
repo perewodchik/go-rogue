@@ -81,6 +81,11 @@ test('Замечание 49: после решения играют дальше
   await expect(table.button('Ход назад')).toBeDisabled()
   await table.button('Ход вперёд').click()
   await expect(where(`Ход 1 из ${n + 2}`)).toBeVisible()
+  // После щелчка ходы листают и стрелки клавиатуры.
+  await page.keyboard.press('ArrowRight')
+  await expect(where(`Ход 2 из ${n + 2}`)).toBeVisible()
+  await page.keyboard.press('ArrowLeft')
+  await expect(where(`Ход 1 из ${n + 2}`)).toBeVisible()
   // Другой ход отсюда заменяет прежнее продолжение.
   await table.tap('am')
   await expect(where('Ход 2 из 2')).toBeVisible()
@@ -109,11 +114,12 @@ test('З-2 З-3 смесь: название после ответа, остат
   await table.button('Дальше').click()
   await answer(third!.right)
   await table.button('Готово').click()
-  await expect(table.sheet.getByRole('heading', { name: 'С первого раза 2 из 3' })).toBeVisible()
+  await expect(table.sheet.getByRole('heading', { name: 'Все задачи решены' })).toBeVisible()
+  await expect(table.sheet.getByText(/^Темы, где вышло хуже/)).toBeVisible()
   await expect(table.sheet.getByRole('listitem').first()).toContainText('Ко')
   expect(await mixIn(page)).toBeNull()
   await table.button('Ещё одна разминка').click()
-  await expect(table.sheet.getByRole('heading', { name: 'С первого раза 2 из 3' })).toBeHidden()
+  await expect(table.sheet.getByRole('heading', { name: 'Все задачи решены' })).toBeHidden()
   expect((await mixIn(page))?.items.length).toBeGreaterThan(0)
 })
 

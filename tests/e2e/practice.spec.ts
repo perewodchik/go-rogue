@@ -4,6 +4,7 @@ import { FIGURES } from '../../apps/web/src/features/drills/draft/figures.ts'
 import { main } from '../support/corner-lesson.ts'
 import { expect, test } from '../support/fixtures.ts'
 import { progressAt } from '../support/states.ts'
+import { Table } from '../support/table.ts'
 
 const HASH = 'dev/practice'
 const state = progressAt(60, 1)
@@ -13,17 +14,16 @@ test('у каждой темы есть своя фигура', () => {
   expect(Object.keys(FIGURES).toSorted()).toEqual(topics.map(({ id }) => id).toSorted())
 })
 
-test('разминка, сборники, темы и позиции открываются', async ({ open }) => {
-  const page = await open({ hash: HASH, state })
-  await expect(main(page).getByRole('heading', { level: 2 })).toHaveText(PARTS)
-  const menu = page.getByRole('navigation', { name: 'Разделы' })
-  for (const name of ['Начать разминку', /^Сеть/, /^Две слабые группы/]) {
+for (const name of ['Начать разминку', /^Сеть/, /^Две слабые группы/])
+  test(`за стол отсюда: ${String(name)}`, async ({ open }) => {
+    const page = await open({ hash: HASH, state })
+    await expect(main(page).getByRole('heading', { level: 2 })).toHaveText(PARTS)
     await main(page).getByRole('button', { name }).click()
-    // За столом меню уезжает.
-    await expect(menu).toBeHidden()
-    await page.goBack()
-    await expect(menu).toBeVisible()
-  }
+    await expect(new Table(page).board).toBeVisible()
+  })
+
+test('сборник открывается', async ({ open }) => {
+  const page = await open({ hash: HASH, state })
   await main(page)
     .getByRole('button', { name: /^Убить или спасти/ })
     .click()

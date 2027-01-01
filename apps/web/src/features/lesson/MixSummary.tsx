@@ -8,6 +8,15 @@ export interface MixRow {
   asked: number
 }
 
+interface TopicListProps {
+  topics: Topic[]
+  onRead(topic: string): void
+}
+/** Какие темы были в подборке. Каждая ведёт на свою страницу. */
+export const TopicList = ({ topics, onRead }: TopicListProps) => (
+  <MixSummary rows={topics.map((topic) => ({ topic, clean: 1, asked: 1 }))} onRead={onRead} />
+)
+
 /** Итог смеси по темам. */
 export function MixSummary({ rows, onRead }: { rows: MixRow[]; onRead(topic: string): void }) {
   const { t } = useI18n()

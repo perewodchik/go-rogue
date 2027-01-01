@@ -55,10 +55,10 @@ function showCount({ table }: Match, dead: Set<Point>, { territory }: Score): vo
   table.territory({ B: empty(territory.B), W: empty(territory.W) })
 }
 
-async function clear({ table }: Match, dead: Set<Point>): Promise<void> {
+async function clear({ table, game }: Match, dead: Set<Point>): Promise<void> {
   table.marks([])
   if (dead.size) await table.lift([...dead])
-  table.territory(countedLand(table.board, 'territory'))
+  table.territory(countedLand(table.board, game.terms.counting ?? 'area'))
 }
 
 function sheetOf(match: Match, result: Score, dead: number, disagrees: boolean): SheetContent {

@@ -14,7 +14,7 @@
 {"hash":"book/manual","tab":"book","args":["manual"],"after":"#book/manual","table":false,"heading":"Учебник"},
 {"hash":"book/manual/ladder","tab":"book","args":["manual","ladder"],"after":"#book/manual/ladder","table":false,"heading":"Лестница"},
 {"hash":"book/manual/nosuch","tab":"book","args":["manual","nosuch"],"after":"#book/manual/nosuch","table":false,"heading":"Учебник"},
-{"hash":"drills","tab":"drills","args":[],"after":"#drills","table":false,"heading":"Смесь из 8 задач"},
+{"hash":"drills","tab":"drills","args":[],"after":"#drills","table":false,"heading":"Разминка: 8 задач"},
 {"hash":"play","tab":"play","args":[],"after":"#play","table":false,"heading":"Мика"},
 {"hash":"play/friend","tab":"play","args":["friend"],"after":"#play/friend","table":false,"heading":"Партия с другом"},
 {"hash":"play/live","tab":"play","args":["live"],"after":"#play/live","table":false,"heading":"Партия с живым человеком"},

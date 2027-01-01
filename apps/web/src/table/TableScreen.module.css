@@ -36,10 +36,6 @@
   outline: 0;
 }
 
-body[data-keys] .desk:focus {
-  --board-outline: 3px solid var(--ink);
-}
-
 /* Слышно, но не видно. */
 .spoken {
   position: absolute;

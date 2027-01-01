@@ -34,7 +34,9 @@ export function pointOf(text: string, size: number): Point | null {
   return String.fromCharCode(97 + LETTERS.indexOf(text[0]!.toUpperCase()), 97 + row) as Point
 }
 
-export function startKatago(model = MODEL): (question: Question) => Promise<Answer> {
+/** Запускает программу. Вопрос и ответ на языке KataGo, номер вопроса ставим здесь. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function launchKatago(model = MODEL): (question: object) => Promise<any> {
   mkdirSync(WORK, { recursive: true })
   const config = resolve(WORK, 'rank.cfg')
   writeFileSync(
@@ -51,30 +53,38 @@ export function startKatago(model = MODEL): (question: Question) => Promise<Answ
     throw new Error(`KataGo остановился: ${code}`)
   })
   let last = 0
-  const waiting = new Map<string, (answer: Answer) => void>()
+  const waiting = new Map<string, (answer: unknown) => void>()
   createInterface({ input: child.stdout }).on('line', (line) => {
-    const { id, error, policy, rootInfo } = JSON.parse(line)
-    if (error) throw new Error(`KataGo: ${error}`)
-    waiting.get(id)?.({ policy, lead: rootInfo.scoreLead })
-    waiting.delete(id)
+    const answer = JSON.parse(line)
+    if (answer.error) throw new Error(`KataGo: ${answer.error}`)
+    waiting.get(answer.id)?.(answer)
+    waiting.delete(answer.id)
   })
-  return ({ size, komi, moves, visits, profile }) =>
+  return (question) =>
     new Promise((done) => {
       const id = String(++last)
       waiting.set(id, done)
-      const question = {
-        id,
-        boardXSize: size,
-        boardYSize: size,
-        moves: moves.map(([color, point]) => [color, gtpOf(point, size)]),
-        initialPlayer: 'B',
-        komi,
-        rules: { ko: 'SIMPLE', scoring: 'AREA', tax: 'NONE', suicide: false, whiteHandicapBonus: '0' },
-        maxVisits: visits,
-        includePolicy: true,
-        // Люди отвечают на последний ход: без истории сеть этого не видит.
-        ...(profile && { overrideSettings: { humanSLProfile: profile, ignorePreRootHistory: false } }),
-      }
-      child.stdin.write(`${JSON.stringify(question)}\n`)
+      child.stdin.write(`${JSON.stringify({ id, ...question })}\n`)
     })
+}
+
+export const RULES = { ko: 'SIMPLE', scoring: 'AREA', tax: 'NONE', suicide: false, whiteHandicapBonus: '0' }
+
+export function startKatago(model = MODEL): (question: Question) => Promise<Answer> {
+  const ask = launchKatago(model)
+  return async ({ size, komi, moves, visits, profile }) => {
+    const { policy, rootInfo } = await ask({
+      boardXSize: size,
+      boardYSize: size,
+      moves: moves.map(([color, point]) => [color, gtpOf(point, size)]),
+      initialPlayer: 'B',
+      komi,
+      rules: RULES,
+      maxVisits: visits,
+      includePolicy: true,
+      // Люди отвечают на последний ход: без истории сеть этого не видит.
+      ...(profile && { overrideSettings: { humanSLProfile: profile, ignorePreRootHistory: false } }),
+    })
+    return { policy, lead: rootInfo.scoreLead }
+  }
 }

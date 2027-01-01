@@ -2,7 +2,7 @@ import { type Figure, FigureStones, WOOD } from './Stones.tsx'
 
 const CELL = 20
 
-/** Фигура на поле 5×5, середина в «22». Линии как выжженные: под ними виден тот же материал, на котором они лежат. */
+/** Фигура на поле 5×5, середина в «22». Своего фона нет: линии ложатся на то, что под ними. */
 export const FigureArt = ({ figure }: { figure: Figure }) => (
   <svg viewBox="-12 -12 104 104" aria-hidden="true">
     <path

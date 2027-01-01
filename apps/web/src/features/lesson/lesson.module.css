@@ -15,19 +15,6 @@
   font-size: var(--t-ui);
 }
 
-.read {
-  min-height: 44px;
-  color: var(--soft);
-  font-size: var(--t-small);
-  font-weight: 700;
-  text-decoration: underline dotted;
-  text-underline-offset: 3px;
-}
-
-.read:hover {
-  color: var(--ink);
-}
-
 .count {
   color: var(--soft);
   font-size: var(--t-ui);
@@ -123,6 +110,8 @@
 .on {
   display: flex;
   align-items: center;
+  border-radius: var(--r-16);
+  background: var(--paper2);
 }
 
 .on button {
@@ -134,11 +123,11 @@
 }
 
 .on button:hover:not(:disabled) {
-  background: var(--paper2);
+  background: var(--line);
 }
 
 .on button:disabled {
-  color: color-mix(in srgb, var(--ink) 34%, var(--paper));
+  color: color-mix(in srgb, var(--ink) 34%, var(--paper2));
 }
 
 .on svg {
@@ -152,6 +141,12 @@
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   text-align: center;
+}
+
+.on .again {
+  flex: 4 0 auto;
+  font-size: var(--t-small);
+  font-weight: 800;
 }
 
 /* Первоисточники урока и задачи. */

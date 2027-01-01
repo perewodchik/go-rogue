@@ -5,7 +5,7 @@ import { exerciseOf, finishStep } from '../../model/index.ts'
 import { close } from '../../nav/index.ts'
 import type { Choice, Desk, SheetContent } from '../../table/index.ts'
 import { homeOf, markSolved } from './exercises.ts'
-import { CountedTopic } from './NamedTopic.tsx'
+import { CountedTopic, NamedTopic } from './NamedTopic.tsx'
 import { type Outcome, runSteps } from './run-steps.ts'
 import { SourceNote } from './SourceNote.tsx'
 import { manualPage, type Step } from './teaching.ts'
@@ -15,7 +15,7 @@ export function endingOf({ asked, clean }: Outcome): SheetContent {
   const { t } = i18n.now
   return {
     title: clean === asked ? t('Всё с первого раза') : t('Все задачи решены'),
-    body: clean === asked ? '' : t('С первого раза {k} из {n}', { k: clean, n: asked }),
+    body: clean === asked ? '' : t('Трудные ещё раз встретятся в повторении.'),
     go: t('Готово'),
   }
 }
@@ -38,11 +38,12 @@ export async function solveLessonProblems(desk: Desk, lesson: string): Promise<v
   const sources = [...new Set(steps.flatMap((s) => (s.kind === 'solve' && s.source ? [s.source] : [])))]
   const outcome = await runSteps(steps, { desk, mentor: district.teacher })
   finishStep(`drill-${lesson}`)
+  // Считаем решённое только в темах: здесь решено всё.
   const foot =
     topic || sources.length
       ? () => (
           <>
-            {topic && <CountedTopic topic={topic} />}
+            {topic && <NamedTopic topic={topic} />}
             {sources.length > 0 && <SourceNote sources={sources} />}
           </>
         )

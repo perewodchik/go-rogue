@@ -186,7 +186,9 @@ test('камень с задачами: ошибка возвращает зад
   await expect(count(1, 5).locator('[data-solved]')).toHaveCount(4)
   await passStep(table, shownTask(stone.tasks[0]!, 15), CORNER)
   await expect(table.sheet.getByRole('heading', { name: 'Все задачи решены' })).toBeVisible()
-  await expect(table.sheet).toContainText('С первого раза 4 из 5')
+  // Решил всё: сколько раз ошибся, не считаем, а темы ведут в учебник.
+  await expect(table.sheet).not.toContainText('С первого раза')
+  await expect(table.sheet).toContainText('Темы этих задач')
   await expect(table.button('На тропу')).toHaveCount(0)
   await page.getByRole('button', { name: 'Закончить' }).click()
   expect((await savedIn(page))['done']).toHaveProperty(['set-tea-1'], 1)

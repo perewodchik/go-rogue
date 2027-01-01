@@ -11,7 +11,7 @@ export function ReplayBar({ player }: { player: ReplayPlayer }) {
   const { at } = useStore(player.state)
   const { count: all } = player
   const last = player.replay.moves[at - 1]
-  const go = (to: number) => void player.go(to)
+  const go = (to: number) => player.go(to)
   const steps: [string, string, number][] = [
     ['«', t('К началу'), 0],
     ['‹', t('Ход назад'), at - 1],

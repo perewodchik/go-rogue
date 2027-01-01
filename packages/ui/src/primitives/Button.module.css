@@ -63,6 +63,14 @@
     0 var(--lift-1) 0 6px var(--ink);
 }
 
+body:not([data-keys]) .primary:focus-visible:not(:active) {
+  box-shadow: 0 var(--lift-5) 0 var(--accent-2);
+}
+
+body:not([data-keys]) .primary:active:focus-visible {
+  box-shadow: 0 var(--lift-1) 0 var(--accent-2);
+}
+
 .primary:disabled {
   background: var(--line);
   color: var(--soft);

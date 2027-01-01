@@ -9,7 +9,6 @@ import { Table } from '../support/table.ts'
 const main = (page: Page) => page.getByRole('main')
 const link = (page: Page, name: string | RegExp) => main(page).getByRole('link', { name })
 const bar = (page: Page) => main(page).getByRole('group', { name: 'Ходы на доске' }).first()
-const press = (page: Page, name: string) => bar(page).getByRole('button', { name, exact: true }).click()
 /** Левая страница разворота, её номер в книге. */
 const number = (page: Page) => main(page).locator('[data-number]').first()
 
@@ -79,18 +78,26 @@ test('К-4 страница учебника занимает разворот, 
   await expect(page).toHaveURL(/#book\/manual\/c2$/)
 })
 
-test('К-6 доска: шаги, конец, начало и номера ходов', async ({ open }) => {
+test('К-6 доска: стрелки по бокам листают ходы, у края гаснут', async ({ open }) => {
   const page = await open({ hash: 'book/manual/ladder', state: READER })
+  const [back, forward] = ['Ход назад', 'Ход вперёд'].map((name) => bar(page).getByRole('button', { name }))
   await expect(bar(page).getByText('3 хода')).toBeVisible()
-  await press(page, 'Ход вперёд')
-  await expect(bar(page).getByText('Ход 1 из 3')).toBeVisible()
-  await press(page, 'В конец')
-  await expect(bar(page).getByText('Ход 3 из 3')).toBeVisible()
-  await expect(bar(page).getByRole('button', { name: 'Повторить' })).toBeVisible()
-  await press(page, 'Ход назад')
+  await expect(back!).toBeDisabled()
+  const wood = (await bar(page).getByRole('img').boundingBox())!
+  expect((await back!.boundingBox())!.x).toBeLessThan(wood.x)
+  expect((await forward!.boundingBox())!.x).toBeGreaterThan(wood.x + wood.width - 1)
+  for (const k of [1, 2, 3]) {
+    await forward!.click()
+    await expect(bar(page).getByText(`Ход ${k} из 3`)).toBeVisible()
+  }
+  await expect(forward!).toBeDisabled()
+  await back!.click()
   await expect(bar(page).getByText('Ход 2 из 3')).toBeVisible()
-  await press(page, 'В начало')
-  await expect(bar(page).getByRole('button', { name: 'Ход назад' })).toBeDisabled()
+  await expect(forward!).toBeEnabled()
+})
+
+test('К-6 номера ходов у записки выключаются насовсем', async ({ open }) => {
+  const page = await open({ hash: `book/notes/${numberOf('Семь на семь')}`, state: ALL_NOTES })
   const numbers = bar(page).getByRole('button', { name: 'Номера ходов' })
   await expect(numbers).toHaveAttribute('aria-pressed', 'true')
   await numbers.click()
@@ -127,15 +134,16 @@ test('Замечание 43: ходы идут, только когда попр
     // Раньше показ начинался сам через секунду.
     await page.waitForTimeout(1800)
     await expect(bar(page).getByText('3 хода')).toBeVisible()
-    await press(page, 'Показать')
+    // Нажатие на доску показывает ходы подряд, второе останавливает.
+    const wood = bar(page).getByRole('img')
+    await wood.click()
     await expect(bar(page).getByText('Ход 1 из 3')).toBeVisible()
-    await press(page, 'Пауза')
+    await wood.click()
     const at = await bar(page).innerText()
     await page.waitForTimeout(1500)
     expect(await bar(page).innerText()).toBe(at)
-    await press(page, 'Показать')
+    await wood.click()
     await expect(bar(page).getByText('Ход 3 из 3')).toBeVisible()
-    await expect(bar(page).getByRole('button', { name: 'Повторить' })).toBeVisible()
   })
 })
 

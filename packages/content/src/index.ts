@@ -24,6 +24,7 @@ export {
   spareOf,
 } from './counts.ts'
 export { findLesson, lessons, positions, problemCounts, problems, program, toMove } from './lessons.ts'
+export { type Harm, positionKey, type Reply, replyTo } from './replies.ts'
 export {
   type ExerciseRef,
   type LessonStep,
@@ -36,5 +37,6 @@ export {
   turnStep,
 } from './steps.ts'
 export type { Diagram, Extra, Lesson, MoveText, PlayPosition, Problem, Reckoning, Stage } from './types.ts'
+export { termOf } from './terms.ts'
 export * from './world.ts'
 export type * from './world-types.ts'

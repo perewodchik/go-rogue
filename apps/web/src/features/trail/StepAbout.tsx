@@ -2,6 +2,7 @@ import { findLesson, people, type PersonId, stories } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx, Portrait } from '@tropa/ui'
 import { EXAM, faceOf, type RouteStep, stepTitle } from '../../model/index.ts'
+import { termFor } from './stops.ts'
 import { tasksText } from './texts.ts'
 import styles from './StepAbout.module.css'
 
@@ -11,9 +12,11 @@ export function StepAbout({ step }: { step: RouteStep }) {
   const { t } = i18n
   if (step.kind === 'lesson') {
     const lesson = findLesson(step.id)!
+    const term = termFor(step.id, i18n)
     return (
       <>
         <h3>{t(stepTitle(step))}</h3>
+        {term && <p className={styles['small']}>{term}</p>}
         <p className={styles['soft']}>{t(lesson.skill)}</p>
       </>
     )

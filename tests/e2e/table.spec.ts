@@ -2,6 +2,7 @@
 import { expect, test } from '../support/fixtures.ts'
 import { lessonOf } from '../support/lessons.ts'
 import { passSteps, savedIn, startStep } from '../support/start.ts'
+import { progressAt, ROUTE } from '../support/states.ts'
 import { Table } from '../support/table.ts'
 
 test('У-4 У-6 неверный ход: видно почему, со второго раза обведён верный', async ({ open }) => {
@@ -10,11 +11,24 @@ test('У-4 У-6 неверный ход: видно почему, со втор�
   await passSteps(table, '0.02', 0, 3)
   await table.myTurn()
   await table.tap('aa')
-  await expect(table.sheet.getByText('Задача пока не решена. Посмотрите ещё раз.')).toBeVisible()
+  await expect(table.sheet.getByText(/^Соперник (отвечает сюда|занял важный пункт)/)).toBeVisible()
   await table.tap('ee')
   await expect(table.sheet.getByText('Соперник занял важный пункт. Он обведён.')).toBeVisible()
+  await page.waitForTimeout(600) // ответ показан, и доска снова ждёт хода
   await passSteps(table, '0.02', 3)
   await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()
+})
+
+test('Замечание 132: соперник сразу наказывает неверный ход', async ({ open }) => {
+  const fix = [{ lesson: '3.04', i: 0 }]
+  const page = await open({ hash: 'drills', state: { ...progressAt(ROUTE.length, 1), fix }, hurry: 8 })
+  await page.getByRole('button', { name: 'Повторить 1 ошибку' }).click()
+  const table = new Table(page)
+  await table.myTurn()
+  await table.tap('ea')
+  await expect(table.sheet.getByText('Соперник отвечает сюда, и ваши камни в беде.')).toBeVisible()
+  await table.tap('fa')
+  await expect(table.sheet.getByText(/^Верно/)).toBeVisible()
 })
 
 test('У-2 вариант мимо: остаётся вопрос и появляется пояснение', async ({ open }) => {
@@ -82,6 +96,8 @@ test('Д-4 диктор называет пункт и камень на нём'
   const page = await startStep(open, '0.02')
   const table = new Table(page)
   await table.myTurn()
+  // Клавишами по доске ходит тот, кто пришёл к ней клавишей Tab: у остальных стрелки листают.
+  await page.keyboard.press('Tab')
   await table.board.press('ArrowUp')
   await expect(page.getByText(/^[A-T]\d+, (пусто|чёрный камень|белый камень)$/)).toHaveCount(1)
 })

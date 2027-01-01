@@ -1,12 +1,14 @@
 // Подборка с тропы: задачи недавних и давних уроков без подсказок.
 // Ошиблись, задача вернётся в конце, но только раз.
-import { type District, districts, refOf, type TaskName } from '@tropa/content'
+import { type District, districts, findTopic, refOf, type TaskName, topicOfLesson } from '@tropa/content'
 import { i18n } from '@tropa/i18n'
 import { currentStep, exerciseOf, finishStep, getSaved, isDone } from '../../model/index.ts'
 import { close, markFresh, open } from '../../nav/index.ts'
 import { type Desk, nextLabel } from '../../table/index.ts'
 import { disguise, markSolved } from './exercises.ts'
+import { TopicList } from './MixSummary.tsx'
 import { runSteps } from './run-steps.ts'
+import { manualPage } from './teaching.ts'
 
 interface TaskSet {
   id: string
@@ -52,10 +54,10 @@ export async function solveSet(desk: Desk, { teacher }: District, set: TaskSet):
   const missed = await pass([...tasks.keys()], false)
   // Повтор один. Что и в нём не вышло сразу, остаётся в «Практике», а не крутится без конца.
   if (missed.length) await pass(missed, true)
-  await showEnd(desk, teacher, set, tasks.length - missed.length)
+  await showEnd(desk, teacher, set, !missed.length)
 }
 
-async function showEnd(desk: Desk, who: District['teacher'], set: TaskSet, clean: number): Promise<void> {
+async function showEnd(desk: Desk, who: District['teacher'], set: TaskSet, isClean: boolean): Promise<void> {
   const { t } = i18n.now
   const isFresh = !isDone(getSaved(), set.id)
   finishStep(set.id)
@@ -63,14 +65,19 @@ async function showEnd(desk: Desk, who: District['teacher'], set: TaskSet, clean
   if (isFresh) desk.cheer()
   if (isFresh && set.kind) markFresh(set.id)
   const next = set.kind && isFresh ? currentStep(getSaved()) : undefined
-  const n = set.tasks.filter((name) => exerciseOf(refOf(name))).length
-  await desk.ask({
+  const lessons = new Set(set.tasks.map((name) => refOf(name).lesson))
+  const topics = new Set([...lessons].map(topicOfLesson).filter((topic) => !!topic))
+  const answer = await desk.ask({
     mentor: { who },
-    title: clean === n ? t('Всё с первого раза') : t('Все задачи решены'),
-    body: clean === n ? '' : t('С первого раза {k} из {n}', { k: clean, n }),
+    title: isClean ? t('Всё с первого раза') : t('Все задачи решены'),
+    body: t('Темы этих задач. Нажмите, чтобы открыть страницу учебника.'),
+    foot: (choose) => <TopicList topics={[...topics]} onRead={(id) => choose(`page:${id}`)} />,
+    pinned: true,
     go: next ? nextLabel(next) : t('На тропу'),
     onward: !!next,
   })
+  const page = typeof answer === 'string' && answer.startsWith('page:') && findTopic(answer.slice(5))
+  if (page) return close(manualPage(page))
   close({ screen: 'trail' })
   if (next) open({ kind: 'step', step: next.id })
 }

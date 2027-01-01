@@ -1,27 +1,12 @@
-// Карта веток под мышью: колесо и протяжка. Палец прокручивает её сам.
+// Карта веток под мышью: её тянут за любое место. Колесо и палец прокручивают её сами.
 import { type RefObject, useEffect } from 'react'
 
 /** Рука дрогнула: это ещё нажатие на ход, а не протяжка. */
 const SLACK = 4
-const ROW = 26
-
-/** Вниз, пока есть куда, а дальше вбок: партия длинная, а строк в ней мало. */
-function roll(host: HTMLElement, event: WheelEvent): void {
-  if (event.deltaX || event.ctrlKey || event.shiftKey) return
-  const { scrollTop, scrollHeight, clientHeight } = host
-  const rest = event.deltaY > 0 ? scrollHeight - clientHeight - scrollTop : scrollTop
-  // Полстроки за краем не повод застрять: сдвигаем и её, и карту.
-  if (rest > clientHeight / 2) return
-  event.preventDefault()
-  // Firefox считает колесо строками, а не пикселями.
-  const by = event.deltaMode ? event.deltaY * ROW : event.deltaY
-  host.scrollTop += by
-  host.scrollLeft += by
-}
 
 function pan(host: HTMLElement, down: PointerEvent): void {
   if (down.pointerType !== 'mouse' || down.button !== 0) return
-  const from = { left: host.scrollLeft, top: host.scrollTop }
+  const from = host.scrollTop
   const listening = new AbortController()
   const { signal } = listening
   const stop = () => {
@@ -37,7 +22,7 @@ function pan(host: HTMLElement, down: PointerEvent): void {
       // Захват уводит нажатие с хода на карту: протяжка по карте не прыгает.
       host.setPointerCapture(event.pointerId)
       host.dataset['pan'] = ''
-      host.scrollTo(from.left - dx, from.top - dy)
+      host.scrollTop = from - dy
     },
     { signal },
   )
@@ -49,7 +34,6 @@ export function usePan(place: RefObject<HTMLElement | null>): void {
     const host = place.current!
     const listening = new AbortController()
     const { signal } = listening
-    host.addEventListener('wheel', (event) => roll(host, event), { signal, passive: false })
     host.addEventListener('pointerdown', (event) => pan(host, event), { signal })
     return () => listening.abort()
   }, [place])

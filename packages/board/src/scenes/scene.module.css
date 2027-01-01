@@ -45,7 +45,6 @@
   width: var(--board-width, auto);
   height: var(--board-height, auto);
   border-radius: 16px;
-  outline: var(--board-outline, none);
   outline-offset: 6px;
   filter: var(--board-filter, none);
 }

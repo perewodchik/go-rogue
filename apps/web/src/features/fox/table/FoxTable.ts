@@ -1,4 +1,4 @@
-// Партия на Fox за столом. Ход сделан, только когда Fox его вернул: до этого на доске прозрачный камень.
+// Партия на Fox за столом. Свой камень ложится сразу, а если Fox его не принял, снимается.
 import { type Color, otherColor, type Point } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import type { FoxAction, FoxGame, FoxPlea } from '@tropa/protocol'
@@ -27,6 +27,8 @@ export class FoxTable {
   private readonly board: MoveFollower<FoxGame>
   private readonly told
   private asking = new AbortController()
+  /** Свой камень уже на доске, а Fox его ещё не вернул: столько ходов было до него. */
+  private laid: number | null = null
   private flashTimer?: ReturnType<typeof setTimeout>
 
   constructor(desk: Desk) {
@@ -57,9 +59,14 @@ export class FoxTable {
     this.state.setState({ game })
     this.note(game)
     if (was?.id === game.id) this.tell(was, game)
-    if (!game.busy || game.moves.length !== was?.moves.length) this.desk.table.preview(null)
-    this.board.follow(game)
+    const isRefused = was?.busy === 'move' && !game.busy
+    const isWaiting = was?.id === game.id && game.phase === 'play' && game.moves.length === this.laid
+    if (!isWaiting || isRefused) this.showGame(game)
     this.askMove()
+  }
+  private showGame(game: FoxGame): void {
+    this.laid = null
+    this.board.follow(game)
   }
   private note({ me, phase, n: size, komi, handicap, moves, players }: FoxGame): void {
     const who = players[otherColor(me)].name
@@ -117,7 +124,8 @@ export class FoxTable {
     const game = this.state.getState().game!
     const why = boardOf(game).refusal(color, point)
     if (!why) {
-      this.desk.table.preview(point, color)
+      this.laid = game.moves.length
+      this.board.lay(point, color)
       return void this.send({ type: 'move', k: game.moves.length, p: point })
     }
     if (why !== 'taken') {
@@ -146,7 +154,7 @@ export class FoxTable {
     this.state.setState({ isSending: false })
     if (flaw) {
       this.say(flaw)
-      this.desk.table.preview(null)
+      if (this.laid !== null) this.showGame(this.state.getState().game!)
     }
     this.askMove()
   }

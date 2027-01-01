@@ -52,7 +52,7 @@ export function ReplayScreen({ id, replay, back }: ReplayScreenProps) {
     if (!step || (event.target as Element).closest('[data-tray]')) return
     event.preventDefault()
     event.stopPropagation()
-    void player.go(player.at + step)
+    player.go(player.at + step)
   }
   return (
     <TableScreen

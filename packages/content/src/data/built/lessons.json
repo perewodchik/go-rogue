@@ -658,7 +658,82 @@
     ],
     "trap": null,
     "checks": [],
-    "extras": [],
+    "extras": [
+      {
+        "kind": "show",
+        "position": {
+          "text": "Глаз один. Белые закрыли дыхания снаружи, поставили камень в глаз и сняли чёрных",
+          "size": 9,
+          "black": ["ba", "ab", "bb"],
+          "white": ["cb", "ac", "bc"],
+          "moves": ["Wca", "Waa"],
+          "labels": {},
+          "marks": []
+        }
+      },
+      {
+        "kind": "dead",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": ["ba", "da", "ab", "bb", "cb", "db", "hh", "ih", "hi"],
+          "white": ["ea", "eb", "ac", "bc", "cc", "dc", "ec", "hg", "ig", "gh", "gi"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
+        "dead": ["hh", "ih", "hi"],
+        "question": "Одну чёрную группу белые могут снять. Какую?",
+        "explanation": "У этой группы два глаза, её не снять."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": ["da", "ab", "bb", "cb", "db"],
+          "white": ["ea", "eb", "ac", "bc", "cc", "dc", "ec"],
+          "moves": ["Bba"],
+          "labels": {},
+          "marks": []
+        },
+        "answers": "B",
+        "task": "Чёрные ходят. Сделайте из одного места два глаза.",
+        "explanation": "Глаз слева и глаз справа. Оба сразу белым не закрыть."
+      },
+      {
+        "kind": "solve",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": ["hd", "id", "he", "hf", "hg", "hh", "ih"],
+          "white": ["hc", "ic", "gd", "ge", "gf", "gg", "gh", "hi", "ii"],
+          "moves": ["Wif"],
+          "labels": {},
+          "marks": []
+        },
+        "answers": "W",
+        "task": "Белые ходят. Не дайте чёрным сделать два глаза.",
+        "explanation": "Середина занята, второго глаза у чёрных уже не будет."
+      },
+      {
+        "kind": "choice",
+        "position": {
+          "text": "",
+          "size": 9,
+          "black": ["fa", "ha", "fb", "gb", "hb", "ib"],
+          "white": ["ea", "eb", "ec", "fc", "gc", "hc", "ic"],
+          "moves": [],
+          "labels": {},
+          "marks": []
+        },
+        "before": [],
+        "question": "Чёрных окружили со всех сторон. Нужно ли им спасаться?",
+        "options": ["Нет, с двумя глазами группа живёт", "Да, надо бежать наружу"],
+        "right": 0,
+        "explanation": "Белый камень в любом глазу сразу остаётся без дыханий. Чёрные могут спокойно играть в другом месте."
+      }
+    ],
     "sources": ["TwoEyes"]
   },
   {
@@ -1346,7 +1421,14 @@
       "labels": {},
       "marks": ["nd", "ne", "oe", "of"]
     },
-    "checks": [{ "diagram": 0, "moves": 9, "goal": "Поймайте камень лестницей: каждый ход снова атари." }],
+    "checks": [
+      {
+        "diagram": 0,
+        "moves": 5,
+        "goal": "Поймайте камень лестницей: каждый ход снова атари.",
+        "explanation": "Дальше край доски, камень пойман."
+      }
+    ],
     "extras": [],
     "sources": ["Ladder", "LadderBreaker"]
   },
@@ -9490,7 +9572,7 @@
           "labels": {},
           "marks": []
         },
-        "before": [],
+        "before": ["Big"],
         "question": "Чем такой ход хорош?",
         "options": [
           "Белые ответят в одном месте, а вы нападёте в другом",

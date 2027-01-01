@@ -200,3 +200,26 @@ test('возврат хода и ничья: просит соперник, пр
   await table.button('Согласиться').click()
   await expect(table.sheet.getByRole('heading', { name: 'Ничья' })).toBeVisible()
 })
+
+test('свой камень ложится сразу, а если Fox не принял ход, снимается', async ({ browser }) => {
+  const page = await visitor(browser, `${server.url}#play/fox`)
+  await login(page)
+  await page.getByRole('radio', { name: '9×9', exact: true }).click()
+  const table = await play(page)
+  await expect(table.sheet.getByText('Ваш ход.')).toBeVisible()
+  /** Что диктор говорит о пункте после хода: метка уходит с него и возвращается. */
+  const look = async (text: string) => {
+    await table.board.press('ArrowRight')
+    await table.board.press('ArrowLeft')
+    return page.getByText(new RegExp(`^E5, ${text}$`)).count()
+  }
+  fox.refuse.set(GAME.move, 7)
+  await table.tap('ee')
+  await expect.poll(() => look('пусто')).toBe(1)
+  await expect(table.sheet.getByText('Fox не принял ход. Сходите ещё раз.')).toBeVisible()
+  // Ответа от Fox ещё нет, а камень уже стоит.
+  fox.ignore.add(GAME.move)
+  await table.tap('ee')
+  expect(await look('чёрный камень')).toBe(1)
+  await expect.poll(() => fox.seen.filter(({ id }) => id === GAME.move).length).toBe(2)
+})

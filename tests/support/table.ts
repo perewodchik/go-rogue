@@ -26,6 +26,8 @@ export class Table {
       'Enter',
     ]
     await this.board.evaluate((board: HTMLElement, keys: string[]) => {
+      // Метка ходит по доске у тех, кто пришёл клавишей Tab.
+      document.body.dataset['keys'] = ''
       board.focus()
       for (const key of keys)
         board.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }))

@@ -14,12 +14,12 @@ test('РД-8 окно: прилипает к полям, растёт вмест
   const page = await open({ hash: COURSE })
   await page.setViewportSize({ width: 1366, height: 900 })
   await start(page).click()
-  await stands(page, { x: 946, y: 128, width: 404, height: 756 })
+  await stands(page, { x: 946, y: 116, width: 404, height: 736 })
   // Нажатие с дрогнувшей рукой окно не сдвигает.
-  await drag(page, [1006, 159], [-3, 2])
-  await stands(page, { x: 946, y: 128 })
-  await drag(page, [1006, 159], [-400, -50])
-  await stands(page, { x: 546, y: 78, width: 404 })
+  await drag(page, [1006, 147], [-3, 2])
+  await stands(page, { x: 946, y: 116 })
+  await drag(page, [1006, 147], [-400, -50])
+  await stands(page, { x: 546, y: 66, width: 404 })
   await drag(page, [546, 400], [-40, 0])
   await stands(page, { x: 506, width: 444 })
   const sized = await boxOf(page)
@@ -44,11 +44,11 @@ test('РД-8 окно: колонка у края, крупный вид и по
   await carry(page, [1365, 400])
   await stands(page, { x: 954, y: 8, width: 404, height: 884 })
   await key(page, 'Открепить от края').click()
-  await stands(page, { width: 404, height: 756 })
+  await stands(page, { width: 404, height: 736 })
   await carry(page, [600, 1])
-  await stands(page, { y: 16, height: 868 })
+  await stands(page, { y: 29, height: 842 })
   await key(page, 'Сделать меньше').click()
-  await stands(page, { height: 756 })
+  await stands(page, { height: 736 })
 
   await carry(page, [600, 899])
   await stands(page, { y: 848, width: 300, height: 44 })
@@ -57,7 +57,7 @@ test('РД-8 окно: колонка у края, крупный вид и по
   await carry(page, [400, 300])
   await stands(page, { x: 340, y: 276, width: 300, height: 44 })
   await study(page).getByRole('heading').click()
-  await stands(page, { height: 756 })
+  await stands(page, { height: 736 })
   // Передумали на полпути: Escape возвращает окно, а не закрывает его.
   const { x, y } = await boxOf(page)
   await page.mouse.move(x + 60, y + 24)
@@ -91,22 +91,30 @@ test('РД-8 окно: крупное и колонка в руке не уме�
   await stands(page, { x: 554, y: 8, width: 404, height: 884 })
 })
 
-test('РД-3 карта веток: колесо и протяжка ведут её вбок, на ход при этом не прыгает', async ({ open }) => {
+test('РД-3 карта веток: партия лежит строками по десять ходов, её тянут, и на ход при этом не прыгает', async ({
+  open,
+}) => {
   const page = await open({ hash: COURSE })
+  await page.setViewportSize({ width: 1920, height: 911 })
   await start(page).click()
   await part(page, 'Ветки')
   await page.keyboard.press('End')
   for (let k = 0; k < 24; k++) await put(page, -0.4 + (k % 9) * 0.1, k < 9 ? -0.4 : k < 18 ? 0.4 : 0.3)
   const tree = study(page).getByRole('group', { name: 'Ходы и ветки' })
-  const left = () => tree.evaluate((map) => map.scrollLeft)
-  const end = await left()
-  expect(end).toBeGreaterThan(100)
+  // Вбок карта не уходит: длинная партия складывается вниз.
+  expect(await tree.evaluate((map) => map.scrollWidth - map.clientWidth)).toBeLessThanOrEqual(0)
+  const rows = await moves(page).evaluateAll(
+    (all) => new Set(all.map((move) => Math.round(move.getBoundingClientRect().top))).size,
+  )
+  expect(rows).toBeGreaterThan(2)
+  // Ход, который на доске, виден на карте целиком.
+  const last = moves(page).and(page.locator('[aria-current]'))
+  await expect(last.locator('circle').first()).toBeInViewport({ ratio: 1 })
+  const top = () => tree.evaluate((map) => map.scrollTop)
+  await tree.evaluate((map) => map.scrollTo({ top: 0 }))
+  const at = await last.getAttribute('aria-label')
   const box = (await tree.boundingBox())!
-  await page.mouse.move(box.x + 100, box.y + 20)
-  await page.mouse.wheel(0, -100)
-  await expect.poll(left).toBe(end - 100)
-  const at = await moves(page).and(page.locator('[aria-current]')).getAttribute('aria-label')
-  await drag(page, [box.x + 100, box.y + box.height / 2], [60, 0])
-  await expect.poll(left).toBe(end - 160)
-  await expect(moves(page).and(page.locator('[aria-current]'))).toHaveAttribute('aria-label', at!)
+  await drag(page, [box.x + 100, box.y + box.height / 2], [0, -15])
+  await expect.poll(top).toBe(15)
+  await expect(last).toHaveAttribute('aria-label', at!)
 })

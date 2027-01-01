@@ -17,7 +17,7 @@ export interface Teaching {
     onAnswer(clean: boolean): void
     /** Подборка: ошибки повторяют в конце, и последняя задача может оказаться не последней. */
     returns?: () => boolean
-    /** Экзамен: уйти в учебник посреди него нельзя, поэтому называем только тему. */
+    /** Экзамен: верные ответы в шагах не отмечаем. */
     exam?: true
   }
   /** Сколько вопросов решили раньше: смесь можно бросить и продолжить. */
@@ -72,5 +72,5 @@ export function tellAnswer({ ref }: Step, context: StepContext, ok: boolean): vo
   if (!ref || again) return
   if (!ok && !lesson) addMistake(ref)
   const first = ok ? !misses : misses === 1
-  record({ type: 'answer', ref, ok, first, hint: ok && misses > 1, mix: !!mix, taught: !!lesson })
+  record({ type: 'answer', ref, ok, first, hint: ok && misses > 1, mix: !!mix })
 }

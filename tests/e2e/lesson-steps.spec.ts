@@ -28,7 +28,7 @@ test('по кружкам возвращаются к пройденным ша�
   await table.button('Решить ещё раз').click()
   await table.myTurn()
   await table.tap('aa')
-  await expect(table.sheet.getByText('Задача пока не решена. Посмотрите ещё раз.')).toBeVisible()
+  await expect(table.sheet.getByText(/^Соперник (отвечает сюда|занял важный пункт)/)).toBeVisible()
   await dot(table, 1).click()
   await expect(at(table, 1)).toBeVisible()
   // Вперёд можно, но не дальше шага, до которого уже дошли.
@@ -48,7 +48,7 @@ test('на уроке ошибок не считаем: ни в итоге, ни
   await passSteps(table, '0.02', 0, 3)
   await table.myTurn()
   await table.tap('aa')
-  await expect(table.sheet.getByText('Задача пока не решена. Посмотрите ещё раз.')).toBeVisible()
+  await expect(table.sheet.getByText(/^Соперник (отвечает сюда|занял важный пункт)/)).toBeVisible()
   await page.keyboard.press('Backspace')
   await expect(at(table, 3)).toBeVisible()
   await table.sheet.getByRole('button', ONWARD).click()
