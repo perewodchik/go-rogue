@@ -89,38 +89,9 @@
   text-underline-offset: 4px;
 }
 
-/* Закладки: бумажные язычки, залиты снизу на столько, сколько решено. */
-.parts {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-content: start;
-  gap: var(--s-8);
-}
-
-.parts button {
-  height: 44px;
-  border-radius: var(--r-6);
-  background:
-    linear-gradient(var(--deck), var(--deck)) 0 100% / var(--full) 6px no-repeat,
-    linear-gradient(#33291f26, #33291f26) 0 100% / 100% 6px no-repeat,
-    var(--card);
-  color: var(--ink);
-  font-size: var(--t-small);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 38px;
-  transition: transform var(--time-hover);
-  box-shadow: 0 3px 6px #0b173059;
-}
-
 @media (hover: hover) {
   .deck .card:hover {
     transform: translateY(-4px) rotate(0);
-  }
-
-  .parts button:hover {
-    transform: translateY(-2px);
   }
 }
 
@@ -148,13 +119,5 @@
 
   .words h3 {
     font-size: var(--t-title-s);
-  }
-
-  .parts {
-    gap: var(--s-6);
-  }
-
-  .parts button {
-    font-size: var(--t-caption);
   }
 }

@@ -18,43 +18,44 @@ for (const name of ['Начать разминку', /^Сеть/, /^Две сл�
     await expect(new Table(page).board).toBeVisible()
   })
 
-test('сборник: продолжить с нерешённой, перейти к сотне, открыть целиком', async ({ open }) => {
-  const page = await open({
-    hash: HASH,
-    state: { ...state, read: { ...state.read, 'life/1': 1, 'life/2': 1 } },
-  })
+const withCho = (solved: number) => ({
+  ...state,
+  read: {
+    ...state.read,
+    ...Object.fromEntries(Array.from({ length: solved }, (_, i) => [`life/${i + 1}`, 1 as const])),
+  },
+})
+
+test('сборник: «Продолжить» ведёт к первой нерешённой', async ({ open }) => {
+  const page = await open({ hash: HASH, state: withCho(2) })
   const cho = main(page)
     .getByRole('listitem')
     .filter({ has: page.getByRole('heading', { name: 'Жизнь и смерть' }) })
   await expect(cho.getByText(/^Решено 2 из/)).toBeVisible()
-  await expect(cho.getByRole('button', { name: /^3 / })).toBeVisible()
-  await cho.getByRole('button', { name: 'Открыть сборник' }).click()
-  await expect(page).toHaveURL(/drills\/life/)
-  await page.goBack()
-  await cho.getByRole('button', { name: 'Задачи 201–300' }).click()
+  await cho.getByRole('button', { name: 'Продолжить' }).click()
   await expect(new Table(page).board).toBeVisible()
-  await expect(page.getByText(/20\d/).first()).toBeVisible()
+  await expect(page.getByText('Задача 3', { exact: true })).toBeVisible()
 })
 
 for (const width of [1280, 375])
-  test(`сборник разложен карточками: закладка, решённые, задача, ${width}`, async ({ open }) => {
-    const read = Object.fromEntries(Array.from({ length: 7 }, (_, i) => [`life/${i + 1}`, 1]))
-    const page = await open({ hash: HASH, state: { ...state, read: { ...state.read, ...read } } })
+  test(`сборник внутри: карточки, полоса, пропущенный номер, ${width}`, async ({ open }) => {
+    const page = await open({ hash: HASH, state: withCho(50) })
     await page.setViewportSize({ width, height: 800 })
     const button = (name: string | RegExp) => main(page).getByRole('button', { name })
     await button('Открыть на весь экран').click()
     await button('Открыть сборник').nth(1).click()
-    // Первой лежит задача, на которой остановились, решённые убраны в стопку.
-    await expect(button(/^Задача \d/).first()).toHaveAccessibleName(/^Задача 8\./)
-    await main(page)
-      .getByText(/^Решённые задачи/)
-      .click()
-    await expect(button(/^Задача 1\./)).toBeVisible()
-    await button('Показать ещё').click()
-    await button('Задачи 201–300').click()
-    await expect(button('Задачи 201–300')).toHaveAttribute('aria-current', 'true')
+    // Открыт там, где остановились: порядок как в книге.
+    await expect(button(/^Задача 51\./)).toBeVisible()
+    // Задачи 63 нет, под карточками сказано почему.
+    await button('Следующая страница').click()
+    await expect(button(/^Задача 64\./)).toBeVisible()
+    await expect(button(/^Задача 63\./)).toHaveCount(0)
+    await expect(main(page).getByText(/^Пропущено: 63\./)).toBeVisible()
+    await main(page).getByRole('slider').press('End')
+    await expect(button('Следующая страница')).toBeDisabled()
+    await main(page).getByRole('slider').press('Home')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
-    await button(/^Задача 201\./).click()
+    await button(/^Задача 7\./).click()
     await expect(new Table(page).board).toBeVisible()
   })
 

@@ -1,4 +1,4 @@
-// Сборники: стопка карточек, сверху следующая задача. Под стопкой закладки по частям сборника.
+// Сборники: стопка карточек, сверху следующая задача.
 import { type Cropped, MiniBoard } from '@tropa/board'
 import { useI18n } from '@tropa/i18n'
 import { Button } from '@tropa/ui'
@@ -17,7 +17,6 @@ export interface Deck {
   isOver: boolean
   solveNext(): void
   openList(): void
-  parts: { a: number; b: number; done: number; of: number; solve(): void }[]
 }
 
 export const Decks = ({ decks }: { decks: Deck[] }) => (
@@ -30,7 +29,7 @@ export const Decks = ({ decks }: { decks: Deck[] }) => (
 
 function DeckPlace(deck: Deck) {
   const { t } = useI18n()
-  const { color, title, done, of, isOver, parts } = deck
+  const { color, title, done, of, isOver } = deck
   return (
     <li className={styles['deck']} style={{ '--deck': color } as CSSProperties}>
       <TopCard {...deck} />
@@ -41,20 +40,6 @@ function DeckPlace(deck: Deck) {
         <button type="button" className={styles['list']} onClick={deck.openList}>
           {t('Открыть сборник')}
         </button>
-      </div>
-      <div className={styles['parts']}>
-        {parts.map((part) => (
-          <button
-            key={part.a}
-            type="button"
-            title={t('Решено {k} из {n}', { k: part.done, n: part.of })}
-            aria-label={t('Задачи {a}–{b}', { a: part.a, b: part.b })}
-            style={{ '--full': `${(part.done / part.of) * 100}%` } as CSSProperties}
-            onClick={part.solve}
-          >
-            {part.a}–{part.b}
-          </button>
-        ))}
       </div>
     </li>
   )
