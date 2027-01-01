@@ -7,6 +7,7 @@ import type { DevTool } from '../features/dev/index.ts'
 import { PracticeDraft } from '../features/drills/index.ts'
 import { lifeDecks } from '../features/life/index.ts'
 import { MatchDraft } from '../features/match/index.ts'
+import { TrialBar } from './on-trial.tsx'
 
 const DesignScreen = lazy(() => import('../features/design/index.ts'))
 const JourneyScreen = lazy(() => import('../features/journey/index.ts'))
@@ -18,9 +19,21 @@ export const DEV_TOOLS: readonly DevTool[] = [
   {
     id: 'knowledge',
     name: 'Знания',
-    show: () => <KnowledgeDraft courses={courseCards} />,
+    show: () => (
+      <TrialBar id="knowledge">
+        <KnowledgeDraft courses={courseCards} />
+      </TrialBar>
+    ),
   },
-  { id: 'practice', name: 'Практика', show: () => <PracticeDraft decks={lifeDecks} /> },
+  {
+    id: 'practice',
+    name: 'Практика',
+    show: () => (
+      <TrialBar id="practice">
+        <PracticeDraft decks={lifeDecks} />
+      </TrialBar>
+    ),
+  },
   { id: 'notes', name: 'Записки', show: (page) => <NotesDraft {...(page && { page })} /> },
   { id: 'match', name: 'Партия', show: (page) => <MatchDraft {...(page && { page })} /> },
   { id: 'journey', name: 'Люди', show: (page) => <JourneyScreen {...(page && { page })} /> },

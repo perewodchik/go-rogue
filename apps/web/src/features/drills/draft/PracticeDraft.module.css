@@ -1,429 +1,180 @@
-/* stylelint-disable color-no-hex -- весь зал это рисунок: дерево, бумага и солома района не слушаются */
-/* Зал: стена и пол одной комнаты. Цвета дерева, бумаги и соломы свои, район их не красит. */
-.room {
-  --plaster: #f3e7cd;
-  --beam: #6d4429;
-  --beam-light: #8a5a38;
-  --hinoki: #edcf98;
-  --hinoki-edge: #c99a5b;
-  --paper-white: #fffaf0;
-  --straw: #cfd09a;
-  --straw-dark: #c3c58c;
-  --mat-edge: #3f5a48;
-  --cushion: #3b4f7d;
-  --sumi: #2b2118;
-  --seal: #b5372f;
+/* stylelint-disable color-no-hex -- стол это рисунок: синяя ткань, дерево и бумага от района не зависят */
+.desk {
+  --cloth-blue: #2c466e;
+  --on-cloth: #fff8ea;
 
-  max-width: 920px;
-  margin-inline: auto;
-  overflow: hidden;
-  border-radius: var(--r-24);
-  color: var(--sumi);
-  box-shadow: var(--rest-7);
-}
-
-[data-tone='dark'] .room {
-  --plaster: #c9b998;
-  --straw: #a5a777;
-  --straw-dark: #999b6a;
-}
-
-.room ul {
+  position: relative;
   display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: minmax(0, 900px);
+  align-content: start;
+  justify-content: center;
+  gap: var(--s-40);
+  padding: var(--s-40) var(--s-24) 72px;
+  overflow: clip;
+  border-radius: var(--r-28);
+  background: var(--cloth-blue);
+  color: var(--on-cloth);
 }
 
-.room h2 {
+/* Во весь экран: рисунок начинается под меню. */
+.desk.whole {
+  min-height: calc(100% + var(--top));
+  margin-top: calc(-1 * var(--top));
+  padding-top: calc(var(--top) + var(--s-32));
+  border-radius: 0;
+}
+
+/* Рисунок стола. Кончается плавно: дальше та же ткань. */
+.desk::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(100%, 1344px);
+  aspect-ratio: 16 / 9;
+  background: var(--art) 0 0 / 100% auto no-repeat;
+  transform: translateX(-50%);
+  mask: linear-gradient(black 91%, transparent);
+}
+
+.desk > section {
+  position: relative;
+}
+
+.desk h2 {
   margin: 0 0 var(--s-20);
   font-size: var(--t-title-m);
 }
 
-.room li b {
+.games b {
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
-.wall {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--s-40);
-  padding: var(--s-40) var(--s-40) var(--s-40);
-  border-top: 16px solid var(--beam);
-  background: linear-gradient(#0000001a, transparent 18px) var(--plaster);
+/* Доска на столе: тень от одной лампы, под рукой чуть приподнимается. */
+.board {
+  display: block;
+  transition: transform var(--time-hover);
+  filter: drop-shadow(0 10px 9px #0b173066);
 }
 
-/* Передняя стена: свиток и окно, под окном чаша с камнями. */
-.front {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: center;
-  gap: var(--s-40);
-}
-
-.window {
+.board svg {
   display: block;
   width: 100%;
-  filter: drop-shadow(0 4px 5px #00000030);
 }
 
-.front img {
-  position: absolute;
-  right: 24px;
-  bottom: 0;
-  height: 64px;
-}
-
-/* Свиток висит на деревянных палках. */
-.scroll {
-  position: relative;
+/* Разминка: слева доска, справа слова. */
+.main {
   display: grid;
-  align-content: center;
-  gap: var(--s-20);
-  min-height: 210px;
-  margin: 0 var(--s-10);
-  padding: var(--s-28) var(--s-28);
-  background: var(--paper-white);
-  box-shadow: var(--rest-5);
+  grid-template-columns: 340px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-32) var(--s-40);
+  padding-left: var(--s-40);
 }
 
-.scroll::before,
-.scroll::after {
-  content: '';
-  position: absolute;
-  inset: -7px -10px auto;
-  height: 14px;
-  border-radius: var(--r-6);
-  background: linear-gradient(var(--beam-light), var(--beam));
+.words {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-16);
 }
 
-.scroll::after {
-  inset: auto -10px -7px;
-}
-
-.scroll h1 {
-  font-size: var(--t-title-l);
-}
-
-.scroll > div {
+.words > div {
   display: flex;
+  color: #33291f;
   flex-wrap: wrap;
   gap: var(--s-12);
 }
 
-/* Листы с задачами приколоты кнопками. */
-.decks {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.words h1 {
+  font-size: var(--t-title-xl);
+  text-wrap: balance;
+  text-shadow: 0 2px 12px var(--cloth-blue);
+}
+
+.words p {
+  max-width: 34ch;
+  text-shadow: 0 1px 8px var(--cloth-blue);
+}
+
+/* Позиции */
+.games {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--s-28);
 }
 
-.deck {
+.games button {
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: baseline;
-  gap: var(--s-14) var(--s-10);
-  width: 100%;
   color: inherit;
-  text-align: left;
-}
-
-.deck b {
-  font: 800 var(--t-title-s) / 1.15 var(--font-display);
-}
-
-.deck small {
-  font-size: var(--t-small);
-  font-weight: 700;
-  opacity: 0.75;
-}
-
-.sheets {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-8);
-}
-
-.sheets > span {
-  position: relative;
-  padding: var(--s-16) var(--s-8) var(--s-10);
-  background: var(--paper-white);
-  transition: transform var(--time-hover);
-  box-shadow: var(--rest-4);
-}
-
-.sheets > span::before {
-  content: '';
-  position: absolute;
-  top: 5px;
-  left: calc(50% - 5px);
-  width: 10px;
-  height: 10px;
-  border-radius: var(--r-round);
-  background: var(--seal);
-  box-shadow: var(--rest-1);
-}
-
-.sheets svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.sheets > span:nth-child(1) {
-  transform: rotate(-2.5deg);
-}
-
-.sheets > span:nth-child(2) {
-  transform: translateY(5px) rotate(1.2deg);
-}
-
-.sheets > span:nth-child(3) {
-  transform: rotate(3deg);
-}
-
-/* Таблички учеников: висят рядами на рейках. */
-.plates {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  row-gap: var(--s-28);
-  overflow-x: clip;
-}
-
-/* Рейка тянется во всю стену, даже если ряд неполный. */
-.plates li:last-child::before {
-  right: -900px;
-}
-
-.plates li {
-  position: relative;
-  padding: var(--s-20) var(--s-6) 0;
-}
-
-.plates li::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 10px;
-  background: linear-gradient(var(--beam-light), var(--beam));
-}
-
-.plates li::after {
-  content: '';
-  position: absolute;
-  top: 7px;
-  left: calc(50% - 1px);
-  width: 2px;
-  height: 20px;
-  background: var(--seal);
-}
-
-.plate {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  justify-items: center;
-  gap: var(--s-8);
-  width: 100%;
-  height: 100%;
-  min-height: 176px;
-  padding: var(--s-14) var(--s-10) var(--s-14);
-  border-bottom: 4px solid var(--hinoki-edge);
-  border-radius: var(--r-6);
-  background:
-    repeating-linear-gradient(92deg, transparent 0 9px, #b9813f1c 9px 11px, transparent 11px 17px),
-    var(--hinoki);
-  color: inherit;
-  font-size: var(--t-small);
-  text-align: center;
-  transform-origin: 50% 0;
-  transition: transform var(--time-hover);
-  box-shadow: var(--rest-5);
-}
-
-.plate svg {
-  width: 100%;
-  max-width: 96px;
-}
-
-/* Красная печать мастера стоит под названием. */
-.seal {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: var(--r-6);
-  background: var(--seal);
-  color: var(--paper-white);
-  transform: rotate(-7deg);
-}
-
-.seal svg {
-  width: 17px;
-  height: 17px;
-}
-
-/* Полоска той же высоты, что печать: таблички в ряду не прыгают. */
-.part {
-  display: grid;
-  align-items: center;
-  width: 80%;
-  height: 26px;
-}
-
-/* Пол: плинтус, под ним соломенные маты с тканевой каймой. */
-.floor {
-  min-height: 56px;
-  padding: var(--s-32) var(--s-40) var(--s-40);
-  border-top: 14px solid var(--beam);
-  background: repeating-linear-gradient(var(--straw) 0 3px, var(--straw-dark) 3px 5px);
-}
-
-.seats {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--s-28) var(--s-24);
-}
-
-/* Тканевая кайма между матами. */
-.seats li {
-  position: relative;
-}
-
-.seats li:not(:nth-child(5n + 1))::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 -15px;
-  width: 6px;
-  background: var(--mat-edge);
-}
-
-.seats button {
-  position: relative;
-  display: grid;
   align-content: start;
-  justify-items: center;
-  gap: var(--s-8);
+  gap: var(--s-12);
   width: 100%;
-  max-width: 170px;
   height: 100%;
-  margin-inline: auto;
-  color: inherit;
-  font-size: var(--t-small);
+  font-size: var(--t-ui);
   text-align: center;
 }
 
-/* Подушки выглядывают из-под доски сверху и снизу. */
-.board {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding-block: var(--s-20);
-  transition: transform var(--time-hover);
-}
-
-.board::before {
-  content: '';
-  position: absolute;
-  inset: 0 22%;
-  border-radius: var(--r-12);
-  background: var(--cushion);
-  box-shadow: var(--rest-4);
-}
-
-.board svg {
-  position: relative;
-  display: block;
-  width: 100%;
-}
-
-.seats b {
-  padding: var(--s-4) var(--s-8);
-  border-radius: var(--r-6);
-  background: var(--paper-white);
-}
-
-.seats .seal {
-  position: absolute;
-  top: 12px;
-  right: -6px;
+.games b svg {
+  width: 18px;
+  height: 18px;
+  margin-left: var(--s-6);
+  vertical-align: -3px;
 }
 
 @media (hover: hover) {
-  .plate:hover {
-    transform: rotate(-2deg);
+  button.board:hover,
+  .games button:hover .board {
+    transform: translateY(-4px);
   }
+}
 
-  .seats button:hover .board {
-    transform: translateY(-3px);
-  }
-
-  .deck:hover .sheets > span:nth-child(2) {
-    transform: translateY(0);
+@media (max-width: 980px) {
+  .main {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: var(--s-24) var(--s-28);
   }
 }
 
 @media (max-width: 760px) {
-  .wall {
-    gap: var(--s-32);
-    padding: var(--s-24) var(--s-14) var(--s-28);
+  .desk {
+    gap: var(--s-40);
+    padding: var(--s-28) var(--s-14) var(--s-40);
+    border-radius: var(--r-20);
   }
 
-  .front {
+  .desk::before {
+    left: 64%;
+    width: 820px;
+  }
+
+  .main {
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--s-24);
+    justify-items: center;
+    padding-left: 0;
   }
 
-  .window {
-    grid-row: 1;
-    aspect-ratio: 320 / 130;
+  .main > .board {
+    width: 270px;
   }
 
-  .front img {
-    display: none;
+  .words {
+    justify-items: center;
+    text-align: center;
   }
 
-  .scroll {
-    min-height: 0;
-    padding: var(--s-24) var(--s-20);
+  .words h1 {
+    font-size: var(--t-title-l);
   }
 
-  .scroll h1 {
-    font-size: var(--t-title-m);
+  .words > div {
+    justify-content: center;
   }
 
-  .decks {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .plates {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: var(--s-20);
-  }
-
-  .plates li {
-    padding-inline: var(--s-4);
-  }
-
-  .plate {
-    min-height: 160px;
-    padding-inline: var(--s-6);
-    font-size: var(--t-caption);
-  }
-
-  .floor {
-    padding: var(--s-24) var(--s-14) var(--s-28);
-  }
-
-  .seats {
+  .games {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .seats li:nth-child(n)::before {
-    content: none;
-  }
-
-  .seats li:nth-child(even)::before {
-    content: '';
+    gap: var(--s-24) var(--s-20);
   }
 }

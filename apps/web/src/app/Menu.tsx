@@ -5,6 +5,7 @@ import { faceOf, kyuOf, useAccount, usePlayerName, useSaved } from '../model/ind
 import { getPlace, go, returnToTrail, type Route, usePlace } from '../nav/index.ts'
 import { useDebug } from '../platform/index.ts'
 import { Logo } from './Logo.tsx'
+import { isOnTrial } from './on-trial.tsx'
 import styles from './Menu.module.css'
 
 interface Tab {
@@ -22,6 +23,10 @@ const TABS: Tab[] = [
 ]
 /** Полотно видит только разработчик: на своём компьютере, с ?debug в адресе или хозяин сайта. */
 const DEV_TAB: Tab = { route: { screen: 'dev' }, icon: 'dev', name: 'Разработка', isDev: true }
+
+/** На примерке «Книга» уже называется «Знания». */
+const nameOnTrial = (tab: Tab): Tab =>
+  tab.icon === 'book' && isOnTrial('knowledge') ? { ...tab, name: 'Знания' } : tab
 
 /** Чего в меню нет. studio: прежний адрес мастерской, он остался в старых замечаниях. */
 const OTHERS: Record<string, string> = {
@@ -56,7 +61,7 @@ export function Menu({ hidden }: { hidden: boolean }) {
         <b>{t('Тропа го')}</b>
       </button>
       <nav className={styles['tabs']} aria-label={t('Разделы')}>
-        {tabs.map(({ route, icon, name, isDev }) => (
+        {tabs.map(nameOnTrial).map(({ route, icon, name, isDev }) => (
           <button
             key={icon}
             type="button"

@@ -1,0 +1,160 @@
+/* stylelint-disable color-no-hex -- карточки это рисунок: бумага и чернила от района не зависят */
+.decks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-40);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.deck {
+  --card: #fffaf0;
+  --ink: #33291f;
+
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  align-content: start;
+  gap: var(--s-40) var(--s-28);
+}
+
+.card {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--r-12);
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  transform: rotate(-2deg);
+  transition: transform var(--time-hover);
+}
+
+.deck + .deck .card {
+  transform: rotate(1.5deg);
+}
+
+.card span {
+  display: flex;
+  align-items: center;
+  gap: var(--s-10);
+  min-height: 46px;
+  padding: var(--s-6) var(--s-14);
+  background: var(--deck);
+  color: var(--card);
+  font-size: var(--t-small);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.card b {
+  flex: none;
+  font: 800 var(--t-title-s) / 1 var(--font-display);
+}
+
+.card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: var(--s-16);
+}
+
+.words {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--s-12);
+}
+
+.words h3 {
+  font: 800 var(--t-title-m) / 1.12 var(--font-display);
+  text-wrap: balance;
+}
+
+.words p {
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.words button {
+  color: var(--ink);
+}
+
+.words .list {
+  min-height: 32px;
+  color: var(--card);
+  font-size: var(--t-small);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: #ffffff66;
+  text-underline-offset: 4px;
+}
+
+/* Закладки: бумажные язычки, залиты снизу на столько, сколько решено. */
+.parts {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-content: start;
+  gap: var(--s-8);
+}
+
+.parts button {
+  height: 44px;
+  border-radius: var(--r-6);
+  background:
+    linear-gradient(var(--deck), var(--deck)) 0 100% / var(--full) 6px no-repeat,
+    linear-gradient(#33291f26, #33291f26) 0 100% / 100% 6px no-repeat,
+    var(--card);
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 38px;
+  transition: transform var(--time-hover);
+  box-shadow: 0 3px 6px #0b173059;
+}
+
+@media (hover: hover) {
+  .deck .card:hover {
+    transform: translateY(-4px) rotate(0);
+  }
+
+  .parts button:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 980px) {
+  .decks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .deck {
+    grid-template-columns: 176px minmax(0, 1fr);
+    gap: var(--s-32) var(--s-20);
+  }
+
+  .card span {
+    gap: var(--s-8);
+    padding-inline: var(--s-10);
+    font-size: var(--t-caption);
+  }
+
+  .card svg {
+    padding: var(--s-10);
+  }
+
+  .words h3 {
+    font-size: var(--t-title-s);
+  }
+
+  .parts {
+    gap: var(--s-6);
+  }
+
+  .parts button {
+    font-size: var(--t-caption);
+  }
+}

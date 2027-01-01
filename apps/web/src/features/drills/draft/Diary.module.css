@@ -1,0 +1,118 @@
+/* stylelint-disable color-no-hex -- тетрадь это рисунок: бумага и чернила от района не зависят */
+.diary {
+  --leaf: #fbf2df;
+  --ink: #33291f;
+  --rule: #33291f1f;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: var(--r-12);
+  background: linear-gradient(90deg, transparent 44%, #6b4f2a2e 50%, transparent 53%), var(--leaf);
+  color: var(--ink);
+  /* Листы под раскрытым разворотом. */
+  box-shadow:
+    0 3px 0 #e0d2b5,
+    0 5px 0 #fbf2df,
+    0 8px 0 #cdbd9c,
+    0 20px 26px #0b173080;
+}
+
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--s-20);
+  padding: var(--s-28) var(--s-40) var(--s-32);
+}
+
+.diary h3 {
+  margin: 0 0 var(--s-4);
+  font: 800 var(--t-lead) / 1.2 var(--font-display);
+}
+
+.diary ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.diary li {
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--t-ui);
+}
+
+.diary button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-12);
+  width: 100%;
+  min-height: 40px;
+  color: inherit;
+  text-align: left;
+}
+
+.diary b {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.closed {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  opacity: 0.42;
+}
+
+.diary span {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--s-4);
+  max-width: 176px;
+}
+
+.diary i {
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-round);
+}
+
+.diary i[data-on] {
+  background: var(--ink);
+}
+
+.diary svg {
+  width: 20px;
+  height: 20px;
+  color: #b5372f;
+}
+
+@media (hover: hover) {
+  .diary button:hover b {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (max-width: 760px) {
+  .diary {
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--leaf);
+  }
+
+  .page {
+    padding: var(--s-20) var(--s-20) var(--s-24);
+  }
+
+  .page + .page {
+    padding-top: 0;
+  }
+
+  .diary button,
+  .closed {
+    min-height: 44px;
+  }
+}

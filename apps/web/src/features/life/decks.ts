@@ -1,17 +1,29 @@
-// Сборники для страницы «Практика»: название, сколько решено и верхние карточки колоды.
-import { type LifeBookId, lifeBooks } from '@tropa/content'
+// Сборники для страницы «Практика»: на какой задаче остановились и сколько решено в каждой части.
+import { type LifeBookId, lifeBooks, type LifeProblem } from '@tropa/content'
 import type { Saved } from '../../model/index.ts'
-import { go } from '../../nav/index.ts'
+import { go, open } from '../../nav/index.ts'
 import { diagramOf } from './diagram.ts'
-import { isSolved, nextLife, solvedIn } from './sets.ts'
-import { bookWords } from './words.ts'
+import { nextLife, rangeOf, sets, solvedIn } from './sets.ts'
+import { bookWords, goalText } from './words.ts'
 
-const CARDS = 3
+/** Сборник без сотен делим на части помельче: в нём полторы сотни задач. */
+const PART = 30
+
+const solve = ({ book, n }: LifeProblem) => open({ kind: 'life', book, problem: n })
+
+function partsOf(book: LifeBookId) {
+  const [first, ...others] = sets[book]
+  if (others.length) return sets[book].map((problems) => ({ problems, ...rangeOf(problems) }))
+  return Array.from({ length: Math.ceil(first!.length / PART) }, (_, i) => {
+    const problems = first!.slice(i * PART, (i + 1) * PART)
+    return { problems, a: problems[0]!.n, b: problems.at(-1)!.n }
+  })
+}
 
 function deckOf(state: Saved, book: LifeBookId) {
   const all = lifeBooks[book]
-  const next = nextLife(state, book) ?? all[0]!
-  const left = all.filter((problem) => problem.n >= next.n && !isSolved(state, problem))
+  const next = nextLife(state, book)
+  const shown = next ?? all[0]!
   const { heading, about } = bookWords(book)
   return {
     id: book,
@@ -19,8 +31,22 @@ function deckOf(state: Saved, book: LifeBookId) {
     about,
     done: solvedIn(state, all),
     of: all.length,
-    cards: (left.length < CARDS ? all : left).slice(0, CARDS).map(diagramOf),
-    open: () => go({ screen: 'drills', life: book }),
+    /** Верхняя карточка: следующая нерешённая. Решено всё: первая. */
+    next: {
+      ...{ n: shown.n, position: diagramOf(shown) },
+      ...(!shown.target && { goal: goalText(shown) }),
+    },
+    isOver: !next,
+    solveNext: () => solve(shown),
+    openList: () => go({ screen: 'drills', life: book }),
+    parts: partsOf(book).map(({ problems, a, b }) => {
+      const left = nextLife(state, book, a - 1)
+      return {
+        ...{ a, b, done: solvedIn(state, problems), of: problems.length },
+        /** Первая нерешённая этой части, а если таких нет, её начало. */
+        solve: () => solve(left && problems.includes(left) ? left : problems[0]!),
+      }
+    }),
   }
 }
 export const lifeDecks = (state: Saved) => [deckOf(state, 'senseis'), deckOf(state, 'cho')]

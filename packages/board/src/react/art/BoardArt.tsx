@@ -1,29 +1,35 @@
 import { coordsOf, type Point } from '@tropa/go'
+import { crop, type Cropped } from '../../view/crop.ts'
 import { Stones, WOOD } from './Stones.tsx'
 
 const SIDE = 100
 
-/** Вся доска прямо сверху, с толщиной снизу. Для маленьких досок: на 19×19 камни были бы точками. */
-export function BoardArt({ size, black, white }: { size: number; black: Point[]; white: Point[] }) {
-  const cell = SIDE / size
+/** Деревянная доска прямо сверху. Большая видна куском: там, где она продолжается, линии идут до обреза. */
+export function BoardArt({ position }: { position: Cropped }) {
+  const { x0, y0, x1, y1, size } = crop(position)
+  const cell = SIDE / (x1 - x0 + 1)
+  const middle = (i: number) => (i + 0.5) * cell
   const at = (point: Point) => {
     const [x, y] = coordsOf(point)
-    return { x: (x + 0.5) * cell, y: (y + 0.5) * cell }
+    return { x: middle(x - x0), y: middle(y - y0) }
   }
-  const [first, last] = [cell / 2, SIDE - cell / 2]
-  const lines = Array.from({ length: size }, (_, i) => first + i * cell)
+  const isWhole = (from: number, to: number) => [from === 0, to === size - 1] as const
+  const ends = ([start, end]: readonly [boolean, boolean]) =>
+    [start ? middle(0) : -3, end ? SIDE - middle(0) : SIDE + 3] as const
+  const [left, right] = ends(isWhole(x0, x1))
+  const [top, bottom] = ends(isWhole(y0, y1))
+  const lines = Array.from({ length: x1 - x0 + 1 }, (_, i) => middle(i))
   return (
-    <svg viewBox="-4 -4 108 114" aria-hidden="true">
-      <rect x={-3} y={2} width={106} height={107} rx={5} fill={WOOD.side} />
-      <rect x={-3} y={-3} width={106} height={106} rx={5} fill={WOOD.face} />
-      <path d="M-3 2a5 5 0 015-5h96a5 5 0 015 5v1a5 5 0 00-5-4h-96a5 5 0 00-5 4z" fill={WOOD.light} />
+    <svg viewBox="-3 -3 106 110" aria-hidden="true">
+      <rect x={-3} y={2} width={106} height={105} rx={3} fill={WOOD.side} />
+      <rect x={-3} y={-3} width={106} height={106} rx={3} fill={WOOD.face} />
       <path
-        d={lines.map((at) => `M${at} ${first}V${last}M${first} ${at}H${last}`).join('')}
+        d={lines.map((at) => `M${at} ${top}V${bottom}M${left} ${at}H${right}`).join('')}
         stroke={WOOD.line}
-        strokeWidth={0.7}
-        strokeLinecap="square"
+        strokeWidth={0.55}
       />
-      <Stones cell={cell} black={black.map(at)} white={white.map(at)} />
+      <path d="M0 -3h100a3 3 0 013 3v.8a3 3 0 00-3-3H0a3 3 0 00-3 3V0a3 3 0 013-3z" fill={WOOD.light} />
+      <Stones cell={cell} black={position.black.map(at)} white={position.white.map(at)} />
     </svg>
   )
 }
