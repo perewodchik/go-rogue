@@ -1,33 +1,37 @@
-/* Тема и её ступени. */
+/* Тема и её ступени: одной строкой, без рамки. Главное на листе ответ и кнопка. */
 .told {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-10) var(--s-16);
-  padding: var(--s-12) var(--s-16);
-  border-radius: var(--r-16);
   line-height: 1.25;
-  box-shadow: inset 0 0 0 var(--ring-3) var(--line);
+}
+
+.told p {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-8);
+  font-size: var(--t-ui);
+}
+
+.read {
+  min-height: 44px;
+  color: var(--soft);
+  font-size: var(--t-small);
+  font-weight: 700;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.read:hover {
+  color: var(--ink);
 }
 
 .count {
   color: var(--soft);
   font-size: var(--t-ui);
   font-weight: 700;
-}
-
-/* Итог урока: тема одной строкой, без карточки. Главное здесь кнопка «Дальше». */
-.brief {
-  padding: 0;
-  box-shadow: none;
-}
-
-.brief p {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s-8);
-  font-size: var(--t-ui);
 }
 
 .told b,
@@ -115,24 +119,10 @@
   height: 16px;
 }
 
-/* После решения: ходы назад и вперёд одним лотком. */
+/* После решения: ходы назад и вперёд. Без подложки: рядом и так цветные ответ и кнопка. */
 .on {
-  display: grid;
-  gap: var(--s-8);
-}
-
-.on p {
-  color: var(--soft);
-  font-size: var(--t-small);
-  font-weight: 700;
-}
-
-.on div {
   display: flex;
   align-items: center;
-  padding: var(--s-4);
-  border-radius: var(--r-16);
-  background: var(--paper2);
 }
 
 .on button {
@@ -144,11 +134,11 @@
 }
 
 .on button:hover:not(:disabled) {
-  background: var(--line);
+  background: var(--paper2);
 }
 
 .on button:disabled {
-  color: color-mix(in srgb, var(--ink) 34%, var(--paper2));
+  color: color-mix(in srgb, var(--ink) 34%, var(--paper));
 }
 
 .on svg {
@@ -246,25 +236,8 @@
     box-shadow: none;
   }
 
-  .told:not(.brief) {
-    padding: var(--s-8) var(--s-14);
-  }
-
-  .told small {
-    display: inline;
-    margin-right: var(--s-8);
-  }
-
   .brief small {
     display: none;
-  }
-
-  .on {
-    gap: var(--s-4);
-  }
-
-  .on div {
-    padding: 0;
   }
 
   .mixed {

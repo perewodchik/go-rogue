@@ -89,7 +89,7 @@ test.each(moved)('$name: те же дыхания, снятые камни, за
 })
 
 /** Два примера висят посреди доски: край ни при чём, их только сдвинули ближе друг к другу. */
-const HANGING = ['0.04, 1', '0.11, 2', '0.11, 4']
+const HANGING = ['0.04, 1']
 test.each(moved.filter(({ name, before }) => !before.position.fragment && !HANGING.includes(name)))(
   '$name: край остался краем, угол углом',
   ({ before, after }) => {

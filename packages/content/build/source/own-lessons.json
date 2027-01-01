@@ -131,7 +131,7 @@
     ],
     "sources": [
       "RabbitySix",
-      "SixSpaceEye"
+      "RectangularSix"
     ]
   },
   {
@@ -230,6 +230,18 @@
         "alternatives": [
           [
             "Bba"
+          ],
+          [
+            "Bca"
+          ],
+          [
+            "Bda"
+          ],
+          [
+            "Bfa"
+          ],
+          [
+            "Bga"
           ]
         ]
       },
@@ -464,7 +476,7 @@
       }
     ],
     "sources": [
-      "21Point",
+      "12Point",
       "VitalPoint"
     ]
   },
@@ -561,11 +573,28 @@
           "........."
         ],
         "moves": [
-          "Wda",
-          "Bca",
+          "Wea",
+          "Bda",
           "Wba"
         ],
-        "task": "Шесть пунктов у края, но ряд разорван. Дочитайте ответ чёрных и убейте группу."
+        "task": "Шесть пунктов у края, но ряд разорван. Дочитайте ответ чёрных и убейте группу.",
+        "alternatives": [
+          [
+            "Web",
+            "Bda",
+            "Wba"
+          ],
+          [
+            "Wfa",
+            "Bda",
+            "Wba"
+          ],
+          [
+            "Wba",
+            "Bfa",
+            "Web"
+          ]
+        ]
       }
     ],
     "sources": [
@@ -652,7 +681,7 @@
       }
     ],
     "sources": [
-      "EyeVsNoEye",
+      "EyeVersusNoEye",
       "CapturingRace"
     ]
   },
@@ -2091,7 +2120,6 @@
       }
     ],
     "sources": [
-      "DoubleCut",
       "CuttingPoint"
     ]
   },
@@ -2278,7 +2306,7 @@
     ],
     "sources": [
       "TableShape",
-      "HorsesMouth",
+      "MouthShape",
       "Shape Up! (Matthews, Kim), CC BY-SA 4.0"
     ]
   },
@@ -2877,7 +2905,7 @@
     ],
     "sources": [
       "9x9Openings",
-      "OpeningRepertoire"
+      "Opening"
     ]
   },
   {
@@ -6003,7 +6031,7 @@
     ],
     "sources": [
       "33PointInvasion",
-      "EarlySanSanInvasion"
+      "44Point33Invasion"
     ]
   },
   {
@@ -7354,8 +7382,7 @@
       }
     ],
     "sources": [
-      "Base",
-      "RemovingTheBase"
+      "Base"
     ]
   },
   {
@@ -7771,7 +7798,7 @@
     ],
     "sources": [
       "Invasion",
-      "InvasionAndReduction"
+      "Reduction"
     ]
   },
   {
@@ -7947,7 +7974,7 @@
       }
     ],
     "sources": [
-      "InvasionAndReduction",
+      "Invasion",
       "Reduction"
     ]
   },
@@ -8781,7 +8808,7 @@
     ],
     "sources": [
       "Endgame",
-      "Boundary"
+      "BoundaryPlay"
     ]
   },
   {
@@ -9911,7 +9938,7 @@
       }
     ],
     "sources": [
-      "BigCorner",
+      "Corner",
       "CornerShapes"
     ]
   },
@@ -10005,7 +10032,7 @@
           ".O.OOO.O.",
           "..OXXXO..",
           ".OX...XO.",
-          ".OX...XO."
+          "..X...X.."
         ],
         "moves": [
           "Wdh",
@@ -10049,7 +10076,7 @@
       {
         "kind": "solve",
         "rows": [
-          ".OX...XO.",
+          "..X...X..",
           ".OX...XO.",
           "..OXXXO..",
           ".O.OOO.O.",
@@ -10067,7 +10094,7 @@
         "alternatives": [
           [
             "Wdb",
-            "Bda"
+            "Bea"
           ]
         ],
         "answers": "B"
@@ -12010,7 +12037,7 @@
       }
     ],
     "sources": [
-      "LeavingJoseki",
+      "JosekiAndTenuki",
       "Joseki"
     ]
   },
@@ -15596,7 +15623,7 @@
       }
     ],
     "sources": [
-      "InvasionAndReduction",
+      "Invasion",
       "Shape Up! (Matthews, Kim), CC BY-SA 4.0"
     ],
     "extras": [
@@ -16364,7 +16391,7 @@
     ],
     "sources": [
       "Moyo",
-      "MoyoVersusTerritory",
+      "Territory",
       "Партия мастеров (Joe’s Go Database)"
     ],
     "extras": [
@@ -16547,7 +16574,7 @@
       }
     ],
     "sources": [
-      "EarlySanSanInvasion"
+      "44Point33Invasion"
     ],
     "extras": [
       {
@@ -16723,7 +16750,7 @@
       }
     ],
     "sources": [
-      "OpeningRepertoire",
+      "Opening",
       "Партия мастеров (Joe’s Go Database)"
     ],
     "extras": [

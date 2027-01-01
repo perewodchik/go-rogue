@@ -34,6 +34,7 @@ interface SavedState {
   set: { theme; scene; board; stones: string; coords; sound; light: boolean }
   book?: { last?; note?; page?; num? }
   skip?: 'rules' | 'tea' | 'market'  // с чего начал
+  miss?: Record<string, number>      // ошибки в задачах на дороге: с трёх их можно пропустить
   since?: number; zero?: number
 }
 ```

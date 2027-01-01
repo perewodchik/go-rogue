@@ -10,7 +10,7 @@ export type SolveStep = Step & { kind: 'solve' }
 
 export function wordsOf({ aim, task, goal, answers }: SolveStep): Pick<SheetContent, 'title' | 'body'> {
   const { t } = i18n.now
-  if (aim) return { title: aim, body: t('Тему назовём после ответа.') }
+  if (aim) return { title: aim }
   if (task) return { title: taskText(task) }
   const body =
     answers === 'B'
@@ -21,7 +21,7 @@ export function wordsOf({ aim, task, goal, answers }: SolveStep): Pick<SheetCont
 
 /** Задача: верный ход за ходом, чужие ходы доска делает сама. */
 export async function solve(step: SolveStep, context: StepContext): Promise<Answered> {
-  const { desk, mentor, lesson, steps, tries, again } = context
+  const { desk, mentor, lesson, steps, tries } = context
   const { table } = desk
   const { t } = i18n.now
   const { answers: me } = step
@@ -65,12 +65,9 @@ export async function solve(step: SolveStep, context: StepContext): Promise<Answ
     table.marks(isHard ? [{ point: key, kind: 'ring' }] : [{ point, kind: 'cross' }])
     card(why, 'bad')
   }
-  const later = context.mix?.returns
-    ? t('Верно. В конце решите её ещё раз.')
-    : t('Верно. Эта задача ждёт на вкладке «Практика».')
-  const right = step.explanation ? t('Верно. {why}', { why: t(step.explanation) }) : t('Верно!')
-  const note = tries.misses && !again && !lesson ? later : right
-  const solved = { ...sheet, ...(step.aim && { body: '' }), note }
+  // Решили не сразу: задача всё равно решена, а на повторение уходит молча.
+  const note = step.explanation ? t('Верно. {why}', { why: t(step.explanation) }) : t('Верно!')
+  const solved = { ...sheet, note }
   // На уроке за решением сразу идёт следующий шаг, крутить доску там незачем.
   return finishQuestion(step, context, solved, lesson ? undefined : played)
 }

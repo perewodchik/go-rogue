@@ -5,7 +5,7 @@ import type { ReactNode } from 'react'
 import { faceOf, type NextStop, openGames, type Saved } from '../../model/index.ts'
 import { open } from '../../nav/index.ts'
 import { describe } from './branch-about.tsx'
-import { skipAction, skipStep } from './skip-action.ts'
+import { skipStep } from './skip-action.ts'
 import { StepAbout } from './StepAbout.tsx'
 import type { CardAction } from './StepCard.tsx'
 import { actionOf } from './texts.ts'
@@ -48,7 +48,7 @@ export function NextStep({ here, state, next, onTravel }: NextStepProps) {
 function useOffer(state: Saved, next: NextStop) {
   const i18n = useI18n()
   if (next.kind === 'branch')
-    return { ...describe(next.stop, { state, branch: next.branch, i18n }), skip: skipAction(next, i18n) }
+    return { ...describe(next.stop, { state, branch: next.branch, i18n }), skip: null }
   const { step } = next
   const action: CardAction = {
     label: actionOf(state, step, i18n)!,

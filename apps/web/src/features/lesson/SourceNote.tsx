@@ -4,6 +4,9 @@ import { Fragment } from 'react'
 import styles from './lesson.module.css'
 
 const SL_SLUG = /^[A-Za-z0-9/%_-]+$/
+const SL = 'https://senseis.xmp.net/?'
+/** У уроков записано имя статьи, у задач полный адрес: дальше идёт только имя. */
+const nameOf = (source: string) => (source.startsWith(SL) ? source.slice(SL.length) : source)
 
 /** Читаемое название статьи Sensei's Library: L1Group -> L1 Group, 21Point -> 2-1 Point. */
 export function spacedSource(name: string): string {
@@ -21,11 +24,11 @@ export function SourceNote({ sources }: { sources: readonly string[] }) {
   return (
     <p className={styles['sources']}>
       <span>{label}</span>{' '}
-      {sources.map((item, i) => (
+      {sources.map(nameOf).map((item, i) => (
         <Fragment key={item}>
           {i > 0 && ', '}
           {SL_SLUG.test(item) ? (
-            <a href={`https://senseis.xmp.net/?${item}`} target="_blank" rel="noreferrer">
+            <a href={SL + item} target="_blank" rel="noreferrer">
               {spacedSource(item)}
             </a>
           ) : (

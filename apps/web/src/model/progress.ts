@@ -22,6 +22,10 @@ export function finishStep(...ids: string[]): void {
 /** Дальше по дороге: этот шаг или ветку у него больше не предлагаем, но пройти их можно. */
 export const skipPast = (id: string): void => finishStep(skipMark(id))
 
+/** Ошибка в задачах шага тропы или ветки. */
+export const addMiss = (stop: string): void =>
+  changeSaved(({ miss }) => ({ miss: { ...miss, [stop]: (miss?.[stop] ?? 0) + 1 } }))
+
 /** Кто уже играет, начинает не с первого шага: открываем тропу до его уровня. */
 export function skipTo(level: SkipLevel): void {
   const end = route.findIndex((step) => step.id === SKIP_TO[level])

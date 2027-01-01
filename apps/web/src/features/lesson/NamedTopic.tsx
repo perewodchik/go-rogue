@@ -1,6 +1,6 @@
 import type { Topic } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Button, cx } from '@tropa/ui'
+import { cx } from '@tropa/ui'
 import type { ReactNode } from 'react'
 import { skillOf, useSaved } from '../../model/index.ts'
 import styles from './lesson.module.css'
@@ -27,7 +27,15 @@ function Told({ topic, brief, children }: ToldProps) {
 /** После ответа в смеси: какая это была тема и где о ней прочитать. */
 export function NamedTopic({ topic, onRead }: { topic: Topic; onRead?: () => void }) {
   const { t } = useI18n()
-  return <Told topic={topic}>{onRead && <Button onClick={onRead}>{t('Страница учебника')}</Button>}</Told>
+  return (
+    <Told topic={topic}>
+      {onRead && (
+        <button type="button" className={styles['read']} onClick={onRead}>
+          {t('Страница учебника')}
+        </button>
+      )}
+    </Told>
+  )
 }
 /** Тема занятия и сколько в ней решено. */
 export function CountedTopic({ topic, brief }: { topic: Topic; brief?: boolean }) {

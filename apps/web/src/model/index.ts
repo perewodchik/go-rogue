@@ -18,6 +18,7 @@ export {
 export { getEngine, newEngine } from './engine.ts'
 export * from './lab.ts'
 export {
+  addMiss,
   addMistake,
   dropMistake,
   duelRecord,

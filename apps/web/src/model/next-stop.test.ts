@@ -3,6 +3,7 @@ import { expect, test } from 'vitest'
 import { nextStop } from './next-stop.ts'
 import { blank } from './saved/v1.ts'
 import {
+  branchStatus,
   canSkip,
   currentStep,
   findStep,
@@ -88,21 +89,31 @@ test('камень с задачами зовёт того, кто до него
   expect(stepStatus(ahead, '0.13')).toBe('lock')
 })
 
-test('мимо задач пропускаем сразу, мимо босса после двух поражений, мимо урока никогда', () => {
-  const skip = (id: string, l = 0) => canSkip({ ...before(id), beat: { [id]: { w: 0, l } } }, findStep(id)!)
-  expect(skip('set-tea-1')).toBe(true)
-  expect([skip('goro', 0), skip('goro', 1), skip('goro', 2)]).toEqual([false, false, true])
+test('мимо задач после трёх ошибок, мимо босса после трёх поражений, мимо урока никогда', () => {
+  const skip = (id: string, l = 0) =>
+    canSkip({ ...before(id), beat: { [id]: { w: 0, l } }, miss: { [id]: l } }, findStep(id)!)
+  expect([0, 2, 3].map((l) => skip('set-tea-1', l))).toEqual([false, false, true])
+  expect([0, 2, 3].map((l) => skip('goro', l))).toEqual([false, false, true])
   expect(skip('0.09', 5)).toBe(false)
   const past = before('goro', [skipMark('goro')])
   expect(currentStep(past)?.district.id).toBe('market')
   expect(stepStatus(past, 'goro')).toBe('skip')
 })
 
+test('ветка закрыта, пока не пройден её шаг, даже если задачи на ней из давнего урока', () => {
+  const stop = { problems: '0.13' }
+  const early = { ...blank(), done: { '0.13': 1 as const } }
+  expect(branchStatus(early, stop, '0.12')).toBe('lock')
+  expect(branchStatus(early, { page: 'words' }, '0.12')).toBe('lock')
+  expect(branchStatus({ ...blank(), done: { '0.12': 1 } }, stop, '0.12')).toBe('open')
+  expect(branchStatus({ ...blank(), done: { 'drill-0.13': 1 } }, stop, '0.12')).toBe('done')
+})
+
 test('мимо практики на дороге не пройти, но того, кто ушёл дальше, она назад не зовёт', () => {
   const at = route.findIndex((step) => step.kind === 'tasks' && step.practice)
   const { id } = route[at]!
   expect(currentStep(before(id))?.id).toBe(id)
-  expect(canSkip(before(id), findStep(id)!)).toBe(false)
+  expect(canSkip({ ...before(id), miss: { [id]: 9 } }, findStep(id)!)).toBe(false)
   const next = route.slice(at + 1).find(({ kind }) => kind === 'lesson')!
   const after = route.slice(route.indexOf(next) + 1).find(({ kind }) => kind === 'lesson')!
   const { [id]: _, ...done } = before(after.id).done

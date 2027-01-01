@@ -50,6 +50,28 @@
   box-shadow: 0 0 0 var(--ring-4) color-mix(in srgb, var(--accent), transparent 72%);
 }
 
+/* Решённый виден сразу, не дожидаясь следующего шага. */
+.steps .solved {
+  background: var(--ok);
+  box-shadow: 0 0 0 var(--ring-4) color-mix(in srgb, var(--ok), transparent 72%);
+}
+
+.steps i {
+  display: grid;
+  place-items: center;
+}
+
+.steps i svg {
+  width: 70%;
+  height: 70%;
+  color: var(--paper);
+}
+
+/* В мелком кружке галочка сливается. */
+.many i svg {
+  display: none;
+}
+
 @media (max-width: 760px), (max-height: 560px) {
   .steps :is(i, button) {
     width: 20px;

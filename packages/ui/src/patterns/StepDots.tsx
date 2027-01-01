@@ -1,4 +1,5 @@
 import { cx } from '../cx.ts'
+import { Icon } from '../icons/Icon.tsx'
 import styles from './StepDots.module.css'
 
 export interface StepDotsProps {
@@ -7,6 +8,8 @@ export interface StepDotsProps {
   /** Какой шаг идёт, считая с нуля. */
   at: number
   count: number
+  /** Столько первых шагов решено: у них галочка. */
+  solved?: number
   className?: string
   /** Всегда в одну строку: сколько бы ни было шагов, кружки уменьшаются. */
   oneLine?: boolean
@@ -17,10 +20,10 @@ export interface StepDotsProps {
 /** Больше стольких в одну строку встают только мелкие. Нажимаемые не мельчим: в них попадают пальцем. */
 const FIT = 12
 
-export function StepDots({ label, at, count, className, oneLine, walk }: StepDotsProps) {
+export function StepDots({ label, at, count, solved = 0, className, oneLine, walk }: StepDotsProps) {
   const reach = walk?.reach ?? at
   const look = (i: number) => {
-    if (i === at) return styles['now']
+    if (i === at) return cx(styles['now'], i < solved && styles['solved'])
     if (i < at || i < reach) return styles['done']
     return i === reach ? styles['open'] : undefined
   }
@@ -45,7 +48,9 @@ export function StepDots({ label, at, count, className, oneLine, walk }: StepDot
             onClick={() => walk.go(i)}
           />
         ) : (
-          <i key={i} className={look(i)} />
+          <i key={i} className={look(i)}>
+            {i < solved && <Icon name="tick" />}
+          </i>
         ),
       )}
     </div>

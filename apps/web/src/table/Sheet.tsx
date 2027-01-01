@@ -127,6 +127,7 @@ function Steps({ desk, steps }: { desk: Desk; steps: NonNullable<SheetContent['s
         label={steps.at < steps.count ? labelOf(steps.at) : t('Все шаги пройдены')}
         at={steps.at}
         count={steps.count}
+        {...(steps.solved !== undefined && { solved: steps.solved })}
         walk={walk && { ...walk, labelOf }}
       />
       {steps.number !== undefined && (

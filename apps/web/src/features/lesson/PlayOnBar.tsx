@@ -14,15 +14,12 @@ export function PlayOnBar({ game }: { game: PlayOn }) {
     </button>
   )
   return (
-    <div className={styles['on']}>
-      <p>{t('Можно играть дальше за обе стороны')}</p>
-      <div role="group" aria-label={t('Ходы на доске')}>
-        {step('toStart', t('В начало'), 0, !at)}
-        {step('stepBack', t('Ход назад'), at - 1, !at)}
-        <span>{t('Ход {k} из {n}', { k: at, n: count })}</span>
-        {step('stepForward', t('Ход вперёд'), at + 1, at >= count)}
-        {step('toEnd', t('В конец'), count, at >= count)}
-      </div>
+    <div className={styles['on']} role="group" aria-label={t('Ходы на доске')}>
+      {step('toStart', t('В начало'), 0, !at)}
+      {step('stepBack', t('Ход назад'), at - 1, !at)}
+      <span>{t('Ход {k} из {n}', { k: at, n: count })}</span>
+      {step('stepForward', t('Ход вперёд'), at + 1, at >= count)}
+      {step('toEnd', t('В конец'), count, at >= count)}
     </div>
   )
 }

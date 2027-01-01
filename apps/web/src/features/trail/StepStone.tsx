@@ -3,7 +3,6 @@ import { useI18n } from '@tropa/i18n'
 import { cx, Icon, Portrait } from '@tropa/ui'
 import type { CSSProperties } from 'react'
 import { faceOf, findStep, lessonNumber, type RouteStep, type Saved, stepStatus } from '../../model/index.ts'
-import { openPage } from './book-links.ts'
 import { PAGE_AT, PAGE_SIZE } from './layout/lay-road.ts'
 import type { TaggedStop } from './layout/types.ts'
 import { NotesRing } from './NotesRing.tsx'
@@ -63,7 +62,9 @@ export function StepStone(props: {
             <Icon name="passed" />
           </i>
         )}
-        {page && status === 'done' && <Article page={page} isRead={!!state.read[`manual/${page}`]} />}
+        {page && status === 'done' && (
+          <Article page={page} isRead={!!state.read[`manual/${page}`]} onOpen={onOpen} />
+        )}
       </div>
       <div
         className={cx(styles['tag'], styles[tag.how], status === 'lock' && styles['far'])}
@@ -76,8 +77,8 @@ export function StepStone(props: {
     </>
   )
 }
-/** Статья учебника про пройденный урок. */
-function Article({ page, isRead }: { page: string; isRead: boolean }) {
+/** Есть статья про пройденный урок. Открывает карточку шага: учебник в ней, в углу. */
+function Article({ page, isRead, onOpen }: { page: string; isRead: boolean; onOpen(): void }) {
   const { t } = useI18n()
   const title = t(manualIndex[page]!.title)
   return (
@@ -87,7 +88,7 @@ function Article({ page, isRead }: { page: string; isRead: boolean }) {
       style={{ '--at': PAGE_AT, '--size': `${PAGE_SIZE}px` } as CSSProperties}
       aria-label={t('Учебник: {t}', { t: title })}
       title={title}
-      onClick={() => openPage(page)}
+      onClick={onOpen}
     >
       <Icon name="page" />
     </button>

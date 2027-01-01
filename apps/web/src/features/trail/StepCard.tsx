@@ -17,8 +17,8 @@ export function StepCard(props: {
   frame: Frame
   action?: CardAction | null
   links?: CardAction[]
-  /** Учебник по теме шага: значок в углу. */
-  book?: CardAction | undefined
+  /** Учебник по теме шага: значок в углу. Непрочитанный зовёт цветом. */
+  book?: (CardAction & { isRead: boolean }) | undefined
   children: ReactNode
 }) {
   const { at, frame, action, links = [], book, children } = props
@@ -46,7 +46,7 @@ export function StepCard(props: {
       {book && (
         <button
           type="button"
-          className={styles['book']}
+          className={cx(styles['book'], book.isRead && styles['read'])}
           aria-label={book.label}
           title={book.label}
           onClick={book.run}

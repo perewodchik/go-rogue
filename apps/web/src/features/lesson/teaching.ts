@@ -1,6 +1,6 @@
 import { articleOf, type LessonStep, topicOfLesson } from '@tropa/content'
 import type { Lesson, PersonId, Topic } from '@tropa/content'
-import { addMistake, record } from '../../model/index.ts'
+import { addMiss, addMistake, record } from '../../model/index.ts'
 import { close, type Route } from '../../nav/index.ts'
 import type { Desk, SheetContent } from '../../table/index.ts'
 
@@ -22,6 +22,8 @@ export interface Teaching {
   }
   /** Сколько вопросов решили раньше: смесь можно бросить и продолжить. */
   before?: number
+  /** Камень с задачами: считаем, сколько раз там ошиблись. */
+  stop?: string
 }
 export type Step = LessonStep & {
   /** Цель без названия приёма. Есть у задач в смеси. */
@@ -60,8 +62,10 @@ export function leaveFor(desk: Desk, route: Route): never {
 }
 
 /** Запоминает каждый ответ. На уроке учатся: ошибок там не считаем и на повторение не откладываем. */
-export function tellAnswer({ ref }: Step, { lesson, mix, again, tries }: StepContext, ok: boolean): void {
+export function tellAnswer({ ref }: Step, context: StepContext, ok: boolean): void {
+  const { lesson, mix, again, tries, stop } = context
   if (!ok) tries.misses++
+  if (!ok && !again && stop) addMiss(stop)
   const { misses } = tries
   if (!ref || again) return
   if (!ok && !lesson) addMistake(ref)

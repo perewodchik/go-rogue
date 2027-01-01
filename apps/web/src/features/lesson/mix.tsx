@@ -56,6 +56,7 @@ async function summarize(desk: Desk, who: District['teacher'], results: OpenMix[
     mentor: { who },
     ...endingOf({ asked: results.length, clean }),
     ...(worse && {
+      title: t('С первого раза {k} из {n}', { k: clean, n: results.length }),
       body: t('Темы, где вышло хуже, стоят первыми. Нажмите, чтобы открыть страницу учебника.'),
     }),
     foot: (choose) => <MixSummary rows={rowsOf(results)} onRead={(id) => choose(`page:${id}`)} />,

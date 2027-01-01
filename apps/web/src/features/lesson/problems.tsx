@@ -10,12 +10,12 @@ import { type Outcome, runSteps } from './run-steps.ts'
 import { SourceNote } from './SourceNote.tsx'
 import { manualPage, type Step } from './teaching.ts'
 
-/** Заголовок итога и куда делись ошибки. */
+/** Заголовок итога. Ошибки уже лежат на повторении, об этом не говорим. */
 export function endingOf({ asked, clean }: Outcome): SheetContent {
   const { t } = i18n.now
   return {
-    title: clean === asked ? t('Всё с первого раза') : t('С первого раза {k} из {n}', { k: clean, n: asked }),
-    body: clean === asked ? '' : t('Остальные ждут на вкладке «Практика».'),
+    title: clean === asked ? t('Всё с первого раза') : t('Все задачи решены'),
+    body: clean === asked ? '' : t('С первого раза {k} из {n}', { k: clean, n: asked }),
     go: t('Готово'),
   }
 }

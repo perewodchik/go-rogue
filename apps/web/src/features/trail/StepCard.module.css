@@ -34,9 +34,19 @@
   width: 44px;
   height: 44px;
   border-radius: var(--r-12);
-  background: var(--paper2);
+  color: var(--cloth-ink);
+  background: var(--cloth);
 }
 .book:hover {
+  filter: brightness(1.1);
+}
+/* прочитана: больше не зовёт */
+.book.read {
+  color: var(--soft);
+  background: var(--paper2);
+}
+.book.read:hover {
+  filter: none;
   background: var(--line);
 }
 .book svg {

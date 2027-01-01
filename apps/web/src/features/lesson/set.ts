@@ -39,6 +39,7 @@ export async function solveSet(desk: Desk, { teacher }: District, set: TaskSet):
       desk,
       mentor: teacher,
       before,
+      stop: set.id,
       mix: {
         onAnswer(isClean) {
           if (!isClean) missed.push(left[at]!)

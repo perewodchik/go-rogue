@@ -50,7 +50,8 @@ test('РД-2 РД-7 ветки: растут, листаются стрелка�
   await expect(moves(page)).toHaveCount(5)
   await study(page).getByRole('button', { name: 'Вернуть ветку' }).click()
   await expect(moves(page)).toHaveCount(7)
-  // Кнопка пропала, а стрелки по-прежнему листают.
+  // Кнопка пропала, а стрелки по-прежнему листают: окно берёт фокус себе на следующем кадре.
+  await expect(study(page)).toBeFocused()
   await page.keyboard.press('Home')
   await expect(study(page).getByText('Начало', { exact: true }).first()).toBeVisible()
 })

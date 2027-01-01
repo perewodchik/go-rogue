@@ -73,16 +73,17 @@ export const hasTalkAhead = (state: Saved, { id, kind }: TrailStep): boolean =>
   !state.beat[id] &&
   !state.open[id]
 
-/** Сколько раз надо проиграть хозяину доски, чтобы его можно было пропустить. */
-const ENOUGH_LOSSES = 2
+/** Сколько раз не получилось, прежде чем предложим пропустить. */
+const ENOUGH_TRIES = 3
+const isHard = (state: Saved, id: string): boolean => (state.miss?.[id] ?? 0) >= ENOUGH_TRIES
 /**
- * Можно ли идти дальше, не пройдя шаг: мимо задач всегда, мимо босса после двух поражений,
- * мимо практики никогда.
+ * Можно ли идти дальше, не пройдя шаг: мимо задач после трёх ошибок, мимо босса после трёх поражений,
+ * мимо практики никогда. Экзамен дорогу не держит: она открыта и после неудачи.
  */
 export function canSkip(state: Saved, step: RouteStep): boolean {
   if (stepStatus(state, step.id) !== 'now') return false
-  if (step.kind === 'tasks') return !step.practice
-  return step.kind === 'duel' && !!step.boss && (state.beat[step.id]?.l ?? 0) >= ENOUGH_LOSSES
+  if (step.kind === 'tasks') return !step.practice && isHard(state, step.id)
+  return step.kind === 'duel' && !!step.boss && (state.beat[step.id]?.l ?? 0) >= ENOUGH_TRIES
 }
 /** Русское название: переводит экран. */
 export const stepTitle = (step: TrailStep): string =>
@@ -152,15 +153,15 @@ export const lessonOfPosition = (index: number): string | undefined =>
   lessons.find((lesson) => lesson.title === positions[index]?.lesson)?.id
 
 export type StopStatus = 'done' | 'open' | 'lock'
-/** Состояние остановки на ветке, которая растёт из шага at. */
+const isStopDone = (state: Saved, stop: BranchStop): boolean => {
+  if ('problems' in stop) return isDone(state, `drill-${stop.problems}`)
+  if ('set' in stop) return isDone(state, stop.set)
+  if ('page' in stop) return !!state.read[`manual/${stop.page}`]
+  if ('lesson' in stop) return isDone(state, stop.lesson)
+  return isDone(state, `pos-${stop.position}`)
+}
+/** Состояние остановки на ветке, которая растёт из шага at. Вся ветка закрыта, пока он не пройден. */
 export function branchStatus(state: Saved, stop: BranchStop, at: string): StopStatus {
-  const open = (unlocked: boolean): StopStatus => (unlocked ? 'open' : 'lock')
-  if ('problems' in stop)
-    return isDone(state, `drill-${stop.problems}`) ? 'done' : open(isDone(state, stop.problems))
-  if ('set' in stop) return isDone(state, stop.set) ? 'done' : open(isDone(state, at))
-  if ('page' in stop) return state.read[`manual/${stop.page}`] ? 'done' : open(isDone(state, at))
-  if ('lesson' in stop) return isDone(state, stop.lesson) ? 'done' : open(isDone(state, at))
-  const lesson = lessonOfPosition(stop.position)
-  if (isDone(state, `pos-${stop.position}`)) return 'done'
-  return open((!!lesson && isDone(state, lesson)) || isDone(state, at))
+  if (isStopDone(state, stop)) return 'done'
+  return isDone(state, at) ? 'open' : 'lock'
 }

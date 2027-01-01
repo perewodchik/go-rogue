@@ -15,7 +15,8 @@ export type Choice = 'go' | 'alt' | number | (string & {})
 
 /** Все строки приходят уже переведёнными. */
 export interface SheetContent {
-  steps?: { at: number; count: number; number?: number }
+  /** solved: столько первых шагов уже решено, у них галочка. */
+  steps?: { at: number; count: number; number?: number; solved?: number }
   /** Кто ведёт. warning стоит под именем красным. */
   mentor?: { who: PersonId; warning?: string }
   /** Рядом с учителем: камень с номером урока. */

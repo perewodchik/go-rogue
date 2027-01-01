@@ -16,7 +16,7 @@ import type { Frame } from './layout/frame.ts'
 import type { TaggedStop } from './layout/types.ts'
 import { skipStep } from './skip-action.ts'
 import { StepAbout } from './StepAbout.tsx'
-import { type CardAction, StepCard } from './StepCard.tsx'
+import { StepCard } from './StepCard.tsx'
 import { actionOf } from './texts.ts'
 import styles from './StepAbout.module.css'
 
@@ -61,8 +61,11 @@ function whatFirst(state: Saved, step: RouteStep, { t }: Translator): string {
   })
 }
 /** У пройденного урока есть страница учебника. */
-function bookOf(state: Saved, step: RouteStep, { t }: Translator): CardAction | undefined {
+function bookOf(state: Saved, step: RouteStep, { t }: Translator) {
   if (step.kind !== 'lesson' || !isDone(state, step.id)) return undefined
   const page = articleOf(step.id) ?? topicOfLesson(step.id)?.page
-  return page && manualIndex[page] ? { label: t('Страница учебника'), run: () => openPage(page) } : undefined
+  if (!page || !manualIndex[page]) return undefined
+  const isRead = !!state.read[`manual/${page}`]
+  const label = isRead ? t('Страница учебника, прочитана') : t('Страница учебника')
+  return { label, isRead, run: () => openPage(page) }
 }

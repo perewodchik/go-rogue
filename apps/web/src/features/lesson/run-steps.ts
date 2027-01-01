@@ -64,6 +64,8 @@ export async function runSteps(
       steps: {
         at: i + before,
         count: steps.length + before,
+        // На уроке по кружкам ходят, а на экзамене не подсказываем: отметки только у задач.
+        ...(!lesson && !teaching.mix?.exam && { solved: i + before }),
         ...(teaching.lessonNumber !== undefined && { number: teaching.lessonNumber }),
       },
       last: i === steps.length - 1,

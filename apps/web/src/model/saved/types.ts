@@ -125,6 +125,8 @@ export interface Saved {
   set: Settings
   book?: Bookmark
   skip?: SkipLevel
+  /** Сколько раз ошиблись в задачах шага или ветки: после трёх их можно пропустить. */
+  miss?: Record<string, number>
   since?: number
   /** Когда начали с нуля. */
   zero?: number

@@ -50,7 +50,7 @@ function describeProblems(stop: { problems: string }, { state, branch, i18n }: C
         <p className={styles['small']}>
           {t('{n} задача без подсказок|{n} задачи без подсказок|{n} задач без подсказок', { n })}
         </p>
-        {status === 'lock' && opensAfter(title, i18n)}
+        {status === 'lock' && opensAfter(stepTitle(findStep(branch.at)!), i18n)}
       </>
     ),
     action:
@@ -98,16 +98,19 @@ function describeLesson(stop: { lesson: string }, { state, branch, i18n }: Conte
         : { label: status === 'done' ? t('Повторить') : t('Начать урок'), run: () => openStop(stop) },
   }
 }
-function describePage(stop: { page: string }, { branch, i18n: { t } }: Context): Description {
+function describePage(stop: { page: string }, { state, branch, i18n }: Context): Description {
+  const { t } = i18n
+  const locked = branchStatus(state, stop, branch.at) === 'lock'
   const known = manualIndex[stop.page]
   return {
     body: (
       <>
         <h3>{t(known ? known.title : branch.title)}</h3>
         <p className={styles['small']}>{known ? t(known.lead) : t('Страница учебника')}</p>
+        {locked && opensAfter(stepTitle(findStep(branch.at)!), i18n)}
       </>
     ),
-    action: { label: t('Открыть учебник'), run: () => openStop(stop) },
+    action: locked ? null : { label: t('Открыть учебник'), run: () => openStop(stop) },
   }
 }
 function describePosition(stop: { position: number }, { state, branch, i18n }: Context): Description {

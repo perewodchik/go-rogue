@@ -277,7 +277,7 @@
 }
 
 /* На телефоне клетка шириной 30: трёхзначный номер ступенью шкалы упирался бы в линии. */
-@media (max-width: 480px) {
+@media (max-width: 760px) {
   .table > * {
     font-size: 13px; /* stylelint-disable-line declaration-property-value-disallowed-list */
     font-weight: 700;

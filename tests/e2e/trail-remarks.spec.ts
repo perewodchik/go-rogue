@@ -1,37 +1,9 @@
 // Замечания владельца к тропе: ветка как следующий шаг, список районов под названием, записки соперника.
-import type { Page } from '@playwright/test'
-import { disguise } from '../../apps/web/src/features/lesson/exercises.ts'
-import { exerciseOf } from '../../apps/web/src/model/skills/exercise-of.ts'
-import { refOf, route } from '../../packages/content/src/index.ts'
-import { NOW } from '../support/browser.ts'
 import { expect, test } from '../support/fixtures.ts'
-import { asShown } from '../support/lessons.ts'
 import { passSteps, savedIn, startStep } from '../support/start.ts'
-import { progressAt, ROUTE } from '../support/states.ts'
+import { progressAt } from '../support/states.ts'
 import { passStep, solveStep, Table } from '../support/table.ts'
-
-const before = (id: string, done: string[] = [], extra = {}) => {
-  const state = progressAt(ROUTE.indexOf(id), 1)
-  const marks = Object.fromEntries(done.map((one) => [one, 1]))
-  // Задачи и страницы, которые заготовка раздаёт сама, здесь мешают.
-  const own = Object.fromEntries(
-    Object.entries(state.done).filter(([key]) => ROUTE.includes(key) || key.startsWith('set-')),
-  )
-  return { ...state, fix: [], read: {}, notes: [], ...extra, done: { ...own, ...marks } }
-}
-const CORNER = { x0: 0, y0: 0 }
-/** Первый камень с задачами. */
-const stone = route.find((step) => step.kind === 'tasks')!
-const untilStone = () => {
-  const { 'set-tea-1': _, ...done } = before('0.05').done
-  return done
-}
-/** Задача камня, какой её покажут: место и цвета зависят от времени. */
-const shownTask = (name: string, more: number) =>
-  asShown(disguise(exerciseOf(refOf(name))!, (NOW % 97) + more))
-const main = (page: Page) => page.getByRole('main')
-const next = (page: Page) => main(page).locator('[data-now]').getByRole('button')
-const column = (page: Page) => main(page).getByRole('complementary').filter({ hasText: 'Следующий шаг' })
+import { before, column, CORNER, main, next, shownTask, stone, untilStone } from '../support/trail.ts'
 
 test('29: после урока с веткой следующим зовёт её первый невыполненный пункт', async ({ open }) => {
   const page = await open({ state: before('mika', ['drill-0.09']) })
@@ -41,25 +13,6 @@ test('29: после урока с веткой следующим зовёт е
   await expect(column(page).getByRole('heading')).toHaveText('Двойное атари')
   await expect(main(page).getByRole('button', { name: /^Целая партия\. Дальше по дороге/ })).toBeVisible()
   await column(page).getByRole('button', { name: 'Решать' }).click()
-  await expect(new Table(page).sheet).toBeVisible()
-})
-
-test('29: ветку можно пропустить, и к ней больше не зовут', async ({ open }) => {
-  const page = await open({ state: before('0.03') })
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await column(page).getByRole('button', { name: 'Пропустить и идти дальше' }).click()
-  await expect(new Table(page).sheet).toBeVisible()
-  expect((await savedIn(page))['done']).toHaveProperty(['skip-0.02'], 1)
-  await page.getByRole('button', { name: 'На тропу' }).click()
-  await expect(next(page)).toHaveAccessibleName(/Следующий шаг$/)
-  await expect(main(page).locator('[data-step="0.03"][data-now]')).toHaveCount(1)
-})
-
-test('29: на телефоне пропуск лежит в карточке ветки', async ({ open }) => {
-  const page = await open({ state: before('0.03') })
-  await page.setViewportSize({ width: 390, height: 844 })
-  await next(page).click()
-  await main(page).getByRole('dialog').getByRole('button', { name: 'Пропустить и идти дальше' }).click()
   await expect(new Table(page).sheet).toBeVisible()
 })
 
@@ -221,7 +174,7 @@ test('камень с задачами: ошибка возвращает зад
   await table.tap(wrong)
   await expect(table.button('Решать')).toHaveCount(0)
   // Соперник отвечает на ошибку, потом доска возвращается: до этого ходы не принимают.
-  const again = table.sheet.getByText('В конце решите её ещё раз.')
+  const again = table.sheet.getByText('Верно', { exact: false })
   await expect(async () => {
     if (!(await again.isVisible())) await solveStep(table, first!, CORNER)
     await expect(again).toBeVisible({ timeout: 500 })
@@ -235,41 +188,18 @@ test('камень с задачами: ошибка возвращает зад
   await table.button('На тропу').click()
   expect((await savedIn(page))['done']).toHaveProperty(['set-tea-1'], 1)
   expect((await savedIn(page))['fix']).toEqual([])
+  expect((await savedIn(page))['miss']).toEqual({ 'set-tea-1': 1 })
   await expect(main(page).locator('[data-step="0.05"][data-now]')).toHaveCount(1)
 })
 
-test('камень с задачами можно пропустить, а потом вернуться', async ({ open }) => {
-  const page = await open({ state: { ...before('0.05'), done: untilStone() } })
-  await page.setViewportSize({ width: 390, height: 844 })
-  await next(page).click()
-  await main(page).getByRole('dialog').getByRole('button', { name: 'Пропустить и идти дальше' }).click()
-  await expect(new Table(page).sheet).toBeVisible()
-  await page.getByRole('button', { name: 'На тропу' }).click()
-  const skipped = main(page).locator('[data-step="set-tea-1"]').getByRole('button')
-  await expect(skipped).toHaveAccessibleName('Снять и не попасться. Пропущено, можно вернуться')
-  await skipped.click()
-  await expect(main(page).getByRole('dialog').getByRole('button', { name: 'Решать' })).toBeVisible()
-})
-
-const lost = (l: number) => before('goro', ['skip-0.20'], { beat: { goro: { w: 0, l } } })
-test('после одного поражения босса пропустить нельзя', async ({ open }) => {
-  const page = await open({ state: lost(1) })
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await expect(column(page).getByRole('button', { name: 'Сесть за доску' })).toBeVisible()
-  await expect(column(page).getByRole('button', { name: 'Пропустить и идти дальше' })).toHaveCount(0)
-})
-
-test('после двух поражений босса пропускают, и ворота открываются', async ({ open }) => {
-  const page = await open({ state: lost(2) })
-  await page.setViewportSize({ width: 1440, height: 900 })
-  await column(page).getByRole('button', { name: 'Пропустить и идти дальше' }).click()
-  await expect(main(page).getByText('Ворота открыты. За подписью можно вернуться.')).toBeVisible()
-  await expect(main(page).getByText('Ваш шаг в другом районе')).toBeVisible()
-})
-
-test('статья урока: кружочек у пройденного камня ведёт в учебник', async ({ open }) => {
+test('статья урока: кружочек у камня открывает карточку, а учебник из неё запоминает чтение', async ({
+  open,
+}) => {
   const page = await open({ state: before('0.05') })
   await expect(main(page).locator('[data-step="0.05"]').getByRole('button')).toHaveCount(1)
   await main(page).getByRole('button', { name: 'Учебник: Дыхания' }).click()
+  const card = main(page).getByRole('dialog')
+  await expect(card.getByRole('button', { name: 'Повторить' })).toBeVisible()
+  await card.getByRole('button', { name: 'Страница учебника', exact: true }).click()
   await expect(page).toHaveURL(/#book\/manual\/breath/)
 })
