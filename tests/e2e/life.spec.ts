@@ -49,6 +49,11 @@ const hundredOf = (page: Page, n: number) => {
     has: page.getByRole('heading', { name: `Задачи ${last - 99}–${last}`, exact: true }),
   })
 }
+/** Раскрывает сотню, если она свёрнута. */
+async function unfold(page: Page, n: number): Promise<void> {
+  const head = hundredOf(page, n).getByRole('heading').getByRole('button')
+  if ((await head.getAttribute('aria-expanded')) === 'false') await head.click()
+}
 /** Клетка таблицы. */
 const cellOf = (page: Page, n?: number) =>
   page.getByRole('radio', { name: new RegExp(`^Задача ${n ?? '\\d+'},`) })
@@ -75,6 +80,8 @@ test('З-10 сборник виден в «Практике», вся карто
   await expect(page.getByText('Решено 0 из 93')).toBeVisible()
   for (const first of [101, 201, 301, 401, 501, 601, 701, 801]) {
     const own = lifeProblems.filter(({ n }) => n >= first && n < first + 100)
+    await expect(hundredOf(page, first).getByRole('radio')).toHaveCount(0)
+    await unfold(page, first)
     await expect(hundredOf(page, first).getByRole('radio')).toHaveCount(own.length)
   }
   await expect(cellOf(page, 1)).toBeChecked()
@@ -95,6 +102,20 @@ test('З-11 решена: отметка, прогресс сотни и сле�
   await page.getByRole('button', { name: 'Список' }).click()
   await expect(page.getByRole('radio', { name: 'Задача 1, решена', exact: true })).toBeVisible()
   await expect(cellOf(page, 2)).toBeChecked()
+})
+
+test('З-10 сотни сворачивают, и браузер это помнит', async ({ open }) => {
+  const page = await open({ hash: LIST, state: progressAt(3, 1), hurry })
+  await expect(hundredOf(page, 1).getByRole('radio')).toHaveCount(98)
+  await hundredOf(page, 1).locator('header').click()
+  await expect(page.getByRole('radio')).toHaveCount(0)
+  await unfold(page, 501)
+  await start(page, 501)
+  await page.getByRole('button', { name: 'Список' }).click()
+  await expect(cellOf(page, 501)).toBeVisible()
+  await page.reload()
+  await expect(cellOf(page, 501)).toBeVisible()
+  await expect(cellOf(page, 1)).toHaveCount(0)
 })
 
 test('З-12 на ошибку белые отвечают, начинают заново, и задача засчитана', async ({ open }) => {

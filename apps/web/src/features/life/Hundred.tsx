@@ -1,15 +1,17 @@
 // Сотня задач таблицей. Нажали на номер: рядом видно задачу, кнопка открывает её. Сразу выбрана следующая.
+// Заголовок сворачивает сотню: остаётся название и сколько решено.
 import { MiniBoard } from '@tropa/board'
 import type { LifeProblem } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Button, Card, cx, Meter } from '@tropa/ui'
-import { useState } from 'react'
+import { Button, Card, cx, Icon, Meter } from '@tropa/ui'
+import { useId, useState } from 'react'
 import { useSaved } from '../../model/index.ts'
 import { open } from '../../nav/index.ts'
 import { diagramOf } from './diagram.ts'
 import { GapCell, GapTip, useGap } from './Gaps.tsx'
 import styles from './Hundred.module.css'
 import { isSolved, type LifeSet, nextLife, rangeOf, slotsOf, solvedIn } from './sets.ts'
+import { useFold } from './use-fold.ts'
 import { goalText } from './words.ts'
 
 export function Hundred({ set }: { set: LifeSet }) {
@@ -17,6 +19,8 @@ export function Hundred({ set }: { set: LifeSet }) {
   const state = useSaved()
   const [picked, setPicked] = useState<LifeProblem | null>(null)
   const { shown, setShown } = useGap()
+  const { canFold, isOpen, toggle } = useFold(set)
+  const body = useId()
   const range = rangeOf(set)
   const slots = slotsOf(set)
   const next = nextLife(state, set[0]!.book, range.a - 1)
@@ -28,13 +32,22 @@ export function Hundred({ set }: { set: LifeSet }) {
     open({ kind: 'life', book: current.book, problem: current.n })
   }
   return (
-    <Card className={styles['hundred']}>
+    <Card className={cx(styles['hundred'], !isOpen && styles['closed'])}>
       <header>
-        <h2>{t('Задачи {a}–{b}', range)}</h2>
+        <h2>
+          {canFold ? (
+            <button type="button" aria-expanded={isOpen} aria-controls={body} onClick={toggle}>
+              {t('Задачи {a}–{b}', range)}
+              <Icon name="next" />
+            </button>
+          ) : (
+            t('Задачи {a}–{b}', range)
+          )}
+        </h2>
         <span>{t('Решено {k} из {n}', { k: solved, n: set.length })}</span>
         <Meter className={styles['meter']} done={solved} of={set.length} />
       </header>
-      <div className={styles['frame']}>
+      <div id={body} className={styles['frame']} hidden={!isOpen}>
         <div className={styles['table']} role="radiogroup" aria-label={t('Задачи {a}–{b}', range)}>
           {slots.map(({ n, problem }) =>
             problem ? (
@@ -52,7 +65,7 @@ export function Hundred({ set }: { set: LifeSet }) {
         </div>
         {shown !== null && <GapTip n={shown} at={shown - range.a} count={slots.length} />}
       </div>
-      <Preview problem={current} onStart={start} />
+      {isOpen && <Preview problem={current} onStart={start} />}
     </Card>
   )
 }
