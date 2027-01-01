@@ -207,11 +207,19 @@ test('свой камень ложится сразу, а если Fox не пр
   await page.getByRole('radio', { name: '9×9', exact: true }).click()
   const table = await play(page)
   await expect(table.sheet.getByText('Ваш ход.')).toBeVisible()
+  /** Что диктор говорит о пункте после хода: метка уходит с него и возвращается. */
+  const look = async (text: string) => {
+    await table.board.press('ArrowRight')
+    await table.board.press('ArrowLeft')
+    return page.getByText(new RegExp(`^E5, ${text}$`)).count()
+  }
+  fox.refuse.set(GAME.move, 7)
+  await table.tap('ee')
+  await expect.poll(() => look('пусто')).toBe(1)
+  await expect(table.sheet.getByText('Fox не принял ход. Сходите ещё раз.')).toBeVisible()
+  // Ответа от Fox ещё нет, а камень уже стоит.
   fox.ignore.add(GAME.move)
   await table.tap('ee')
-  // Ответа от Fox ещё нет, а камень уже стоит.
-  const said = (text: string) => page.getByText(new RegExp(`^[A-T]\\d+, ${text}$`))
-  await expect(said('чёрный камень')).toHaveCount(1)
-  expect(fox.last(GAME.move)).toBeTruthy()
-  fox.ignore.delete(GAME.move)
+  expect(await look('чёрный камень')).toBe(1)
+  await expect.poll(() => fox.seen.filter(({ id }) => id === GAME.move).length).toBe(2)
 })

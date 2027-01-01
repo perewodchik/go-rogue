@@ -50,7 +50,7 @@ export class TableController {
   private waiting: Waiting | null = null
   private cursor: Point | null = null
   /** Прицел поставлен и ждёт подтверждения: указатель его не сдвигает. */
-  private isPinned = false
+  isPinned = false
   private pointer: Point | null = null
 
   constructor(signal: AbortSignal) {

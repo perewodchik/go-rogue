@@ -56,6 +56,10 @@ interface CornerProps extends Pick<TableScreenProps, 'study'> {
   onLook(): void
 }
 const TURNS: Record<string, 1 | -1> = { ArrowLeft: -1, ArrowRight: 1 }
+/** На доске, куда пришли клавишей Tab, стрелки двигают метку. */
+const isAiming = (target: Element) =>
+  document.body.dataset['keys'] !== undefined && !!target.closest('[role="application"]')
+
 /** Стрелки листают ходы, что бы ни было в фокусе. Поля, «Вид» и окно анализа берут свои стрелки сами. */
 function useTurnKeys({ state }: Desk): void {
   useEffect(() => {
@@ -64,7 +68,8 @@ function useTurnKeys({ state }: Desk): void {
       const by = TURNS[event.key]
       const target = event.target as Element
       const isHere = target === document.body || !!target.closest('[data-stage]')
-      if (!turn || !by || !isHere || target.closest('[data-tray], input, textarea')) return
+      if (!turn || !by || !isHere || isAiming(target)) return
+      if (target.closest('[data-tray], input, textarea')) return
       event.preventDefault()
       event.stopPropagation()
       turn(by)

@@ -3,7 +3,7 @@ import type { Color, Point } from '@tropa/go'
 
 /**
  * lost: ваши камни погибают. saved: чужие спасаются.
- * less: ход просто слабее. fine: не хуже, но задача о другом.
+ * less: ход просто слабее. fine: на всей доске он не хуже, но задачу не решает.
  */
 export type Harm = 'lost' | 'saved' | 'less' | 'fine'
 export interface Reply {
@@ -44,7 +44,8 @@ const load = (): Promise<Book> =>
 export async function replyTo(stones: Stones, turn: Color, move: Point): Promise<Reply | null> {
   const book = await load().catch(() => null)
   const known = book?.[positionKey(stones, turn)]
-  const text = known?.[move] ?? known?.['*']
-  if (!text) return null
+  if (!known) return null
+  // Общего ответа нет, когда и пропустить ход здесь не страшно.
+  const text = known[move] ?? known['*'] ?? 'f'
   return { harm: HARM[text[0]!]!, point: text.slice(1) || null }
 }

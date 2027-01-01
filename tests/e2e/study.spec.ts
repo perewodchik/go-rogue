@@ -120,7 +120,7 @@ test('РД-8 телефон: шторка по содержимому, её см
   const page = await open({ hash: COURSE })
   await page.setViewportSize({ width: 390, height: 844 })
   await start(page).click()
-  await stands(page, { x: 0, width: 390, y: 103, height: 741 })
+  await stands(page, { x: 0, width: 390, y: 122, height: 722 })
   const before = await boxOf(page)
   // Чуть опустили и придержали: шторка возвращается. Резкое движение её закрыло бы.
   await page.mouse.move(150, before.y + 20)

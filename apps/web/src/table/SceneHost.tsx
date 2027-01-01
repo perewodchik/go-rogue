@@ -66,8 +66,9 @@ export function SceneHost({ table, home, takesFocus }: SceneHostProps) {
     table.onAim = (can) => host.toggleAttribute('data-can', can)
   }, [table, place, takesFocus])
   const onKeyDown = (event: KeyboardEvent) => {
-    // Метка нужна тем, кто ходит клавишей Tab: у остальных стрелки листают ходы.
-    const step = document.body.dataset['keys'] === undefined ? undefined : ARROWS[event.key]
+    // Метка нужна тем, кто ходит клавишей Tab или ставит камень прицелом: у остальных стрелки листают ходы.
+    const isAiming = document.body.dataset['keys'] !== undefined || table.isPinned
+    const step = isAiming ? ARROWS[event.key] : undefined
     if (step) {
       event.preventDefault()
       const point = table.moveCursor(...step)

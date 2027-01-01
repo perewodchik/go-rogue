@@ -9,6 +9,8 @@ interface WrongMove {
   color: Color
   /** Верный пункт. null: пока не подсказываем. */
   key: Point | null
+  /** Он же, но всегда: сюда соперник встаёт сам. */
+  best: Point
   /** Пункты из решения: среди них часто лежит и опровержение соперника. */
   candidates?: Point[]
 }
@@ -96,25 +98,32 @@ async function capture({ table }: Desk, { point, color }: WrongMove): Promise<st
   return null
 }
 
-const wordsOf = (harm: Harm): string => {
+const wordsOf = (harm: Exclude<Harm, 'fine'>): string => {
   const { t } = i18n.now
-  const words: Record<Harm, string> = {
+  const words: Record<Exclude<Harm, 'fine'>, string> = {
     lost: t('Соперник отвечает сюда, и ваши камни в беде.'),
     saved: t('Соперник отвечает сюда, и его камни спасаются.'),
     less: t('Соперник отвечает сюда. Есть ход сильнее.'),
-    fine: t('Так тоже играют, но в этой задаче нужен другой ход.'),
   }
   return words[harm]
 }
 
+async function takeKey(table: Desk['table'], key: Point, foe: Color): Promise<string | null> {
+  if (table.at(key) || (await table.put(key, foe)) < 0) return null
+  table.marks([{ point: key, kind: 'ring' }])
+  return i18n.now.t('Соперник занял важный пункт. Он обведён.')
+}
+
 /** Ответ, который для этой позиции прочитан заранее. */
-async function punish({ table }: Desk, before: Board, { point, color, key }: WrongMove): Promise<string | null> {
+async function punish({ table }: Desk, before: Board, move: WrongMove): Promise<string | null> {
+  const { point, color, key, best } = move
+  const foe = otherColor(color)
   const reply = await replyTo(before.stones(), color, point)
   if (!reply) return null
-  if (reply.point) {
-    if (table.at(reply.point) || (await table.put(reply.point, otherColor(color))) < 0) return null
-    table.marks([{ point: reply.point, kind: 'ring' }])
-  }
+  // Ход сам по себе неплох, но соперник успевает занять пункт, ради которого стоит задача.
+  if (reply.harm === 'fine') return takeKey(table, best, foe)
+  if (!reply.point || table.at(reply.point) || (await table.put(reply.point, foe)) < 0) return null
+  table.marks([{ point: reply.point, kind: 'ring' }])
   const words = wordsOf(reply.harm)
   return key ? `${words} ${i18n.now.t('Верный пункт обведён.')}` : words
 }
@@ -132,6 +141,5 @@ async function guess({ table }: Desk, { point, color, key, candidates = [] }: Wr
         : t('Соперник ответил и опередил вас по дыханиям.')
     }
   }
-  if (!key || table.at(key) || (await table.put(key, foe)) < 0) return unsolved
-  return t('Соперник занял важный пункт. Он обведён.')
+  return (key && (await takeKey(table, key, foe))) ?? unsolved
 }
