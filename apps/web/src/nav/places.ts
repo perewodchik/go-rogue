@@ -66,8 +66,8 @@ export type Activity =
   | { kind: 'mistakes' }
   /** Без задач: та смесь, которую не дорешали, или новая. */
   | { kind: 'mix'; items?: ExerciseRef[] }
-  /** Задача сборника на жизнь и смерть, номер как в книге. */
-  | { kind: 'life'; book: LifeBookId; problem: number }
+  /** Задача сборника на жизнь и смерть, номер как в книге. inSections: счёт и итоги по двадцать пять. */
+  | { kind: 'life'; book: LifeBookId; problem: number; inSections?: true }
   | { kind: 'position'; index: number }
   | { kind: 'free'; terms: FreeTerms }
   /** Продолжить партию, которую оставили на середине. */

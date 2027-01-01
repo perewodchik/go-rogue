@@ -30,7 +30,7 @@ const SCREENS: Screens = {
   topic: study,
   mistakes: study,
   mix: study,
-  life: ({ book, problem }) => <LifeScreen book={book} problem={problem} />,
+  life: ({ kind: _, ...life }) => <LifeScreen {...life} />,
   position: match,
   free: match,
   resume: match,

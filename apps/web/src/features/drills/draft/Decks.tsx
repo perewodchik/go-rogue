@@ -14,6 +14,8 @@ export interface Deck {
   of: number
   /** Без goal: вопрос об отмеченных камнях, а на карточке отметок не видно. */
   next: { n: number; goal?: string; position: Cropped }
+  /** На какой части остановились. */
+  part: { at: number; of: number }
   isOver: boolean
   solveNext(): void
   openList(): void
@@ -35,6 +37,7 @@ function DeckPlace(deck: Deck) {
       <TopCard {...deck} />
       <div className={styles['words']}>
         <h3>{title}</h3>
+        <p>{t('Часть {a} из {n}', { a: deck.part.at, n: deck.part.of })}</p>
         <p>{t('Решено {k} из {n}', { k: done, n: of })}</p>
         {!isOver && <Button onClick={deck.solveNext}>{done ? t('Продолжить') : t('Начать')}</Button>}
         <button type="button" className={styles['list']} onClick={deck.openList}>

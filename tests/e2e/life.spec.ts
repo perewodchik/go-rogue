@@ -1,40 +1,20 @@
 // Сборник «Жизнь и смерть»: сотня одной таблицей, ответы белых, ошибка до конца, подсказка, шаг к соседней.
 import type { Page } from '@playwright/test'
-import { lifeBooks, lifeByName, lifeMoves, loadLifeAnswers, route } from '../../packages/content/src/index.ts'
+import { lifeBooks, lifeByName, loadLifeAnswers, route } from '../../packages/content/src/index.ts'
 import { expect, test } from '../support/fixtures.ts'
+import { answers, awaitTurn, solve } from '../support/life.ts'
 import { savedIn } from '../support/start.ts'
 import { progressAt } from '../support/states.ts'
 import { Table } from '../support/table.ts'
 
 const hurry = 8
 const LIST = 'drills/life'
-const answers = await loadLifeAnswers('cho')
 const lifeProblems = lifeBooks.cho
 const readWith = (keys: string[]) => ({
   ...progressAt(3, 1),
   read: Object.fromEntries(keys.map((key) => [key, 1])),
 })
 
-/** Ждёт, пока белые ответят: курсор над пустым низом доски, и стол снова пускает туда камень. */
-async function awaitTurn(table: Table): Promise<void> {
-  const { x, y, width, height } = (await table.board.boundingBox())!
-  await table.page.mouse.move(x + width / 2, y + height * 0.8)
-  await expect(table.board).toHaveAttribute('data-can')
-}
-/** Решает задачу верными ходами до кнопки «Дальше» или итога. */
-async function solve(table: Table, n: number, from = answers): Promise<void> {
-  const turns = from.get(n)!
-  for (let at = 0; ;) {
-    const [point] = lifeMoves(turns[at]!)
-    await awaitTurn(table)
-    await expect(table.sheet.getByText('Ход чёрных', { exact: true })).toBeVisible()
-    await table.tap(point!)
-    const { next } = Object.entries(turns[at]!).find(([points]) => points.split(' ').includes(point!))![1]
-    if (next === undefined) return
-    at = next
-    await expect(table.sheet.getByText('Верно. Белые сопротивляются, продолжайте.')).toBeVisible()
-  }
-}
 /** Ошибка, после которой ещё можно играть. */
 const mistakeOf = (n: number) =>
   Object.entries(answers.get(n)?.[0] ?? {})

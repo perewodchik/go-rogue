@@ -6,4 +6,4 @@ export { PracticeScreen } from './PracticeScreen.tsx'
 export { LifeShelf } from './LifeShelf.tsx'
 export { lifeDecks } from './decks.ts'
 /** Черновик страницы сборника. Открывается на примерке «Практики». */
-export const LifeMapDraft = lazy(() => import('./draft/LifeMapDraft.tsx'))
+export const LifePartsDraft = lazy(() => import('./draft/LifePartsDraft.tsx'))

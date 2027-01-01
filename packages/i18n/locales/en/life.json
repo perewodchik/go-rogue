@@ -72,5 +72,8 @@
   "Предыдущая задача": "Previous problem",
   "Следующая задача": "Next problem",
   "Заново": "Start over",
-  "Теперь попробуйте сами": "Now try it yourself"
+  "Теперь попробуйте сами": "Now try it yourself",
+  "Часть {a} из {n}": "Part {a} of {n}",
+  "Часть {n} решена!": "Part {n} complete!",
+  "Задачи {a}–{b} решены!": "Problems {a}–{b} solved!"
 }

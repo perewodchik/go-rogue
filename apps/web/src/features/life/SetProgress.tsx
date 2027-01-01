@@ -1,12 +1,10 @@
-// Сколько решено: в сотне этой задачи или во всём сборнике.
+// Сколько решено: в сотне, секции или во всём сборнике.
 import type { LifeProblem } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Meter } from '@tropa/ui'
 import { useSaved } from '../../model/index.ts'
 import styles from './SetProgress.module.css'
-import { setOf, solvedIn } from './sets.ts'
-
-export const SetProgress = ({ at }: { at: LifeProblem }) => <Progress of={setOf(at)} />
+import { solvedIn } from './sets.ts'
 
 export function Progress({ of: set }: { of: readonly LifeProblem[] }) {
   const { t } = useI18n()

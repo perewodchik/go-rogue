@@ -2,6 +2,7 @@
 import type { Page } from '@playwright/test'
 import { main } from '../support/corner-lesson.ts'
 import { expect, test } from '../support/fixtures.ts'
+import { solve } from '../support/life.ts'
 import { progressAt } from '../support/states.ts'
 import { Table } from '../support/table.ts'
 
@@ -44,7 +45,7 @@ test('сборник: «Продолжить» ведёт к первой нов
 })
 
 for (const width of [1280, 375])
-  test.describe(`карта сборника, ${width}`, () => {
+  test.describe(`сборник частями, ${width}`, () => {
     test.use({ viewport: { width, height: 800 }, hasTouch: width < 760 })
     const enter = async (page: Page) => {
       const button = (name: string | RegExp) => main(page).getByRole('button', { name })
@@ -52,34 +53,58 @@ for (const width of [1280, 375])
       await button('Открыть сборник').nth(1).click()
       return button
     }
+    const solved = (numbers: number[]) => ({
+      ...state,
+      read: { ...state.read, ...Object.fromEntries(numbers.map((n) => [`life/${n}`, 1 as const])) },
+    })
 
     test('продолжить и закрыть пропущенные', async ({ open }) => {
       const page = await open({ hash: HASH, state: skipping })
       const button = await enter(page)
       await button('Пропущенные: 2').click()
       await expect(problem(page, 7)).toBeVisible()
-      await page.goBack()
+      await page.getByRole('button', { name: 'Список' }).click()
+      // Вернулись к секции, из которой ушли.
+      await expect(button('Задачи 1–25')).toHaveAttribute('aria-current', 'true')
       await button('Продолжить').click()
       await expect(problem(page, 51)).toBeVisible()
     })
 
-    test('выбрать задачу на карте, у пустого номера сказано почему', async ({ open }) => {
+    test('часть, секция, задача', async ({ open }) => {
       const page = await open({ hash: HASH, state: skipping })
       const button = await enter(page)
-      const isPhone = width < 760
-      const stone = (n: number) => main(page).locator(`[data-n="${n}"]`)
-      await (isPhone ? stone(63).tap() : stone(63).hover())
+      await expect(button('Часть 1')).toHaveAttribute('aria-current', 'true')
+      await expect(button('Задачи 51–75')).toHaveAttribute('aria-current', 'true')
+      // Задачи 63 нет, но место её на виду и говорит почему.
+      await (width < 760 ? button(/^Задача 63\./).tap() : button(/^Задача 63\./).hover())
       await expect(main(page).getByText(/^Задачи пока нет/)).toBeVisible()
-      // Мышью за задачу садятся сразу, пальцем сначала смотрят.
-      await (isPhone ? stone(512).tap() : stone(512).click())
-      if (isPhone) await button('Решать').click()
-      await expect(problem(page, 512)).toBeVisible()
+      await button('Часть 6').click()
+      await button('Задачи 526–550').click()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+      await main(page)
+        .getByRole('button', { name: /^Задача 5\d\d\. (Убейте|Спасите|Снимите)/ })
+        .first()
+        .click()
+      await expect(new Table(page).board).toBeVisible()
     })
 
-    test('страница не шире экрана', async ({ open }) => {
-      const page = await open({ hash: HASH, state: skipping })
-      await enter(page)
-      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    test('решили последнюю в секции: её итог, дальше следующая', async ({ open }) => {
+      const but3 = Array.from({ length: 25 }, (_, i) => i + 1).filter((n) => n !== 3)
+      const page = await open({ hash: HASH, state: solved(but3), hurry: 8 })
+      const button = await enter(page)
+      await expect(button('Задачи 1–25')).toContainText('24/25')
+      await button('Задачи 1–25').click()
+      await button(/^Задача 3\./).click()
+      const table = new Table(page)
+      await solve(table, 3)
+      await expect(table.sheet.getByText('Решено 25 из 25')).toBeVisible()
+      await table.button('Посмотреть итог').click()
+      await expect(table.sheet.getByRole('heading', { name: 'Задачи 1–25 решены!' })).toBeVisible()
+      await table.button('Дальше').click()
+      await expect(problem(page, 26)).toBeVisible()
+      // Вернулись уже к секции, до которой дошли.
+      await page.getByRole('button', { name: 'Список' }).click()
+      await expect(button('Задачи 26–50')).toHaveAttribute('aria-current', 'true')
     })
   })
 
