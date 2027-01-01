@@ -58,7 +58,7 @@ export function sitWords(data: StepData): string {
     case 'mistakes':
       return 'Повторение ошибок'
     case 'mix':
-      return 'Смесь задач'
+      return 'Разминка'
     case 'position':
       return `Позиция ${Number(id) + 1}`
     case 'free':

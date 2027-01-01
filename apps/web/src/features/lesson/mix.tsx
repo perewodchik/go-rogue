@@ -61,7 +61,7 @@ async function summarize(desk: Desk, who: District['teacher'], results: OpenMix[
     }),
     foot: (choose) => <MixSummary rows={rowsOf(results)} onRead={(id) => choose(`page:${id}`)} />,
     pinned: true,
-    alt: more.length ? t('Ещё одна смесь') : undefined,
+    alt: more.length ? t('Ещё одна разминка') : undefined,
   })
   if (answer === 'alt') return open({ kind: 'mix', items: chooseMix(getSaved()) })
   const page = typeof answer === 'string' && answer.startsWith('page:') && findTopic(answer.slice(5))

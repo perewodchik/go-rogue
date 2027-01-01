@@ -43,7 +43,7 @@ function mixThing(state: Saved): MainThing | null {
   const fresh = chooseMix(state)
   if (left)
     return {
-      title: t('Смесь не закончена'),
+      title: t('Разминка не закончена'),
       text: t(
         'Осталась {n} задача. Можно продолжить с того же места.|Осталось {n} задачи. Можно продолжить с того же места.|Осталось {n} задач. Можно продолжить с того же места.',
         { n: left.length },
@@ -54,9 +54,9 @@ function mixThing(state: Saved): MainThing | null {
     }
   if (!fresh.length) return null
   return {
-    title: t('Смесь из {n} задачи|Смесь из {n} задач|Смесь из {n} задач', { n: fresh.length }),
+    title: t('Разминка: {n} задача|Разминка: {n} задачи|Разминка: {n} задач', { n: fresh.length }),
     text: t('Темы перемешаны, название узнаете после ответа. Так видно, находите ли вы приём сами.'),
-    label: t('Решать смесь'),
+    label: t('Начать разминку'),
     start: { kind: 'mix', items: fresh },
     pile: pileOf(fresh),
   }
@@ -82,7 +82,7 @@ function topicThing(state: Saved): MainThing | null {
   if (!topic) return null
   return {
     title: t(topic.title),
-    text: t('Когда откроется вторая тема, здесь появится смесь.'),
+    text: t('Когда откроется вторая тема, здесь появится разминка.'),
     label: t('Решать задачи'),
     start: { kind: 'topic', topic: topic.id },
     pile: pileOf(chooseTasks(state, topic)),

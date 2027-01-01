@@ -28,7 +28,7 @@ export function ProgressTab() {
           <Act disabled={!state.fix.length} onClick={() => apply(forgetMistakes)}>
             Забыть все
           </Act>
-          <Act onClick={() => open({ kind: 'mix' })}>Открыть смесь</Act>
+          <Act onClick={() => open({ kind: 'mix' })}>Открыть разминку</Act>
         </Row>
       </Group>
       <WaitingGames />

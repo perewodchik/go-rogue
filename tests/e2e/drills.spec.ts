@@ -112,7 +112,7 @@ test('З-2 З-3 смесь: название после ответа, остат
   await expect(table.sheet.getByRole('heading', { name: 'С первого раза 2 из 3' })).toBeVisible()
   await expect(table.sheet.getByRole('listitem').first()).toContainText('Ко')
   expect(await mixIn(page)).toBeNull()
-  await table.button('Ещё одна смесь').click()
+  await table.button('Ещё одна разминка').click()
   await expect(table.sheet.getByRole('heading', { name: 'С первого раза 2 из 3' })).toBeHidden()
   expect((await mixIn(page))?.items.length).toBeGreaterThan(0)
 })

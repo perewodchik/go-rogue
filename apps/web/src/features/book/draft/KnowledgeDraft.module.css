@@ -1,0 +1,229 @@
+/* Узкий шкаф посередине страницы. */
+.knowledge {
+  display: grid;
+  gap: var(--s-28);
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.knowledge h2 {
+  margin: 0 0 var(--s-16) var(--s-24);
+  font-size: var(--t-title-m);
+}
+
+/* Семь ковриков: три пошире, под ними четыре поуже. */
+.courses {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.courses li {
+  grid-column: span 4;
+}
+
+.courses li:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.course {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-10);
+  height: 260px;
+  overflow: hidden;
+  padding: var(--s-16) var(--s-20);
+  border-radius: var(--r-24);
+  background: var(--mat);
+  color: var(--leaf);
+  text-decoration: none;
+  box-shadow: var(--rest-4);
+  transition:
+    transform var(--time-hover),
+    box-shadow var(--time-hover);
+}
+
+.light {
+  color: var(--name-ink);
+}
+
+.course b {
+  font: 800 var(--t-lead) / 1.15 var(--font-display);
+}
+
+.course:active {
+  transform: translateY(1px);
+}
+
+@media (hover: hover) {
+  .course:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--rest-7);
+  }
+}
+
+.lessons {
+  display: flex;
+  gap: var(--s-4);
+}
+
+.lessons i {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-round);
+  opacity: 0.55;
+  box-shadow: inset 0 0 0 var(--ring-2) currentcolor;
+}
+
+.lessons [data-done] {
+  background: currentcolor;
+  opacity: 1;
+}
+
+.course svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200px;
+  overflow: visible;
+}
+
+/* Полка нарисована кусками под каждым местом: на телефоне их два в ряд, и досок становится больше. */
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: var(--s-28);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  filter: drop-shadow(0 3px 3px var(--shade));
+}
+
+.shelf li {
+  position: relative;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: 0 var(--s-16) var(--s-16);
+}
+
+.shelf li::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 20px;
+  background: linear-gradient(var(--road) 8px, var(--road2) 0);
+}
+
+.shelf li:nth-child(4n + 1)::after {
+  border-radius: var(--r-6) 0 0 var(--r-6);
+}
+
+.shelf li:nth-child(4n)::after {
+  border-radius: 0 var(--r-6) var(--r-6) 0;
+}
+
+.shelf img {
+  position: relative;
+  z-index: var(--z-content);
+  width: 56%;
+  max-height: 120px;
+}
+
+.book {
+  position: relative;
+  z-index: var(--z-content);
+  display: block;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  color: var(--leaf);
+  text-decoration: none;
+  transition: transform var(--time-hover);
+}
+
+.book[data-light] {
+  color: var(--name-ink);
+}
+
+.book:active {
+  transform: translateY(-2px);
+}
+
+@media (hover: hover) {
+  .book:hover {
+    transform: translateY(-8px);
+  }
+}
+
+.book svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.book b {
+  position: absolute;
+  top: 10%;
+  right: 9%;
+  left: 18%;
+  font: 800 10.2cqw / 1.12 var(--font-display);
+}
+
+@media (max-width: 760px) {
+  .courses {
+    gap: var(--s-12);
+  }
+
+  .courses li,
+  .courses li:nth-child(n + 4) {
+    grid-column: span 6;
+  }
+
+  .courses li:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .course {
+    height: 242px;
+    padding: var(--s-14) var(--s-14);
+  }
+
+  .course svg {
+    width: 168px;
+  }
+
+  .course b {
+    font-size: var(--t-body);
+  }
+
+  .shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--s-24);
+  }
+
+  .shelf .prop {
+    display: none;
+  }
+
+  .shelf li {
+    padding-inline: var(--s-12);
+  }
+
+  .shelf li:nth-child(odd)::after {
+    border-radius: var(--r-6) 0 0 var(--r-6);
+  }
+
+  .shelf li:nth-child(even)::after {
+    border-radius: 0 var(--r-6) var(--r-6) 0;
+  }
+
+  .knowledge h2 {
+    margin-left: var(--s-12);
+  }
+}

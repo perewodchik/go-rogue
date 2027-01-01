@@ -35,7 +35,7 @@ describe('З-1 главная карточка', () => {
   it('незаконченная смесь важнее всего', () => {
     const mix = { items: [{ lesson: '0.02', i: 0 }], res: [] }
     const state = walked(24, { ...mistakes, skill: { $: { v: 1, read: [], mix } } as Saved['skill'] })
-    expect(chooseMain(state)).toMatchObject({ title: 'Смесь не закончена', start: { kind: 'mix' } })
+    expect(chooseMain(state)).toMatchObject({ title: 'Разминка не закончена', start: { kind: 'mix' } })
     expect(chooseMain(state).start).not.toHaveProperty('items')
   })
 })
