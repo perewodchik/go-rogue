@@ -3,14 +3,15 @@
 import { BoardArt } from '@tropa/board'
 import { positions } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Button, cx, Icon } from '@tropa/ui'
-import { type CSSProperties, useEffect, useState } from 'react'
-import { artUrl, getSaved, isDone, lessonOfPosition, type Saved } from '../../../model/index.ts'
+import { Button, Icon } from '@tropa/ui'
+import { useState } from 'react'
+import { getSaved, isDone, lessonOfPosition, type Saved } from '../../../model/index.ts'
 import { go, open } from '../../../nav/index.ts'
 import { chooseMain, type MainThing } from '../choose-main.ts'
 import { pictureOfPlay } from '../picture.ts'
 import { type Deck, Decks } from './Decks.tsx'
 import { Diary } from './Diary.tsx'
+import PracticeDesk from './PracticeDesk.tsx'
 import styles from './PracticeDraft.module.css'
 
 interface PracticeProps {
@@ -25,24 +26,20 @@ export default function PracticeDraft({ decks, isPage }: PracticeProps) {
   const [state] = useState(getSaved)
   const [main] = useState(() => chooseMain(state))
   const games = positions.flatMap((_, index) => (isDone(state, lessonOfPosition(index)!) ? [index] : []))
-  useVeil(isPage)
   return (
-    <div
-      className={cx(styles['desk'], isPage && styles['whole'])}
-      style={{ '--art': `url("${artUrl('table-dawn')}")` } as CSSProperties}
-    >
+    <PracticeDesk isPage={isPage}>
       <section className={styles['main']}>
         <FirstBoard main={main} />
         <WarmUp main={main} />
       </section>
       <section>
-        <h2>{t('Сборники задач')}</h2>
+        <h2 className={styles['title']}>{t('Сборники задач')}</h2>
         <Decks decks={decks(state)} />
       </section>
       <Diary state={state} />
       {games.length > 0 && (
         <section>
-          <h2>{t('Доиграть позицию')}</h2>
+          <h2 className={styles['title']}>{t('Доиграть позицию')}</h2>
           <ul className={styles['games']}>
             {games.map((index) => (
               <Game key={index} index={index} isWon={isDone(state, `pos-${index}`)} />
@@ -50,17 +47,8 @@ export default function PracticeDraft({ decks, isPage }: PracticeProps) {
           </ul>
         </section>
       )}
-    </div>
+    </PracticeDesk>
   )
-}
-
-/** Пелена под меню цвета стола, пока он во весь экран. */
-function useVeil(isPage?: boolean): void {
-  useEffect(() => {
-    if (!isPage) return
-    document.body.style.setProperty('--veil', '#2c466e')
-    return () => void document.body.style.removeProperty('--veil')
-  }, [isPage])
 }
 
 const begin = ({ start }: MainThing) => (start ? open(start) : go({ screen: 'trail' }))

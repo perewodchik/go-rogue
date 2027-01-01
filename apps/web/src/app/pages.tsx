@@ -5,11 +5,11 @@ import { AccountScreen } from '../features/account/index.ts'
 import { BookScreen, KnowledgeDraft } from '../features/book/index.ts'
 import { courseCards, CourseShelf, CourseScreen } from '../features/course/index.ts'
 import { DevCard, DevScreen } from '../features/dev/index.ts'
-import { DrillsScreen, PracticeDraft } from '../features/drills/index.ts'
+import { DrillsScreen, PracticeDesk, PracticeDraft } from '../features/drills/index.ts'
 import { openFeedback } from '../features/feedback/index.ts'
 import { FoxPane } from '../features/fox/index.ts'
 import { FriendPane } from '../features/friend/index.ts'
-import { lifeDecks, LifePage, LifeShelf } from '../features/life/index.ts'
+import { LifeCardsDraft, lifeDecks, LifePage, LifeShelf } from '../features/life/index.ts'
 import { OgsPane } from '../features/ogs/index.ts'
 import { PlayScreen } from '../features/play/index.ts'
 import { PastGames, SgfLine } from '../features/records/index.ts'
@@ -33,6 +33,14 @@ const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) =
       <BookScreen place={place} />
     ),
   drills({ course, lesson, life }) {
+    if (life && isOnTrial('practice'))
+      return (
+        <Suspense>
+          <PracticeDesk isPage>
+            <LifeCardsDraft book={life} />
+          </PracticeDesk>
+        </Suspense>
+      )
     if (life) return <LifePage book={life} />
     if (course) return <CourseScreen lesson={lesson} />
     if (isOnTrial('practice'))

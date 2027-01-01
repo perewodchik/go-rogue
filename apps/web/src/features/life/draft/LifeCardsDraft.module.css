@@ -1,0 +1,254 @@
+/* stylelint-disable color-no-hex -- карточки это рисунок: бумага и чернила от района не зависят */
+.place {
+  --card: #fffaf0;
+  --ink: #33291f;
+
+  display: grid;
+  gap: var(--s-28);
+}
+
+/* Слова сдвинуты с веера и подтянуты тенью: под ними рисунок. */
+.head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: var(--s-10) var(--s-24);
+  padding-left: var(--s-40);
+  text-shadow: 0 2px 6px #1a2c4c;
+}
+
+.head h1 {
+  font-size: var(--t-title-l);
+}
+
+.head p {
+  font-weight: 700;
+}
+
+.head a {
+  display: flex;
+  align-items: center;
+  grid-column: 1 / -1;
+  gap: var(--s-8);
+  width: fit-content;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.head a svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Закладки те же, что под стопкой на «Практике». */
+.parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
+  gap: var(--s-8);
+}
+
+.parts button {
+  height: 44px;
+  border-radius: var(--r-6);
+  background:
+    linear-gradient(var(--deck), var(--deck)) 0 100% / var(--full) 6px no-repeat,
+    linear-gradient(#33291f26, #33291f26) 0 100% / 100% 6px no-repeat,
+    var(--card);
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 38px;
+  box-shadow: 0 3px 6px #0b173059;
+}
+
+.parts button[aria-current] {
+  background: var(--deck);
+  color: var(--card);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s-20);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.big {
+  grid-row: span 2;
+  grid-column: span 2;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--r-12);
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  transition: transform var(--time-hover);
+  box-shadow:
+    0 2px 0 #cbbd9f,
+    0 6px 12px #0b173073;
+}
+
+.card span {
+  display: flex;
+  align-items: center;
+  gap: var(--s-12);
+  width: 100%;
+  padding: var(--s-10) var(--s-14) 0;
+  color: var(--deck);
+  font-weight: 700;
+}
+
+.card b {
+  font: 800 var(--t-body) / 1 var(--font-display);
+}
+
+.card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: auto;
+  padding: var(--s-10);
+}
+
+.big .card span {
+  min-height: 52px;
+  padding: 0 var(--s-20);
+  background: var(--deck);
+  color: var(--card);
+}
+
+/* Крупная лежит сверху стопки. */
+.big .card {
+  box-shadow:
+    1px 2px 0 #cbbd9f,
+    2px 4px 0 #fdf6e6,
+    3px 6px 0 #cbbd9f,
+    4px 8px 0 #fdf6e6,
+    5px 10px 0 #cbbd9f,
+    6px 18px 20px #0b17308c;
+}
+
+.card em {
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  margin-left: auto;
+  font-style: normal;
+}
+
+.big .card b {
+  font-size: var(--t-title-m);
+}
+
+.big .card svg {
+  padding: var(--s-16);
+}
+
+.big .card em svg {
+  width: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.more {
+  justify-self: center;
+  color: var(--ink);
+}
+
+/* Решённые: своя стопка, раскладывается по нажатию. */
+.solved summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s-14);
+  width: fit-content;
+  padding: var(--s-12) var(--s-20) var(--s-12) var(--s-14);
+  border-radius: var(--r-12);
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  box-shadow:
+    1px 3px 0 #cbbd9f,
+    2px 5px 0 #fdf6e6,
+    3px 8px 0 #cbbd9f,
+    4px 14px 16px #0b173073;
+}
+
+.solved summary::-webkit-details-marker {
+  display: none;
+}
+
+.solved i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--r-6);
+  background: #b5372f;
+  color: var(--card);
+  transform: rotate(-8deg);
+}
+
+.solved i svg {
+  width: 18px;
+}
+
+.solved .cards {
+  margin-top: var(--s-32);
+}
+
+.solved .card {
+  background: #e9dfca;
+}
+
+.source {
+  max-width: 70ch;
+  font-size: var(--t-caption);
+  opacity: 0.75;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+@media (max-width: 760px) {
+  .place {
+    gap: var(--s-20);
+  }
+
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 0;
+  }
+
+  .head h1 {
+    font-size: var(--t-title-m);
+  }
+
+  .parts {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+
+  .parts button {
+    font-size: var(--t-caption);
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-14);
+  }
+}

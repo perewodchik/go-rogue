@@ -1,0 +1,55 @@
+/* stylelint-disable color-no-hex -- стол это рисунок: синяя ткань от района не зависит */
+.desk {
+  --cloth-blue: #2c466e;
+  --on-cloth: #fff8ea;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 900px);
+  align-content: start;
+  justify-content: center;
+  gap: var(--s-40);
+  padding: var(--s-40) var(--s-24) 72px;
+  overflow: clip;
+  border-radius: var(--r-28);
+  background: var(--cloth-blue);
+  color: var(--on-cloth);
+}
+
+/* Во весь экран: рисунок начинается под меню. */
+.desk.whole {
+  min-height: calc(100% + var(--top));
+  margin-top: calc(-1 * var(--top));
+  padding-top: calc(var(--top) + var(--s-32));
+  border-radius: 0;
+}
+
+/* Рисунок стола. Кончается плавно: дальше та же ткань. */
+.desk::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(100%, 1344px);
+  aspect-ratio: 16 / 9;
+  background: var(--art) 0 0 / 100% auto no-repeat;
+  transform: translateX(-50%);
+  mask: linear-gradient(black 91%, transparent);
+}
+
+.desk > * {
+  position: relative;
+}
+
+@media (max-width: 760px) {
+  .desk {
+    gap: var(--s-40);
+    padding: var(--s-28) var(--s-14) var(--s-40);
+    border-radius: var(--r-20);
+  }
+
+  .desk::before {
+    left: 64%;
+    width: 820px;
+  }
+}

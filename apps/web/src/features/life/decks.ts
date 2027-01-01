@@ -11,7 +11,11 @@ const PART = 30
 
 const solve = ({ book, n }: LifeProblem) => open({ kind: 'life', book, problem: n })
 
-function partsOf(book: LifeBookId) {
+/** Цвет сборника: шапка карточки и заливка закладок. */
+export const DECK_COLORS: Record<LifeBookId, string> = { senseis: '#b04455', cho: '#2f7a68' }
+
+/** Части сборника: у каждой своя закладка. */
+export function partsOf(book: LifeBookId) {
   const [first, ...others] = sets[book]
   if (others.length) return sets[book].map((problems) => ({ problems, ...rangeOf(problems) }))
   return Array.from({ length: Math.ceil(first!.length / PART) }, (_, i) => {
@@ -27,6 +31,7 @@ function deckOf(state: Saved, book: LifeBookId) {
   const { heading, about } = bookWords(book)
   return {
     id: book,
+    color: DECK_COLORS[book],
     title: heading,
     about,
     done: solvedIn(state, all),

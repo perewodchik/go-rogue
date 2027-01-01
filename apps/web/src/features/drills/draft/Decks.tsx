@@ -7,6 +7,7 @@ import styles from './Decks.module.css'
 
 export interface Deck {
   id: string
+  color: string
   title: string
   about: string
   done: number
@@ -18,8 +19,6 @@ export interface Deck {
   openList(): void
   parts: { a: number; b: number; done: number; of: number; solve(): void }[]
 }
-/** Цвет сборника: шапка карточки и заливка закладок. */
-const COLORS: Record<string, string> = { senseis: '#b04455', cho: '#2f7a68' }
 
 export const Decks = ({ decks }: { decks: Deck[] }) => (
   <ul className={styles['decks']}>
@@ -31,16 +30,16 @@ export const Decks = ({ decks }: { decks: Deck[] }) => (
 
 function DeckPlace(deck: Deck) {
   const { t } = useI18n()
-  const { id, title, done, of, isOver, parts } = deck
+  const { color, title, done, of, isOver, parts } = deck
   return (
-    <li className={styles['deck']} style={{ '--deck': COLORS[id] } as CSSProperties}>
+    <li className={styles['deck']} style={{ '--deck': color } as CSSProperties}>
       <TopCard {...deck} />
       <div className={styles['words']}>
         <h3>{title}</h3>
         <p>{t('Решено {k} из {n}', { k: done, n: of })}</p>
         {!isOver && <Button onClick={deck.solveNext}>{done ? t('Продолжить') : t('Начать')}</Button>}
         <button type="button" className={styles['list']} onClick={deck.openList}>
-          {t('Открыть список')}
+          {t('Открыть сборник')}
         </button>
       </div>
       <div className={styles['parts']}>
@@ -49,7 +48,7 @@ function DeckPlace(deck: Deck) {
             key={part.a}
             type="button"
             title={t('Решено {k} из {n}', { k: part.done, n: part.of })}
-            aria-label={t('Задачи {a}–{b}', part)}
+            aria-label={t('Задачи {a}–{b}', { a: part.a, b: part.b })}
             style={{ '--full': `${(part.done / part.of) * 100}%` } as CSSProperties}
             onClick={part.solve}
           >

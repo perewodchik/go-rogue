@@ -18,7 +18,7 @@ for (const name of ['Начать разминку', /^Сеть/, /^Две сл�
     await expect(new Table(page).board).toBeVisible()
   })
 
-test('сборник: продолжить с нерешённой, перейти к сотне, открыть список', async ({ open }) => {
+test('сборник: продолжить с нерешённой, перейти к сотне, открыть целиком', async ({ open }) => {
   const page = await open({
     hash: HASH,
     state: { ...state, read: { ...state.read, 'life/1': 1, 'life/2': 1 } },
@@ -28,13 +28,35 @@ test('сборник: продолжить с нерешённой, перейт
     .filter({ has: page.getByRole('heading', { name: 'Жизнь и смерть' }) })
   await expect(cho.getByText(/^Решено 2 из/)).toBeVisible()
   await expect(cho.getByRole('button', { name: /^3 / })).toBeVisible()
-  await cho.getByRole('button', { name: 'Открыть список' }).click()
+  await cho.getByRole('button', { name: 'Открыть сборник' }).click()
   await expect(page).toHaveURL(/drills\/life/)
   await page.goBack()
   await cho.getByRole('button', { name: 'Задачи 201–300' }).click()
   await expect(new Table(page).board).toBeVisible()
   await expect(page.getByText(/20\d/).first()).toBeVisible()
 })
+
+for (const width of [1280, 375])
+  test(`сборник разложен карточками: закладка, решённые, задача, ${width}`, async ({ open }) => {
+    const read = Object.fromEntries(Array.from({ length: 7 }, (_, i) => [`life/${i + 1}`, 1]))
+    const page = await open({ hash: HASH, state: { ...state, read: { ...state.read, ...read } } })
+    await page.setViewportSize({ width, height: 800 })
+    const button = (name: string | RegExp) => main(page).getByRole('button', { name })
+    await button('Открыть на весь экран').click()
+    await button('Открыть сборник').nth(1).click()
+    // Первой лежит задача, на которой остановились, решённые убраны в стопку.
+    await expect(button(/^Задача \d/).first()).toHaveAccessibleName(/^Задача 8\./)
+    await main(page)
+      .getByText(/^Решённые задачи/)
+      .click()
+    await expect(button(/^Задача 1\./)).toBeVisible()
+    await button('Показать ещё').click()
+    await button('Задачи 201–300').click()
+    await expect(button('Задачи 201–300')).toHaveAttribute('aria-current', 'true')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+    await button(/^Задача 201\./).click()
+    await expect(new Table(page).board).toBeVisible()
+  })
 
 test('закрытая тема записана в тетради, но не нажимается', async ({ open }) => {
   const page = await open({ hash: HASH, state })

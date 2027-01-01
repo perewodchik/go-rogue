@@ -1226,5 +1226,8 @@
   "Трудные ещё раз встретятся в повторении.": "The hard ones will come back in review.",
   "Темы этих задач. Нажмите, чтобы открыть страницу учебника.": "The topics of these problems. Press one to open its manual page.",
   "Верный пункт обведён.": "The right point is circled.",
-  "Знания": "Knowledge"
+  "Знания": "Knowledge",
+  "Открыть сборник": "Open the collection",
+  "Решённые задачи: {n}": "Solved problems: {n}",
+  "Остальные номера пропущены: ответ пока не проверен или решения нет.": "The other numbers are missing: the answer hasn’t been verified yet or there is no solution."
 }
