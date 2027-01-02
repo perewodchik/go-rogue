@@ -55,6 +55,7 @@ function mixThing(state: Saved): MainThing | null {
   if (!fresh.length) return null
   return {
     title: t('Разминка: {n} задача|Разминка: {n} задачи|Разминка: {n} задач', { n: fresh.length }),
+    text: t('Вперемешку, из пройденных уроков.'),
     label: t('Начать разминку'),
     start: { kind: 'mix', items: fresh },
     picture: firstOf(fresh),

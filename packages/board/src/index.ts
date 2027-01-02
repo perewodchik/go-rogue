@@ -12,6 +12,7 @@ export type { Bowls, Scene, SceneContext, SceneDef, SceneSettings } from './scen
 export { BoardCanvas, type BoardCanvasProps } from './react/BoardCanvas.tsx'
 export { MiniBoard } from './react/MiniBoard.tsx'
 export { BoardArt } from './react/art/BoardArt.tsx'
+export { BowlArt } from './react/art/BowlArt.tsx'
 export { CornerArt } from './react/art/CornerArt.tsx'
 export { StripArt } from './react/art/StripArt.tsx'
 export type { Figure } from './react/art/Stones.tsx'

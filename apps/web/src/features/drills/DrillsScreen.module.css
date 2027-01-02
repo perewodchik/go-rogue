@@ -21,14 +21,6 @@
   width: 100%;
 }
 
-/* Разминка: слева доска, справа слова. */
-.main {
-  display: grid;
-  grid-template-columns: 340px minmax(0, 1fr);
-  align-items: center;
-  gap: var(--s-32) var(--s-40);
-}
-
 .words {
   display: grid;
   justify-items: start;
@@ -37,18 +29,18 @@
 
 .words > div {
   display: flex;
-  color: var(--ink);
   flex-wrap: wrap;
   gap: var(--s-12);
 }
 
 .words h1 {
-  font-size: var(--t-title-xl);
+  font-size: var(--t-title-l);
   text-wrap: balance;
 }
 
 .words p {
   max-width: 34ch;
+  text-wrap: balance;
 }
 
 /* Позиции */
@@ -86,30 +78,14 @@
   }
 }
 
-@media (max-width: 980px) {
-  .main {
-    grid-template-columns: 320px minmax(0, 1fr);
-    gap: var(--s-24) var(--s-28);
-  }
-}
-
 @media (max-width: 760px) {
-  .main {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-  }
-
-  .main > .board {
-    width: 270px;
+  .seated {
+    width: 210px;
   }
 
   .words {
     justify-items: center;
     text-align: center;
-  }
-
-  .words h1 {
-    font-size: var(--t-title-l);
   }
 
   .words > div {

@@ -1,9 +1,9 @@
 // Практика: вид сверху, как за партией, фон из темы.
-// Доски здесь только там, где за них садятся. Сборники это стопки карточек, темы на листках.
+// Сверху стол ученика с разминкой, ниже сборники, темы и позиции в своих карточках, края общие.
 import { BoardArt } from '@tropa/board'
 import { positions } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Button, Icon } from '@tropa/ui'
+import { Button, Card, cx, Icon } from '@tropa/ui'
 import { useState } from 'react'
 import { getSaved, isDone, lessonOfPosition, type Saved } from '../../model/index.ts'
 import { go, open } from '../../nav/index.ts'
@@ -12,6 +12,7 @@ import { pictureOfPlay } from './picture.ts'
 import { type Deck, Decks } from './Decks.tsx'
 import { PracticeDesk } from './PracticeDesk.tsx'
 import styles from './DrillsScreen.module.css'
+import { StudyTable } from './StudyTable.tsx'
 import { Topics } from './Topics.tsx'
 
 /** decks: сборники задач. Их собирает app. */
@@ -22,25 +23,24 @@ export function DrillsScreen({ decks }: { decks(state: Saved): Deck[] }) {
   const [main] = useState(() => chooseMain(state))
   const games = positions.flatMap((_, index) => (isDone(state, lessonOfPosition(index)!) ? [index] : []))
   return (
-    <PracticeDesk>
-      <section className={styles['main']}>
-        <FirstBoard main={main} />
+    <PracticeDesk wide>
+      <StudyTable board={<FirstBoard main={main} />}>
         <WarmUp main={main} />
-      </section>
-      <section>
+      </StudyTable>
+      <Card>
         <h2 className={styles['title']}>{t('Сборники задач')}</h2>
         <Decks decks={decks(state)} />
-      </section>
+      </Card>
       <Topics state={state} />
       {games.length > 0 && (
-        <section>
+        <Card>
           <h2 className={styles['title']}>{t('Доиграть позицию')}</h2>
           <ul className={styles['games']}>
             {games.map((index) => (
               <Game key={index} index={index} isWon={isDone(state, `pos-${index}`)} />
             ))}
           </ul>
-        </section>
+        </Card>
       )}
     </PracticeDesk>
   )
@@ -50,7 +50,13 @@ const begin = ({ start }: MainThing) => (start ? open(start) : go({ screen: 'tra
 
 /** Главная доска стола: на ней уже стоит первая задача. Сесть за неё можно и нажав на саму доску. */
 const FirstBoard = ({ main }: { main: MainThing }) => (
-  <button type="button" className={styles['board']} tabIndex={-1} aria-hidden onClick={() => begin(main)}>
+  <button
+    type="button"
+    className={cx(styles['board'], styles['seated'])}
+    tabIndex={-1}
+    aria-hidden
+    onClick={() => begin(main)}
+  >
     <BoardArt position={main.picture ?? { size: 9, black: [], white: [] }} />
   </button>
 )

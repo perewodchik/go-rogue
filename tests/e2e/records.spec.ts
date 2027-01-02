@@ -118,6 +118,8 @@ test('Л-16 невозможный ход из записи встаёт на д
   const page = await device(browser, 'me/games')
   await page.locator('input[type=file]').setInputFiles(upload(ODD_SGF))
   const table = new Table(page)
+  // Клавиша раньше стола ушла бы в пустоту.
+  await expect(table.sheet.getByText(/^Ход \d из 5$/)).toBeVisible()
   await page.keyboard.press('End')
   await expect(table.sheet.getByText('Ход 5 из 5')).toBeVisible()
   await table.button('Готово').click()

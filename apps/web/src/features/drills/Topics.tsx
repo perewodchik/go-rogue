@@ -1,8 +1,8 @@
-// Темы на листках: листок на раздел, в углу его картинка, ниже темы и сколько решено.
+// Темы одной карточкой: столбец на раздел, у заголовка его картинка, ниже темы и сколько решено.
 import { type Cropped, MiniBoard } from '@tropa/board'
 import { type Topic, topicGroups, topics } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Icon } from '@tropa/ui'
+import { Card, Icon } from '@tropa/ui'
 import { type Saved, skillOf } from '../../model/index.ts'
 import { open } from '../../nav/index.ts'
 import page from './DrillsScreen.module.css'
@@ -28,14 +28,14 @@ export function Topics({ state }: { state: Saved }) {
   const { t } = useI18n()
   if (!topics.some((topic) => skillOf(state, topic).tasks.length)) return null
   return (
-    <section aria-label={t('По темам')}>
+    <Card aria-label={t('По темам')}>
       <h2 className={page['title']}>{t('По темам')}</h2>
       <ul className={styles['sheets']}>
         {topicGroups.map(({ id, title }) => (
           <li key={id}>
             <header>
               <h3>{t(title)}</h3>
-              <MiniBoard position={PICTURES[id]!} size={132} />
+              <MiniBoard position={PICTURES[id]!} size={96} />
             </header>
             {topics
               .filter(({ group }) => group === id)
@@ -45,7 +45,7 @@ export function Topics({ state }: { state: Saved }) {
           </li>
         ))}
       </ul>
-    </section>
+    </Card>
   )
 }
 

@@ -1,8 +1,8 @@
-/* stylelint-disable color-no-hex -- белое на цветной обложке, остальное из темы */
+/* Сборник это плашка: слева книжка, справа название и сколько решено. */
 .decks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-40);
+  gap: var(--s-20) var(--s-40);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -11,51 +11,25 @@
 .deck {
   position: relative;
   display: grid;
-  grid-template-columns: 224px minmax(0, 1fr);
-  gap: var(--s-28);
-}
-
-.card {
-  display: block;
-  overflow: hidden;
-  border-radius: var(--r-12);
-  background: var(--paper);
-  color: var(--ink);
-  text-align: left;
-  transform: rotate(-2deg);
-  transition: transform var(--time-hover);
-}
-
-.deck + .deck .card {
-  transform: rotate(1.5deg);
-}
-
-.card span {
-  display: flex;
+  grid-template-columns: 138px minmax(0, 1fr);
   align-items: center;
-  min-height: 42px;
-  padding: var(--s-6) var(--s-16);
-  background: var(--deck);
-  color: #ffffff;
-  font: 800 var(--t-ui) / 1.2 var(--font-display);
+  gap: var(--s-28);
+  padding: var(--s-20) var(--s-28) var(--s-14);
+  border-radius: var(--r-16);
+  background: var(--paper2);
 }
 
-.card svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  padding: var(--s-16);
+.deck > svg {
+  transition: transform var(--time-hover);
 }
 
 .words {
   display: grid;
-  align-content: center;
-  gap: var(--s-12);
+  gap: var(--s-8);
 }
 
 .words h3 {
-  font: 800 var(--t-title-m) / 1.12 var(--font-display);
-  text-wrap: balance;
+  font: 800 var(--t-title-s) / 1.15 var(--font-display);
 }
 
 .words button {
@@ -70,11 +44,12 @@
   position: absolute;
   inset: 0;
   z-index: var(--z-content);
-  border-radius: var(--r-12);
+  border-radius: var(--r-16);
 }
 
 .words p {
   color: var(--soft);
+  font-size: var(--t-small);
   font-weight: 700;
 }
 
@@ -86,45 +61,29 @@
 
 .parts i {
   flex: 1;
-  max-width: 64px;
   height: 6px;
   border-radius: var(--r-6);
   background: linear-gradient(
     90deg,
     var(--ok) var(--full),
-    color-mix(in srgb, var(--ink) 16%, transparent) var(--full)
+    color-mix(in srgb, var(--ink) 18%, transparent) var(--full)
   );
 }
 
 @media (hover: hover) {
-  .deck:hover .card {
-    transform: translateY(-4px) rotate(0);
-  }
-}
-
-@media (max-width: 980px) {
-  .decks {
-    grid-template-columns: minmax(0, 1fr);
+  .deck:hover > svg {
+    transform: translateY(-4px) rotate(-1.5deg);
   }
 }
 
 @media (max-width: 760px) {
+  .decks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .deck {
-    grid-template-columns: 176px minmax(0, 1fr);
+    grid-template-columns: 112px minmax(0, 1fr);
     gap: var(--s-20);
-  }
-
-  .card span {
-    min-height: 36px;
-    padding-inline: var(--s-12);
-    font-size: var(--t-small);
-  }
-
-  .card svg {
-    padding: var(--s-10);
-  }
-
-  .words h3 {
-    font-size: var(--t-title-s);
+    padding: var(--s-16) var(--s-16) var(--s-10);
   }
 }

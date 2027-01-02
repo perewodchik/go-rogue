@@ -1,0 +1,93 @@
+/* stylelint-disable color-no-hex -- торец стола деревянный при любой теме */
+.table {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-40);
+  overflow: hidden;
+  padding: var(--s-32) var(--s-40) var(--s-28) 56px;
+  border-bottom: 12px solid #a8733a;
+  border-radius: var(--r-28);
+  background: color-mix(in srgb, var(--paper), var(--ground2) 55%);
+  box-shadow: var(--rest-7);
+}
+
+.table > * {
+  position: relative;
+}
+
+.table > .stitches {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-under);
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 3;
+  opacity: 0.1;
+}
+
+/* Чаша соперника наверху, своя под рукой. */
+.seat {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 310px) 124px;
+  justify-content: end;
+  gap: var(--s-28);
+}
+
+/* Тень чаши нарисована на холсте и занимает место вокруг неё. */
+.seat canvas {
+  width: 186px;
+  height: 186px;
+  margin: calc(-1 * var(--s-32));
+  filter: var(--board-filter, none);
+}
+
+.seat canvas:last-child {
+  align-self: end;
+}
+
+@media (max-width: 1239px) {
+  .table {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+    padding-inline: var(--s-32);
+  }
+
+  .seat {
+    grid-template-columns: 90px minmax(0, 250px) 90px;
+    gap: var(--s-20);
+  }
+
+  .seat canvas {
+    width: 135px;
+    height: 135px;
+    margin: calc(-1 * var(--s-20));
+  }
+}
+
+@media (max-width: 760px) {
+  .table {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-20);
+    padding: var(--s-28) var(--s-16) var(--s-24);
+  }
+
+  /* Чаши по бокам доски, наполовину за краем стола. */
+  .seat {
+    grid-template-columns: 130px 210px 130px;
+    justify-content: center;
+    gap: 0;
+    order: -1;
+    margin-inline: calc(-1 * var(--s-16));
+  }
+
+  .seat canvas {
+    width: 130px;
+    height: 130px;
+    margin: calc(-1 * var(--s-12)) 0;
+  }
+}

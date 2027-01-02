@@ -8,8 +8,18 @@
   color: var(--ink);
 }
 
+/* Карточки страницы держат одну сетку: общие края и общий промежуток. */
+.wide {
+  grid-template-columns: minmax(0, 1240px);
+  gap: var(--s-24);
+}
+
 @media (max-width: 760px) {
   .desk {
     padding: var(--s-32) var(--s-14) var(--s-40);
+  }
+
+  .wide {
+    gap: var(--s-16);
   }
 }

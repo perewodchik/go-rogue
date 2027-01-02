@@ -1,0 +1,11 @@
+.book {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: var(--board-filter, brightness(1)) drop-shadow(0 6px 6px var(--shade));
+}
+
+.book text {
+  font-family: var(--font-display);
+  font-weight: 800;
+}

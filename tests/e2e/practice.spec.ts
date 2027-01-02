@@ -31,15 +31,15 @@ const skipping = {
 }
 const problem = (page: Page, n: number) => page.getByText(`Задача ${n}`, { exact: true })
 
-test('сборник: нажимается целиком, и название, и стопка', async ({ open }) => {
+test('сборник: нажимается целиком, и название, и книжка', async ({ open }) => {
   const page = await open({ hash: HASH, state: skipping })
   const cho = main(page)
     .getByRole('listitem')
     .filter({ has: page.getByRole('heading', { name: 'Жизнь и смерть' }), hasText: 'Решено' })
   await expect(cho.getByText(/^Решено 48 из/)).toBeVisible()
   await expect(cho.getByRole('button')).toHaveCount(1)
-  // По рисунку карточки, а не по кнопке.
-  await cho.click({ position: { x: 90, y: 150 } })
+  // По рисунку книжки, а не по кнопке.
+  await cho.click({ position: { x: 60, y: 70 } })
   await expect(page).toHaveURL(/#drills\/life$/)
 })
 
