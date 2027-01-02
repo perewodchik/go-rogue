@@ -375,7 +375,7 @@
   "Остался {n} камень|Осталось {n} камня|Осталось {n} камней": "{n} stone left|{n} stones left",
   "Доска чистая": "Board cleared",
   "Верно. Теперь можно считать.": "Right. Now you can count.",
-  "Урок пройден": "Lesson done",
+  "Урок пройден. Теперь вы знаете": "Lesson done. Now you know",
   "Этот шаг вы уже решили.": "You have already solved this step.",
   "Пройти заново": "Repeat the lesson",
   "Урок повторён": "Lesson replayed",

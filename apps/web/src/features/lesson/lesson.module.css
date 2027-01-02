@@ -282,3 +282,29 @@
   font-size: var(--t-small);
   line-height: 1.4;
 }
+
+/* Приём урока на куске доски во всю ширину листа. */
+.learned {
+  overflow: hidden;
+  border-radius: var(--r-16);
+  filter: var(--board-filter, none);
+}
+
+.learned svg {
+  display: block;
+  width: 100%;
+}
+
+/* Низкое окно: картинка ниже, приём остаётся посередине. */
+@media (max-height: 800px) {
+  .learned svg {
+    height: 150px;
+  }
+}
+
+/* Лист под доской: приём стоит на ней самой. */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .learned {
+    display: none;
+  }
+}

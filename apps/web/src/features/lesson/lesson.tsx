@@ -20,10 +20,12 @@ import {
 } from '../../model/index.ts'
 import { close, markFresh, open } from '../../nav/index.ts'
 import { type Desk, nextLabel } from '../../table/index.ts'
+import { LearnedPicture } from './LearnedPicture.tsx'
 import { CountedTopic } from './NamedTopic.tsx'
 import { runSteps } from './run-steps.ts'
 import { SourceNote } from './SourceNote.tsx'
 import { lessonPage, type Step } from './teaching.ts'
+import { type Technique, techniqueOf } from './technique.ts'
 import { withDot } from './texts.ts'
 
 /** Урок тропы, занятие курса, где тему разбирают подробно, и слова кнопки. */
@@ -56,7 +58,8 @@ export async function teachLesson(desk: Desk, stop: RouteStep): Promise<void> {
   await runSteps(steps, { desk, mentor: teacher, lesson, lessonNumber: number }, () => {
     // К шагам вернулись и снова дошли до конца: урок засчитан один раз.
     end ??= finishLesson(desk, stop)
-    return showEnding(desk, stop, { ...end, topic, count: steps.length, number })
+    const technique = techniqueOf(steps)
+    return showEnding(desk, stop, { ...end, topic, count: steps.length, number, technique })
   })
 }
 
@@ -75,21 +78,32 @@ function finishLesson(desk: Desk, stop: RouteStep): Ending {
   return { fresh, next: fresh ? currentStep(getSaved()) : route[route.indexOf(stop) + 1] }
 }
 
+/** Лист под доской, картинке в нём тесно: приём показывает сама доска. */
+const UNDER_BOARD = '(max-width: 760px), (max-aspect-ratio: 1/1)'
+function layTechnique({ table }: Desk, { position, move, isAnswer }: Technique): void {
+  table.lay(position)
+  if (move && isAnswer) table.marks([{ point: move, kind: 'good' }])
+}
+
 interface EndingProps extends Ending {
   topic: Topic | undefined
   count: number
   number: number
+  technique: Technique | null
 }
 async function showEnding(desk: Desk, stop: RouteStep, props: EndingProps): Promise<void> {
-  const { fresh, next, topic, count, number } = props
+  const { fresh, next, topic, count, number, technique } = props
   const { t } = i18n.now
   const lesson = findLesson(stop.id)!
   const course = COURSES[stop.id]
+  if (technique && matchMedia(UNDER_BOARD).matches) layTechnique(desk, technique)
   const answer = await desk.ask({
     mentor: { who: stop.district.teacher },
     // Все шаги пройдены, по делениям к ним возвращаются, а справа остаётся номер урока.
     steps: { at: count, count, number },
-    title: fresh ? t('Урок пройден') : t('Урок повторён'),
+    picture: technique && <LearnedPicture technique={technique} />,
+    title: fresh ? t('Урок пройден. Теперь вы знаете') : t('Урок повторён'),
+    learned: t(lesson.title),
     body: withDot(t(lesson.skill)),
     foot:
       topic || lesson.sources.length

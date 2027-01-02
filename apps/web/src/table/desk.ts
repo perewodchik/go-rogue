@@ -23,7 +23,11 @@ export interface SheetContent {
   warning?: string
   /** Рядом с учителем: камень с номером урока. */
   top?: ReactNode
+  /** Картинка над заголовком. */
+  picture?: ReactNode
   title?: string
+  /** Чему научились: крупно, а заголовок над ним мелкий и с галочкой. */
+  learned?: string
   body?: string
   note?: string
   tone?: 'ok' | 'bad'

@@ -204,3 +204,15 @@ test('Замечание 54: подсветку территории выклю�
   await expect(page.getByRole('checkbox', { name: 'Стук камней' })).toBeVisible()
   await expect(page.getByRole('checkbox', { name: 'Подсветка территории' })).toHaveCount(0)
 })
+
+test('итог урока: приём на куске доски, а на телефоне на самой доске', async ({ open }) => {
+  const page = await startStep(open, '1.09')
+  const { sheet } = new Table(page)
+  await passSteps(new Table(page), '1.09', 0)
+  await expect(sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()
+  await expect(sheet.getByText('Тигриная пасть и бамбук')).toBeVisible()
+  const picture = sheet.locator('svg[viewBox="0 0 360 200"]')
+  await expect(picture).toBeVisible()
+  await page.setViewportSize({ width: 375, height: 812 })
+  await expect(picture).toBeHidden()
+})

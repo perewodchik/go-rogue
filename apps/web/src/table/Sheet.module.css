@@ -130,6 +130,31 @@
   gap: var(--s-10);
 }
 
+.learned {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.learned h2,
+.say .learned h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--s-6);
+  color: color-mix(in srgb, var(--ok), var(--ink) 35%);
+  font: 800 var(--t-small) / 1.3 var(--font-text);
+}
+
+.learned svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.learned strong {
+  font: 800 var(--t-title-m) / 1.15 var(--font-display);
+  text-wrap: balance;
+}
+
 .say > p {
   text-wrap: pretty;
 }
@@ -279,6 +304,10 @@
   }
 
   .say h2 {
+    font-size: var(--t-title-s);
+  }
+
+  .learned strong {
     font-size: var(--t-title-s);
   }
 

@@ -62,17 +62,28 @@ export function Act({
   )
 }
 
-function Words({ warning, title, body, note, tone }: SheetContent) {
+function Words({ warning, title, learned, body, note, tone }: SheetContent) {
   if (!title && !body && !note) return null
   return (
     <div className={styles['say']}>
       {warning && <strong className={styles['warning']}>{warning}</strong>}
-      {title && <h2>{title}</h2>}
+      {title && (learned ? <Learned title={title} learned={learned} /> : <h2>{title}</h2>)}
       {body && <p>{body}</p>}
       {note && (tone ? <Verdict tone={tone}>{note}</Verdict> : <NoteBox>{note}</NoteBox>)}
     </div>
   )
 }
+
+/** Итог урока: мелко, что он пройден, и крупно, о чём он был. */
+const Learned = ({ title, learned }: { title: string; learned: string }) => (
+  <div className={styles['learned']}>
+    <h2>
+      <Icon name="tick" />
+      {title}
+    </h2>
+    <strong>{learned}</strong>
+  </div>
+)
 
 /** «Верно.» или «Верно!» в начале ответа: коротким заголовком, пояснение под ним. */
 const LEAD = /^([^.!。！]{1,16}[.!。！])\s*(.*)$/s
@@ -220,6 +231,7 @@ export function DeskSheet({ desk, pair }: { desk: Desk; pair?: boolean }) {
       ) : (
         who
       )}
+      {content.picture}
       <Words {...content} />
       {act && (
         <Act stone={stone} shakes={shakes}>
