@@ -31,7 +31,7 @@ npm run -s remarks
 ## 3. Исправить
 
 - Повторить каждую ошибку на том же размере окна, найти причину, исправить, на поведение добавить сценарий в `tests/e2e`.
-- Проверить: `npm run check`, `npx vitest run`, `npm run build:cloud`, `npx playwright test`. Сравнить падения с прежними.
+- Проверить: `npm run check`, `npx vitest run`, `npm run build:cloud`, `npm run build:file` (на нём `launch.spec`), `npx playwright test`. Сравнить падения с прежними.
 - Проверки живого сайта в «Людей» не попадают: браузер под Playwright сайт узнаёт сам, любой другой открывать с `?quiet`.
 
 ## 4. Выложить и отметить

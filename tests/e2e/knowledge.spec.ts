@@ -33,14 +33,17 @@ test('пройденное занятие это поставленный кам
   await expect(main(page).locator('[data-done]')).toHaveCount(1)
 })
 
-for (const lang of ['ru', 'en', 'zh'])
-  test(`на телефоне названия не вылезают за обложку, страница не шире экрана, ${lang}`, async ({ open }) => {
-    const page = await open({ hash: HASH, lang })
-    await page.setViewportSize({ width: 375, height: 740 })
-    await expect(main(page).locator('li a')).toHaveCount(9)
-    const wide = await main(page)
-      .locator('li a b')
-      .evaluateAll((names) => names.filter((name) => name.scrollWidth > name.clientWidth).length)
-    expect(wide).toBe(0)
-    expect(await main(page).evaluate((page) => page.scrollWidth)).toBe(375)
-  })
+test.describe('на телефоне', () => {
+  // Телефон настоящий: полоса прокрутки у него места не занимает.
+  test.use({ viewport: { width: 375, height: 740 }, hasTouch: true, isMobile: true })
+  for (const lang of ['ru', 'en', 'zh'])
+    test(`названия не вылезают за обложку, страница не шире экрана, ${lang}`, async ({ open }) => {
+      const page = await open({ hash: HASH, lang })
+      await expect(main(page).locator('li a')).toHaveCount(9)
+      const wide = await main(page)
+        .locator('li a b')
+        .evaluateAll((names) => names.filter((name) => name.scrollWidth > name.clientWidth).length)
+      expect(wide).toBe(0)
+      expect(await main(page).evaluate((page) => page.scrollWidth)).toBe(375)
+    })
+})

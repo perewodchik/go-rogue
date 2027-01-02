@@ -28,7 +28,11 @@ test('ветку пропустить не предлагают: дорогу о
   await page.setViewportSize({ width: 390, height: 844 })
   await next(page).click()
   await expect(main(page).getByRole('dialog').getByRole('button')).toHaveText(['Решать'])
-  await main(page).locator('[data-step="0.03"]').getByRole('button').click()
+  // Верх следующего камня под карточкой, нажимают на видимый низ.
+  await main(page)
+    .locator('[data-step="0.03"]')
+    .getByRole('button')
+    .click({ position: { x: 34, y: 60 } })
   await expect(main(page).getByRole('dialog').getByRole('button', { name: 'Начать урок' })).toBeVisible()
 })
 

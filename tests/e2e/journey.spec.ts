@@ -145,6 +145,8 @@ test('гость учится и листает книгу, хозяин по к
 
   // Замечание гостя со всеми подробностями и ключ для скрипта.
   const writer = await visit(browser, 'drills')
+  // F2 до первой отрисовки пропадает.
+  await expect(writer.getByRole('button', { name: 'Замечание' })).toBeVisible()
   await writer.keyboard.press('F2')
   await writer.getByRole('button', { name: 'Снять страницу' }).click()
   await expect(writer.getByText('Обведите место')).toBeVisible()

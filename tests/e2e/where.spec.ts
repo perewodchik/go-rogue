@@ -36,17 +36,20 @@ for (const [i, [id, list]] of Object.entries(WHERE).entries())
     await expect(page).toHaveURL(new RegExp(`course/${NEXT[i]}$`))
   })
 
-test('на телефоне варианты и «Попробовать ещё раз» стоят в одну строку', async ({ open }) => {
-  const page = await open({ hash: 'drills/course/where-key' })
-  await page.setViewportSize({ width: 375, height: 812 })
-  const { answers } = WHERE['where-key']![0]!
-  const wrong = answers.find(({ isGood }) => !isGood)!
-  await main(page)
-    .getByRole('button', { name: new RegExp(`^[A-D] ${wrong.point}$`) })
-    .click()
-  const all = main(page).getByRole('group', { name: 'Варианты ответа' }).getByRole('button')
-  await expect(all).toHaveCount(answers.length + 1)
-  const tops = await all.evaluateAll((list) => list.map((one) => Math.round(one.getBoundingClientRect().y)))
-  if (process.env.SHOTS) await page.screenshot({ path: '.work/shots/miss-phone.png' })
-  expect(new Set(tops).size).toBe(1)
+test.describe('на телефоне', () => {
+  // Телефон настоящий: полоса прокрутки у него места не занимает.
+  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true })
+  test('варианты и «Попробовать ещё раз» стоят в одну строку', async ({ open }) => {
+    const page = await open({ hash: 'drills/course/where-key' })
+    const { answers } = WHERE['where-key']![0]!
+    const wrong = answers.find(({ isGood }) => !isGood)!
+    await main(page)
+      .getByRole('button', { name: new RegExp(`^[A-D] ${wrong.point}$`) })
+      .click()
+    const all = main(page).getByRole('group', { name: 'Варианты ответа' }).getByRole('button')
+    await expect(all).toHaveCount(answers.length + 1)
+    const tops = await all.evaluateAll((list) => list.map((one) => Math.round(one.getBoundingClientRect().y)))
+    if (process.env.SHOTS) await page.screenshot({ path: '.work/shots/miss-phone.png' })
+    expect(new Set(tops).size).toBe(1)
+  })
 })
