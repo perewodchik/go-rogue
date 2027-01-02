@@ -31,6 +31,7 @@ test('185: у «Практики» фон темы, рисунка под ней
 test('186 и 187: камни, вывески и ворота на тропе своего цвета при любой схеме', async ({ open }) => {
   const colors = async (theme: string) => {
     const page = await open({ hash: 'trail/port', state: withScheme(theme) })
+    await expect(page.locator('section[style*="--own-accent"]').first()).toBeAttached()
     return page.evaluate(() => {
       const road = [...document.querySelectorAll<HTMLElement>('section')].find((one) =>
         one.style.getPropertyValue('--own-accent'),
