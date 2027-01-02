@@ -8,7 +8,7 @@ const personName = (id: string) => (Object.hasOwn(people, id) ? people[id as key
 
 const SCREENS: Record<string, string> = {
   trail: 'Тропа',
-  book: 'Книга',
+  book: 'Знания',
   drills: 'Практика',
   play: 'Партия',
   me: 'Аккаунт',
@@ -24,14 +24,17 @@ const SECTIONS: Record<string, string> = {
   settings: 'настройки',
   login: 'вход',
   join: 'регистрация',
-  manual: 'учебник',
+  manual: 'справочник',
   notes: 'записки',
+  course: 'курсы',
+  life: 'сборник',
 }
 
-/** Экран по адресу: «Книга, учебник, «Вам сказали «атари»». */
+/** Экран по адресу: «Знания, справочник, «Вам сказали «атари»». */
 export function placeWords(path: string): string {
   const [screen = '', first, second] = path.split('/').map(decodeURIComponent)
-  const name = SCREENS[screen] ?? (screen || 'Тропа')
+  // Курсы стоят в «Знаниях», адрес у них прежний.
+  const name = SCREENS[first === 'course' ? 'book' : screen] ?? (screen || 'Тропа')
   if (!first) return name
   if (screen === 'trail') return `${name}, ${districts.find(({ id }) => id === first)?.name ?? first}`
   const inside =

@@ -96,7 +96,11 @@ export class PageCopy {
       ![...element.querySelectorAll('*')].some((inner) => isNear(inner.getBoundingClientRect(), MARGIN))
     // Строчное (inline-flex) пустым не делаем: без текста внутри строка станет выше, и всё ниже съедет.
     if (!/^(inline|contents)/.test(display) && isFar()) {
-      copy.style.cssText += `;box-sizing:border-box;width:${px(box.width)};height:${px(box.height)};min-height:0;visibility:hidden`
+      // У повёрнутого рамка больше места, которое он занимает.
+      const { offsetWidth = box.width, offsetHeight = box.height } = element
+      const isTurned = Math.abs(box.height - offsetHeight) > 1 || Math.abs(box.width - offsetWidth) > 1
+      const [w, h] = isTurned ? [offsetWidth, offsetHeight] : [box.width, box.height]
+      copy.style.cssText += `;box-sizing:border-box;width:${px(w)};height:${px(h)};min-height:0;visibility:hidden`
       return true
     }
     if (box.width && isNear(box, 0) && !element.closest('[inert]')) this.seen.push({ element, box })
@@ -163,7 +167,7 @@ export class PageCopy {
     if (scrolled && canLift(element, scrolled)) {
       const name = this.mark(copy)
       this.rules.push(
-        `${name}{scrollbar-color:transparent transparent!important}${name}::before{content:"";display:block;margin-top:${px(-scrolled.y)}}`,
+        `${name}{scrollbar-color:transparent transparent!important}${name}::before{content:"";display:flow-root;margin-top:${px(-scrolled.y)}}`,
       )
       scrolled = null
     }

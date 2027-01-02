@@ -1,27 +1,18 @@
-// Черновик раздела «Знания»: комната с окном. В окне место, до которого дошли по тропе, на подоконнике
-// справочник и записки, ниже курсы.
-// Живёт во вкладке «Разработка». Понравится, займёт место «Книги».
+// Знания: полка со справочником и записками, ниже курсы.
 import { CornerArt } from '@tropa/board'
 import { manualIndex } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { cx, findTheme } from '@tropa/ui'
+import { cx } from '@tropa/ui'
 import { type CSSProperties, type ReactNode, useState } from 'react'
-import {
-  artUrl,
-  currentDistrict,
-  getSaved,
-  type Saved,
-  trailTheme,
-  useIsNight,
-} from '../../../model/index.ts'
+import { artUrl, getSaved, type Saved } from '../../../model/index.ts'
 import book from '../Book.module.css'
 import { type linkTo, toNote, toPage } from '../links.ts'
 import { collected, colorOf } from '../notes/collected.ts'
-import { ManualCover, NotesCover } from '../shelf/covers.tsx'
-import styles from './KnowledgeDraft.module.css'
+import { ManualCover, NotesCover } from './covers.tsx'
+import styles from './Knowledge.module.css'
 import { LOOKS } from './looks.ts'
 
-interface CourseInfo {
+export interface CourseInfo {
   id: string
   title: string
   about: string
@@ -30,36 +21,31 @@ interface CourseInfo {
   link: ReturnType<typeof linkTo>
 }
 /** courses: карточки курсов. Их собирает app. */
-export default function KnowledgeDraft({ courses }: { courses(state: Saved): CourseInfo[] }) {
+export function Knowledge({ courses }: { courses(state: Saved): CourseInfo[] }) {
   const { t } = useI18n()
   const [state] = useState(getSaved)
-  const district = currentDistrict(state)
-  const theme = trailTheme(district.id, useIsNight())
   return (
     <div className={styles['knowledge']}>
-      <h1 className={book['hidden']}>Знания</h1>
-      <section className={styles['view']} aria-label="Книги">
-        <div
-          className={styles['window']}
-          data-dusk={theme.dusk ? true : undefined}
-          style={{ '--dusk': theme.dusk, '--land': findTheme(district.id).colors.ground } as CSSProperties}
-        >
-          <img src={artUrl(district.picture)} alt="" />
-        </div>
-        <ul className={styles['sill']}>
+      <h1 className={book['hidden']}>{t('Знания')}</h1>
+      <section className={styles['shelf']} aria-label={t('Книги')}>
+        <img className={styles['lantern']} src={artUrl('p-lantern')} alt="" />
+        <ul>
           <Book
-            name="Справочник"
-            about="Приёмы, группы и план партии"
+            name={t('Справочник')}
+            about={t('Приёмы, группы и план партии')}
             cover={<ManualCover hasBookmark={!!manualIndex[state.book?.page ?? '']} />}
             link={toPage()}
           />
           <Book
             name={t('Записки')}
-            about="Истории и находки от соперников"
+            about={t('Истории и находки от соперников')}
             cover={<NotesCover slips={collected(state).slice(-12).map(colorOf)} />}
             link={toNote()}
             isLight
           />
+          <li className={styles['stones']} aria-hidden="true">
+            <img src={artUrl('p-stack')} alt="" />
+          </li>
           <li className={styles['cat']} aria-hidden="true">
             <img src={artUrl('p-cat')} alt="" />
           </li>

@@ -1,4 +1,4 @@
-// Общее у страницы учебника и памятки: заголовок, переход к следующей.
+// Общее у страницы справочника и памятки: заголовок, переход к следующей.
 import type { Manual, ManualPage } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { ButtonLink, cx, Icon } from '@tropa/ui'

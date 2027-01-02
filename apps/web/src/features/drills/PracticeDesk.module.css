@@ -8,19 +8,13 @@
   align-content: start;
   justify-content: center;
   gap: var(--s-40);
-  padding: var(--s-40) var(--s-24) 72px;
-  overflow: clip;
-  border-radius: var(--r-28);
-  background: var(--cloth-blue);
-  color: var(--on-cloth);
-}
-
-/* Во весь экран: рисунок начинается под меню. */
-.desk.whole {
+  /* Рисунок начинается под меню. */
   min-height: calc(100% + var(--top));
   margin-top: calc(-1 * var(--top));
-  padding-top: calc(var(--top) + var(--s-32));
-  border-radius: 0;
+  padding: calc(var(--top) + var(--s-32)) var(--s-24) 72px;
+  overflow: clip;
+  background: var(--cloth-blue);
+  color: var(--on-cloth);
 }
 
 /* Рисунок стола. Кончается плавно: дальше та же ткань. */
@@ -43,9 +37,7 @@
 
 @media (max-width: 760px) {
   .desk {
-    gap: var(--s-40);
-    padding: var(--s-28) var(--s-14) var(--s-40);
-    border-radius: var(--r-20);
+    padding: calc(var(--top) + var(--s-32)) var(--s-14) var(--s-40);
   }
 
   .desk::before {

@@ -15,10 +15,12 @@ const byNumber = <T extends { n: number }>(old: readonly T[], added: readonly T[
 
 const [from, to] = process.argv[2]!.split('-').map(Number) as [number, number]
 const LOG = '.work/cho-found2.jsonl'
+/** Составитель предупреждает, что эти не решаются: в книге опечатка. Перебор что-то находит, но это уже другая задача. */
+const MISPRINTS = [218, 533]
 const outcomes = (existsSync(LOG) ? readFileSync(LOG, 'utf8').trim().split('\n') : []).map((line) => JSON.parse(line) as Outcome)
 // Что уже в сборнике, не трогаем: часть ответов потом пересчитана. Заглушки меняем на найденное.
 const known = read<Source[]>(SOURCES)
-const isNew = (n: number) => n >= from && n <= to && !known.some((own) => own.n === n && !own.skip)
+const isNew = (n: number) => !MISPRINTS.includes(n) && n >= from && n <= to && !known.some((own) => own.n === n && !own.skip)
 const found = outcomes.flatMap((one) => ('source' in one && isNew(one.n) ? [one] : []))
 
 const sources = byNumber(known, found.map(({ source }) => source))

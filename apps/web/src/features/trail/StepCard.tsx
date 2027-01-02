@@ -17,7 +17,7 @@ export function StepCard(props: {
   frame: Frame
   action?: CardAction | null
   links?: CardAction[]
-  /** Учебник по теме шага: значок в углу. Непрочитанный зовёт цветом. */
+  /** Справочник по теме шага: значок в углу. Непрочитанный зовёт цветом. */
   book?: (CardAction & { isRead: boolean }) | undefined
   children: ReactNode
 }) {

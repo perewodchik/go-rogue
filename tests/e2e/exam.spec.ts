@@ -83,9 +83,9 @@ async function answerAll(page: Page, wrong: number): Promise<void> {
       await expect(onward).toBeEnabled({ timeout: 300 })
       await expect(sheet.getByText('Верно', { exact: false }).first()).toBeVisible({ timeout: 300 })
     }).toPass({ timeout: 15_000 })
-    // Тему называем, но в учебник посреди экзамена не зовём.
+    // Тему называем, но в справочник посреди экзамена не зовём.
     await expect(sheet.getByText('Тема', { exact: true })).toBeVisible()
-    await expect(sheet.getByRole('button', { name: 'Страница учебника' })).toHaveCount(0)
+    await expect(sheet.getByRole('button', { name: 'Страница справочника' })).toHaveCount(0)
     if (at === 11) await shot(page, 'theory')
     await onward.click()
   }

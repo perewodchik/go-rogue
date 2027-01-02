@@ -1,4 +1,4 @@
-// Листать учебник подряд: развороты главы, за последним следующая глава, перед первым прошлая.
+// Листать справочник подряд: развороты главы, за последним следующая глава, перед первым прошлая.
 import type { Manual, ManualPage } from '@tropa/content'
 import { go } from '../../../nav/index.ts'
 import type { Turn } from '../spread/turn.ts'

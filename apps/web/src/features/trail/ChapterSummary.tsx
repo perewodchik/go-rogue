@@ -31,7 +31,7 @@ const nameOf = (kind: ChapterRow['kind'], { t }: Translator): string =>
     exam: t('Экзамен'),
     games: t('Партии'),
     notes: t('Записки'),
-    pages: t('Учебник'),
+    pages: t('Справочник'),
     fix: t('Повторить ошибки'),
   })[kind]
 

@@ -1,4 +1,4 @@
-// Книга: разворот без прокрутки, выбор в оглавлении, статьи и сравнения, дорога на тропу.
+// Знания: разворот без прокрутки, выбор в оглавлении, статьи и сравнения, дорога на тропу.
 import type { Locator, Page } from '@playwright/test'
 import { findTheme } from '../../packages/ui/src/themes/index.ts'
 import { ALL_NOTES, edge, EMPTY, onLast, READER } from '../support/book.ts'
@@ -158,7 +158,7 @@ test('Замечания 22 и 92: на десктопе лишней кнопк
     await main(page).evaluate((node, y) => node.scrollTo(0, y), place)
     await expect.poll(top).toBe(place)
     await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))))
-    await button(page, 'Страница учебника').dispatchEvent('click')
+    await button(page, 'Страница справочника').dispatchEvent('click')
     await expect(back).toBeHidden()
   }
   await openPage(333)
@@ -169,7 +169,7 @@ test('Замечания 22 и 92: на десктопе лишней кнопк
   await expect.poll(top).toBe(333)
   await openPage(200)
   await menu.getByRole('button', { name: 'Практика' }).click()
-  await menu.getByRole('button', { name: 'Книга' }).click()
+  await menu.getByRole('button', { name: 'Знания' }).click()
   await expect(main(page).getByRole('link').first()).toBeVisible()
   await expect(back).toHaveCount(0)
 })
@@ -189,7 +189,7 @@ test('Телефон: в книге меню снизу нет, а дорога 
   await link(page, 'Оглавление').click()
   await expect(link(page, 'Оглавление')).toHaveCount(0)
   await expect(menu).toBeHidden()
-  await link(page, 'Полка').click()
+  await link(page, 'Знания').click()
   await expect(menu).toBeVisible()
   await page.evaluate(() => (location.hash = 'book/notes/1'))
   await expect(menu).toBeHidden()

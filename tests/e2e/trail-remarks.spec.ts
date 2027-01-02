@@ -19,7 +19,7 @@ test('29: после урока с веткой следующим зовёт е
 test('29: со страницы ветки уходим в книгу', async ({ open }) => {
   const page = await open({ state: before('goro') })
   await page.setViewportSize({ width: 1440, height: 900 })
-  await column(page).getByRole('button', { name: 'Открыть учебник' }).click()
+  await column(page).getByRole('button', { name: 'Открыть справочник' }).click()
   await expect(page).toHaveURL(/#book\/manual\/words/)
 })
 
@@ -105,7 +105,9 @@ test('стрелка к текущему шагу видна, только ко�
   const page = await open({ state: before('0.12') })
   await page.setViewportSize({ width: 402, height: 780 })
   const stone = next(page)
-  const arrow = main(page).locator('button[title]:not([aria-label^="Учебник"])').filter({ hasNotText: /./ })
+  const arrow = main(page)
+    .locator('button[title]:not([aria-label^="Справочник"])')
+    .filter({ hasNotText: /./ })
   const scroll = (y: number) => main(page).evaluate((node, to) => node.scrollTo(0, to), y)
   const turned = () => arrow.locator('svg').evaluate((icon) => getComputedStyle(icon).transform)
   await expect(stone).toBeVisible()
@@ -186,7 +188,7 @@ test('камень с задачами: ошибка возвращает зад
   await expect(count(1, 5).locator('[data-solved]')).toHaveCount(4)
   await passStep(table, shownTask(stone.tasks[0]!, 15), CORNER)
   await expect(table.sheet.getByRole('heading', { name: 'Все задачи решены' })).toBeVisible()
-  // Решил всё: сколько раз ошибся, не считаем, а темы ведут в учебник.
+  // Решил всё: сколько раз ошибся, не считаем, а темы ведут в справочник.
   await expect(table.sheet).not.toContainText('С первого раза')
   await expect(table.sheet).toContainText('Темы этих задач')
   await expect(table.button('На тропу')).toHaveCount(0)
@@ -197,14 +199,14 @@ test('камень с задачами: ошибка возвращает зад
   await expect(main(page).locator('[data-step="0.05"][data-now]')).toHaveCount(1)
 })
 
-test('статья урока: кружочек у камня открывает карточку, а учебник из неё запоминает чтение', async ({
+test('статья урока: кружочек у камня открывает карточку, а справочник из неё запоминает чтение', async ({
   open,
 }) => {
   const page = await open({ state: before('0.05') })
   await expect(main(page).locator('[data-step="0.05"]').getByRole('button')).toHaveCount(1)
-  await main(page).getByRole('button', { name: 'Учебник: Дыхания' }).click()
+  await main(page).getByRole('button', { name: 'Справочник: Дыхания' }).click()
   const card = main(page).getByRole('dialog')
   await expect(card.getByRole('button', { name: 'Повторить' })).toBeVisible()
-  await card.getByRole('button', { name: 'Страница учебника', exact: true }).click()
+  await card.getByRole('button', { name: 'Страница справочника', exact: true }).click()
   await expect(page).toHaveURL(/#book\/manual\/breath/)
 })

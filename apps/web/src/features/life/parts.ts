@@ -1,6 +1,6 @@
-// Сборник частями по сто номеров, в каждой части четыре секции по двадцать пять.
+// Сборник частями по сто номеров, как в книге, в каждой части четыре секции по двадцать пять.
 import type { LifeBookId, LifeProblem } from '@tropa/content'
-import { sets, slotsOf } from './sets.ts'
+import { slotsOf } from './sets.ts'
 
 const PART = 100
 const SECTION = 25
@@ -23,7 +23,7 @@ const chunk = <T>(list: readonly T[], size: number): T[][] =>
   Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, (i + 1) * size))
 
 const cut = (book: LifeBookId): readonly Part[] =>
-  chunk(sets[book].flatMap(slotsOf), PART).map((slots, i) => {
+  chunk(slotsOf(book), PART).map((slots, i) => {
     const sections = chunk(slots, SECTION).map((own) => ({
       ...{ a: own[0]!.n, b: own.at(-1)!.n, slots: own },
       problems: own.flatMap(({ problem }) => problem ?? []),

@@ -72,7 +72,7 @@ const steps = {
   passed: drawn(20, 4, path('M4 11l4 4 8-9')),
 }
 
-/** Страница учебника. */
+/** Страница справочника. */
 const reading = {
   numbers: drawn(24, 2.4, <circle cx={12} cy={12} r={8.5} />, path('M10.5 9.5l2-1.2v7.4')),
   tick: drawn(24, 3.4, path('M5.5 12.5l4.3 4.3L18.5 8')),
@@ -233,7 +233,7 @@ export const iconGroups: Record<string, readonly (keyof typeof shapes)[]> = {
   'Стрелки и ход по списку': names(arrows),
   'Разделы меню': names(sections),
   'Шаги тропы': names(steps),
-  'Страница учебника': names(reading),
+  'Страница справочника': names(reading),
   'За столом и в аккаунте': names(tools),
   'Партия с человеком': names(game),
   'Окно разбора': names(study),

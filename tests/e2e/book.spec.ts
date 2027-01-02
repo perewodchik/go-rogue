@@ -1,4 +1,4 @@
-// Книга: полка, записки, учебник, доска с ходами.
+// Книги в «Знаниях»: записки, справочник, доска с ходами.
 import type { Page } from '@playwright/test'
 import { ALL_NOTES, edge, EMPTY, numberOf, onLast, PICTURED, READER } from '../support/book.ts'
 import { expect, test } from '../support/fixtures.ts'
@@ -11,15 +11,6 @@ const link = (page: Page, name: string | RegExp) => main(page).getByRole('link',
 const bar = (page: Page) => main(page).getByRole('group', { name: 'Ходы на доске' }).first()
 /** Левая страница разворота, её номер в книге. */
 const number = (page: Page) => main(page).locator('[data-number]').first()
-
-test('К-1 полка: сколько собрано и прочитано', async ({ open }) => {
-  const page = await open({ hash: 'book', state: READER })
-  await expect(main(page).getByText('Собрано 7 записок')).toBeVisible()
-  await expect(main(page).getByText('6 ещё не прочитаны')).toBeVisible()
-  await expect(main(page).getByText('Прочитано 2 из 59 страниц')).toBeVisible()
-  await link(page, 'Записки').click()
-  await expect(page).toHaveURL(/#book\/notes$/)
-})
 
 test('К-2 чего нет в записках, видно по главам: у кого осталось и куда ещё не дошли', async ({ open }) => {
   const page = await open({ hash: 'book/notes', state: EMPTY })
@@ -67,7 +58,7 @@ test('К-3 источник записки спрятан, пока его не 
   expect((await savedIn(page))['read']).toHaveProperty([PICTURED.title])
 })
 
-test('К-4 страница учебника занимает разворот, из неё есть дорога к следующей', async ({ open }) => {
+test('К-4 страница справочника занимает разворот, из неё есть дорога к следующей', async ({ open }) => {
   const page = await open({ hash: 'book/manual/ladder', state: READER })
   await page.setViewportSize({ width: 1481, height: 866 })
   await expect(main(page).getByRole('article').getByRole('link', { name: 'Оглавление' })).toHaveCount(0)
@@ -126,11 +117,9 @@ test('К-6 стрелки листают ходы всех досок разво
 
 test('Замечание 43: ходы идут, только когда попросили, пауза их останавливает', async ({ open }) => {
   await test.step('движение включено', async () => {
-    const page = await open({ hash: 'book', state: READER })
+    const page = await open({ hash: 'book/manual', state: READER })
     await page.emulateMedia({ reducedMotion: 'no-preference' })
-    await link(page, /^Закладка:/)
-      .last()
-      .click()
+    await page.evaluate(() => (location.hash = 'book/manual/ladder'))
     // Раньше показ начинался сам через секунду.
     await page.waitForTimeout(1800)
     await expect(bar(page).getByText('3 хода')).toBeVisible()
@@ -178,13 +167,15 @@ test('К-7 закрытое задание говорит, где откроет
   await expect(main(page).getByRole('button', { name: /^Урок «/ })).toHaveCount(0)
 })
 
-test('К-8 закладка: полка предлагает последнюю книгу и страницу', async ({ open }) => {
-  const page = await open({ hash: 'book/manual/net', state: EMPTY })
-  const name = await main(page).getByRole('heading', { level: 1 }).innerText()
+test('К-8 начатый справочник стоит на полке с закладкой', async ({ open }) => {
+  const page = await open({ hash: 'book', state: EMPTY })
+  const bookmark = link(page, 'Справочник').locator('svg path[fill="var(--accent)"]')
+  await expect(link(page, 'Справочник')).toBeVisible()
+  await expect(bookmark).toHaveCount(0)
+  await page.evaluate(() => (location.hash = 'book/manual/net'))
   await link(page, 'Оглавление').click()
-  await link(page, 'Полка').click()
-  await link(page, `Закладка: «${name}»`).click()
-  await expect(page).toHaveURL(/#book\/manual\/net$/)
+  await link(page, 'Знания').click()
+  await expect(bookmark).toHaveCount(1)
 })
 
 test('К-9 страница прочитана, когда дошли до последнего шага', async ({ open }) => {
@@ -221,12 +212,12 @@ test('П-8 с итога партии записка открывается в �
 })
 const notes = (saved: Record<string, unknown>) => saved['notes'] as string[]
 
-test('У-7 с итога урока на страницу учебника', async ({ open }) => {
+test('У-7 с итога урока на страницу справочника', async ({ open }) => {
   const page = await startStep(open, '0.02')
   const table = new Table(page)
   await passSteps(table, '0.02', 0)
   await expect(table.sheet.getByText(/^Решено \d из \d$/)).toBeVisible()
-  await table.button('Страница учебника').click()
+  await table.button('Страница справочника').click()
   await expect(page).toHaveURL(/#book\/manual\/breath$/)
   await expect(main(page).getByRole('heading', { level: 1 })).toBeVisible()
 })

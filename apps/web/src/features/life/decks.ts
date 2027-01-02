@@ -10,8 +10,7 @@ import { bookWords } from './words.ts'
 /** Цвет сборника: полоса сверху карточки. */
 const COLORS: Record<LifeBookId, string> = { senseis: '#b04455', cho: '#2f7a68' }
 
-export const solveLife = ({ book, n }: LifeProblem) =>
-  open({ kind: 'life', book, problem: n, inSections: true })
+export const solveLife = ({ book, n }: LifeProblem) => open({ kind: 'life', book, problem: n })
 
 function deckOf(state: Saved, book: LifeBookId) {
   const all = lifeBooks[book]

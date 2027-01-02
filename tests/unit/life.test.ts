@@ -47,7 +47,7 @@ function walk(
 }
 
 /** В первых двух сотнях задач с этими номерами пока нет: в сборнике на их месте заглушка. */
-const GAPS = [63, 85, 101, 102, 104, 123, 149, 151, 165]
+const GAPS = [101, 102, 104, 149, 151, 165]
 
 test('Чо Чикун: номера как в книге', () => {
   const numbers = Array.from({ length: 200 }, (_, i) => i + 1)
@@ -60,6 +60,8 @@ test('Чо Чикун: номера как в книге', () => {
 
 test('Sensei’s Library: номера подряд, у каждой задачи своя позиция и страница', () => {
   const own = lifeBooks.senseis
+  // Решённое хранится под постоянным ключом, номер на экране это место по сложности.
+  expect(own.map(({ key }) => key!).sort((a, b) => a - b)).toEqual(own.map((_, i) => i + 1))
   expect(own.map(({ n }) => n)).toEqual(own.map((_, i) => i + 1))
   expect(new Set(own.map(({ black, white }) => `${black.join()}/${white.join()}`)).size).toBe(own.length)
   for (const { source } of own) expect(source).toMatch(/^https:\/\/senseis\.xmp\.net\/\?/)

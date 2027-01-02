@@ -1,16 +1,17 @@
-// Задачи подряд. Стрелками у номера ходят в любую сторону, а когда решена вся сотня или секция, её итог.
+// Задачи подряд. Стрелками у номера ходят в любую сторону, а когда решена вся секция, её итог.
 import { type LifeProblem, loadLifeAnswers } from '@tropa/content'
 import { i18n } from '@tropa/i18n'
 import { getSaved } from '../../model/index.ts'
 import { close } from '../../nav/index.ts'
 import type { Desk } from '../../table/index.ts'
 import { ProblemNumber } from './Corner.tsx'
-import type { Counting } from './counting.ts'
+import { doneTitle } from './counting.ts'
+import { sectionOf, see } from './parts.ts'
 import { Progress } from './SetProgress.tsx'
 import { isSolved, lifeAfter, markSolved, nextLife } from './sets.ts'
 import { LifeTable } from './solve.tsx'
 
-export async function solveSet(desk: Desk, first: LifeProblem, counting: Counting): Promise<void> {
+export async function solveSet(desk: Desk, first: LifeProblem): Promise<void> {
   const { t } = i18n.now
   const answers = await loadLifeAnswers(first.book)
   let problem = first
@@ -22,12 +23,12 @@ export async function solveSet(desk: Desk, first: LifeProblem, counting: Countin
       leave.abort()
     }
     const { book, n } = problem
-    const set = counting.setOf(problem)
-    counting.onOpen?.(problem)
+    const set = sectionOf(book, n).problems
+    see(book, n)
     const next = await desk.within(leave.signal, async () => {
       const table = new LifeTable(desk, problem, answers.get(n)!, {
         number: <ProblemNumber problem={problem} onPick={goTo} />,
-        foot: () => <Progress of={set} />,
+        foot: () => <Progress of={set} source={problem.source} />,
       })
       const answer = await table.solve()
       const isNew = table.isOwn && !isSolved(getSaved(), problem)
@@ -36,29 +37,28 @@ export async function solveSet(desk: Desk, first: LifeProblem, counting: Countin
       // Посмотрели решение: задача не засчитана, пока не повторят сами.
       const chosen = await table.tellSolved(
         answer,
-        isSetDone ? counting.doneWords(problem).button : t('Дальше'),
+        isSetDone ? t('Посмотреть итог') : t('Дальше'),
         table.isOwn ? undefined : t('Ещё раз'),
       )
       if (chosen === 'alt') return problem
-      if (isSetDone) return tellSet(desk, problem, counting)
+      if (isSetDone) return tellSet(desk, problem)
       return nextLife(getSaved(), book, n) ?? lifeAfter(problem)
     })
     problem = wanted ?? next ?? problem
   }
 }
 
-/** Порция решена: что дальше. */
-async function tellSet(desk: Desk, problem: LifeProblem, counting: Counting): Promise<LifeProblem> {
+/** Секция решена: что дальше. */
+async function tellSet(desk: Desk, problem: LifeProblem): Promise<LifeProblem> {
   const { t } = i18n.now
   const next = nextLife(getSaved(), problem.book, problem.n)
-  const { title, go } = counting.doneWords(problem)
   desk.cheer()
   await desk.ask({
     mentor: { who: 'enso' },
-    title,
+    title: doneTitle(problem),
     body: t('Все решили сами. Так держать.'),
     pinned: true,
-    go: next ? go : t('К списку задач'),
+    go: next ? t('Дальше') : t('К списку задач'),
     onward: true,
   })
   if (!next) {

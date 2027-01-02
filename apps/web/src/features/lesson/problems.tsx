@@ -60,7 +60,7 @@ export async function solveTopic(desk: Desk, id: string, refs: ExerciseRef[]): P
   markSolved(refs)
   const answer = await finish(desk, district, outcome, {
     foot: () => <CountedTopic topic={topic} />,
-    alt: i18n.now.t('Страница учебника'),
+    alt: i18n.now.t('Страница справочника'),
   })
   if (answer === 'alt') close(manualPage(topic))
 }

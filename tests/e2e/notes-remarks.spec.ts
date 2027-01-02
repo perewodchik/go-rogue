@@ -49,7 +49,7 @@ test('У тем в «Практике» и в профиле счёт решён
   const page = await open({ state: FAR, hash: 'drills' })
   await expect(
     main(page)
-      .getByRole('button', { name: /Решено \d+ из \d+/ })
+      .getByRole('button', { name: /^Атари/ })
       .first(),
   ).toBeVisible()
   const marks = main(page).getByRole('img', { name: /^Ступень/ })

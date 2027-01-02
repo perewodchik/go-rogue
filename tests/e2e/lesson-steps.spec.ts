@@ -60,7 +60,7 @@ test('на уроке ошибок не считаем: ни в итоге, ни
   expect(saved['skill']).toHaveProperty(['atari', 'ok', '0.02:3'])
 })
 
-test('Замечания 18 и 21: после урока его можно пройти заново, учебник не спорит с «Дальше»', async ({
+test('Замечания 18 и 21: после урока его можно пройти заново, справочник не спорит с «Дальше»', async ({
   open,
 }) => {
   // У урока с веткой вторая кнопка пропускает её, поэтому берём урок без ветки.
@@ -69,7 +69,7 @@ test('Замечания 18 и 21: после урока его можно пр�
   await passSteps(table, '0.03', 0)
   await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()
   const height = async (name: string | RegExp) => (await table.button(name).boundingBox())!.height
-  expect(await height('Страница учебника')).toBeLessThan(await height(/^Дальше: /))
+  expect(await height('Страница справочника')).toBeLessThan(await height(/^Дальше: /))
   await expect(table.button(/^Дальше: /).locator('svg')).toBeVisible()
   await table.button('Пройти заново').click()
   await expect(at(table, 1)).toBeVisible()
@@ -166,7 +166,7 @@ test.describe('Замечание 37: повторённый урок', () => {
   test('кнопка внизу одна, на ветку не зовёт', async ({ open }) => {
     const { table } = await again(open)
     await expect(table.button(/ветку|Задачи/)).toHaveCount(0)
-    await expect(table.button('Страница учебника')).toBeVisible()
+    await expect(table.button('Страница справочника')).toBeVisible()
   })
 })
 

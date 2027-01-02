@@ -1,64 +1,458 @@
-.life {
-  --page: 1160px;
+/* Все цвета из темы: лист меняется вместе с районом, общей схемой и ночью. */
+.sheet {
+  /* Решённое зелёное в любом районе: цвет района мог бы читаться как ошибка. */
+  --done-leaf: color-mix(in srgb, var(--ok) 15%, var(--paper2));
+  --rest-track: color-mix(in srgb, var(--ink) 14%, transparent);
 
   display: grid;
-  gap: var(--s-24);
+  grid-template:
+    'head sections' auto
+    'head cards' auto
+    'parts cards' 1fr / 212px minmax(0, 1fr);
+  gap: var(--s-10) var(--s-24);
+  /* Чуть выше обычного: двадцать пять карточек целиком на экране ноутбука. */
+  margin-top: calc(-1 * var(--s-16));
+  padding: var(--s-16) var(--s-20);
+  border-radius: var(--r-24);
+  background: var(--paper2);
+  color: var(--ink);
+  box-shadow: var(--rest-7);
 }
 
-.back {
-  display: inline-flex;
+/* Название и кнопки. */
+.head {
+  grid-area: head;
+  display: grid;
+  align-content: start;
+}
+
+.head a {
+  display: flex;
   align-items: center;
-  justify-self: start;
-  gap: var(--s-4);
-  min-height: 44px;
-  margin: 0 0 calc(-1 * var(--s-12)) calc(-1 * var(--s-8));
-  padding: var(--s-4) var(--s-14) var(--s-4) var(--s-6);
-  border-radius: var(--r-12);
+  gap: var(--s-6);
+  min-height: 32px;
   color: var(--soft);
-  font-weight: 800;
+  font-size: var(--t-small);
+  font-weight: 700;
   text-decoration: none;
 }
 
-.back svg {
-  flex: none;
-  width: 20px;
-  height: 20px;
+.head a svg {
+  width: 16px;
+  height: 16px;
 }
 
-.back:hover {
-  background: var(--ground2);
-  color: var(--ink);
+.head h1 {
+  margin-top: var(--s-12);
+  font-size: var(--t-title-m);
+  line-height: 1.12;
+  text-wrap: balance;
 }
 
-.life > .top {
-  padding: var(--s-24) var(--s-40) var(--s-28);
-}
-
-.top h1 {
-  font-size: var(--t-title-xl);
-}
-
-.top h1 + p {
-  max-width: 72ch;
-  margin: var(--s-8) 0 0;
-}
-
-.life > .source {
-  margin: 0;
+.head p {
+  margin-top: var(--s-6);
   color: var(--soft);
   font-size: var(--t-small);
+  font-weight: 700;
 }
 
+.head div {
+  display: grid;
+  gap: var(--s-12);
+  margin-top: var(--s-16);
+}
+
+.head button {
+  width: 100%;
+  padding-inline: var(--s-8);
+  white-space: nowrap;
+}
+
+/* Вторая кнопка тише первой. */
+.head div button + button {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Чьи задачи. Откуда позиции и чем проверены ответы, говорит подсказка. */
+.author {
+  justify-self: start;
+  margin-top: var(--s-4);
+  font-size: var(--t-ui);
+  font-weight: 700;
+  text-align: left;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.head .author {
+  width: auto;
+  padding: 0;
+}
+
+/* Части: номер и четыре деления, по одному на секцию. */
+.parts {
+  grid-area: parts;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: var(--s-8);
+  margin-top: var(--s-12);
+}
+
+.parts h2 {
+  grid-column: 1 / -1;
+  font: 800 var(--t-ui) / 1.2 var(--font-display);
+}
+
+.parts button {
+  --edge: 1px;
+
+  display: grid;
+  align-content: center;
+  gap: var(--s-8);
+  min-height: 62px;
+  padding: calc(var(--s-8) - var(--edge)) calc(var(--s-10) - var(--edge));
+  border: var(--edge) solid var(--line);
+  border-radius: var(--r-12);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+}
+
+.parts b {
+  font: 800 var(--t-title-s) / 1 var(--font-display);
+}
+
+.parts span {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+.parts i,
+.sections i {
+  height: 5px;
+  border-radius: var(--r-6);
+  background: linear-gradient(90deg, var(--ok) var(--full), var(--rest-track) var(--full));
+}
+
+.parts .whole {
+  background: var(--done-leaf);
+}
+
+.parts [aria-current] i,
+.sections [aria-current] i {
+  background: linear-gradient(
+    90deg,
+    var(--cloth-ink) var(--full),
+    color-mix(in srgb, var(--cloth-ink) 32%, transparent) var(--full)
+  );
+}
+
+/* Секции открытой части. */
+.sections {
+  grid-area: sections;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-8);
+}
+
+.sections button {
+  --edge: 1px;
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  align-items: center;
+  gap: var(--s-6);
+  min-height: 50px;
+  padding: calc(var(--s-6) - var(--edge)) calc(var(--s-12) - var(--edge));
+  border: var(--edge) solid var(--line);
+  border-radius: var(--r-12);
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+}
+
+.sections b {
+  font: 800 var(--t-ui) / 1.2 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sections span {
+  font-size: var(--t-caption);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+}
+
+.sections svg {
+  display: block;
+  color: var(--ok);
+  width: 18px;
+  height: 18px;
+}
+
+.sections [aria-current] svg {
+  color: inherit;
+}
+
+.sections i {
+  grid-column: 1 / -1;
+}
+
+/* Тёмная заливка на глаз крупнее светлой, поэтому она не доходит до края на два пикселя. */
+.parts button[aria-current],
+.sections button[aria-current] {
+  --edge: 2px;
+
+  border-color: transparent;
+  border-radius: calc(var(--r-12) + var(--edge));
+  background: var(--cloth) padding-box;
+  color: var(--cloth-ink);
+}
+
+/* Карточки: пять на пять. */
+.cards {
+  grid-area: cards;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-content: start;
+  gap: var(--s-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card,
+.gap {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+  width: 100%;
+  height: 100%;
+  padding: var(--s-6) var(--s-8) var(--s-8);
+  border-radius: var(--r-12);
+  color: var(--ink);
+  text-align: left;
+}
+
+.card {
+  background: var(--paper);
+  transition: transform var(--time-hover);
+  /* Тень мягкая, без полоски снизу: так у всех карточек. */
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    var(--rest-1);
+}
+
+.card b,
+.gap b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 800 var(--t-caption) / 1.2 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.card b svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Кадр у всех один: девять линий на шесть с половиной, пустая седьмая уходит за край. */
+.card > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 94 / 66;
+}
+
+/* Решённая вдавлена в лист и позеленела. */
+.done {
+  background: var(--done-leaf);
+  color: color-mix(in srgb, var(--ok) 60%, var(--ink));
+  box-shadow: none;
+}
+
+.done > svg {
+  opacity: 0.5;
+}
+
+/* Отсюда продолжать: рамка цвета кнопки «Продолжить». */
+.next {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+/* Номер без задачи. */
+.gap {
+  color: color-mix(in srgb, var(--ink) 50%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* Пояснение у надписи. */
+.hint {
+  position: relative;
+  cursor: help;
+}
+
+.hint > span {
+  position: absolute;
+  top: calc(100% + var(--s-6));
+  left: 0;
+  z-index: var(--z-raised);
+  width: 240px;
+  padding: var(--s-12) var(--s-14);
+  border-radius: var(--r-12);
+  background: var(--ink);
+  color: var(--paper2);
+  font: 500 var(--t-small) / 1.35 var(--font-text);
+  white-space: normal;
+  box-shadow: var(--rest-7);
+}
+
+.gap > span {
+  top: 32px;
+}
+
+/* У правого края подсказка растёт влево. */
+.cards li:nth-child(5n) .gap > span,
+.cards li:nth-child(5n + 4) .gap > span {
+  right: 0;
+  left: auto;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-3px);
+  }
+
+  .parts button:not([aria-current]):hover,
+  .sections button:not([aria-current]):hover {
+    border-color: var(--cloth);
+    box-shadow: inset 0 0 0 1px var(--cloth);
+  }
+}
+
+/* Узкий планшет: счёт под номерами, чтобы номера не рвались. */
+@media (max-width: 980px) {
+  .sheet {
+    grid-template-columns: 184px minmax(0, 1fr);
+    column-gap: var(--s-16);
+  }
+
+  .sections button {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+}
+
+/* Телефон: всё по порядку сверху вниз, лист от края до края. */
 @media (max-width: 760px) {
-  .life {
-    gap: var(--s-16);
+  .sheet {
+    grid-template: 'head' 'parts' 'sections' 'cards' / minmax(0, 1fr);
+    gap: var(--s-10);
+    margin: 0 calc(-1 * var(--s-8));
+    padding: var(--s-12);
   }
 
-  .life > .top {
-    padding: var(--s-16) var(--s-20) var(--s-20);
+  .head {
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
   }
 
-  .top h1 {
-    font-size: var(--t-title-m);
+  .head a,
+  .head div {
+    grid-column: 1 / -1;
+  }
+
+  .head h1 {
+    margin-top: 0;
+    font-size: var(--t-title-s);
+  }
+
+  .head p {
+    margin-top: 0;
+  }
+
+  .head div {
+    display: flex;
+    gap: var(--s-8);
+    margin-top: var(--s-12);
+  }
+
+  .head div button + button {
+    flex: none;
+    width: auto;
+    padding-inline: var(--s-12);
+  }
+
+  .parts {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: var(--s-4);
+    margin-top: var(--s-4);
+  }
+
+  .parts h2 {
+    display: none;
+  }
+
+  .parts button {
+    gap: var(--s-6);
+    min-height: 48px;
+    padding: calc(var(--s-6) - var(--edge)) calc(var(--s-4) - var(--edge));
+  }
+
+  .parts b {
+    font-size: var(--t-body);
+  }
+
+  .sections {
+    gap: var(--s-4);
+  }
+
+  .sections button {
+    justify-items: center;
+    min-height: 56px;
+    padding: calc(var(--s-6) - var(--edge));
+  }
+
+  .sections b {
+    font-size: var(--t-caption);
+  }
+
+  .sections i {
+    width: 100%;
+  }
+
+  .cards {
+    gap: var(--s-6);
+  }
+
+  .card,
+  .gap {
+    gap: var(--s-2);
+    padding: var(--s-4);
+  }
+
+  .card b svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .author > span {
+    right: 0;
+    left: auto;
+  }
+
+  .gap > span {
+    width: 200px;
   }
 }

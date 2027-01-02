@@ -1,4 +1,4 @@
-// Книга в разных состояниях: полка, записки, учебник. С них начинаются снимки и сценарии.
+// Книга в разных состояниях: полка, записки, справочник. С них начинаются снимки и сценарии.
 import { expect, type Page } from '@playwright/test'
 import { notes } from '../../packages/content/src/index.ts'
 import { progressAt } from './states.ts'
@@ -8,7 +8,7 @@ const titles = (upTo: number) => written.filter(({ stage }) => stage <= upTo).ma
 const base = { ...progressAt(24, 7), notes: [], read: {} }
 
 export const EMPTY = { ...base, ...progressAt(3, 7), notes: [], read: {} }
-/** Записки первой главы, одна прочитана, и закладка в учебнике. */
+/** Записки первой главы, одна прочитана, и закладка в справочнике. */
 export const READER = {
   ...base,
   notes: titles(0),

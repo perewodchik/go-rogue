@@ -26,7 +26,7 @@ test('полотно видит только разработчик: с ?debug=0
   await expect(entry(page)).toHaveAttribute('aria-current', 'page')
 
   await page.goto(`${site}?debug=0#dev`)
-  await expect(page.getByRole('button', { name: 'Книга' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Знания' })).toBeVisible()
   await expect(entry(page)).toHaveCount(0)
   await expect(page.getByRole('tab', { name: 'Дизайн' })).toHaveCount(0)
 })
@@ -50,7 +50,7 @@ test('район красит всё приложение, пока открыт
   await expect.poll(() => cloth(page)).not.toBe(before)
   await page.getByRole('navigation', { name: 'Страницы каталога' }).getByText('Текст').click()
   await expect(page.getByRole('radio', { name: 'Салон' })).toHaveAttribute('aria-checked', 'true')
-  await page.getByRole('button', { name: 'Книга' }).click()
+  await page.getByRole('button', { name: 'Знания' }).click()
   await expect.poll(() => cloth(page)).toBe(before)
 })
 

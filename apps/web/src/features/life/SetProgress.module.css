@@ -4,6 +4,12 @@
   max-width: 460px;
 }
 
+.progress a {
+  justify-self: start;
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
 .progress b {
   font-size: var(--t-ui);
 }

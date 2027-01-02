@@ -24,7 +24,7 @@ function Told({ topic, brief, children }: ToldProps) {
   )
 }
 
-/** Какая это была тема. В учебник отсюда не зовём: уйдёшь посреди занятия, и начинай его заново. */
+/** Какая это была тема. В справочник отсюда не зовём: уйдёшь посреди занятия, и начинай его заново. */
 export const NamedTopic = ({ topic }: { topic: Topic }) => <Told topic={topic} brief />
 /** Тема занятия и сколько в ней решено. */
 export function CountedTopic({ topic, brief }: { topic: Topic; brief?: boolean }) {

@@ -1,4 +1,4 @@
-// Страницы учебника: номера через всю книгу.
+// Страницы справочника: номера через всю книгу.
 import type { Page } from '@playwright/test'
 import { edge, READER } from '../support/book.ts'
 import { expect, test } from '../support/fixtures.ts'

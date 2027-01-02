@@ -49,7 +49,7 @@ const bookRoute = (note?: Note): Route => ({
   place: { shelf: 'notes', ...(note && { at: String(numberOf(note)) }) },
 })
 
-/** Открывает записку или всю стену в «Книге». */
+/** Открывает записку или всю стену в «Знаниях». */
 export const openBookNote = (note?: Note) => turnTo(bookRoute(note))
 
 /** Открывает записку или всю стену в черновике. Адрес новый, а вкладка не открывается заново. */

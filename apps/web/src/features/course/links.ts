@@ -12,7 +12,7 @@ function linkTo(route: Route) {
     },
   }
 }
-export const toDrills = () => linkTo({ screen: 'drills' })
+export const toKnowledge = () => linkTo({ screen: 'book', place: { shelf: 'all' } })
 const courseRoute = (lesson?: string): Route => ({
   screen: 'drills',
   course: true,

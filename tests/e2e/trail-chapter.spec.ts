@@ -23,7 +23,7 @@ test('Сводка главы: свёрнута до процента, стро�
   await expect(summary(page)).toBeHidden()
   await percent(page).first().click()
   await summary(page)
-    .getByRole('button', { name: /^Учебник/ })
+    .getByRole('button', { name: /^Справочник/ })
     .click()
   await expect(page).toHaveURL(/#book\/manual\//)
 })

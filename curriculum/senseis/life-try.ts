@@ -5,9 +5,9 @@
 // — ответ Sensei's Library среди верных ходов перебора, и верных ходов не больше трёх;
 // — глубже и в области пошире верные ходы те же.
 import { coordsOf, type Point, pointAt } from '../../packages/go/src/index.ts'
-import { goodInWide, type Guess, guesses, isPlausible, REACH } from '../cho/guess.ts'
 import type { Goal } from '../cho/judge.ts'
-import { type Built, pack, type Packed, solve, type Tune } from '../cho/solve.ts'
+import { search } from '../cho/search.ts'
+import { pack, type Packed, type Tune } from '../cho/solve.ts'
 
 export interface Collected {
   id: string
@@ -36,13 +36,12 @@ export interface Found {
   good: Point[]
   answer: Packed
 }
-export type Outcome = { found: Found } | { id: string; why: string }
+export type Outcome = { found: Found } | { id: string; why: string; isFinal?: boolean }
 
 const split = (points: string) => points.split(' ').filter(Boolean)
 const LAST = 18
 /** Ниже этой строки перебор доску не видит. */
 const LOWEST = 11
-const MOST_GOOD = 3
 /** Ход чёрных, бой сверху слева: так лежит весь сборник. */
 export function place({ black, white, toMove, answers }: Collected): Placed | null {
   const [own, foe] = toMove === 'B' ? [split(black), split(white)] : [split(white), split(black)]
@@ -67,40 +66,17 @@ export function place({ black, white, toMove, answers }: Collected): Placed | nu
   return { ...placed, firsts: [...new Set(firsts)] }
 }
 
-const goodOf = ({ turns }: Built) =>
-  Object.keys(turns[0]!.moves).filter((move) => turns[0]!.moves[move]!.good)
-
-function check(id: string, stage: number, placed: Placed, guess: Guess): Found {
-  const { goal, stones } = guess
-  const source = { n: 0, goal, black: placed.black.join(' '), white: placed.white.join(' ') }
-  const tune: Tune = { stones: stones.join(' '), ...REACH }
-  const built = solve({ ...source, tune })
-  const good = goodOf(built)
-  if (good.length > MOST_GOOD || good.includes('else')) throw new Error('верных ходов много')
-  if (!placed.firsts.some((point) => good.includes(point))) throw new Error('ответ другой')
-  if (goodInWide(guess, placed, built.worth) !== good.sort().join()) throw new Error('неустойчиво')
-  const { black, white } = source
-  return { id, stage, goal, black, white, tune, good, answer: pack(built) }
-}
-
-export function attempt(problem: Collected): Outcome {
+/** note: куда записать, что уже выяснили, на случай если время выйдет. */
+export function attempt(problem: Collected, note?: (text: string) => void): Outcome {
   const { id, stage } = problem
   const placed = place(problem)
   if (!placed) return { id, why: 'не помещается' }
-  const reasons: string[] = []
   // В задачах на захват ловят и один камень.
-  const smallest = problem.topic.startsWith('жизнь') ? undefined : 1
-  for (const guess of guesses(placed, placed.firsts, smallest)) {
-    const name = `${guess.goal} ${guess.stones.length}`
-    if (!isPlausible(guess, placed, placed.firsts)) {
-      reasons.push(`${name}: не похоже`)
-      continue
-    }
-    try {
-      return { found: check(id, stage, placed, guess) }
-    } catch (error) {
-      reasons.push(`${name}: ${(error as Error).message}`)
-    }
-  }
-  return { id, why: reasons.join('; ') || 'никто не окружён' }
+  const isLife = /^(жизнь|классика)/.test(problem.topic)
+  const found = search({ setup: placed, firsts: placed.firsts, ...(!isLife && { smallest: 1 }), ...(note && { note }) })
+  if (typeof found === 'string') return { id, why: found, isFinal: !found.includes('трудно') }
+  const { goal, good, built } = found
+  const [black, white] = [placed.black.join(' '), placed.white.join(' ')]
+  const tune = { stones: goal === 'kill' ? white : black, ...found.tune }
+  return { found: { id, stage, goal, black, white, tune, good, answer: pack(built) } }
 }

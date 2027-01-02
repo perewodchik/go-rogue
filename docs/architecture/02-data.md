@@ -76,13 +76,13 @@ interface SavedState {
 | Адрес | Экран |
 |---|---|
 | `/`, `/trail`, `/trail/<район>` | Тропа |
-| `/book` | Полка |
+| `/book` | «Знания»: полка и курсы |
 | `/book/notes`, `/book/notes/<n>`, `/book/notes/c<глава>` | Записки |
 | `/book/manual`, `/book/manual/c<часть>`, `/book/manual/<страница>` | Учебник |
 | `/drills` | Задачи |
 | `/drills/course`, `/drills/course/<занятие>` | Курс «Первые 20 ходов»: оглавление и занятие. Пройденное лежит в `read` под ключом `course/<занятие>` |
 | `/drills/life` | Сборник Чо Чикуна «Жизнь и смерть». Какие сотни свёрнуты, помнит браузер: `tropa.life.open`. Решённое лежит в `read`: `life/<номер>`. Посмотрели решение: ключ не пишется |
-| `/drills/life/senseis` | Сборник «Убить или спасти» из Sensei's Library. Решённое: `life-sl/<номер>`. Номера записаны в `curriculum/senseis/life-picked.json`, менять их нельзя |
+| `/drills/life/senseis` | Сборник «Убить или спасти» из Sensei's Library. Решённое: `life-sl/<ключ>`. Ключ это место задачи в `curriculum/senseis/life-picked.json`, менять порядок там нельзя. Номер на экране другой: он по сложности |
 | `/play`, `/play/friend`, `/play/live`, `/play/fox` | Играть |
 | `/dev`, `/dev/design/<страница>`, `/dev/bots` | Разработка: каталог дизайн-системы и турнир ботов. Без отладки ведёт на тропу. Сюда же ведёт прежний `/play/bots` |
 | `/me`, `/me/games`, `/me/games/<вид>`, `/me/skills`, `/me/studio`, `/me/settings` | Аккаунт. Прежний адрес мастерской `#studio` ведёт в `/me/studio` |

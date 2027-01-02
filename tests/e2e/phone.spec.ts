@@ -36,9 +36,9 @@ for (const size of PHONES) {
 
     await page.goto(`${server.url}#book`)
     const main = page.getByRole('main')
-    await expect(main.getByRole('link', { name: 'Учебник' })).toBeVisible()
-    expect(await main.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeLessThanOrEqual(0)
-    await main.getByRole('link', { name: 'Учебник' }).click()
+    await expect(main.getByRole('link', { name: 'Справочник' })).toBeVisible()
+    expect(await main.evaluate((el) => el.scrollWidth - el.clientWidth)).toBe(0)
+    await main.getByRole('link', { name: 'Справочник' }).click()
     await expect(page).toHaveURL(/book\/manual/)
 
     await page.goto(`${server.url}#play`)

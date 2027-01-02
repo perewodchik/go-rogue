@@ -116,7 +116,7 @@ async function showEnding(desk: Desk, stop: RouteStep, props: EndingProps): Prom
         : undefined,
     links: [
       { choice: 'again', label: t('Пройти заново'), icon: 'again' },
-      ...(topic ? [{ choice: 'alt', label: t('Страница учебника'), icon: 'page' } as const] : []),
+      ...(topic ? [{ choice: 'alt', label: t('Страница справочника'), icon: 'page' } as const] : []),
       ...(course ? [{ choice: 'course', label: t(course[1]), icon: 'page' } as const] : []),
     ],
     go: next ? nextLabel(next) : t('На тропу'),

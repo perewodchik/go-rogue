@@ -70,7 +70,7 @@ async function showEnd(desk: Desk, who: District['teacher'], set: TaskSet, isCle
   const answer = await desk.ask({
     mentor: { who },
     title: isClean ? t('Всё с первого раза') : t('Все задачи решены'),
-    body: t('Темы этих задач. Нажмите, чтобы открыть страницу учебника.'),
+    body: t('Темы этих задач. Нажмите, чтобы открыть страницу справочника.'),
     foot: (choose) => <TopicList topics={[...topics]} onRead={(id) => choose(`page:${id}`)} />,
     pinned: true,
     go: next ? nextLabel(next) : t('На тропу'),

@@ -60,12 +60,12 @@ function whatFirst(state: Saved, step: RouteStep, { t }: Translator): string {
     n: between,
   })
 }
-/** У пройденного урока есть страница учебника. */
+/** У пройденного урока есть страница справочника. */
 function bookOf(state: Saved, step: RouteStep, { t }: Translator) {
   if (step.kind !== 'lesson' || !isDone(state, step.id)) return undefined
   const page = articleOf(step.id) ?? topicOfLesson(step.id)?.page
   if (!page || !manualIndex[page]) return undefined
   const isRead = !!state.read[`manual/${page}`]
-  const label = isRead ? t('Страница учебника, прочитана') : t('Страница учебника')
+  const label = isRead ? t('Страница справочника, прочитана') : t('Страница справочника')
   return { label, isRead, run: () => openPage(page) }
 }

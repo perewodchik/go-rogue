@@ -16,6 +16,8 @@ export interface LifeProblem {
   book: LifeBookId
   /** Номер в книге. */
   n: number
+  /** Постоянный номер, если n может смениться: под ним хранится решённое. */
+  key?: number
   goal: LifeGoal
   worth: LifeWorth
   /** swap: ключевой ход чёрных это и лучший ход белых. outside: ход снаружи. inside: ход внутрь. */

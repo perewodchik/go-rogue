@@ -14,7 +14,7 @@ import { examOf, isExamPassed } from './exam.ts'
 import type { Saved } from './saved/types.ts'
 import { branchStatus, findStep, isDone, notesAt, stepStatus, stepTitle } from './trail.ts'
 
-/** Куда вести: шаг дороги, остановка на ветке или страница учебника. */
+/** Куда вести: шаг дороги, остановка на ветке или страница справочника. */
 export type ChapterGoal = { title: string } & (
   { step: string } | { stop: BranchStop } | { page: string } | { mistakes: true }
 )

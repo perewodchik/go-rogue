@@ -106,7 +106,7 @@ test('Черновик записок в «Разработке» ведёт к 
   await expect(figures.nth(1)).toHaveAttribute('aria-pressed', 'true')
   await main(page).getByRole('button', { name: 'Все записки' }).click()
   await expect(main(page).getByRole('heading', { level: 1 })).toHaveText('Записки')
-  await main(page).getByRole('link', { name: 'Открыть в «Книге»' }).click()
+  await main(page).getByRole('link', { name: 'Открыть в «Знаниях»' }).click()
   await expect(page).toHaveURL(/#book\/notes/)
 })
 
@@ -184,9 +184,9 @@ test('Замечание 12: панель открывает записки вс
   expect((await saved(page)).notes).toBe(all - some)
 })
 
-test('Замечание 12: страницы учебника отмечаются прочитанными и забываются', async ({ open, page }) => {
+test('Замечание 12: страницы справочника отмечаются прочитанными и забываются', async ({ open, page }) => {
   const { panel, press } = await openBook(open, page)
-  await press('Прочитать весь учебник')
+  await press('Прочитать весь справочник')
   const all = (await saved(page)).read
   expect(all).toBeGreaterThan(20)
   await panel
@@ -194,6 +194,6 @@ test('Замечание 12: страницы учебника отмечают�
     .first()
     .click()
   expect((await saved(page)).read).toBeLessThan(all)
-  await press('Забыть весь учебник')
+  await press('Забыть весь справочник')
   expect((await saved(page)).read).toBe(0)
 })

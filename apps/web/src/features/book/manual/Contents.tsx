@@ -1,4 +1,4 @@
-// Оглавление учебника деревом. Слева части, раскрытая показывает главы, справа её вступление.
+// Оглавление справочника деревом. Слева части, раскрытая показывает главы, справа её вступление.
 import type { Manual, ManualPage, ManualPart } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { ButtonLink, cx, Icon } from '@tropa/ui'
@@ -111,10 +111,10 @@ function Bar({ read, all }: { read: number; all: number }) {
   return (
     <>
       <BackLink className={book['arrow']} {...toBook({ shelf: 'all' })}>
-        {t('Полка')}
+        {t('Знания')}
       </BackLink>
       <div className={book['title']}>
-        <h1 className={book['name']}>{t('Учебник')}</h1>
+        <h1 className={book['name']}>{t('Справочник')}</h1>
         <p className={book['where']}>
           {t('Прочитано {k} из {n} страницы|Прочитано {k} из {n} страниц|Прочитано {k} из {n} страниц', {
             k: read,

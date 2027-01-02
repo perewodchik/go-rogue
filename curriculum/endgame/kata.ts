@@ -40,7 +40,8 @@ export function start() {
     })
   })
   let last = 0
-  return ({ size, black, white }: Stones, first: Color, moves: Moves, visits: number, komi = 0) =>
+  /** only: первым ходом только сюда. */
+  return ({ size, black, white }: Stones, first: Color, moves: Moves, visits: number, komi = 0, only?: readonly Point[]) =>
     new Promise<Seen>((done) => {
       const id = String(++last)
       waiting.set(id, done)
@@ -50,6 +51,7 @@ export function start() {
         moves: moves.map(([color, point]) => [color, gtpOf(point, size)]),
         rules: 'japanese',
         ...{ maxVisits: visits, includeOwnership: true },
+        ...(only && { allowMoves: [{ player: first, moves: only.map((point) => gtpOf(point, size)), untilDepth: 1 }] }),
       })}\n`)
     })
 }

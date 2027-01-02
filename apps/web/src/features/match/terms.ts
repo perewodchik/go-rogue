@@ -192,7 +192,7 @@ export function simSeat(
   }
 }
 
-/** Номер позиции из учебника: pos-3. */
+/** Номер позиции из справочника: pos-3. */
 export function positionIndex(id: string): number | null {
   const found = /^pos-(\d+)$/.exec(id)
   return found && Number(found[1])

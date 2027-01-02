@@ -1,4 +1,4 @@
-// Книга целиком: записки по районам и страницы учебника. Открыть, отметить и вернуть обратно.
+// Книга целиком: записки по районам и страницы справочника. Открыть, отметить и вернуть обратно.
 import { districts, loadManual, type Manual, type ManualPart, type Note, notes } from '@tropa/content'
 import { useEffect, useState } from 'react'
 import { giveAllNotes, holdNotes, holdPages, useSaved } from '../../../model/index.ts'
@@ -59,7 +59,7 @@ function DistrictNotes({ name, own }: { name: string; own: Note[] }) {
   )
 }
 
-/** Учебник большой и загружается, только когда открыли эту вкладку. */
+/** Справочник большой и загружается, только когда открыли эту вкладку. */
 function ManualPages() {
   const [manual, setManual] = useState<Manual | null>(null)
   const read = useSaved((state) => state.read)
@@ -70,16 +70,16 @@ function ManualPages() {
       gone = true
     }
   }, [])
-  if (!manual) return <Soft>Учебник загружается…</Soft>
+  if (!manual) return <Soft>Справочник загружается…</Soft>
   const all = manual.pages.map(({ id }) => id)
   return (
     <>
-      <Group title={`Учебник: прочитано ${countRead(read, all)} из ${all.length}`}>
+      <Group title={`Справочник: прочитано ${countRead(read, all)} из ${all.length}`}>
         <Row>
           <Act main onClick={() => apply(() => holdPages(all, true))}>
-            Прочитать весь учебник
+            Прочитать весь справочник
           </Act>
-          <Act onClick={() => apply(() => holdPages(all, false))}>Забыть весь учебник</Act>
+          <Act onClick={() => apply(() => holdPages(all, false))}>Забыть весь справочник</Act>
         </Row>
       </Group>
       {manual.parts.map((part) => (

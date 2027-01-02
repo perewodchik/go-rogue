@@ -76,7 +76,7 @@ function nameOf(stop: BranchStop, { title }: Branch, { t }: Translator): string 
   if ('set' in stop) return t('Задачи: {t}', { t: t(title) })
   if ('problems' in stop) return t('Задачи: {t}', { t: t(findLesson(stop.problems)!.title) })
   if ('lesson' in stop) return t('Урок: {t}', { t: t(findLesson(stop.lesson)!.title) })
-  if ('page' in stop) return t('Учебник: {t}', { t: t(manualIndex[stop.page]?.title) })
+  if ('page' in stop) return t('Справочник: {t}', { t: t(manualIndex[stop.page]?.title) })
   return t(positions[stop.position]!.title)
 }
 function Sign({ stop }: { stop: BranchStop }) {

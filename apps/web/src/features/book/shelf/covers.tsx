@@ -27,7 +27,7 @@ export function NotesCover({ slips }: { slips: string[] }) {
   )
 }
 
-/** Учебник. Закладка торчит, если его уже читали. */
+/** Справочник. Закладка торчит, если его уже читали. */
 export function ManualCover({ hasBookmark }: { hasBookmark: boolean }) {
   return (
     <Cover art="cover-manual" spine="var(--cloth2)">

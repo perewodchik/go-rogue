@@ -1,54 +1,93 @@
-// Практика. Сверху одно главное дело и следующий урок строкой. Ниже сборники, курсы, темы и позиции.
-import { topicGroups, topics } from '@tropa/content'
+// Практика: стол ученика на рассвете, вид сверху, как за партией.
+// Доски здесь только там, где за них садятся. Сборники это стопки карточек, темы на листках.
+import { BoardArt } from '@tropa/board'
+import { positions } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { Page } from '@tropa/ui'
-import { type ReactNode, useState } from 'react'
-import { getSaved, skillOf } from '../../model/index.ts'
-import { chooseMain } from './choose-main.ts'
-import { Collections } from './Collections.tsx'
-import { MainBanner, NextLessonRow } from './MainBanner.tsx'
-import { nextLesson } from './next-lesson.ts'
-import { Positions } from './Positions.tsx'
-import { LaterGroups, TopicGroup } from './TopicGroup.tsx'
+import { Button, Icon } from '@tropa/ui'
+import { useState } from 'react'
+import { getSaved, isDone, lessonOfPosition, type Saved } from '../../model/index.ts'
+import { go, open } from '../../nav/index.ts'
+import { chooseMain, type MainThing } from './choose-main.ts'
+import { pictureOfPlay } from './picture.ts'
+import { type Deck, Decks } from './Decks.tsx'
+import { PracticeDesk } from './PracticeDesk.tsx'
 import styles from './DrillsScreen.module.css'
+import { Topics } from './Topics.tsx'
 
-interface Shelves {
-  /** Сборники на жизнь и смерть и курсы: их ставит app. */
-  life: ReactNode
-  courses: ReactNode
-}
-export function DrillsScreen({ life, courses }: Shelves) {
+/** decks: сборники задач. Их собирает app. */
+export function DrillsScreen({ decks }: { decks(state: Saved): Deck[] }) {
   const { t } = useI18n()
-  // Смесь выбирают один раз: пока человек смотрит на страницу, она не перемешивается.
+  // Разминку выбирают один раз: пока человек смотрит на страницу, она не перемешивается.
   const [state] = useState(getSaved)
   const [main] = useState(() => chooseMain(state))
-  const next = main.start && nextLesson(state)
-  const isOpen = (group: string) =>
-    topics.some((topic) => topic.group === group && skillOf(state, topic).tasks.length > 0)
-  const open = topicGroups.filter(({ id }) => isOpen(id))
-  const later = topicGroups.filter(({ id }) => !isOpen(id))
+  const games = positions.flatMap((_, index) => (isDone(state, lessonOfPosition(index)!) ? [index] : []))
   return (
-    <Page className={styles['drills']}>
-      <div className={styles['top']}>
-        <MainBanner main={main} />
-        {next && <NextLessonRow lesson={next} />}
+    <PracticeDesk>
+      <section className={styles['main']}>
+        <FirstBoard main={main} />
+        <WarmUp main={main} />
+      </section>
+      <section>
+        <h2 className={styles['title']}>{t('Сборники задач')}</h2>
+        <Decks decks={decks(state)} />
+      </section>
+      <Topics state={state} />
+      {games.length > 0 && (
+        <section>
+          <h2 className={styles['title']}>{t('Доиграть позицию')}</h2>
+          <ul className={styles['games']}>
+            {games.map((index) => (
+              <Game key={index} index={index} isWon={isDone(state, `pos-${index}`)} />
+            ))}
+          </ul>
+        </section>
+      )}
+    </PracticeDesk>
+  )
+}
+
+const begin = ({ start }: MainThing) => (start ? open(start) : go({ screen: 'trail' }))
+
+/** Главная доска стола: на ней уже стоит первая задача. Сесть за неё можно и нажав на саму доску. */
+const FirstBoard = ({ main }: { main: MainThing }) => (
+  <button type="button" className={styles['board']} tabIndex={-1} aria-hidden onClick={() => begin(main)}>
+    <BoardArt position={main.picture ?? { size: 9, black: [], white: [] }} />
+  </button>
+)
+
+function WarmUp({ main }: { main: MainThing }) {
+  return (
+    <div className={styles['words']}>
+      <h1>{main.title}</h1>
+      {main.text && <p>{main.text}</p>}
+      <div>
+        <Button variant="primary" onClick={() => begin(main)}>
+          {main.label}
+        </Button>
+        {main.repeat && <Button onClick={() => open({ kind: 'mistakes' })}>{main.repeat}</Button>}
       </div>
-      <h2>{t('Сборники задач')}</h2>
-      <div className={styles['rows']}>{life}</div>
-      <h2>{t('Курсы')}</h2>
-      {courses}
-      <h2>{t('По темам')}</h2>
-      <div className={styles['rows']}>
-        {open.map((group) => (
-          <TopicGroup key={group.id} group={group} state={state} />
-        ))}
-        {later.length > 0 && <LaterGroups groups={later} state={state} />}
-      </div>
-      <h2>{t('Партии и сборники')}</h2>
-      <div className={styles['rows']}>
-        <Positions state={state} />
-        <Collections />
-      </div>
-    </Page>
+    </div>
+  )
+}
+
+function Game({ index, isWon }: { index: number; isWon: boolean }) {
+  const { t } = useI18n()
+  const position = positions[index]!
+  return (
+    <li>
+      <button type="button" title={t(position.goal)} onClick={() => open({ kind: 'position', index })}>
+        <span className={styles['board']}>
+          <BoardArt position={pictureOfPlay(position)} />
+        </span>
+        <b>
+          {t(position.title)}
+          {isWon && (
+            <i title={t('Доиграна с победой')}>
+              <Icon name="tick" />
+            </i>
+          )}
+        </b>
+      </button>
+    </li>
   )
 }

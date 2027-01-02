@@ -1,4 +1,5 @@
-// Что на остановке ветки: задачи, страница учебника или позиция. Это видно в карточке и в «Следующем шаге».
+// Что на остановке ветки: задачи, страница справочника или позиция.
+// Это видно в карточке и в «Следующем шаге».
 import { MiniBoard } from '@tropa/board'
 import {
   type Branch,
@@ -106,11 +107,11 @@ function describePage(stop: { page: string }, { state, branch, i18n }: Context):
     body: (
       <>
         <h3>{t(known ? known.title : branch.title)}</h3>
-        <p className={styles['small']}>{known ? t(known.lead) : t('Страница учебника')}</p>
+        <p className={styles['small']}>{known ? t(known.lead) : t('Страница справочника')}</p>
         {locked && opensAfter(stepTitle(findStep(branch.at)!), i18n)}
       </>
     ),
-    action: locked ? null : { label: t('Открыть учебник'), run: () => openStop(stop) },
+    action: locked ? null : { label: t('Открыть справочник'), run: () => openStop(stop) },
   }
 }
 function describePosition(stop: { position: number }, { state, branch, i18n }: Context): Description {

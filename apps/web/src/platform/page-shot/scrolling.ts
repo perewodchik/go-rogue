@@ -20,7 +20,10 @@ export function scrolledOf(element: Element): Scrolled | null {
     pad: parseFloat(paddingTop) || 0,
   }
 }
-/** Обычному блоку хватает пустой строки сверху с отрицательным отступом. */
+/**
+ * Обычному блоку хватает пустой строки сверху с отрицательным отступом.
+ * Она flow-root: иначе её отступ слился бы с отрицательным отступом самой страницы.
+ */
 export const canLift = (element: Element, { x }: Scrolled): boolean =>
   !x &&
   /^(block|flow-root|list-item)$/.test(getComputedStyle(element).display) &&

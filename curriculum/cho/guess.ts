@@ -54,8 +54,9 @@ function clusters(stones: readonly Point[], join: keyof typeof JOINS): Point[][]
 /**
  * Чья группа может быть в бою. Теснее всех окружённая первой.
  * firsts: верный ход известен и должен попасть в область. smallest: камней в группе не меньше.
+ * mostEmpty: пустых пунктов в области не больше.
  */
-export function guesses({ black, white }: Setup, firsts?: readonly Point[], smallest = SMALLEST): Guess[] {
+export function guesses({ black, white }: Setup, firsts?: readonly Point[], smallest = SMALLEST, mostEmpty = MOST_EMPTY): Guess[] {
   const taken = new Set([...black, ...white])
   // Ловят любой камень: сначала самая большая добыча.
   const isAny = smallest === 1
@@ -71,7 +72,7 @@ export function guesses({ black, white }: Setup, firsts?: readonly Point[], smal
         const rules = { ...REACH, canStrike: goal === 'live' }
         const area = battlefield({ size: 19, black: [...black], white: [...white] }, target, stones, rules)
         const empty = area.filter((point) => !taken.has(point)).length
-        return empty > MOST_EMPTY || (firsts && !firsts.some((point) => area.includes(point)))
+        return empty > mostEmpty || (firsts && !firsts.some((point) => area.includes(point)))
           ? []
           : [{ goal, stones, area, empty }]
       })

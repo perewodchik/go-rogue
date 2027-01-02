@@ -48,7 +48,7 @@ function Ways({ topic, state }: { topic: Topic; state: Saved }) {
         <Button onClick={() => open({ kind: 'position', index: position })}>{t('Доиграть')}</Button>
       )}
       <Button onClick={() => go({ screen: 'book', place: { shelf: 'manual', page: topic.page } })}>
-        {t('Страница учебника')}
+        {t('Страница справочника')}
       </Button>
     </div>
   )

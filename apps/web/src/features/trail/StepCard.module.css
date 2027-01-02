@@ -24,7 +24,7 @@
   transform: translateX(-50%) rotate(45deg);
   border-radius: var(--r-6);
 }
-/* Учебник: значок справа вверху, в одной строке с названием. */
+/* Справочник: значок справа вверху, в одной строке с названием. */
 .book {
   position: absolute;
   top: var(--s-8);

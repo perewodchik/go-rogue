@@ -10,6 +10,7 @@
 #include <mach/mach.h>
 #include <node_api.h>
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include <memory>
 #include <vector>
@@ -60,32 +61,40 @@ struct Node {
   /** Конец: 1 сняли или ушла, 2 два глаза. Зону считаем, когда понадобится. */
   uint8_t end;
 };
+/** Ровно 32 байта. Длина взятия нужна, только когда сняли, и лежит тогда на месте dn: он всё равно бесконечный. */
 struct Entry {
-  u64 key;
   Set zone;
+  u64 key;
   u32 pn, dn;
-  uint16_t length;
 };
+constexpr u32 TAKEN = 0x40000000;
 struct Loop {
   u64 key;
   uint16_t from;
 };
 
-/** Больше этого процесс занимать не должен: лучше остановиться, чем повесить компьютер. */
-constexpr u64 MOST_MEMORY = 1500ull << 20;
+/**
+ * Память о положениях одна на весь процесс, 128 МБ. Чтобы задачи не путались, у каждой своя соль в ключах.
+ * PROVER_SLOTS: степень двойки. Для трудных задач 24, это 512 МБ.
+ */
+std::vector<Entry>& memory() {
+  static std::vector<Entry> table([] {
+    const char* own = getenv("PROVER_SLOTS");
+    const int power = own ? atoi(own) : 22;
+    return (size_t)1 << (power < 16 || power > 26 ? 22 : power);
+  }());
+  return table;
+}
+
+/** Больше этого сверх таблицы процесс занимать не должен: лучше остановиться, чем повесить компьютер. */
+constexpr u64 MOST_MEMORY = 1400ull << 20;
 bool isHeavy() {
   task_vm_info_data_t info;
   mach_msg_type_number_t size = TASK_VM_INFO_COUNT;
   if (task_info(mach_task_self(), TASK_VM_INFO, (task_info_t)&info, &size) != KERN_SUCCESS) return true;
-  return info.phys_footprint > MOST_MEMORY;
+  return info.phys_footprint > MOST_MEMORY + memory().size() * sizeof(Entry);
 }
 
-/** Память о положениях одна на весь процесс, 200 МБ. Чтобы задачи не путались, у каждой своя соль в ключах. */
-constexpr size_t SLOTS = 1 << 22;
-std::vector<Entry>& memory() {
-  static std::vector<Entry> table(SLOTS);
-  return table;
-}
 u64 salts = 0;
 
 class Prover {
@@ -94,7 +103,7 @@ class Prover {
   bool isStopped = false;
 
   Prover(const int8_t* cells, const int32_t* area, int areas, const int32_t* stones, int count_, int target)
-      : target_(target), table_(memory()), loops_(1 << 16), path_(1 << 13) {
+      : target_(target), table_(memory()), mask_(table_.size() - 1), loops_(1 << 16), path_(1 << 13) {
     const u64 salt = mix(++salts * 0x9e3779b97f4a7c15ull);
     memset(index_, -1, sizeof index_);
     auto add = [&](int at) {
@@ -164,7 +173,7 @@ class Prover {
   Set far_ = 0, safe_ = 0;
   inline Set open(int side) const { return side ? far_ : safe_; }
   std::vector<Entry>& table_;
-  static constexpr size_t mask_ = SLOTS - 1;
+  const size_t mask_;
   std::vector<Loop> loops_, path_;
   std::vector<std::unique_ptr<Node[]>> stack_;
 
@@ -421,8 +430,8 @@ class Prover {
   }
   static void take(Node& node, const Entry& own) {
     node.pn = own.pn;
-    node.dn = own.dn;
-    node.length = own.length;
+    node.dn = own.pn ? own.dn : INF;
+    node.length = own.pn ? 0 : own.dn & 0xffff;
     node.zone = own.zone;
   }
   void keep(const Node& node) {
@@ -439,7 +448,7 @@ class Prover {
       }
       if (least == 1ull << 40) slot = &table_[(node.key + (nodes & 3)) & mask_];
     }
-    *slot = {node.key, node.zone, node.pn, node.dn, node.length};
+    *slot = {node.zone, node.key, node.pn, node.pn ? node.dn : TAKEN | node.length};
   }
 
   int children(const Node& node, Node* list) {

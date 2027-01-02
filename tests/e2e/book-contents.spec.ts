@@ -1,4 +1,4 @@
-// Оглавление учебника: дерево частей и глав.
+// Оглавление справочника: дерево частей и глав.
 import type { Locator, Page } from '@playwright/test'
 import { READER } from '../support/book.ts'
 import { expect, test } from '../support/fixtures.ts'
@@ -13,7 +13,7 @@ test('К-4 оглавление: семь частей, в них 59 стран�
   const opened = main(page).getByRole('button', { expanded: true })
   const pages = main(page).getByRole('listitem').getByRole('link')
   const here = pages.and(page.locator('[aria-current]'))
-  await expect(main(page).getByRole('heading', { level: 1, name: 'Учебник' })).toBeVisible()
+  await expect(main(page).getByRole('heading', { level: 1, name: 'Справочник' })).toBeVisible()
   await expect(parts).toHaveCount(7)
   await expect(opened).toHaveText(/^Ближний бой\s*1 из \d+$/)
   await expect(here).toHaveText(/^Лестница/)

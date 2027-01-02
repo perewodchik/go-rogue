@@ -1,18 +1,23 @@
 // Собирает сборник из проверенных задач: node curriculum/senseis/life-pick.ts
 // Что проверено, лежит в .work/life-check.jsonl, его пишет life.ts.
 //
-// Первая сотня из простых упражнений, вторая из трудных. Внутри сотни от лёгких к трудным.
-// Выбранное записано в life-picked.json: номера задач это ключи прогресса, менять их нельзя.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+// Всего двести, от лёгких к трудным. Выбранное записано в life-picked.json: место в нём это ключ прогресса,
+// поэтому новые задачи только в конец. Номер на экране это место по сложности, он может меняться.
+import { readFileSync, writeFileSync } from 'node:fs'
 import { coordsOf, pointAt } from '../../packages/go/src/index.ts'
+import { brokenReply } from '../cho/search.ts'
 import type { Packed } from '../cho/solve.ts'
 import type { Found, Outcome } from './life-try.ts'
 
-const SIZE = 100
+const SIZE = 200
+/** С этой ступени идёт классика: она труднее всех упражнений. */
+const CLASSIC = 5
 const here = (name: string) => new URL(name, import.meta.url)
 const read = <T>(name: string) => JSON.parse(readFileSync(here(name), 'utf8')) as T
 const DATA = '../../packages/content/src/data/'
 const PICKED = 'life-picked.json'
+/** На поле ещё шире (reach 5, weak 3) верные ходы у них другие. */
+const SHAKY = ['beginnerexercise222', 'capturingraceexercise33', 'gokyoshumyosection3problem76']
 
 const outcomes = readFileSync('.work/life-check.jsonl', 'utf8').trim().split('\n').map((line) => JSON.parse(line) as Outcome)
 const found = new Map(outcomes.flatMap((one) => ('found' in one ? [[one.found.id, one.found] as const] : [])))
@@ -49,33 +54,41 @@ const fresh = [...found.values()].filter((one) => {
   return true
 })
 
-function choose(): string[] {
-  const byEffort = (list: Found[]) => list.sort((a, b) => effort(a) - effort(b) || a.id.localeCompare(b.id, 'en', { numeric: true }))
-  const simple = byEffort(fresh.filter(({ stage }) => stage <= 2))
-  const first = simple.slice(0, SIZE)
-  const hard = fresh.filter(({ stage }) => stage > 2)
-  // Не хватило трудных: добираем самыми трудными из простых.
-  const spare = simple.slice(SIZE).reverse()
-  const second = byEffort([...hard, ...spare.slice(0, Math.max(0, SIZE - hard.length))]).slice(0, SIZE)
-  console.log(`Проверено ${outcomes.length}, годится ${fresh.length}: простых ${simple.length}, трудных ${hard.length}. Добрано из простых ${second.filter(({ stage }) => stage <= 2).length}`)
-  return [...first, ...second].map(({ id }) => id)
+const picked = read<string[]>(PICKED)
+/** Что легче, то раньше. Классику ставим после упражнений: её длину перебор видит, а тонкость нет. */
+const levelOf = (one: Found) => effort(one) + one.stage * 2
+const easier = (a: Found, b: Found) =>
+  Number(a.stage >= CLASSIC) - Number(b.stage >= CLASSIC) || levelOf(a) - levelOf(b) || a.id.localeCompare(b.id, 'en', { numeric: true })
+/** Перебор спас один-два камня большой группы: правда, но на странице спрашивают про всю. В обратном захвате это и есть задача. */
+const isCrumb = ({ goal, black, white, tune, stage }: Found) => {
+  const many = (points: string) => points.split(' ').length
+  return stage > 1 && many(tune.stones!) < 3 && many(tune.stones!) < many(goal === 'kill' ? white : black)
 }
-const isKept = existsSync(here(PICKED)) && !process.argv.includes('--again')
-const ids = isKept ? read<string[]>(PICKED) : choose()
-const sources = new Map(read<{ id: string; source: string }[]>('problems.json').map(({ id, source }) => [id, source]))
-const chosen = ids.map((id, i) => ({ n: i + 1, ...found.get(id)! }))
+const added = fresh
+  .filter((one) => !picked.includes(one.id) && !SHAKY.includes(one.id) && !isCrumb(one) && !brokenReply({ ...one, n: 0 }, one.answer))
+  .sort(easier)
+  .slice(0, SIZE - picked.length)
+  .map(({ id }) => id)
+const ids = [...picked, ...added]
+const all = new Map(read<{ id: string; source: string }[]>('problems.json').map(({ id, source }) => [id, source]))
+const chosen = ids
+  .map((id, i) => ({ key: i + 1, ...found.get(id)! }))
+  .sort(easier)
+  .map((one, i) => ({ n: i + 1, ...one }))
 
 const write = (name: string, list: readonly unknown[]) =>
   writeFileSync(here(name), `[\n${list.map((one) => JSON.stringify(one)).join(',\n')}\n]\n`)
-if (!isKept) write(PICKED, ids)
+write(PICKED, ids)
+// Где край боя: нужно audit.ts, чтобы проверять на том же поле.
+write('life-tunes.json', chosen.map(({ n, tune: { stones: _, ...area } }) => ({ n, tune: area })))
 write(`${DATA}senseis-answers.json`, chosen.map(({ n, answer }) => ({ ...answer, n })))
 write(
   `${DATA}senseis-problems.json`,
-  chosen.map(({ n, id, goal, black, white, tune, answer: { worth, hint } }) => ({
-    ...{ n, goal, black, white, worth, hint },
+  chosen.map(({ n, key, id, goal, black, white, tune, answer: { worth, hint } }) => ({
+    ...{ n, key, goal, black, white, worth, hint },
     // О каких камнях речь, если не обо всех.
     ...(tune.stones !== (goal === 'kill' ? white : black) && { target: tune.stones }),
-    source: sources.get(id),
+    source: all.get(id),
   })),
 )
-console.log(`Записано ${chosen.length}`)
+console.log(`Годится ${fresh.length}, добавлено ${added.length}, всего ${chosen.length}`)

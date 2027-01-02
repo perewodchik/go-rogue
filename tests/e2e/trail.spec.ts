@@ -17,15 +17,15 @@ test('Т-3 текущий шаг один, до него пройденные, �
   await expect(stone(page, 'Два способа подсчёта и коми. Пока закрыто')).toBeVisible()
 })
 
-test('Т-5 карточка: главная кнопка и страница учебника', async ({ open }) => {
+test('Т-5 карточка: главная кнопка и страница справочника', async ({ open }) => {
   const page = await open({ state: at('0.07') })
   await stone(page, 'Захват. Пройдено').click()
   await expect(card(page).getByRole('heading', { name: 'Захват' })).toBeVisible()
   await expect(card(page).getByRole('button')).toHaveText(['Повторить', ''])
   await expect(card(page).getByRole('button').first()).toBeFocused()
-  // Замечание 50: учебник это значок справа вверху.
+  // Замечание 50: справочник это значок справа вверху.
   const [whole, book] = await Promise.all(
-    [card(page), card(page).getByRole('button', { name: 'Страница учебника' })].map((one) =>
+    [card(page), card(page).getByRole('button', { name: 'Страница справочника' })].map((one) =>
       one.boundingBox(),
     ),
   )
@@ -34,7 +34,7 @@ test('Т-5 карточка: главная кнопка и страница у�
   await stone(page, 'Захват. Пройдено').click()
   await expect(card(page)).toBeHidden()
   await stone(page, 'Захват. Пройдено').click()
-  await card(page).getByRole('button', { name: 'Страница учебника' }).click()
+  await card(page).getByRole('button', { name: 'Страница справочника' }).click()
   await expect(page).toHaveURL(/#book\/manual\//)
 })
 

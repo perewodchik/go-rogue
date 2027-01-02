@@ -1,4 +1,4 @@
-// Части учебника и их страницы. В адресе часть стоит под номером, как глава записок: c1, c2.
+// Части справочника и их страницы. В адресе часть стоит под номером, как глава записок: c1, c2.
 import type { Manual, ManualPage, ManualPart } from '@tropa/content'
 import type { Saved } from '../../../model/index.ts'
 

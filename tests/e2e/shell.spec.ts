@@ -15,6 +15,7 @@ const MOVED: Record<string, string> = { 'me/login': 'Аккаунт', studio: '�
 const NOW: [RegExp, string][] = [
   [/^(play|g)\b/, 'Партия'],
   [/^book\/notes\b/, 'Записки'],
+  [/^book\/?$/, 'Знания'],
 ]
 /** Мастерская переехала в аккаунт. */
 const placeOf = (after: string) => (after === '#studio' ? '#me/studio' : after)
@@ -32,7 +33,7 @@ test('О-1 О-4 вкладки меняют адрес, «Назад» и «Вп
   const page = await open({ state })
   const tabs = page.getByRole('navigation')
   for (const [name, hash] of [
-    ['Книга', '#book'],
+    ['Знания', '#book'],
     ['Практика', '#drills'],
     ['Партия', '#play'],
     ['Тропа', '#trail'],
@@ -47,6 +48,14 @@ test('О-1 О-4 вкладки меняют адрес, «Назад» и «Вп
   await expect(page).toHaveURL(/#drills$/)
   await page.goForward()
   await expect(page).toHaveURL(/#play$/)
+})
+
+test('О-1 курс открыт: в меню отмечены «Знания», а сборник остаётся в «Практике»', async ({ open }) => {
+  const page = await open({ state, hash: 'drills/course/joseki' })
+  const here = page.getByRole('navigation', { name: 'Разделы' }).locator('[aria-current=page]')
+  await expect(here).toHaveText('Знания')
+  await page.evaluate(() => (location.hash = 'drills/life'))
+  await expect(here).toHaveText('Практика')
 })
 
 test('С-2 С-3 первая сцена спрашивает уровень и отмечает шаги', async ({ open }) => {
@@ -93,7 +102,7 @@ test('Телефон: вкладка под пальцем не меняет р�
   const page = await open({ hash: 'drills' })
   await page.setViewportSize({ width: 390, height: 844 })
   const tabs = page.getByRole('navigation', { name: 'Разделы' })
-  for (const name of ['Практика', 'Книга']) {
+  for (const name of ['Практика', 'Знания']) {
     const tab = tabs.getByRole('button', { name })
     const paint = () => tab.evaluate((node) => getComputedStyle(node).backgroundColor)
     await page.mouse.move(195, 300)

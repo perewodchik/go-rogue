@@ -23,8 +23,8 @@ const lesson = () => [
   step('step', { at: 4, of: 4 }),
   step('done', { id: '0.05', again: false }),
   step('rise', { seconds: 66 }),
-  step('press', { label: 'Книга', area: 'меню' }),
-  step('page', { to: 'book', from: 'trail', how: 'press', by: 'Книга' }),
+  step('press', { label: 'Знания', area: 'меню' }),
+  step('page', { to: 'book', from: 'trail', how: 'press', by: 'Знания' }),
 ]
 
 test('события складываются в остановки', () => {
@@ -33,7 +33,7 @@ test('события складываются в остановки', () => {
     ['Тропа', 'открыл сайт'],
     [expect.stringMatching(/^Урок «/), 'нажатие «Начать урок»'],
     ['Тропа', ''],
-    ['Книга', 'нажатие «Книга»'],
+    ['Знания', 'нажатие «Знания»'],
   ])
   const [, study] = path
   expect(study!.facts).toEqual(['дошёл до шага 4 из 4', 'верно 1, ошибок 1', 'пройдено'])
@@ -48,7 +48,7 @@ test('пути вместе: переходы, где закончили, где
     { visit: 'b', steps: lesson() },
   ])
   expect(moves[0]!.count).toBe(2)
-  expect(ends).toEqual([{ name: 'Книга', count: 2 }])
+  expect(ends).toEqual([{ name: 'Знания', count: 2 }])
   expect(hard).toEqual([{ name: expect.stringMatching(/^Урок/), count: 2 }])
 })
 

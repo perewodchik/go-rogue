@@ -25,8 +25,8 @@ test('Замечание 7: разделы без «#», обновление с
   await page.goto(server.url)
   await at(page, '/trail')
   await page
-    .getByRole('link', { name: 'Книга' })
-    .or(page.getByRole('button', { name: 'Книга' }))
+    .getByRole('link', { name: 'Знания' })
+    .or(page.getByRole('button', { name: 'Знания' }))
     .first()
     .click()
   await at(page, '/book')

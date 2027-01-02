@@ -1,15 +1,14 @@
 // Какому адресу какой экран.
-import { Page } from '@tropa/ui'
-import { type ReactNode, Suspense } from 'react'
+import type { ReactNode } from 'react'
 import { AccountScreen } from '../features/account/index.ts'
-import { BookScreen, KnowledgeDraft } from '../features/book/index.ts'
-import { courseCards, CourseShelf, CourseScreen } from '../features/course/index.ts'
+import { BookScreen } from '../features/book/index.ts'
+import { courseCards, CourseScreen } from '../features/course/index.ts'
 import { DevCard, DevScreen } from '../features/dev/index.ts'
-import { DrillsScreen, PracticeDesk, PracticeDraft } from '../features/drills/index.ts'
+import { DrillsScreen, PracticeDesk } from '../features/drills/index.ts'
 import { openFeedback } from '../features/feedback/index.ts'
 import { FoxPane } from '../features/fox/index.ts'
 import { FriendPane } from '../features/friend/index.ts'
-import { LifePartsDraft, lifeDecks, LifePage, LifeShelf } from '../features/life/index.ts'
+import { lifeDecks, LifePage } from '../features/life/index.ts'
 import { OgsPane } from '../features/ogs/index.ts'
 import { PlayScreen } from '../features/play/index.ts'
 import { PastGames, SgfLine } from '../features/records/index.ts'
@@ -18,43 +17,18 @@ import { StudioScreen } from '../features/studio/index.ts'
 import { TrailScreen } from '../features/trail/index.ts'
 import type { Route, ScreenName } from '../nav/index.ts'
 import { DEV_TOOLS } from './dev-tools.tsx'
-import { isOnTrial } from './on-trial.tsx'
 
 const PAGES: { [Name in ScreenName]: (route: Extract<Route, { screen: Name }>) => ReactNode } = {
   trail: ({ district }) => <TrailScreen district={district} />,
-  book: ({ place }) =>
-    place.shelf === 'all' && isOnTrial('knowledge') ? (
-      <Page>
-        <Suspense>
-          <KnowledgeDraft courses={courseCards} />
-        </Suspense>
-      </Page>
-    ) : (
-      <BookScreen place={place} />
-    ),
+  book: ({ place }) => <BookScreen place={place} courses={courseCards} />,
   drills({ course, lesson, life }) {
-    if (life && isOnTrial('practice'))
+    if (life)
       return (
-        <Suspense>
-          <PracticeDesk isPage>
-            <LifePartsDraft book={life} />
-          </PracticeDesk>
-        </Suspense>
+        <PracticeDesk>
+          <LifePage book={life} />
+        </PracticeDesk>
       )
-    if (life) return <LifePage book={life} />
-    if (course) return <CourseScreen lesson={lesson} />
-    if (isOnTrial('practice'))
-      return (
-        <Suspense>
-          <PracticeDraft decks={lifeDecks} isPage />
-        </Suspense>
-      )
-    return (
-      <DrillsScreen
-        life={[<LifeShelf key="senseis" book="senseis" />, <LifeShelf key="cho" book="cho" />]}
-        courses={<CourseShelf />}
-      />
-    )
+    return course ? <CourseScreen lesson={lesson} /> : <DrillsScreen decks={lifeDecks} />
   },
   play: ({ section, rival }) => (
     <PlayScreen

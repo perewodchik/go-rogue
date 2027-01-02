@@ -26,7 +26,7 @@ export function holdNotes(list: readonly Note[], isHeld: boolean): void {
   const others = getSaved().notes.filter((known) => !ids.includes(known))
   change({ notes: isHeld ? [...others, ...ids] : others })
 }
-/** Отметить страницы учебника прочитанными или забыть. */
+/** Отметить страницы справочника прочитанными или забыть. */
 export function holdPages(pages: readonly string[], isRead: boolean): void {
   const ids = new Set(pages.map((page) => `manual/${page}`))
   const others = Object.entries(getSaved().read).filter(([id]) => !ids.has(id))

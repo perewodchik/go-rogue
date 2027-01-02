@@ -6,7 +6,7 @@ import { Back } from './Back.tsx'
 import { type Course, findPlace } from './courses.ts'
 import { LessonPage } from './LessonPage.tsx'
 import { Lessons, NextLesson } from './Lessons.tsx'
-import { toDrills } from './links.ts'
+import { toKnowledge } from './links.ts'
 import { CourseSource } from './Source.tsx'
 import styles from './course.module.css'
 
@@ -53,7 +53,7 @@ function Contents({ course }: { course: Course }) {
   const { t } = useI18n()
   return (
     <>
-      <Back to={toDrills()} label={t('Практика')} />
+      <Back to={toKnowledge()} label={t('Знания')} />
       <header className={styles['intro']}>
         <h1>{t(course.title)}</h1>
         <p>{t(course.about)}</p>

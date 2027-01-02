@@ -5,7 +5,6 @@ import { faceOf, kyuOf, useAccount, usePlayerName, useSaved } from '../model/ind
 import { getPlace, go, returnToTrail, type Route, usePlace } from '../nav/index.ts'
 import { useDebug } from '../platform/index.ts'
 import { Logo } from './Logo.tsx'
-import { isOnTrial } from './on-trial.tsx'
 import styles from './Menu.module.css'
 
 interface Tab {
@@ -17,16 +16,12 @@ interface Tab {
 }
 const TABS: Tab[] = [
   { route: { screen: 'trail' }, icon: 'trail', name: 'Тропа' },
-  { route: { screen: 'book', place: { shelf: 'all' } }, icon: 'book', name: 'Книга' },
+  { route: { screen: 'book', place: { shelf: 'all' } }, icon: 'book', name: 'Знания' },
   { route: { screen: 'drills' }, icon: 'drills', name: 'Практика' },
   { route: { screen: 'play' }, icon: 'match', name: 'Партия' },
 ]
 /** Полотно видит только разработчик: на своём компьютере, с ?debug в адресе или хозяин сайта. */
 const DEV_TAB: Tab = { route: { screen: 'dev' }, icon: 'dev', name: 'Разработка', isDev: true }
-
-/** На примерке «Книга» уже называется «Знания». */
-const nameOnTrial = (tab: Tab): Tab =>
-  tab.icon === 'book' && isOnTrial('knowledge') ? { ...tab, name: 'Знания' } : tab
 
 /** Чего в меню нет. studio: прежний адрес мастерской, он остался в старых замечаниях. */
 const OTHERS: Record<string, string> = {
@@ -35,9 +30,11 @@ const OTHERS: Record<string, string> = {
   studio: 'Мастерская',
   g: 'Партия',
 }
+/** Курсы стоят в «Знаниях», хотя адрес у них прежний: drills/course. */
+const COURSES = 'drills/course'
 /** Как раздел из адреса называется в меню. */
 export function sectionName(address: string): string | undefined {
-  const id = address.split('/')[0]!
+  const id = address.startsWith(COURSES) ? 'book' : address.split('/')[0]!
   const name =
     OTHERS[address] ?? OTHERS[id] ?? [...TABS, DEV_TAB].find(({ route }) => route.screen === id)?.name
   return name && i18n.now.t(name)
@@ -46,7 +43,7 @@ export function sectionName(address: string): string | undefined {
 /** Полотна висят поверх страницы без подложки. hidden: человек за столом, меню уехало за край. */
 export function Menu({ hidden }: { hidden: boolean }) {
   const { t } = useI18n()
-  const screen = usePlace((place) => place.route.screen)
+  const screen = usePlace(({ route }) => (route.screen === 'drills' && route.course ? 'book' : route.screen))
   const tabs = useDebug() ? [...TABS, DEV_TAB] : TABS
   const isHere = (name: Route['screen']) => (name === screen ? 'page' : undefined)
   return (
@@ -61,7 +58,7 @@ export function Menu({ hidden }: { hidden: boolean }) {
         <b>{t('Тропа го')}</b>
       </button>
       <nav className={styles['tabs']} aria-label={t('Разделы')}>
-        {tabs.map(nameOnTrial).map(({ route, icon, name, isDev }) => (
+        {tabs.map(({ route, icon, name, isDev }) => (
           <button
             key={icon}
             type="button"

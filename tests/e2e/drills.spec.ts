@@ -14,14 +14,14 @@ const afterLesson = (id: string, extra = {}) => ({ ...progressAt(ROUTE.indexOf(i
 const mixIn = async (page: Page) =>
   ((await savedIn(page)) as unknown as { skill: { $: { mix: { items: unknown[] } | null } } }).skill.$.mix
 
-test('З-4 тема: задачи по порядку, итог, «Решено 2 из 2»', async ({ open }) => {
+test('З-4 тема: задачи по порядку, итог, всё решено', async ({ open }) => {
   const page = await open({
     hash: 'drills',
     state: afterLesson('0.02', { done: { 'st-arrive': 1, '0.01': 1, '0.02': 1 } }),
     chance,
     hurry,
   })
-  await expect(page.getByRole('button', { name: /Атари.*Решено 0 из 2/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Атари 0/2' })).toBeVisible()
   await expect(page.getByText('Лестница')).toBeVisible()
   await page.getByRole('button', { name: 'Решать задачи' }).click()
   const table = new Table(page)
@@ -29,21 +29,16 @@ test('З-4 тема: задачи по порядку, итог, «Решено 
   await passProblem(table, '0.02', 1)
   await expect(table.sheet.getByRole('heading', { name: 'Всё с первого раза' })).toBeVisible()
   await table.button('Готово').click()
-  await expect(page.getByRole('button', { name: /Атари.*Решено 2 из 2/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Атари', exact: true })).toBeVisible()
   expect((await savedIn(page))['done']).toHaveProperty(['drill-0.02'])
 })
 
-test('З-9 темы видны всегда, у группы сколько решено', async ({ open }) => {
+test('З-9 все шесть разделов на виду, у темы сколько решено', async ({ open }) => {
   const page = await open({ hash: 'drills', state: progressAt(30, 1) })
-  const group = page.locator('section', { has: page.getByRole('heading', { name: 'Захват', exact: true }) })
-  await expect(group.locator('header')).toContainText(/Решено \d+ из \d+/)
-  await expect(group.getByRole('button', { name: /^Атари/ })).toBeVisible()
-  await expect(page.getByRole('button', { name: /^Соединить и разрезать/ })).toBeVisible()
-})
-
-test('З-9 группы без задач одной полкой', async ({ open }) => {
-  const page = await open({ hash: 'drills', state: progressAt(2, 1) })
-  await expect(page.getByRole('heading', { name: 'Откроются позже' })).toBeVisible()
+  const topics = page.getByRole('region', { name: 'По темам' })
+  await expect(topics.getByRole('heading', { level: 3 })).toHaveCount(6)
+  await expect(topics.getByRole('button', { name: /^Атари/ })).toBeVisible()
+  await expect(topics.getByRole('button', { name: /\d+\/\d+$/ }).first()).toBeVisible()
 })
 
 test('У-6 З-1 ошибка уходит из повторения после верного ответа', async ({ open }) => {
@@ -123,11 +118,10 @@ test('З-2 З-3 смесь: название после ответа, остат
   expect((await mixIn(page))?.items.length).toBeGreaterThan(0)
 })
 
-test('З-1 З-5 З-6 «На тропу» и закрытые позиции', async ({ open }) => {
+test('З-1 З-5 новичку «На тропу», а доигрывать ещё нечего', async ({ open }) => {
   const page = await open({ hash: 'drills', state: progressAt(0, 1) })
-  await expect(page.getByRole('button', { name: /Белый камень сбоку/ })).toBeDisabled()
-  await expect(page.getByText(/Откроются в районе «Столичный салон»/)).toBeVisible()
-  await page.getByRole('button', { name: 'На тропу' }).first().click()
+  await expect(page.getByRole('heading', { name: 'Доиграть позицию' })).toHaveCount(0)
+  await page.getByRole('main').getByRole('button', { name: 'На тропу' }).click()
   await expect(page).toHaveURL(/#trail/)
 })
 

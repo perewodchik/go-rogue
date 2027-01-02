@@ -3,9 +3,9 @@ import { type Cropped, MiniBoard } from '@tropa/board'
 import { type Topic, topicGroups, topics } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { Icon } from '@tropa/ui'
-import { type Saved, skillOf } from '../../../model/index.ts'
-import { open } from '../../../nav/index.ts'
-import page from './PracticeDraft.module.css'
+import { type Saved, skillOf } from '../../model/index.ts'
+import { open } from '../../nav/index.ts'
+import page from './DrillsScreen.module.css'
 import styles from './Topics.module.css'
 
 const corner = (black: string, white = ''): Cropped => ({

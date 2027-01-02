@@ -1,11 +1,8 @@
-import { route, topics } from '@tropa/content'
+import { route } from '@tropa/content'
 import { describe, expect, it } from 'vitest'
 import { blank, type Saved } from '../../model/index.ts'
 import { chooseMain } from './choose-main.ts'
-import { nextLesson } from './next-lesson.ts'
-import { topicTasks } from './topic-tasks.ts'
 
-const NOW = Date.UTC(2026, 2, 12)
 const walked = (steps: number, extra: Partial<Saved> = {}): Saved => ({
   ...blank(),
   done: Object.fromEntries(route.slice(0, steps).map((step) => [step.id, 1 as const])),
@@ -38,19 +35,4 @@ describe('З-1 главная карточка', () => {
     expect(chooseMain(state)).toMatchObject({ title: 'Разминка не закончена', start: { kind: 'mix' } })
     expect(chooseMain(state).start).not.toHaveProperty('items')
   })
-})
-
-describe('следующий урок', () => {
-  it('выбирает ближайший урок, который что-то добавит', () => {
-    expect(nextLesson(walked(0))).toMatchObject({ id: '0.02', number: 2, steps: 2 })
-    expect(nextLesson(walked(2))).toMatchObject({ id: '0.02', steps: 0, when: 'Следующий урок' })
-  })
-  it('после последнего урока карточки нет', () => expect(nextLesson(walked(route.length))).toBeNull())
-})
-
-it('З-4 закрытая тема без задач, открытая считает решённые', () => {
-  const atari = topics.find((topic) => topic.id === 'atari')!
-  expect(topicTasks(walked(0), atari)).toEqual({ all: 0, solved: 0 })
-  const skill = { atari: { ok: { '0.02/0': NOW } } } as unknown as Saved['skill']
-  expect(topicTasks(walked(3, { skill }), atari)).toMatchObject({ all: 2, solved: 1 })
 })

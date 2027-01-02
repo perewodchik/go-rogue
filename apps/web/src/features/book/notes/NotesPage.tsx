@@ -1,4 +1,4 @@
-// Записки в «Книге»: список карточек по главам и отдельный лист для чтения.
+// Записки в «Знаниях»: список карточек по главам и отдельный лист для чтения.
 import { useI18n } from '@tropa/i18n'
 import { Page } from '@tropa/ui'
 import { useState } from 'react'
@@ -26,7 +26,7 @@ export function NotesPage({ at }: { at: string | undefined }) {
           state={state}
           back={
             <>
-              <BackLink {...toBook({ shelf: 'all' })}>{t('Полка')}</BackLink>
+              <BackLink {...toBook({ shelf: 'all' })}>{t('Знания')}</BackLink>
               <TrailBack always />
             </>
           }

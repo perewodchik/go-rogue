@@ -80,7 +80,7 @@
   background: color-mix(in srgb, var(--paper2), var(--line) 45%);
 }
 
-/* Выбранная тема того же цвета, что глава в учебнике. */
+/* Выбранная тема того же цвета, что глава в справочнике. */
 .picked,
 .picked:hover {
   --soft: var(--cloth-ink);

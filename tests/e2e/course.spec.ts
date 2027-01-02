@@ -1,29 +1,29 @@
-// Курс «Первые 20 ходов» в «Практике»: оглавление, занятие, отметка о прохождении.
+// Курс «Первые 20 ходов» в «Знаниях»: оглавление, занятие, отметка о прохождении.
 import { expect, test } from '../support/fixtures.ts'
 import { savedIn } from '../support/start.ts'
 
 const LESSONS = 6
 
 test('карточка курса нажимается целиком и ведёт к списку занятий', async ({ open }) => {
-  const page = await open({ hash: 'drills' })
+  const page = await open({ hash: 'book' })
   const main = page.getByRole('main')
   for (const [title, hash] of [
     ['Первые 20 ходов', /drills\/course$/],
     ['Углы', /drills\/course\/joseki$/],
   ] as const) {
-    const card = main.getByRole('listitem').filter({ has: page.getByRole('button', { name: title }) })
-    await card.click({ position: { x: 40, y: 60 } })
+    // По доске на карточке, а не по названию.
+    await main.getByRole('link', { name: title }).click({ position: { x: 90, y: 200 } })
     await expect(page).toHaveURL(hash)
     await page.goBack()
   }
 })
 
-test('курс открывают из «Практики», занятие засчитано после последней позиции', async ({ open }) => {
-  const page = await open({ hash: 'drills' })
+test('курс открывают из «Знаний», занятие засчитано после последней позиции', async ({ open }) => {
+  const page = await open({ hash: 'book' })
   const main = page.getByRole('main')
-  await expect(main.getByText('Пройдено занятий: 0 из 6')).toBeVisible()
-  // Курсов на полке несколько, у каждого своя кнопка.
-  await main.getByRole('link', { name: 'Начать курс' }).first().click()
+  const card = main.getByRole('link', { name: 'Первые 20 ходов' })
+  await expect(card).toContainText('0 из 6')
+  await card.click()
   await expect(page).toHaveURL(/drills\/course$/)
   await expect(main.getByRole('listitem')).toHaveCount(LESSONS)
 
@@ -43,9 +43,8 @@ test('курс открывают из «Практики», занятие за
   await main.getByRole('link', { name: 'Первые 20 ходов' }).click()
   await page.reload()
   await expect(main.getByRole('img', { name: 'Пройдено' })).toHaveCount(1)
-  await main.getByRole('link', { name: 'Практика', exact: true }).click()
-  await expect(main.getByText('Пройдено занятий: 1 из 6')).toBeVisible()
-  await expect(main.getByRole('link', { name: 'Продолжить курс' })).toHaveAttribute('href', /approach$/)
+  await main.getByRole('link', { name: 'Знания', exact: true }).click()
+  await expect(card).toContainText('1 из 6')
 })
 
 for (const [width, height] of [
@@ -54,8 +53,8 @@ for (const [width, height] of [
 ] as const)
   test(`курс помещается в окно ${width}×${height}`, async ({ open, page }) => {
     await page.setViewportSize({ width, height })
-    await open({ hash: 'drills' })
-    for (const hash of ['drills', 'drills/course', 'drills/course/urgent', 'drills/course/growth']) {
+    await open({ hash: 'book' })
+    for (const hash of ['book', 'drills/course', 'drills/course/urgent', 'drills/course/growth']) {
       await page.evaluate((hash) => void (location.hash = hash), hash)
       await expect(page.getByRole('main').getByRole('heading').first()).toBeVisible()
       const extra = await page.evaluate(() => {

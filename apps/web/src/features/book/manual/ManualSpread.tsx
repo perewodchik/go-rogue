@@ -1,4 +1,4 @@
-// Глава учебника как книга: над обложкой дорога в оглавление, глава занимает разворот.
+// Глава справочника как книга: над обложкой дорога в оглавление, глава занимает разворот.
 import type { Manual, ManualPage } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
 import { cx } from '@tropa/ui'
@@ -38,7 +38,7 @@ export function PageSpread({ manual, page, leaf = 0, first, ruler, turns, childr
         turns={turns}
         bar={
           <>
-            {isWide && <BackLink {...toBook({ shelf: 'all' })}>{t('Полка')}</BackLink>}
+            {isWide && <BackLink {...toBook({ shelf: 'all' })}>{t('Знания')}</BackLink>}
             {isWide ? (
               <a className={cx(book['back'], book['plain'])} {...contents}>
                 {t('Оглавление')}

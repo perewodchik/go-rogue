@@ -43,7 +43,7 @@ for (const lang of ['ru', 'en', 'zh'])
         await expect(trail).toBeVisible()
         const box = (await trail.boundingBox())!
         expect.soft(box.width, hash).toBe(44)
-        // Лист записки чуть шире страницы учебника.
+        // Лист записки чуть шире страницы справочника.
         expect.soft(width - box.x - box.width, hash).toBe(hash.includes('notes') ? 14 : 16)
         const texts = bar.locator('p, h1, b, a:first-child > span')
         const right = await texts.evaluateAll((all) =>

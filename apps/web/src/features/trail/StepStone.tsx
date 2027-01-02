@@ -77,7 +77,7 @@ export function StepStone(props: {
     </>
   )
 }
-/** Есть статья про пройденный урок. Открывает карточку шага: учебник в ней, в углу. */
+/** Есть статья про пройденный урок. Открывает карточку шага: справочник в ней, в углу. */
 function Article({ page, isRead, onOpen }: { page: string; isRead: boolean; onOpen(): void }) {
   const { t } = useI18n()
   const title = t(manualIndex[page]!.title)
@@ -86,7 +86,7 @@ function Article({ page, isRead, onOpen }: { page: string; isRead: boolean; onOp
       type="button"
       className={cx(styles['article'], isRead && styles['read'])}
       style={{ '--at': PAGE_AT, '--size': `${PAGE_SIZE}px` } as CSSProperties}
-      aria-label={t('Учебник: {t}', { t: title })}
+      aria-label={t('Справочник: {t}', { t: title })}
       title={title}
       onClick={onOpen}
     >

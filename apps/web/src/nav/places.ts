@@ -21,7 +21,7 @@ export type Route =
   | { screen: 'dev'; tool?: string; page?: string }
 export type ScreenName = Route['screen']
 
-/** Место, с которого доигрывают: позиция из учебника, ход из разбора или из записи. */
+/** Место, с которого доигрывают: позиция из справочника, ход из разбора или из записи. */
 export interface StartPosition {
   /** За кого играет человек. */
   side: Color
@@ -66,8 +66,8 @@ export type Activity =
   | { kind: 'mistakes' }
   /** Без задач: та смесь, которую не дорешали, или новая. */
   | { kind: 'mix'; items?: ExerciseRef[] }
-  /** Задача сборника на жизнь и смерть, номер как в книге. inSections: счёт и итоги по двадцать пять. */
-  | { kind: 'life'; book: LifeBookId; problem: number; inSections?: true }
+  /** Задача сборника на жизнь и смерть, номер как в книге. */
+  | { kind: 'life'; book: LifeBookId; problem: number }
   | { kind: 'position'; index: number }
   | { kind: 'free'; terms: FreeTerms }
   /** Продолжить партию, которую оставили на середине. */

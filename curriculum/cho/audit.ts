@@ -12,8 +12,8 @@ const LIMIT = 30_000_000
 const read = <T>(file: string) => JSON.parse(readFileSync(file, 'utf8')) as T
 const [book = 'cho', only = '', folder = 'packages/content/src/data'] = process.argv.slice(2)
 type Problem = Omit<Source, 'tune'> & { target?: string; worth: Worth; hint: string }
-const tunes =
-  book === 'cho' ? new Map(read<Source[]>('curriculum/cho/problems.json').map(({ n, tune }) => [n, tune])) : new Map()
+const tunesIn = book === 'cho' ? 'cho/problems.json' : 'senseis/life-tunes.json'
+const tunes = new Map(read<Pick<Source, 'n' | 'tune'>[]>(`curriculum/${tunesIn}`).map(({ n, tune }) => [n, tune]))
 const problems = read<Problem[]>(`${folder}/${book}-problems.json`)
 const answers = new Map(read<Packed[]>(`${folder}/${book}-answers.json`).map((own) => [own.n, own]))
 const wanted = only ? new Set(only.split(',').map(Number)) : null

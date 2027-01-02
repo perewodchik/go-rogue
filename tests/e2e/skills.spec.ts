@@ -24,7 +24,7 @@ test('Н-4 новичку совет ведёт на тропу', async ({ open 
   await expect(page).toHaveURL(/#trail/)
 })
 
-test('подробности темы: сколько решено, где дальше, учебник', async ({ open }) => {
+test('подробности темы: сколько решено, где дальше, справочник', async ({ open }) => {
   const page = await open({ hash: 'me/skills', state: MIXED })
   await row(page, /^Лестница/).click()
   await expect(row(page, /^Лестница/)).toHaveAttribute('aria-expanded', 'true')
@@ -32,14 +32,14 @@ test('подробности темы: сколько решено, где да�
   await row(page, /^Атари/).click()
   await expect(row(page, /^Лестница/)).toHaveAttribute('aria-expanded', 'false')
   await expect(row(page, /^Атари/)).toContainText(/Решено \d+ из \d+/)
-  await main(page).getByRole('button', { name: 'Страница учебника' }).click()
+  await main(page).getByRole('button', { name: 'Страница справочника' }).click()
   await expect(page).toHaveURL(/#book\/manual\/atari$/)
 })
 
 test('на узком экране подробности открываются под строкой и закрываются', async ({ open, page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await open({ hash: 'me/skills', state: MIXED })
-  const read = main(page).getByRole('button', { name: 'Страница учебника' })
+  const read = main(page).getByRole('button', { name: 'Страница справочника' })
   await expect(read).toBeHidden()
   await row(page, /^Атари/).click()
   await expect(read).toBeVisible()

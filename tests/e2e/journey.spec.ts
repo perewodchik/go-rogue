@@ -49,7 +49,7 @@ function visitCount(): number {
 test('проверка сайта из-под программы и страница с ?quiet в «Людей» не попадают', async ({ browser }) => {
   const before = visitCount()
   const walk = async (page: Page) => {
-    await page.getByRole('navigation', { name: 'Разделы' }).getByRole('button', { name: 'Книга' }).click()
+    await page.getByRole('navigation', { name: 'Разделы' }).getByRole('button', { name: 'Знания' }).click()
     // Ушёл со страницы: всё записанное уходит вслед.
     await page.goto('about:blank')
   }
@@ -73,7 +73,7 @@ test('гость учится и листает книгу, хозяин по к
   await guest.getByRole('dialog').first().getByRole('button').first().click()
   await guest.getByRole('button', { name: 'Дальше' }).click()
   await guest.getByRole('button', { name: 'На тропу' }).first().click()
-  await guest.getByRole('navigation', { name: 'Разделы' }).getByRole('button', { name: 'Книга' }).click()
+  await guest.getByRole('navigation', { name: 'Разделы' }).getByRole('button', { name: 'Знания' }).click()
   await guest.keyboard.press('F2')
   await guest.getByRole('textbox').first().fill('тайные слова')
   const name = `Гость ${(await guest.evaluate(() => localStorage.getItem('tropa.device')!)).slice(0, 5)}`
@@ -91,7 +91,7 @@ test('гость учится и листает книгу, хозяин по к
   await owner.getByRole('button', { name }).first().click()
   const main = owner.getByRole('main')
   await expect(main.locator('summary', { hasText: 'Урок «' }).first()).toBeVisible()
-  await expect(main.locator('summary', { hasText: 'Книга' }).first()).toContainText('нажатие «Книга»')
+  await expect(main.locator('summary', { hasText: 'Знания' }).first()).toContainText('нажатие «Знания»')
   await expect(main).toContainText('дошёл до шага 2 из')
   await expect(main).not.toContainText('тайные')
   await owner.screenshot({ path: '.work/journey.png' })
