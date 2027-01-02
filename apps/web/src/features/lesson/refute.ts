@@ -1,4 +1,4 @@
-import { type Harm, replyTo } from '@tropa/content'
+import { type Harm, replyTo, type WrongLine } from '@tropa/content'
 import { type Board, type Color, coordsOf, otherColor, type Point } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import { knock } from '../../model/index.ts'
@@ -13,6 +13,8 @@ interface WrongMove {
   best: Point
   /** Пункты из решения: среди них часто лежит и опровержение соперника. */
   candidates?: Point[]
+  /** Ошибка разобрана заранее: что будет дальше и чем она плоха. */
+  known?: WrongLine | undefined
 }
 
 const isNearFight = (board: Board, point: Point): boolean => {
@@ -66,11 +68,28 @@ export async function refute(desk: Desk, move: WrongMove): Promise<string> {
       : t('Сюда нельзя: у камня не будет дыханий.')
   }
   await desk.sleep(300)
-  const text = (await capture(desk, move)) ?? (await punish(desk, before, move)) ?? (await guess(desk, move))
+  const text =
+    (await playOut(desk, move)) ??
+    (await capture(desk, move)) ??
+    (await punish(desk, before, move)) ??
+    (await guess(desk, move))
   // Ответ соперника надо успеть разглядеть.
-  await desk.sleep(1300)
+  await desk.sleep(1800)
   table.show(before)
   return text
+}
+
+/** Разобранная ошибка: доска доигрывает её до конца. */
+async function playOut(desk: Desk, { known }: WrongMove): Promise<string | null> {
+  if (!known) return null
+  const { table } = desk
+  for (const [i, move] of known.line.entries()) {
+    if (i) await desk.sleep(600)
+    const point = move.slice(1)
+    await table.put(point, move[0] as Color)
+    table.marks([{ point, kind: 'ring' }])
+  }
+  return i18n.now.t(known.why)
 }
 
 /** Камням не хватило дыханий: соперник их сразу снимает. */
@@ -118,7 +137,7 @@ async function takeKey(table: Desk['table'], key: Point, foe: Color): Promise<st
 async function punish({ table }: Desk, before: Board, move: WrongMove): Promise<string | null> {
   const { point, color, key, best } = move
   const foe = otherColor(color)
-  const reply = await replyTo(before.stones(), color, point)
+  const reply = await replyTo({ size: before.size, ...before.stones() }, color, point)
   if (!reply) return null
   // Ход сам по себе неплох, но соперник успевает занять пункт, ради которого стоит задача.
   if (reply.harm === 'fine') return takeKey(table, best, foe)

@@ -263,7 +263,9 @@
       "white": ["qb", "pc", "qc", "ld", "od", "qd", "me", "lf", "nf", "rf", "jg", "kg", "og", "pg", "qg"],
       "line": ["Bne", "Woe", "Bof", "Wnd", "Bmd"],
       "alternatives": [],
+      "wrong": [{ "line": ["Bne", "Woe", "Bmd", "Wof"], "why": "Камень соединился со своими, его уже не поймать." }],
       "task": "Чёрные ходят. Поймайте белый камень в разрезе, не ставя атари",
+      "explanation": "Второй ход держит выход к чужим камням: без него камень убежал бы.",
       "source": "https://senseis.xmp.net/?BeginnerExercise311"
     }
   ],
@@ -378,7 +380,9 @@
       "white": ["fa", "cb", "fb", "ac", "bc", "fc", "bd", "fd", "be", "ce", "de", "ee", "fe"],
       "line": ["Bca", "Wdb", "Bba"],
       "alternatives": [],
+      "wrong": [{ "line": ["Bdb", "Wca"], "why": "Соперник спас камень, и теперь дыханий не хватает вашим." }],
       "task": "Чёрные ходят. Поймайте белый камень вверху и спасите группу",
+      "explanation": "Обычное атари не ловит: камень уходит, и дыханий не хватает уже вашим.",
       "source": "https://senseis.xmp.net/?SnapbackProblem21"
     },
     {
@@ -479,7 +483,14 @@
       "white": ["co", "do", "eo", "fo", "bp", "fp", "hp", "bq", "fq", "hq", "br", "ir", "jr", "gs", "hs"],
       "line": ["Wdr"],
       "alternatives": [],
+      "wrong": [
+        {
+          "line": ["Wfs", "Bes", "Wdr", "Bis"],
+          "why": "Три ваших камня в атари. Соперник снимет их и получит второй глаз."
+        }
+      ],
       "task": "Белые ходят. Найдите жизненный пункт внутри и убейте группу",
+      "explanation": "Второй глаз сопернику уже не построить.",
       "source": "https://senseis.xmp.net/?BeginnerExercise196"
     },
     {
@@ -488,7 +499,7 @@
       "black": ["hb", "ib", "lb", "mb", "jc", "kc", "mc", "ld", "md"],
       "white": ["ma", "na", "eb", "gb", "nb", "gc", "hc", "ic", "nc", "id", "jd", "kd", "nd", "ke", "le", "me", "ne"],
       "line": ["Wka", "Bkb", "Wla", "Bha", "Wja"],
-      "alternatives": [["Wka", "Bla", "Wkb"], ["Wka", "Bkb", "Wla", "Bja", "Wha"]],
+      "alternatives": [["Wka", "Bla", "Wkb"], ["Wka", "Bla", "Wjb"], ["Wka", "Bkb", "Wla", "Bja", "Wha"]],
       "task": "Белые ходят. Сузьте место у верхнего края и убейте группу",
       "source": "https://senseis.xmp.net/?BeginnerExercise183"
     },
@@ -500,6 +511,7 @@
       "line": ["Wjr"],
       "alternatives": [],
       "task": "Белые ходят. Убейте группу у нижнего края",
+      "explanation": "Второй глаз сопернику уже не построить.",
       "source": "https://senseis.xmp.net/?BeginnerExercise254"
     },
     {
@@ -510,6 +522,7 @@
       "line": ["Ber"],
       "alternatives": [],
       "task": "Чёрные ходят. Убейте белую группу",
+      "explanation": "Второй глаз сопернику уже не построить.",
       "source": "https://senseis.xmp.net/?BeginnerExercise9"
     }
   ],
@@ -522,6 +535,7 @@
       "line": ["Bhj"],
       "alternatives": [],
       "task": "Чёрные ходят. Сделайте группу живой",
+      "explanation": "Один глаз готов, а на второй теперь хватает места.",
       "source": "https://senseis.xmp.net/?BeginnerExercise343"
     },
     {
@@ -529,9 +543,10 @@
       "size": 19,
       "black": ["cb", "db", "eb", "ac", "bc", "cc"],
       "white": ["ab", "bb", "fb", "gb", "dc", "ec", "fc", "ad", "bd", "cd", "dd"],
-      "line": ["Bea"],
-      "alternatives": [],
+      "line": ["Bea", "Waa", "Bba"],
+      "alternatives": [["Bea", "Waa", "Bca"], ["Bea", "Waa", "Bfa"]],
       "task": "Чёрные ходят. Сделайте группу живой у верхнего края",
+      "explanation": "Угол снят: один глаз там, второй у края. Отнять оба соперник не успеет.",
       "source": "https://senseis.xmp.net/?BeginnerExercise131"
     },
     {
@@ -542,6 +557,7 @@
       "line": ["Bbr"],
       "alternatives": [["Bar"], ["Bbs"], ["Bds"], ["Bbq"]],
       "task": "Чёрные ходят. Сделайте угол живым",
+      "explanation": "На два глаза теперь хватает места.",
       "source": "https://senseis.xmp.net/?BeginnerExercise69"
     },
     {
@@ -554,7 +570,9 @@
       ],
       "line": ["Bjk", "Wkj", "Bgi"],
       "alternatives": [],
+      "wrong": [{ "line": ["Bgi", "Wjk"], "why": "Соперник первым занял место жертвы, и группе не хватает глаза." }],
       "task": "Чёрные ходят. Пожертвуйте часть камней и спасите остальные",
+      "explanation": "Порядок важен: без жертвы соперник первым занял бы её место и убил всю группу.",
       "source": "https://senseis.xmp.net/?BeginnerExercise116"
     }
   ],
@@ -601,7 +619,7 @@
       "black": ["ha", "gb", "kb", "pb", "hc", "ic", "lc", "oc", "pc", "jd", "kd", "ld", "md", "nd"],
       "white": ["la", "ib", "jb", "lb", "nb", "ob", "jc", "kc", "mc", "nc"],
       "line": ["Bja", "Wka", "Bia"],
-      "alternatives": [],
+      "alternatives": [["Boa"]],
       "task": "Чёрные ходят. Сделайте глаз ложным",
       "source": "https://senseis.xmp.net/?BeginnerExercise43"
     },
@@ -623,7 +641,7 @@
       "black": ["ap", "bp", "cp", "dp", "cq", "cr", "dr", "er", "es"],
       "white": ["ao", "bo", "co", "do", "ep", "bq", "eq", "fq", "br", "fr", "bs", "fs"],
       "line": ["Bcs", "Wdq", "Baq"],
-      "alternatives": [],
+      "alternatives": [["Bcs", "Wdq", "Bar"]],
       "task": "Чёрные ходят. Белым не хватает дыханий, найдите место",
       "source": "https://senseis.xmp.net/?BeginnerExercise289"
     },

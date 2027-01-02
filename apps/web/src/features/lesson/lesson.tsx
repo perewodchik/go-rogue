@@ -102,7 +102,7 @@ async function showEnding(desk: Desk, stop: RouteStep, props: EndingProps): Prom
     // Все шаги пройдены, по делениям к ним возвращаются, а справа остаётся номер урока.
     steps: { at: count, count, number },
     picture: technique && <LearnedPicture technique={technique} />,
-    title: fresh ? t('Урок пройден. Теперь вы знаете') : t('Урок повторён'),
+    title: fresh ? t('Урок пройден') : t('Урок повторён'),
     learned: t(lesson.title),
     body: withDot(t(lesson.skill)),
     foot:

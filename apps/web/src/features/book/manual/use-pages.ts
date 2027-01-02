@@ -1,7 +1,7 @@
 // Глава на страницах книги: где стоит каждый кусок и какой разворот открыт. На узком экране это одна лента.
 import { type RefObject, useLayoutEffect, useRef, useState } from 'react'
 import { useIsWide } from '../spread/use-is-wide.ts'
-import { fill, type Piece, type Sheet } from './fill.ts'
+import { fill, type Piece, type Placed, type Sheet } from './fill.ts'
 
 interface Pages {
   /** Все куски главы подряд, по одному узлу на кусок. */
@@ -55,9 +55,11 @@ function spreadOut(flow: HTMLElement): number[] {
   const nodes = [...flow.children] as HTMLElement[]
   const set = (node: HTMLElement, name: string, value: number | string) =>
     node.style.setProperty(name, `${value}`)
-  for (const node of nodes) set(node, '--board', '0px')
-  const { pieces, sheet } = measure(flow)
-  const placed = fill(pieces, sheet)
+  for (const node of nodes) {
+    set(node, '--board', '0px')
+    node.style.removeProperty('--card')
+  }
+  const placed = growCards(flow, nodes)
   placed.forEach(({ page, y, board }, i) => {
     set(nodes[i]!, '--at', page)
     set(nodes[i]!, '--y', `${y}px`)
@@ -65,6 +67,30 @@ function spreadOut(flow: HTMLElement): number[] {
   })
   return placed.map(({ page }) => page)
 }
+/** Доски памятки растут, пока она занимает столько же разворотов. Размер в пикселях. */
+const BIGGEST_CARD = 200
+const CARD_STEP = 8
+function growCards(flow: HTMLElement, nodes: HTMLElement[]): Placed[] {
+  const lay = () => {
+    const { pieces, sheet } = measure(flow)
+    return fill(pieces, sheet)
+  }
+  const first = lay()
+  const cards = nodes.filter((node) => 'card' in node.dataset)
+  if (!cards.length) return first
+  const most = leavesTo(first.at(-1)!.page)
+  const least = cards[0]!.firstElementChild!.clientWidth
+  for (let size = BIGGEST_CARD; size > least; size -= CARD_STEP) {
+    for (const card of cards) card.style.setProperty('--card', `${size}px`)
+    const placed = lay()
+    if (leavesTo(placed.at(-1)!.page) <= most && fits(placed, nodes, flow.clientHeight)) return placed
+  }
+  for (const card of cards) card.style.removeProperty('--card')
+  return first
+}
+const fits = (placed: Placed[], nodes: HTMLElement[], height: number): boolean =>
+  placed.every(({ y, board }, i) => y + board + nodes[i]!.offsetHeight <= height)
+
 /** По бокам доски стоят стрелки ходов: 44 пикселя и просвет с каждой стороны. */
 const ARROWS = 96
 interface Measured {

@@ -43,6 +43,7 @@ export function Frame({ title, steps, sources, count = 'prices', start = 0 }: Fr
           label={t('Шаг {k} из {n}', { k: at + 1, n: steps.length })}
           at={at}
           count={steps.length}
+          className={styles['bar']}
           walk={{ reach, labelOf, go }}
         />
         <div className={styles['step']}>

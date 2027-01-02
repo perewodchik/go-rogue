@@ -49,15 +49,20 @@
   font-weight: 800;
 }
 
-.verdict {
+/* Отступы со всех сторон равные: кружок стоит в углу плашки ровно. */
+.verdict.verdict {
   display: flex;
-  gap: var(--s-10);
+  gap: var(--s-8);
+  padding: var(--s-14);
   color: var(--ink);
   line-height: 1.4;
 }
 
 .verdict b {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  margin-bottom: var(--s-2);
   color: color-mix(in srgb, var(--ok), var(--ink) 35%);
   font-weight: 800;
 }
@@ -401,8 +406,22 @@
   }
 
   .stepped .say > .verdict.verdict {
-    padding-block: var(--s-8);
+    padding: var(--s-10);
     font-size: var(--t-ui);
+  }
+
+  /* Конец урока на телефоне: что узнали и куда дальше. Учителя и тему сюда не зовём. */
+  .ended > .lead,
+  .ended [data-topic] {
+    display: none;
+  }
+
+  .stepped.ended {
+    gap: var(--s-14);
+  }
+
+  .ended .say {
+    gap: var(--s-8);
   }
 
   /* Задание прилипло к низу листа. Вокруг него бумага: текст уходит под неё, а не под саму строку. */

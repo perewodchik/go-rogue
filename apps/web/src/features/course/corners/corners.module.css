@@ -39,6 +39,7 @@
   line-height: 1.15;
 }
 
+.bar,
 .step {
   grid-column: 1 / -1;
 }

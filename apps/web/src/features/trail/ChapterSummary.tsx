@@ -3,7 +3,6 @@ import type { District } from '@tropa/content'
 import { type Translator, useI18n } from '@tropa/i18n'
 import { cx, Icon, type IconName, Meter } from '@tropa/ui'
 import {
-  chapterFix,
   type ChapterGoal,
   chapterPercent,
   type ChapterRow,
@@ -12,7 +11,6 @@ import {
   type Saved,
 } from '../../model/index.ts'
 import { open, openStop } from '../../nav/index.ts'
-import { openPage } from './book-links.ts'
 import styles from './ChapterSummary.module.css'
 
 const ICONS: Record<ChapterRow['kind'], IconName> = {
@@ -21,8 +19,6 @@ const ICONS: Record<ChapterRow['kind'], IconName> = {
   exam: 'done',
   games: 'match',
   notes: 'note',
-  pages: 'book',
-  fix: 'again',
 }
 const nameOf = (kind: ChapterRow['kind'], { t }: Translator): string =>
   ({
@@ -31,21 +27,16 @@ const nameOf = (kind: ChapterRow['kind'], { t }: Translator): string =>
     exam: t('Экзамен'),
     games: t('Партии'),
     notes: t('Записки'),
-    pages: t('Справочник'),
-    fix: t('Повторить ошибки'),
   })[kind]
 
 function follow(goal: ChapterGoal): void {
   if ('step' in goal) open({ kind: 'step', step: goal.step })
-  else if ('stop' in goal) openStop(goal.stop)
-  else if ('page' in goal) openPage(goal.page)
-  else open({ kind: 'mistakes' })
+  else openStop(goal.stop)
 }
 
 export function ChapterSummary({ district, state }: { district: District; state: Saved }) {
   const { t } = useI18n()
   const rows = chapterRows(state, district)
-  const fix = chapterFix(state, district)
   const percent = chapterPercent(rows)
   const hasSeal = isExamPassed(state, district)
   return (
@@ -62,7 +53,7 @@ export function ChapterSummary({ district, state }: { district: District; state:
         {percent < 100 && <Meter done={percent} of={100} />}
       </div>
       <ul className={styles['rows']}>
-        {[...rows, ...(fix ? [fix] : [])].map((row) => (
+        {rows.map((row) => (
           <li key={row.kind}>
             <Row row={row} />
           </li>
@@ -93,7 +84,7 @@ function Row({ row }: { row: ChapterRow }) {
         <b>{nameOf(kind, i18n)}</b>
         <small>{note}</small>
       </span>
-      <em>{kind === 'fix' ? all : t('{a} из {n}', { a: done, n: all })}</em>
+      <em>{t('{a} из {n}', { a: done, n: all })}</em>
     </>
   )
   return next ? (

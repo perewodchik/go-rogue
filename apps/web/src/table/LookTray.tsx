@@ -1,7 +1,7 @@
 import { useI18n } from '@tropa/i18n'
 import { Button, Segmented } from '@tropa/ui'
 import { useState } from 'react'
-import { LookPicker } from './LookPicker.tsx'
+import { LookPicker, PiecesPicker } from './LookPicker.tsx'
 import { LookSwitches } from './LookSwitches.tsx'
 import styles from './LookTray.module.css'
 import { TonePicker } from './TonePicker.tsx'
@@ -13,9 +13,11 @@ const IN_LESSON = ['coords', 'light', 'sound'] as const
 /** «Вид» за столом. Одна вкладка за раз, поэтому всё помещается без прокрутки. */
 export function LookTray({ teaches, onClose }: { teaches?: boolean; onClose(): void }) {
   const { t } = useI18n()
-  const [kind, setKind] = useState<'scene' | 'board' | 'stones'>('scene')
-  const names = { scene: t('Сцена'), board: t('Доска'), stones: t('Камни') }
-  const tabs = (['scene', 'board', 'stones'] as const).map((value) => ({ value, label: names[value] }))
+  const [kind, setKind] = useState<'scene' | 'pieces'>('scene')
+  const tabs = [
+    { value: 'scene', label: t('Стол') },
+    { value: 'pieces', label: t('Доска и камни') },
+  ] as const
   return (
     <div className={styles['tray']}>
       <header>
@@ -26,7 +28,7 @@ export function LookTray({ teaches, onClose }: { teaches?: boolean; onClose(): v
         <b>{t('Тема')}</b>
         <TonePicker />
       </div>
-      <LookPicker compact kind={kind} label={names[kind]} />
+      {kind === 'scene' ? <LookPicker compact kind="scene" label={t('Стол')} /> : <PiecesPicker />}
       <LookSwitches only={teaches ? IN_LESSON : SWITCHES} className={styles['switches']} />
     </div>
   )

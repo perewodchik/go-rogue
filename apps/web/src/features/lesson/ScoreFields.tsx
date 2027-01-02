@@ -1,5 +1,5 @@
 import type { Color, Counting } from '@tropa/go'
-import { useI18n } from '@tropa/i18n'
+import { i18n, useI18n } from '@tropa/i18n'
 import { cx, Field } from '@tropa/ui'
 import { useEffect, useRef } from 'react'
 import styles from './lesson.module.css'
@@ -19,6 +19,14 @@ interface ScoreFieldsProps {
   /** Нет: пленников не было или при таком счёте они не нужны. */
   prisoners?: Record<Color, number>
   onEnter(): void
+}
+
+function rulesText(counting: Counting, hasPrisoners: boolean): string {
+  const { t } = i18n.now
+  if (counting === 'area') return t('Китайские правила: пустые пункты и свои камни, без коми.')
+  return hasPrisoners
+    ? t('Японские правила: пустые пункты и пленники, без коми.')
+    : t('Считайте только территорию, то есть пустые пункты: без коми и пленников.')
 }
 
 /** Сколько очков у чёрных и у белых. */
@@ -74,11 +82,7 @@ export function ScoreFields({
           }}
         />
       ))}
-      <p className={styles['rules']}>
-        {counting === 'territory'
-          ? t('Японские правила: пустые пункты и пленники.')
-          : t('Китайские правила: пустые пункты и свои камни.')}
-      </p>
+      <p className={styles['rules']}>{rulesText(counting, !!prisoners)}</p>
       {/* Без неё Enter из двух полей форму не отправит. */}
       <button type="submit" hidden />
     </form>

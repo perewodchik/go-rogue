@@ -6,16 +6,16 @@ import { Segmented } from '@tropa/ui'
 import { useEffect, useState } from 'react'
 import { currentDistrict, getSaved, useIsNight } from '../../model/index.ts'
 import {
-  type LookKind,
   LookPicker,
   LookSwitches,
+  PiecesPicker,
   SceneHost,
   TableController,
   TonePicker,
 } from '../../table/index.ts'
 import styles from './StudioScreen.module.css'
 
-const KINDS: readonly LookKind[] = ['scene', 'board', 'stones', 'theme']
+type Tab = 'scene' | 'pieces'
 const SAMPLE: Diagram = {
   text: '',
   size: 9,
@@ -27,20 +27,14 @@ const SAMPLE: Diagram = {
 }
 
 /** Открытая вкладка. Помним, пока приложение открыто. */
-let lastKind: LookKind = 'scene'
+let lastTab: Tab = 'scene'
 
 export function StudioScreen() {
   const { t } = useI18n()
-  const [kind, setKind] = useState(lastKind)
-  const labels: Record<LookKind, string> = {
-    scene: t('Стол'),
-    board: t('Доска'),
-    stones: t('Камни'),
-    theme: t('Цвета'),
-  }
-  const open = (kind: LookKind) => {
-    lastKind = kind
-    setKind(kind)
+  const [tab, setTab] = useState(lastTab)
+  const open = (tab: Tab) => {
+    lastTab = tab
+    setTab(tab)
   }
   return (
     <div className={styles['studio']}>
@@ -52,11 +46,14 @@ export function StudioScreen() {
             tabs
             width="fill"
             label={t('Что заменить')}
-            options={KINDS.map((value) => ({ value, label: labels[value] }))}
-            value={kind}
+            options={[
+              { value: 'scene', label: t('Стол') },
+              { value: 'pieces', label: t('Доска и камни') },
+            ]}
+            value={tab}
             onChange={open}
           />
-          <LookPicker compact kind={kind} label={labels[kind]} />
+          {tab === 'scene' ? <LookPicker compact kind="scene" label={t('Стол')} /> : <PiecesPicker />}
         </section>
         <section>
           <div className={styles['tone']}>

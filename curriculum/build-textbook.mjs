@@ -4,7 +4,7 @@
 // export default { id, t, about, pages: [{
 //   id, t, lead, topic?, from?,             // topic: тема из packages/content/src/data/topics.ts; from: «14 кю и сильнее», если рано новичку
 //   view?: 'article' | 'compare',           // другой вид страницы, без него разбор по шагам
-//   steps: [{ say, d?, t?, more? }],        // 2–5 шагов. У статьи t подзаголовок, more ещё абзацы и диаграммы
+//   steps: [{ say, d?, t?, more?, verdict? }], // 2–5 шагов. У статьи t подзаголовок, more ещё абзацы и диаграммы. У строки памятки verdict: good или bad
 //   pairs?: [{ title, ask, good, bad }],    // у сравнения: вопрос и номера шагов от нуля, верный и неверный
 //                                           // или only: одна доска. Номер после последнего шага это miss
 //   miss: { say, d? }?,                     // частая ошибка

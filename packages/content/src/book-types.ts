@@ -20,6 +20,8 @@ export interface Note {
 }
 
 export interface ManualStep {
+  /** У строки памятки: верный ход или ошибка. */
+  verdict?: 'good' | 'bad'
   text: string
   diagram?: Diagram
   /** Подзаголовок и продолжение: абзацы и ещё рисунки. Только у статьи. */

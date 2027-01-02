@@ -34,12 +34,13 @@ test('Замечание 132: соперник сразу наказывает �
 test('У-2 вариант мимо: остаётся вопрос и появляется пояснение', async ({ open }) => {
   const page = await startStep(open, '0.06')
   const table = new Table(page)
-  // Пока идёт показ, кнопки на месте, только не нажимаются.
+  // Пока идёт показ, на месте повтора стоит номер хода.
   await expect(table.button('Дальше')).toBeDisabled()
-  await expect(table.button('Показать ещё раз')).toBeDisabled()
+  await expect(table.sheet.getByText(/^Ход \d+ из \d+$/)).toBeVisible()
+  await expect(table.button('Показать ещё раз')).toBeHidden()
   await expect(table.button('Показать ещё раз')).toBeEnabled()
   await table.button('Показать ещё раз').click() // У-5
-  await expect(table.button('Показать ещё раз')).toBeDisabled()
+  await expect(table.button('Показать ещё раз')).toBeHidden()
   await passSteps(table, '0.06', 0, 2)
   const { opts, right } = lessonOf('0.06').steps[2]!
   await table.button(opts![right ? 0 : 1]!).click()
@@ -80,8 +81,8 @@ test('Д-2 Д-7 вид меняется посреди урока, урок ид
   const look = page.getByRole('button', { name: 'Вид', exact: true })
   await look.click()
   await page.getByRole('radio', { name: /Причал/ }).click()
-  await page.getByRole('tab', { name: 'Доска' }).click()
-  await page.getByRole('radio').last().click()
+  await page.getByRole('tab', { name: 'Доска и камни' }).click()
+  await page.getByRole('radiogroup', { name: 'Доска' }).getByRole('radio').last().click()
   await page.getByRole('checkbox', { name: 'Координаты на доске' }).check({ force: true })
   await page.keyboard.press('Escape')
   await expect(look).toHaveAttribute('aria-expanded', 'false')

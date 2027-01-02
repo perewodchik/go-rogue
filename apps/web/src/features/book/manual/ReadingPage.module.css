@@ -110,10 +110,10 @@
   margin-inline: auto;
 }
 
-/* Памятка: доска слева, слова справа. */
+/* Памятка: доска слева, слова справа. Есть место: раскладка делает доски крупнее. */
 .card {
   display: grid;
-  grid-template-columns: 120px 1fr;
+  grid-template-columns: var(--card, 120px) 1fr;
   gap: var(--s-16);
   align-items: center;
 }
@@ -126,6 +126,17 @@
 
 .card h2 {
   font: 800 var(--t-ui) / 1.25 var(--font-text);
+}
+
+.card h2 span {
+  display: inline-grid;
+  margin-right: var(--s-6);
+  vertical-align: -0.25em;
+}
+
+.card h2 svg {
+  width: 20px;
+  height: 20px;
 }
 
 .card p {
@@ -290,7 +301,7 @@
   }
 
   .card {
-    grid-template-columns: 104px 1fr;
+    grid-template-columns: var(--card, 104px) 1fr;
   }
 
   .card p {

@@ -3,7 +3,7 @@ import { findLesson, manualIndex, positions } from '@tropa/content'
 import { type Translator, useI18n } from '@tropa/i18n'
 import { cx, Icon } from '@tropa/ui'
 import type { CSSProperties } from 'react'
-import { branchStatus, isDone, type Saved } from '../../model/index.ts'
+import { branchStatus, isDone, type Saved, setTitle } from '../../model/index.ts'
 import { originOf } from '../../nav/index.ts'
 import type { PlacedBranch } from './layout/types.ts'
 import { spot } from './spot.ts'
@@ -72,8 +72,8 @@ function placeOf(stop: BranchStop): string | undefined {
   if ('lesson' in stop) return stop.lesson
   return 'position' in stop ? (originOf({ kind: 'position', index: stop.position }) ?? undefined) : undefined
 }
-function nameOf(stop: BranchStop, { title }: Branch, { t }: Translator): string {
-  if ('set' in stop) return t('Задачи: {t}', { t: t(title) })
+function nameOf(stop: BranchStop, branch: Branch, { t }: Translator): string {
+  if ('set' in stop) return t('Задачи: {t}', { t: t(setTitle(stop, branch)) })
   if ('problems' in stop) return t('Задачи: {t}', { t: t(findLesson(stop.problems)!.title) })
   if ('lesson' in stop) return t('Урок: {t}', { t: t(findLesson(stop.lesson)!.title) })
   if ('page' in stop) return t('Справочник: {t}', { t: t(manualIndex[stop.page]?.title) })

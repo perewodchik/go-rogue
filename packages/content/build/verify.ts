@@ -86,6 +86,16 @@ export function verifyProblems(problems: Record<string, Problem[]>, lessons: Les
         if (!line.length) report(`задача ${problem.id}: нет решения`)
         verifyLine(`задача ${problem.id}`, problem, line, report)
       }
+    for (const { id, wrong = [], line, alternatives, ...position } of list)
+      for (const known of wrong) {
+        verifyLine(`задача ${id}, ошибка`, position, known.line, report)
+        if (
+          [line, ...alternatives].some((right) =>
+            known.line.every((move, i) => !right[i] || right[i] === move),
+          )
+        )
+          report(`задача ${id}: ошибка повторяет решение`)
+      }
   }
 }
 

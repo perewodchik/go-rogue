@@ -1,7 +1,7 @@
 export * from './account/index.ts'
 export { followAdmin } from './account/admin.ts'
 export { addGame, findGame, onGameAdded } from './archive.ts'
-export { chapterFix, type ChapterGoal, chapterPercent, type ChapterRow, chapterRows } from './chapter.ts'
+export { type ChapterGoal, chapterPercent, type ChapterRow, chapterRows, setTitle } from './chapter.ts'
 export { artUrl, faceOf } from './art.ts'
 export { askCoach, type CoachMove, wakeCoach } from './coach.ts'
 export {
@@ -50,7 +50,7 @@ export type {
   Settings,
   Tone,
 } from './saved/types.ts'
-export { chime, getSettings, knock, setSetting, useSettings } from './settings.ts'
+export { chime, getSettings, knock, setPlace, setSetting, useSettings } from './settings.ts'
 export * from './skills/index.ts'
 export { isNightNow, landTheme, pageTheme, themeNow, trailTheme, useIsNight } from './tone.ts'
 export {

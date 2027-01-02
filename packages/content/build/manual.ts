@@ -9,6 +9,7 @@ interface StepSource {
   d?: MapDiagram
   t?: string
   more?: (string | MapDiagram)[]
+  verdict?: ManualStep['verdict']
 }
 interface PageSource {
   id: string
@@ -56,7 +57,7 @@ function toPage(source: PageSource, part: string, report: Report): ManualPage {
   const { topic, from, miss, see = [] } = source
   const { lessons = [], drills = [], pos = [] } = source.try ?? {}
   if (!source.steps.length || source.steps.length > 8) report(`${where}: шагов ${source.steps.length}`)
-  const toStep = ({ say = '', d, t, more }: StepSource, name: string): ManualStep => {
+  const toStep = ({ say = '', d, t, more, verdict }: StepSource, name: string): ManualStep => {
     if (!say && !d) report(`${where}: пустой ${name}`)
     if (!t && source.view === 'article' && name !== 'ошибка') report(`${where}: ${name} без подзаголовка`)
     const read = (map: MapDiagram) => readMap(map, `${where}, ${name}`, report)
@@ -64,6 +65,7 @@ function toPage(source: PageSource, part: string, report: Report): ManualPage {
       text: say,
       ...(d && { diagram: read(d) }),
       ...(t && { title: t }),
+      ...(verdict && { verdict }),
       ...(more && { more: more.map((part) => (typeof part === 'string' ? part : read(part))) }),
     }
   }

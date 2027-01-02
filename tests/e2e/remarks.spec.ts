@@ -77,19 +77,21 @@ test('Под указателем и с клавиатуры ворота отк
 
 test('Мастерская: один раздел за раз, открытая вкладка помнится', async ({ open }) => {
   const page = await open({ state: FAR, hash: 'me/studio' })
-  const names = ['Стол', 'Доска', 'Камни', 'Цвета']
-  for (const name of names) {
-    await main(page).getByRole('tab', { name, exact: true }).click()
-    const choices = main(page).getByRole('radiogroup', { name: /^(Стол|Доска|Камни|Цвета)$/ })
-    await expect(choices).toHaveCount(1)
-    await expect(choices).toHaveAccessibleName(name)
-    const second = choices.getByRole('radio').nth(1)
-    await second.click()
-    await expect(second).toHaveAttribute('aria-checked', 'true')
+  const tabs = { Стол: ['Стол'], 'Доска и камни': ['Доска', 'Камни'] }
+  for (const [tab, names] of Object.entries(tabs)) {
+    await main(page).getByRole('tab', { name: tab, exact: true }).click()
+    await expect(main(page).getByRole('radiogroup', { name: /^(Стол|Доска|Камни)$/ })).toHaveCount(
+      names.length,
+    )
+    for (const name of names) {
+      const second = main(page).getByRole('radiogroup', { name, exact: true }).getByRole('radio').nth(1)
+      await second.click()
+      await expect(second).toHaveAttribute('aria-checked', 'true')
+    }
   }
   await main(page).getByRole('tab', { name: 'Навыки' }).click()
   await main(page).getByRole('tab', { name: 'Мастерская' }).click()
-  await expect(main(page).getByRole('tab', { name: 'Цвета', exact: true })).toHaveAttribute(
+  await expect(main(page).getByRole('tab', { name: 'Доска и камни', exact: true })).toHaveAttribute(
     'aria-selected',
     'true',
   )

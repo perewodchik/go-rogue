@@ -9,7 +9,7 @@ import { chooseRival, setBot, useChoice, usualKomi } from './choice.ts'
 import rail from './Rivals.module.css'
 import styles from './Setup.module.css'
 import { TermsForm } from './TermsForm.tsx'
-import { equalRival, naoKyu, rivalsFor, strengthText } from './words.ts'
+import { equalRival, rivalsFor, seatText, strengthText } from './words.ts'
 
 const SIZES = [9, 13, 19]
 
@@ -115,32 +115,6 @@ function NotesLeft({ who, size }: { who: PersonId; size: number }) {
   )
 }
 
-/** Соперник, который подстраивается под игрока: своя карточка над всеми остальными. */
-function Nao({ isChosen, size }: { isChosen: boolean; size: number }) {
-  const { t } = useI18n()
-  const { name, style } = people.nao
-  return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={isChosen}
-      className={rail['nao']}
-      style={colorOf('nao')}
-      onClick={() => chooseRival('nao')}
-    >
-      <i>
-        <img src={artUrl('nao')} alt="" />
-      </i>
-      <span>
-        <b>{t(name)}</b>
-        <small>{t(style)}</small>
-      </span>
-      <strong>{t('сейчас {k} кю', { k: naoKyu() })}</strong>
-      <NotesLeft who="nao" size={size} />
-    </button>
-  )
-}
-
 interface RivalsProps {
   chosen: PersonId
   equal: PersonId
@@ -150,8 +124,6 @@ function Rivals({ chosen, equal, size }: RivalsProps) {
   const { t } = useI18n()
   const list = useRef<HTMLDivElement>(null)
   const rivals = rivalsFor(size)
-  // Сила Нао растёт вместе с игроком, в ряд от слабых к сильным он не встаёт.
-  const isNaoMet = rivals.some(({ who, isMet }) => isMet && who === 'nao')
   // На телефоне соперники в одну строку: выбранный должен быть виден.
   useEffect(() => {
     const seat = list.current!.querySelector<HTMLElement>('[aria-checked=true]')
@@ -160,31 +132,28 @@ function Rivals({ chosen, equal, size }: RivalsProps) {
   }, [chosen])
   return (
     <div className={rail['hall']} role="radiogroup" aria-label={t('Соперник')}>
-      {isNaoMet && <Nao isChosen={chosen === 'nao'} size={size} />}
       <div ref={list} className={rail['rivals']}>
-        {rivals
-          .filter(({ who }) => !isNaoMet || who !== 'nao')
-          .map(({ who, isMet }) => (
-            <button
-              key={who}
-              type="button"
-              role="radio"
-              aria-checked={who === chosen}
-              disabled={!isMet}
-              title={isMet ? undefined : t('Встретите на тропе')}
-              className={cx(who === equal && rail['equal'])}
-              style={colorOf(who)}
-              onClick={() => chooseRival(who)}
-            >
-              <i>
-                <img src={artUrl(who)} alt="" />
-                {!isMet && <Icon name="lock" />}
-              </i>
-              <b>{t(people[who].name)}</b>
-              <small>{who === equal ? t('по силам') : isMet ? strengthText(who, size) : t('на тропе')}</small>
-              <NotesLeft who={who} size={size} />
-            </button>
-          ))}
+        {rivals.map(({ who, isMet }) => (
+          <button
+            key={who}
+            type="button"
+            role="radio"
+            aria-checked={who === chosen}
+            disabled={!isMet}
+            title={isMet ? undefined : t('Встретите на тропе')}
+            className={cx(who === equal && rail['equal'])}
+            style={colorOf(who)}
+            onClick={() => chooseRival(who)}
+          >
+            <i>
+              <img src={artUrl(who)} alt="" />
+              {!isMet && <Icon name="lock" />}
+            </i>
+            <b>{t(people[who].name)}</b>
+            <small>{who === equal ? t('по силам') : isMet ? seatText(who, size) : t('на тропе')}</small>
+            <NotesLeft who={who} size={size} />
+          </button>
+        ))}
       </div>
     </div>
   )

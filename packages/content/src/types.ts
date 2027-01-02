@@ -108,6 +108,12 @@ export interface Lesson {
   sources: string[]
 }
 
+/** Ошибка, которую доска доигрывает сама: ходы с начала задачи и слова, чем она плоха. */
+export interface WrongLine {
+  line: MoveText[]
+  why: string
+}
+
 export interface Problem {
   id: string
   size: number
@@ -116,7 +122,9 @@ export interface Problem {
   line: MoveText[]
   /** Другие верные продолжения. */
   alternatives: MoveText[][]
+  wrong?: WrongLine[]
   task: string
+  explanation?: string
   source: string
 }
 
@@ -155,6 +163,8 @@ export interface SolveStep extends StepBase {
   /** Верный ход за ходом. Чужие ходы доска делает сама. */
   line: MoveText[]
   alternatives: MoveText[][]
+  /** Ошибки, которые доска доигрывает до конца. */
+  wrong?: WrongLine[]
   answers: Color
   /** Условие. У проверки себя вместо него goal: одна цель без слов о том, чей ход. */
   task?: string

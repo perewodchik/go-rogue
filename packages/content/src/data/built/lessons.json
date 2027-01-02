@@ -2853,31 +2853,31 @@
         "position": {
           "text": "",
           "size": 9,
-          "black": ["cd", "de", "ef"],
-          "white": ["dd", "ee"],
-          "moves": ["Bed"],
+          "black": ["fc", "cd", "ce", "ee", "cf", "gg"],
+          "white": ["dc", "dd", "df", "dg"],
+          "moves": ["Bde"],
           "labels": {},
           "marks": []
         },
         "answers": "B",
-        "task": "Белые камни держатся на одном пункте. Разрежьте их."
+        "task": "Белые группы держатся на одном пункте. Разрежьте их."
       },
       {
         "kind": "choice",
         "position": {
           "text": "",
           "size": 9,
-          "black": ["cd", "de", "ef"],
-          "white": ["dd", "ee"],
+          "black": ["fc", "cd", "ce", "ee", "cf", "gg"],
+          "white": ["dc", "dd", "df", "dg"],
           "moves": [],
           "labels": {},
           "marks": []
         },
-        "before": ["Bed"],
+        "before": ["Bde"],
         "question": "Чёрные разрезали. Сколько у белых слабых групп?",
         "options": ["Одна", "Две"],
         "right": 1,
-        "explanation": "Камни больше не связаны, и спасать их надо по отдельности."
+        "explanation": "Верхняя и нижняя больше не связаны, и ни у одной нет глаз."
       },
       {
         "kind": "solve",
@@ -2891,7 +2891,7 @@
           "marks": []
         },
         "answers": "B",
-        "task": "Один ход ставит в атари обе группы. Найдите его, потом снимите ту, что осталась."
+        "task": "Один ход ставит в атари оба камня. Найдите его, потом снимите тот, что остался."
       }
     ],
     "sources": ["TheArtOf9x9Go/game1"]
@@ -3471,7 +3471,7 @@
           "dg", "eg", "fg", "gg"
         ],
         "white": ["dc", "ec", "fc", "gc", "cd", "gd", "ce", "de", "ge", "df", "ef", "ff", "gf"],
-        "moves": ["Bed", "Wfd", "Bdd"],
+        "moves": ["Bed", "Wfd", "Bee"],
         "labels": {},
         "marks": []
       }
@@ -3508,7 +3508,7 @@
           "marks": []
         },
         "answers": "B",
-        "alternatives": [["Beb", "Wdb", "Bea"], ["Beb", "Wdb", "Bfb"], ["Bfb", "Wfa", "Beb"]],
+        "alternatives": [["Beb", "Wdb", "Bea"], ["Beb", "Wdb", "Bfb"], ["Bfb", "Wfa", "Beb"], ["Bfb", "Wfa", "Bea"]],
         "task": "Громоздкая пятёрка у края. Чёрные ходят и лишают второго глаза."
       }
     ],
@@ -3665,11 +3665,18 @@
     ],
     "trap": null,
     "checks": [
-      { "diagram": 1, "moves": 2, "answers": "W", "goal": "Соперник сделал ханэ. Спасите группу." },
+      {
+        "diagram": 1,
+        "moves": 2,
+        "answers": "W",
+        "alternatives": [["Bma", "Wia"], ["Bma", "Wfa"]],
+        "goal": "Соперник сделал ханэ. Спасите группу."
+      },
       {
         "diagram": 2,
         "moves": 4,
         "answers": "W",
+        "alternatives": [["Wia", "Bma", "Wla"]],
         "goal": "Семь камней на второй линии. Сходите первыми и спасите группу."
       }
     ],
@@ -3857,7 +3864,15 @@
       "labels": {},
       "marks": ["ea"]
     },
-    "checks": [{ "diagram": 1, "moves": 2, "answers": "W", "goal": "Займите жизненный пункт." }],
+    "checks": [
+      {
+        "diagram": 1,
+        "moves": 2,
+        "answers": "W",
+        "alternatives": [["Bac", "Wab"]],
+        "goal": "Займите жизненный пункт."
+      }
+    ],
     "extras": [
       {
         "kind": "choice",
@@ -3899,7 +3914,7 @@
         "size": 19,
         "black": ["cb", "db", "cc", "bd", "cd"],
         "white": ["eb", "dc", "fc", "dd", "be", "ce", "ee", "bg"],
-        "moves": ["Bab", "Wba", "Bbb", "Wda", "Bca", "Wac", "Baa"],
+        "moves": ["Bab", "Wba", "Bbb", "Wda", "Bca", "Wac", "Bad"],
         "labels": {},
         "marks": []
       },
@@ -3923,8 +3938,13 @@
       "marks": ["bg"]
     },
     "checks": [
-      { "diagram": 1, "moves": 1, "goal": "Сходите так, чтобы группа жила." },
-      { "diagram": 2, "moves": 1, "goal": "Убейте группу ходом снаружи." }
+      {
+        "diagram": 1,
+        "moves": 1,
+        "alternatives": [["Bac"], ["Bad"], ["Bba"], ["Bbb"], ["Bda"]],
+        "goal": "Сходите так, чтобы группа жила."
+      },
+      { "diagram": 2, "moves": 1, "alternatives": [["Wad"]], "goal": "Убейте группу ходом снаружи." }
     ],
     "extras": [],
     "sources": ["L1Group"]
@@ -4440,7 +4460,7 @@
         "diagram": 1,
         "moves": 4,
         "answers": "B",
-        "alternatives": [["Wae", "Bab", "Wda", "Bca"]],
+        "alternatives": [["Wae", "Bab", "Wda", "Bca"], ["Wae", "Bab", "Wda", "Bba"]],
         "goal": "Соперник сделал ханэ. Спасите группу."
       },
       {
@@ -11159,7 +11179,7 @@
           "marks": []
         },
         "answers": "B",
-        "alternatives": [["Wdb", "Bea"]],
+        "alternatives": [["Wdb", "Bea"], ["Wdb", "Bda"], ["Wdb", "Bfb"]],
         "task": "Белые ударили внутрь гребня. Сохраните группу."
       }
     ],

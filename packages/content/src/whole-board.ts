@@ -1,7 +1,7 @@
 // Урок показывает доску целиком. Материалы нарисованы на 19×19, хотя речь об одном углу или стороне:
 // такую позицию переносим на 13×13. Край остаётся краем, угол углом, а середина серединой.
 import { coordsOf, type Point, pointAt } from '@tropa/go'
-import { localView } from './local-view.ts'
+import { linesOf, localView } from './local-view.ts'
 import type { Diagram, LessonStep, MoveText } from './types.ts'
 
 const BIG = 19
@@ -50,8 +50,7 @@ export function onWholeBoard<Step extends LessonStep>(step: Step, lesson: string
 /** Все пункты шага: камни, ходы, другие решения, буквы и метки. */
 export function pointsOf(step: LessonStep): Point[] {
   const { black, white, moves, labels, marks } = step.position
-  const lines =
-    step.kind === 'solve' ? [step.line, ...step.alternatives] : step.kind === 'choice' ? [step.before] : []
+  const lines = step.kind === 'solve' ? linesOf(step) : step.kind === 'choice' ? [step.before] : []
   const played = [moves, ...lines].flat().map((move) => move.slice(1))
   return [...black, ...white, ...Object.keys(labels), ...marks, ...played.filter((point) => point !== '--')]
 }
@@ -107,7 +106,12 @@ function moved<Step extends LessonStep>(step: Step, x: Shift, y: Shift): Step {
   }
   const same = { ...step, position: small }
   if (same.kind === 'solve')
-    return { ...same, line: line(same.line), alternatives: same.alternatives.map(line) }
+    return {
+      ...same,
+      line: line(same.line),
+      alternatives: same.alternatives.map(line),
+      ...(same.wrong && { wrong: same.wrong.map(({ line: moves, why }) => ({ line: line(moves), why })) }),
+    }
   if (same.kind === 'choice') return { ...same, before: line(same.before) }
   return same.kind === 'dead' ? { ...same, dead: same.dead.map(point) } : same
 }

@@ -92,7 +92,7 @@
   padding: 0;
 }
 
-/* Части: номер и четыре деления, по одному на секцию. */
+/* Части: номер и полоса, сколько в ней решено. */
 .parts {
   grid-area: parts;
   display: grid;
@@ -124,12 +124,6 @@
 
 .parts b {
   font: 800 var(--t-title-s) / 1 var(--font-display);
-}
-
-.parts span {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--s-2);
 }
 
 .parts i,
@@ -232,14 +226,12 @@
 .gap {
   position: relative;
   display: grid;
-  align-content: start;
-  gap: var(--s-4);
+  place-items: center;
   width: 100%;
-  height: 100%;
-  padding: var(--s-6) var(--s-8) var(--s-8);
+  min-height: 76px;
+  padding: var(--s-4);
   border-radius: var(--r-12);
   color: var(--ink);
-  text-align: left;
 }
 
 .card {
@@ -253,20 +245,42 @@
 
 .card b,
 .gap b {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font: 800 var(--t-caption) / 1.2 var(--font-display);
+  font: 800 var(--t-body) / 1.2 var(--font-display);
   font-variant-numeric: tabular-nums;
 }
 
-.card b svg {
+.card > svg {
+  position: absolute;
+  top: var(--s-8);
+  right: var(--s-8);
   width: 16px;
   height: 16px;
 }
 
+/* Позиция под мышью: лежит поверх соседних номеров. */
+.card > span {
+  position: absolute;
+  bottom: calc(100% + var(--s-6));
+  left: 50%;
+  z-index: var(--z-raised);
+  width: 190px;
+  padding: var(--s-8);
+  border-radius: var(--r-12);
+  background: var(--paper);
+  color: var(--ink);
+  pointer-events: none;
+  box-shadow: var(--rest-7);
+  transform: translateX(-50%);
+}
+
+/* У верхних рядов места над номером нет. */
+.cards li:nth-child(-n + 10) .card > span {
+  top: calc(100% + var(--s-6));
+  bottom: auto;
+}
+
 /* Кадр у всех один: девять линий на шесть с половиной, пустая седьмая уходит за край. */
-.card > svg {
+.card > span svg {
   display: block;
   width: 100%;
   height: auto;
@@ -278,10 +292,6 @@
   background: var(--done-leaf);
   color: color-mix(in srgb, var(--ok) 60%, var(--ink));
   box-shadow: none;
-}
-
-.done > svg {
-  opacity: 0.5;
 }
 
 /* Отсюда продолжать: рамка цвета кнопки «Продолжить». */
@@ -329,6 +339,7 @@
 
 @media (hover: hover) {
   .card:hover {
+    z-index: var(--z-raised);
     transform: translateY(-3px);
   }
 
@@ -404,32 +415,28 @@
     display: none;
   }
 
+  /* Девять частей в ряд: только номера, полоске здесь тесно. Решённая целиком и так зелёная. */
   .parts button {
-    gap: var(--s-6);
-    min-height: 48px;
-    padding: calc(var(--s-6) - var(--edge)) calc(var(--s-4) - var(--edge));
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .parts i {
+    display: none;
   }
 
   .parts b {
     font-size: var(--t-body);
   }
 
+  /* Две в ряд: номера и счёт стоят свободно. */
   .sections {
-    gap: var(--s-4);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .sections button {
-    justify-items: center;
-    min-height: 56px;
-    padding: calc(var(--s-6) - var(--edge));
-  }
-
-  .sections b {
-    font-size: var(--t-caption);
-  }
-
-  .sections i {
-    width: 100%;
+    grid-template-columns: 1fr auto;
+    min-height: 48px;
   }
 
   .cards {
@@ -438,11 +445,12 @@
 
   .card,
   .gap {
-    gap: var(--s-2);
-    padding: var(--s-4);
+    min-height: 54px;
   }
 
-  .card b svg {
+  .card > svg {
+    top: var(--s-4);
+    right: var(--s-4);
     width: 14px;
     height: 14px;
   }

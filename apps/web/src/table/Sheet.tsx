@@ -91,20 +91,27 @@ const LEAD = /^([^.!。！]{1,16}[.!。！])\s*(.*)$/s
 /** Верно или нет: плашка со значком. */
 function Verdict({ tone, children }: { tone: 'ok' | 'bad'; children: string }) {
   const [, lead, why] = (tone === 'ok' && LEAD.exec(children)) || []
+  const sign = (
+    <i>
+      <Icon name={tone === 'ok' ? 'tick' : 'close'} />
+    </i>
+  )
   return (
     <NoteBox tone={tone} className={styles['verdict']} data-tone={tone}>
-      <i>
-        <Icon name={tone === 'ok' ? 'tick' : 'close'} />
-      </i>
-      <span>
-        {lead ? (
-          <>
-            <b>{lead}</b> {why}
-          </>
-        ) : (
-          children
-        )}
-      </span>
+      {lead ? (
+        <span>
+          <b>
+            {sign}
+            {lead}
+          </b>{' '}
+          {why}
+        </span>
+      ) : (
+        <>
+          {sign}
+          <span>{children}</span>
+        </>
+      )}
     </NoteBox>
   )
 }
@@ -201,7 +208,7 @@ export function SheetEnd({ row, children }: { row?: boolean; children: ReactNode
 export function DeskSheet({ desk, pair }: { desk: Desk; pair?: boolean }) {
   const { t } = useI18n()
   const { content, shakes } = useStore(desk.state)
-  const { steps, mentor, top, act, stone, options, foot } = content
+  const { steps, mentor, top, act, stone, options, foot, learned } = content
   const sheet = useRef<HTMLElement>(null)
   useEffect(() => {
     sheet.current!.scrollTop = 0
@@ -212,6 +219,7 @@ export function DeskSheet({ desk, pair }: { desk: Desk; pair?: boolean }) {
     styles['plain'],
     pinned && styles['pinned'],
     !!steps && styles['stepped'],
+    learned && styles['ended'],
     pair && `${styles['pair']} ${styles['tall']}`,
   )
   const who = mentor && <Mentor face={faceOf(mentor.who)} name={t(people[mentor.who].name)} />

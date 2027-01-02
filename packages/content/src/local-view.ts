@@ -1,7 +1,7 @@
 // Уроки на 19×19, где речь об одном углу: доска остаётся большой, а видна только её четверть.
 // Дальние камни в таких позициях стоят ради обстановки, на ответ они не влияют.
 import { coordsOf, type Point } from '@tropa/go'
-import type { Diagram, LessonStep } from './types.ts'
+import type { Diagram, LessonStep, MoveText, SolveStep } from './types.ts'
 
 type Window = NonNullable<Diagram['window']>
 type Span = readonly [from: number, to: number]
@@ -68,11 +68,17 @@ export function localView(step: LessonStep, lesson: string, index: number): Wind
   return undefined
 }
 
+/** Все линии задачи: верные и ошибочные. */
+export const linesOf = ({ line, alternatives, wrong = [] }: SolveStep): MoveText[][] => [
+  line,
+  ...alternatives,
+  ...wrong.map((known) => known.line),
+]
+
 /** Пункты, о которых говорит шаг: ходы, буквы, метки, мёртвые камни. */
 function playedIn(step: LessonStep): Point[] {
   const { moves, labels, marks } = step.position
-  const lines =
-    step.kind === 'solve' ? [step.line, ...step.alternatives] : step.kind === 'choice' ? [step.before] : []
+  const lines = step.kind === 'solve' ? linesOf(step) : step.kind === 'choice' ? [step.before] : []
   const points = [moves, ...lines].flat().map((move) => move.slice(1))
   const dead = step.kind === 'dead' ? step.dead : []
   return [...points.filter((point) => point !== '--'), ...Object.keys(labels), ...marks, ...dead]

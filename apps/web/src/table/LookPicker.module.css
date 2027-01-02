@@ -54,21 +54,6 @@
   background-size: cover !important;
 }
 
-/* Полотно меню и кнопка на цвете страницы. */
-.day b {
-  position: absolute;
-  top: 50%;
-  left: calc(50% - 24px);
-  width: 22px;
-  height: 22px;
-  border-radius: var(--r-round);
-  translate: 0 -50%;
-}
-
-.day b + b {
-  left: calc(50% + 2px);
-}
-
 /* «По району»: значок тропы в углу. */
 .sample svg {
   position: absolute;
@@ -120,6 +105,17 @@
 
 .compact .sample {
   height: 68px;
+}
+
+/* Два выбора на одной вкладке. */
+.pieces {
+  display: grid;
+  gap: var(--s-12);
+}
+
+.pieces h3 {
+  margin-bottom: var(--s-4);
+  font: 800 var(--t-small) / 1.2 var(--font-text);
 }
 
 @media (min-width: 1560px) and (min-height: 900px) {

@@ -75,7 +75,7 @@
   top: auto;
   bottom: calc(100% + var(--s-16));
   left: calc(50% + var(--mid));
-  max-height: calc(100dvh - 440px);
+  max-height: calc(100dvh - 340px);
 }
 /* Показатель у дороги: кольцо заполняется вместе с главой. */
 .badge {

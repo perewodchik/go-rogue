@@ -1,43 +1,48 @@
+/* Желоб во всю ширину. Заполненное лежит сверху, у самого начала видна круглая капля. */
 .bar {
+  position: relative;
   display: flex;
-  gap: var(--s-4);
   width: 100%;
+  height: 8px;
+  border-radius: var(--r-16);
+  background: var(--line);
+}
+
+.bar::before,
+.bar::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: max(8px, var(--done));
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width var(--time-slide);
+  pointer-events: none;
+}
+
+/* Вернулись назад: докуда дошли раньше, видно бледнее. */
+.bar::before {
+  width: max(8px, var(--reach));
+  background: color-mix(in srgb, var(--accent), var(--line) 60%);
 }
 
 .bar :is(i, button) {
   position: relative;
   flex: 1 1 0;
   min-width: 0;
-  height: 8px;
-  border-radius: var(--r-16);
-  background: var(--line);
-  transition: background var(--time-move);
 }
 
-/* Палец крупнее деления: нажимается и место над ним и под ним. */
+/* Палец крупнее полосы: нажимается и место над ней и под ней. */
 .bar button::before {
   content: '';
   position: absolute;
-  inset: -18px calc(var(--s-4) / -2);
+  inset: -18px 0;
 }
 
-.bar button:hover {
-  filter: brightness(1.25);
-}
-
-.bar .done {
-  background: var(--step-done);
-}
-
-/* Сюда дошли, но ещё не решили. */
-.bar .open {
-  background: color-mix(in srgb, var(--step-done), var(--line) 55%);
-}
-
-.bar .now {
-  background: var(--accent);
-}
-
-.bar .solved {
-  background: var(--ok);
+@media (hover: hover) {
+  .bar button:hover {
+    z-index: var(--z-content);
+    border-radius: var(--r-16);
+    background: color-mix(in srgb, var(--ink) 24%, transparent);
+  }
 }

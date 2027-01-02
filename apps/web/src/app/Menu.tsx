@@ -1,9 +1,20 @@
 // Меню: перекладина на двух верёвках, поверх неё переброшены полотна. Двигается только длина открытого.
 import { i18n, useI18n } from '@tropa/i18n'
-import { cx, Icon, type IconName, Portrait } from '@tropa/ui'
-import { faceOf, kyuOf, useAccount, usePlayerName, useSaved } from '../model/index.ts'
+import { cx, findTheme, Icon, type IconName, Portrait } from '@tropa/ui'
+import type { CSSProperties } from 'react'
+import {
+  currentDistrict,
+  faceOf,
+  kyuOf,
+  pageTheme,
+  useAccount,
+  useIsNight,
+  usePlayerName,
+  useSaved,
+} from '../model/index.ts'
 import { getPlace, go, returnToTrail, type Route, usePlace } from '../nav/index.ts'
 import { useDebug } from '../platform/index.ts'
+import { useIsPhone } from '../table/index.ts'
 import { Logo } from './Logo.tsx'
 import styles from './Menu.module.css'
 
@@ -46,8 +57,14 @@ export function Menu({ hidden }: { hidden: boolean }) {
   const screen = usePlace(({ route }) => (route.screen === 'drills' && route.course ? 'book' : route.screen))
   const tabs = useDebug() ? [...TABS, DEV_TAB] : TABS
   const isHere = (name: Route['screen']) => (name === screen ? 'page' : undefined)
+  const night = useNightBar(screen === 'trail')
   return (
-    <header className={cx(styles['menu'], hidden && styles['away'])} inert={hidden}>
+    <header
+      className={cx(styles['menu'], hidden && styles['away'])}
+      style={night}
+      data-tone={night && 'dark'}
+      inert={hidden}
+    >
       <button
         type="button"
         className={styles['brand']}
@@ -75,6 +92,19 @@ export function Menu({ hidden }: { hidden: boolean }) {
       <AccountPlate current={isHere('account')} />
     </header>
   )
+}
+
+/**
+ * Тропа ночью остаётся дневной, а полоса меню на телефоне темнеет, как во всех разделах:
+ * иначе она вспыхивала бы при каждом переходе.
+ */
+function useNightBar(isTrail: boolean): CSSProperties | undefined {
+  const isPhone = useIsPhone()
+  const isNight = useIsNight()
+  const id = useSaved((state) => pageTheme(state.set.theme, currentDistrict(state).id))
+  if (!isTrail || !isPhone || !isNight) return undefined
+  const { colors } = findTheme(id, true)
+  return Object.fromEntries(Object.entries(colors).map(([name, color]) => [`--${name}`, color]))
 }
 
 function AccountPlate({ current }: { current: 'page' | undefined }) {

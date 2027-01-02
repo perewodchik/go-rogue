@@ -43,9 +43,9 @@ export function ReadingBlock({ block, player, onTouch, isSketch }: ReadingBlockP
 /** Строка памятки: маленькая доска, рядом название и слова. */
 function Card({ block, player, onTouch, isSketch }: ReadingBlockProps) {
   const { t } = useI18n()
-  const { title, text, number } = block
+  const { title, text, number, verdict } = block
   return (
-    <div className={cx(styles['piece'], styles['card'])}>
+    <div className={cx(styles['piece'], styles['card'])} {...(player && { 'data-card': '' })}>
       {player && (
         <div onPointerDown={() => onTouch?.(player)}>
           <DiagramBoard
@@ -59,7 +59,20 @@ function Card({ block, player, onTouch, isSketch }: ReadingBlockProps) {
       )}
       <div>
         {number && <i>{number}</i>}
-        {title && <h2>{t(title)}</h2>}
+        {title && (
+          <h2>
+            {verdict && (
+              <span
+                className={styles[verdict]}
+                role="img"
+                aria-label={verdict === 'good' ? t('Так') : t('Не так')}
+              >
+                <Icon name={verdict === 'good' ? 'tick' : 'close'} />
+              </span>
+            )}
+            {t(title)}
+          </h2>
+        )}
         {text && <p>{t(text)}</p>}
         {player && <PlayerBar player={player} place="tiny" />}
       </div>

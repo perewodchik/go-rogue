@@ -58,9 +58,13 @@ export async function show(step: ShowStep, context: StepContext, isSeen = false)
         <>
           {sheet.foot?.(choose)}
           <MovesBar at={at} count={count} isBusy={isBusy} onGo={(to) => choose(`move:${to}`)}>
-            <button type="button" className={styles['again']} disabled={isBusy} onClick={() => choose('alt')}>
-              {i18n.now.t('Показать ещё раз')}
-            </button>
+            {at < count || isBusy ? (
+              <span>{i18n.now.t('Ход {k} из {n}', { k: at, n: count })}</span>
+            ) : (
+              <button type="button" className={styles['again']} onClick={() => choose('alt')}>
+                {i18n.now.t('Показать ещё раз')}
+              </button>
+            )}
           </MovesBar>
         </>
       ),

@@ -83,7 +83,7 @@ export const sourceProblems = (lesson: string): SolveStep[] =>
   (problems[lesson] ?? []).map((problem, i) => problemStep(problem, { lesson, i }))
 
 function problemStep(
-  { size, black, white, line, alternatives, task, source }: Problem,
+  { size, black, white, line, alternatives, wrong, task, explanation, source }: Problem,
   ref: ExerciseRef,
 ): SolveStep {
   const position = { text: '', size, black, white, moves: [], labels: {}, marks: [] }
@@ -92,8 +92,10 @@ function problemStep(
     position,
     line,
     alternatives,
+    ...(wrong && { wrong }),
     answers: starter(line),
     task,
+    ...(explanation && { explanation }),
     ...(source && { source }),
     ref,
   })
@@ -240,6 +242,7 @@ export function turnStep(step: SolveStep, seed: number, options: { keepColors?: 
     position,
     line: turnLine(step.line),
     alternatives: step.alternatives.map(turnLine),
+    ...(step.wrong && { wrong: step.wrong.map(({ line, why }) => ({ line: turnLine(line), why })) }),
     answers: turn.color(step.answers),
   }
 }

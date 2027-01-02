@@ -36,7 +36,17 @@ export {
   type SolveStep,
   turnStep,
 } from './steps.ts'
-export type { Diagram, Extra, Lesson, MoveText, PlayPosition, Problem, Reckoning, Stage } from './types.ts'
+export type {
+  Diagram,
+  Extra,
+  Lesson,
+  MoveText,
+  PlayPosition,
+  Problem,
+  Reckoning,
+  Stage,
+  WrongLine,
+} from './types.ts'
 export { termOf } from './terms.ts'
 export * from './world.ts'
 export type * from './world-types.ts'

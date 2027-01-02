@@ -4340,74 +4340,80 @@
         {
           "text": "Белые полезут в a и сразу окажутся в атари.",
           "diagram": {
-            "text": "Разрез. Так: пасть",
+            "text": "Разрез закрыли пастью",
             "size": 19,
             "black": ["ii", "jj"],
             "white": ["hi", "ij", "jk"],
             "moves": ["Bjh"],
             "labels": { "ji": "a" },
             "marks": []
-          }
+          },
+          "verdict": "good"
         },
         {
           "text": "Чёрные ушли, 1, и белые разрезали, 2.",
           "diagram": {
-            "text": "Разрез. Не так: забыть",
+            "text": "Разрез забыли",
             "size": 19,
             "black": ["ii", "jj"],
             "white": ["hi", "ij", "jk"],
             "moves": ["Blh", "Wji"],
             "labels": {},
             "marks": []
-          }
+          },
+          "verdict": "bad"
         },
         {
           "text": "Белые заглянули, 1. Чёрные соединились, 2.",
           "diagram": {
-            "text": "Заглянули. Так: соединиться",
+            "text": "Заглянули: соединились",
             "size": 19,
             "black": ["ii", "ki"],
             "white": ["jk"],
             "moves": ["Wjj", "Bji"],
             "labels": {},
             "marks": []
-          }
+          },
+          "verdict": "good"
         },
         {
           "text": "Чёрные ответили сбоку, 2. Ход 3 делит их камни.",
           "diagram": {
-            "text": "Заглянули. Не так: сбоку",
+            "text": "Заглянули: ответили сбоку",
             "size": 19,
             "black": ["ii", "ki"],
             "white": ["jk"],
             "moves": ["Wjj", "Bkj", "Wji"],
             "labels": {},
             "marks": []
-          }
+          },
+          "verdict": "bad"
         },
         {
           "text": "Три камня в ряд, восемь дыханий.",
           "diagram": {
-            "text": "Вытянуться. Так: ряд",
+            "text": "Вытянулись в ряд",
             "size": 19,
             "black": ["ii", "ji"],
             "white": [],
             "moves": ["Bki"],
             "labels": {},
             "marks": []
-          }
+          },
+          "verdict": "good"
         },
         {
           "text": "Три камня углом, дыханий семь, и глаза нет.",
           "diagram": {
-            "text": "Вытянуться. Не так: треугольник",
+            "text": "Вытянулись углом",
             "size": 19,
             "black": ["ii", "ji"],
             "white": [],
             "moves": ["Bjj"],
             "labels": {},
             "marks": []
-          }
+          },
+          "verdict": "bad"
         }
       ],
       "practice": { "lessons": ["1.12"], "problems": [], "positions": [] },

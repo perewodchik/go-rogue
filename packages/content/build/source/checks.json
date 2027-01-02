@@ -58,13 +58,16 @@
   ],
   "1.23": [{ "diagram": 0, "moves": 1, "goal": "Начните короткую лестницу." }],
   "2.03": [
-    { "diagram": 1, "moves": 2, "answers": "W", "goal": "Соперник сделал ханэ. Спасите группу." },
-    { "diagram": 2, "moves": 4, "answers": "W", "goal": "Семь камней на второй линии. Сходите первыми и спасите группу." }
+    { "diagram": 1, "moves": 2, "answers": "W", "alternatives": [["Bma", "Wia"], ["Bma", "Wfa"]],
+      "goal": "Соперник сделал ханэ. Спасите группу." },
+    { "diagram": 2, "moves": 4, "answers": "W", "alternatives": [["Wia", "Bma", "Wla"]],
+      "goal": "Семь камней на второй линии. Сходите первыми и спасите группу." }
   ],
-  "2.05": [{ "diagram": 1, "moves": 2, "answers": "W", "goal": "Займите жизненный пункт." }],
+  "2.05": [{ "diagram": 1, "moves": 2, "answers": "W", "alternatives": [["Bac", "Wab"]], "goal": "Займите жизненный пункт." }],
   "2.06": [
-    { "diagram": 1, "moves": 1, "goal": "Сходите так, чтобы группа жила." },
-    { "diagram": 2, "moves": 1, "goal": "Убейте группу ходом снаружи." }
+    { "diagram": 1, "moves": 1, "alternatives": [["Bac"], ["Bad"], ["Bba"], ["Bbb"], ["Bda"]],
+      "goal": "Сходите так, чтобы группа жила." },
+    { "diagram": 2, "moves": 1, "alternatives": [["Wad"]], "goal": "Убейте группу ходом снаружи." }
   ],
   "2.08": [{ "diagram": 1, "moves": 1, "goal": "Одно внешнее дыхание. Начните ко." }],
   "2.10": [
@@ -77,7 +80,7 @@
   ],
   "2.12": [{ "diagram": 0, "moves": 1, "goal": "Отнимите глаз." }],
   "2.15": [
-    { "diagram": 1, "moves": 4, "answers": "B", "alternatives": [["Wae", "Bab", "Wda", "Bca"]],
+    { "diagram": 1, "moves": 4, "answers": "B", "alternatives": [["Wae", "Bab", "Wda", "Bca"], ["Wae", "Bab", "Wda", "Bba"]],
       "goal": "Соперник сделал ханэ. Спасите группу." },
     { "diagram": 2, "moves": 4, "answers": "B", "alternatives": [["Wda", "Bbb", "Wae", "Bac"], ["Wda", "Bbb", "Wae", "Bad"]],
       "goal": "Теперь ханэ с другой стороны. Спасите группу." }

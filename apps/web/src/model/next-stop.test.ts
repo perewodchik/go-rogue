@@ -49,11 +49,11 @@ test('после урока с веткой идут её остановки п�
 
 test('пройденную раньше остановку пропускаем, а не ждём', () => {
   expect(offered('st-nao', ['drill-0.13'])).toEqual({ problems: '0.12' })
-  expect(offered('mika', ['drill-0.09', 'drill-0.10'])).toEqual({ problems: '0.11' })
+  expect(offered('mika', ['drill-0.11'])).toEqual({ problems: '0.09' })
 })
 
 test('партия после урока ветку не отменяет, следующий урок отменяет', () => {
-  expect(offered('0.12', ['drill-0.09'])).toEqual({ problems: '0.10' })
+  expect(offered('0.12', ['drill-0.09'])).toMatchObject({ set: 'drill-0.11' })
   expect(offered('st-nao', ['drill-0.12', 'drill-0.13'])).toBe('st-nao')
 })
 

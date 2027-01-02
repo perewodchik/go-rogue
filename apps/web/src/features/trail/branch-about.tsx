@@ -12,7 +12,7 @@ import {
 } from '@tropa/content'
 import type { Translator } from '@tropa/i18n'
 import type { ReactNode } from 'react'
-import { branchStatus, findStep, openGame, type Saved, stepTitle } from '../../model/index.ts'
+import { branchStatus, findStep, openGame, type Saved, setTitle, stepTitle } from '../../model/index.ts'
 import { openStop } from '../../nav/index.ts'
 import type { CardAction } from './StepCard.tsx'
 import styles from './StepAbout.module.css'
@@ -69,9 +69,9 @@ function describeSet(stop: SetStop, { state, branch, i18n }: Context): Descripti
   return {
     body: (
       <>
-        <h3>{t(branch.title)}</h3>
+        <h3>{t(setTitle(stop, branch))}</h3>
         <p className={styles['small']}>{tasksText(stop.tasks.length, i18n)}</p>
-        <p>{t('Приёмы прошлых уроков, которые пригодятся рядом.')}</p>
+        {!stop.about && <p>{t('Приёмы прошлых уроков, которые пригодятся рядом.')}</p>}
         {status === 'lock' && opensAfter(stepTitle(findStep(branch.at)!), i18n)}
       </>
     ),

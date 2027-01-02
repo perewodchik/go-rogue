@@ -9,8 +9,8 @@ test('29: после урока с веткой следующим зовёт е
   const page = await open({ state: before('mika', ['drill-0.09']) })
   await page.setViewportSize({ width: 1440, height: 900 })
   await expect(next(page)).toHaveCount(1)
-  await expect(next(page)).toHaveAccessibleName(/Двойное атари\. Следующий шаг$/)
-  await expect(column(page).getByRole('heading')).toHaveText('Двойное атари')
+  await expect(next(page)).toHaveAccessibleName(/Отработать три приёма\. Следующий шаг$/)
+  await expect(column(page).getByRole('heading')).toHaveText('Отработать три приёма')
   await expect(main(page).getByRole('button', { name: /^Целая партия\. Дальше по дороге/ })).toBeVisible()
   await column(page).getByRole('button', { name: 'Решать' }).click()
   await expect(new Table(page).sheet).toBeVisible()
@@ -185,7 +185,7 @@ test('камень с задачами: ошибка возвращает зад
   for (const step of steps.slice(1)) await passStep(table, step, CORNER)
   // Повтор идёт на прежнем месте: шагов не прибавилось, остальные отмечены решёнными.
   await expect(count(1, 5)).toBeVisible()
-  await expect(count(1, 5).locator('[data-solved]')).toHaveCount(4)
+  await expect(count(1, 5)).toHaveAttribute('data-done', '4')
   await passStep(table, shownTask(stone.tasks[0]!, 15), CORNER)
   await expect(table.sheet.getByRole('heading', { name: 'Все задачи решены' })).toBeVisible()
   // Решил всё: сколько раз ошибся, не считаем, а темы ведут в справочник.

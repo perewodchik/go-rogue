@@ -47,7 +47,6 @@
   --bad: #d8344f;
   --edge: rgb(20 16 50 / 13%);
   --shade: rgb(20 16 50 / 15%);
-  --step-done: #2b3048;
 
   /* Табличка вместо лица: OGS, файл. */
   --sign: #20243a;
@@ -148,7 +147,6 @@
   --edge: rgb(20 16 50 / 13%);
   --shade: rgb(20 16 50 / 15%);
   --fold-shade: rgb(20 16 50 / 13%);
-  --step-done: #2b3048;
   --stone-flat: #2b3048;
 }
 
@@ -158,7 +156,6 @@
   --edge: rgb(0 0 0 / 34%);
   --shade: rgb(0 0 0 / 42%);
   --fold-shade: rgb(0 0 0 / 40%);
-  --step-done: var(--cloth);
   --stone-flat: #e9ddf6;
 }
 

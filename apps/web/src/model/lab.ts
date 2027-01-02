@@ -1,6 +1,7 @@
 // Прогресс в руках разработчика: встать на любое место тропы, вернуть прежнее, поправить запись.
-import { type Note, route } from '@tropa/content'
+import { districts, type Note, route } from '@tropa/content'
 import { readJson, writeJson } from '../platform/index.ts'
+import { examMark, examOf } from './exam.ts'
 import { changeSaved, getSaved, replaceSaved } from './saved/store.ts'
 import type { Saved } from './saved/types.ts'
 import { complete } from './saved/v1.ts'
@@ -8,16 +9,21 @@ import { complete } from './saved/v1.ts'
 /** zero не даёт другому устройству вернуть то, что здесь убрали. */
 const change = (next: Partial<Saved>): void => changeSaved(() => ({ ...next, zero: Date.now() }))
 
+/** Сдача экзамена записана отдельно от его шага: отмечаем и снимаем обе записи вместе. */
+const examMarks = new Map(districts.map((district) => [examOf(district)?.id, examMark(district)]))
+const marksOf = (id: string): string[] => [id, examMarks.get(id) ?? []].flat()
+
 export function markDone(id: string, isDone: boolean): void {
-  const { [id]: _, ...others } = getSaved().done
-  change({ done: isDone ? { ...others, [id]: 1 } : others })
+  const marks = marksOf(id)
+  const others = Object.entries(getSaved().done).filter(([key]) => !marks.includes(key))
+  change({ done: Object.fromEntries([...others, ...(isDone ? marks.map((key) => [key, 1] as const) : [])]) })
 }
 /** Всё до этого шага пройдено, он сам и дальше нет. null: пройдена вся тропа. */
 export function standAt(id: string | null): void {
   const end = id === null ? route.length : route.findIndex((step) => step.id === id)
-  const steps = new Set(route.map((step) => step.id))
+  const steps = new Set(route.flatMap((step) => marksOf(step.id)))
   const others = Object.entries(getSaved().done).filter(([key]) => !steps.has(key))
-  const passed = route.slice(0, end).map((step): [string, 1] => [step.id, 1])
+  const passed = route.slice(0, end).flatMap(({ id }) => marksOf(id).map((key): [string, 1] => [key, 1]))
   change({ done: Object.fromEntries([...others, ...passed]) })
 }
 /** Отдать записки или забрать обратно. */

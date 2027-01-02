@@ -76,16 +76,3 @@ test('разделы меняют адрес, «Назад» возвращае�
   await page.goBack()
   await expect(tab(/^OGS/)).toHaveAttribute('aria-selected', 'true')
 })
-
-test('Замечание 135: Нао стоит отдельно от ряда, его сила идёт за игроком', async ({ open }) => {
-  const page = await open({ hash: 'play', state: FAR })
-  const rivals = main(page).getByRole('radiogroup', { name: 'Соперник' }).getByRole('radio')
-  const nao = rivals.filter({ hasText: 'Нао' })
-  await expect(nao).toHaveCount(1)
-  await expect(nao).toContainText(/сейчас \d+ кю/)
-  const [own, other] = [(await nao.boundingBox())!, (await rivals.nth(1).boundingBox())!]
-  expect(own.width).toBeGreaterThan(other.width * 3)
-  expect(own.y + own.height).toBeLessThanOrEqual(other.y)
-  await nao.click()
-  await expect(main(page).getByRole('heading', { level: 2, name: 'Нао' })).toBeVisible()
-})

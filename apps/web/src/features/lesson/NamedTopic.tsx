@@ -14,7 +14,7 @@ interface ToldProps {
 function Told({ topic, brief, children }: ToldProps) {
   const { t } = useI18n()
   return (
-    <div className={cx(styles['told'], brief && styles['brief'])}>
+    <div className={cx(styles['told'], brief && styles['brief'])} data-topic>
       <p>
         <small>{t('Тема')}</small>
         <b>{t(topic.title)}</b>

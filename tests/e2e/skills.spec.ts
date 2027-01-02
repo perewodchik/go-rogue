@@ -61,8 +61,8 @@ test('М-2 мастерская: выбор виден на столе сраз�
   await boards.nth(2).click()
   await expect(boards.nth(2)).toHaveAttribute('aria-checked', 'true')
   await expect.poll(look).not.toBe(was)
-  await unfold(/^Цвета/)
-  await choose('Цвета', /^Рынок/)
+  await unfold(/^Стол/)
+  await choose('Стол', /^Лавка тканей/)
   await main(page).getByText('Координаты на доске').click()
   const { set } = (await savedIn(page)) as unknown as { set: Record<string, unknown> }
   expect(set).toMatchObject({ coords: true })

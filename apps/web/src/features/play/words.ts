@@ -16,16 +16,23 @@ export const strengthText = (who: PersonId, size: number): string => {
   return kyu > WEAKEST_KYU ? t('новичок') : t('{k} кю', { k: kyu })
 }
 
+/** Под именем в ряду места мало: у Нао тоже только число. */
+export const seatText = (who: PersonId, size: number): string =>
+  who === 'nao' ? i18n.now.t('{k} кю', { k: naoKyu() }) : strengthText(who, size)
+
 const ALL = (Object.keys(people) as PersonId[]).filter((who) => !people[who].gone)
 /** У Нао сила своя у каждого игрока. */
-export const naoKyu = (): number => Math.max(1, kyuOf(getSaved()) - 1)
+const naoKyu = (): number => Math.max(1, kyuOf(getSaved()) - 1)
 const kyuFor = (who: PersonId, size: number) =>
   who === 'nao' ? naoKyu() : (rivalKyu(who, size) ?? WEAKEST_KYU + 1)
-/** Соперники от слабых к сильным: сначала знакомые, за ними те, до кого ещё не дошли. */
+/** Сначала Нао: его сила растёт с игроком. За ним знакомые от слабых к сильным и те, до кого не дошли. */
 export function rivalsFor(size: number): { who: PersonId; isMet: boolean }[] {
   const saved = getSaved()
   return ALL.map((who) => ({ who, isMet: hasMet(saved, who) })).sort(
-    (a, b) => Number(b.isMet) - Number(a.isMet) || kyuFor(b.who, size) - kyuFor(a.who, size),
+    (a, b) =>
+      Number(b.isMet) - Number(a.isMet) ||
+      Number(b.who === 'nao') - Number(a.who === 'nao') ||
+      kyuFor(b.who, size) - kyuFor(a.who, size),
   )
 }
 /** Самый близкий по силе из знакомых. */

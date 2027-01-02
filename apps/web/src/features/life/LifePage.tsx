@@ -97,11 +97,7 @@ function Parts({ book, at, onOpen }: PartsProps) {
           onClick={() => enter(part)}
         >
           <b>{part.no}</b>
-          <span>
-            {part.sections.map((section) => (
-              <i key={section.a} style={fill(shareOf(state, section.problems))} />
-            ))}
-          </span>
+          <i style={fill(shareOf(state, part.problems))} />
         </button>
       ))}
     </nav>
@@ -156,8 +152,10 @@ function Cards({ section }: { section: Section }) {
   )
 }
 
+/** Номер. Позиция видна, только когда на него навели мышь: двадцать пять досок сразу рябят в глазах. */
 function Card({ problem, look }: { problem: LifeProblem; look: 'done' | 'next' | 'skipped' | '' }) {
   const { t } = useI18n()
+  const [isShown, setShown] = useState(false)
   const { n } = problem
   const goal = goalText(problem)
   const state = look === 'done' ? t('Решена') : look === 'skipped' ? t('Пропущена') : ''
@@ -166,14 +164,17 @@ function Card({ problem, look }: { problem: LifeProblem; look: 'done' | 'next' |
       type="button"
       className={cx(styles['card'], look && styles[look])}
       aria-label={[t('Задача {n}', { n }), goal, state].filter(Boolean).join('. ')}
-      title={goal}
+      onPointerEnter={({ pointerType }) => pointerType === 'mouse' && setShown(true)}
+      onPointerLeave={() => setShown(false)}
       onClick={() => solveLife(problem)}
     >
-      <b>
-        {n}
-        {look === 'done' && <Icon name="tick" />}
-      </b>
-      <MiniBoard position={cardOf(problem)} size={120} />
+      <b>{n}</b>
+      {look === 'done' && <Icon name="tick" />}
+      {isShown && (
+        <span data-preview>
+          <MiniBoard position={cardOf(problem)} size={120} />
+        </span>
+      )}
     </button>
   )
 }

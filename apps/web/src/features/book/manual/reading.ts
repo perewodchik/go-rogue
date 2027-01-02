@@ -53,9 +53,10 @@ function split({ text, diagram, more = [] }: ManualStep, title: string | undefin
 }
 
 const cardsOf = ({ steps, mistake }: ManualPage): Block[] =>
-  [...steps, ...(mistake ? [mistake] : [])].map(({ text, diagram }, i) => ({
+  [...steps, ...(mistake ? [mistake] : [])].map(({ text, diagram, verdict }, i) => ({
     ...(diagram ? { title: diagram.text, diagram } : { number: i + 1 }),
     ...(text && { text }),
+    ...(verdict && { verdict }),
     isCard: true,
   }))
 

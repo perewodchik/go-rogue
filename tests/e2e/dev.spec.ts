@@ -58,8 +58,7 @@ test('схема из мастерской: меню одно во всех гл
   const page = await open({ hash: 'me/studio' })
   const color = (name: string) =>
     page.evaluate((name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim(), name)
-  await page.getByRole('tab', { name: 'Цвета' }).click()
-  await page.getByRole('radiogroup', { name: 'Цвета' }).getByRole('radio', { name: 'Рынок' }).click()
+  await page.getByRole('radiogroup', { name: 'Стол' }).getByRole('radio', { name: 'Лавка тканей' }).click()
   const seen: string[][] = []
   for (const place of ['tea', 'port', 'school']) {
     await page.evaluate((place) => (location.hash = `trail/${place}`), place)

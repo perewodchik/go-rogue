@@ -1,3 +1,4 @@
+import type { WrongLine } from '@tropa/content'
 import type { Color, Move } from '@tropa/go'
 import { i18n } from '@tropa/i18n'
 import type { SheetContent } from '../../table/index.ts'
@@ -17,6 +18,12 @@ export function wordsOf({ aim, task, goal, answers }: SolveStep): Pick<SheetCont
       ? t('Тот же приём, другое место. Вы играете чёрными.')
       : t('Тот же приём, другое место. Вы играете белыми.')
   return { title: goal ? withoutDot(t(goal)) : t('Теперь сами'), body }
+}
+
+/** Разобранная ошибка с этими ходами. Остаются ходы после неё. */
+function wrongLine({ wrong = [] }: SolveStep, played: string[]): WrongLine | undefined {
+  const known = wrong.find(({ line }) => played.every((move, i) => line[i] === move))
+  return known && { ...known, line: known.line.slice(played.length) }
 }
 
 /** Задача: верный ход за ходом, чужие ходы доска делает сама. */
@@ -61,7 +68,15 @@ export async function solve(step: SolveStep, context: StepContext): Promise<Answ
     const isHard = tries.misses > 1
     const key = lines[0]![at]!.slice(1)
     const candidates = [...new Set(lines.flatMap((line) => line.slice(at).map((mv) => mv.slice(1))))]
-    const why = await refute(desk, { point, color: me, key: isHard ? key : null, best: key, candidates })
+    const known = wrongLine(step, [...played.map(({ color, point: at }) => `${color}${at}`), `${me}${point}`])
+    const why = await refute(desk, {
+      point,
+      color: me,
+      key: isHard ? key : null,
+      best: key,
+      candidates,
+      known,
+    })
     table.marks(isHard ? [{ point: key, kind: 'ring' }] : [{ point, kind: 'cross' }])
     card(why, 'bad')
   }

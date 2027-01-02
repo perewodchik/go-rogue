@@ -1,5 +1,5 @@
 // Ответы соперника на неверные ходы в задачах. Их заранее прочитал KataGo: npm run replies.
-import type { Color, Point } from '@tropa/go'
+import { type Color, coordsOf, otherColor, type Point, pointAt } from '@tropa/go'
 
 /**
  * lost: ваши камни погибают. saved: чужие спасаются.
@@ -40,12 +40,46 @@ const load = (): Promise<Book> =>
     },
   ))
 
-/** Чем соперник накажет ход. null: об этой позиции ничего не записано. */
-export async function replyTo(stones: Stones, turn: Color, move: Point): Promise<Reply | null> {
+/** Восемь поворотов и отражений доски, у каждого обратный. */
+const TURNS = Array.from({ length: 8 }, (_, turn) => {
+  const flip = (size: number, x: number, y: number) =>
+    [turn & 1 ? size - 1 - x : x, turn & 2 ? size - 1 - y : y] as const
+  return {
+    there: (point: Point, size: number): Point => {
+      const [x, y] = flip(size, ...coordsOf(point))
+      return turn & 4 ? pointAt(y, x) : pointAt(x, y)
+    },
+    back: (point: Point, size: number): Point => {
+      const [x, y] = coordsOf(point)
+      return pointAt(...(turn & 4 ? flip(size, y, x) : flip(size, x, y)))
+    },
+  }
+})
+
+/**
+ * Чем соперник накажет ход. null: об этой позиции ничего не записано.
+ * В подборках задачи повёрнуты и с другими цветами, поэтому ищем позицию во всех видах.
+ */
+export async function replyTo(
+  { size, black, white }: Stones & { size: number },
+  turn: Color,
+  move: Point,
+): Promise<Reply | null> {
   const book = await load().catch(() => null)
-  const known = book?.[positionKey(stones, turn)]
-  if (!known) return null
-  // Общего ответа нет, когда и пропустить ход здесь не страшно.
-  const text = known[move] ?? known['*'] ?? 'f'
-  return { harm: HARM[text[0]!]!, point: text.slice(1) || null }
+  if (!book) return null
+  for (const swaps of [false, true])
+    for (const { there, back } of TURNS) {
+      const [mine, other] = [black, white].map((side) => side.map((point) => there(point, size))) as [
+        Point[],
+        Point[],
+      ]
+      const stones = swaps ? { black: other, white: mine } : { black: mine, white: other }
+      const known = book[positionKey(stones, swaps ? otherColor(turn) : turn)]
+      if (!known) continue
+      // Общего ответа нет, когда и пропустить ход здесь не страшно.
+      const text = known[there(move, size)] ?? known['*'] ?? 'f'
+      const point = text.slice(1)
+      return { harm: HARM[text[0]!]!, point: point ? back(point, size) : null }
+    }
+  return null
 }
