@@ -54,7 +54,7 @@ test('У-7 итог урока ведёт сразу к следующему ш�
   const table = new Table(page)
   await passSteps(table, '0.02', 0)
   await table.button(/^Дальше: /).click()
-  await expect(table.sheet.getByRole('group', { name: /^Шаг 1 из/ })).toBeVisible()
+  await expect(table.sheet.getByRole('img', { name: /^Шаг 1 из/ })).toBeVisible()
   await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeHidden()
 })
 

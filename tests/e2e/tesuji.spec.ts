@@ -113,7 +113,7 @@ for (const [id, [course, label]] of Object.entries(LINKS))
     const table = new Table(page)
     const { steps, views } = lessonOf(id)
     for (const [i, step] of steps.entries()) {
-      await expect(table.sheet.getByRole('group', { name: `Шаг ${i + 1} из ${steps.length}` })).toBeVisible()
+      await expect(table.sheet.getByRole('img', { name: `Шаг ${i + 1} из ${steps.length}` })).toBeVisible()
       await passStep(table, step, views[i]!)
     }
     await table.sheet.getByRole('button', { name: label }).click()

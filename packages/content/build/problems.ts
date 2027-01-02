@@ -13,6 +13,8 @@ interface PickedProblem {
   wrong?: WrongLine[]
   /** Почему решение верно: видно после ответа. */
   explanation?: string
+  /** Урок о приёме, которым она решается, если это не приём её урока. */
+  about?: string
   /** Камни, если позицию из источника пришлось поправить: там задача труднее, чем нужно уроку. */
   stones?: Pick<Problem, 'black' | 'white'>
   /** Как задачу проверил человек. */
@@ -29,6 +31,7 @@ export function buildProblems(numbers: Numbers, report: Report): Record<string, 
     stones,
     wrong,
     explanation,
+    about,
   }: PickedProblem): Problem => {
     const { size, black, white, source } = collected(id)
     return {
@@ -42,6 +45,7 @@ export function buildProblems(numbers: Numbers, report: Report): Record<string, 
       ...(wrong && { wrong }),
       task,
       ...(explanation && { explanation }),
+      ...(about && { about }),
       source,
     }
   }

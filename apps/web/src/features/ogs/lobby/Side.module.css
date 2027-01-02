@@ -14,7 +14,7 @@
   border-radius: var(--r-16);
   background: var(--paper);
   box-shadow:
-    0 0 0 var(--ring-3) var(--accent),
+    0 0 0 var(--ring-3) var(--accent-line),
     var(--rest-5);
 }
 

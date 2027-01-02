@@ -125,6 +125,8 @@ export interface Problem {
   wrong?: WrongLine[]
   task: string
   explanation?: string
+  /** Урок о приёме, которым она решается, если это не приём её урока. */
+  about?: string
   source: string
 }
 
@@ -170,6 +172,8 @@ export interface SolveStep extends StepBase {
   task?: string
   goal?: string
   explanation?: string
+  /** Урок о приёме, которым она решается, если это не приём её урока. */
+  about?: string
   /** Страница Sensei's Library, откуда взята задача. */
   source?: string
 }

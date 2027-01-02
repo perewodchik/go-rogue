@@ -17,10 +17,10 @@
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-  color: var(--cloth-ink);
+  color: var(--own-cloth-ink);
   font: 800 var(--t-body)/1 var(--font-text);
   white-space: nowrap;
-  background: linear-gradient(rgb(255 255 255 / 20%) 0 8px, transparent 0), var(--cloth);
+  background: linear-gradient(rgb(255 255 255 / 20%) 0 8px, transparent 0), var(--own-cloth);
   border-radius: var(--r-6) var(--r-6) var(--r-12) var(--r-12);
 }
 .sign::before {

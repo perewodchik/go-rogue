@@ -7,6 +7,7 @@ import { Confirm } from './Confirm.tsx'
 import { Mentor } from './Mentor.tsx'
 import { NoteBox } from './NoteBox.tsx'
 import { StepBar } from './StepBar.tsx'
+import { StepStones } from './StepStones.tsx'
 
 export default { title: 'Реплики и пояснения' }
 
@@ -27,10 +28,11 @@ export const Ответы = () => (
     <NoteBox small>Мелкое пояснение в карточке.</NoteBox>
   </>
 )
-export const Шаги = () => <StepBar label="Шаг 3 из 7" at={2} count={7} />
-export const Длинный_ряд = () => <StepBar label="Шаг 5 из 14" at={4} count={14} />
+export const Полоса_шагов = () => <StepBar label="Решено 2 из 7" done={2} count={7} />
+export const Шаги = () => <StepStones label="Шаг 3 из 7" at={2} count={7} />
+export const Длинный_ряд = () => <StepStones label="Шаг 5 из 14" at={4} count={14} />
 export const Шаги_с_переходом = () => (
-  <StepBar
+  <StepStones
     label="Шаг 2 из 7"
     at={1}
     count={7}

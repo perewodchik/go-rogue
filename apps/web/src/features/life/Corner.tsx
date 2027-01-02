@@ -45,13 +45,3 @@ export function ProblemNumber({ problem, onPick }: ProblemNumberProps) {
     </div>
   )
 }
-
-/** Какая по счёту задача практики: здесь к соседней не перейти. */
-export const PracticeNumber = ({ at, all }: { at: number; all: number }) => {
-  const { t } = useI18n()
-  return (
-    <div className={styles['number']}>
-      <span className={styles['count']}>{t('{a} из {n}', { a: at, n: all })}</span>
-    </div>
-  )
-}

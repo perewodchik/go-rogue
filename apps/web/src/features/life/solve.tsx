@@ -29,7 +29,9 @@ interface Stop {
 /** Чем лист задачи отличается в сборнике и в практике на тропе. */
 export interface Frame {
   /** Справа от имени: номер задачи. */
-  number: ReactNode
+  number?: ReactNode
+  /** Которая задача на тропе: полоса по верхнему краю листа. */
+  steps?: NonNullable<SheetContent['steps']>
   /** Под последним словом: сколько решено. */
   foot(): ReactNode
 }
@@ -205,13 +207,15 @@ export class LifeTable {
   /** isOver: помощь уже ни к чему, справа от имени только номер. */
   private head(isOver = false): SheetContent {
     const { problem } = this
+    const { number, steps } = this.frame
     const isStuck = !isOver && (misses.get(problem) ?? 0) >= PATIENCE
     const help: Help | null = isStuck ? (this.isHinted ? 'show' : 'hint') : null
     return {
       mentor: { who: mentorOf(problem) },
-      top: (
+      steps,
+      top: (help || number) && (
         <Corner help={help} onHelp={(help) => this.desk.choose(help)}>
-          {this.frame.number}
+          {number}
         </Corner>
       ),
       title: goalText(problem),
@@ -242,8 +246,10 @@ export class LifeTable {
     const { title, note } = solvedText(this.problem, answer)
     const isKo = answer.end === 'ko'
     misses.delete(this.problem)
+    const { steps } = this.frame
     return this.desk.ask({
       ...this.head(true),
+      ...(steps && this.isOwn && { steps: { ...steps, done: steps.at + 1 } }),
       ...(isKo && { mentor: { who: KO_MASTER } }),
       ...{ title: this.isOwn ? title : t('Теперь попробуйте сами'), note, go, tone: 'ok', onward: true },
       foot: this.frame.foot,

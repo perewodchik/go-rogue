@@ -31,7 +31,7 @@
 .reel input::-webkit-slider-runnable-track {
   height: 10px;
   border-radius: var(--r-6);
-  background: linear-gradient(90deg, var(--accent) var(--done), var(--line) 0);
+  background: linear-gradient(90deg, var(--accent-line) var(--done), var(--line) 0);
 }
 
 .reel input::-moz-range-track {
@@ -65,7 +65,7 @@
 
 .reel input:focus-visible {
   border-radius: var(--r-12);
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--accent-line);
   outline-offset: 4px;
 }
 

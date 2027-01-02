@@ -195,7 +195,7 @@ test('З-16 практика на тропе: задачи подряд, про�
   const table = new Table(page)
   for (const [i, name] of stop.tasks.entries()) {
     const { book, n } = lifeByName(name)!
-    await expect(table.sheet.getByText(`${i + 1} из ${stop.tasks.length}`, { exact: true })).toBeVisible()
+    await expect(table.sheet.getByRole('img', { name: `Шаг ${i + 1} из ${stop.tasks.length}` })).toBeVisible()
     await solve(table, n, await loadLifeAnswers(book))
     await table.button('Дальше').click()
   }

@@ -16,13 +16,13 @@ export async function tap(page: Page, name: string, [left, top, lines] = [8, 0, 
   const position = await board.evaluate(
     (element, [x, y, lines]) => {
       const { width, height } = element.getBoundingClientRect()
-      // Те же доли, что у доски: поле 1,06 клетки, торец и тень снизу.
+      // Те же доли, что у доски: поле 1,06 клетки, торца и тени нет.
       const across = lines! - 1 + 1.06 * 2
-      const cell = Math.min(width / (across * 1.03), height / (across * 1.066))
+      const cell = Math.min(width, height) / across
       const board = across * cell
       return {
         x: (width - board) / 2 + (1.06 + x!) * cell,
-        y: (height - board * 1.036) / 2 + (1.06 + y!) * cell,
+        y: (height - board) / 2 + (1.06 + y!) * cell,
       }
     },
     [COLUMNS.indexOf(name[0]!) - left!, 19 - Number(name.slice(1)) - top!, lines!],

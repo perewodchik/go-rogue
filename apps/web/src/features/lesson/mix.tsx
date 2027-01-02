@@ -34,7 +34,7 @@ export async function solveMix(desk: Desk, { teacher }: District, mix: OpenMix):
     {
       desk,
       mentor: teacher,
-      before: mix.res.length,
+      before: { asked: mix.res.length, clean: mix.res.filter(([, good]) => good).length },
       mix: {
         onAnswer(clean) {
           results.push([topicOfLesson(items[at]!.lesson)?.id, clean ? 1 : 0])

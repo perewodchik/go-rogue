@@ -138,5 +138,5 @@ test('слабая тема ведёт к уроку, а телефон вмещ
   await expect(new Table(page).button('Сдать ещё раз')).toBeInViewport()
   await shot(page, 'failed-phone')
   await weak.first().click()
-  await expect(new Table(page).sheet.getByRole('group', { name: /^Шаг 1 из/ })).toBeVisible()
+  await expect(new Table(page).sheet.getByRole('img', { name: /^Шаг 1 из/ })).toBeVisible()
 })

@@ -4,7 +4,7 @@ import { useI18n } from '@tropa/i18n'
 import { cx, Icon, type IconName } from '@tropa/ui'
 import type { Color } from '@tropa/go'
 import { type PointerEvent, useEffect, useMemo, useRef, useState } from 'react'
-import { PlainBoard, type Study, StudyButton, studyOf, useIsPhone } from '../../table/index.ts'
+import { PlainBoard, type Study, StudyButton, studyOf } from '../../table/index.ts'
 import styles from './course.module.css'
 import type { Figure } from './lessons/index.ts'
 import { type Frame, framesOf, lastPoint, nameOn, pointOn, turnAfter } from './positions.ts'
@@ -169,8 +169,6 @@ export function LessonBoard(props: LessonBoardProps) {
   const whole = useMemo(() => wholeBoard(size), [size])
   const part = shown ?? whole
   const [view, setView] = useState<BoardView | null>(null)
-  // Тень не обрезана по краям, а на телефоне не шире полей страницы.
-  const isPhone = useIsPhone()
   const before = useRef<Frame>(undefined)
   const { canPress, leave, move } = useAim(view, props.aim, size)
   useEffect(() => view?.setView(part), [view, part])
@@ -206,7 +204,7 @@ export function LessonBoard(props: LessonBoardProps) {
       }}
     >
       <div role="img" aria-label={label} className={styles['canvas']}>
-        <PlainBoard ref={setView} className={styles['canvas']} coords pad={isPhone ? 28 : 48} />
+        <PlainBoard ref={setView} className={styles['canvas']} coords flat pad={12} />
       </div>
       <StudyButton study={() => studied(props)} />
     </div>

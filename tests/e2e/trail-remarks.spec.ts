@@ -35,7 +35,7 @@ test('конец урока ведёт дальше по дороге, мимо 
   await expect(table.button(/^Дальше: /)).toBeVisible()
   await expect(table.button('Пропустить и идти дальше')).toHaveCount(0)
   await table.button(/^Дальше: /).click()
-  await expect(table.sheet.getByRole('group', { name: /^Шаг 1 из/ })).toBeVisible()
+  await expect(table.sheet.getByRole('img', { name: /^Шаг 1 из/ })).toBeVisible()
 })
 
 test('8: название района открывает список всех районов', async ({ open, page }) => {
@@ -181,6 +181,9 @@ test('камень с задачами: ошибка возвращает зад
     if (!(await again.isVisible())) await solveStep(table, first!, CORNER)
     await expect(again).toBeVisible({ timeout: 500 })
   }).toPass()
+  // Замечание 191: решена не сразу, полоса не двинулась, и слов «1 из 5» рядом нет.
+  await expect(count(1, 5)).toHaveAttribute('data-done', '0')
+  await expect(table.sheet).not.toContainText('1 из 5')
   await table.button('Дальше').click()
   for (const step of steps.slice(1)) await passStep(table, step, CORNER)
   // Повтор идёт на прежнем месте: шагов не прибавилось, остальные отмечены решёнными.

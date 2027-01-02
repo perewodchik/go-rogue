@@ -43,7 +43,7 @@
 }
 
 .days button[aria-checked='true'] {
-  box-shadow: 0 0 0 var(--ring-4) var(--accent);
+  box-shadow: 0 0 0 var(--ring-4) var(--accent-line);
 }
 
 @media (max-width: 980px) {

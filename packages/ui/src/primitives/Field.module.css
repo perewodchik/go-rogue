@@ -11,9 +11,9 @@
 }
 
 .input:focus {
-  border-color: var(--accent);
+  border-color: var(--accent-line);
   outline: 0;
-  box-shadow: inset 0 0 0 var(--lift-1) var(--accent);
+  box-shadow: inset 0 0 0 var(--lift-1) var(--accent-line);
 }
 
 .input::placeholder {

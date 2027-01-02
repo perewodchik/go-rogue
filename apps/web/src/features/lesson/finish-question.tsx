@@ -19,7 +19,6 @@ export async function finishQuestion(
   const { desk, mix, mentor, steps, tries } = context
   const result = tries.misses ? 'miss' : 'clean'
   tellAnswer(step, context, true)
-  context.solved(result)
   mix?.onAnswer(result === 'clean')
   const last = context.last && !mix?.returns?.()
   const topic = mix && topicOf(step)
@@ -32,7 +31,7 @@ export async function finishQuestion(
   )
   await desk.ask({
     mentor: { who: mentor },
-    steps: steps.solved === undefined ? steps : { ...steps, solved: [...steps.solved, steps.at] },
+    steps: steps.done !== undefined && result === 'clean' ? { ...steps, done: steps.done + 1 } : steps,
     tone: 'ok',
     ...sheet,
     foot,

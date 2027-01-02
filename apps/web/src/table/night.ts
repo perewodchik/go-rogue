@@ -16,6 +16,8 @@ export function useTableEdge(district: string, home: string): string {
   const { scene, light, theme } = useSettings()
   const isNight = useIsNight()
   const edge = findScene(scene === 'auto' ? home : scene).top?.[light ? 0 : 1]
-  const color = edge ?? findTheme(pageTheme(theme, district), isNight).colors.ground2
-  return isNight ? dimmed(color) : color
+  const paint = findTheme(pageTheme(theme, district), isNight)
+  const color = edge ?? paint.colors.ground2
+  // Салон и Верхний зал нарисованы тёмными, их рисунок не приглушают.
+  return paint.dark && paint.dusk ? dimmed(color) : color
 }

@@ -1,13 +1,13 @@
 // Позиция «Где ходить?»: у каждого варианта цена и причина.
 import { useI18n } from '@tropa/i18n'
-import { useMemo } from 'react'
+import { type ReactNode, useMemo } from 'react'
 import { ChoiceAsk } from './ChoiceAsk.tsx'
 import type { Position } from './positions.ts'
 import { choiceOf } from './reason.ts'
 
 interface WhereAskProps {
   position: Position
-  count: string
+  count: ReactNode
   onNext(): void
 }
 export function WhereAsk({ position: { setup, answers }, count, onNext }: WhereAskProps) {

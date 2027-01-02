@@ -19,8 +19,8 @@
     height: 118px;
     pointer-events: none;
     background: linear-gradient(
-      var(--veil, var(--ground)) 38%,
-      color-mix(in srgb, var(--veil, var(--ground)) 82%, transparent) 68%,
+      var(--ground) 38%,
+      color-mix(in srgb, var(--ground) 82%, transparent) 68%,
       transparent
     );
   }

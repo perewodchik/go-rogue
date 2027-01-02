@@ -27,7 +27,7 @@
 
 .steps b::before {
   content: counter(step) '. ';
-  color: var(--accent);
+  color: var(--accent-line);
 }
 
 .steps p {

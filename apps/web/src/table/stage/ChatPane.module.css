@@ -43,7 +43,7 @@
 .chat .mine {
   align-self: flex-end;
   border-radius: var(--r-16) var(--r-6) var(--r-16) var(--r-16);
-  background: color-mix(in srgb, var(--accent), var(--paper) 78%);
+  background: color-mix(in srgb, var(--accent-line), var(--paper) 78%);
 }
 
 .chat small {

@@ -16,6 +16,6 @@
 }
 
 .options button:hover {
-  border-color: var(--accent);
+  border-color: var(--accent-line);
   background: var(--paper2);
 }

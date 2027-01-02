@@ -87,12 +87,12 @@
 }
 
 .chances polyline {
-  stroke: var(--accent);
+  stroke: var(--accent-line);
   stroke-width: 2;
 }
 
 .chances circle {
-  fill: var(--accent);
+  fill: var(--accent-line);
   stroke: none;
   cursor: pointer;
 }

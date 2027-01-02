@@ -39,21 +39,20 @@ function sheetOf(step: ShowStep, { desk, lesson, steps, mentor }: StepContext): 
   }
 }
 
-/** Объяснение: диаграмма и слова учителя. isSeen: сюда вернулись, ходы уже на доске. */
-export async function show(step: ShowStep, context: StepContext, isSeen = false): Promise<'shown'> {
+/** Объяснение: диаграмма и слова учителя. */
+export async function show(step: ShowStep, context: StepContext): Promise<'shown'> {
   const { desk, last } = context
   const { position } = step
   const sheet = sheetOf(step, context)
   const long = position.moves.length > BY_HAND
   const count = position.moves.length
-  const canTurn = long || (isSeen && !!count)
   /** Лист, когда на доске at ходов. */
   const talk = (at: number, isBusy = false): SheetContent => ({
     ...sheet,
     go: nextText(last),
     onward: !last,
     isBusy,
-    ...(canTurn && {
+    ...(long && {
       foot: (choose) => (
         <>
           {sheet.foot?.(choose)}
@@ -71,8 +70,7 @@ export async function show(step: ShowStep, context: StepContext, isSeen = false)
       turn: (by) => desk.choose(`move:${at + by}`),
     }),
   })
-  if (isSeen) standPlayed(position, count, long, context)
-  else if (long) await playAll(position, talk(0, true), context)
+  if (long) await playAll(position, talk(0, true), context)
   else await playByHand(position, sheet, context)
   for (let at = count; ;) {
     const answer = await desk.ask(talk(at))
@@ -87,16 +85,16 @@ export async function show(step: ShowStep, context: StepContext, isSeen = false)
     if (to < 0 || to > count) continue
     if (to > at) knock()
     at = to
-    standPlayed(position, at, true, context)
+    standPlayed(position, at, context)
   }
 }
 
 /** Диаграмма, на которой сделаны первые count ходов. */
-function standPlayed(position: Diagram, count: number, isNumbered: boolean, { desk }: StepContext): void {
+function standPlayed(position: Diagram, count: number, { desk }: StepContext): void {
   desk.table.lay(position)
   if (!count) return
   standAfter(desk, position, position.moves.slice(0, count))
-  desk.table.marks(isNumbered ? numbered(desk, position, count) : marksOf(position))
+  desk.table.marks(numbered(desk, position, count))
 }
 
 async function playByHand(position: Diagram, sheet: SheetContent, { desk }: StepContext): Promise<void> {

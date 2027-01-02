@@ -1,0 +1,116 @@
+.stones {
+  --size: 30px;
+
+  display: flex;
+  width: 100%;
+}
+
+/* Место шага: камень слева и линия до следующего. Последнее место только под камень. */
+.stones > * {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  min-width: 0;
+  height: 36px;
+  font-style: normal;
+}
+
+.stones > :last-child {
+  flex: none;
+}
+
+.stones > :not(:last-child)::after {
+  content: '';
+  flex: 1;
+  height: 3px;
+  background: var(--line);
+}
+
+.stones > [data-look='done']:not(:last-child)::after {
+  background: var(--accent-line);
+}
+
+.stones b {
+  display: grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--size);
+  height: var(--size);
+  border: 2px solid var(--line);
+  border-radius: var(--r-round);
+  color: var(--soft);
+  font: 800 var(--t-small) / 1 var(--font-text);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--time-hover),
+    border-color var(--time-hover);
+}
+
+.stones svg {
+  width: 16px;
+  height: 16px;
+}
+
+.stones [data-look='done'] b {
+  border-color: var(--accent-line);
+  color: var(--accent-line);
+}
+
+.stones [data-look='open'] b {
+  border-color: var(--accent-line);
+  color: var(--ink);
+}
+
+/* Нынешнему места всегда хватает, даже среди бусин на телефоне. */
+.stones > [data-look='now'] {
+  min-width: 42px;
+}
+
+.stones > [data-look='now']:last-child {
+  min-width: 36px;
+}
+
+/* Нынешний: целый камень с бликом. */
+.stones [data-look='now'] b {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: radial-gradient(circle at 34% 26%, rgb(255 255 255 / 26%), transparent 46%), var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--t-ui);
+}
+
+/* Палец крупнее камня: нажимается и место над ним и под ним. */
+.stones button::before {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.beads {
+  --size: 14px;
+}
+
+.beads :not([data-look='now']) > b {
+  font-size: 0;
+}
+
+.beads svg {
+  display: none;
+}
+
+.beads [data-look='done'] b {
+  background: var(--accent-line);
+}
+
+@media (hover: hover) {
+  .stones button:hover b {
+    background: color-mix(in srgb, var(--accent-line) 20%, transparent);
+  }
+
+  .beads button:hover b {
+    background: var(--ink);
+  }
+}

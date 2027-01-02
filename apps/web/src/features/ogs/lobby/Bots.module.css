@@ -39,7 +39,7 @@
 }
 
 .bots > div button[aria-pressed='true'] {
-  box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
+  box-shadow: inset 0 0 0 var(--ring-3) var(--accent-line);
 }
 
 .bots span {

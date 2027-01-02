@@ -52,7 +52,7 @@
 }
 
 .list .now a {
-  box-shadow: inset 0 0 0 var(--ring-4) var(--accent);
+  box-shadow: inset 0 0 0 var(--ring-4) var(--accent-line);
 }
 
 .list .now i {
@@ -113,7 +113,7 @@
   }
 
   .list .now i {
-    box-shadow: 0 0 0 var(--ring-4) color-mix(in srgb, var(--accent) 24%, var(--paper));
+    box-shadow: 0 0 0 var(--ring-4) color-mix(in srgb, var(--accent-line) 24%, var(--paper));
   }
 
   /* Полка цвета страницы: список уходит под неё, а не торчит вокруг кнопки. */

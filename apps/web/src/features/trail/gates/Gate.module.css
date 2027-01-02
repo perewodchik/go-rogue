@@ -128,16 +128,16 @@
 }
 /* Главное дело страницы это только открытые ворота. Пока закрыто, главное ещё впереди. */
 .gate:not([data-gate='shut']) .offer {
-  background: var(--accent);
-  color: var(--accent-ink);
-  box-shadow: 0 var(--lift-5) 0 var(--accent-2);
+  background: var(--own-accent);
+  color: var(--own-accent-ink);
+  box-shadow: 0 var(--lift-5) 0 var(--own-accent-2);
   transition:
     transform var(--time-press),
     box-shadow var(--time-press);
 }
 .gate:not([data-gate='shut']):active .offer {
   transform: translateY(4px);
-  box-shadow: 0 var(--lift-1) 0 var(--accent-2);
+  box-shadow: 0 var(--lift-1) 0 var(--own-accent-2);
 }
 .offer svg {
   width: 22px;

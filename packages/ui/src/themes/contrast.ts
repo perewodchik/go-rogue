@@ -16,6 +16,9 @@ export const TEXT_PAIRS: readonly [text: keyof ThemeColors, surface: keyof Theme
   ['ink', 'ground2'],
 ]
 
+/** Кольцу, черте и крупной букве хватает меньшего. */
+export const VISIBLE = 3
+
 /** Контраст двух цветов #rrggbb по правилам WCAG: от 1 до 21. */
 export function contrast(a: string, b: string): number {
   const [light, dark] = [brightness(a), brightness(b)].sort((x, y) => y - x) as [number, number]

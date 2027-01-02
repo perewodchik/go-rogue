@@ -1,5 +1,4 @@
-/* stylelint-disable color-no-hex -- тень на столе, сам стол рисунок */
-/* Предметы на столе. Сам стол в PracticeDesk. */
+/* stylelint-disable color-no-hex -- тень под доской */
 .title {
   margin: 0 0 var(--s-20);
   font-size: var(--t-title-m);
@@ -10,11 +9,11 @@
   line-height: 1.2;
 }
 
-/* Доска на столе: тень от одной лампы, под рукой чуть приподнимается. */
+/* Доска: тень от одной лампы, под рукой чуть приподнимается. */
 .board {
   display: block;
   transition: transform var(--time-hover);
-  filter: var(--board-filter, brightness(1)) drop-shadow(0 10px 9px #0b173066);
+  filter: var(--board-filter, brightness(1)) drop-shadow(0 10px 9px #00000047);
 }
 
 .board svg {
@@ -28,7 +27,6 @@
   grid-template-columns: 340px minmax(0, 1fr);
   align-items: center;
   gap: var(--s-32) var(--s-40);
-  padding-left: var(--s-40);
 }
 
 .words {
@@ -47,12 +45,10 @@
 .words h1 {
   font-size: var(--t-title-xl);
   text-wrap: balance;
-  text-shadow: 0 2px 12px var(--cloth-blue);
 }
 
 .words p {
   max-width: 34ch;
-  text-shadow: 0 1px 8px var(--cloth-blue);
 }
 
 /* Позиции */
@@ -101,7 +97,6 @@
   .main {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    padding-left: 0;
   }
 
   .main > .board {

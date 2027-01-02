@@ -55,6 +55,12 @@
   gap: var(--s-8) var(--s-16);
 }
 
+.tone small {
+  width: 100%;
+  color: var(--soft);
+  font-size: var(--t-small);
+}
+
 @media (min-width: 1240px) and (max-height: 800px) {
   .studio {
     --tabs: 28px;

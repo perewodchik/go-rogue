@@ -15,8 +15,6 @@ export type Mark =
 /** Цвета темы, которые нужны меткам. */
 export interface Accent {
   accent: string
-  /** Тёмная пара: жёлтый и оранжевый не видны на белом камне и светлом дереве. */
-  deep: string
 }
 type Pen = CanvasRenderingContext2D
 const DARK = '#20243a'
@@ -40,12 +38,13 @@ function brightness(color: string): number {
   return 0.3 * r! + 0.59 * g! + 0.11 * b!
 }
 
-/** Метка одного цвета с темой, но так, чтобы её было видно. */
+/** Метка одного цвета с темой. Тёмно-синий на чёрном камне и тёмной доске не виден, там он светлее. */
 function hue({ colors, board, colorAt }: MarkScene, point: Point): string {
-  if (brightness(colors.accent) <= 0.6) return colors.accent
   const under = colorAt(point)
-  const light = under ? under === 'W' : brightness(board.face) > 0.45
-  return light ? colors.deep : colors.accent
+  const isDark = under ? under === 'B' : brightness(board.face) < 0.45
+  return isDark && brightness(colors.accent) < 0.3
+    ? `color-mix(in srgb, ${colors.accent}, #fff 62%)`
+    : colors.accent
 }
 function ink({ board, colorAt }: MarkScene, point: Point): string {
   const under = colorAt(point)
@@ -75,7 +74,7 @@ export function drawMark(scene: MarkScene, mark: Exclude<Mark, { kind: 'beyond' 
   else if (mark.kind === 'badge') drawBadge(pen, mark.text, at)
   else if (mark.kind === 'dot') drawDot(scene, mark.point, at, taken)
   else if (mark.kind === 'last') drawLast(scene, mark.point, at)
-  else if (mark.kind === 'ring') drawRing(scene, mark.point, at)
+  else if (mark.kind === 'ring') drawRing(scene, mark.point, at, taken)
   else if (mark.kind === 'good') drawGood(pen, at)
   else drawCross(pen, at, frame.cell)
 }
@@ -111,8 +110,15 @@ function drawDot(scene: MarkScene, point: Point, at: Spot, taken: boolean): void
   if (!taken) pen.stroke()
 }
 
-function drawRing(scene: MarkScene, point: Point, at: Spot): void {
+function drawRing(scene: MarkScene, point: Point, at: Spot, taken: boolean): void {
   const { pen, frame, colors } = scene
+  // На камне тонкое кольцо, как в книгах: белое на чёрном, чёрное на белом. Внутри хватает места букве.
+  if (taken) {
+    pen.strokeStyle = ink(scene, point)
+    pen.lineWidth = Math.max(1.5, frame.cell * 0.055)
+    circle(pen, at, at.r * 0.76)
+    return pen.stroke()
+  }
   pen.strokeStyle = hue(scene, point)
   pen.lineWidth = Math.max(3, frame.cell * 0.08)
   circle(pen, at, at.r * 0.72)

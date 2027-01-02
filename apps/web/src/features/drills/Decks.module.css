@@ -1,4 +1,4 @@
-/* stylelint-disable color-no-hex -- тень и надписи на столе, бумага и чернила из темы */
+/* stylelint-disable color-no-hex -- белое на цветной обложке, остальное из темы */
 .decks {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -36,7 +36,7 @@
   min-height: 42px;
   padding: var(--s-6) var(--s-16);
   background: var(--deck);
-  color: var(--on-cloth);
+  color: #ffffff;
   font: 800 var(--t-ui) / 1.2 var(--font-display);
 }
 
@@ -74,8 +74,8 @@
 }
 
 .words p {
+  color: var(--soft);
   font-weight: 700;
-  opacity: 0.85;
 }
 
 /* По делению на часть, как внутри сборника. */
@@ -89,7 +89,11 @@
   max-width: 64px;
   height: 6px;
   border-radius: var(--r-6);
-  background: linear-gradient(90deg, var(--on-cloth) var(--full), #ffffff3d var(--full));
+  background: linear-gradient(
+    90deg,
+    var(--ok) var(--full),
+    color-mix(in srgb, var(--ink) 16%, transparent) var(--full)
+  );
 }
 
 @media (hover: hover) {

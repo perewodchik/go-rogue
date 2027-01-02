@@ -98,6 +98,14 @@ export const scenes: readonly SceneDef[] = [
     effect: ripples,
   }),
   flatScene({
+    id: 'navy',
+    name: 'Нэйви',
+    note: 'Тёмно-синее сукно, и кнопки тоже',
+    sample: 'linear-gradient(90deg,#22386a 31%,#E9BE72 0 69%,#22386a 0)',
+    color: '#22386a',
+    top: ['#22386a', '#22386a'],
+  }),
+  flatScene({
     id: 'plain',
     name: 'Чистый цвет',
     note: 'Ничего, кроме доски',

@@ -1,4 +1,4 @@
-// Урок: по кружкам к пройденным шагам, повтор, счёт двумя способами, указатель над столом.
+// Урок: шаги только вперёд, повтор, счёт двумя способами, указатель над столом.
 import type { Page } from '@playwright/test'
 import { route } from '@tropa/content'
 import { expect, type Open, test } from '../support/fixtures.ts'
@@ -7,39 +7,25 @@ import { passSteps, savedIn, startStep, stepStone } from '../support/start.ts'
 import { progressAt, ROUTE } from '../support/states.ts'
 import { Table } from '../support/table.ts'
 
-const at = (table: Table, i: number) => table.sheet.getByRole('group', { name: new RegExp(`^Шаг ${i} из`) })
-const dot = (table: Table, i: number) => table.button(new RegExp(`^Шаг ${i} из`))
+const at = (table: Table, i: number) => table.sheet.getByRole('img', { name: new RegExp(`^Шаг ${i} из`) })
 const ONWARD = { name: 'Дальше', exact: true }
 
-test('по кружкам возвращаются к пройденным шагам, вперёд не забежать, решённое не пропадает', async ({
+test('Замечание 184: полоса лежит по верхнему краю листа, по ней не ходят, шаги только вперёд', async ({
   open,
 }) => {
   const page = await startStep(open, '0.02')
   const table = new Table(page)
   await expect(at(table, 1)).toBeVisible()
+  await passSteps(table, '0.02', 0, 2)
+  const sheet = (await table.sheet.boundingBox())!
+  const bar = (await at(table, 3).boundingBox())!
+  expect(bar.y - sheet.y).toBeLessThan(1)
+  expect(bar.height).toBeLessThan(7)
+  expect(Math.abs(bar.width - sheet.width)).toBeLessThan(20)
   await expect(table.button(/^Шаг/)).toHaveCount(0)
-  await passSteps(table, '0.02', 0, 4)
-  await expect(at(table, 5)).toBeVisible()
-  await expect(table.button(/^Шаг/)).toHaveCount(4)
-  await dot(table, 4).click()
-  // Решённый шаг: видно ответ, можно идти дальше или решить снова.
-  await expect(at(table, 4)).toBeVisible()
-  await expect(table.sheet.getByText('Этот шаг вы уже решили.')).toBeVisible()
-  await table.button('Решить ещё раз').click()
-  await table.myTurn()
-  await table.tap('aa')
-  await expect(table.sheet.getByText(/^Соперник (отвечает сюда|занял важный пункт)/)).toBeVisible()
-  await dot(table, 1).click()
-  await expect(at(table, 1)).toBeVisible()
-  // Вперёд можно, но не дальше шага, до которого уже дошли.
-  await expect(table.button(/^Шаг/)).toHaveCount(4)
-  await dot(table, 3).click()
+  await page.mouse.click(bar.x + 20, bar.y + 2)
+  await page.keyboard.press('Backspace')
   await expect(at(table, 3)).toBeVisible()
-  await table.sheet.getByRole('button', ONWARD).click()
-  await table.sheet.getByRole('button', ONWARD).click()
-  await passSteps(table, '0.02', 4)
-  await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()
-  expect((await savedIn(page))['fix'] ?? []).toEqual([])
 })
 
 test('на уроке ошибок не считаем: ни в итоге, ни на повторение', async ({ open }) => {
@@ -49,9 +35,7 @@ test('на уроке ошибок не считаем: ни в итоге, ни
   await table.myTurn()
   await table.tap('aa')
   await expect(table.sheet.getByText(/^Соперник (отвечает сюда|занял важный пункт)/)).toBeVisible()
-  await page.keyboard.press('Backspace')
-  await expect(at(table, 3)).toBeVisible()
-  await table.sheet.getByRole('button', ONWARD).click()
+  await table.myTurn()
   await passSteps(table, '0.02', 3)
   await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toBeVisible()
   await expect(table.sheet.getByText(/ошиб|с первого раза/i)).toHaveCount(0)
@@ -75,20 +59,6 @@ test('Замечания 18 и 21: после урока его можно пр�
   await expect(at(table, 1)).toBeVisible()
   await expect(table.sheet.getByRole('heading', { name: 'Урок пройден' })).toHaveCount(0)
   expect((await savedIn(page))['done']).toHaveProperty(['0.03'])
-})
-
-test('на телефоне кружок под пальцем, кнопки «Назад» нет', async ({ open, page }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
-  await startStep(open, '0.02')
-  const table = new Table(page)
-  await passSteps(table, '0.02', 0, 1)
-  await expect(at(table, 2)).toBeVisible()
-  await expect(table.button('Назад')).toHaveCount(0)
-  const box = (await dot(table, 1).boundingBox())!
-  expect(box.width).toBeGreaterThanOrEqual(20)
-  // Нажали чуть выше кружка: он всё равно понял.
-  await page.mouse.click(box.x + box.width / 2, box.y - 8)
-  await expect(at(table, 1)).toBeVisible()
 })
 
 test('Замечание 24: счёт по территории и по площади складывается из видимых чисел', async ({ open }) => {
@@ -160,7 +130,7 @@ test.describe('Замечание 37: повторённый урок', () => {
     const { table } = await again(open, '2.02')
     await expect(table.button('Дальше: Главный пункт фигуры')).toBeVisible()
     await table.sheet.locator('[data-main]').click()
-    await expect(table.sheet.getByText('1 из 5', { exact: true })).toBeVisible()
+    await expect(at(table, 1)).toBeVisible()
   })
 
   test('кнопка внизу одна, на ветку не зовёт', async ({ open }) => {
@@ -168,26 +138,6 @@ test.describe('Замечание 37: повторённый урок', () => {
     await expect(table.button(/ветку|Задачи/)).toHaveCount(0)
     await expect(table.button('Страница справочника')).toBeVisible()
   })
-})
-
-test('Замечание 68: из итога урока возвращаются к шагам, и урок засчитан один раз', async ({ open }) => {
-  const page = await startStep(open, '0.03')
-  const table = new Table(page)
-  const count = lessonOf('0.03').steps.length
-  const end = table.sheet.getByRole('heading', { name: 'Урок пройден' })
-  await passSteps(table, '0.03', 0)
-  await expect(end).toBeVisible()
-  await expect(table.button(/^Шаг/)).toHaveCount(count)
-  await dot(table, 1).click()
-  await expect(at(table, 1)).toBeVisible()
-  // С любого шага можно сразу вернуться к последнему, а с него к итогу.
-  await dot(table, count).click()
-  await expect(at(table, count)).toBeVisible()
-  await page.keyboard.press('Backspace')
-  await expect(at(table, count - 1)).toBeVisible()
-  await dot(table, count).click()
-  await table.sheet.locator('[data-main]').click()
-  await expect(end).toBeVisible()
 })
 
 test('Замечание 53: у способов счёта подписаны японские и китайские правила', async ({ open }) => {

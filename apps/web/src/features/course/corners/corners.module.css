@@ -3,7 +3,8 @@
  * На телефоне подряд: заголовок, доска, слова.
  */
 .lesson {
-  --board: clamp(320px, calc(100dvh - 310px), 680px);
+  /* Сколько остаётся от окна под меню, ссылкой назад и полями карточки: страница без прокрутки. */
+  --board: clamp(320px, calc(100dvh - var(--top) - 148px), 780px);
 
   /* Все кнопки занятия одного роста: и главные, и обычные. */
   --primary-height: 52px;
@@ -217,7 +218,7 @@
 .options b,
 .branches b {
   margin-right: var(--s-4);
-  color: var(--accent);
+  color: var(--accent-line);
 }
 
 .foot {

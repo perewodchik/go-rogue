@@ -85,18 +85,18 @@
 }
 
 .spot .noted {
-  fill: var(--accent);
+  fill: var(--accent-line);
   stroke: none;
 }
 
 .spot[aria-current] circle:not(.noted) {
-  stroke: var(--accent);
+  stroke: var(--accent-line);
   stroke-width: 4;
 }
 
 @media (hover: hover) {
   .spot:hover circle:not(.noted) {
-    stroke: var(--accent);
+    stroke: var(--accent-line);
     stroke-width: 3;
   }
 }

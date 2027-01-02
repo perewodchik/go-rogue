@@ -16,7 +16,7 @@ for (const { id, index } of steps)
     const lesson = lessonOf(id)
     for (const [i, step] of lesson.steps.entries()) {
       await expect(
-        table.sheet.getByRole('group', {
+        table.sheet.getByRole('img', {
           name: `Шаг ${i + 1} из ${lesson.steps.length}`,
         }),
       ).toBeVisible()

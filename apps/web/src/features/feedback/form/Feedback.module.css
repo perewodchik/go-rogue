@@ -180,7 +180,7 @@
 
 .form textarea:focus {
   outline: 0;
-  box-shadow: inset 0 0 0 var(--ring-3) var(--accent);
+  box-shadow: inset 0 0 0 var(--ring-3) var(--accent-line);
 }
 
 .form footer {

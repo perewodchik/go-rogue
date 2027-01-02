@@ -16,7 +16,7 @@ export type Choice = 'go' | 'alt' | number | (string & {})
 /** Все строки приходят уже переведёнными. */
 export interface SheetContent {
   /** solved: какие шаги уже решены, у них галочка. */
-  steps?: { at: number; count: number; number?: number; solved?: readonly number[] }
+  steps?: { at: number; count: number; number?: number; done?: number }
   /** Кто ведёт. */
   mentor?: { who: PersonId }
   /** Красным над заголовком: рядом с именем учителя на телефоне стоят шаги. */
@@ -58,8 +58,6 @@ interface DeskState {
   /** Сколько раз качнуть строку с заданием и поздравить. */
   shakes: number
   cheers: number
-  /** Перейти к шагу, до которого уже дошли. reach: самый дальний. Нет поля: здесь по шагам не ходят. */
-  walk?: { reach: number; go(step: number): void }
 }
 
 /** Верный ответ на то, о чём сейчас спрашивают. Видит его только панель разработчика. */

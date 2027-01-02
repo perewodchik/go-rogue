@@ -2,9 +2,9 @@
 import type { Diagram } from '@tropa/content'
 import { otherColor, type Color } from '@tropa/go'
 import { useI18n } from '@tropa/i18n'
-import { Segmented } from '@tropa/ui'
+import { findTheme, Segmented } from '@tropa/ui'
 import { useEffect, useState } from 'react'
-import { currentDistrict, getSaved, useIsNight } from '../../model/index.ts'
+import { currentDistrict, getSaved, pageTheme, useIsNight, useSettings } from '../../model/index.ts'
 import {
   LookPicker,
   LookSwitches,
@@ -32,6 +32,7 @@ let lastTab: Tab = 'scene'
 export function StudioScreen() {
   const { t } = useI18n()
   const [tab, setTab] = useState(lastTab)
+  const isAlwaysDark = findTheme(pageTheme(useSettings().theme, currentDistrict(getSaved()).id)).dark
   const open = (tab: Tab) => {
     lastTab = tab
     setTab(tab)
@@ -59,6 +60,7 @@ export function StudioScreen() {
           <div className={styles['tone']}>
             <b>{t('Тема')}</b>
             <TonePicker />
+            {isAlwaysDark && <small>{t('Этот стол тёмный при любой теме')}</small>}
           </div>
           <LookSwitches only={['coords', 'light', 'land', 'sound']} />
         </section>

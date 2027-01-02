@@ -1,47 +1,15 @@
-/* stylelint-disable color-no-hex -- стол это рисунок: синяя ткань от района не зависит */
 .desk {
-  --on-cloth: #fff8ea;
-
-  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 900px);
   align-content: start;
   justify-content: center;
   gap: var(--s-40);
-  /* Рисунок начинается под меню. */
-  min-height: calc(100% + var(--top));
-  margin-top: calc(-1 * var(--top));
-  padding: calc(var(--top) + var(--s-32)) var(--s-24) 72px;
-  overflow: clip;
-  background: var(--cloth-blue);
-  color: var(--on-cloth);
-}
-
-/* Рисунок стола. Кончается плавно: дальше та же ткань. */
-.desk::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: max(100%, 1344px);
-  aspect-ratio: 16 / 9;
-  background: var(--art) 0 0 / 100% auto no-repeat;
-  transform: translateX(-50%);
-  mask: linear-gradient(black 91%, transparent);
-  filter: var(--scene-filter, none);
-}
-
-.desk > * {
-  position: relative;
+  padding: var(--s-32) var(--s-24) 72px;
+  color: var(--ink);
 }
 
 @media (max-width: 760px) {
   .desk {
-    padding: calc(var(--top) + var(--s-32)) var(--s-14) var(--s-40);
-  }
-
-  .desk::before {
-    left: 64%;
-    width: 820px;
+    padding: var(--s-32) var(--s-14) var(--s-40);
   }
 }

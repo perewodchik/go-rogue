@@ -8,6 +8,7 @@ import {
   Mentor,
   NoteBox,
   StepBar,
+  StepStones,
   StoneDot,
 } from '@tropa/ui'
 import { useState } from 'react'
@@ -84,7 +85,10 @@ const Answers = () => (
           <NoteBox small>Мелкое пояснение в карточке.</NoteBox>
         </div>
       </Sample>
-      <Sample name="StepBar" when="Какой шаг урока идёт и сколько осталось.">
+      <Sample
+        name="StepStones, StepBar"
+        when="Камни там, где по шагам ходят. Полоса по краю листа, где идут только вперёд."
+      >
         <Steps />
       </Sample>
       <Sample name="StoneDot" when="Чей цвет и чей ход, прямо в строке.">
@@ -116,8 +120,14 @@ function Steps() {
   const [at, setAt] = useState(2)
   return (
     <div className={styles['steps']}>
-      <StepBar label={`Шаг ${at + 1} из 7`} at={at} count={7} />
-        <StepBar label="Шаг 5 из 14" at={4} count={14} />
+      <StepStones
+        label={`Шаг ${at + 1} из 7`}
+        at={at}
+        count={7}
+        walk={{ reach: 4, labelOf: (i) => `Шаг ${i + 1}`, go: setAt }}
+      />
+      <StepStones label="Шаг 5 из 14" at={4} count={14} />
+      <StepBar label={`Решено ${at} из 7`} done={at} count={7} />
       <Button onClick={() => setAt((at + 1) % 7)}>Дальше</Button>
     </div>
   )

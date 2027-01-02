@@ -10,6 +10,7 @@ export { Meter, type MeterProps } from './patterns/Meter.tsx'
 export { NoteBox, type NoteBoxProps } from './patterns/NoteBox.tsx'
 export { Page } from './patterns/Page.tsx'
 export { StepBar, type StepBarProps } from './patterns/StepBar.tsx'
+export { StepStones, type StepStonesProps } from './patterns/StepStones.tsx'
 export {
   Button,
   ButtonLink,

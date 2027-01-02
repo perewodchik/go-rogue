@@ -1,5 +1,6 @@
 // Один набор «Где ходить?» по имени из адреса.
 import { useI18n } from '@tropa/i18n'
+import { StepStones } from '@tropa/ui'
 import { useState } from 'react'
 import { Back } from '../Back.tsx'
 import { Frame } from '../corners/Frame.tsx'
@@ -45,7 +46,9 @@ function Walk({ list, onDone }: { list: Position[]; onDone(): void }) {
     <WhereAsk
       key={at}
       position={list[at]!}
-      count={t('{k} из {n}', { k: at + 1, n: list.length })}
+      count={
+        <StepStones label={t('{k} из {n}', { k: at + 1, n: list.length })} at={at} count={list.length} />
+      }
       onNext={() => (at + 1 < list.length ? setAt(at + 1) : onDone())}
     />
   )

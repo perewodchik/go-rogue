@@ -15,7 +15,7 @@
 }
 
 .showcase nav [aria-current] {
-  color: var(--accent);
+  color: var(--accent-line);
 }
 
 .showcase header {

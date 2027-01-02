@@ -1,8 +1,8 @@
 // Дорога района: пейзаж, вывески, шаги, ветки, карточка под нажатым камнем.
 import type { District } from '@tropa/content'
 import { useI18n } from '@tropa/i18n'
-import { type ReactNode, useMemo, useState } from 'react'
-import { nextStop, type Saved } from '../../model/index.ts'
+import { type CSSProperties, type ReactNode, useMemo, useState } from 'react'
+import { nextStop, placeTheme, type Saved, useIsNight } from '../../model/index.ts'
 import { useEscape } from '../../nav/index.ts'
 import { BranchCard } from './BranchCard.tsx'
 import { BranchStones } from './BranchStones.tsx'
@@ -34,6 +34,13 @@ interface OpenCard {
   index?: number
 }
 
+const OWN = ['accent', 'accent-2', 'accent-ink', 'cloth', 'cloth2', 'cloth-ink'] as const
+/** Цвета самого места: выбранная в мастерской схема красит меню и карточки, а не камни и вывески. */
+function ownPaint({ id }: District, isNight: boolean): CSSProperties {
+  const { colors } = placeTheme(id, isNight)
+  return Object.fromEntries(OWN.map((name) => [`--own-${name}`, colors[name]]))
+}
+
 export function Road({ district, state, frame, seat, gate }: RoadProps) {
   const i18n = useI18n()
   const layout = useMemo(
@@ -53,10 +60,11 @@ export function Road({ district, state, frame, seat, gate }: RoadProps) {
     )
   const height = heightWithGate(layout)
   const next = nextStop(state)
+  const isNight = useIsNight()
   return (
     <section
       className={styles['path']}
-      style={{ height }}
+      style={{ ...ownPaint(district, isNight), height }}
       onClick={(event) => {
         if (!(event.target as Element).closest('button, [role=dialog]')) setCard(null)
       }}

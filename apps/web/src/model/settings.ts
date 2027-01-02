@@ -11,7 +11,7 @@ export function setSetting<K extends keyof Settings>(key: K, value: Settings[K])
 }
 
 /** Чьими цветами красить приложение за этим столом. У пруда и чистого цвета своего района нет. */
-const PAINTS: Record<string, string> = { pond: 'temple', plain: 'neutral' }
+const PAINTS: Record<string, string> = { pond: 'temple', plain: 'neutral', navy: 'navy' }
 /** Стол и цвета выбирают вместе: это одно место. */
 export function setPlace(scene: string): void {
   setSetting('scene', scene)

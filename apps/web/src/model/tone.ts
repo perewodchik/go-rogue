@@ -18,6 +18,11 @@ export function isNightNow(): boolean {
 export const themeNow = (id: string): Theme => findTheme(id, isNightNow())
 /** Чьими цветами красить страницу или стол: схема, выбранная в мастерской, заменяет район. */
 export const pageTheme = (chosen: string, district: string): string => (chosen === 'auto' ? district : chosen)
+/** Район на тропе своими цветами, какую бы схему ни выбрали: камни, вывески и ворота это само место. */
+export const placeTheme = (id: string, isNight = isNightNow()): Theme => {
+  const theme = findTheme(id)
+  return isNight ? theme.evening : theme
+}
 /** Кусок с пейзажем района: меню, карточки и буквы на нём выбранной схемы, земля и дорога свои. */
 export function landTheme(theme: Theme): Theme {
   const chosen = getSettings().theme
@@ -27,7 +32,4 @@ export function landTheme(theme: Theme): Theme {
   return scheme.dark ? theme : withScheme(theme, scheme)
 }
 /** Тропа ночью не темнеет: у каждого района своё время суток, при тёмной теме оно чуть приглушено. */
-export const trailTheme = (id: string, isNight = isNightNow()): Theme => {
-  const theme = findTheme(id)
-  return landTheme(isNight ? theme.evening : theme)
-}
+export const trailTheme = (id: string, isNight = isNightNow()): Theme => landTheme(placeTheme(id, isNight))

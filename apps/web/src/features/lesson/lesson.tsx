@@ -54,13 +54,9 @@ export async function teachLesson(desk: Desk, stop: RouteStep): Promise<void> {
   const steps: Step[] = lessonSteps(lesson)
   if (!steps.length) steps.push({ kind: 'show', position: EMPTY })
   const number = lessonNumber(stop)
-  let end: Ending | undefined
-  await runSteps(steps, { desk, mentor: teacher, lesson, lessonNumber: number }, () => {
-    // К шагам вернулись и снова дошли до конца: урок засчитан один раз.
-    end ??= finishLesson(desk, stop)
-    const technique = techniqueOf(steps)
-    return showEnding(desk, stop, { ...end, topic, count: steps.length, number, technique })
-  })
+  await runSteps(steps, { desk, mentor: teacher, lesson, lessonNumber: number })
+  const technique = techniqueOf(steps)
+  await showEnding(desk, stop, { ...finishLesson(desk, stop), topic, count: steps.length, number, technique })
 }
 
 interface Ending {
@@ -99,7 +95,7 @@ async function showEnding(desk: Desk, stop: RouteStep, props: EndingProps): Prom
   if (technique && matchMedia(UNDER_BOARD).matches) layTechnique(desk, technique)
   const answer = await desk.ask({
     mentor: { who: stop.district.teacher },
-    // Все шаги пройдены, по делениям к ним возвращаются, а справа остаётся номер урока.
+    // Полоса полная, а справа остаётся номер урока.
     steps: { at: count, count, number },
     picture: technique && <LearnedPicture technique={technique} />,
     title: fresh ? t('Урок пройден') : t('Урок повторён'),

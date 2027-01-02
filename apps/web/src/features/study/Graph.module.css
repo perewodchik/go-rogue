@@ -45,7 +45,7 @@
 
 .side .now,
 .foot .now {
-  color: var(--accent);
+  color: var(--accent-line);
   font-weight: 800;
 }
 

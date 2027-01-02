@@ -79,7 +79,7 @@
 }
 
 .faces [aria-checked='true'] .face {
-  outline: 4px solid var(--accent);
+  outline: 4px solid var(--accent-line);
   outline-offset: 3px;
 }
 

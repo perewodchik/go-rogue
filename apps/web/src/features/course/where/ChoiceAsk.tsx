@@ -2,7 +2,7 @@
 // После ошибки остальные ходы закрыты, пока её не прочли и не нажали «Попробовать ещё раз».
 import { useI18n } from '@tropa/i18n'
 import { Icon, NoteBox } from '@tropa/ui'
-import { useMemo, useRef, useState } from 'react'
+import { type ReactNode, useMemo, useRef, useState } from 'react'
 import { Foot } from '../corners/Foot.tsx'
 import styles from '../corners/corners.module.css'
 import { LessonBoard } from '../FigureBoard.tsx'
@@ -29,7 +29,7 @@ interface ChoiceAskProps {
   choices: Choice[]
   /** Обведено, пока не ответили. */
   signs?: string[]
-  count: string
+  count: ReactNode
   /** isClean: верно с первого раза. */
   onNext(isClean: boolean): void
 }
@@ -139,7 +139,7 @@ export function ChoiceAsk({
       />
       <div className={styles['side']}>
         <div className={styles['content']}>
-          <p className={styles['count']}>{count}</p>
+          {typeof count === 'string' ? <p className={styles['count']}>{count}</p> : count}
           <h3>{title}</h3>
           <p>{isSolved ? t('Можно посмотреть и другие ответы: нажмите на букву.') : ask}</p>
           <Options {...{ letters, choice, isShut, pick, retry }} />

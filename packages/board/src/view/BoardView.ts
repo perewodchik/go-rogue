@@ -235,7 +235,7 @@ export class BoardView {
       density: this.density,
       board: this.boardLook,
       looks: this.stoneLook,
-      colors: { accent, deep: css.getPropertyValue('--accent-ink').trim() || accent },
+      colors: { accent },
       stones: this.stones,
       running: this.running,
       marks: this.marked,

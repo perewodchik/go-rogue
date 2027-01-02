@@ -176,7 +176,7 @@
 .looks [role='radio'][aria-checked='true'] > i {
   box-shadow:
     0 0 0 var(--ring-2) var(--paper),
-    0 0 0 5px var(--accent);
+    0 0 0 5px var(--accent-line);
 }
 
 @media (hover: hover) {

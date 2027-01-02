@@ -4,7 +4,6 @@ import { i18n } from '@tropa/i18n'
 import { currentStep, finishStep, getSaved, isDone, type RouteStep } from '../../model/index.ts'
 import { close, markFresh, open } from '../../nav/index.ts'
 import { type Desk, nextLabel } from '../../table/index.ts'
-import { PracticeNumber } from './Corner.tsx'
 import { isSolved, markSolved } from './sets.ts'
 import { LifeTable } from './solve.tsx'
 
@@ -25,7 +24,7 @@ async function solveOne(desk: Desk, problem: LifeProblem, all: readonly LifeProb
   const turns = (await loadLifeAnswers(problem.book)).get(problem.n)!
   for (;;) {
     const table = new LifeTable(desk, problem, turns, {
-      number: <PracticeNumber at={all.indexOf(problem) + 1} all={all.length} />,
+      steps: { at: all.indexOf(problem), count: all.length },
       foot: () => null,
     })
     const answer = await table.solve()

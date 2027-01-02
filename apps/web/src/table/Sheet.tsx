@@ -158,30 +158,16 @@ function Links({ links, choose }: SheetContent & { choose: Choose }) {
   )
 }
 
-/** Какой идёт шаг. В уроке по делениям возвращаются к пройденным шагам. */
-function Steps({ desk, steps }: { desk: Desk; steps: NonNullable<SheetContent['steps']> }) {
+/** Какой идёт шаг. */
+function Steps({ steps: { at, count, done = at } }: { steps: NonNullable<SheetContent['steps']> }) {
   const { t } = useI18n()
-  const walk = useStore(desk.state, (state) => state.walk)
-  const labelOf = (i: number) => t('Шаг {i} из {n}', { i: i + 1, n: steps.count })
-  return (
-    <StepBar
-      className={styles['steps']}
-      label={steps.at < steps.count ? labelOf(steps.at) : t('Все шаги пройдены')}
-      at={steps.at}
-      count={steps.count}
-      {...(steps.solved !== undefined && { solved: steps.solved })}
-      walk={walk && { ...walk, labelOf }}
-    />
-  )
+  const label = at < count ? t('Шаг {i} из {n}', { i: at + 1, n: count }) : t('Все шаги пройдены')
+  return <StepBar className={styles['steps']} label={label} done={done} count={count} />
 }
 
-/** Напротив учителя: номер урока, а у задач какая по счёту. */
-function Place({ steps: { at, count, number } }: { steps: NonNullable<SheetContent['steps']> }) {
+/** Напротив учителя: номер урока. Сколько задач решено, видно по полосе. */
+function Place({ number }: { number: number }) {
   const { t } = useI18n()
-  if (number === undefined)
-    return (
-      <span className={styles['place']}>{t('{k} из {n}', { k: Math.min(at + 1, count), n: count })}</span>
-    )
   return (
     <span className={styles['place']} title={t('Урок {n}', { n: number })}>
       {t('Урок')} <b>{number}</b>
@@ -225,16 +211,16 @@ export function DeskSheet({ desk, pair }: { desk: Desk; pair?: boolean }) {
   const who = mentor && <Mentor face={faceOf(mentor.who)} name={t(people[mentor.who].name)} />
   return (
     <Sheet ref={sheet} className={look}>
-      {steps && <Steps desk={desk} steps={steps} />}
+      {steps && <Steps steps={steps} />}
       {top ? (
         <div className={styles['top']}>
           {top}
           {who}
         </div>
-      ) : steps && who ? (
+      ) : steps?.number !== undefined && who ? (
         <div className={styles['lead']}>
           {who}
-          <Place steps={steps} />
+          <Place number={steps.number} />
         </div>
       ) : (
         who

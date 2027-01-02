@@ -45,12 +45,12 @@
 /* Цветные шаги тоже камни, а не фишки с плоским дном: та же выпуклость и мягкая тень. */
 .now .stone,
 .node.branch .stone {
-  color: var(--accent-ink);
+  color: var(--own-accent-ink);
   background: radial-gradient(
     circle at 42% 30%,
-    color-mix(in srgb, var(--body, var(--accent)), white 9%),
-    var(--body, var(--accent)) 46%,
-    color-mix(in srgb, var(--body, var(--accent)), var(--rim, var(--accent-2)) 75%) 82%
+    color-mix(in srgb, var(--body, var(--own-accent)), white 9%),
+    var(--body, var(--own-accent)) 46%,
+    color-mix(in srgb, var(--body, var(--own-accent)), var(--rim, var(--own-accent-2)) 75%) 82%
   );
   box-shadow: var(--stone-rest);
 }
@@ -59,7 +59,7 @@
   color: var(--ink);
   background: var(--paper);
   box-shadow:
-    inset 0 0 0 var(--ring-4) var(--accent),
+    inset 0 0 0 var(--ring-4) var(--own-accent),
     var(--stone-rest);
 }
 .lock .stone {
@@ -83,7 +83,7 @@
   width: calc(2 * var(--r));
   height: calc(2 * var(--r));
   border-radius: var(--r);
-  background: var(--accent);
+  background: var(--own-accent);
   opacity: 0;
   animation: ring var(--time-2400) cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
   pointer-events: none;
@@ -113,7 +113,7 @@
   height: calc(2 * var(--r) - 16px);
 }
 .node.duel.now .stone {
-  background: var(--accent);
+  background: var(--own-accent);
   box-shadow: var(--stone-rest);
 }
 .node.duel.lock .stone {
@@ -142,10 +142,10 @@
   animation-delay: calc(var(--turn) * var(--time-hover));
 }
 .now:not(.waiting) .notesRing {
-  stroke: color-mix(in srgb, var(--accent) 34%, var(--road));
+  stroke: color-mix(in srgb, var(--own-accent) 34%, var(--road));
 }
 .now:not(.waiting) .notesRing .collected {
-  stroke: var(--accent);
+  stroke: var(--own-accent);
 }
 .node .whole.whole .collected {
   stroke: var(--lamp-on);
@@ -210,8 +210,8 @@
   border-radius: var(--r-round);
   display: grid;
   place-items: center;
-  color: var(--cloth-ink);
-  background: var(--cloth);
+  color: var(--own-cloth-ink);
+  background: var(--own-cloth);
   box-shadow: 0 0 0 var(--ring-4) var(--road);
   transition: transform var(--time-hover);
 }
@@ -264,10 +264,10 @@
 
 /* ветки: светлые остановки, у пройденных зелёная отметка */
 .node.branch .stone {
-  --body: var(--cloth);
-  --rim: var(--cloth2);
+  --body: var(--own-cloth);
+  --rim: var(--own-cloth2);
 
-  color: var(--cloth-ink);
+  color: var(--own-cloth-ink);
 }
 .node.branch .stone svg {
   width: 32px;
@@ -299,10 +299,10 @@
   box-shadow: 0 0 0 var(--ring-3) var(--road);
 }
 .node.branch.next .stone {
-  --body: var(--accent);
-  --rim: var(--accent-2);
+  --body: var(--own-accent);
+  --rim: var(--own-accent-2);
 
-  color: var(--accent-ink);
+  color: var(--own-accent-ink);
 }
 .node.page .ring {
   border-radius: var(--r-16);

@@ -129,7 +129,7 @@
 
 .row .friend,
 .row .guest {
-  background: color-mix(in srgb, var(--accent), var(--paper) 82%);
+  background: color-mix(in srgb, var(--accent-line), var(--paper) 82%);
 }
 
 .row .ogs,

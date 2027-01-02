@@ -10,7 +10,7 @@ for (const [i, [id, list]] of Object.entries(WHERE).entries())
   test(`набор ${id} проходят целиком`, async ({ open }) => {
     const page = await open({ hash: `drills/course/${id}` })
     for (const [at, { answers }] of list.entries()) {
-      await expect(main(page).getByText(`${at + 1} из 10`)).toBeVisible()
+      await expect(main(page).getByRole('img', { name: `${at + 1} из 10`, exact: true })).toBeVisible()
       const wrong = answers.find(({ isGood }) => !isGood)!
       const status = main(page).getByRole('status')
       await tap(page, wrong.point, WHOLE)
